@@ -1,15 +1,18 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
-public class SpeedBlock : CrumbleBlock
+namespace MetroidDX.Game.Scenario
 {
-    new void Awake() {
-        base.Awake();
-    }
-    void OnTriggerEnter2D(Collider2D other)
+    public class SpeedBlock : CrumbleBlock
     {
-        if (other.CompareTag("Speed"))anim.SetTrigger("Destroy");
-        else base.CheckCollisionTag(other.tag);
+        new void Awake()
+        {
+            base.Awake();
+        }
+        void OnTriggerEnter2D(Collider2D other)
+        {
+            if (other.CompareTag("Speed")) anim.SetTrigger("Destroy");
+            else base.CheckCollisionTag(other.tag);
+        }
     }
 }

@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using Player.Weapon;
+using MetroidDX.Player.Weapon;
 public class BouncingBomb : Bomb, IPooleable
 {
     [SerializeField] float speed;

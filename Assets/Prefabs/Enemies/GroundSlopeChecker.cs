@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
-namespace Enemy
+namespace MetroidDX.Enemy
 {
     public class GroundSlopeChecker : MonoBehaviour
     {
@@ -15,7 +15,7 @@ namespace Enemy
         [SerializeField] CapsuleCollider2D coll;
         [SerializeField] bool canFlip;
         private Vector2 slopePerp, posFrontRay;
-        private RaycastHit2D frontHit, slopeHit,midHit;
+        private RaycastHit2D frontHit, slopeHit, midHit;
         private float slopeAngle, frontAngle;
         private bool facingRight, wallInFront, onSlope;
         private float spriteWitdh;
@@ -53,10 +53,11 @@ namespace Enemy
                 onGround = false;
                 Flip();
             }
-            else{
+            else
+            {
                 onGround = true;
                 OnSlope();
-            } 
+            }
 
             //Debug.DrawRay(new Vector2(coll.bounds.center.x + (coll.size.x / 2) * dir, coll.bounds.center.y),-transform.up*groundHitSlope,Color.green);
         }
@@ -76,18 +77,19 @@ namespace Enemy
             facingRight = !facingRight;
             dir = facingRight ? 1 : -1;
             transform.position = new Vector3(transform.position.x + (spriteWitdh / 2) * dir, transform.position.y, 0);
-            if(canFlip) transform.RotateAround(transform.position, transform.up, 180);
+            if (canFlip) transform.RotateAround(transform.position, transform.up, 180);
             wallInFront = false;
         }
         private void OnSlope()
         {
-            posFrontRay = new Vector2((coll.bounds.center.x + (coll.bounds.size.x/2)*dir), coll.bounds.center.y);
+            posFrontRay = new Vector2((coll.bounds.center.x + (coll.bounds.size.x / 2) * dir), coll.bounds.center.y);
 
             frontHit = Physics2D.Raycast(posFrontRay, Vector2.down, slopeFrontRay, groundLayer);
-            RaycastHit2D slopeHit = Physics2D.Raycast(new Vector2(coll.bounds.min.x + coll.size.x / 2,  coll.bounds.center.y), Vector2.down, groundHitSlope, groundLayer);
-            midHit = Physics2D.Raycast(new Vector2(coll.bounds.min.x+coll.size.x/2, coll.bounds.min.y+ .05f), 
+            RaycastHit2D slopeHit = Physics2D.Raycast(new Vector2(coll.bounds.min.x + coll.size.x / 2, coll.bounds.center.y), Vector2.down, groundHitSlope, groundLayer);
+            midHit = Physics2D.Raycast(new Vector2(coll.bounds.min.x + coll.size.x / 2, coll.bounds.min.y + .05f),
             Vector2.down, groundHitSlope, groundLayer);
-            if(frontHit && midHit){
+            if (frontHit && midHit)
+            {
                 slopeAngle = Vector2.Angle(midHit.normal, Vector2.up);
                 frontAngle = Vector2.Angle(frontHit.normal, Vector2.up);
                 slopePerp = Vector2.Perpendicular(frontHit.normal).normalized;
@@ -97,7 +99,8 @@ namespace Enemy
                 {
                     onSlope = true;
                 }
-                else {
+                else
+                {
                     onSlope = false;
                 }
             }

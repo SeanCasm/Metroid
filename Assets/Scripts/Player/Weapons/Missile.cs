@@ -1,8 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Events;
 using UnityEngine;
-using Player.Weapon;
-namespace Player.Weapon
+namespace MetroidDX.Player.Weapon
 {
     public class Missile : Projectil, IRejectable
     {

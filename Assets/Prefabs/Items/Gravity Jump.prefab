@@ -10,11 +10,11 @@ GameObject:
   m_Component:
   - component: {fileID: 6080914927631927}
   - component: {fileID: 6080914927631920}
-  - component: {fileID: 6080914927631921}
   - component: {fileID: 6080914927631925}
   - component: {fileID: 1411697132265113439}
+  - component: {fileID: 9170764541736366988}
   m_Layer: 0
-  m_Name: Gravity Jump
+  m_Name: Gravity jump
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -75,36 +75,17 @@ SpriteRenderer:
   m_SortingLayerID: 930449575
   m_SortingLayer: 1
   m_SortingOrder: 11
-  m_Sprite: {fileID: 2702265521708382939, guid: 29cb496cd0a820e499b51ab4cf82b023, type: 3}
+  m_Sprite: {fileID: 5793497013066270607, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.16, y: 0.16}
+  m_Size: {x: 0.14, y: 0.16}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!95 &6080914927631921
-Animator:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6080914927631922}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 7de275fee86dd834b89705554b5b0775, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!61 &6080914927631925
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -118,12 +99,12 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: 0.08}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
+    pivot: {x: 0.5, y: 0}
     oldSize: {x: 0.16, y: 0.16}
-    newSize: {x: 0.16, y: 0.16}
+    newSize: {x: 0.14, y: 0.16}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -146,3 +127,19 @@ MonoBehaviour:
   message: Loopeable jumps
   iD: 9
   itemType: 0
+--- !u!114 &9170764541736366988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6080914927631922}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  timeAnimation: 1
+  sprites:
+  - {fileID: 5793497013066270607, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
+  - {fileID: 3051288500821414484, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}

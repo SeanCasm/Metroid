@@ -1,8 +1,8 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using Player.Weapon;
-namespace Player.Weapon{
+using MetroidDX.Player.Weapon;
+namespace MetroidDX.Player.Weapon{
     public class Beam : Projectil
     {
         #region Unity methods

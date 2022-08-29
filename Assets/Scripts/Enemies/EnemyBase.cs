@@ -1,8 +1,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Game.UI;
 using UnityEngine;
-namespace Enemy
+namespace MetroidDX.Enemy
 {
     public class EnemyBase : MonoBehaviour
     {
@@ -15,7 +16,7 @@ namespace Enemy
         protected EnemyHealth enemyHealth;
         protected PlayerDetector pDetect;
         private float curGravity;
-        protected bool isVisible,isSubscribed;
+        protected bool isVisible, isSubscribed;
         protected void Awake()
         {
             if (detectPlayer) pDetect = GetComponentInChildren<PlayerDetector>();
@@ -25,10 +26,11 @@ namespace Enemy
         }
         protected void OnEnable()
         {
-            if(!isSubscribed){
+            if (!isSubscribed)
+            {
                 OnBecameInvisible();
                 Pause.OnPause += SetBehaviour;
-                isSubscribed=true;
+                isSubscribed = true;
             }
         }
         protected void OnDestroy()

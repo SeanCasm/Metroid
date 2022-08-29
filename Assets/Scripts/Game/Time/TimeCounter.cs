@@ -1,22 +1,24 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Events;
 using UnityEngine;
-/// <summary>
-/// Time counter class only when player starts a new or loaded game.
-/// </summary>
 public class TimeCounter : MonoBehaviour
 {
     public static TimeCounter instance;
     [SerializeField] TMPro.TextMeshProUGUI textMesh;
-    public float time;
+    public float time { get; set; }
     private int ss, min, hr, dec;
     private void Awake()
     {
         instance = this;
     }
-
+    private void OnEnable()
+    {
+        GameEvents.instance.onGameStart += StartCounter;
+    }
     private void OnDisable()
     {
+        GameEvents.instance.onGameStart -= StartCounter;
         ResetTime();
     }
 
@@ -43,33 +45,11 @@ public class TimeCounter : MonoBehaviour
             yield return null;
         }
     }
-    private string TimeArrayIntToString()
+    public string TimeArrayIntToString()
     {
-        string timeString;
         SetTimeValues();
-        string[] newTime = AddCharAtBegin();
-        timeString = newTime[0] + ":" + newTime[1] + ":" + newTime[2] + "." + newTime[3];
-        return timeString;
+        return $"{hr.ToString("00")}:{min.ToString("00")}:{ss.ToString("00")}.{dec.ToString("00")}";
     }
-    public string TimeArrayIntToString(float time)
-    {
-        this.time = time;
-        string timeString;
-        SetTimeValues();
-        string[] newTime = AddCharAtBegin();
-        timeString = newTime[0] + ":" + newTime[1] + ":" + newTime[2] + "." + newTime[3];
-        return timeString;
-    }
-    private string[] AddCharAtBegin()
-    {
-        string[] newTime = new string[4];
-        newTime[0] = hr < 10 ? '0' + hr.ToString() : hr.ToString();
-        newTime[1] = min < 10 ? '0' + min.ToString() : min.ToString();
-        newTime[2] = ss < 10 ? '0' + ss.ToString() : ss.ToString();
-        newTime[3] = dec < 10 ? '0' + dec.ToString() : dec.ToString();
-        return newTime;
-    }
-    
     private void SetTimeValues()
     {
         int opt = (int)(time / 60);

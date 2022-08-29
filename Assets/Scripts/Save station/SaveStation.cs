@@ -1,60 +1,63 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Data;
+using MetroidDX.GameInput;
+using MetroidDX.Player;
 using UnityEngine;
-using UnityEngine.UI;
-using System;
-public class SaveStation : MonoBehaviour
+namespace MetroidDX.Game.Interactable
 {
-    private InputManager inputManager;
-    [SerializeField] Transform spawn;
-    [SerializeField] GameObject canvasObject;
-    private SaveAndLoad saveLoad;
-    private PlayerController playerController;
-    private Player.AnimatorHandler animatorHandler;
-    private int gameSlot;
-    public string actualSectorLoad;
-    public static bool loaded;
-    private void OnDisable()
-    {
-        loaded = false;
-    }
-    void OnTriggerEnter2D(Collider2D col)
-    {
-        if (col.CompareTag("Player") && !loaded &&
-        (playerController = col.GetComponentInParent<PlayerController>()).GroundState != GroundState.Balled)
-        {
-            var gC = col.GetComponent<GameComponents>();
-            saveLoad = gC.GetSaveAndLoad;
-            inputManager = gC.GetInputManager;
-            loaded = true;
-            for (int i = 0; i < 3; i++)
-            {
-                if (i == SaveAndLoad.slot) gameSlot = i;
-            }
-            playerController.OnSaveStation(spawn.position);
-            SaveGame();
-        }
-    }
-    private void SaveGame()
-    {
-        saveLoad.SetPositions(spawn.position.x, spawn.position.y, spawn.position.z);
-        SaveAndLoad.sectorName = actualSectorLoad;
-        saveLoad.SavePlayerSlot(gameSlot);
-        Invoke("StopSave", 3f);
-    }
-    #region Private methods
-    void StopSave()
-    {
-        playerController.SetConstraints(RigidbodyConstraints2D.FreezeRotation);
-        playerController.SetAnimation(14,false);
-        inputManager.EnableAll();
-        playerController.enabled=true;
 
-        canvasObject.SetActive(true);
-        Invoke(nameof(DisableCanvasObject),2f);
+    public class SaveStation : MonoBehaviour
+    {
+        [SerializeField] Transform spawn;
+        [SerializeField] string sectorName;
+        private SaveAndLoad saveLoad;
+        private int gameSlot;
+        public static bool loaded;
+        private void OnDisable()
+        {
+            loaded = false;
+        }
+        void OnTriggerEnter2D(Collider2D col)
+        {
+            if (col.CompareTag("Player") && !loaded
+            && References.instance.playerController.GroundState != GroundState.Balled)
+            {
+                saveLoad = col.GetComponent<SaveAndLoad>();
+                loaded = true;
+                for (int i = 0; i < 3; i++)
+                {
+                    if (i == DataHandler.currentSlot) gameSlot = i;
+                }
+                References.instance.playerController.OnSaveStation(spawn.position);
+                SaveGame();
+            }
+        }
+        private void SaveGame()
+        {
+            DataHandler.position = new float[] { spawn.position.x, spawn.position.y, spawn.position.z };
+            DataHandler.sectorName = sectorName;
+            SaveSystem.SavePlayerSlot(
+                References.instance.playerInventory,
+                References.instance.playerHealth,
+                References.instance.gameMapData,
+                DataHandler.position,
+                sectorName,
+                DataHandler.currentSlot,
+                References.instance.handCannon
+            );
+            Invoke("StopSave", 3f);
+        }
+        #region Private methods
+        void StopSave()
+        {
+            References.instance.playerController.SetConstraints(RigidbodyConstraints2D.FreezeRotation);
+            References.instance.playerController.SetAnimation(14, false);
+            PauseInput.instance.Enable();
+            GameMenuInput.instance.Enable();
+            PlayerControllerInput.instance.Enable();
+            HandCannonInput.instance.Enable();
+        }
+        #endregion
     }
-    void DisableCanvasObject(){
-        canvasObject.SetActive(false);
-    }
-    #endregion
 }

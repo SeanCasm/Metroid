@@ -7,30 +7,20 @@ using TMPro;
 using UnityEngine.Rendering;
 public class GameSettings : MonoBehaviour
 {
-    [SerializeField] AudioMixer audioMixer, musicMixer,sampleAudio,sampleMusic;
+    [SerializeField] AudioMixer audioMixer, musicMixer;
     [SerializeField] float initialVolumeLevel;
     [SerializeField] Slider soundSlider, musicSlider;
     [SerializeField] TMP_Dropdown dropdown;
     [SerializeField] Toggle fullScreen, dpadEnabled;
     [SerializeField] RenderPipelineAsset[] qualityLevels;
     [SerializeField] TouchpadHandler touchpadHandler;
-    [SerializeField] AudioSource soundSource,musicSource;
+    [SerializeField] AudioSource soundSource, musicSource;
     private float volumeLevel, musicLevel;
     private const string soundVolume = "SE volume";
     private const string musicVolume = "MU volume";
     private void Start()
     {
-        Application.targetFrameRate = 45;
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
         LoadSettings();
-        if (PlayerPrefs.HasKey("dpad"))
-        {
-            int j = PlayerPrefs.GetInt("dpad");
-            bool i = j == 0 ? true : false;
-            touchpadHandler.SwitchCurrentMovementHandler(i);
-            dpadEnabled.isOn = i;
-        }
         if (PlayerPrefs.HasKey(soundVolume))
         {
             volumeLevel = PlayerPrefs.GetFloat(soundVolume);

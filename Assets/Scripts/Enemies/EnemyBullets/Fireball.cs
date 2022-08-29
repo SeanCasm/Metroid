@@ -2,28 +2,29 @@
 using System.Collections.Generic;
 using Cinemachine.Utility;
 using UnityEngine;
-using UnityEngine.PlayerLoop;
-using Enemy.Weapons;
-public class Fireball : LookPlayerFirst
+namespace MetroidDX.Enemy
 {
-    [SerializeField]private GameObject groundFireBall;
-    [SerializeField] float groundFireBallTime;
-    new void Awake()
+    public class Fireball : LookPlayerFirst
     {
-        base.OnEnable();
-        transform.SetParent(null);
-        base.SetDirectionAndRotation();
-    }
-    new void OnTriggerEnter2D(Collider2D collision)
-    {
-        base.OnTriggerEnter2D(collision);
-        if (collision.CompareTag("Suelo"))
+        [SerializeField] private GameObject groundFireBall;
+        [SerializeField] float groundFireBallTime;
+        void Awake()
         {
-            GameObject gF=Instantiate(groundFireBall, transform.GetChild(0).transform.position, Quaternion.identity,null);
-            Destroy(gF,groundFireBallTime);
-            transform.SetParent(gF.transform);
-            gameObject.SetActive(false);
+            base.OnEnable();
+            transform.SetParent(null);
+            base.SetDirectionAndRotation();
         }
-    }
+        new void OnTriggerEnter2D(Collider2D collision)
+        {
+            base.OnTriggerEnter2D(collision);
+            if (collision.CompareTag("Suelo"))
+            {
+                GameObject gF = Instantiate(groundFireBall, transform.GetChild(0).transform.position, Quaternion.identity, null);
+                Destroy(gF, groundFireBallTime);
+                transform.SetParent(gF.transform);
+                gameObject.SetActive(false);
+            }
+        }
 
+    }
 }

@@ -1,26 +1,31 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Player.Gun;
+using MetroidDX.Player.Inventory;
 using UnityEngine;
-using Player;
-[CreateAssetMenu(fileName = "new BaseDataDebug", menuName = "ScriptableObjects/Player/BaseDataDebug")]
-public class BaseDataDebug : BaseData
+namespace MetroidDX.Data
 {
-    public override void SetInventoryData(PlayerInventory inventory)
-    {
 
-        for (int i = 0; i < 11; i++)
-        {
-            inventory.AddToItems(i, true);
-            inventory.bUtilities.SetButton(i, true);
-        }
-        inventory.transform.position = spawn;
-        inventory.SetSuit();
-    }
-    public void SetGunData(Gun gun)
+    [CreateAssetMenu(fileName = "new BaseDataDebug", menuName = "ScriptableObjects/Player/BaseDataDebug")]
+    public class BaseDataDebug : BaseData
     {
-        for (int i = 0; i < 4; i++)
+        public override void SetInventoryData(PlayerInventory inventory)
         {
-            gun.limitedAmmo[i] = new LimitedAmmo(false, i, beams.limitedAmmo[i], missileAmmo, missileAmmo, gun);
+
+            for (int i = 0; i < 11; i++)
+            {
+                inventory.AddToItems(i, true);
+                inventory.bUtilities.SetButton(i, true);
+            }
+            inventory.transform.position = spawn;
+            inventory.SetSuit();
+        }
+        public void SetGunData(HandCannon gun)
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                gun.limitedAmmo.Add(0, new LimitedAmmo(false, i, beams.limitedAmmo[i], missileAmmo, missileAmmo));
+            }
         }
     }
 }

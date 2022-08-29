@@ -1,7 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Game.Health;
 using UnityEngine;
-namespace Player.Weapon
+namespace MetroidDX.Player.Weapon
 {
     public class Plasma : Projectil
     {

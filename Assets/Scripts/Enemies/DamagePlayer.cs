@@ -1,18 +1,21 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Player;
 using UnityEngine;
-
-public class DamagePlayer : MonoBehaviour
+namespace MetroidDX.Game.Interactable
 {
-    [SerializeField] int damage;
-    public int Damage { get { return damage; } }
-    
-    private void OnTriggerEnter2D(Collider2D collision)
+    public class DamagePlayer : MonoBehaviour
     {
-        if (collision.CompareTag("Player") )
+        [SerializeField] int damage;
+        public int Damage { get { return damage; } }
+
+        private void OnTriggerEnter2D(Collider2D collision)
         {
-            PlayerKnockBack playerKnockBack = collision.GetComponent<PlayerKnockBack>();
-            playerKnockBack.HitPlayer(damage,transform.position.x);
+            if (collision.CompareTag("Player"))
+            {
+                PlayerKnockBack playerKnockBack = collision.GetComponent<PlayerKnockBack>();
+                playerKnockBack.HitPlayer(damage, transform.position.x);
+            }
         }
     }
 }

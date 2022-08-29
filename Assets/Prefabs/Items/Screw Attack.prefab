@@ -11,10 +11,10 @@ GameObject:
   - component: {fileID: 6565051888155902049}
   - component: {fileID: 279793265790493428}
   - component: {fileID: 5997606756825539968}
-  - component: {fileID: 2803219670906237257}
   - component: {fileID: 5365425343128427863}
+  - component: {fileID: -3236801701747994439}
   m_Layer: 0
-  m_Name: Screw Attack
+  m_Name: Screw attack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -75,12 +75,12 @@ SpriteRenderer:
   m_SortingLayerID: 930449575
   m_SortingLayer: 1
   m_SortingOrder: 11
-  m_Sprite: {fileID: -7256367656741960906, guid: 29cb496cd0a820e499b51ab4cf82b023, type: 3}
+  m_Sprite: {fileID: 5793497013066270607, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.15, y: 0.15}
+  m_Size: {x: 0.16, y: 0.16}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -99,12 +99,12 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: 0.08}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.15, y: 0.15}
-    newSize: {x: 0.15, y: 0.15}
+    pivot: {x: 0.5, y: 0}
+    oldSize: {x: 0.16, y: 0.16}
+    newSize: {x: 0.16, y: 0.16}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -112,25 +112,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.16, y: 0.16}
   m_EdgeRadius: 0
---- !u!95 &2803219670906237257
-Animator:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7217950416594418039}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 34ac3c966350ce1458a0bd3f124b3e77, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!114 &5365425343128427863
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146,3 +127,19 @@ MonoBehaviour:
   message: Powerfull jump roll
   iD: 5
   itemType: 0
+--- !u!114 &-3236801701747994439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7217950416594418039}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  timeAnimation: 1
+  sprites:
+  - {fileID: 5793497013066270607, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
+  - {fileID: 3051288500821414484, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}

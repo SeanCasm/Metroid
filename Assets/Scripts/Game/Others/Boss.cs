@@ -1,25 +1,30 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Data;
+using MetroidDX.Game.Interactable;
 using UnityEngine;
 
-public class Boss : MonoBehaviour
+namespace MetroidDX.Enemy
 {
-    [SerializeField] protected byte iD;
-    public List<Sensor> roomDoors= new List<Sensor>();
-    protected bool quarterReached, halfReached, lowReached;
-    public int ID { get=>iD; }
-    protected void Start()
+    public class Boss : MonoBehaviour
     {
-        quarterReached =halfReached=lowReached = false;
-    }
-    public void OnDeath()
-    {
-        GameDataContainer gameDataContainer = GameDataContainer.instance;
-        foreach (Sensor element in roomDoors)
+        [SerializeField] protected byte iD;
+        public List<Sensor> roomDoors = new List<Sensor>();
+        protected bool quarterReached, halfReached, lowReached;
+        public int ID { get => iD; }
+        protected void Start()
         {
-            element.EnableDoor();
-            gameDataContainer.AddDoor(element.ID);
+            quarterReached = halfReached = lowReached = false;
         }
-        gameDataContainer.AddBoss(iD);
+        public void OnDeath()
+        {
+            GameSessionData gameDataContainer = GameSessionData.instance;
+            foreach (Sensor element in roomDoors)
+            {
+                element.EnableDoor();
+                gameDataContainer.AddDoor(element.ID);
+            }
+            gameDataContainer.AddBoss(iD);
+        }
     }
 }

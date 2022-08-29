@@ -1,7 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Game.Health;
+using MetroidDX.Game.Scenario;
+using MetroidDX.Game.UI;
 using UnityEngine;
-namespace Player.Weapon
+namespace MetroidDX.Player.Weapon
 {
     public class Projectil : Weapon, IRejectable, IPooleable, IPlayerWeapon
     {

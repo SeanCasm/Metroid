@@ -5,76 +5,96 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
-using System.Linq;
-public class SceneHandler : MonoBehaviour
+using MetroidDX.Data;
+using MetroidDX.Game.Interactable;
+using MetroidDX.Events;
+using MetroidDX.Game.UI.Animations;
+
+namespace MetroidDX.Game
 {
-    public static SceneHandler current;
-    [SerializeField]AssetReference initialRoom;
-    [SerializeField] Vector2 spawn;
-    private PlayerController pContr{get;set;}
-    private Action OnLoadGame;
-    private GameObject scenario;
-     private void Awake() {
-        if(current==null){
-            current=this;
-            DontDestroyOnLoad(gameObject);
-        }else Destroy(this);
-    }
-     public void SetCurrentScenario(GameObject cur){
-        scenario=cur;
-    }
-    public void DestroyScenario()=>Destroy(scenario);
-    private void StartingLoad(){
-        AsyncOperation operation = SceneManager.LoadSceneAsync(1, LoadSceneMode.Single);
-        StartCoroutine(CheckUnload(operation));
-    }
-    public void LoadFromNewGame(){
-        AnimationHandle.current.StartRetry(StartingLoad);
-    }
-    public void LoadFromRetryScreen(){
-        StartingLoad();
-    }
-    public void LoadFromSaveGame(Action action)
+    public class SceneHandler : MonoBehaviour
     {
-        OnLoadGame=action;
-        if (Slots.retry) StartingLoad();
-        else AnimationHandle.current.StartRetry(StartingLoad);
-    }
-    IEnumerator CheckUnload(AsyncOperation operation)
-    {
-        pContr = FindObjectOfType<PlayerController>();
-        while (!operation.isDone)
+        public static SceneHandler current;
+        [SerializeField] AssetReference initialRoom;
+        private Action OnLoadGame;
+        private GameObject scenario;
+        private void Awake()
         {
-            yield return null;
+            if (current == null)
+            {
+                current = this;
+                DontDestroyOnLoad(gameObject);
+            }
+            else Destroy(this);
         }
-        if(SaveAndLoad.newGame)initialRoom.InstantiateAsync(Vector3.zero, Quaternion.identity, null).Completed+=OnLoadComplete;
-        else{
-            Addressables.InstantiateAsync("Assets/Prefabs/Scenarios/"+SaveAndLoad.sectorName+".prefab").Completed+=OnLoadCompleteSaveGame;
-        }
-    }
-    void OnLoadCompleteSaveGame(AsyncOperationHandle<GameObject> obj){
-        SetCurrentScenario(obj.Result);
-        AnimationHandle.current.EnableEnd(OnLoadGame);
-        Slots.retry = false;
-        AudioListener.pause=false;
-    }
-    void OnLoadComplete(AsyncOperationHandle<GameObject> obj){
-        SetCurrentScenario(obj.Result);
-        AnimationHandle.current.EnableEnd(EnableAll);
-        Slots.retry = false;
-        AudioListener.pause=false;
-    }
-    void EnableAll(){
-        pContr.SetTransformCenter(spawn);
-        List<Behaviour> behaviours = pContr.GetComponents<Behaviour>().ToList();
-        behaviours.Add(pContr.GetComponentInChildren<Gun>());
-        pContr.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
-        foreach (var e in behaviours)
+        public void SetCurrentScenario(GameObject cur)
         {
-            e.enabled = true;
+            scenario = cur;
         }
-        Pause.onGame = true;
-        TimeCounter.instance.StartCounter();
-        Time.timeScale = 1f;
+        public void DestroyScenario() => Destroy(scenario);
+        public void BackToMainMenu()
+        {
+            SceneManager.LoadSceneAsync(0, LoadSceneMode.Single);
+        }
+        private void StartingLoad()
+        {
+
+        }
+        public void LoadFromNewGame()
+        {
+            FadeAnimationCanvas.instance.StartFadeIn(() =>
+            {
+                AsyncOperation operation = SceneManager.LoadSceneAsync(1, LoadSceneMode.Single);
+                StartCoroutine(WaitForSceneNewGame(operation));
+            });
+        }
+        public void LoadFromRetryScreen()
+        {
+            StartingLoad();
+        }
+        public void LoadFromSaveGame()
+        {
+            FadeAnimationCanvas.instance.StartFadeIn(() =>
+            {
+                SaveStation.loaded = true;
+                AsyncOperation operation = SceneManager.LoadSceneAsync(1, LoadSceneMode.Single);
+                StartCoroutine(WaitForSceneLoadedGame(operation));
+            });
+        }
+        IEnumerator WaitForSceneLoadedGame(AsyncOperation operation)
+        {
+            while (!operation.isDone)
+            {
+                yield return null;
+            }
+            DataHandler.LoadAll();
+            Addressables.InstantiateAsync(
+                $"Assets/Prefabs/Scenarios/{DataHandler.sectorName}.prefab"
+            )
+            .Completed += OnLoadCompleteSaveGame;
+        }
+        IEnumerator WaitForSceneNewGame(AsyncOperation operation)
+        {
+            while (!operation.isDone)
+            {
+                yield return null;
+            }
+            initialRoom.InstantiateAsync(Vector3.zero, Quaternion.identity, null).Completed += OnNewGameCompleteLoad;
+        }
+        void OnLoadCompleteSaveGame(AsyncOperationHandle<GameObject> obj)
+        {
+            Time.timeScale = 1f;
+            DataHandler.isRestarting = false;
+            GameEvents.instance.GameStart();
+            SetCurrentScenario(obj.Result);
+        }
+        void OnNewGameCompleteLoad(AsyncOperationHandle<GameObject> obj)
+        {
+            SetCurrentScenario(obj.Result);
+            DataHandler.LoadPlayerDefaultData();
+            Time.timeScale = 1f;
+            GameEvents.instance.GameStart();
+            DataHandler.isRestarting = false;
+        }
     }
 }

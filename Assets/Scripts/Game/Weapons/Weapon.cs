@@ -1,13 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using Player.Weapon;
-namespace Player.Weapon
+using MetroidDX.Game.Weapon;
+using MetroidDX.Game.Health;
+
+namespace MetroidDX.Player.Weapon
 {
     public class Weapon : WeaponBase<float>, IPlayerWeapon
     {
         [SerializeField] protected float hotPoints;
-        [SerializeField] protected int iD,tier;
+        [SerializeField] protected int iD, tier;
         [SerializeField] protected WeaponType beamType;
         public WeaponType BeamType => beamType;
         protected bool rejected;

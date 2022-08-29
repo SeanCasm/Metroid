@@ -1,15 +1,17 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Player.Gun;
 using UnityEngine;
-
-public class Inventory
+namespace MetroidDX.Player.Inventory
 {
-    public Gun gun;
-    public bool selected { get; set; }
-    public int iD { get; set; }
-    public Inventory(bool selected, int iD)
+    public class Inventory
     {
-        this.selected = selected;
-        this.iD = iD;
+        public bool selected { get; set; }
+        public int iD { get; set; }
+        public Inventory(bool selected, int iD)
+        {
+            this.selected = selected;
+            this.iD = iD;
+        }
     }
 }

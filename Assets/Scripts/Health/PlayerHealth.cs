@@ -1,0 +1,221 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Events;
+using MetroidDX.Game.Health;
+using MetroidDX.Data;
+using MetroidDX.Events;
+using MetroidDX.GameInput;
+
+namespace MetroidDX.Player.Health
+{
+    public class PlayerHealth : Health<int>, IDamageable<int>, IFreezeable, IDataLoader
+    {
+        #region Properties
+        [SerializeField] Materials materials;
+        [SerializeField] BaseData baseData;
+        [SerializeField] float invTime;
+        [SerializeField] UnityEvent death;
+        public int healthRound { get => eTanks + 1; }
+        public int currentETanks { get; private set; }
+        public int eTanks { get; set; }
+        private PlayerController player;
+        private AudioSource audioPlayer;
+        private GameData data;
+        public AudioClip damageClip;
+        public bool invulnerable { get; set; }
+        public bool freezed { get; set; }
+        private bool freezeInvulnerablility;
+        public bool CheckCurrentHealth()
+        {
+            return (healthRound * health < healthRound * 99) ? true : false;
+        }
+        public bool unFreezing { get; set; }
+        #endregion
+        #region Unity Methods
+        private void Start()
+        {
+            anim = GetComponentInChildren<Animator>();
+            _renderer = GetComponentInChildren<SpriteRenderer>();
+            rb2d = GetComponent<Rigidbody2D>();
+            audioPlayer = GetComponent<AudioSource>();
+            player = GetComponent<PlayerController>();
+        }
+        #endregion
+        #region Public Methods
+        public void LoadDefaultData()
+        {
+            baseData.SetHealthData(this);
+        }
+        public void FreezeMe()
+        {
+            if (!freezeInvulnerablility)
+            {
+                CancelInvoke("Unfreeze");
+                StopAllCoroutines();
+                Invoke("Unfreeze", 4f);
+                _renderer.material = materials.freeze;
+                player.Freeze(true);
+                freezed = freezeInvulnerablility = true;
+                StartCoroutine(FreezeVisualFeedBack());
+            }
+        }
+        public void Unfreeze()
+        {
+            Invoke("CanBeFreeze", 2.5f);
+            _renderer.material = materials.defaultMaterial;
+            player.Freeze(false);
+            freezed = false;
+        }
+        public void LoadHealth(GameData data)
+        {
+            this.data = data;
+            eTanks = data.totalETanks;
+            currentETanks = data.currentETanks;
+            health = data.health;
+            GameEvents.instance.UpdateHealth(health, currentETanks, healthRound);
+        }
+        /// <summary>
+        /// Adds a tank to the total tanks count and refill the player health
+        /// </summary>
+        public void FillHealth()
+        {
+            eTanks += 1;
+            health = 99;
+            currentETanks = eTanks;
+            GameEvents.instance.UpdateHealth(health, currentETanks, healthRound);
+        }
+        /// <summary>
+        /// Sets damage to the player
+        /// </summary>
+        /// <param name="amount">amount of damage received</param>
+        public void AddDamage(int amount)
+        {
+            if (!invulnerable)
+            {
+                invulnerable = true;
+                SetDamage(amount);
+                StartCoroutine("InvulnerableFeedback");
+            }
+        }
+        public void ConstantDamage(int damageAmount) => SetDamage(damageAmount);
+        /// <summary>
+        /// Add health points to player health count
+        /// </summary>
+        /// <param name="amount">amount of health earned</param>
+        public void AddHealth(int amount)
+        {
+            if (health + amount >= 99 && healthRound == eTanks + 1)
+            {
+                health = 99;
+            }
+            else
+            if (health + amount <= 99)
+            {
+                health = health + amount;
+            }
+            else
+            if (health + amount > 99 && healthRound < eTanks + 1)
+            {
+                int healthNext = health + amount - 99;
+                currentETanks++;
+                health = healthNext;
+            }
+            GameEvents.instance.UpdateHealth(health, currentETanks, healthRound);
+        }
+
+        #endregion
+        #region Private Methods
+        private IEnumerator InvulnerableFeedback()
+        {
+            float time = 0;
+            while (time < invTime)
+            {
+                _renderer.color = Color.red;
+                yield return new WaitForSeconds(.1f);
+                _renderer.color = Color.white;
+                yield return new WaitForSeconds(.1f);
+                time += .2f;
+            }
+            invulnerable = false;
+            _renderer.color = Color.white;
+        }
+        private void CanBeFreeze() => freezeInvulnerablility = false;
+        public IEnumerator FreezeVisualFeedBack()
+        {
+            _renderer.color = _renderer.color.Default();
+            yield return new WaitForSeconds(2f);
+            while (freezed)
+            {
+                for (float i = 1; i >= 0.5f; i -= .5f)
+                {
+                    Color color = _renderer.color;
+                    _renderer.color = color.SetColorRGB(i);
+                    yield return new WaitForSeconds(0.05f);
+                }
+                for (float i = 0.5f; i <= 1; i += .5f)
+                {
+                    Color color = _renderer.color;
+                    _renderer.color = color.SetColorRGB(i);
+                    yield return new WaitForSeconds(0.05f);
+                }
+            }
+        }
+        public void SetConstantDamage(int amount) => Damage(amount);
+        private void SetDamage(int amount)
+        {
+            Damage(amount);
+            audioPlayer.loop = false;
+            audioPlayer.clip = damageClip;
+            audioPlayer.Play();
+        }
+        private void Damage(int amount)
+        {
+            if (health >= amount)
+            {
+                health -= amount;
+            }
+            else
+            if (health < amount)
+            {
+                if (healthRound == 0)
+                {
+                    health = 0;
+                    death.Invoke();
+                    OnDeath();
+                    return;
+                }
+                int healthPrev = amount - health;
+                currentETanks--;
+                health = 99 - healthPrev;
+            }
+            GameEvents.instance.UpdateHealth(health, currentETanks, healthRound);
+
+        }
+        private void OnDeath()
+        {
+            GameEvents.instance.PlayerDeathStart();
+            PlayerControllerInput.instance.Disable();
+            GameMenuInput.instance.Disable();
+            PauseInput.instance.Disable();
+            HandCannonInput.instance.Disable();
+            CancelInvoke();
+
+            StopAllCoroutines();
+            Time.timeScale = 0f;
+            AudioListener.pause = true;
+            gameObject.SetActive(false);
+        }
+        public void SetFullCapacity()
+        {
+            this.health = 99;
+            currentETanks = eTanks;
+            GameEvents.instance.UpdateHealth(health, currentETanks, healthRound);
+        }
+
+        public void SetDide(float side)
+        {
+        }
+        #endregion
+    }
+}

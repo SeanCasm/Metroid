@@ -2,29 +2,31 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using UnityEngine;
-using Enemy;
-public class LyIA : EnemyBase
+namespace MetroidDX.Enemy.IA
 {
-    [SerializeField]Vector2 direction;
-    private float currentSpeed;
-    Vector2 lastVelocity;
-    new void Awake()
+    public class LyIA : EnemyBase
     {
-        base.Awake();
-        currentSpeed = speed;
-    }
-    void FixedUpdate()
-    {
-        lastVelocity=rigid.velocity;
-        rigid.velocity=direction.normalized*currentSpeed;
-    }
-     void OnCollisionEnter2D(Collision2D col)
-    {
-        if (col.gameObject.tag == "Suelo")
+        [SerializeField] Vector2 direction;
+        private float currentSpeed;
+        Vector2 lastVelocity;
+        new void Awake()
         {
-            var speed=lastVelocity.magnitude;
-            direction = Vector2.Reflect(lastVelocity.normalized, col.contacts[0].normal);
-            rigid.SetVelocity(direction*Mathf.Max(currentSpeed,0f));
+            base.Awake();
+            currentSpeed = speed;
+        }
+        void FixedUpdate()
+        {
+            lastVelocity = rigid.velocity;
+            rigid.velocity = direction.normalized * currentSpeed;
+        }
+        void OnCollisionEnter2D(Collision2D col)
+        {
+            if (col.gameObject.tag == "Suelo")
+            {
+                var speed = lastVelocity.magnitude;
+                direction = Vector2.Reflect(lastVelocity.normalized, col.contacts[0].normal);
+                rigid.SetVelocity(direction * Mathf.Max(currentSpeed, 0f));
+            }
         }
     }
 }

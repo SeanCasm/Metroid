@@ -1,57 +1,67 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.SceneManagement;
-
-[System.Serializable]
-public class GameData
+using MetroidDX.Game.Map;
+using MetroidDX.Player.Gun;
+using MetroidDX.Player.Health;
+using MetroidDX.Player.Inventory;
+using System.Linq;
+namespace MetroidDX.Data
 {
-    public int tanks;
-    public float[] position = new float[2];
-    public string actualSector;
-    public List<int> reserve = new List<int>();
-    public Dictionary<int, int> ammoMunition = new Dictionary<int, int>();//id and max munition
-    public List<(int id, bool selected)> items = new List<(int id, bool selected)>();
-    public List<int> bossesDefeated = new List<int>();
-    public Dictionary<float, float> tilesRegistered = new Dictionary<float, float>();
-    public List<int> mappers = new List<int>();
-    public List<(string name, int xpos, int ypos)> tileInfo { get; set; } = new List<(string name, int xpos, int ypos)>();
-    public List<(string name, int xpos, int ypos)> tileInfoUnexplroed { get; set; } = new List<(string name, int xpos, int ypos)>();
-    public List<int> doorsUnlocked= new List<int>();
-    public float time;
-    public bool[] miniMapItem = new bool[40];
-    public GameData(PlayerInventory inventory, PlayerHealth energy, MapSaveSystem map, float[] pos, string sectorName,Gun gun)
+    [System.Serializable]
+    public class GameData
     {
-        GameDataContainer gameDataContainer = GameDataContainer.instance;
+        public int totalETanks, currentETanks, health;
+        public float[] position = new float[2];
+        public string actualSector;
+        public List<int> reserve = new List<int>();
+        public Dictionary<int, (int, int)> ammoMunition = new Dictionary<int, (int, int)>();//id and (max,actual) munition
+        public List<(int id, bool selected)> items = new List<(int id, bool selected)>();
+        public List<int> bossesDefeated = new List<int>();
+        public List<int> mappers = new List<int>();
+        public List<(string name, int xpos, int ypos)> tileInfo { get; set; } = new List<(string name, int xpos, int ypos)>();
+        public List<(string name, int xpos, int ypos)> tileInfoUnexplroed { get; set; } = new List<(string name, int xpos, int ypos)>();
+        public List<int> doorsUnlocked = new List<int>();
+        public string timeString;
+        public float time;
+        public bool[] miniMapItem = new bool[40];
+        public GameData(PlayerInventory inventory, PlayerHealth energy, GameMapData map, float[] pos, string sectorName, HandCannon gun)
+        {
+            GameSessionData gameDataContainer = GameSessionData.instance;
             actualSector = sectorName;
-            var limitedAmmo = gun.limitedAmmo;
-            for (int i = 0; i < limitedAmmo.Length; i++)
-            {
-                if (limitedAmmo[i]!=null)
-                {
-                    if(limitedAmmo[i].maxAmmo > 0)ammoMunition.Add(limitedAmmo[i].iD, limitedAmmo[i].maxAmmo);
-                }
-            }
-            tileInfo =  new List<(string name, int xpos, int ypos)>(map.tileInfo);
-            tileInfoUnexplroed= new List<(string name, int xpos, int ypos)>(map.tileInfoUnexplored);
+
+            ammoMunition = gun.limitedAmmo.ToDictionary(
+                p => p.Key,
+                p => (p.Value.maxAmmo, p.Value.actualAmmo)
+            );
+
+            tileInfo = new List<(string name, int xpos, int ypos)>(map.tileInfo);
+            tileInfoUnexplroed = new List<(string name, int xpos, int ypos)>(map.tileInfoUnexplored);
+            timeString = TimeCounter.instance.TimeArrayIntToString();
             time = TimeCounter.instance.time;
-            reserve = new List<int>(inventory.reserve);
+
+            reserve = new List<int>(inventory.reserveIdentifiers);
             SelectItemsData(inventory);
-            bossesDefeated = new List<int>(gameDataContainer.bossesDefeated);
-            tanks = energy.ETanks;
+            totalETanks = energy.eTanks;
+            currentETanks = energy.currentETanks;
+            health = energy.MyHealth;
+
+            bossesDefeated = new List<int>(gameDataContainer.bosess);
+            doorsUnlocked = new List<int>(gameDataContainer.doors);
+
             position[0] = pos[0];
             position[1] = pos[1];
+
             mappers = new List<int>(gameDataContainer.mapTerminals);
             miniMapItem = map.miniMapItem;
-            doorsUnlocked = new List<int>(gameDataContainer.doorsUnlocked);
-    }
-    void SelectItemsData(PlayerInventory inventory)
-    {
-        var items = inventory.playerItems;
-        foreach (var element in items)
+        }
+        void SelectItemsData(PlayerInventory inventory)
         {
-            this.items.Add((element.Key, element.Value));
+            var items = inventory.playerItems;
+            foreach (var element in items)
+            {
+                this.items.Add((element.Key, element.Value));
+            }
         }
     }
 }

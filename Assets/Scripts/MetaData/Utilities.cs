@@ -104,11 +104,11 @@ public static class Utilities
     /// </summary>
     /// <param name="behaviours">the array of behaviours to set.</param>
     /// <param name="value">true: enable behaviour,false: disable behaviour</param>
-    public static void SetBehaviours(Behaviour[] behaviours,bool value)
+    public static void SetBehaviours(Behaviour[] behaviours, bool value)
     {
-        foreach(Behaviour element in behaviours)
+        foreach (Behaviour element in behaviours)
         {
-            if(!(element is Collider2D))element.enabled = value;
+            if (!(element is Collider2D)) element.enabled = value;
         }
     }
     /// <summary>
@@ -117,8 +117,9 @@ public static class Utilities
     /// <param name="list"></param>
     /// <typeparam name="T"></typeparam>
     /// <returns></returns>
-    public static T GetRandom<T>(this List<T> list){
-        int i= UnityEngine.Random.Range(0,list.Count);
+    public static T GetRandom<T>(this List<T> list)
+    {
+        int i = UnityEngine.Random.Range(0, list.Count);
         return list[i];
     }
 }

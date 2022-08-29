@@ -1,16 +1,18 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using System;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.Events;
+using MetroidDX.Player.Health;
+using MetroidDX.GameInput;
+using MetroidDX.Enemy;
+using MetroidDX.Game.Scenario;
 
-namespace Player.PowerUps
+namespace MetroidDX.Player.PowerUps
 {
     public class Shinespark : MonoBehaviour
     {
-        [SerializeField] InputManager inputManager;
         [SerializeField] float shinesParkVel;
         [SerializeField] Transform coll;
         [SerializeField] Rigidbody2D rb;
@@ -20,7 +22,7 @@ namespace Player.PowerUps
         [SerializeField] PlayerHealth health;
         [SerializeField] PlayerFXHandler playerFX;
         [SerializeField] Behaviour[] behaviours;
-        [SerializeField] UnityEvent OnFulled,OnNone,OnCollided;
+        [SerializeField] UnityEvent OnFulled, OnNone, OnCollided;
         private GameObject pgClone1, pgClone2;
         private PlayerController playerController;
         private ShinesparkState _shinesparkState = ShinesparkState.None;
@@ -34,7 +36,7 @@ namespace Player.PowerUps
                 {
                     case ShinesparkState.Full:
                         OnFulled?.Invoke();
-                        foreach(var e in behaviours)e.enabled=true;
+                        foreach (var e in behaviours) e.enabled = true;
                         break;
                     case ShinesparkState.None:
                         OnNone?.Invoke();
@@ -44,8 +46,9 @@ namespace Player.PowerUps
             }
         }
         private Vector2 hyperJumpDir;
-        private void Start() {
-            playerController=GetComponentInParent<PlayerController>();
+        private void Start()
+        {
+            playerController = GetComponentInParent<PlayerController>();
         }
         private void OnTriggerEnter2D(Collider2D col)
         {
@@ -71,7 +74,7 @@ namespace Player.PowerUps
         {
             DisableGhost();
             playerController.ResetState();
-            inputManager.EnablePlayerInput();
+            PlayerControllerInput.instance.Enable();
             OnCollided.Invoke();
         }
         private void DisableGhost()
@@ -90,13 +93,15 @@ namespace Player.PowerUps
         }
         private void OnCompleted(AsyncOperationHandle<GameObject> obj)
         {
-            if (pgClone1 == null){
+            if (pgClone1 == null)
+            {
                 pgClone1 = obj.Result;
-                pgClone1.GetComponent<Screw>().pContr=GetComponentInParent<PlayerController>();
-            } 
-            else{
+                pgClone1.GetComponent<Screw>().pContr = GetComponentInParent<PlayerController>();
+            }
+            else
+            {
                 pgClone2 = obj.Result;
-                pgClone1.GetComponent<Screw>().pContr=GetComponentInParent<PlayerController>();
+                pgClone1.GetComponent<Screw>().pContr = GetComponentInParent<PlayerController>();
             }
 
         }
@@ -107,7 +112,7 @@ namespace Player.PowerUps
         }
         public void SetJumpAngleUp(bool leftLook)
         {
-            if (leftLook) hyperJumpDir = Vector2.left+Vector2.up;
+            if (leftLook) hyperJumpDir = Vector2.left + Vector2.up;
             else hyperJumpDir = Vector2.one;
             ShinesparkState = ShinesparkState.Full;
         }
@@ -132,19 +137,21 @@ namespace Player.PowerUps
             {
                 //Debug.DrawRay(transform.position,perp*10,Color.red);
                 //Debug.DrawRay(transform.position,-perp*10,Color.red);
-                pgClone1.transform.Translate(perp * Time.deltaTime*3,Space.World);
+                pgClone1.transform.Translate(perp * Time.deltaTime * 3, Space.World);
                 pgClone2.transform.Translate(-perp * Time.deltaTime * 3, Space.World);
                 yield return null;
             }
-            this.enabled=false;
+            this.enabled = false;
         }
-        void FixedUpdate(){
+        void FixedUpdate()
+        {
             rb.velocity = hyperJumpDir * shinesParkVel * Time.deltaTime;
             transform.position = coll.position;
         }
-        private void OnEnable(){
+        private void OnEnable()
+        {
             OnFulled?.Invoke();
-            inputManager.DisablePlayerInput();
+            PlayerControllerInput.instance.Enable();
         }
         private void OnDisable() => OnNone?.Invoke();
     }

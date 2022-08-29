@@ -1,13 +1,16 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Enemy.IA;
+using MetroidDX.Game.Health;
 using UnityEngine;
 
-namespace EnemyBoss.Serris{
-    public class BodyPart : MonoBehaviour, IDamageable<float>, IInvulnerable,IFreezeUndamageable,IFreezeable
+namespace MetroiDX.Enemy.Serris
 {
+    public class BodyPart : MonoBehaviour, IDamageable<float>, IInvulnerable, IFreezeUndamageable, IFreezeable
+    {
         [SerializeField] float bodyHealth;
-        [SerializeField] bool invMissiles, invSuperMissiles, invBeams, invBombs, invSuperBombs, invFreeze, invPlasma,invSpazer;
-        [SerializeField]Materials materials;
+        [SerializeField] bool invMissiles, invSuperMissiles, invBeams, invBombs, invSuperBombs, invFreeze, invPlasma, invSpazer;
+        [SerializeField] Materials materials;
         [SerializeField] HealthConfig healthConfig;
 
         [System.Serializable]
@@ -17,8 +20,8 @@ namespace EnemyBoss.Serris{
             public Color halfHealth;
             public Color lowHealth;
         }
-        [SerializeField]SerrisIA serrisIA;
-        private float totalHealth,currentHealth;
+        [SerializeField] SerrisIA serrisIA;
+        private float totalHealth, currentHealth;
         public bool InvMissiles => invMissiles;
         public bool InvSuperMissiles => invSuperMissiles;
         public bool InvBeams => invBeams;
@@ -34,51 +37,63 @@ namespace EnemyBoss.Serris{
         private bool quarterReached, halfReached, lowReached;
         private SpriteRenderer spriteRenderer;
         private Color currentColor;
-        private void OnEnable() {
-            serrisIA.OnRage+=Unfreeze;
-            serrisIA.OnRage+=DefaultColor;
-            serrisIA.OutRage+=SetSpriteColor;
+        private void OnEnable()
+        {
+            serrisIA.OnRage += Unfreeze;
+            serrisIA.OnRage += DefaultColor;
+            serrisIA.OutRage += SetSpriteColor;
         }
-        private void OnDisable() {
+        private void OnDisable()
+        {
             serrisIA.OnRage -= Unfreeze;
-            serrisIA.OnRage-=DefaultColor;
+            serrisIA.OnRage -= DefaultColor;
             serrisIA.OutRage -= SetSpriteColor;
         }
-        private void Awake() {
-            spriteRenderer=GetComponent<SpriteRenderer>();
-             
-            totalHealth=bodyHealth*11;
+        private void Awake()
+        {
+            spriteRenderer = GetComponent<SpriteRenderer>();
+
+            totalHealth = bodyHealth * 11;
             currentHealth = totalHealth;
-            currentColor=spriteRenderer.color;
+            currentColor = spriteRenderer.color;
         }
-        private void SetSpriteColor(){
-            spriteRenderer.color=currentColor;
+        private void SetSpriteColor()
+        {
+            spriteRenderer.color = currentColor;
         }
         public void AddDamage(float damage)
         {
-            if(bodyHealth>0 && !serrisIA.invulnerable){
+            if (bodyHealth > 0 && !serrisIA.invulnerable)
+            {
                 bodyHealth -= damage;
-                currentHealth-=damage;
+                currentHealth -= damage;
                 serrisIA.DamageCount++;
-                if(currentHealth<totalHealth*3/4 && !quarterReached){
-                    currentColor=spriteRenderer.color=healthConfig.quarterHealth;
-                    quarterReached=true;
-                }else if(currentHealth < totalHealth /2 && !halfReached){
-                    currentColor=spriteRenderer.color=healthConfig.halfHealth;
-                    halfReached=true;
-                }else if(currentHealth < totalHealth *1/4 && !lowReached){
-                    currentColor=spriteRenderer.color = healthConfig.lowHealth;
-                    lowReached=true;
+                if (currentHealth < totalHealth * 3 / 4 && !quarterReached)
+                {
+                    currentColor = spriteRenderer.color = healthConfig.quarterHealth;
+                    quarterReached = true;
+                }
+                else if (currentHealth < totalHealth / 2 && !halfReached)
+                {
+                    currentColor = spriteRenderer.color = healthConfig.halfHealth;
+                    halfReached = true;
+                }
+                else if (currentHealth < totalHealth * 1 / 4 && !lowReached)
+                {
+                    currentColor = spriteRenderer.color = healthConfig.lowHealth;
+                    lowReached = true;
                 }
             }
-            if(currentHealth<=0){
+            if (currentHealth <= 0)
+            {
                 serrisIA.OnDeath();
             }
         }
         public void FreezeMe()
         {
-            if(!serrisIA.invulnerable && bodyHealth>0){
-                invMissiles=invSuperMissiles=invBeams=invBombs=invSuperBombs=invPlasma=false;
+            if (!serrisIA.invulnerable && bodyHealth > 0)
+            {
+                invMissiles = invSuperMissiles = invBeams = invBombs = invSuperBombs = invPlasma = false;
                 CancelInvoke("Unfreeze");
                 StopAllCoroutines();
                 freezed = true;
@@ -87,16 +102,17 @@ namespace EnemyBoss.Serris{
                 StartCoroutine(FreezeVisualFeedBack());
             }
         }
-         
+
         public void Unfreeze()
         {
             spriteRenderer.material = materials.defaultMaterial;
             freezed = false;
             invMissiles = invSuperMissiles = invBeams = invBombs = invSuperBombs = invPlasma = true;
         }
-        private void DefaultColor(){
+        private void DefaultColor()
+        {
             StopAllCoroutines();
-            spriteRenderer.color=spriteRenderer.color.Default();
+            spriteRenderer.color = spriteRenderer.color.Default();
         }
         public IEnumerator FreezeVisualFeedBack()
         {
@@ -126,4 +142,3 @@ namespace EnemyBoss.Serris{
     }
 
 }
- 

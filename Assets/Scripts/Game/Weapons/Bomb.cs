@@ -1,8 +1,11 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using Player.Weapon;
-namespace Player.Weapon
+using MetroidDX.Player.Weapon;
+using MetroidDX.Game.Health;
+using MetroidDX.Game.UI;
+
+namespace MetroidDX.Player.Weapon
 {
     public class Bomb : Weapon,IPooleable
     {

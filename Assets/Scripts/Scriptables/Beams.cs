@@ -1,6 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using Player.Weapon;
+using MetroidDX.Player.Weapon;
 using UnityEngine;
 [CreateAssetMenu(fileName ="new Beams",menuName ="ScriptableObjects/Beams")]
 public class Beams : ScriptableObject

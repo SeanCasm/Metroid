@@ -1,21 +1,31 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Events;
 using UnityEngine;
 using UnityEngine.Tilemaps;
-public class MiniMap : MonoBehaviour
+namespace MetroidDX.Game.Scenario
 {
-    public bool itemArea, bossArea;
-    public Tile mapTile,unexploredTile;
-    public Vector3Int cellPos{get;set;}
-    void OnTriggerEnter2D(Collider2D col)
+    public class MiniMap : MonoBehaviour
     {
-        if (col.CompareTag("Player"))
+        public bool itemArea, bossArea;
+        public Tile mapTile;
+        public Tile unexploredTile { get; set; }
+        public Vector3Int cellPos { get; set; }
+        private void Start()
         {
-            col.GetComponent<GameComponents>().UpdateTile_MapSaveSystem(this);
+            int firstCharInt = int.Parse(mapTile.sprite.name[0].ToString());
+            string tilePath = mapTile.sprite.name.Split('_')[1];
+            unexploredTile = Resources.Load<Tile>($"{firstCharInt + 2}/{tilePath}");
+        }
+        void OnTriggerEnter2D(Collider2D col)
+        {
+            if (col.CompareTag("Player"))
+                GameEvents.instance.MapUpdate(this);
+        }
+        public void SetTile()
+        {
+            cellPos = References.instance.map.WorldToCell(transform.position);
+            GameEvents.instance.MapUpdate(this);
         }
     }
-    public void SetTile(){
-        cellPos = References.instance.map.WorldToCell(transform.position);
-        GameEvents.instance.UnexploredMap.Invoke(this);
-    } 
 }

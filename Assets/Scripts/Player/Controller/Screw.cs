@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Enemy;
 using UnityEngine;
-namespace Player.PowerUps{
+namespace MetroidDX.Player.PowerUps
+{
     public class Screw : MonoBehaviour
     {
         public PlayerController pContr;
@@ -18,4 +20,4 @@ namespace Player.PowerUps{
         }
     }
 }
- 
+

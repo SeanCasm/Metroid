@@ -1,20 +1,27 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-public class BombBlock : CrumbleBlock
+namespace MetroidDX.Game.Scenario
 {
-    #region Unity methods
-    new void Awake()
+    public class BombBlock : CrumbleBlock
     {
-        base.Awake();
-    }
-    private void OnTriggerEnter2D(Collider2D other) {
-        if(other.CompareTag(mainTag)){
-            print(other.tag);
-            anim.SetTrigger("Destroy");
-        }else{
-            CheckCollisionTag(other.tag);
+        #region Unity methods
+        new void Awake()
+        {
+            base.Awake();
         }
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (other.CompareTag(mainTag))
+            {
+                print(other.tag);
+                anim.SetTrigger("Destroy");
+            }
+            else
+            {
+                CheckCollisionTag(other.tag);
+            }
+        }
+        #endregion
     }
-    #endregion
 }

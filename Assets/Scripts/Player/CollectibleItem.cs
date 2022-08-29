@@ -1,5 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Player.Gun;
+using MetroidDX.Player.Health;
 using UnityEngine;
 public class CollectibleItem : MonoBehaviour
 {
@@ -14,7 +16,7 @@ public class CollectibleItem : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            Gun gun = collision.GetComponentInParent<Gun>();
+            HandCannon gun = collision.GetComponentInParent<HandCannon>();
             PlayerHealth pHealth = collision.GetComponentInParent<PlayerHealth>();
 
             switch (collectibleType)

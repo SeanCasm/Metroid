@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using Cinemachine;
 using UnityEngine.UI;
+using MetroidDX.Events;
+
 public class CurrentCamera : MonoBehaviour
 {
     public static CurrentCamera current;
@@ -11,17 +13,26 @@ public class CurrentCamera : MonoBehaviour
     float aux;
     CinemachineFramingTransposer framingTransposer;
     private Collider2D scenarioConfiner, hideConfiner;
+    private void OnEnable()
+    {
+        GameEvents.instance.onPlayerDeathStart += PlayerDeathCamera;
+    }
+    private void OnDisable()
+    {
+        GameEvents.instance.onPlayerDeathStart -= PlayerDeathCamera;
+    }
     private void Awake()
     {
         current = this;
     }
-    private void Start()
+    private void PlayerDeathCamera()
     {
-        Screen.SetResolution(1280, 720, true);
+        // CamScenarioConfiner(null);
+        virtualCam.Follow = null;
     }
     public void SetPosition2CenterOfPlayer()
     {
-        var componentBase = virtualCam.GetCinemachineComponent(CinemachineCore.Stage.Body);
+        CinemachineComponentBase componentBase = virtualCam.GetCinemachineComponent(CinemachineCore.Stage.Body);
         if (componentBase is CinemachineFramingTransposer)
         {
             framingTransposer = componentBase as CinemachineFramingTransposer;

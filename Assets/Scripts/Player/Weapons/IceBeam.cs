@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using Player.Weapon;
+using MetroidDX.Player.Weapon;
+using MetroidDX.Game.Health;
+
 public class IceBeam : Beam, IBossFreezeable
 {
     [SerializeField] AudioClip freezeClip;

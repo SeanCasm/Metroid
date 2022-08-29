@@ -1,9 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-namespace Player
+namespace MetroidDX.Player
 {
     public class GroundChecker : MonoBehaviour
     {
@@ -43,7 +42,7 @@ namespace Player
             {
                 Debug.DrawRay(capsule.bounds.max, Vector2.up*overHeadCheck);
                 return Physics2D.Raycast(capsule.bounds.max, Vector2.up, overHeadCheck, groundLayer)
-                      && playerController.GroundState != GroundState.Stand;
+                      && PlayerController.GroundState != GroundState.Stand;
             }
             set
             {
@@ -51,9 +50,11 @@ namespace Player
             }
         }
         public bool isGrounded { get; set; }
+        public PlayerController PlayerController { get => playerController; set => playerController = value; }
+
         private void Start()
         {
-            rigid = playerController.rb;
+            rigid = PlayerController.rb;
             curGroundDis = groundDistance;
         }
         internal void FixedUpdateOnGround(float xInput, float xVelocity)
@@ -172,18 +173,18 @@ namespace Player
         }
         private void OnGround(RaycastHit2D raycastHit2D)
         {
-            if (!isLanding) playerController.FirstOnGround(raycastHit2D.point.y);
+            if (!isLanding) PlayerController.FirstOnGround(raycastHit2D.point.y);
 
-            if (onSlope && playerController.xInput == 0 && !rbStatic)
+            if (onSlope && PlayerController.xInput == 0 && !rbStatic)
             {
                 transform.position = new Vector3(transform.position.x, raycastHit2D.point.y, 0);
                 rigid.gravityScale = 0;
                 rbStatic = true;
             }
-            else if (!onSlope || playerController.xInput != 0)
+            else if (!onSlope || PlayerController.xInput != 0)
             {
                 rbStatic = false;
-                rigid.gravityScale = 1 * playerController.slow;
+                rigid.gravityScale = 1 * PlayerController.slow;
             }
             curGroundDis = groundDistance;
             firstAir = false;
@@ -194,7 +195,7 @@ namespace Player
             if (!firstAir)
             {
                 if (onSpin) transform.position = new Vector3(transform.position.x, transform.position.y + spriteCenter, 0);
-                edgeCollider.enabled = false; playerController.rb.gravityScale = 1 * slow; firstAir = true;
+                edgeCollider.enabled = false; PlayerController.rb.gravityScale = 1 * slow; firstAir = true;
                 OnAir(); ShootOnWalk = false;
             }
         }

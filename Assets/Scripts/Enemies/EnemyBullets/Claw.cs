@@ -1,15 +1,18 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using Enemy.Weapons;
-public class Claw : LookPlayerFirst,IDrop
+
+namespace MetroidDX.Enemy
 {
-    new void OnTriggerEnter2D(Collider2D collision)
+    public class Claw : LookPlayerFirst, IDrop
     {
-        if (collision.GetComponent<IPlayerWeapon>() != null)
+        new void OnTriggerEnter2D(Collider2D collision)
         {
-            base.DoDrop();
+            if (collision.GetComponent<IPlayerWeapon>() != null)
+            {
+                base.DoDrop();
+            }
+            base.OnTriggerEnter2D(collision);
         }
-        base.OnTriggerEnter2D(collision);
     }
 }

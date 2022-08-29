@@ -1,7 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Game.Enemy.Utils;
+using MetroidDX.Game.Weapon;
+using MetroidDX.Player;
 using UnityEngine;
-namespace Enemy.Weapons
+namespace MetroidDX.Enemy
 {
     public class Weapon : WeaponBase<int>, IPooleable
     {
@@ -20,7 +23,7 @@ namespace Enemy.Weapons
         protected new void OnEnable()
         {
             base.OnEnable();
-            playerPosition = PlayerController.current.TransformCenter();
+            playerPosition = References.instance.playerController.TransformCenter();
             Invoke("BackToShootPoint", livingTime);
         }
         protected void Start()
@@ -69,8 +72,8 @@ namespace Enemy.Weapons
         }
         protected void OnTriggerEnter2D(Collider2D collision)
         {
-            Player.Weapon.Projectil p=null;
-            if (canDestroyBeams && (p=collision.GetComponent<Player.Weapon.Projectil>())!=null)
+            Player.Weapon.Projectil p = null;
+            if (canDestroyBeams && (p = collision.GetComponent<Player.Weapon.Projectil>()) != null)
             {
                 p.FloorCollision();
                 return;

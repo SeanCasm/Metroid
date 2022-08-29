@@ -1,16 +1,19 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Enemy.IA;
 using UnityEngine;
-
-public class FishSwimLimit : MonoBehaviour
+namespace MetroidDX.Game
 {
-    private void OnTriggerEnter2D(Collider2D collision)
+    public class FishSwimLimit : MonoBehaviour
     {
-        if (collision.CompareTag("Enemy"))
+        private void OnTriggerEnter2D(Collider2D collision)
         {
-            FishIA fish;
-            collision.TryGetComponent<FishIA>(out fish);
-            fish?.BackToSpawn(); 
+            if (collision.CompareTag("Enemy"))
+            {
+                FishIA fish;
+                collision.TryGetComponent<FishIA>(out fish);
+                fish?.BackToSpawn();
+            }
         }
     }
 }

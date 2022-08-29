@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-namespace Enemy.Weapons{
+namespace MetroidDX.Enemy{
     public class ShooterLook : Weapon
     {
         new void Start()
