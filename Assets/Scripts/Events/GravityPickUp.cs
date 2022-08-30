@@ -19,7 +19,7 @@ namespace MetroidDX.Events
         private void OnTransformParentChanged()
         {
             spriteRenderer.enabled = true;
-            playerController = References.instance.playerController;
+            playerController = PlayerScriptsRefs.current.playerController;
             playerController.ResetState();
             playerController.SetAnimation(14, true);
             playerController.SetTransformCenter(transform.position);

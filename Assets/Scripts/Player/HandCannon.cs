@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using MetroidDX.Player.Weapon;
 using System;
-using System.Linq;
 using UnityEngine.InputSystem;
 using MetroidDX.Data;
 using MetroidDX.Player.Inventory;
@@ -19,7 +18,7 @@ namespace MetroidDX.Player.Gun
         [SerializeField] Transform firePoint;
         [SerializeField] Beams beams;
         [SerializeField] Pool pool;
-        [SerializeField] PlayerController pCont;
+        [SerializeField] GroundChecker groundChecker;
         [SerializeField] SpriteRenderer gunSprite;
         [SerializeField] GameObject charge;
         public bool canShootBeams { get; set; } = true;
@@ -27,9 +26,13 @@ namespace MetroidDX.Player.Gun
         private int[] beamsID { get; } = { 1, 2, 10 };
         private LimitedAmmo ammo;
         private int countableID;
+        private PlayerStatusBehaviour pStatus;
+        private PlayerController pCont;
+        private JumpController jumpController;
         private PlayerInventory inventory;
         public GameObject beamToShoot { get; set; }
         public FireType fireType { get; set; }
+        public bool isNormalFire => fireType == FireType.Normal;
         public Action Fire { get; set; }
         private byte[] gunSelectedID = { 0, 1, 3 };
         public bool canInstantiate { get; set; } = true;
@@ -41,7 +44,9 @@ namespace MetroidDX.Player.Gun
         void Awake()
         {
             inventory = GetComponent<PlayerInventory>();
-
+            pStatus = ControllerConnector.current.playerStatusBehaviour;
+            jumpController = ControllerConnector.current.jumpController;
+            pCont = ControllerConnector.current.playerController;
             SetBeam();
         }
         private void OnEnable()
@@ -84,7 +89,7 @@ namespace MetroidDX.Player.Gun
                 }
 
                 gunSprite.enabled = false;
-                if (pCont.GroundState != GroundState.Balled)
+                if (!pStatus.isMorphball)
                 {
                     OnStand = BombSelectionOnStand;
                     OnStand.Invoke();
@@ -103,7 +108,7 @@ namespace MetroidDX.Player.Gun
         public void OnShinesparkCollision() => canInstantiate = true;
         public void OnResetingShinespark()
         {
-            if (pCont.status != Status.Damaged)
+            if (!pStatus.isDamaged)
                 canInstantiate = true;
         }
         public void Charge(bool value) => charge.SetActive(value);
@@ -136,14 +141,14 @@ namespace MetroidDX.Player.Gun
         {
             if (canInstantiate)
             {
-                if (!pCont.GroundChecker.isGrounded && pCont.GroundState == GroundState.Stand)
-                    pCont.ShootOnAir();
+                if (jumpController.IsJumping && pStatus.isStand)
+                    jumpController.ShootOnAir();
 
-                if (pCont.GroundState != GroundState.Balled) Fire();
+                if (!pStatus.isMorphball) Fire();
                 else SetBomb();
 
-                if (pCont.xInput != 0 && pCont.GroundChecker.isGrounded && !pCont.OnSpin && pCont.aimState == AngleAim.None)
-                    pCont.GroundChecker.ShootOnWalk = true;
+                if (pCont.xInput != 0 && !jumpController.IsJumping && !jumpController.OnSpin && pCont.aimState == AngleAim.None)
+                    groundChecker.ShootOnWalk = true;
             }
         }
         private void FirePerformed(InputAction.CallbackContext context)
@@ -209,7 +214,7 @@ namespace MetroidDX.Player.Gun
             LimitedAmmo lAmmo = limitedAmmo[id];
             lAmmo.Select(!lAmmo.selected);
             gunSprite.enabled = !lAmmo.selected;
-            
+
             canShootBeams = lAmmo.selected;
             if (lAmmo.selected)
             {
@@ -312,4 +317,8 @@ namespace MetroidDX.Player.Gun
 public enum FireType
 {
     Normal, Charging, Charged
+}
+public enum AngleAim
+{
+    Up, Down, Both, None
 }

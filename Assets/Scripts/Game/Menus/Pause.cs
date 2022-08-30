@@ -5,6 +5,7 @@ using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using static Metroid;
 using MetroidDX.GameInput;
+using MetroidDX.Game.UI.Animations;
 
 namespace MetroidDX.Game.UI
 {
@@ -50,7 +51,10 @@ namespace MetroidDX.Game.UI
             HandCannonInput.instance.Disable();
             GameMenuInput.instance.Disable();
             PauseInput.instance.Disable();
-            SceneHandler.current.BackToMainMenu();
+            FadeAnimationCanvas.instance.StartFadeIn(() =>
+            {
+                SceneHandler.current.BackToMainMenu();
+            });
         }
         /// <summary>
         /// Also called in button onclick

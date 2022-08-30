@@ -5,26 +5,29 @@ using UnityEngine.SceneManagement;
 public class SettingsMenu : MonoBehaviour
 {
     public static SettingsMenu instance;
-    [SerializeField] GameObject slotsMenu;
     private Pause pauseRef;
     private void Awake()
     {
         if (instance == null)
         {
             instance = this;
-            DontDestroyOnLoad(this);
+            DontDestroyOnLoad(gameObject);
         }
         else
         {
-            Destroy(this);
+            Destroy(gameObject);
         }
+    }
+    public void Enable()
+    {
+        gameObject.GetChild(0).SetActive(true);
     }
     public void Back()
     {
         if (SceneManager.GetActiveScene().buildIndex == 0)
         {
             gameObject.GetChild(0).SetActive(false);
-            slotsMenu.SetActive(true);
+            MainMenu.current.Enable();
         }
         else
         {

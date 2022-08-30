@@ -12,12 +12,7 @@ using MetroidDX.Game.UI;
 public class References : MonoBehaviour
 {
     public static References instance;
-    public PlayerHealth playerHealth;
-    public PlayerController playerController;
-    public HandCannon handCannon;
-    public PlayerInventory playerInventory;
     public GameMapData gameMapData;
-    public SkinSwapper skinSwapper;
     public Map mapReference;
     public GameMenu gameMenu;
     public Tilemap map;

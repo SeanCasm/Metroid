@@ -28,7 +28,6 @@ namespace MetroidDX.Enemy
         public int collideDamage;
         private Behaviour[] components;
         protected Collider2D hurtbox;
-        private PlayerController playerController;
         protected Material dissolve;
         public bool unFreezing { get; set; }
         public bool freezed { get; set; }
@@ -61,9 +60,9 @@ namespace MetroidDX.Enemy
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.CompareTag("Player") && !freezed && (playerController = other.GetComponentInParent<PlayerController>()) != null)
+            if (other.CompareTag("Player") && !freezed)
             {
-                if (playerController.status != Status.Powered)
+                if (!PlayerScriptsRefs.current.pStatus.isPowered)
                 {
                     PlayerKnockBack playerKnockBack = other.GetComponent<PlayerKnockBack>();
                     playerKnockBack.HitPlayer(collideDamage, transform.position.x);

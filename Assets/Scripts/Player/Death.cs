@@ -25,7 +25,7 @@ namespace MetroidDX.Player
         }
         private void StartAnimation()
         {
-            Vector3 parentPos = References.instance.playerController.TransformCenter();
+            Vector3 parentPos = PlayerScriptsRefs.current.playerController.TransformCenter();
             transform.SetParent(null);
             FadeAnimationCanvas.instance.StartFadeIn();
             transform.position = parentPos;

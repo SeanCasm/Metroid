@@ -48484,6 +48484,7 @@ GameObject:
   - component: {fileID: 678638171}
   - component: {fileID: 678638173}
   - component: {fileID: 678638172}
+  - component: {fileID: 678638174}
   m_Layer: 2
   m_Name: References
   m_TagString: Untagged
@@ -48700,6 +48701,24 @@ MonoBehaviour:
   - {fileID: 1575057558}
   - {fileID: 1400303317}
   - {fileID: 2072724734}
+--- !u!114 &678638174
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 678638170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48a0a04318ec9de4ca93bca61b8dca34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerController: {fileID: 1086071667}
+  handCannon: {fileID: 1086071670}
+  playerInventory: {fileID: 1086071671}
+  playerHealth: {fileID: 1086071661}
+  skinSwapper: {fileID: 1086071678}
+  pStatus: {fileID: 1086071676}
 --- !u!114 &678638177
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48761,12 +48780,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4b71a19972d2574aabf784497bb321c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerHealth: {fileID: 1086071661}
-  playerController: {fileID: 1086071667}
-  handCannon: {fileID: 1086071670}
-  playerInventory: {fileID: 1086071671}
   gameMapData: {fileID: 493228633}
-  skinSwapper: {fileID: 1086071673}
   mapReference: {fileID: 443523702}
   gameMenu: {fileID: 678638172}
   map: {fileID: 1733921109}
@@ -52349,12 +52363,20 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8898891342960035913, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: playerFX
+      value: 
+      objectReference: {fileID: 1086071680}
+    - target: {fileID: 8898891342960035913, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8898891342960035913, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
       propertyPath: inputManager
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8898891342960035913, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: runningSpeed
+      value: 2.43
       objectReference: {fileID: 0}
     - target: {fileID: 8898891342960035913, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
       propertyPath: onEnable.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -52597,7 +52619,7 @@ MonoBehaviour:
   firePoint: {fileID: 1086071664}
   beams: {fileID: 11400000, guid: 88f1c8eabe8ff2a47a83a76cd83e5b3f, type: 2}
   pool: {fileID: 1086071669}
-  pCont: {fileID: 1086071667}
+  groundChecker: {fileID: 1086071673}
   gunSprite: {fileID: 1086071665}
   charge: {fileID: 1086071666}
 --- !u!114 &1086071671 stripped
@@ -52618,6 +52640,95 @@ Transform:
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1086071673 stripped
 MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 210899528, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+  m_PrefabInstance: {fileID: 1086071659}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086071668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a64b7a2489dab548bbab78154d446fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1086071674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086071668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a25986e24b391d74489babd917ee57c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1086071675 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1752309219, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+  m_PrefabInstance: {fileID: 1086071659}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b8b222868f323e4cb60b3fcea75026a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1086071676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086071668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b91d7f731e09df941aa52ec5a2d2d478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1086071677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086071668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9e287744273c764695507d37c97b337, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  jumpTime: 0.35
+  jumpForce: 88
+  spinOffset: 0.42
+  groundChecker: {fileID: 1086071673}
+  onScrew:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1086071678}
+        m_TargetAssemblyTypeName: SkinSwapper, Assembly-CSharp
+        m_MethodName: SetScrewAttack
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1086071662}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &1086071678 stripped
+MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5876600726841306740, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
   m_PrefabInstance: {fileID: 1086071659}
   m_PrefabAsset: {fileID: 0}
@@ -52625,6 +52736,35 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 43146c57edfbf2d418d47c04f2c839ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1086071679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086071668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd8a4018e1deaa94695ea299c2cc6a51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerController: {fileID: 1086071667}
+  jumpController: {fileID: 1086071677}
+  playerStatusBehaviour: {fileID: 1086071676}
+  pCBehaviour: {fileID: 1086071674}
+  shinespark: {fileID: 1086071675}
+  handCannon: {fileID: 1086071670}
+--- !u!114 &1086071680 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1473017728, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+  m_PrefabInstance: {fileID: 1086071659}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e666c0b5a5ffdd647b0055f54f1f7f53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1137170582
@@ -53127,12 +53267,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 800, y: 600}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -53157,7 +53297,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 0
   m_SortingLayerID: 2181901
-  m_SortingOrder: 97
+  m_SortingOrder: 98
   m_TargetDisplay: 0
 --- !u!224 &1250585900
 RectTransform:
@@ -54611,7 +54751,7 @@ Canvas:
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
-  m_OverrideSorting: 1
+  m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 25

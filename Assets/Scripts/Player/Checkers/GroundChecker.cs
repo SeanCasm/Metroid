@@ -8,7 +8,6 @@ namespace MetroidDX.Player
     {
         [SerializeField] CapsuleCollider2D capsule;
         [SerializeField] BoxCollider2D edgeCollider;
-        [SerializeField] PlayerController playerController;
 
         [Header("Floor config")]
         [SerializeField] LayerMask groundLayer;
@@ -17,9 +16,12 @@ namespace MetroidDX.Player
         [SerializeField, Range(-1, 1.5f)] float slopeEdgesOffset;
         [SerializeField] float wallDistance, wallEdgeOffset, edgesOffset, spinOffset;
         [SerializeField, Range(.001f, .88f)] float groundDistance = 0.18f, airGroundDistance = 0.18f;
+        private PlayerStatusBehaviour pStatus;
+        private PlayerController playerController;
         private RaycastHit2D frontHit, backHit;
         private Rigidbody2D rigid;
         private bool rbStatic, isLanding, firstAir, _shootOnWalk;
+        public bool isGrounded { get; set; }
         float frontAngle = 0, slopeAngle = 0, backAngle = 0, curGroundDis, curSpinOffset = 1;
         private Vector2 posFrontRay, posBackRay, slopePerp;
         public bool onSlope { get; set; }
@@ -35,25 +37,19 @@ namespace MetroidDX.Player
                 else CancelInvoke(nameof(shootingClocking));
             }
         }
-        private bool groundOverHead;
-        public bool GroundOverHead
+
+        public bool GroundOverHead()
         {
-            get
-            {
-                Debug.DrawRay(capsule.bounds.max, Vector2.up*overHeadCheck);
-                return Physics2D.Raycast(capsule.bounds.max, Vector2.up, overHeadCheck, groundLayer)
-                      && PlayerController.GroundState != GroundState.Stand;
-            }
-            set
-            {
-                groundOverHead = value;
-            }
+            Debug.DrawRay(capsule.bounds.max, Vector2.up * overHeadCheck);
+            return Physics2D.Raycast(capsule.bounds.max, Vector2.up, overHeadCheck, groundLayer)
+                  && !pStatus.isStand;
         }
-        public bool isGrounded { get; set; }
         public PlayerController PlayerController { get => playerController; set => playerController = value; }
 
         private void Start()
         {
+            pStatus = ControllerConnector.current.playerStatusBehaviour;
+            playerController = ControllerConnector.current.playerController;
             rigid = PlayerController.rb;
             curGroundDis = groundDistance;
         }
@@ -69,11 +65,10 @@ namespace MetroidDX.Player
                 }
             }
         }
-        internal bool SetFloorChecking()
+        internal void SetFloorChecking()
         {
-            if (checkFloor) CheckGround();
-
-            return isGrounded;
+            if (checkFloor)
+                CheckGround();
         }
         internal float WallAndSlopeCheck(float xInput)
         {

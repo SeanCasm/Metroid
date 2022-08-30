@@ -19,7 +19,7 @@ namespace MetroidDX.Game.Scenario
         private int id;
         TextMeshProUGUI panelText;
         private bool active = true;
-        private Animator animator, pAnim;
+        private Animator animator;
         private PlayerController pContr;
         private List<MiniMap> miniMapForLevel = new List<MiniMap>();
         private void Awake()
@@ -38,7 +38,7 @@ namespace MetroidDX.Game.Scenario
             .FindGameObjectWithTag("Map")
             .GetChilds();
 
-            foreach (var item in miniMapObjects)
+            foreach (GameObject item in miniMapObjects)
             {
                 miniMapForLevel.Add(item.GetComponent<MiniMap>());
             }
@@ -50,9 +50,9 @@ namespace MetroidDX.Game.Scenario
             {
                 pContr = other.GetComponentInParent<PlayerController>();
                 Player.GroundChecker groundChecker = other.GetComponentInParent<Player.GroundChecker>();
-                if (groundChecker.isGrounded && !pContr.IsJumping)
+                Player.JumpController jumpC = other.GetComponentInParent<Player.JumpController>();
+                if (groundChecker.isGrounded && !jumpC.IsJumping)
                 {
-                    pAnim = pContr.anim;
                     if (other.transform.position.x > transform.position.x) arm.SetActive(true);
                     else armLeft.SetActive(true);
 

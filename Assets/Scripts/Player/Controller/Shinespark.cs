@@ -22,6 +22,7 @@ namespace MetroidDX.Player.PowerUps
         [SerializeField] PlayerHealth health;
         [SerializeField] PlayerFXHandler playerFX;
         [SerializeField] Behaviour[] behaviours;
+        [SerializeField] PlayerStatusBehaviour pStatus;
         [SerializeField] UnityEvent OnFulled, OnNone, OnCollided;
         private GameObject pgClone1, pgClone2;
         private PlayerController playerController;
@@ -45,6 +46,12 @@ namespace MetroidDX.Player.PowerUps
                 }
             }
         }
+        public bool isFull => _shinesparkState == ShinesparkState.Full;
+        public void Prepared()
+        {
+            ShinesparkState = ShinesparkState.Prepared;
+        }
+        public bool isCharged => _shinesparkState == ShinesparkState.Charged;
         private Vector2 hyperJumpDir;
         private void Start()
         {
@@ -55,10 +62,8 @@ namespace MetroidDX.Player.PowerUps
             if (col.CompareTag("Enemy"))
             {
                 EnemyHealth enemy = col.GetComponent<EnemyHealth>();
-                if (playerController.status == Status.Powered)
-                {
+                if (pStatus.isPowered)
                     enemy.AddDamage(999);
-                }
             }
             else
             if ((col.CompareTag("Suelo") || col.CompareTag("Crumble")) && ShinesparkState == ShinesparkState.Full && !col.GetComponent<SpeedBlock>())

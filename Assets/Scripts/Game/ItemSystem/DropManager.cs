@@ -34,8 +34,8 @@ namespace MetroidDX.Game.Enemy.Utils
         }
         public void TryToDrop(Vector2 position)
         {
-            PlayerHealth playerHealth = References.instance.playerHealth;
-            HandCannon playerInventory = References.instance.handCannon;
+            PlayerHealth playerHealth = PlayerScriptsRefs.current.playerHealth;
+            HandCannon playerInventory = PlayerScriptsRefs.current.handCannon;
             bool health = CheckForDrop(playerHealth);
             int i = UnityEngine.Random.Range(1, 21);
             List<LimitedAmmo> ammo = CheckForDrop(playerInventory);

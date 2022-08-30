@@ -12,14 +12,16 @@ namespace MetroidDX.Player
         [SerializeField] Materials materials;
         private SpriteRenderer spriteRenderer;
         private bool gravityEquiped;
-        private PlayerController playerController;
+        private PlayerStatusBehaviour pStatus;
+        private PlayerController pCont;
         public bool Gravity { get => gravityEquiped; }
         private List<Sprite> suitLeft = new List<Sprite>();
         private List<Sprite> suitRight = new List<Sprite>();
         void Start()
         {
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-            playerController = GetComponent<PlayerController>();
+            pCont = ControllerConnector.current.playerController;
+            pStatus = ControllerConnector.current.playerStatusBehaviour;
             SetPowerSuit();
         }
         public void SetPowerSuit()
@@ -43,10 +45,10 @@ namespace MetroidDX.Player
         }
         void LateUpdate()
         {
-            if (suitRight.Count > 0 && playerController.GroundState != GroundState.Balled)
+            if (suitRight.Count > 0 && !pStatus.isMorphball)
             {
                 int index = int.Parse(spriteRenderer.sprite.name);
-                spriteRenderer.sprite = playerController.leftLook ? suitLeft[index] : suitRight[index];
+                spriteRenderer.sprite = pCont.leftLook ? suitLeft[index] : suitRight[index];
             }
         }
 

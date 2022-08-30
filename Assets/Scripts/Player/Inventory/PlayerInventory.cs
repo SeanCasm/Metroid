@@ -22,6 +22,7 @@ namespace MetroidDX.Player.Inventory
         public ButtonUtilities bUtilities { get => buttonEssentials; set => buttonEssentials = value; }
         public static System.Action GravityUnsetted;
         private GameData data;
+        private JumpController jumpController;
         private PlayerController pCont;
         public Dictionary<int, bool> playerItems { get; set; } = new Dictionary<int, bool>();
         public List<int> reserveIdentifiers { get; set; } = new List<int>();
@@ -30,7 +31,8 @@ namespace MetroidDX.Player.Inventory
 
         void Start()
         {
-            pCont = GetComponent<PlayerController>();
+            jumpController = ControllerConnector.current.jumpController;
+            pCont = ControllerConnector.current.playerController;
         }
         #endregion
         #region Public methods
@@ -120,14 +122,14 @@ namespace MetroidDX.Player.Inventory
             playerFX.StopJumps();
             if (CheckItem(9))
             {
-                if (pCont.jumpType == JumpType.Default) pCont.jumpType = JumpType.Space;
-                pCont.SetGravityJump();
+                if (jumpController.jumpType == JumpType.Default) jumpController.jumpType = JumpType.Space;
+                jumpController.SetGravityJump();
             }
             else
             {
-                if (CheckItem(5)) pCont.jumpType = JumpType.Screw;
-                else pCont.jumpType = JumpType.Default;
-                pCont.SetNormalJump();
+                if (CheckItem(5)) jumpController.jumpType = JumpType.Screw;
+                else jumpController.jumpType = JumpType.Default;
+                jumpController.SetNormalJump();
             }
         }
         public void SetScrewAttack()
@@ -135,15 +137,15 @@ namespace MetroidDX.Player.Inventory
             playerFX.StopJumps();
             if (CheckItem(5))
             {
-                if (pCont.jumpType != JumpType.Screw) pCont.jumpType = JumpType.Screw;
+                if (jumpController.jumpType != JumpType.Screw) jumpController.jumpType = JumpType.Screw;
             }
             else
             {
                 skin.SetScrewAttack(false);
-                if (pCont.OnSpin) playerHealth.invulnerable = false;
+                if (jumpController.OnSpin) playerHealth.invulnerable = false;
 
-                if (CheckItem(9)) pCont.jumpType = JumpType.Space;
-                else pCont.jumpType = JumpType.Default;
+                if (CheckItem(9)) jumpController.jumpType = JumpType.Space;
+                else jumpController.jumpType = JumpType.Default;
             }
         }
 
@@ -151,7 +153,7 @@ namespace MetroidDX.Player.Inventory
         {
             if (playerItems.ContainsKey(7))
             {
-                pCont.currentJumpForce = playerItems[7] ? baseData.jumpForceUp : baseData.jumpForce;
+                jumpController.currentJumpForce = playerItems[7] ? baseData.jumpForceUp : baseData.jumpForce;
             }
         }
         public void SetSpeedBooster()

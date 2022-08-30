@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Game.UI.Animations;
 using MetroidDX.GameInput;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -9,11 +10,12 @@ namespace MetroidDX.Game.UI
 {
     public class MainMenu : MonoBehaviour
     {
+        public static MainMenu current;
         [SerializeField] MainMenuInput mainMenuInput;
         [SerializeField] Slots slotsReference;
         [SerializeField] GameObject slotsPanel, slotShow, eraseConfirmText, slotOptionsPanel;
         [SerializeField] Button eraseButton, continueButton;
-        [SerializeField] TMPro.TextMeshProUGUI continueTextComponent, confirmDeletionTextComponent;
+        [SerializeField] TMPro.TextMeshProUGUI continueTextComponent;
         private int slotToDelete;
         private Transform originalParent;
         Vector3 originalPosition;
@@ -21,8 +23,17 @@ namespace MetroidDX.Game.UI
         public bool isConfirmingDeletion { get; private set; }
         private void Start()
         {
+            current = this;
             Application.targetFrameRate = 45;
-
+            FadeAnimationCanvas.instance.StartFadeOut();
+        }
+        public void Enable()
+        {
+            gameObject.SetActive(true);
+        }
+        public void Options()
+        {
+            SettingsMenu.instance.Enable();
         }
         public void Button_CopySlot(RectTransform slotToErase)
         {

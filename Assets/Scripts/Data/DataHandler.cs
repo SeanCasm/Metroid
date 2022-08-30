@@ -17,9 +17,9 @@ namespace MetroidDX.Data
 
         private static void LoadToPlayer()
         {
-            References.instance.handCannon.LoadData(gameData);
-            References.instance.playerHealth.LoadHealth(gameData);
-            References.instance.playerInventory.LoadInventory(gameData);
+            PlayerScriptsRefs.current.handCannon.LoadData(gameData);
+            PlayerScriptsRefs.current.playerHealth.LoadHealth(gameData);
+            PlayerScriptsRefs.current.playerInventory.LoadInventory(gameData);
         }
         private static void LoadToMap()
         {
@@ -34,9 +34,9 @@ namespace MetroidDX.Data
         }
         public static void LoadPlayerDefaultData()
         {
-            References.instance.playerHealth.LoadDefaultData();
-            References.instance.playerInventory.LoadDefaultData();
-            References.instance.handCannon.LoadDefaultData();
+            PlayerScriptsRefs.current.playerHealth.LoadDefaultData();
+            PlayerScriptsRefs.current.playerInventory.LoadDefaultData();
+            PlayerScriptsRefs.current.handCannon.LoadDefaultData();
         }
         public static void LoadAll()
         {

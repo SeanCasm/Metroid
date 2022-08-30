@@ -10,7 +10,7 @@ namespace MetroidDX.Android.UI
     {
         public void TryEquipAmmo(int id)
         {
-            References.instance.handCannon.SelectAmmoFromAndroid(id);
+            PlayerScriptsRefs.current.handCannon.SelectAmmoFromAndroid(id);
         }
         public void EnableMinimap()
         {
