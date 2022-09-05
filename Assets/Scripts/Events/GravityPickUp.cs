@@ -19,10 +19,9 @@ namespace MetroidDX.Events
         private void OnTransformParentChanged()
         {
             spriteRenderer.enabled = true;
-            playerController = PlayerScriptsRefs.current.playerController;
+            playerController = References.current.playerController;
             playerController.ResetState();
-            playerController.SetAnimation(14, true);
-            playerController.SetTransformCenter(transform.position);
+            playerController.OnEvent(transform.position, timeAnimation);
             PlayerControllerInput.instance.Disable();
             HandCannonInput.instance.Disable();
             PauseInput.instance.Disable();
@@ -44,11 +43,6 @@ namespace MetroidDX.Events
                 transform.localScale = new Vector3(i * 2, i * 2, 0);
                 yield return null;
             }
-            playerController.ResetState();
-            PlayerControllerInput.instance.Enable();
-            HandCannonInput.instance.Enable();
-            PauseInput.instance.Enable();
-            GameMenuInput.instance.Enable();
             Destroy(gameObject);
         }
     }

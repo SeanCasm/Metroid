@@ -24,6 +24,8 @@ namespace MetroidDX.Game.UI
         private void Start()
         {
             current = this;
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
             Application.targetFrameRate = 45;
             FadeAnimationCanvas.instance.StartFadeOut();
         }

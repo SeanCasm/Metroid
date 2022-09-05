@@ -51,7 +51,7 @@ namespace MetroidDX.Game.Scenario
                 pContr = other.GetComponentInParent<PlayerController>();
                 Player.GroundChecker groundChecker = other.GetComponentInParent<Player.GroundChecker>();
                 Player.JumpController jumpC = other.GetComponentInParent<Player.JumpController>();
-                if (groundChecker.isGrounded && !jumpC.IsJumping)
+                if (groundChecker.isGrounded && jumpC.CurrentJump == JumpType.None)
                 {
                     if (other.transform.position.x > transform.position.x) arm.SetActive(true);
                     else armLeft.SetActive(true);
@@ -79,7 +79,7 @@ namespace MetroidDX.Game.Scenario
         /// </summary>
         public void Completed()
         {
-            var obj = Instantiate(acqPanel, References.instance.canvas.position, Quaternion.identity, References.instance.canvas);
+            var obj = Instantiate(acqPanel, References.current.canvas.position, Quaternion.identity, References.current.canvas);
             panelText = obj.GetChild(0).GetComponent<TextMeshProUGUI>();
             panelText.text = "Map update completed";
             GameSessionData.instance.AddMapTerminal(id);

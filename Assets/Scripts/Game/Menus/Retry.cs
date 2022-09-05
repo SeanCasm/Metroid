@@ -19,11 +19,11 @@ namespace MetroidDX.Game.UI
         #region Unity Methods
         private void OnEnable()
         {
-            GameEvents.instance.onPlayerDeathFinish += EnableRetry;
+            PlayerEvents.current.onPlayerDeathFinish += EnableRetry;
         }
         private void OnDisable()
         {
-            GameEvents.instance.onPlayerDeathFinish -= EnableRetry;
+            PlayerEvents.current.onPlayerDeathFinish -= EnableRetry;
         }
         #endregion
         #region Private Methods

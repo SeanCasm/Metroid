@@ -73,7 +73,7 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""Aim up"",
+                    ""name"": ""AngleAimUp"",
                     ""type"": ""Button"",
                     ""id"": ""302ce236-f5ac-4e3f-a2ca-34342ff0ff5e"",
                     ""expectedControlType"": ""Button"",
@@ -82,7 +82,7 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""Aim down"",
+                    ""name"": ""AngleAimDown"",
                     ""type"": ""Button"",
                     ""id"": ""0a76d88e-38e2-4c34-b150-0656dee0a963"",
                     ""expectedControlType"": ""Button"",
@@ -275,7 +275,7 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Keyboard&Mouse"",
-                    ""action"": ""Aim down"",
+                    ""action"": ""AngleAimDown"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -286,7 +286,7 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Gamepad"",
-                    ""action"": ""Aim down"",
+                    ""action"": ""AngleAimDown"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -297,7 +297,7 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Keyboard&Mouse"",
-                    ""action"": ""Aim up"",
+                    ""action"": ""AngleAimUp"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -308,7 +308,7 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Gamepad"",
-                    ""action"": ""Aim up"",
+                    ""action"": ""AngleAimUp"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1593,8 +1593,8 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
         m_Player_Morphball = m_Player.FindAction("Morphball", throwIfNotFound: true);
         m_Player_Run = m_Player.FindAction("Run", throwIfNotFound: true);
         m_Player_Jump = m_Player.FindAction("Jump", throwIfNotFound: true);
-        m_Player_Aimup = m_Player.FindAction("Aim up", throwIfNotFound: true);
-        m_Player_Aimdown = m_Player.FindAction("Aim down", throwIfNotFound: true);
+        m_Player_AngleAimUp = m_Player.FindAction("AngleAimUp", throwIfNotFound: true);
+        m_Player_AngleAimDown = m_Player.FindAction("AngleAimDown", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_TrackedDeviceOrientation = m_UI.FindAction("TrackedDeviceOrientation", throwIfNotFound: true);
@@ -1696,8 +1696,8 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Morphball;
     private readonly InputAction m_Player_Run;
     private readonly InputAction m_Player_Jump;
-    private readonly InputAction m_Player_Aimup;
-    private readonly InputAction m_Player_Aimdown;
+    private readonly InputAction m_Player_AngleAimUp;
+    private readonly InputAction m_Player_AngleAimDown;
     public struct PlayerActions
     {
         private @Metroid m_Wrapper;
@@ -1707,8 +1707,8 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
         public InputAction @Morphball => m_Wrapper.m_Player_Morphball;
         public InputAction @Run => m_Wrapper.m_Player_Run;
         public InputAction @Jump => m_Wrapper.m_Player_Jump;
-        public InputAction @Aimup => m_Wrapper.m_Player_Aimup;
-        public InputAction @Aimdown => m_Wrapper.m_Player_Aimdown;
+        public InputAction @AngleAimUp => m_Wrapper.m_Player_AngleAimUp;
+        public InputAction @AngleAimDown => m_Wrapper.m_Player_AngleAimDown;
         public InputActionMap Get() { return m_Wrapper.m_Player; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -1733,12 +1733,12 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
                 @Jump.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnJump;
                 @Jump.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnJump;
                 @Jump.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnJump;
-                @Aimup.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnAimup;
-                @Aimup.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnAimup;
-                @Aimup.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnAimup;
-                @Aimdown.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnAimdown;
-                @Aimdown.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnAimdown;
-                @Aimdown.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnAimdown;
+                @AngleAimUp.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnAngleAimUp;
+                @AngleAimUp.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnAngleAimUp;
+                @AngleAimUp.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnAngleAimUp;
+                @AngleAimDown.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnAngleAimDown;
+                @AngleAimDown.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnAngleAimDown;
+                @AngleAimDown.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnAngleAimDown;
             }
             m_Wrapper.m_PlayerActionsCallbackInterface = instance;
             if (instance != null)
@@ -1758,12 +1758,12 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
                 @Jump.started += instance.OnJump;
                 @Jump.performed += instance.OnJump;
                 @Jump.canceled += instance.OnJump;
-                @Aimup.started += instance.OnAimup;
-                @Aimup.performed += instance.OnAimup;
-                @Aimup.canceled += instance.OnAimup;
-                @Aimdown.started += instance.OnAimdown;
-                @Aimdown.performed += instance.OnAimdown;
-                @Aimdown.canceled += instance.OnAimdown;
+                @AngleAimUp.started += instance.OnAngleAimUp;
+                @AngleAimUp.performed += instance.OnAngleAimUp;
+                @AngleAimUp.canceled += instance.OnAngleAimUp;
+                @AngleAimDown.started += instance.OnAngleAimDown;
+                @AngleAimDown.performed += instance.OnAngleAimDown;
+                @AngleAimDown.canceled += instance.OnAngleAimDown;
             }
         }
     }
@@ -2170,8 +2170,8 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
         void OnMorphball(InputAction.CallbackContext context);
         void OnRun(InputAction.CallbackContext context);
         void OnJump(InputAction.CallbackContext context);
-        void OnAimup(InputAction.CallbackContext context);
-        void OnAimdown(InputAction.CallbackContext context);
+        void OnAngleAimUp(InputAction.CallbackContext context);
+        void OnAngleAimDown(InputAction.CallbackContext context);
     }
     public interface IUIActions
     {

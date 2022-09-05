@@ -24,7 +24,7 @@ namespace MetroidDX.Game.Scenario
         }
         public void SetTile()
         {
-            cellPos = References.instance.map.WorldToCell(transform.position);
+            cellPos = References.current.map.WorldToCell(transform.position);
             GameEvents.instance.MapUpdate(this);
         }
     }

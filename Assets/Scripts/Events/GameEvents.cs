@@ -22,19 +22,18 @@ namespace MetroidDX.Events
                 Destroy(this);
             }
         }
-        public event Action onPlayerDeathStart, onPlayerDeathFinish;
+        
         public event Action onGameStart;
         public event Action<int> onAmmoItemAcquired;
         public event Action<int, int> onUpdateAmmo;
         public event Action<int, int, int> onUpdateHealth;
-
         public event Action<int, bool> onUpdateAmmoSelection;
         public event Action<MiniMap> onMapUpdate;
         public event Func<int, bool, bool> onCheckExistence;
         public Func<float> StartTransition;
         public Action<Vector2> OnMissileImpact;
         public Action<Vector2> OnCrumble;
-
+        
         public bool CheckExistence(int id, bool isReserve)
         {
             if (onCheckExistence != null)
@@ -83,21 +82,6 @@ namespace MetroidDX.Events
             if (onGameStart != null)
             {
                 onGameStart();
-            }
-        }
-
-        public void PlayerDeathStart()
-        {
-            if (onPlayerDeathStart != null)
-            {
-                onPlayerDeathStart();
-            }
-        }
-        public void PlayerDeathFinish()
-        {
-            if (onPlayerDeathFinish != null)
-            {
-                onPlayerDeathFinish();
             }
         }
     }

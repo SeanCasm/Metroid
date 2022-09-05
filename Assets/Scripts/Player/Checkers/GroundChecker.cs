@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Events;
 using UnityEngine;
 
 namespace MetroidDX.Player
@@ -16,46 +17,30 @@ namespace MetroidDX.Player
         [SerializeField, Range(-1, 1.5f)] float slopeEdgesOffset;
         [SerializeField] float wallDistance, wallEdgeOffset, edgesOffset, spinOffset;
         [SerializeField, Range(.001f, .88f)] float groundDistance = 0.18f, airGroundDistance = 0.18f;
-        private PlayerStatusBehaviour pStatus;
-        private PlayerController playerController;
+        [SerializeField] PlayerController playerController;
         private RaycastHit2D frontHit, backHit;
         private Rigidbody2D rigid;
-        private bool rbStatic, isLanding, firstAir, _shootOnWalk;
+        private bool isLanding, firstAir;
         public bool isGrounded { get; set; }
         float frontAngle = 0, slopeAngle = 0, backAngle = 0, curGroundDis, curSpinOffset = 1;
         private Vector2 posFrontRay, posBackRay, slopePerp;
         public bool onSlope { get; set; }
         public bool wallInFront { get; private set; }
         public bool checkFloor { get; set; } = true;
-        public bool ShootOnWalk
-        {
-            get => _shootOnWalk;
-            set
-            {
-                _shootOnWalk = value;
-                if (_shootOnWalk) CancelAndInvoke(nameof(shootingClocking), 2f);
-                else CancelInvoke(nameof(shootingClocking));
-            }
-        }
-
         public bool GroundOverHead()
         {
             Debug.DrawRay(capsule.bounds.max, Vector2.up * overHeadCheck);
-            return Physics2D.Raycast(capsule.bounds.max, Vector2.up, overHeadCheck, groundLayer)
-                  && !pStatus.isStand;
+            return Physics2D.Raycast(capsule.bounds.max, Vector2.up, overHeadCheck, groundLayer);
         }
-        public PlayerController PlayerController { get => playerController; set => playerController = value; }
 
         private void Start()
         {
-            pStatus = ControllerConnector.current.playerStatusBehaviour;
-            playerController = ControllerConnector.current.playerController;
-            rigid = PlayerController.rb;
+            rigid = GetComponent<Rigidbody2D>();
             curGroundDis = groundDistance;
         }
         internal void FixedUpdateOnGround(float xInput, float xVelocity)
         {
-            if (isGrounded && xInput != 0 && !wallInFront)
+            if (xInput != 0 && !wallInFront)
             {
                 rigid.velocity = (!onSlope) ? new Vector2(xVelocity, 0f) : new Vector2(-xVelocity * slopePerp.x, -xVelocity * slopePerp.y);
                 if ((frontAngle == 0 && backAngle != 0 && slopeAngle == 0) && ((frontHit.point.y > backHit.point.y) || (frontHit.point.y < backHit.point.y)))
@@ -88,6 +73,8 @@ namespace MetroidDX.Player
             RaycastHit2D wallHit = Physics2D.BoxCast(new Vector2(capsule.bounds.center.x + (capsule.size.x / 2) * xInput,
             capsule.bounds.center.y),
             new Vector2(wallDistance, capsule.bounds.size.y - wallEdgeOffset), 0f, new Vector2(xInput, 0), wallDistance, groundLayer);
+
+            // Debug.DrawRay(new Vector2(capsule.bounds.center.x + (capsule.size.x / 2) * xInput, capsule.bounds.center.y), new Vector2(xInput, 0) * wallDistance, Color.blue);
             if (wallHit && Vector2.Angle(wallHit.normal, Vector2.up) == 90)
             {
                 wallInFront = true;
@@ -119,7 +106,7 @@ namespace MetroidDX.Player
         }
         internal void ResetState()
         {
-            ShootOnWalk = checkFloor = isGrounded = false;
+            checkFloor = isGrounded = false;
         }
         internal void CheckSlopesAndEdges(float xInput)
         {
@@ -168,18 +155,17 @@ namespace MetroidDX.Player
         }
         private void OnGround(RaycastHit2D raycastHit2D)
         {
-            if (!isLanding) PlayerController.FirstOnGround(raycastHit2D.point.y);
+            if (!isLanding) playerController.FirstOnGround(raycastHit2D.point.y);
 
-            if (onSlope && PlayerController.xInput == 0 && !rbStatic)
+            if (onSlope && playerController.xInput == 0)
             {
-                transform.position = new Vector3(transform.position.x, raycastHit2D.point.y, 0);
                 rigid.gravityScale = 0;
-                rbStatic = true;
+                rigid.velocity = Vector2.zero;
+                // transform.position = new Vector3(transform.position.x, raycastHit2D.point.y, 0);
             }
-            else if (!onSlope || PlayerController.xInput != 0)
+            else if (!onSlope || playerController.xInput != 0)
             {
-                rbStatic = false;
-                rigid.gravityScale = 1 * PlayerController.slow;
+                rigid.gravityScale = 1 * playerController.slow;
             }
             curGroundDis = groundDistance;
             firstAir = false;
@@ -190,11 +176,10 @@ namespace MetroidDX.Player
             if (!firstAir)
             {
                 if (onSpin) transform.position = new Vector3(transform.position.x, transform.position.y + spriteCenter, 0);
-                edgeCollider.enabled = false; PlayerController.rb.gravityScale = 1 * slow; firstAir = true;
-                OnAir(); ShootOnWalk = false;
+                edgeCollider.enabled = false; playerController.rb.gravityScale = 1 * slow; firstAir = true;
+                OnAir();
             }
         }
-        void shootingClocking() => ShootOnWalk = false;
         void CheckFloor() => checkFloor = true;
         private void CancelAndInvoke(string method, float time)
         {

@@ -1,4 +1,5 @@
 using MetroidDX.Game.UI;
+using MetroidDX.GameInput;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -8,7 +9,7 @@ public class SettingsMenu : MonoBehaviour
     private Pause pauseRef;
     private void Awake()
     {
-        if (instance == null)
+        if (instance == null || (instance != null && SceneManager.GetActiveScene().buildIndex == 0))
         {
             instance = this;
             DontDestroyOnLoad(gameObject);
@@ -35,6 +36,7 @@ public class SettingsMenu : MonoBehaviour
                 pauseRef = GameObject.FindObjectOfType<Pause>();
             pauseRef.gameObject.GetChild(0).SetActive(true);
             gameObject.GetChild(0).SetActive(false);
+            PauseInput.instance.Enable();
         }
     }
 }

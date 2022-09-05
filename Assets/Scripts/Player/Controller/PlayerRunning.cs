@@ -1,0 +1,74 @@
+using MetroidDX.Events;
+using UnityEngine;
+namespace MetroidDX.Player.Mechanincs
+{
+    public class PlayerRunning : MonoBehaviour
+    {
+
+        [Header("Running and Speed Booster config")]
+        [SerializeField, Range(0, 100)] float speed = 88f;
+        [SerializeField] SpeedBooster speedBoosterComp;
+        [SerializeField] Shinespark shinespark;
+        [Tooltip("Standard running without any boost.")]
+        [SerializeField, Range(0, 140)] float runningSpeed = 100;
+        [Tooltip("Speed Booster max speed")]
+        [SerializeField, Range(100, 200)] float speedBooster = 140;
+        [SerializeField, Range(100, 200)] float maxSpeed;
+        [SerializeField, Range(0.14f, 3)] float speedIncreaseOverTime = 1.5f;
+        private Rigidbody2D rb;
+        private float currentSpeed;
+        public RunningState runningState { get; set; } = RunningState.Default;
+
+        private void Start()
+        {
+            rb = GetComponent<Rigidbody2D>();
+            currentSpeed = speed;
+            maxSpeed = speed;
+        }
+        public void StopRun()
+        {
+            currentSpeed = speed;
+            rb.velocity = Vector2.zero;
+            runningState = RunningState.Default;
+            speedBoosterComp.Cancel();
+        }
+
+        public float RunningVelCalculaiton(float xInput, float slow) => xInput * (currentSpeed * slow) * Time.deltaTime;
+        public void SetSpeedToDefault() => maxSpeed = runningSpeed;
+        public void SetSpeedToBooster() => maxSpeed = speedBooster;
+        public bool isMaxSpeedDefault => maxSpeed == runningSpeed;
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="xInput">input press for x</param>
+        /// <param name="currentSpeed">player current running speed</param>
+        /// <param name="slow">slow value to movements</param>
+        public void Run(float xInput, float slow)
+        {
+            if (runningState != RunningState.Running)
+                currentSpeed = speed;
+            else
+            if (runningState == RunningState.Running && slow == 1)
+            {
+                currentSpeed += speedIncreaseOverTime;
+                if (currentSpeed >= maxSpeed)
+                    currentSpeed = maxSpeed;
+
+                if (currentSpeed >= speedBooster)
+                {
+                    speedBoosterComp.StartTail();
+                }
+                else
+                    speedBoosterComp.CancelGhost();
+            }
+        }
+    }
+    public enum RunningState
+    {
+        Default, Running
+    }
+    public enum SparkSate
+    {
+        Charged, Prepared, Spark, None
+    }
+}

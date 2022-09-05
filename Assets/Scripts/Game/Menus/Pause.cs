@@ -70,6 +70,7 @@ namespace MetroidDX.Game.UI
         public void Options()
         {
             SettingsMenu.instance.gameObject.GetChild(0).SetActive(true);
+            PauseInput.instance.Disable();
         }
         public void QuitGame()
         {

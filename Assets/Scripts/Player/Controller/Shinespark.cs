@@ -8,79 +8,110 @@ using MetroidDX.Player.Health;
 using MetroidDX.GameInput;
 using MetroidDX.Enemy;
 using MetroidDX.Game.Scenario;
+using MetroidDX.Events;
 
-namespace MetroidDX.Player.PowerUps
+namespace MetroidDX.Player.Mechanincs
 {
     public class Shinespark : MonoBehaviour
     {
+        [Header("Settings")]
+        [SerializeField] float triggerTime = 3.5f;
+        [SerializeField] float damage;
         [SerializeField] float shinesParkVel;
-        [SerializeField] Transform coll;
+        [Header("References")]
+        [SerializeField] SpeedBooster speedBooster;
+        [SerializeField] CapsuleCollider2D capsule;
+        [SerializeField] BoxCollider2D hurtBox;
         [SerializeField] Rigidbody2D rb;
         [SerializeField] SpriteRenderer spriteRenderer;
         [SerializeField] AssetReference powerGhost;
-        [SerializeField] SpeedBooster speedBooster;
         [SerializeField] PlayerHealth health;
         [SerializeField] PlayerFXHandler playerFX;
-        [SerializeField] Behaviour[] behaviours;
-        [SerializeField] PlayerStatusBehaviour pStatus;
-        [SerializeField] UnityEvent OnFulled, OnNone, OnCollided;
         private GameObject pgClone1, pgClone2;
         private PlayerController playerController;
-        private ShinesparkState _shinesparkState = ShinesparkState.None;
-        public ShinesparkState ShinesparkState
+        private Vector2 hyperJumpDir;
+        private bool collision;
+        private SparkSate sparkSate = SparkSate.None;
+
+        public SparkSate SparkState
         {
-            get => _shinesparkState;
+            get => sparkSate;
             set
             {
-                _shinesparkState = value;
-                switch (_shinesparkState)
+                sparkSate = value;
+                switch (sparkSate)
                 {
-                    case ShinesparkState.Full:
-                        OnFulled?.Invoke();
-                        foreach (var e in behaviours) e.enabled = true;
+                    case SparkSate.Spark:
+                        StartShineSpark();
                         break;
-                    case ShinesparkState.None:
-                        OnNone?.Invoke();
-                        foreach (var e in behaviours) e.enabled = false;
+                    case SparkSate.None:
+                        break;
+                    case SparkSate.Charged:
+                        CancelInvoke(nameof(AbortHyperJump));
+                        speedBooster.MaterialFade(true);
+                        Invoke(nameof(AbortHyperJump), triggerTime);
+                        break;
+                    case SparkSate.Prepared:
                         break;
                 }
             }
         }
-        public bool isFull => _shinesparkState == ShinesparkState.Full;
-        public void Prepared()
-        {
-            ShinesparkState = ShinesparkState.Prepared;
-        }
-        public bool isCharged => _shinesparkState == ShinesparkState.Charged;
-        private Vector2 hyperJumpDir;
         private void Start()
         {
             playerController = GetComponentInParent<PlayerController>();
+            powerGhost.InstantiateAsync(transform.position, Quaternion.identity, transform).Completed += OnCompleted;
+            powerGhost.InstantiateAsync(transform.position, Quaternion.identity, transform).Completed += OnCompleted;
         }
         private void OnTriggerEnter2D(Collider2D col)
         {
             if (col.CompareTag("Enemy"))
             {
                 EnemyHealth enemy = col.GetComponent<EnemyHealth>();
-                if (pStatus.isPowered)
-                    enemy.AddDamage(999);
+                enemy.AddDamage(damage);
             }
             else
-            if ((col.CompareTag("Suelo") || col.CompareTag("Crumble")) && ShinesparkState == ShinesparkState.Full && !col.GetComponent<SpeedBlock>())
+            if ((col.CompareTag("Suelo") || col.CompareTag("Crumble")) && !col.GetComponent<SpeedBlock>())
             {
                 OnCollision();
                 Invoke("DisableShinespark", 1.1f);
                 playerFX.StopAudio(StopAction.HyperJump);
                 health.AddDamage(20);
-                speedBooster.CancelGhost();
             }
+        }
+        /// <summary>
+        /// Disable shinespark when time to do it is over.
+        /// </summary>
+        public void AbortHyperJump()
+        {
+            if (SparkState == SparkSate.Charged || SparkState == SparkSate.Prepared)
+            {
+                StopCoroutine("StartFixedUpdate");
+                SparkState = SparkSate.None;
+            }
+            speedBooster.MaterialFade(false);
+        }
+        public void StartShineSpark()
+        {
+            CancelInvoke(nameof(AbortHyperJump));
+            hurtBox.enabled = true;
+            playerController.enabled = false;
+            rb.gravityScale = 0;
+            PlayerControllerInput.instance.Disable();
+            speedBooster.StartTail();
+            StartCoroutine("StartFixedUpdate");
         }
         private void DisableShinespark()
         {
+            hurtBox.enabled = false;
+            rb.gravityScale = 1;
+            playerController.enabled = true;
+            StopCoroutine("StartFixedUpdate");
+            speedBooster.Cancel();
             DisableGhost();
+            collision = false;
+            SparkState = SparkSate.None;
             playerController.ResetState();
-            PlayerControllerInput.instance.Enable();
-            OnCollided.Invoke();
+            playerController.RestoreValuesAfterHit();
         }
         private void DisableGhost()
         {
@@ -88,48 +119,35 @@ namespace MetroidDX.Player.PowerUps
             pgClone2.SetActive(false);
             pgClone1.transform.localPosition = Vector2.zero;
             pgClone2.transform.localPosition = Vector2.zero;
-
-            ShinesparkState = ShinesparkState.None;
-        }
-        public void Init()
-        {
-            powerGhost.InstantiateAsync(transform.position, Quaternion.identity, transform).Completed += OnCompleted;
-            powerGhost.InstantiateAsync(transform.position, Quaternion.identity, transform).Completed += OnCompleted;
         }
         private void OnCompleted(AsyncOperationHandle<GameObject> obj)
         {
-            if (pgClone1 == null)
-            {
-                pgClone1 = obj.Result;
-                pgClone1.GetComponent<Screw>().pContr = GetComponentInParent<PlayerController>();
-            }
-            else
-            {
-                pgClone2 = obj.Result;
-                pgClone1.GetComponent<Screw>().pContr = GetComponentInParent<PlayerController>();
-            }
-
+            if (pgClone1 == null) pgClone1 = obj.Result;
+            else pgClone2 = obj.Result;
         }
         public void SetJumpToDirection(Vector2 dir)
         {
             hyperJumpDir = dir;
-            ShinesparkState = ShinesparkState.Full;
+            SparkState = SparkSate.Spark;
         }
         public void SetJumpAngleUp(bool leftLook)
         {
             if (leftLook) hyperJumpDir = Vector2.left + Vector2.up;
             else hyperJumpDir = Vector2.one;
-            ShinesparkState = ShinesparkState.Full;
+
+            SparkState = SparkSate.Spark;
         }
         public void SetJumpUp()
         {
             hyperJumpDir = Vector2.up;
-            ShinesparkState = ShinesparkState.Full;
+            SparkState = SparkSate.Spark;
         }
         private void OnCollision()
         {
+            collision = true;
             Vector2 perp = Vector2.Perpendicular(hyperJumpDir);
             hyperJumpDir = Vector2.zero;
+            rb.velocity = Vector2.zero;
             pgClone1.SetActive(true);
             pgClone2.SetActive(true);
             pgClone1.GetComponent<SpriteRenderer>().sprite = spriteRenderer.sprite;
@@ -146,23 +164,19 @@ namespace MetroidDX.Player.PowerUps
                 pgClone2.transform.Translate(-perp * Time.deltaTime * 3, Space.World);
                 yield return null;
             }
-            this.enabled = false;
         }
-        void FixedUpdate()
+        IEnumerator StartFixedUpdate()
         {
-            rb.velocity = hyperJumpDir * shinesParkVel * Time.deltaTime;
-            transform.position = coll.position;
-        }
-        private void OnEnable()
-        {
-            OnFulled?.Invoke();
-            PlayerControllerInput.instance.Enable();
-        }
-        private void OnDisable() => OnNone?.Invoke();
-    }
-}
+            while (!collision)
+            {
+                capsule.size = new Vector2(spriteRenderer.bounds.size.x - .1f, spriteRenderer.bounds.size.y - .1f);
+                capsule.transform.localPosition = new Vector2(0, spriteRenderer.bounds.size.y / 2);
 
-public enum ShinesparkState
-{
-    None = 0, Prepared = 1, Full = 2, Charged = 4
+                hurtBox.size = new Vector2(spriteRenderer.bounds.size.x, spriteRenderer.bounds.size.y);
+
+                rb.velocity = hyperJumpDir * shinesParkVel * Time.deltaTime;
+                yield return null;
+            }
+        }
+    }
 }

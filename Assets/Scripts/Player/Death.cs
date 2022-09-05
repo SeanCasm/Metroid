@@ -17,15 +17,15 @@ namespace MetroidDX.Player
         }
         private void OnEnable()
         {
-            GameEvents.instance.onPlayerDeathStart += StartAnimation;
+            PlayerEvents.current.onPlayerDeathStart += StartAnimation;
         }
         private void OnDisable()
         {
-            GameEvents.instance.onPlayerDeathStart -= StartAnimation;
+            PlayerEvents.current.onPlayerDeathStart -= StartAnimation;
         }
         private void StartAnimation()
         {
-            Vector3 parentPos = PlayerScriptsRefs.current.playerController.TransformCenter();
+            Vector3 parentPos = References.current.playerController.TransformCenter();
             transform.SetParent(null);
             FadeAnimationCanvas.instance.StartFadeIn();
             transform.position = parentPos;
@@ -35,7 +35,7 @@ namespace MetroidDX.Player
 
         private void AnimationFinished()
         {
-            GameEvents.instance.PlayerDeathFinish();
+            PlayerEvents.current.PlayerDeathFinish();
         }
     }
 }

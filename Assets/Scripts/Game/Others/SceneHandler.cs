@@ -9,6 +9,8 @@ using MetroidDX.Data;
 using MetroidDX.Game.Interactable;
 using MetroidDX.Events;
 using MetroidDX.Game.UI.Animations;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.EventSystems;
 
 namespace MetroidDX.Game
 {
@@ -18,8 +20,10 @@ namespace MetroidDX.Game
         [SerializeField] AssetReference initialRoom;
         private Action OnLoadGame;
         private GameObject scenario;
+        private InputSystemUIInputModule inputModule;
         private void Awake()
         {
+            inputModule = EventSystem.current.GetComponent<InputSystemUIInputModule>();
             if (current == null)
             {
                 current = this;
@@ -34,6 +38,7 @@ namespace MetroidDX.Game
         public void DestroyScenario() => Destroy(scenario);
         public void BackToMainMenu()
         {
+            inputModule.enabled = true;
             SceneManager.LoadSceneAsync(0, LoadSceneMode.Single);
         }
         private void StartingLoad()
@@ -42,6 +47,7 @@ namespace MetroidDX.Game
         }
         public void LoadFromNewGame()
         {
+            inputModule.enabled = false;
             FadeAnimationCanvas.instance.StartFadeIn(() =>
             {
                 AsyncOperation operation = SceneManager.LoadSceneAsync(1, LoadSceneMode.Single);
@@ -50,10 +56,12 @@ namespace MetroidDX.Game
         }
         public void LoadFromRetryScreen()
         {
+            inputModule.enabled = false;
             StartingLoad();
         }
         public void LoadFromSaveGame()
         {
+            inputModule.enabled = false;
             FadeAnimationCanvas.instance.StartFadeIn(() =>
             {
                 SaveStation.loaded = true;
@@ -67,6 +75,7 @@ namespace MetroidDX.Game
             {
                 yield return null;
             }
+            inputModule.enabled = true;
             DataHandler.LoadAll();
             Addressables.InstantiateAsync(
                 $"Assets/Prefabs/Scenarios/{DataHandler.sectorName}.prefab"
@@ -83,6 +92,8 @@ namespace MetroidDX.Game
         }
         void OnLoadCompleteSaveGame(AsyncOperationHandle<GameObject> obj)
         {
+            inputModule.enabled = true;
+
             Time.timeScale = 1f;
             DataHandler.isRestarting = false;
             GameEvents.instance.GameStart();
@@ -90,6 +101,8 @@ namespace MetroidDX.Game
         }
         void OnNewGameCompleteLoad(AsyncOperationHandle<GameObject> obj)
         {
+            inputModule.enabled = true;
+
             SetCurrentScenario(obj.Result);
             DataHandler.LoadPlayerDefaultData();
             Time.timeScale = 1f;

@@ -21,18 +21,16 @@ namespace MetroidDX.Player.Gun
         [SerializeField] GroundChecker groundChecker;
         [SerializeField] SpriteRenderer gunSprite;
         [SerializeField] GameObject charge;
+        [SerializeField] PlayerController pCont;
+        [SerializeField] JumpController jumpController;
+        [SerializeField] PlayerInventory inventory;
         public bool canShootBeams { get; set; } = true;
         public Action OnStand;
         private int[] beamsID { get; } = { 1, 2, 10 };
         private LimitedAmmo ammo;
         private int countableID;
-        private PlayerStatusBehaviour pStatus;
-        private PlayerController pCont;
-        private JumpController jumpController;
-        private PlayerInventory inventory;
         public GameObject beamToShoot { get; set; }
-        public FireType fireType { get; set; }
-        public bool isNormalFire => fireType == FireType.Normal;
+        public ShootMode fireType { get; set; } = ShootMode.None;
         public Action Fire { get; set; }
         private byte[] gunSelectedID = { 0, 1, 3 };
         public bool canInstantiate { get; set; } = true;
@@ -41,12 +39,8 @@ namespace MetroidDX.Player.Gun
         //0: missiles, 1: super missiles, 2: super bombs, 3: bouncing bomb
         public Dictionary<int, LimitedAmmo> limitedAmmo { get; set; } = new Dictionary<int, LimitedAmmo>();
         public bool GunMissileAmmoSelected => Array.Exists(gunSelectedID, item => item == pressCount);
-        void Awake()
+        void Start()
         {
-            inventory = GetComponent<PlayerInventory>();
-            pStatus = ControllerConnector.current.playerStatusBehaviour;
-            jumpController = ControllerConnector.current.jumpController;
-            pCont = ControllerConnector.current.playerController;
             SetBeam();
         }
         private void OnEnable()
@@ -89,7 +83,7 @@ namespace MetroidDX.Player.Gun
                 }
 
                 gunSprite.enabled = false;
-                if (!pStatus.isMorphball)
+                if (pCont.groundState != GroundState.Morphball)
                 {
                     OnStand = BombSelectionOnStand;
                     OnStand.Invoke();
@@ -108,7 +102,7 @@ namespace MetroidDX.Player.Gun
         public void OnShinesparkCollision() => canInstantiate = true;
         public void OnResetingShinespark()
         {
-            if (!pStatus.isDamaged)
+            if (pCont.status != Status.Damaged)
                 canInstantiate = true;
         }
         public void Charge(bool value) => charge.SetActive(value);
@@ -118,15 +112,7 @@ namespace MetroidDX.Player.Gun
             if (canShootBeams)
                 pool.ActiveNextPoolObject();
         }
-        private void ChargedCancelled()
-        {
-            if (fireType == FireType.Charged)
-            {
-                SetChargedShoot();
-                Fire();
-                SetNormalShoot();
-            }
-        }
+
         private void BombSelectionOnStand()
         {
             canShootBeams = true;
@@ -136,41 +122,11 @@ namespace MetroidDX.Player.Gun
                 pool.SetBeamToPool(beamToShoot);
             }
         }
-        void Charged() => fireType = FireType.Charged;
-        private void FireStarted(InputAction.CallbackContext context)
-        {
-            if (canInstantiate)
-            {
-                if (jumpController.IsJumping && pStatus.isStand)
-                    jumpController.ShootOnAir();
+        void Charged() => fireType = ShootMode.Charged;
 
-                if (!pStatus.isMorphball) Fire();
-                else SetBomb();
-
-                if (pCont.xInput != 0 && !jumpController.IsJumping && !jumpController.OnSpin && pCont.aimState == AngleAim.None)
-                    groundChecker.ShootOnWalk = true;
-            }
-        }
-        private void FirePerformed(InputAction.CallbackContext context)
+        void CancelFire()
         {
-            if (canInstantiate)
-            {
-                if (inventory.CheckItem(0) && canShootBeams)
-                {
-                    fireType = FireType.Charging;
-                    Charge(true); Invoke(nameof(Charged), 1.8f);
-                }
-            }
-        }
-        private void FireCanceled(InputAction.CallbackContext context)
-        {
-            if (canInstantiate)
-            {
-                ChargedCancelled();
-                fireType = FireType.Normal;
-                CancelInvoke(nameof(Charged));
-                Charge(false);
-            }
+            fireType = ShootMode.None;
         }
         private void ChargedShoot()
         {
@@ -273,7 +229,7 @@ namespace MetroidDX.Player.Gun
         public void PlayerOnMorphball()
         {
             Charge(false);
-            fireType = FireType.Normal;
+            fireType = ShootMode.None;
         }
         public void SetFullCapacity()
         {
@@ -289,16 +245,56 @@ namespace MetroidDX.Player.Gun
         public void OnFire(InputAction.CallbackContext context)
         {
             if (context.started)
-            {
-                FireStarted(context);
-            }
+                FireStarted();
             else if (context.performed)
-            {
-                FirePerformed(context);
-            }
+                FirePerformed();
             else if (context.canceled)
+                FireCanceled();
+
+
+            void FireStarted()
             {
-                FireCanceled(context);
+                if (canInstantiate)
+                {
+                    fireType = ShootMode.Normal;
+                    CancelInvoke(nameof(CancelFire));
+                    jumpController.TryShootOnAir();
+
+                    if (pCont.groundState != GroundState.Morphball)
+                        Fire();
+                    else
+                        SetBomb();
+                }
+            }
+            void FirePerformed()
+            {
+                if (canInstantiate)
+                {
+                    if (inventory.CheckItem(0) && canShootBeams)
+                    {
+                        fireType = ShootMode.Charging;
+                        Charge(true);
+                        Invoke(nameof(Charged), 1.8f);
+                    }
+                }
+            }
+
+            void FireCanceled()
+            {
+                if (canInstantiate)
+                {
+                    if (fireType == ShootMode.Charged)
+                    {
+                        SetChargedShoot();
+                        Fire();
+                        SetNormalShoot();
+                    }
+
+                    fireType = ShootMode.None;
+                    CancelInvoke(nameof(Charged));
+                    Charge(false);
+                    Invoke(nameof(CancelFire), 2.5f);
+                }
             }
         }
 
@@ -314,9 +310,9 @@ namespace MetroidDX.Player.Gun
         }
     }
 }
-public enum FireType
+public enum ShootMode
 {
-    Normal, Charging, Charged
+    Normal, Charging, Charged, None
 }
 public enum AngleAim
 {

@@ -2,162 +2,144 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System;
-using UnityEngine.Events;
 using MetroidDX.GameInput;
 using MetroidDX.Player.Gun;
-using MetroidDX.Player.PowerUps;
+using MetroidDX.Player.Mechanincs;
+using static Metroid;
+using MetroidDX.Events;
 
 namespace MetroidDX.Player
 {
-
-    public class PlayerController : MonoBehaviour
+    public class PlayerController : MonoBehaviour, IPlayerActions
     {
         #region Properties
+        [Header("References")]
+        [SerializeField] Shinespark shinespark;
+        [SerializeField] PlayerRunning playerRunning;
+        [SerializeField] JumpController jumpController;
+        [SerializeField] HandCannon handCannon;
         [SerializeField] CapsuleCollider2D capsule;
-        [SerializeField] BoxCollider2D hurtBox;
         [SerializeField] Transform camHandle;
-        [SerializeField] PlayerFXHandler playerFX;
+        [SerializeField] SpriteRenderer spriteRenderer;
         [Header("Floor config")]
         [SerializeField] GroundChecker groundChecker;
-        [SerializeField] float spinOffset;
-        [Header("Running and Speed Booster config")]
-        [SerializeField, Range(0, 100)] float speed = 88f;
-        [SerializeField] SpeedBooster speedBoosterComp;
-        [SerializeField] Shinespark shinespark;
-        [Tooltip("Standard running without any boost.")]
-        [SerializeField, Range(0, 140)] float runningSpeed = 100;
-        [Tooltip("Speed Booster max speed")]
-        [SerializeField, Range(100, 200)] float speedBooster = 140;
-        [SerializeField, Range(100, 200)] float maxSpeed;
-        [SerializeField, Range(0.14f, 3)] float speedIncreaseOverTime = 1.5f;
-        [Header("Misc events")]
-        [SerializeField] UnityEvent onMorphball;
-        private float yInput = 0, xVelocity, currentSpeed, angleAim;
-        public float spriteCenter { get; private set; }
+        private float yInput = 0, spriteCenter;
         public float xInput { get; set; } = 0;
-        private Animator anim;
-        private PlayerControllerBehaviour pBehaviour;
-        private PlayerStatusBehaviour pStatus;
-         private JumpController jumpController;
-        private SpriteRenderer spriteRenderer;
-        private HandCannon gun;
-        private RunningState runningState = RunningState.None;
-        public AngleAim aimState { get; private set; } = AngleAim.None;
-        private int aimUpDown = 0;
         public float slow { get; set; } = 1;
         public float morphballSlow { get; set; } = 1;
+        private Animator anim;
+        public AngleAim aimState { get; private set; } = AngleAim.None;
+        public GroundState groundState { get; private set; } = GroundState.Stand;
+        public Status status { get; set; } = Status.Normal;
         private bool groundOverHead;
         public bool canMorph { get; set; } = true;
         public bool leftLook { get; set; }
-        int[] animatorHash = new int[27];
-
+        private int aimUpDown, angleAim;
+        int[] animHash = new int[1];
         public Rigidbody2D rb { get; private set; }
         #endregion
         #region Unity methods
         void Start()
         {
             rb = GetComponent<Rigidbody2D>();
+            rb.sharedMaterial.bounciness = 0;
             anim = GetComponentInChildren<Animator>();
-            for (int i = 0; i < anim.parameterCount; i++) animatorHash[i] = Animator.StringToHash(anim.parameters[i].name);
+            animHash = new int[anim.parameterCount];
+            for (int i = 0; i < anim.parameterCount; i++)
+                animHash[i] = Animator.StringToHash(anim.parameters[i].name);
 
-            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-
-            gun = ControllerConnector.current.handCannon;
-            pBehaviour = ControllerConnector.current.pCBehaviour;
-            pStatus = ControllerConnector.current.playerStatusBehaviour;
-            jumpController = ControllerConnector.current.jumpController;
-
-            currentSpeed = speed;
+            PlayerControllerInput.instance.EnableAndSetCallbacks(this);
         }
 
         void Update()
         {
             camHandle.position = TransformCenter();
             groundOverHead = groundChecker.GroundOverHead();
-            if (!pStatus.isDamaged)
+            capsule.size = new Vector2(.075f, spriteRenderer.bounds.size.y);
+            capsule.transform.localPosition = new Vector2(0, spriteRenderer.bounds.size.y / 2);
+            spriteCenter = spriteRenderer.bounds.size.y / 2;
+            if (status != Status.Damaged)
             {
-                spriteCenter = spriteRenderer.bounds.size.y / 2;
-                hurtBox.transform.position = capsule.bounds.center;
-                hurtBox.size = new Vector2(capsule.bounds.size.x + .01f, capsule.bounds.size.y + .01f);
-
                 groundChecker.SetFloorChecking();
 
                 if (groundChecker.isGrounded)
                     OnGround();
                 else
-                {
-                    jumpController.OnAir(spriteCenter, aimUpDown == 0, angleAim == 0);
-                }
+                    jumpController.OnAir(spriteCenter);
+
                 jumpController.xInput = xInput;
             }
         }
 
         void FixedUpdate()
         {
-            if (!pStatus.isDamaged)
+            if (status != Status.Damaged)
             {
-                if (groundOverHead && !pStatus.isMorphball)
+                if (groundOverHead && groundState != GroundState.Morphball)
                     xInput = 0;
 
-                xVelocity = xInput * (currentSpeed * slow) * Time.deltaTime;
 
-                if (!groundChecker.isGrounded)
+                float xVelocity = playerRunning.RunningVelCalculaiton(xInput, slow);
+                if (groundChecker.isGrounded)
+                    groundChecker.FixedUpdateOnGround(xInput, xVelocity);
+                else
                     jumpController.VelocityInAir(xVelocity, slow);
 
-                groundChecker.FixedUpdateOnGround(xInput, xVelocity);
             }
         }
         void LateUpdate()
         {
-            if (Time.timeScale > 0 && shinespark.ShinesparkState != ShinesparkState.Full) AnimStates();
+            AnimStates();
         }
 
         #endregion
-        public void SetAnimation(int index, bool enable) => anim.SetBool(animatorHash[index], enable);
-
+        public void OnEvent(Vector2 position, float time)
+        {
+            anim.SetBool(animHash[14], true);
+            PlayerControllerInput.instance.Disable();
+            SetTransformCenter(position);
+            SetConstraints(RigidbodyConstraints2D.FreezeAll);
+            Invoke("StopAnimation", time);
+        }
+        /// <summary>
+        /// Called in animation event when saving or picking up gravity jump item.
+        /// </summary>
+        public void StopAnimation()
+        {
+            anim.SetBool(animHash[14], false);
+            References.current.playerController.SetConstraints(RigidbodyConstraints2D.FreezeRotation);
+            PauseInput.instance.Enable();
+            GameMenuInput.instance.Enable();
+            PlayerControllerInput.instance.Enable();
+            HandCannonInput.instance.Enable();
+        }
         public Vector3 TransformCenter()
         {
-            return jumpController.OnSpin ? transform.position : new Vector3(transform.position.x, transform.position.y + spriteCenter);
+            return jumpController.CurrentJump == JumpType.Move
+            ? new Vector3(transform.position.x, transform.position.y + spriteCenter)
+            : transform.position;
         }
         #region On ground methods
         void OnGround()
         {
             xInput = groundChecker.WallAndSlopeCheck(xInput);
-
-            if (xInput != 0f)
-            {
-                if (runningState == RunningState.Running && slow == 1)
-                {
-                    currentSpeed += speedIncreaseOverTime;
-                    if (currentSpeed >= maxSpeed) currentSpeed = maxSpeed;
-                    if (currentSpeed >= speedBooster)
-                    {
-                        runningState = RunningState.MaxSpeed;
-                        speedBoosterComp.InvokeGhost();
-                    }
-                }
-                return;
-            }
-
-            if (runningState == RunningState.MaxSpeed && shinespark.ShinesparkState != ShinesparkState.Charged)
-                speedBoosterComp.CancelGhost();
-
-            rb.velocity = Vector2.zero;
-            currentSpeed = speed;
+            playerRunning.Run(xInput, slow);
         }
         internal void FirstOnGround(float y)
         {
-            aimUpDown = 0;
-            if (jumpController.isSpinJumping)
+            if (aimUpDown < 0)
+                aimUpDown = 0;
+
+            if (jumpController.jumpType != JumpType.Default &&
+            jumpController.jumpType != JumpType.None)
             {
                 StartCoroutine(FixPivot(y));
                 if (groundOverHead)
-                    pStatus.Crouch();
+                    handCannon.OnStand?.Invoke();
+
             }
 
             jumpController.FirstOnGround();
-            playerFX.StopAudio(StopAction.All);
         }
         /// <summary>
         /// Fix the transform.position pivot center when player arrives to the ground at spin jump.
@@ -167,96 +149,73 @@ namespace MetroidDX.Player
         IEnumerator FixPivot(float y)
         {
             yield return new WaitWhile(() =>
-                anim.GetBool(animatorHash[9]) ||
-                anim.GetBool(animatorHash[12]) ||
-                anim.GetBool(animatorHash[14])
+                anim.GetBool(animHash[6]) ||
+                anim.GetBool(animHash[8]) ||
+                anim.GetBool(animHash[10])
             );
             transform.position = new Vector3(transform.position.x, y, 0);
         }
 
         #endregion
         public void SetVelocity(Vector2 velocity) => rb.velocity = velocity;
-        #region On air methods 
 
-        #endregion
         private void AnimStates()
         {
-            anim.SetBool(animatorHash[0], angleAim < 0);
-            anim.SetBool(animatorHash[1], angleAim > 0);
-            anim.SetBool(animatorHash[2], pStatus.isMorphball);
-            anim.SetBool(animatorHash[3], groundChecker.isGrounded && xInput != 0 && !groundChecker.wallInFront && !groundOverHead); //walk
-            anim.SetBool(animatorHash[4], (groundChecker.ShootOnWalk || !gun.isNormalFire) && groundChecker.isGrounded && xInput != 0);
-            anim.SetBool(animatorHash[5], pStatus.isCrouched);
-            anim.SetBool(animatorHash[6], leftLook);
-            anim.SetBool(animatorHash[7],/*idle*/groundChecker.isGrounded && xInput == 0);
-            anim.SetBool(animatorHash[8], groundChecker.isGrounded);
+            anim.SetBool(animHash[0], groundState == GroundState.Morphball);
+            anim.SetBool(animHash[1], groundChecker.isGrounded && xInput != 0 && !groundChecker.wallInFront && !groundOverHead); //walk
+            anim.SetBool(animHash[2], handCannon.fireType != ShootMode.None && xInput != 0);
+            anim.SetBool(animHash[3], groundState == GroundState.Crouched);
+            anim.SetBool(animHash[4],/*idle*/groundChecker.isGrounded && xInput == 0);
+            anim.SetBool(animHash[5], groundChecker.isGrounded);
+            anim.SetInteger(animHash[13], angleAim);
             jumpController.AnimStates();
 
-            anim.SetFloat("VerticalVelocity", rb.velocity.y);
-            anim.SetFloat("AnimSpeed", slow > morphballSlow ? morphballSlow : slow);
-            anim.SetInteger("upDown", aimUpDown);
-            anim.SetInteger("leftRight", (int)xInput);
+            anim.SetFloat(animHash[14], slow > morphballSlow ? morphballSlow : slow);
+            anim.SetInteger(animHash[15], aimUpDown);
+            anim.SetFloat(animHash[16], rb.velocity.y);
         }
         #region Delayed Methods
-        void HyperJumpTimeAction()
-        {
-            runningState = RunningState.None;
-            shinespark.ShinesparkState = ShinesparkState.None;
-            speedBoosterComp.CancelGhost();
-            if (shinespark.ShinesparkState != ShinesparkState.Full) speedBoosterComp.SetSpeedBooster(false);
-        }
+
         #endregion
         #region Public methods
-        public void OnShinesparkFull()
+        private void OnShinesparkFull()
         {
             rb.gravityScale = 0;
-            runningState = RunningState.None;
-            pStatus.Powered();
+            status = Status.Powered;
             anim.Rebind();
-            jumpController.OnShinesparkFull();
             this.enabled = false;
         }
-        public void OnShinesparkNone()
+        private void OnShinesparkNone()
         {
-            if (!pStatus.isDamaged)
-                pStatus.Normal();
+            ResetState();
+            if (status != Status.Damaged)
+                status = Status.Normal;
 
-            rb.gravityScale = groundChecker.isGrounded ? 8 : 1;
             this.enabled = groundChecker.checkFloor = true;
         }
-
-        #region Rigidbody
-
-        #endregion
-        #region Animator
-        #endregion
-        public void SetSpeedToDefault() => maxSpeed = runningSpeed;
-        public void SetSpeedToBooster() => maxSpeed = speedBooster;
-        //Called in PlayerKnockBack UnityEvent
         public void SetDamageState()
         {
             ResetState();
-            pStatus.Damaged();
-            if (!pStatus.isMorphball)
+            PlayerControllerInput.instance.Disable();
+            status = Status.Damaged;
+            if (groundState != GroundState.Morphball)
                 anim.SetTrigger("Hitted");
+            enabled = false;
+            Invoke("RestoreValuesAfterHit", .25f);
         }
         public void ResetState()
         {
             CancelInvoke();
-            groundChecker.ResetState();
-            PlayerControllerInput.instance.Disable();
-            jumpController.ResetState();
-            groundChecker.isGrounded = false;
             xInput = yInput = 0;
-            angleAim = 0;
-            aimUpDown = 0;
-            HyperJumpTimeAction();
-            gun.fireType = FireType.Normal;
-            if (!pStatus.isMorphball)
-                pStatus.Stand();
+            aimUpDown = angleAim = 0;
+            groundChecker.ResetState();
+            jumpController.ResetState();
+            shinespark.AbortHyperJump();
+            playerRunning.StopRun();
+            handCannon.fireType = ShootMode.None;
+            if (groundState != GroundState.Morphball)
+                handCannon.OnStand?.Invoke();
 
-            runningState = RunningState.None;
-            shinespark.ShinesparkState = ShinesparkState.None;
             anim.Rebind();
             AnimStates();
             anim.SetFloat("AnimSpeed", 1);
@@ -265,8 +224,8 @@ namespace MetroidDX.Player
         public void SetTransformCenter(Vector3 vector) => transform.position = vector;
         public void RestoreValuesAfterHit()
         {
-            pStatus.Normal();
-            if (groundOverHead && !pStatus.isMorphball) pStatus.Crouch();
+            status = Status.Normal;
+            if (groundOverHead && groundState != GroundState.Morphball) handCannon.OnStand?.Invoke();
             if (!PlayerControllerInput.instance.lockFireInput) PlayerControllerInput.instance.Enable();
             groundChecker.checkFloor = enabled = true;
         }
@@ -286,9 +245,19 @@ namespace MetroidDX.Player
                 SetConstraints(RigidbodyConstraints2D.FreezeRotation);
             }
         }
+        private void DoMorph()
+        {
+            if (canMorph)
+            {
+                groundState = GroundState.Morphball;
+                aimUpDown = angleAim = 0;
+                jumpController.CurrentJump = JumpType.None;
 
+                anim.SetTrigger("DoMorph");
+            }
+        }
         #region Aim methods
-        public void AngleAimUpCanceled(InputAction.CallbackContext context)
+        private void AngleAimUpCanceled()
         {
             switch (aimState)
             {
@@ -303,9 +272,9 @@ namespace MetroidDX.Player
             }
             aimUpDown = 0;
         }
-        public void AngleAimUp(InputAction.CallbackContext context)
+        private void AngleAimUp()
         {
-            if (aimState != AngleAim.Down) AimUp();
+            if (aimState != AngleAim.Down) DoAngleAimUp();
             else
             {
                 aimState = AngleAim.Both;
@@ -313,9 +282,8 @@ namespace MetroidDX.Player
                 aimUpDown = 1;
                 CheckAimUp();
             }
-            groundChecker.ShootOnWalk = false;
         }
-        public void AngleAimDownCanceled(InputAction.CallbackContext context)
+        private void AngleAimDownCanceled()
         {
             switch (aimState)
             {
@@ -328,11 +296,11 @@ namespace MetroidDX.Player
                     angleAim = 0;
                     break;
             }
-            aimUpDown = 0;
         }
-        public void AngleAimDown(InputAction.CallbackContext context)
+        public void AngleAimDown()
         {
-            if (aimState != AngleAim.Up) AimDown();
+            if (aimState != AngleAim.Up)
+                DoAngleAimDown();
             else
             {
                 aimState = AngleAim.Both;
@@ -340,169 +308,274 @@ namespace MetroidDX.Player
                 aimUpDown = 1;
                 CheckAimUp();
             }
-            groundChecker.ShootOnWalk = false;
+        }
+        private void AimUpWhenIdle()
+        {
+            if (xInput == 0 && angleAim == 0)
+                aimUpDown = 1;
+        }
+        private void AimUpWhenCrouch()
+        {
+            if (!groundOverHead)
+            {
+                groundState = GroundState.Stand;
+                handCannon.OnStand?.Invoke();
+            }
+        }
+        private void AimUpWhenMorph()
+        {
+            if (!groundOverHead)
+            {
+                groundState = GroundState.Crouched;
+                handCannon.OnStand?.Invoke();
+            }
+        }
+        private void AimUpWhenOnAir()
+        {
+            if (!groundOverHead)
+            {
+                handCannon.OnStand?.Invoke();
+                aimUpDown = 1;
+                jumpController.CurrentJump = JumpType.None;
+            }
+        }
+        private void CheckAimDown()
+        {
+            if (!groundChecker.isGrounded)
+            {
+                if (groundState != GroundState.Morphball && xInput == 0f && aimState == AngleAim.None)
+                {
+                    aimUpDown = -1;
+                    angleAim = 0;
+                }
+                return;
+            }
+            switch (groundState)
+            {
+                case GroundState.Stand:
+                    if (xInput == 0)
+                    {
+                        groundState = GroundState.Crouched;
+                        handCannon.OnStand?.Invoke();
+                    }
+                    break;
+                case GroundState.Crouched:
+                    DoMorph();
+                    break;
+            }
         }
         private void CheckAimUp()
         {
             if (groundChecker.isGrounded)
             {
-                pStatus.DoGroundState(
-                    () => { if (xInput == 0 && angleAim == 0) aimUpDown = 1; },
-                    () => { if (!groundOverHead && aimState != AngleAim.Both) pStatus.Stand(); },
-                    () => { if (!groundOverHead) pStatus.Crouch(); }
-                );
 
-                return;
-            }
-            pStatus.DoGroundState(
-                () => { if (angleAim == 0) aimUpDown = 1; },
-                () =>
+                switch (groundState)
                 {
-                    if (!groundOverHead)
-                    {
-                        pStatus.Stand();
-                        aimUpDown = 1;
-                        jumpController.OnSpin = false;
-                    }
-                },
-                () => { }
-            );
-        }
-        private void OnMorphBall()
-        {
-            onMorphball?.Invoke();
-            angleAim = 0;
-            aimUpDown = 0;
-        }
-        private void AimUp()
-        {
-            angleAim = 1;
-            aimState = AngleAim.Up;
-            aimUpDown = 0;
-            if (shinespark.ShinesparkState == ShinesparkState.Prepared)
+                    case GroundState.Stand:
+                        AimUpWhenIdle();
+                        break;
+                    case GroundState.Crouched:
+                        AimUpWhenCrouch();
+                        break;
+                    case GroundState.Morphball:
+                        AimUpWhenMorph();
+                        break;
+                }
+            }
+            else
             {
-                shinespark.SetJumpAngleUp(leftLook);
-                anim.SetTrigger("HyperJump LR");
+                if (shinespark.SparkState == SparkSate.Prepared)
+                {
+                    shinespark.SetJumpUp();
+                    anim.SetTrigger("HyperJump up");
+                    return;
+                }
+
+                if (groundState == GroundState.Stand)
+                    AimUpWhenOnAir();
             }
         }
-        private void AimDown()
+
+        private void DoAngleAimUp()
         {
-            aimState = AngleAim.Down;
-            angleAim = -1;
             aimUpDown = 0;
+            if (aimState == AngleAim.Down)
+            {
+                aimUpDown = 1;
+                angleAim = 0;
+                aimState = AngleAim.Both;
+            }
+            else
+            {
+                angleAim = 1;
+                aimState = AngleAim.Up;
+                if (shinespark.SparkState == SparkSate.Prepared)
+                {
+                    shinespark.SetJumpAngleUp(leftLook);
+                    anim.SetTrigger("HyperJump LR");
+                }
+            }
         }
+        private void DoAngleAimDown()
+        {
+            aimUpDown = 0;
+            if (aimState == AngleAim.Up)
+            {
+                aimUpDown = 1;
+                angleAim = 0;
+                aimState = AngleAim.Both;
+            }
+            else
+            {
+                aimState = AngleAim.Down;
+                angleAim = -1;
+            }
+        }
+        #endregion
         public void OnLeft(bool value)
         {
             leftLook = value;
             transform.eulerAngles = value ? new Vector2(0, 180) : new Vector2(0, 0);
         }
         #endregion
-
-        public void MoveHorStartedAction()
-        {
-            aimUpDown = 0;
-
-            if (xInput < 0 && !leftLook) OnLeft(true);
-            else if (xInput > 0 && leftLook) OnLeft(false);
-            if (shinespark.ShinesparkState != ShinesparkState.Prepared)
-            {
-                if (pStatus.isCrouched && !groundOverHead) pStatus.Stand();
-            }
-            else
-            {
-                shinespark.SetJumpToDirection(new Vector2(xInput, 0));
-                anim.SetTrigger("HyperJump LR");
-                CancelInvoke("HyperJumpTimeAction");
-            }
-        }
-        public void MoveHorCanceledAction()
-        {
-            if (angleAim > 0) AimUp();
-            else if (angleAim < 0) AimDown();
-
-            if (groundChecker.isGrounded && speedBoosterComp.isInvoking)
-                speedBoosterComp.CancelGhost();
-            groundChecker.ShootOnWalk = false;
-        }
-        public void MoveVerStartedAction()
-        {
-            if (shinespark.ShinesparkState != ShinesparkState.Prepared)
-            {
-                if (yInput > 0f) CheckAimUp();
-                else if (yInput < 0f)
-                {
-                    if (runningState == RunningState.MaxSpeed && groundChecker.isGrounded && !IsInvoking("HyperJumpTimeAction"))
-                    {
-                        shinespark.ShinesparkState = ShinesparkState.Charged;
-                        speedBoosterComp?.SetSpeedBooster(true);
-                        Invoke("HyperJumpTimeAction", 2f);
-                    }
-                    if (!pStatus.isMorphball && xInput == 0f && aimState == AngleAim.None && !groundChecker.isGrounded) { aimUpDown = -1; angleAim = 0; }
-                    else if (canMorph && pStatus.isCrouched)
-                        pStatus.Morph(OnMorphBall);
-                    else if (pStatus.isStand && groundChecker.isGrounded && xInput == 0)
-                        pStatus.Crouch();
-                }
-            }
-            else
-            {
-                if (yInput > 0)
-                {
-                    CancelInvoke("HyperJumpTimeAction");
-                    shinespark.SetJumpUp();
-                    anim.SetTrigger("HyperJump up");
-                    jumpController.onJumpingState = false;
-                }
-            }
-        }
-        public void MoveVerCanceledAction()
-        {
-            if (aimState == AngleAim.None && aimUpDown > 0) aimUpDown = 0;
-        }
-        public void MoveHorStarted(InputAction.CallbackContext context)
-        {
-            xInput = context.ReadValue<float>() > 0 ? 1 : -1;
-            if (Time.deltaTime > 0) MoveHorStartedAction();
-            else PlayerControllerInput.instance.AddToUnscaledActions(2, MoveHorStartedAction);
-        }
-        public void MoveHorCanceled(InputAction.CallbackContext context)
+        public void OnAD(InputAction.CallbackContext context)
         {
             xInput = context.ReadValue<float>();
-            if (Time.deltaTime > 0) MoveHorCanceledAction();
-            else PlayerControllerInput.instance.AddToUnscaledActions(0, MoveHorCanceledAction);
-        }
-        public void MoveVerStarted(InputAction.CallbackContext context)
-        {
-            yInput = context.ReadValue<float>();
-            if (Time.deltaTime > 0) MoveVerStartedAction();
-            else PlayerControllerInput.instance.AddToUnscaledActions(3, MoveVerStartedAction);
-        }
-        public void MoveVerCanceled(InputAction.CallbackContext context)
-        {
-            yInput = context.ReadValue<float>();
-
-            if (Time.deltaTime > 0) MoveVerCanceledAction();
-            else PlayerControllerInput.instance.AddToUnscaledActions(1, MoveVerCanceledAction);
-        }
-        public void QuickMorphball(InputAction.CallbackContext context)
-        {
-            if (canMorph)
+            if (context.started)
             {
-                groundChecker.ShootOnWalk = false;
-                pStatus.Morph(OnMorphBall);
+                if (Time.deltaTime > 0) StartedAction();
+                else PlayerControllerInput.instance.AddToUnscaledActions(2, StartedAction);
+            }
+            else if (context.canceled)
+            {
+                if (Time.deltaTime > 0) CancelAction();
+                else PlayerControllerInput.instance.AddToUnscaledActions(0, CancelAction);
+            }
+
+            void StartedAction()
+            {
+                aimUpDown = 0;
+                if (groundState == GroundState.Crouched)
+                    groundState = GroundState.Stand;
+
+                if (xInput < 0 && !leftLook) OnLeft(true);
+                else if (xInput > 0 && leftLook) OnLeft(false);
+
+                if (shinespark.SparkState != SparkSate.Charged)
+                {
+                    if (groundState == GroundState.Crouched && !groundOverHead)
+                        handCannon.OnStand?.Invoke();
+                }
+                if (shinespark.SparkState == SparkSate.Prepared)
+                {
+                    shinespark.SetJumpToDirection(new Vector2(xInput, 0));
+                    anim.SetTrigger("HyperJump LR");
+                }
+            }
+
+            void CancelAction()
+            {
+                if (angleAim > 0) AngleAimUp();
+                else if (angleAim < 0) AngleAimDown();
+
+                if (groundState == GroundState.Stand)
+                {
+                    StartCoroutine("WaitShinespark", playerRunning.runningState);
+                }
+                else
+                {
+                    playerRunning.StopRun();
+                }
             }
         }
-        public void Run(InputAction.CallbackContext context)
+        IEnumerator WaitShinespark(RunningState prev)
         {
-            if (groundChecker.isGrounded && !pStatus.isMorphball && xInput != 0)
-                runningState = RunningState.Running;
+            playerRunning.StopRun();
+            yield return new WaitForSeconds(.1f);
+            if (groundState == GroundState.Crouched && prev == RunningState.Running
+            && !playerRunning.isMaxSpeedDefault)
+                shinespark.SparkState = SparkSate.Charged;
         }
-        public void RunCanceled(InputAction.CallbackContext context)
+        public void OnWS(InputAction.CallbackContext context)
         {
-            if (groundChecker.isGrounded && !pStatus.isMorphball) { currentSpeed = speed; runningState = RunningState.None; }
-            if (groundChecker.isGrounded && speedBoosterComp.isInvoking) speedBoosterComp.CancelGhost();
+            yInput = context.ReadValue<float>();
+            if (context.started)
+            {
+                if (Time.deltaTime > 0) StartedAction();
+                else PlayerControllerInput.instance.AddToUnscaledActions(3, StartedAction);
+            }
+            else if (context.canceled)
+            {
+                if (Time.deltaTime > 0) CanceledAction();
+                else PlayerControllerInput.instance.AddToUnscaledActions(1, CanceledAction);
+            }
+
+            void StartedAction()
+            {
+                // jumpController.CurrentJump = JumpType.None;
+                if (yInput > 0f) CheckAimUp();
+                else if (yInput < 0f) CheckAimDown();
+            }
+
+            void CanceledAction()
+            {
+                if (aimState == AngleAim.None && aimUpDown > 0)
+                    aimUpDown = 0;
+            }
+        }
+        public void OnMorphball(InputAction.CallbackContext context)
+        {
+            if (context.started) DoMorph();
+        }
+        public void OnRun(InputAction.CallbackContext context)
+        {
+            if (!groundChecker.isGrounded) return;
+
+
+            if (context.started)
+            {
+                if (groundState == GroundState.Stand && xInput != 0)
+                    playerRunning.runningState = RunningState.Running;
+            }
+            else if (context.canceled)
+            {
+                if (groundState == GroundState.Stand && xInput != 0)
+                {
+                    StartCoroutine("WaitShinespark", playerRunning.runningState);
+                }
+            }
+        }
+        public void OnJump(InputAction.CallbackContext context)
+        {
+            if (context.started)
+            {
+                if (groundState != GroundState.Crouched)
+                    jumpController.Jump();
+            }
         }
 
-        #endregion
+        public void OnAngleAimUp(InputAction.CallbackContext context)
+        {
+            if (context.started)
+                DoAngleAimUp();
+            else if (context.canceled)
+                AngleAimUpCanceled();
+
+        }
+        public void OnAngleAimDown(InputAction.CallbackContext context)
+        {
+            if (context.started)
+                DoAngleAimDown();
+            else if (context.canceled)
+                AngleAimDownCanceled();
+        }
+    }
+    public enum Status
+    {
+        Normal = 0, Powered = 1, Damaged = 2
+    }
+    public enum GroundState
+    {
+        Crouched, Morphball, Stand
     }
 }

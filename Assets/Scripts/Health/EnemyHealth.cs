@@ -62,7 +62,7 @@ namespace MetroidDX.Enemy
         {
             if (other.CompareTag("Player") && !freezed)
             {
-                if (!PlayerScriptsRefs.current.pStatus.isPowered)
+                if (References.current.playerController.status != Status.Powered)
                 {
                     PlayerKnockBack playerKnockBack = other.GetComponent<PlayerKnockBack>();
                     playerKnockBack.HitPlayer(collideDamage, transform.position.x);

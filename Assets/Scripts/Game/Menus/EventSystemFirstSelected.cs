@@ -7,31 +7,17 @@ using UnityEngine.EventSystems;
 /// </summary>
 public class EventSystemFirstSelected : MonoBehaviour
 {
-    [SerializeField] MenuPointer menuPointerFromMenu;
     [SerializeField] bool pointerForLeft = true;
     private void OnEnable()
     {
-        Invoke("DelayFix", .1f);
+        Invoke("SetFirst", .1f);
     }
-    private void DelayFix()
+    public void SetFirst()
     {
-        menuPointerFromMenu.gameObject.SetActive(true);
-
         EventSystem.current.SetSelectedGameObject(gameObject);
         if (pointerForLeft)
-            menuPointerFromMenu.SetPointerPosition(GetComponent<RectTransform>());
+            MenuPointer.current.SetPointerPosition(gameObject.GetComponent<RectTransform>());
         else
-            menuPointerFromMenu.SetPositionItemMenuRight(GetComponent<RectTransform>());
-
-    }
-    public void SetFirst(GameObject firstSelect)
-    {
-        menuPointerFromMenu.gameObject.SetActive(true);
-
-        EventSystem.current.SetSelectedGameObject(firstSelect);
-        if (pointerForLeft)
-            menuPointerFromMenu.SetPointerPosition(firstSelect.GetComponent<RectTransform>());
-        else
-            menuPointerFromMenu.SetPositionItemMenuRight(firstSelect.GetComponent<RectTransform>());
+            MenuPointer.current.SetPositionItemMenuRight(gameObject.GetComponent<RectTransform>());
     }
 }

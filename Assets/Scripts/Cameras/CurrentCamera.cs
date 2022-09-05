@@ -15,11 +15,11 @@ public class CurrentCamera : MonoBehaviour
     private Collider2D scenarioConfiner, hideConfiner;
     private void OnEnable()
     {
-        GameEvents.instance.onPlayerDeathStart += PlayerDeathCamera;
+        PlayerEvents.current.onPlayerDeathStart += PlayerDeathCamera;
     }
     private void OnDisable()
     {
-        GameEvents.instance.onPlayerDeathStart -= PlayerDeathCamera;
+        PlayerEvents.current.onPlayerDeathStart -= PlayerDeathCamera;
     }
     private void Awake()
     {

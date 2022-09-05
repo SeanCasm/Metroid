@@ -12,12 +12,12 @@ namespace MetroidDX.Game.UI
         private TextMeshProUGUI messageText;
         private void OnEnable()
         {
-            GameEvents.instance.onPlayerDeathStart += HideMessage;
+            PlayerEvents.current.onPlayerDeathStart += HideMessage;
 
         }
         private void OnDisable()
         {
-            GameEvents.instance.onPlayerDeathStart -= HideMessage;
+            PlayerEvents.current.onPlayerDeathStart -= HideMessage;
 
         }
         private void Start()

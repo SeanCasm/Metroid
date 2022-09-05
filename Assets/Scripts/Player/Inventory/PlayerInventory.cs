@@ -3,6 +3,7 @@ using UnityEngine;
 using MetroidDX.Player.Health;
 using MetroidDX.Data;
 using MetroidDX.Player.Gun;
+using MetroidDX.Player.Mechanincs;
 
 namespace MetroidDX.Player.Inventory
 {
@@ -14,16 +15,16 @@ namespace MetroidDX.Player.Inventory
         [SerializeField] BaseData baseData;
         [SerializeField] ButtonUtilities buttonEssentials;
         [SerializeField] HandCannon gun;
-        [SerializeField] PlayerFXHandler playerFX;
         [SerializeField] SkinSwapper skin;
         [SerializeField] PlayerHealth playerHealth;
         [SerializeField] TouchpadHandler touchpadHandler;
+        [SerializeField] PlayerRunning playerRunning;
+        [SerializeField] PlayerController playerController;
         public static System.Action GravitySetted;
         public ButtonUtilities bUtilities { get => buttonEssentials; set => buttonEssentials = value; }
         public static System.Action GravityUnsetted;
         private GameData data;
         private JumpController jumpController;
-        private PlayerController pCont;
         public Dictionary<int, bool> playerItems { get; set; } = new Dictionary<int, bool>();
         public List<int> reserveIdentifiers { get; set; } = new List<int>();
         #endregion
@@ -31,8 +32,7 @@ namespace MetroidDX.Player.Inventory
 
         void Start()
         {
-            jumpController = ControllerConnector.current.jumpController;
-            pCont = ControllerConnector.current.playerController;
+            jumpController = GetComponent<JumpController>();
         }
         #endregion
         #region Public methods
@@ -70,7 +70,7 @@ namespace MetroidDX.Player.Inventory
         }
         public void SwapMorphItem(bool active)
         {
-            pCont.canMorph = active;
+            playerController.canMorph = active;
         }
         /// <summary>
         /// Checks if a item is selected.
@@ -119,33 +119,32 @@ namespace MetroidDX.Player.Inventory
 
         public void SetSpaceJump()
         {
-            playerFX.StopJumps();
             if (CheckItem(9))
             {
-                if (jumpController.jumpType == JumpType.Default) jumpController.jumpType = JumpType.Space;
+                if (jumpController.CurrentJump == JumpType.Default) jumpController.CurrentJump = JumpType.Space;
                 jumpController.SetGravityJump();
             }
             else
             {
-                if (CheckItem(5)) jumpController.jumpType = JumpType.Screw;
-                else jumpController.jumpType = JumpType.Default;
+                if (CheckItem(5)) jumpController.CurrentJump = JumpType.Screw;
+                else jumpController.CurrentJump = JumpType.Default;
                 jumpController.SetNormalJump();
             }
         }
         public void SetScrewAttack()
         {
-            playerFX.StopJumps();
             if (CheckItem(5))
             {
-                if (jumpController.jumpType != JumpType.Screw) jumpController.jumpType = JumpType.Screw;
+                if (jumpController.jumpType != JumpType.Screw) 
+                    jumpController.CurrentJump = JumpType.Screw;
             }
             else
             {
                 skin.SetScrewAttack(false);
-                if (jumpController.OnSpin) playerHealth.invulnerable = false;
+                // if (jumpController.CurrentJump) playerHealth.invulnerable = false;
 
-                if (CheckItem(9)) jumpController.jumpType = JumpType.Space;
-                else jumpController.jumpType = JumpType.Default;
+                if (CheckItem(9)) jumpController.CurrentJump = JumpType.Space;
+                else jumpController.CurrentJump = JumpType.Default;
             }
         }
 
@@ -158,8 +157,10 @@ namespace MetroidDX.Player.Inventory
         }
         public void SetSpeedBooster()
         {
-            if (!CheckItem(8)) pCont.SetSpeedToDefault();
-            else pCont.SetSpeedToBooster();
+            if (!CheckItem(8))
+                playerRunning.SetSpeedToDefault();
+            else
+                playerRunning.SetSpeedToBooster();
         }
 
         #endregion

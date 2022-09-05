@@ -1,13 +1,14 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Events;
 using MetroidDX.Player.Health;
+using MetroidDX.Player.Mechanincs;
 using UnityEngine;
 namespace MetroidDX.Player
 {
     public class PlayerKnockBack : MonoBehaviour
     {
         #region Properties
-        [SerializeField] Player.PowerUps.Shinespark shinespark;
         [SerializeField] PlayerHealth health;
         [SerializeField] float knockBackPowUp, knockBackPowHor;
         [SerializeField] GroundChecker groundChecker;
@@ -18,7 +19,6 @@ namespace MetroidDX.Player
         private void Start()
         {
             player = GetComponentInParent<PlayerController>();
-            shinespark.Init();
         }
         #endregion
         #region Private Methods
@@ -44,10 +44,7 @@ namespace MetroidDX.Player
             else { player.leftLook = true; player.OnLeft(true); dir = 1; }
             if (!groundChecker.GroundOverHead()) player.SetVelocity(new Vector2(dir * knockBackPowHor, knockBackPowUp));
             player.SetDamageState();
-            player.enabled = false;
-            Invoke("EnableMovement", .5f);
         }
-        private void EnableMovement() => player.RestoreValuesAfterHit();
         #endregion
     }
 }

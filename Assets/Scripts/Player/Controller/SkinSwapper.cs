@@ -8,11 +8,10 @@ namespace MetroidDX.Player
     {
         [Tooltip("Menu player suit in background image")]
         [SerializeField] Image suit;
-        [SerializeField] Suit power, gravity, corrupt;
+        [SerializeField] Suit power, gravity;
         [SerializeField] Materials materials;
         private SpriteRenderer spriteRenderer;
         private bool gravityEquiped;
-        private PlayerStatusBehaviour pStatus;
         private PlayerController pCont;
         public bool Gravity { get => gravityEquiped; }
         private List<Sprite> suitLeft = new List<Sprite>();
@@ -20,8 +19,7 @@ namespace MetroidDX.Player
         void Start()
         {
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-            pCont = ControllerConnector.current.playerController;
-            pStatus = ControllerConnector.current.playerStatusBehaviour;
+            pCont = GetComponent<PlayerController>();
             SetPowerSuit();
         }
         public void SetPowerSuit()
@@ -45,7 +43,7 @@ namespace MetroidDX.Player
         }
         void LateUpdate()
         {
-            if (suitRight.Count > 0 && !pStatus.isMorphball)
+            if (suitRight.Count > 0)
             {
                 int index = int.Parse(spriteRenderer.sprite.name);
                 spriteRenderer.sprite = pCont.leftLook ? suitLeft[index] : suitRight[index];

@@ -3,223 +3,255 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using UnityEngine.Events;
-using UnityEngine.InputSystem;
 using MetroidDX.Player.Gun;
-using MetroidDX.Player.PowerUps;
+using MetroidDX.Player.Mechanincs;
+using MetroidDX.Events;
+using MetroidDX.GameInput;
 
 namespace MetroidDX.Player
 {
     public class JumpController : MonoBehaviour
     {
         [Header("Jump settings")]
+        [Tooltip("Time in wall when is player in wall jump")]
+        [SerializeField] float timeInWall;
         [SerializeField, Range(.01f, 1f)] float jumpTime = 0.35f;
         [SerializeField, Range(.01f, 100f)] float jumpForce = 88f;
+        [SerializeField] float wallJumpCheckDistance = .3f;
         [SerializeField] float spinOffset;
         [Header("Floor config")]
+        [SerializeField] LayerMask groundLayer;
         [SerializeField] GroundChecker groundChecker;
         [Header("Misc events")]
         [SerializeField] UnityEvent<bool> onScrew;
+        [Header("References")]
+        [SerializeField] PlayerController playerController;
+        [SerializeField] Shinespark shineSpark;
+        [SerializeField] HandCannon handCannon;
         private float curSpinOffset = 1, slow2Gravity = 1;
         private Rigidbody2D rb;
-        private PlayerStatusBehaviour pStatus;
-        private Shinespark shinespark;
-        private HandCannon handCannon;
-        private PlayerFXHandler playerFX;
         private Animator anim;
-        private float jumpTimeCounter;
+        private float jumpTimeCounter, wallJump = 1;
         public float xInput { get; set; }
-        public JumpType jumpType { get; set; } = JumpType.Default;
-        public bool onJumpingState { get; set; }
-        public void SetGravityJump() => OnJump = OnGravityJump;
+        public JumpType jumpType { get; private set; } = JumpType.None;
+        public void SetGravityJump() => OnJump = OnSpaceJump;
         public void SetNormalJump() => OnJump = OnNormalJump;
-        private bool airShoot, isJumping, fall, morphSpin, _onSpin;
         private Action OnJump = delegate { };
         public float currentJumpForce { get; set; }
-        int[] animatorHash = new int[27];
-
-        public bool IsJumping
+        int[] animatorHash = new int[1];
+        public JumpType CurrentJump
         {
-            get => isJumping;
+            get => jumpType;
             set
             {
-                isJumping = value;
-                if (isJumping) { groundChecker.OnJumping(); groundChecker.isGrounded = false; }
-                else jumpTimeCounter = 0;
-            }
-        }
+                jumpType = value;
+                if (jumpType != JumpType.None)
+                {
+                    StopCoroutine("StartJump");
+                    groundChecker.OnJumping();
+                    StartCoroutine("StartJump");
+                }
+                switch (jumpType)
+                {
+                    case JumpType.Move:
+                        curSpinOffset = spinOffset;
+                        break;
+                    case JumpType.Screw:
+                        curSpinOffset = spinOffset;
+                        if (playerController.groundState == GroundState.Stand)
+                        {
+                            onScrew?.Invoke(true);
+                            playerController.status = Status.Powered;
+                        }
+                        break;
+                    case JumpType.Space:
+                        curSpinOffset = spinOffset;
+                        break;
+                    case JumpType.Default:
+                        if (playerController.groundState == GroundState.Morphball)
+                        {
 
-        public bool OnSpin
-        {
-            get => _onSpin;
-            set
-            {
-                _onSpin = value;
-                if (value)
-                {
-                    playerFX.RollJump(jumpType);
-                    if (jumpType == JumpType.Screw && pStatus.isStand)
-                    {
-                        onScrew?.Invoke(true);
-                        pStatus.Powered();
-                    }
-                    curSpinOffset = spinOffset;
+                        }
+                        else
+                        {
+
+                        }
+                        break;
+                    case JumpType.None:
+                        jumpTimeCounter = jumpTime;
+                        StopCoroutine("StartJump");
+                        break;
                 }
-                else
-                {
-                    curSpinOffset = 1;
-                    playerFX.StopAudio(jumpType);
-                    if (jumpType == JumpType.Screw)
-                    {
-                        onScrew?.Invoke(false);
-                        if (!pStatus.isDamaged)
-                            pStatus.Normal();
-                    }
-                }
-                anim.SetBool(animatorHash[9],/*spin jump*/_onSpin && jumpType == JumpType.Default);
-                anim.SetBool(animatorHash[13],/*gravity jump*/jumpType == JumpType.Space && _onSpin);
+                // else
+                // {
+                //     curSpinOffset = 1;
+                //     playerFX.StopAudio(jumpType);
+                //     if (jumpType == JumpType.Screw)
+                //     {
+                //         onScrew?.Invoke(false);
+                //         if (!pStatus.isDamaged)
+                //             pStatus.Normal();
+                //     }
+                // }
+                anim.SetBool(animatorHash[6], jumpType == JumpType.Move); /*spin jump*/
+                anim.SetBool(animatorHash[8], jumpType == JumpType.Default);/*jump state*/
+                anim.SetBool(animatorHash[10], (jumpType == JumpType.Space || jumpType == JumpType.Screw));/*space jump*/
             }
         }
         private void Start()
         {
-            OnJump += OnNormalJump;
+            OnJump = OnNormalJump;
             jumpTimeCounter = jumpTime;
             currentJumpForce = jumpForce;
             rb = GetComponent<Rigidbody2D>();
-            pStatus = ControllerConnector.current.playerStatusBehaviour;
-            handCannon = ControllerConnector.current.handCannon;
-            shinespark = ControllerConnector.current.shinespark;
             anim = GetComponentInChildren<Animator>();
-            playerFX = GetComponentInChildren<PlayerFXHandler>();
             slow2Gravity = 1;
-            for (int i = 0; i < anim.parameterCount; i++) animatorHash[i] = Animator.StringToHash(anim.parameters[i].name);
+            animatorHash = new int[anim.parameterCount];
+            for (int i = 0; i < anim.parameterCount; i++)
+                animatorHash[i] = Animator.StringToHash(anim.parameters[i].name);
         }
         public void AnimStates()
         {
-            anim.SetBool(animatorHash[9],/*spin jump*/_onSpin && jumpType == JumpType.Default);
-            anim.SetBool(animatorHash[10],/*airshoot*/(!handCannon.isNormalFire || airShoot) && !groundChecker.isGrounded && !_onSpin);
-            anim.SetBool(animatorHash[11],/*jump state*/onJumpingState);
-            anim.SetBool(animatorHash[12], fall);
-            anim.SetBool(animatorHash[13],/*gravity jump*/(jumpType == JumpType.Space || jumpType == JumpType.Screw) && _onSpin);
+            anim.SetBool(animatorHash[6], jumpType == JumpType.Move); /*spin jump*/
+            anim.SetBool(animatorHash[7], jumpType != JumpType.None); /*air shoot*/
+            anim.SetBool(animatorHash[8], jumpType == JumpType.Default);/*jump state*/
+            anim.SetBool(animatorHash[10], (jumpType == JumpType.Space || jumpType == JumpType.Screw));/*space jump*/
         }
-        public bool isSpinJumping => OnSpin && !morphSpin;
-        public void FirstOnGround()
-        {
-            morphSpin = IsJumping = airShoot = OnSpin = onJumpingState = fall = false;
-        }
-        public void SetOnSpin(bool value) => OnSpin = value;
+        public void FirstOnGround() => CurrentJump = JumpType.None;
         public void ResetState()
         {
-            fall = IsJumping = onJumpingState = OnSpin = airShoot = false;
+            FirstOnGround();
         }
         public void VelocityInAir(float xVelocity, float slow)
         {
-            if (isJumping && jumpTimeCounter > 0f) rb.velocity = Vector2.up * (currentJumpForce * slow) * Time.deltaTime;
+            if (jumpTimeCounter > 0 && jumpType != JumpType.None)
+                rb.velocity = Vector2.up * currentJumpForce * slow * Time.deltaTime;
+            switch (jumpType)
+            {
+                case JumpType.Move:
+                    rb.velocity = new Vector2(xVelocity * slow, rb.velocity.y) * wallJump;
+                    break;
+                case JumpType.Default:
+                    rb.velocity = new Vector2(xVelocity / 1.75f * slow, rb.velocity.y) * wallJump;
+                    break;
+            }
 
-            if (onJumpingState) rb.velocity = new Vector2(xVelocity / 2, rb.velocity.y);
-            else if (_onSpin || morphSpin) rb.velocity = new Vector2(xVelocity, rb.velocity.y);
         }
-        private void OnGravityJump()
+        private void OnSpaceJump()
         {
-            JumpManager(() =>
-            {
-                if (groundChecker.isGrounded) IsJumping = onJumpingState = true;
-                else if (pStatus.isStand) { airShoot = false; OnSpin = true; }
-            },
-            () =>
-            {
-                if (pStatus.isStand) OnSpin = IsJumping = true;
-                else if (pStatus.isMorphball && groundChecker.isGrounded) morphSpin = IsJumping = true;
-            });
+            JumpHandler(OnIdle, OnMoving);
             jumpTimeCounter = jumpTime;
+
+            void OnIdle()
+            {
+                if (groundChecker.isGrounded)
+                    CurrentJump = JumpType.Default;
+            }
+            void OnMoving()
+            {
+                if (playerController.groundState != GroundState.Morphball)
+                    CurrentJump = JumpType.Space;
+            }
         }
         private void OnNormalJump()
         {
-            if (groundChecker.isGrounded && !isJumping)
+            if (groundChecker.isGrounded)
             {
                 jumpTimeCounter = jumpTime;
-                JumpManager(() => IsJumping = onJumpingState = true,
-                () =>
-                {
-                    if (pStatus.isMorphball) morphSpin = IsJumping = true;
-                    else IsJumping = OnSpin = true;
-                });
+                JumpHandler(OnIdle, OnMoving);
+            }
+
+            void OnIdle()
+            {
+                CurrentJump = JumpType.Default;
+            }
+            void OnMoving()
+            {
+                CurrentJump = JumpType.Move;
             }
         }
-        private void JumpManager(Action idleJump, Action moveJump)
+        private void JumpHandler(Action idleJump, Action moveJump)
         {
-            if (pStatus.isMorphball && groundChecker.isGrounded) playerFX.BallJump();
             if (xInput == 0)
             {
-                if (shinespark.isCharged && pStatus.isStand)
+                if (shineSpark.SparkState == SparkSate.Charged
+                    && playerController.groundState == GroundState.Stand)
                 {
-                    IsJumping = onJumpingState = true;
-                    shinespark.Prepared();
+                    idleJump.Invoke();
+                    shineSpark.SparkState = SparkSate.Prepared;
                 }
                 else idleJump.Invoke();
             }
-            else moveJump.Invoke();
+            else
+                moveJump.Invoke();
         }
-        public void JumpCanceled(InputAction.CallbackContext context) => IsJumping = false;
-        public void Jump(InputAction.CallbackContext context)
+        public void Jump()
         {
-            if (!pStatus.isCrouched)
-            {
-                OnJump?.Invoke();
-                StartCoroutine(nameof(WaitToWallJump));
-            }
+            OnJump?.Invoke();
+            StartCoroutine(nameof(WaitToWallJump));
         }
         /*
            Called at the end of the current frame to solve a issue with the pivot.
-       */
+        */
         IEnumerator WaitToWallJump()
         {
             yield return new WaitForEndOfFrame();
-            if (_onSpin && groundChecker.CheckWallJump(xInput))
+            if (jumpType != JumpType.Default &&
+            jumpType != JumpType.None && CanWallJump(xInput))
             {
-                IsJumping = OnSpin = true;
-                jumpTimeCounter = jumpTime / 2;
+                StopCoroutine(nameof(StartJump));
+                anim.SetBool("WallJump", true);
+                wallJump = 0.65f;
+                yield return new WaitForSeconds(timeInWall);
+                wallJump = 1;
+                anim.SetBool("WallJump", false);
+                jumpTimeCounter = jumpTime;
+                StartCoroutine(nameof(StartJump));
             }
         }
-        public void OnShinesparkFull()
+        private bool CanWallJump(float xInput)
         {
-            airShoot = onJumpingState = false;
+            if (Physics2D.Raycast(transform.position, Vector2.left, wallJumpCheckDistance, groundLayer) && xInput > 0) return true;
+            else if (Physics2D.Raycast(transform.position, Vector2.right, wallJumpCheckDistance, groundLayer) && xInput < 0) return true;
+            return false;
         }
-        public void ShootOnAir()
+        IEnumerator StartJump()
         {
-            airShoot = true;
-            OnSpin = onJumpingState = false;
+            while (jumpTimeCounter > 0)
+            {
+                jumpTimeCounter -= Time.deltaTime;
+                yield return new WaitForEndOfFrame();
+            }
         }
-        public void OnAir(float spriteCenter, bool aimUpDown, bool angleAim)
+        private void OnShinesparkFull()
         {
-            groundChecker.FirstAir(_onSpin, slow2Gravity, spriteCenter);
-            CheckFall(aimUpDown, angleAim);
+            CurrentJump = JumpType.None;
+            jumpType = JumpType.None;
+        }
+        public void TryShootOnAir()
+        {
+            if (jumpType != JumpType.None)
+                anim.SetTrigger("DoAirShoot");
+        }
+        public void OnAir(float spriteCenter)
+        {
+            groundChecker.FirstAir(jumpType != JumpType.None, slow2Gravity, spriteCenter);
 
-            if (!isJumping)
+
+            if (jumpType == JumpType.None)
                 return;
 
             if (groundChecker.GroundOverHead())
             {
-                IsJumping = false;
+                CurrentJump = JumpType.None;
                 jumpTimeCounter = 0;
-            }
-
-            if (jumpTimeCounter > 0) jumpTimeCounter -= Time.deltaTime;
-            else IsJumping = false;
-        }
-        private void CheckFall(bool aimUpDown, bool angleAim)
-        {
-            if (!aimUpDown && !angleAim && !isJumping && pStatus.isNormal && !shinespark.isFull
-            && handCannon.isNormalFire && !airShoot && !onJumpingState && !_onSpin)
-            {
-                fall = true;
                 return;
             }
-            fall = false;
         }
+
     }
     public enum JumpType
     {
-        Space = 0, Screw = 1, Default = 4
+        Space = 0, Screw = 1, Default = 4, Move, None
     }
-
 }

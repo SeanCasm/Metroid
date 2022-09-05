@@ -194,7 +194,7 @@ namespace MetroidDX.Player.Health
         }
         private void OnDeath()
         {
-            GameEvents.instance.PlayerDeathStart();
+            PlayerEvents.current.PlayerDeathStart();
             PlayerControllerInput.instance.Disable();
             GameMenuInput.instance.Disable();
             PauseInput.instance.Disable();

@@ -35,14 +35,14 @@ namespace MetroidDX.Game.Scenario.Items
         private bool CheckRegisterItems(int id, bool isReserve)
         {
             if (isReserve)
-                return PlayerScriptsRefs.current.playerInventory.reserveIdentifiers.Contains(id);
+                return References.current.playerInventory.reserveIdentifiers.Contains(id);
 
-            return PlayerScriptsRefs.current.playerInventory.playerItems.ContainsKey(id);
+            return References.current.playerInventory.playerItems.ContainsKey(id);
         }
         private void AddToPlayerInventory(ItemAcquired item)
         {
             buttonEssentials.SetButton(item.ID, true);
-            PlayerScriptsRefs.current.playerInventory.AddToItems(item.ID, true);
+            References.current.playerInventory.AddToItems(item.ID, true);
         }
         #endregion
         #region Unity Methods
@@ -85,7 +85,7 @@ namespace MetroidDX.Game.Scenario.Items
                     SetSpecialReserve(reserve);
                     break;
             }
-            PlayerScriptsRefs.current.playerInventory.reserveIdentifiers.Add(reserve.ID);
+            References.current.playerInventory.reserveIdentifiers.Add(reserve.ID);
             audioPlayer.clip = reserveAcquired;
             audioPlayer.Play();
             Destroy(reserve.gameObject);
@@ -103,7 +103,7 @@ namespace MetroidDX.Game.Scenario.Items
             if (item.iType == ItemType.Suit)
             {
                 suitUI.sprite = gravity.portait;
-                skin = PlayerScriptsRefs.current.skinSwapper;
+                skin = References.current.skinSwapper;
                 skin.SetGravitySuit();
             }
             AddToPlayerInventory(item);

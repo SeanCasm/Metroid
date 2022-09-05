@@ -11,7 +11,12 @@ using MetroidDX.Game.UI;
 
 public class References : MonoBehaviour
 {
-    public static References instance;
+    public static References current;
+    public PlayerInventory playerInventory;
+    public PlayerController playerController;
+    public HandCannon handCannon;
+    public SkinSwapper skinSwapper;
+    public PlayerHealth playerHealth;
     public GameMapData gameMapData;
     public Map mapReference;
     public GameMenu gameMenu;
@@ -19,6 +24,6 @@ public class References : MonoBehaviour
     public Transform canvas;
     private void Awake()
     {
-        instance = this;
+        current = this;
     }
 }

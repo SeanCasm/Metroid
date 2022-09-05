@@ -18,10 +18,11 @@ namespace MetroidDX.Game.Interactable
         }
         void OnTriggerEnter2D(Collider2D col)
         {
-            if (col.CompareTag("Player") && !loaded && !PlayerScriptsRefs.current.pStatus.isMorphball)
+            if (col.CompareTag("Player") && !loaded
+            && References.current.playerController.groundState != GroundState.Morphball)
             {
                 loaded = true;
-                PlayerScriptsRefs.current.OnSaveStation(spawn.position);
+                References.current.playerController.OnEvent(spawn.position, 2f);
                 SaveGame();
             }
         }
@@ -36,26 +37,17 @@ namespace MetroidDX.Game.Interactable
             DataHandler.position = new float[] { spawn.position.x, spawn.position.y, spawn.position.z };
             DataHandler.sectorName = sectorName;
             SaveSystem.SavePlayerSlot(
-                PlayerScriptsRefs.current.playerInventory,
-                PlayerScriptsRefs.current.playerHealth,
-                References.instance.gameMapData,
+                References.current.playerInventory,
+                References.current.playerHealth,
+                References.current.gameMapData,
                 DataHandler.position,
                 sectorName,
                 DataHandler.currentSlot,
-                PlayerScriptsRefs.current.handCannon
+                References.current.handCannon
             );
-            Invoke("StopSave", 3f);
         }
         #region Private methods
-        void StopSave()
-        {
-            PlayerScriptsRefs.current.playerController.SetConstraints(RigidbodyConstraints2D.FreezeRotation);
-            PlayerScriptsRefs.current.playerController.SetAnimation(14, false);
-            PauseInput.instance.Enable();
-            GameMenuInput.instance.Enable();
-            PlayerControllerInput.instance.Enable();
-            HandCannonInput.instance.Enable();
-        }
+
         #endregion
     }
 }
