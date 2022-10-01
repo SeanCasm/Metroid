@@ -1,15 +1,33 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using static Metroid;
+using UnityEngine.InputSystem;
+
 namespace MetroidDX.GameInput
 {
     public class BaseGameInput : MonoBehaviour
     {
-        public static Metroid inputClass;
+        public static BaseGameInput current;
+        public Metroid inputClass { get; private set; }
         private void Awake()
         {
-            inputClass = new Metroid();
+            if (current == null)
+            {
+                current = this;
+                DontDestroyOnLoad(this);
+                inputClass = new Metroid();
+
+                inputClass.LoadBindingOverridesFromJson(PlayerPrefs.GetString("rebinds"));
+            }
+            else
+            {
+                Destroy(this);
+            }
+        }
+        public void SaveBindings(string rebinds)
+        {
+            PlayerPrefs.SetString("rebinds", rebinds);
+            inputClass.LoadBindingOverridesFromJson(PlayerPrefs.GetString("rebinds"));
         }
     }
 }

@@ -32,14 +32,13 @@ namespace MetroidDX.Player.Inventory
             actualAmmo += amount;
             GameEvents.instance.UpdateAmmo(this.iD, this.actualAmmo);
         }
-        public void ActualAmmoCount(int amount, SpriteRenderer gunSprite)
+        public void ActualAmmoCount(int amount)
         {
             actualAmmo += amount;
             if (actualAmmo >= maxAmmo) actualAmmo = maxAmmo;
             else if (actualAmmo <= 0)
             {
                 actualAmmo = 0; Select(false);
-                gunSprite.enabled = false;
             }
             GameEvents.instance.UpdateAmmo(this.iD, this.actualAmmo);
         }

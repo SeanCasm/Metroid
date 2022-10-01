@@ -45,6 +45,12 @@ namespace MetroidDX.Game
         {
 
         }
+        public void LoadRetryScene()
+        {
+            inputModule.enabled = true;
+            AsyncOperation operation = SceneManager.LoadSceneAsync(2, LoadSceneMode.Single);
+            StartCoroutine(WaitForSceneLoadedGame(operation));
+        }
         public void LoadFromNewGame()
         {
             inputModule.enabled = false;
@@ -65,8 +71,7 @@ namespace MetroidDX.Game
             FadeAnimationCanvas.instance.StartFadeIn(() =>
             {
                 SaveStation.loaded = true;
-                AsyncOperation operation = SceneManager.LoadSceneAsync(1, LoadSceneMode.Single);
-                StartCoroutine(WaitForSceneLoadedGame(operation));
+                SceneManager.LoadSceneAsync(1, LoadSceneMode.Single);
             });
         }
         IEnumerator WaitForSceneLoadedGame(AsyncOperation operation)

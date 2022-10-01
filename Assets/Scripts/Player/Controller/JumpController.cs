@@ -3,17 +3,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using UnityEngine.Events;
-using MetroidDX.Player.Gun;
 using MetroidDX.Player.Mechanincs;
-using MetroidDX.Events;
-using MetroidDX.GameInput;
-
+using MetroidDX.Player.Audio;
 namespace MetroidDX.Player
 {
     public class JumpController : MonoBehaviour
     {
         [Header("Jump settings")]
-        [Tooltip("Time in wall when is player in wall jump")]
+        [Tooltip("Time in wall when is player in wall jumping")]
         [SerializeField] float timeInWall;
         [SerializeField, Range(.01f, 1f)] float jumpTime = 0.35f;
         [SerializeField, Range(.01f, 100f)] float jumpForce = 88f;
@@ -27,14 +24,15 @@ namespace MetroidDX.Player
         [Header("References")]
         [SerializeField] PlayerController playerController;
         [SerializeField] Shinespark shineSpark;
-        [SerializeField] HandCannon handCannon;
+        [SerializeField] ControllerAudio controllerAudio;
         private float curSpinOffset = 1, slow2Gravity = 1;
         private Rigidbody2D rb;
         private Animator anim;
         private float jumpTimeCounter, wallJump = 1;
         public float xInput { get; set; }
+        private bool screwEnable, spaceEnable;
         public JumpType jumpType { get; private set; } = JumpType.None;
-        public void SetGravityJump() => OnJump = OnSpaceJump;
+        public void SetSpaceJump() => OnJump = OnSpaceJump;
         public void SetNormalJump() => OnJump = OnNormalJump;
         private Action OnJump = delegate { };
         public float currentJumpForce { get; set; }
@@ -55,47 +53,25 @@ namespace MetroidDX.Player
                 {
                     case JumpType.Move:
                         curSpinOffset = spinOffset;
-                        break;
-                    case JumpType.Screw:
-                        curSpinOffset = spinOffset;
-                        if (playerController.groundState == GroundState.Stand)
-                        {
+                        if (playerController.groundState == GroundState.Morphball)
+                            controllerAudio.PlayMorphJump();
+                            
+                        if (screwEnable)
                             onScrew?.Invoke(true);
-                            playerController.status = Status.Powered;
-                        }
-                        break;
-                    case JumpType.Space:
-                        curSpinOffset = spinOffset;
                         break;
                     case JumpType.Default:
                         if (playerController.groundState == GroundState.Morphball)
-                        {
-
-                        }
-                        else
-                        {
-
-                        }
+                            controllerAudio.PlayMorphJump();
                         break;
                     case JumpType.None:
                         jumpTimeCounter = jumpTime;
                         StopCoroutine("StartJump");
+                        onScrew?.Invoke(false);
                         break;
                 }
-                // else
-                // {
-                //     curSpinOffset = 1;
-                //     playerFX.StopAudio(jumpType);
-                //     if (jumpType == JumpType.Screw)
-                //     {
-                //         onScrew?.Invoke(false);
-                //         if (!pStatus.isDamaged)
-                //             pStatus.Normal();
-                //     }
-                // }
                 anim.SetBool(animatorHash[6], jumpType == JumpType.Move); /*spin jump*/
                 anim.SetBool(animatorHash[8], jumpType == JumpType.Default);/*jump state*/
-                anim.SetBool(animatorHash[10], (jumpType == JumpType.Space || jumpType == JumpType.Screw));/*space jump*/
+                anim.SetBool(animatorHash[10], jumpType == JumpType.Move && (spaceEnable || screwEnable));/*space jump*/
             }
         }
         private void Start()
@@ -110,12 +86,31 @@ namespace MetroidDX.Player
             for (int i = 0; i < anim.parameterCount; i++)
                 animatorHash[i] = Animator.StringToHash(anim.parameters[i].name);
         }
+        public void DisableSpace()
+        {
+            spaceEnable = false;
+            SetNormalJump();
+        }
+        public void EnableSpace()
+        {
+            spaceEnable = true;
+            SetSpaceJump();
+        }
+        public void EnableScrew()
+        {
+            screwEnable = true;
+        }
+        public void DisableScrew()
+        {
+            screwEnable = false;
+            onScrew?.Invoke(false);
+        }
         public void AnimStates()
         {
             anim.SetBool(animatorHash[6], jumpType == JumpType.Move); /*spin jump*/
             anim.SetBool(animatorHash[7], jumpType != JumpType.None); /*air shoot*/
             anim.SetBool(animatorHash[8], jumpType == JumpType.Default);/*jump state*/
-            anim.SetBool(animatorHash[10], (jumpType == JumpType.Space || jumpType == JumpType.Screw));/*space jump*/
+            anim.SetBool(animatorHash[10], jumpType == JumpType.Move && (spaceEnable || screwEnable));/*space jump*/
         }
         public void FirstOnGround() => CurrentJump = JumpType.None;
         public void ResetState()
@@ -126,6 +121,7 @@ namespace MetroidDX.Player
         {
             if (jumpTimeCounter > 0 && jumpType != JumpType.None)
                 rb.velocity = Vector2.up * currentJumpForce * slow * Time.deltaTime;
+
             switch (jumpType)
             {
                 case JumpType.Move:
@@ -150,9 +146,10 @@ namespace MetroidDX.Player
             void OnMoving()
             {
                 if (playerController.groundState != GroundState.Morphball)
-                    CurrentJump = JumpType.Space;
+                    CurrentJump = JumpType.Move;
             }
         }
+
         private void OnNormalJump()
         {
             if (groundChecker.isGrounded)
@@ -220,8 +217,13 @@ namespace MetroidDX.Player
             while (jumpTimeCounter > 0)
             {
                 jumpTimeCounter -= Time.deltaTime;
-                yield return new WaitForEndOfFrame();
+                yield return null;
             }
+        }
+        public void StopJump()
+        {
+            jumpType = JumpType.None;
+
         }
         private void OnShinesparkFull()
         {
@@ -237,7 +239,6 @@ namespace MetroidDX.Player
         {
             groundChecker.FirstAir(jumpType != JumpType.None, slow2Gravity, spriteCenter);
 
-
             if (jumpType == JumpType.None)
                 return;
 
@@ -252,6 +253,6 @@ namespace MetroidDX.Player
     }
     public enum JumpType
     {
-        Space = 0, Screw = 1, Default = 4, Move, None
+        Default, Move, None
     }
 }

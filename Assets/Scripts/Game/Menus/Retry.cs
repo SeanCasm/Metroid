@@ -4,32 +4,18 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using MetroidDX.Game.UI.Animations;
-using MetroidDX.Events;
+using UnityEngine.EventSystems;
 
 namespace MetroidDX.Game.UI
 {
     /// <summary>
-    /// This class represents the retry screen when player is dead.
+    /// This class handle with the retry menu when player is dead.
     /// </summary>
     public class Retry : MonoBehaviour
     {
-        #region Properties
-        [SerializeField] GameObject retryCanvas;
-        #endregion
-        #region Unity Methods
         private void OnEnable()
         {
-            PlayerEvents.current.onPlayerDeathFinish += EnableRetry;
-        }
-        private void OnDisable()
-        {
-            PlayerEvents.current.onPlayerDeathFinish -= EnableRetry;
-        }
-        #endregion
-        #region Private Methods
-        private void EnableRetry()
-        {
-            retryCanvas.SetActive(true);
+            EventSystem.current.firstSelectedGameObject = gameObject.GetChild(0);
         }
         public void Back2MainMenu()
         {
@@ -49,6 +35,9 @@ namespace MetroidDX.Game.UI
                     }
             );
         }
-        #endregion
+        public void Quit()
+        {
+            Application.Quit();
+        }
     }
 }

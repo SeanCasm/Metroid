@@ -28,16 +28,16 @@ namespace MetroidDX.GameInput
         }
         public void EnableAndSetCallbacks(IPlayerActions callbacks)
         {
-            BaseGameInput.inputClass.Player.SetCallbacks(callbacks);
-            BaseGameInput.inputClass.Player.Enable();
+            BaseGameInput.current.inputClass.Player.SetCallbacks(callbacks);
+            BaseGameInput.current.inputClass.Player.Enable();
         }
         public void Enable()
         {
-            BaseGameInput.inputClass.Player.Enable();
+            BaseGameInput.current.inputClass.Player.Enable();
         }
         public void Disable()
         {
-            BaseGameInput.inputClass.Player.Disable();
+            BaseGameInput.current.inputClass.Player.Disable();
         }
         // private CurrentDevice actualDevice;
 

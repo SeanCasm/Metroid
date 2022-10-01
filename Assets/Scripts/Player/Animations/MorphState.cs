@@ -1,13 +1,23 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Player;
 using UnityEngine;
 
-public class MorphState : BaseState
+public class MorphState : StateMachineBehaviour
 {
+    [SerializeField] AudioClip morph;
     [SerializeField] float bounciness;
+    private PlayerController playerController;
+    private AudioSource audioSource;
+    private MetroidDX.Player.GroundChecker groundChecker;
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
         base.OnStateEnter(animator, stateInfo, layerIndex);
+        audioSource = animator.GetComponent<AudioSource>();
+        audioSource.clip = morph;
+        audioSource.Play();
+        playerController = animator.GetComponentInParent<PlayerController>();
+        groundChecker = animator.GetComponentInParent<MetroidDX.Player.GroundChecker>();
         animator.GetComponentInParent<Rigidbody2D>().sharedMaterial.bounciness = bounciness;
         CheckAnimSpeed(animator);
     }

@@ -5,7 +5,7 @@ namespace MetroidDX.Events
     public class PlayerEvents : MonoBehaviour
     {
         public static PlayerEvents current;
-        public event Action onPlayerDeathStart, onPlayerDeathFinish;
+        public event Action onPlayerDeathStart;
         private void Start()
         {
             current = this;
@@ -15,13 +15,6 @@ namespace MetroidDX.Events
             if (onPlayerDeathStart != null)
             {
                 onPlayerDeathStart();
-            }
-        }
-        public void PlayerDeathFinish()
-        {
-            if (onPlayerDeathFinish != null)
-            {
-                onPlayerDeathFinish();
             }
         }
     }

@@ -12,13 +12,13 @@ namespace MetroidDX.GameInput
         public CurrentMenu currentMenu { get; set; } = CurrentMenu.SlotsPanel;
         private void OnEnable()
         {
-            BaseGameInput.inputClass.MainMenu.Enable();
-            BaseGameInput.inputClass.MainMenu.SetCallbacks(this);
+            BaseGameInput.current.inputClass.MainMenu.Enable();
+            BaseGameInput.current.inputClass.MainMenu.SetCallbacks(this);
         }
         private void OnDisable()
         {
-            BaseGameInput.inputClass.MainMenu.Disable();
-            BaseGameInput.inputClass.MainMenu.SetCallbacks(null);
+            BaseGameInput.current.inputClass.MainMenu.Disable();
+            BaseGameInput.current.inputClass.MainMenu.SetCallbacks(null);
         }
         public void OnCancel(InputAction.CallbackContext context)
         {

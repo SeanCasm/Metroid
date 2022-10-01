@@ -1,7 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Tilemaps;
 using MetroidDX.Player.Health;
 using MetroidDX.Player.Gun;
 using MetroidDX.Player.Inventory;
@@ -20,7 +19,6 @@ public class References : MonoBehaviour
     public GameMapData gameMapData;
     public Map mapReference;
     public GameMenu gameMenu;
-    public Tilemap map;
     public Transform canvas;
     private void Awake()
     {

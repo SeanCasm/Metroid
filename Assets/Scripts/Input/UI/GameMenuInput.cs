@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -15,16 +14,16 @@ namespace MetroidDX.GameInput
         }
         public void EnableAndSetCallbacks(IGameMenuActions callbacks)
         {
-            BaseGameInput.inputClass.GameMenu.SetCallbacks(callbacks);
-            BaseGameInput.inputClass.GameMenu.Enable();
+            BaseGameInput.current.inputClass.GameMenu.SetCallbacks(callbacks);
+            BaseGameInput.current.inputClass.GameMenu.Enable();
         }
         public void Disable()
         {
-            BaseGameInput.inputClass.GameMenu.Disable();
+            BaseGameInput.current.inputClass.GameMenu.Disable();
         }
         public void Enable()
         {
-            BaseGameInput.inputClass.GameMenu.Enable();
+            BaseGameInput.current.inputClass.GameMenu.Enable();
         }
     }
 }

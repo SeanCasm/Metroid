@@ -16,31 +16,36 @@ namespace MetroidDX.Game.UI.Animations
         {
             blackScreen.enabled = true;
             blackScreen.color = new Color(0, 0, 0, 1);
-            StartCoroutine("FadeImage", true);
+            StartCoroutine(FadeImage(true));
         }
         public void StartFadeOut(Action startCallback)
         {
             blackScreen.enabled = true;
             blackScreen.color = new Color(0, 0, 0, 1);
-            StartCoroutine("FadeImage", true);
+            StartCoroutine(FadeImage(true));
+        }
+        public void StartFadeDeath()
+        {
+            blackScreen.enabled = true;
+            StartCoroutine(FadeImage(false, 3f));
         }
         public void StartFadeIn()
         {
             blackScreen.enabled = true;
-            StartCoroutine("FadeImage", false);
+            StartCoroutine(FadeImage(false));
         }
         public void StartFadeIn(Action startCallback)
         {
             blackScreen.enabled = true;
             StartCoroutine(FadeImage(false, startCallback));
         }
-        protected IEnumerator FadeImage(bool fadeAway)
+        protected IEnumerator FadeImage(bool fadeAway, float sc = 1f)
         {
             // fade from opaque to transparent
             if (fadeAway)
             {
-                // loop over 1 second backwards
-                for (float i = 1; i >= 0; i -= Time.fixedDeltaTime)
+                // loop over sc seconds backwards
+                for (float i = sc; i >= 0; i -= Time.fixedDeltaTime)
                 {
                     // set color with i as alpha
                     blackScreen.color = new Color(0, 0, 0, i);
@@ -50,8 +55,8 @@ namespace MetroidDX.Game.UI.Animations
             // fade from transparent to opaque
             else
             {
-                // loop over 1 second
-                for (float i = 0; i <= 1; i += Time.fixedDeltaTime)
+                // loop over sc seconds
+                for (float i = 0; i <= sc; i += Time.fixedDeltaTime)
                 {
                     // set color with i as alpha
                     blackScreen.color = new Color(0, 0, 0, i);

@@ -19,8 +19,7 @@ namespace MetroidDX.Data
         public List<(int id, bool selected)> items = new List<(int id, bool selected)>();
         public List<int> bossesDefeated = new List<int>();
         public List<int> mappers = new List<int>();
-        public List<(string name, int xpos, int ypos)> tileInfo { get; set; } = new List<(string name, int xpos, int ypos)>();
-        public List<(string name, int xpos, int ypos)> tileInfoUnexplroed { get; set; } = new List<(string name, int xpos, int ypos)>();
+        public List<(int, bool, bool, int, int)> tileInfo { get; set; } = new List<(int, bool, bool, int, int)>();
         public List<int> doorsUnlocked = new List<int>();
         public string timeString;
         public float time;
@@ -35,8 +34,12 @@ namespace MetroidDX.Data
                 p => (p.Value.maxAmmo, p.Value.actualAmmo)
             );
 
-            tileInfo = new List<(string name, int xpos, int ypos)>(map.tileInfo);
-            tileInfoUnexplroed = new List<(string name, int xpos, int ypos)>(map.tileInfoUnexplored);
+            tileInfo = map.tiles
+            .Select(
+                item => item.DataToTuple()
+            )
+            .ToList();
+
             timeString = TimeCounter.instance.TimeArrayIntToString();
             time = TimeCounter.instance.time;
 
@@ -53,7 +56,6 @@ namespace MetroidDX.Data
             position[1] = pos[1];
 
             mappers = new List<int>(gameDataContainer.mapTerminals);
-            miniMapItem = map.miniMapItem;
         }
         void SelectItemsData(PlayerInventory inventory)
         {

@@ -6,7 +6,6 @@ using MetroidDX.GameInput;
 using MetroidDX.Player.Gun;
 using MetroidDX.Player.Mechanincs;
 using static Metroid;
-using MetroidDX.Events;
 
 namespace MetroidDX.Player
 {
@@ -28,7 +27,7 @@ namespace MetroidDX.Player
         public float slow { get; set; } = 1;
         public float morphballSlow { get; set; } = 1;
         private Animator anim;
-        public AngleAim aimState { get; private set; } = AngleAim.None;
+        private AngleAim aimState = AngleAim.None;
         public GroundState groundState { get; private set; } = GroundState.Stand;
         public Status status { get; set; } = Status.Normal;
         private bool groundOverHead;
@@ -116,8 +115,8 @@ namespace MetroidDX.Player
         public Vector3 TransformCenter()
         {
             return jumpController.CurrentJump == JumpType.Move
-            ? new Vector3(transform.position.x, transform.position.y + spriteCenter)
-            : transform.position;
+            ? transform.position
+            : new Vector3(transform.position.x, transform.position.y + spriteCenter);
         }
         #region On ground methods
         void OnGround()
@@ -163,7 +162,7 @@ namespace MetroidDX.Player
         {
             anim.SetBool(animHash[0], groundState == GroundState.Morphball);
             anim.SetBool(animHash[1], groundChecker.isGrounded && xInput != 0 && !groundChecker.wallInFront && !groundOverHead); //walk
-            anim.SetBool(animHash[2], handCannon.fireType != ShootMode.None && xInput != 0);
+            anim.SetBool(animHash[2], handCannon.fireType != ShootMode.None && anim.GetBool(animHash[1]));
             anim.SetBool(animHash[3], groundState == GroundState.Crouched);
             anim.SetBool(animHash[4],/*idle*/groundChecker.isGrounded && xInput == 0);
             anim.SetBool(animHash[5], groundChecker.isGrounded);
@@ -551,6 +550,11 @@ namespace MetroidDX.Player
             {
                 if (groundState != GroundState.Crouched)
                     jumpController.Jump();
+            }
+            else if (context.canceled)
+            {
+                if (groundState != GroundState.Crouched)
+                    jumpController.StopJump();
             }
         }
 

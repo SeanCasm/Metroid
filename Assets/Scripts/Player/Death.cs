@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Events;
+using MetroidDX.Game;
 using MetroidDX.Game.UI.Animations;
 using UnityEngine;
 namespace MetroidDX.Player
@@ -27,7 +28,7 @@ namespace MetroidDX.Player
         {
             Vector3 parentPos = References.current.playerController.TransformCenter();
             transform.SetParent(null);
-            FadeAnimationCanvas.instance.StartFadeIn();
+            FadeAnimationWorld.instance.StartFadeDeath();
             transform.position = parentPos;
             animator.SetTrigger("Start");
             deathCanvas.SetTrigger("Start");
@@ -35,7 +36,7 @@ namespace MetroidDX.Player
 
         private void AnimationFinished()
         {
-            PlayerEvents.current.PlayerDeathFinish();
+            SceneHandler.current.LoadRetryScene();
         }
     }
 }

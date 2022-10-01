@@ -45,12 +45,15 @@ namespace MetroidDX.Player.Inventory
             playerItems.Add(id, selected);
             switch (id)
             {
+                case 1: DisablePlasma(); break;
+                case 2: DisablePlasma(); break;
+                case 3: SetSuit(); break;
+                case 5: SetScrewAttack(); break;
+                case 6: gun.SetBombToPool(beams.bomb); break;
                 case 7: ChangeJumpForce(); break;
                 case 8: SetSpeedBooster(); break;
-                case 3: SetSuit(); break;
-                case 6: gun.SetBombToPool(beams.bomb); break;
                 case 9: SetSpaceJump(); break;
-                case 5: SetScrewAttack(); break;
+                case 10: DisableSpazerAndIce(); break;
             }
             buttonEssentials.SetButton(id, selected);
             gun.DisableAndSetBeam(id);
@@ -68,6 +71,33 @@ namespace MetroidDX.Player.Inventory
                 case 4: SwapMorphItem(item); break;
             }
         }
+        /// <summary>
+        /// Disable plasma beam from ice or spazer beam selection UI.
+        /// </summary>
+        public void DisablePlasma()
+        {
+            if (playerItems.ContainsKey(10))
+            {
+                playerItems[10] = false;
+                buttonEssentials.SetButton(10, false);
+            }
+        }
+        /// <summary>
+        /// Disable spazer and ice beam when plasma is selected in UI.
+        /// </summary>
+        public void DisableSpazerAndIce()
+        {
+            if (playerItems.ContainsKey(1))
+            {
+                playerItems[1] = false;
+                buttonEssentials.SetButton(1, false);
+            }
+            if (playerItems.ContainsKey(2))
+            {
+                playerItems[2] = false;
+                buttonEssentials.SetButton(2, false);
+            }
+        }
         public void SwapMorphItem(bool active)
         {
             playerController.canMorph = active;
@@ -77,7 +107,7 @@ namespace MetroidDX.Player.Inventory
         /// 0=charge beam, 1=ice beam, 2=spazer beam, 3=gravity suit, 4=morphball,
         /// 5=screw attack, 6=bomb,7=high jump, 8=speed booster, 9=gravity jump, 10=plasma </summary>
         /// <param name="itemID">item iD to search</param>
-        public bool CheckItem(int itemID)
+        public bool ItemIsSelected(int itemID)
         {
             if (playerItems.ContainsKey(itemID))
             {
@@ -103,7 +133,7 @@ namespace MetroidDX.Player.Inventory
         }
         public void SetSuit()
         {
-            if (CheckItem(3))
+            if (ItemIsSelected(3))
             {
                 skin.SetGravitySuit();
                 GravitySetted?.Invoke();
@@ -119,33 +149,18 @@ namespace MetroidDX.Player.Inventory
 
         public void SetSpaceJump()
         {
-            if (CheckItem(9))
-            {
-                if (jumpController.CurrentJump == JumpType.Default) jumpController.CurrentJump = JumpType.Space;
-                jumpController.SetGravityJump();
-            }
+            print(ItemIsSelected(9));
+            if (ItemIsSelected(9))
+                jumpController.EnableSpace();
             else
-            {
-                if (CheckItem(5)) jumpController.CurrentJump = JumpType.Screw;
-                else jumpController.CurrentJump = JumpType.Default;
-                jumpController.SetNormalJump();
-            }
+                jumpController.DisableSpace();
         }
         public void SetScrewAttack()
         {
-            if (CheckItem(5))
-            {
-                if (jumpController.jumpType != JumpType.Screw) 
-                    jumpController.CurrentJump = JumpType.Screw;
-            }
+            if (ItemIsSelected(5))
+                jumpController.EnableScrew();
             else
-            {
-                skin.SetScrewAttack(false);
-                // if (jumpController.CurrentJump) playerHealth.invulnerable = false;
-
-                if (CheckItem(9)) jumpController.CurrentJump = JumpType.Space;
-                else jumpController.CurrentJump = JumpType.Default;
-            }
+                jumpController.DisableScrew();
         }
 
         public void ChangeJumpForce()
@@ -157,7 +172,7 @@ namespace MetroidDX.Player.Inventory
         }
         public void SetSpeedBooster()
         {
-            if (!CheckItem(8))
+            if (!ItemIsSelected(8))
                 playerRunning.SetSpeedToDefault();
             else
                 playerRunning.SetSpeedToBooster();

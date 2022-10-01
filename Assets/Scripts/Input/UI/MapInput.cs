@@ -11,15 +11,15 @@ public class MapInput : MonoBehaviour
     }
     public void EnableAndSetCallbacks(IMapActions callbacks)
     {
-        BaseGameInput.inputClass.Map.SetCallbacks(callbacks);
-        BaseGameInput.inputClass.Map.Enable();
+        BaseGameInput.current.inputClass.Map.SetCallbacks(callbacks);
+        BaseGameInput.current.inputClass.Map.Enable();
     }
     public void Disable()
     {
-        BaseGameInput.inputClass.Map.Disable();
+        BaseGameInput.current.inputClass.Map.Disable();
     }
     public void Enable()
     {
-        BaseGameInput.inputClass.Map.Enable();
+        BaseGameInput.current.inputClass.Map.Enable();
     }
 }

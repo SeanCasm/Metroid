@@ -14,16 +14,16 @@ namespace MetroidDX.GameInput
         }
         public void EnableAndSetCallbacks(IGunActions callbacks)
         {
-            BaseGameInput.inputClass.Gun.SetCallbacks(callbacks);
-            BaseGameInput.inputClass.Gun.Enable();
+            BaseGameInput.current.inputClass.Gun.SetCallbacks(callbacks);
+            BaseGameInput.current.inputClass.Gun.Enable();
         }
         public void Disable()
         {
-            BaseGameInput.inputClass.Gun.Disable();
+            BaseGameInput.current.inputClass.Gun.Disable();
         }
         public void Enable()
         {
-            BaseGameInput.inputClass.Gun.Enable();
+            BaseGameInput.current.inputClass.Gun.Enable();
         }
     }
 }

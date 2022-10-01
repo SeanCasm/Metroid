@@ -19,7 +19,6 @@ namespace MetroidDX.Player.Gun
         [SerializeField] Beams beams;
         [SerializeField] Pool pool;
         [SerializeField] GroundChecker groundChecker;
-        [SerializeField] SpriteRenderer gunSprite;
         [SerializeField] GameObject charge;
         [SerializeField] PlayerController pCont;
         [SerializeField] JumpController jumpController;
@@ -32,13 +31,10 @@ namespace MetroidDX.Player.Gun
         public GameObject beamToShoot { get; set; }
         public ShootMode fireType { get; set; } = ShootMode.None;
         public Action Fire { get; set; }
-        private byte[] gunSelectedID = { 0, 1, 3 };
-        public bool canInstantiate { get; set; } = true;
         private int pressCount = -1;
 
         //0: missiles, 1: super missiles, 2: super bombs, 3: bouncing bomb
         public Dictionary<int, LimitedAmmo> limitedAmmo { get; set; } = new Dictionary<int, LimitedAmmo>();
-        public bool GunMissileAmmoSelected => Array.Exists(gunSelectedID, item => item == pressCount);
         void Start()
         {
             SetBeam();
@@ -78,11 +74,9 @@ namespace MetroidDX.Player.Gun
                     SetLimitedShoot();
                     canShootBeams = false;
                     pool.SetBeamToPool(limitedAmmo[i].ammoPrefab);
-                    gunSprite.enabled = true;
                     return;
                 }
 
-                gunSprite.enabled = false;
                 if (pCont.groundState != GroundState.Morphball)
                 {
                     OnStand = BombSelectionOnStand;
@@ -90,7 +84,7 @@ namespace MetroidDX.Player.Gun
                 }
             }
         }
-        public void UpdateCapacity(int id, int amount) => limitedAmmo[id].ActualAmmoCount(amount, gunSprite);
+        public void UpdateCapacity(int id, int amount) => limitedAmmo[id].ActualAmmoCount(amount);
         public void SetBombToPool(GameObject bomb) => pool.SetBombToPool(bomb);
         public void AddCapacityTo(int id, int amount) => limitedAmmo[id].AddCapacity(amount);
         public void AddNewLimitedAmmo(int id, int ammo)
@@ -98,12 +92,6 @@ namespace MetroidDX.Player.Gun
             limitedAmmo.Add(id, new LimitedAmmo(false, id, beams.limitedAmmo[id], ammo, ammo));
             GameEvents.instance.UpdateAmmo(id, ammo);
             GameEvents.instance.AmmoItemAcquired(id);
-        }
-        public void OnShinesparkCollision() => canInstantiate = true;
-        public void OnResetingShinespark()
-        {
-            if (pCont.status != Status.Damaged)
-                canInstantiate = true;
         }
         public void Charge(bool value) => charge.SetActive(value);
 
@@ -143,7 +131,7 @@ namespace MetroidDX.Player.Gun
             {
                 var ammoPos = limitedAmmo[countableID];
                 pool.ActiveNextPoolObject();
-                ammoPos.ActualAmmoCount(-1, gunSprite);
+                ammoPos.ActualAmmoCount(-1);
                 if (ammoPos.actualAmmo <= 0) SetBeam();
             }
         }
@@ -156,10 +144,10 @@ namespace MetroidDX.Player.Gun
                 if (ammo.hasAmmo && ammo.selected)
                 {
                     GameObject mb = Instantiate(ammo.ammoPrefab, firePoint.position, Quaternion.identity) as GameObject;
-                    ammo.ActualAmmoCount(-1, gunSprite);
+                    ammo.ActualAmmoCount(-1);
                 }
             }
-            if ((ammo == null || !ammo.selected) && inventory.CheckItem(6))
+            if ((ammo == null || !ammo.selected) && inventory.ItemIsSelected(6))
             {
                 pool.EnableNextBombPoolObject();
             }
@@ -169,7 +157,6 @@ namespace MetroidDX.Player.Gun
             DisableSelection();
             LimitedAmmo lAmmo = limitedAmmo[id];
             lAmmo.Select(!lAmmo.selected);
-            gunSprite.enabled = !lAmmo.selected;
 
             canShootBeams = lAmmo.selected;
             if (lAmmo.selected)
@@ -198,19 +185,19 @@ namespace MetroidDX.Player.Gun
         {
             SetNormalShoot();
             canShootBeams = true;
-            if (inventory.CheckItem(2))//spazer beam
+            if (inventory.ItemIsSelected(2))//spazer beam
             {
-                Ammo.ammoSelected = inventory.CheckItem(1) ? 5 : 7;
+                Ammo.ammoSelected = inventory.ItemIsSelected(1) ? 5 : 7;
             }
             else
             {
-                if (!inventory.CheckItem(1))//ice beam
+                if (!inventory.ItemIsSelected(1))//ice beam
                 {
-                    Ammo.ammoSelected = inventory.CheckItem(10) ? 6 : 3;
+                    Ammo.ammoSelected = inventory.ItemIsSelected(10) ? 6 : 3;
                 }
                 else Ammo.ammoSelected = 4;//ice
             }
-            if (inventory.CheckItem(0)) pool.SetChargedBeamToPool(beams.GetAmmoPrefab(-Ammo.ammoSelected));
+            if (inventory.ItemIsSelected(0)) pool.SetChargedBeamToPool(beams.GetAmmoPrefab(-Ammo.ammoSelected));
             var gObj = beams.GetAmmoPrefab(Ammo.ammoSelected);
             pool.SetBeamToPool(gObj);
             beamToShoot = gObj;
@@ -220,7 +207,6 @@ namespace MetroidDX.Player.Gun
             foreach (KeyValuePair<int, LimitedAmmo> element in limitedAmmo)
                 element.Value.Select(false);
 
-            gunSprite.enabled = false;
             SetBeam();
         }
         /*
@@ -254,47 +240,37 @@ namespace MetroidDX.Player.Gun
 
             void FireStarted()
             {
-                if (canInstantiate)
-                {
-                    fireType = ShootMode.Normal;
-                    CancelInvoke(nameof(CancelFire));
-                    jumpController.TryShootOnAir();
+                fireType = ShootMode.Normal;
+                CancelInvoke(nameof(CancelFire));
+                jumpController.TryShootOnAir();
 
-                    if (pCont.groundState != GroundState.Morphball)
-                        Fire();
-                    else
-                        SetBomb();
-                }
+                if (pCont.groundState != GroundState.Morphball)
+                    Fire();
+                else
+                    SetBomb();
             }
             void FirePerformed()
             {
-                if (canInstantiate)
+                if (inventory.ItemIsSelected(0) && canShootBeams)
                 {
-                    if (inventory.CheckItem(0) && canShootBeams)
-                    {
-                        fireType = ShootMode.Charging;
-                        Charge(true);
-                        Invoke(nameof(Charged), 1.8f);
-                    }
+                    fireType = ShootMode.Charging;
+                    Charge(true);
+                    Invoke(nameof(Charged), 1.8f);
                 }
             }
 
             void FireCanceled()
             {
-                if (canInstantiate)
+                if (fireType == ShootMode.Charged)
                 {
-                    if (fireType == ShootMode.Charged)
-                    {
-                        SetChargedShoot();
-                        Fire();
-                        SetNormalShoot();
-                    }
-
-                    fireType = ShootMode.None;
-                    CancelInvoke(nameof(Charged));
-                    Charge(false);
-                    Invoke(nameof(CancelFire), 2.5f);
+                    SetChargedShoot();
+                    Fire();
+                    SetNormalShoot();
                 }
+
+                CancelInvoke(nameof(Charged));
+                Charge(false);
+                Invoke(nameof(CancelFire), 2.5f);
             }
         }
 

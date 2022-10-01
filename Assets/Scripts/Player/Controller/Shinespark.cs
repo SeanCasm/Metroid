@@ -26,7 +26,6 @@ namespace MetroidDX.Player.Mechanincs
         [SerializeField] SpriteRenderer spriteRenderer;
         [SerializeField] AssetReference powerGhost;
         [SerializeField] PlayerHealth health;
-        [SerializeField] PlayerFXHandler playerFX;
         private GameObject pgClone1, pgClone2;
         private PlayerController playerController;
         private Vector2 hyperJumpDir;
@@ -74,7 +73,6 @@ namespace MetroidDX.Player.Mechanincs
             {
                 OnCollision();
                 Invoke("DisableShinespark", 1.1f);
-                playerFX.StopAudio(StopAction.HyperJump);
                 health.AddDamage(20);
             }
         }

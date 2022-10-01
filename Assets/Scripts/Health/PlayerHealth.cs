@@ -178,7 +178,7 @@ namespace MetroidDX.Player.Health
             else
             if (health < amount)
             {
-                if (healthRound == 0)
+                if (currentETanks == 0)
                 {
                     health = 0;
                     death.Invoke();
@@ -189,7 +189,7 @@ namespace MetroidDX.Player.Health
                 currentETanks--;
                 health = 99 - healthPrev;
             }
-            GameEvents.instance.UpdateHealth(health, currentETanks, healthRound);
+            GameEvents.instance.UpdateHealth(health, currentETanks, currentETanks);
 
         }
         private void OnDeath()
@@ -203,7 +203,6 @@ namespace MetroidDX.Player.Health
 
             StopAllCoroutines();
             Time.timeScale = 0f;
-            AudioListener.pause = true;
             gameObject.SetActive(false);
         }
         public void SetFullCapacity()

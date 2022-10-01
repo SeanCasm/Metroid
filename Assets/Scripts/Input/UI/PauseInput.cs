@@ -16,16 +16,16 @@ namespace MetroidDX.GameInput
         }
         public void EnableAndSetCallbacks(IPauseActions callbacks)
         {
-            BaseGameInput.inputClass.Pause.SetCallbacks(callbacks);
-            BaseGameInput.inputClass.Pause.Enable();
+            BaseGameInput.current.inputClass.Pause.SetCallbacks(callbacks);
+            BaseGameInput.current.inputClass.Pause.Enable();
         }
         public void Disable()
         {
-            BaseGameInput.inputClass.Pause.Disable();
+            BaseGameInput.current.inputClass.Pause.Disable();
         }
         public void Enable()
         {
-            BaseGameInput.inputClass.Pause.Enable();
+            BaseGameInput.current.inputClass.Pause.Enable();
         }
     }
 }

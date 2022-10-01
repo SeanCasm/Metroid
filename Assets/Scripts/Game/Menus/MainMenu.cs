@@ -24,6 +24,7 @@ namespace MetroidDX.Game.UI
         private void Start()
         {
             current = this;
+            Time.timeScale = 1;
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
             Application.targetFrameRate = 45;
@@ -39,10 +40,9 @@ namespace MetroidDX.Game.UI
         }
         public void Button_CopySlot(RectTransform slotToErase)
         {
-            if (slotToErase.name.Contains("1"))
-                slotToErase.GetComponent<EventSystemFirstSelected>().enabled = false;
             slotToErase.GetComponent<Button>().enabled = false;
-            slotToErase.GetComponent<EventTrigger>().enabled = false;
+            if (slotToErase.name.Contains("1"))
+                slotToErase.GetComponent<FirstSelect>().enabled = false;
             originalParent = slotToErase.parent;
             slotToEraseRef = slotToErase;
             originalPosition = slotToErase.position;
@@ -66,9 +66,8 @@ namespace MetroidDX.Game.UI
             slotToEraseRef.position = originalPosition;
             slotToEraseRef.GetComponent<Button>().enabled = true;
             if (slotToEraseRef.name.Contains("1"))
-                slotToEraseRef.GetComponent<EventSystemFirstSelected>().enabled = true;
+                slotToEraseRef.GetComponent<FirstSelect>().enabled = true;
 
-            slotToEraseRef.GetComponent<EventTrigger>().enabled = true;
             eraseConfirmText.SetActive(false);
             isConfirmingDeletion = false;
             slotsPanel.SetActive(true);

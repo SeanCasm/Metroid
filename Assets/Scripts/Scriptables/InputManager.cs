@@ -53,7 +53,7 @@
 //     public void CurrentControlScheme(PlayerInput playerInput)
 //     {
 //         switch (playerInput.currentControlScheme)
-//         {
+//         {LoadFromJson
 //             case "Gamepad":
 // #if UNITY_STANDALONE
 

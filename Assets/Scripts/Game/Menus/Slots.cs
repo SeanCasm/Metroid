@@ -19,11 +19,8 @@ namespace MetroidDX.Game.UI
         [SerializeField] TextMeshProUGUI[] times;
         private GameData data;
         public int slotIndex { get; set; }
-        // Start is called before the first frame update
         void Start()
         {
-            string rebinds = PlayerPrefs.GetString("rebinds", string.Empty);
-            // if (!string.IsNullOrEmpty(rebinds)) inputManager.LoadFromJson(rebinds);
             LoadDataToSlots();
         }
         public bool SlotHasData(int slotIndex)

@@ -9,8 +9,7 @@ public class GameSettings : MonoBehaviour
 {
     [SerializeField] AudioMixer audioMixer, musicMixer;
     [SerializeField] float initialVolumeLevel;
-    [SerializeField] Slider soundSlider, musicSlider;
-    [SerializeField] TMP_Dropdown dropdown;
+    [SerializeField] Slider soundSlider, musicSlider, quality;
     [SerializeField] Toggle fullScreen, dpadEnabled;
     [SerializeField] RenderPipelineAsset[] qualityLevels;
     [SerializeField] TouchpadHandler touchpadHandler;
@@ -69,21 +68,22 @@ public class GameSettings : MonoBehaviour
     }
     #endregion
     #region Quality
-    public void SetQuality(int level)
+    public void SetQuality(float quality)
     {
-        QualitySettings.SetQualityLevel(level);
-        QualitySettings.renderPipeline = qualityLevels[level];
-        PlayerPrefs.SetInt("quality", level);
+        int q = (int)quality;
+        QualitySettings.SetQualityLevel(q);
+        QualitySettings.renderPipeline = qualityLevels[q];
+        PlayerPrefs.SetInt("quality", q);
     }
     #endregion
     private void LoadSettings()
     {
         if (PlayerPrefs.HasKey("quality"))
         {
-            int quality = PlayerPrefs.GetInt("quality");
-            QualitySettings.SetQualityLevel(quality);
-            QualitySettings.renderPipeline = qualityLevels[quality];
-            dropdown.value = quality;
+            int q = PlayerPrefs.GetInt("quality");
+            QualitySettings.SetQualityLevel(q);
+            QualitySettings.renderPipeline = qualityLevels[q];
+            quality.value = q;
         }
 
         if (PlayerPrefs.HasKey("fullScreen"))
