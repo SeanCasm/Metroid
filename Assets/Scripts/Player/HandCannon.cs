@@ -23,9 +23,9 @@ namespace MetroidDX.Player.Gun
         [SerializeField] PlayerController pCont;
         [SerializeField] JumpController jumpController;
         [SerializeField] PlayerInventory inventory;
+        [SerializeField] float timeRunAiming;
         public bool canShootBeams { get; set; } = true;
         public Action OnStand;
-        private int[] beamsID { get; } = { 1, 2, 10 };
         private LimitedAmmo ammo;
         private int countableID;
         public GameObject beamToShoot { get; set; }
@@ -90,8 +90,6 @@ namespace MetroidDX.Player.Gun
         public void AddNewLimitedAmmo(int id, int ammo)
         {
             limitedAmmo.Add(id, new LimitedAmmo(false, id, beams.limitedAmmo[id], ammo, ammo));
-            GameEvents.instance.UpdateAmmo(id, ammo);
-            GameEvents.instance.AmmoItemAcquired(id);
         }
         public void Charge(bool value) => charge.SetActive(value);
 
@@ -242,6 +240,7 @@ namespace MetroidDX.Player.Gun
             {
                 fireType = ShootMode.Normal;
                 CancelInvoke(nameof(CancelFire));
+                Invoke(nameof(CancelFire), timeRunAiming);
                 jumpController.TryShootOnAir();
 
                 if (pCont.groundState != GroundState.Morphball)
@@ -267,10 +266,8 @@ namespace MetroidDX.Player.Gun
                     Fire();
                     SetNormalShoot();
                 }
-
                 CancelInvoke(nameof(Charged));
                 Charge(false);
-                Invoke(nameof(CancelFire), 2.5f);
             }
         }
 
@@ -282,7 +279,7 @@ namespace MetroidDX.Player.Gun
 
         public void LoadDefaultData()
         {
-            limitedAmmo[0] = new LimitedAmmo(false, 0, beams.limitedAmmo[0], 15, 15);
+            AddNewLimitedAmmo(0, 15);
         }
     }
 }

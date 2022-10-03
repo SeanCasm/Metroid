@@ -6,6 +6,7 @@ using Cinemachine;
 using static Metroid;
 using MetroidDX.Game.UI;
 using MetroidDX.GameInput;
+using MetroidDX.Events;
 
 public class Map : MonoBehaviour, IMapActions
 {
@@ -20,6 +21,14 @@ public class Map : MonoBehaviour, IMapActions
     [SerializeField] Camera mapMainCam;
     private float defaultOrthoSize;
     private RenderTexture mainCamRenderTex;
+    private void OnEnable()
+    {
+        GameEvents.instance.onMapTerminalCompleted += Button_Enable;
+    }
+    private void OnDisable()
+    {
+        GameEvents.instance.onMapTerminalCompleted -= Button_Enable;
+    }
     public void Button_Enable()
     {
         MessageHandler.instance.HideMessage();

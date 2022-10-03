@@ -149,7 +149,6 @@ namespace MetroidDX.Player.Inventory
 
         public void SetSpaceJump()
         {
-            print(ItemIsSelected(9));
             if (ItemIsSelected(9))
                 jumpController.EnableSpace();
             else

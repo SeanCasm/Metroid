@@ -19,7 +19,7 @@ namespace MetroidDX.Game
         public static SceneHandler current;
         [SerializeField] AssetReference initialRoom;
         private Action OnLoadGame;
-        private GameObject scenario;
+        public GameObject scenario{ get; set; }
         private InputSystemUIInputModule inputModule;
         private void Awake()
         {
@@ -30,10 +30,6 @@ namespace MetroidDX.Game
                 DontDestroyOnLoad(gameObject);
             }
             else Destroy(this);
-        }
-        public void SetCurrentScenario(GameObject cur)
-        {
-            scenario = cur;
         }
         public void DestroyScenario() => Destroy(scenario);
         public void BackToMainMenu()
@@ -102,17 +98,18 @@ namespace MetroidDX.Game
             Time.timeScale = 1f;
             DataHandler.isRestarting = false;
             GameEvents.instance.GameStart();
-            SetCurrentScenario(obj.Result);
+            scenario = obj.Result;
+            GameEvents.instance.RoomChange(scenario.name);
         }
         void OnNewGameCompleteLoad(AsyncOperationHandle<GameObject> obj)
         {
             inputModule.enabled = true;
-
-            SetCurrentScenario(obj.Result);
+            scenario = obj.Result;
             DataHandler.LoadPlayerDefaultData();
             Time.timeScale = 1f;
             GameEvents.instance.GameStart();
             DataHandler.isRestarting = false;
+            GameEvents.instance.RoomChange("s_0");
         }
     }
 }

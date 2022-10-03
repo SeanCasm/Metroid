@@ -5261,7 +5261,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2047709080
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5615,7 +5615,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3724897394393242841}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -40.885, y: -0.475, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6058,7 +6058,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDrag: 1
   m_AngularDrag: 0
-  m_GravityScale: 1
+  m_GravityScale: 5
   m_Material: {fileID: 6200000, guid: 3e1dfec5313c9a446884704017d6c992, type: 2}
   m_Interpolate: 0
   m_SleepingMode: 1
@@ -6180,7 +6180,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   overHeadCheck: 0.1
-  wallJumpCheckDistance: 0.3
   slopeFrontRay: 0.095
   slopeBackRay: 0.095
   groundHitSlope: 0.152
@@ -6188,7 +6187,6 @@ MonoBehaviour:
   wallDistance: 0.05
   wallEdgeOffset: 0.1
   edgesOffset: 2.79
-  spinOffset: 0.42
   groundDistance: 0.04
   airGroundDistance: 0.015
   playerController: {fileID: 8898891342960035913}
@@ -6212,6 +6210,7 @@ MonoBehaviour:
   pCont: {fileID: 8898891342960035913}
   jumpController: {fileID: 1086071677}
   inventory: {fileID: 210899527}
+  timeRunAiming: 0
 --- !u!114 &1086071677
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6227,8 +6226,12 @@ MonoBehaviour:
   timeInWall: 0.12
   jumpTime: 0.33
   jumpForce: 88
-  wallJumpCheckDistance: 0.15
+  wallJumpCheckDistance: 0.14
   spinOffset: 0.42
+  overHeadCheck: 0.1
+  wallDistance: 0.08
+  wallEdgeOffset: 0.1
+  capsule: {fileID: 1086071663}
   groundLayer:
     serializedVersion: 2
     m_Bits: 8

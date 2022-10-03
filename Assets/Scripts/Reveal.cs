@@ -10,7 +10,7 @@ public class Reveal : MonoBehaviour
     private Color tempColor;
     private void Start()
     {
-        tilemap = GetComponentInParent<Tilemap>();
+        tilemap = GetComponentInChildren<Tilemap>();
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {

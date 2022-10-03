@@ -5,35 +5,52 @@ using UnityEngine.Tilemaps;
 using MetroidDX.Data;
 using MetroidDX.Events;
 using MetroidDX.Game.Scenario;
-using UnityEngine.AddressableAssets;
 
 namespace MetroidDX.Game.Map
 {
     public class GameMapData : MonoBehaviour
     {
         #region Properties
+        [Tooltip("Main tilemap where tiles will be placed")]
         [SerializeField] Tilemap mainTilemap;
+        [SerializeField] Tilemap[] gameMaps;
+        [SerializeField] Tile[] blueTiles;
         [SerializeField] Transform playerIcon;
-        [SerializeField] Tile[] mapTiles;
+        [SerializeField] Color explored;
         public List<TileGameMap> tiles { get; set; } = new List<TileGameMap>();
-
         #endregion
         #region Unity Methods
 
         void OnEnable()
         {
             GameEvents.instance.onMapUpdate += UpdateTile;
+            GameEvents.instance.onRoomChange += EnableCurrentRoomTilemap;
+            GameEvents.instance.onMapTerminalStarted += UpdateMapFromTerminal;
         }
         private void OnDisable()
         {
             GameEvents.instance.onMapUpdate -= UpdateTile;
+            GameEvents.instance.onRoomChange -= EnableCurrentRoomTilemap;
+            GameEvents.instance.onMapTerminalStarted -= UpdateMapFromTerminal;
         }
         #endregion
+        public void EnableCurrentRoomTilemap(string roomName)
+        {
+            foreach (Tilemap map in gameMaps)
+            {
+                if (map.gameObject.name == roomName)
+                {
+                    map.gameObject.SetActive(true);
+                    break;
+                }
+            }
+        }
         public void UpdateTile(MiniMap miniMap)
         {
-            Vector3 iconLocation = miniMap.cellPos;
-            playerIcon.position = new Vector3(iconLocation.x + 1.75f, iconLocation.y + 1.75f, 0f);
-            TileRegister(miniMap);
+            playerIcon.position = miniMap.transform.position;
+            
+            if (!miniMap.explored)
+                TileRegister(miniMap);
         }
         #region Private Methods
         private void TileRegister(MiniMap miniMap)
@@ -44,24 +61,33 @@ namespace MetroidDX.Game.Map
                 miniMap.itemCollected,
                 new Vector2Int(miniMap.cellPos.x, miniMap.cellPos.y)
             ));
+            mainTilemap.SetTile(miniMap.cellPos, blueTiles[int.Parse(miniMap.tile.sprite.name)]);
         }
-        void SetUnexploredTile(MiniMap miniMap)
+        
+        void UpdateMapFromTerminal(string[] rooms)
         {
-
-        }
-        private void SetTilesToTilemap()
-        {
-            tiles.ForEach(item =>
+            foreach (string r in rooms)
             {
-                mainTilemap.SetTile(item.position, mapTiles[item.tileIndex]);
-            });
+                foreach (Tilemap map in gameMaps)
+                {
+                    if (r == map.name)
+                    {
+                        map.gameObject.SetActive(true);
+                        GameObject[] childs = map.gameObject.GetChilds();
+
+                        foreach (GameObject c in childs)
+                            UpdateTile(c.GetComponent<MiniMap>());
+                        map.gameObject.SetActive(false);
+                    }
+                }
+            }
         }
         private int GetTileIndex(string tileName) => int.Parse(tileName);
-        
+
         #endregion
         public void LoadMap(GameData data)
         {
-            mainTilemap.ClearAllTiles();
+            EnableCurrentRoomTilemap(data.actualSector);
             foreach (var item in data.tileInfo)
             {
                 tiles.Add(new TileGameMap(
@@ -71,7 +97,10 @@ namespace MetroidDX.Game.Map
                     new Vector2Int(item.Item4, item.Item5)
                 ));
             }
-            SetTilesToTilemap();
+            tiles.ForEach(item =>
+            {
+                mainTilemap.SetTile(item.position, blueTiles[item.tileIndex]);
+            });
         }
     }
 }

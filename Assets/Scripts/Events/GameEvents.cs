@@ -22,7 +22,7 @@ namespace MetroidDX.Events
                 Destroy(this);
             }
         }
-        
+
         public event Action onGameStart;
         public event Action<int> onAmmoItemAcquired;
         public event Action<int, int> onUpdateAmmo;
@@ -30,10 +30,27 @@ namespace MetroidDX.Events
         public event Action<int, bool> onUpdateAmmoSelection;
         public event Action<MiniMap> onMapUpdate;
         public event Func<int, bool, bool> onCheckExistence;
-        public Func<float> StartTransition;
+        public event Action<string> onRoomChange;
+        public event Action<string[]> onMapTerminalStarted;
+        public event Action onMapTerminalCompleted;
         public Action<Vector2> OnMissileImpact;
         public Action<Vector2> OnCrumble;
-        
+        public void MapTerminal(string[] rooms)
+        {
+            if (onMapTerminalStarted != null)
+            {
+                onMapTerminalStarted(rooms);
+                onMapTerminalCompleted();
+            }
+        }
+        public void RoomChange(string roomName)
+        {
+            if (onRoomChange != null)
+            {
+                onRoomChange(roomName);
+            }
+        }
+
         public bool CheckExistence(int id, bool isReserve)
         {
             if (onCheckExistence != null)

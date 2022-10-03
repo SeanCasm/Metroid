@@ -6,15 +6,15 @@ namespace MetroidDX.Player.Mechanincs
     {
 
         [Header("Running and Speed Booster config")]
-        [SerializeField, Range(0, 100)] float speed = 88f;
+        [SerializeField, Range(0, 200)] float speed = 88f;
         [SerializeField] SpeedBooster speedBoosterComp;
         [SerializeField] Shinespark shinespark;
         [Tooltip("Standard running without any boost.")]
-        [SerializeField, Range(0, 140)] float runningSpeed = 100;
+        [SerializeField, Range(0, 250)] float runningSpeed = 100;
         [Tooltip("Speed Booster max speed")]
-        [SerializeField, Range(100, 200)] float speedBooster = 140;
-        [SerializeField, Range(100, 200)] float maxSpeed;
-        [SerializeField, Range(0.14f, 3)] float speedIncreaseOverTime = 1.5f;
+        [SerializeField, Range(100, 350)] float speedBooster = 140;
+        [SerializeField, Range(100, 350)] float maxSpeed;
+        [SerializeField, Range(0.14f, 10)] float speedIncreaseOverTime = 1.5f;
         private Rigidbody2D rb;
         private float currentSpeed;
         public RunningState runningState { get; set; } = RunningState.Default;

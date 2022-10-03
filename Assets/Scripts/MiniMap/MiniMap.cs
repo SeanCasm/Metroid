@@ -10,39 +10,81 @@ namespace MetroidDX.Game.Scenario
     /// </summary>
     public class MiniMap : MonoBehaviour
     {
-        [SerializeField] bool itemArea, bossArea;
+        public bool hasItem;
         [Tooltip("Doors to be placed in the tile, must use R: missiles - G: Super missiles - Y: Super bombs. Sort: Top - Right - Bottom - Left")]
-        [SerializeField] string doors;
+        [SerializeField] Color topDoor = Color.black, rightDoor = Color.black;
+        [SerializeField] Color bottomDoor = Color.black, leftDoor = Color.black;
         [SerializeField] Tile itemPickedUp, item;
-        [SerializeField] float exploredColorRGB;
+        private bool hasDoor
+        {
+            get => topDoor != Color.black || rightDoor != Color.black || bottomDoor != Color.black || leftDoor != Color.black;
+        }
         public bool explored { get; private set; }
-        public bool hasItem { get => itemArea; }
         public bool itemCollected { get; private set; }
         public Tile tile { get; set; }
         public Vector3Int cellPos => mainTilemap.WorldToCell(transform.position);
         public Tilemap mainTilemap { get; private set; }
-        private Tilemap itemTilemap;
+        private Tilemap itemTilemap, doorTilemap;
         private void Start()
         {
             mainTilemap = GetComponentInParent<Tilemap>();
-            tile = mainTilemap.GetTile(Vector3Int.FloorToInt(transform.position)) as Tile;
 
-            if (itemArea)
-                SetItem(false);
+            Vector3Int m = Vector3Int.FloorToInt(transform.position / 2.56f);
+            tile = mainTilemap.GetTile<Tile>(new Vector3Int(m.x, m.y));
+
+            // if (itemArea)
+            //     SetItem(false);
         }
         void OnTriggerEnter2D(Collider2D col)
         {
             if (col.CompareTag("Player"))
             {
                 if (!explored)
-                    GameEvents.instance.MapUpdate(this);
+                {
+                    if (hasDoor) CreateDoor();
 
-                SetExploredTile();
+                    GameEvents.instance.MapUpdate(this);
+                    explored = true;
+                }
             }
         }
-        public void SetTile()
+        private void CreateDoor()
         {
-            GameEvents.instance.MapUpdate(this);
+            doorTilemap = mainTilemap.transform.parent.GetChild(0).GetComponent<Tilemap>();
+
+            Texture2D doorTex = new Texture2D(8, 8);
+            Sprite sprite = Sprite.Create(doorTex, new Rect(0, 0, 8, 8), Vector2.one / 2, 8);
+            for (int x = 0; x < 7; x++)
+            {
+                for (int y = 0; y < 7; y++)
+                {
+                    doorTex.SetPixel(x, y, new Color(0, 0, 0, 0));
+                }
+            }
+            if (topDoor != Color.black)
+            {
+                doorTex.SetPixel(3, 7, topDoor);
+                doorTex.SetPixel(4, 7, topDoor);
+            }
+            if (rightDoor != Color.black)
+            {
+                doorTex.SetPixel(7, 3, rightDoor);
+                doorTex.SetPixel(7, 4, rightDoor);
+            }
+            if (bottomDoor != Color.black)
+            {
+                doorTex.SetPixel(3, 0, bottomDoor);
+                doorTex.SetPixel(4, 0, bottomDoor);
+            }
+            if (leftDoor != Color.black)
+            {
+                doorTex.SetPixel(0, 3, leftDoor);
+                doorTex.SetPixel(0, 4, leftDoor);
+            }
+            doorTex.Apply();
+            Tile doorTile = ScriptableObject.CreateInstance<Tile>();
+            doorTile.sprite = sprite;
+            doorTilemap.SetTile(cellPos, doorTile);
         }
         private void SetItem(bool pickedup)
         {
@@ -54,18 +96,6 @@ namespace MetroidDX.Game.Scenario
             else
                 itemTilemap.SetTile(cellPos, item);
         }
-        private void SetExploredTile()
-        {
-            if (explored)
-                return;
 
-            Color[] pixels = tile.sprite.texture.GetPixels();
-            foreach (Color c in pixels)
-            {
-                if (c != Color.white)
-                    c.SetColorRGB(exploredColorRGB);
-            }
-            explored = true;
-        }
     }
 }

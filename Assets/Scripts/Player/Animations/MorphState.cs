@@ -14,6 +14,7 @@ public class MorphState : StateMachineBehaviour
     {
         base.OnStateEnter(animator, stateInfo, layerIndex);
         audioSource = animator.GetComponent<AudioSource>();
+        audioSource.loop = false;
         audioSource.clip = morph;
         audioSource.Play();
         playerController = animator.GetComponentInParent<PlayerController>();

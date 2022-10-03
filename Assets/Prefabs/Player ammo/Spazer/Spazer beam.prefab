@@ -33,6 +33,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7235363606904058269}
   - {fileID: 6957247730187735642}
@@ -77,8 +78,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 930449575
-  m_SortingLayer: 1
+  m_SortingLayerID: 2181901
+  m_SortingLayer: 2
   m_SortingOrder: 10
   m_Sprite: {fileID: -4187057815155954561, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -140,7 +141,7 @@ BoxCollider2D:
   m_EdgeRadius: 0
 --- !u!95 &1338987652163913988
 Animator:
-  serializedVersion: 3
+  serializedVersion: 4
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -153,6 +154,7 @@ Animator:
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
@@ -330,6 +332,14 @@ PrefabInstance:
       propertyPath: yOffset
       value: -0.1
       objectReference: {fileID: 0}
+    - target: {fileID: 3600625718002013348, guid: a36b01e593307d44fbe764f1e362d68f, type: 3}
+      propertyPath: m_SortingLayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3600625718002013348, guid: a36b01e593307d44fbe764f1e362d68f, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 930449575
+      objectReference: {fileID: 0}
     - target: {fileID: 7426397115488978364, guid: a36b01e593307d44fbe764f1e362d68f, type: 3}
       propertyPath: m_Name
       value: Spazer child (1)
@@ -400,6 +410,14 @@ PrefabInstance:
     - target: {fileID: 830967114848318891, guid: a36b01e593307d44fbe764f1e362d68f, type: 3}
       propertyPath: yOffset
       value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3600625718002013348, guid: a36b01e593307d44fbe764f1e362d68f, type: 3}
+      propertyPath: m_SortingLayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3600625718002013348, guid: a36b01e593307d44fbe764f1e362d68f, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 930449575
       objectReference: {fileID: 0}
     - target: {fileID: 7426397115488978364, guid: a36b01e593307d44fbe764f1e362d68f, type: 3}
       propertyPath: m_Name

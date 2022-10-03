@@ -7,6 +7,9 @@ using MetroidDX.Player;
 using MetroidDX.GameInput;
 using MetroidDX.Events;
 using MetroidDX.Data;
+using MetroidDX.Game.UI.Animations;
+using MetroidDX.Game.UI;
+
 namespace MetroidDX.Game.Scenario
 {
     /// <summary>
@@ -14,14 +17,14 @@ namespace MetroidDX.Game.Scenario
     /// </summary>
     public class MapTerminal : MonoBehaviour
     {
-        [SerializeField] GameObject acqPanel, arm, armLeft;
+        [SerializeField] GameObject arm, armLeft;
         [SerializeField] Animator light;
+        [Tooltip("Rooms to be discovered when player use this terminal")]
+        [SerializeField] string[] rooms;
         private int id;
-        TextMeshProUGUI panelText;
         private bool active = true;
         private Animator animator;
         private PlayerController pContr;
-        private List<MiniMap> miniMapForLevel = new List<MiniMap>();
         private void Awake()
         {
             animator = GetComponent<Animator>();
@@ -30,19 +33,8 @@ namespace MetroidDX.Game.Scenario
             {
                 active = false;
                 TurnOff();
-                ClearReferences();
                 return;
             }
-
-            GameObject[] miniMapObjects = GameObject
-            .FindGameObjectWithTag("Map")
-            .GetChilds();
-
-            foreach (GameObject item in miniMapObjects)
-            {
-                miniMapForLevel.Add(item.GetComponent<MiniMap>());
-            }
-
         }
         private void OnTriggerEnter2D(Collider2D other)
         {
@@ -51,69 +43,48 @@ namespace MetroidDX.Game.Scenario
                 pContr = other.GetComponentInParent<PlayerController>();
                 Player.GroundChecker groundChecker = other.GetComponentInParent<Player.GroundChecker>();
                 Player.JumpController jumpC = other.GetComponentInParent<Player.JumpController>();
-                if (groundChecker.isGrounded && jumpC.CurrentJump == JumpType.None)
+                if (groundChecker.isGrounded && pContr.groundState == GroundState.Stand)
                 {
                     if (other.transform.position.x > transform.position.x) arm.SetActive(true);
                     else armLeft.SetActive(true);
-
+                    pContr.ResetState();
                     PlayerControllerInput.instance.Disable();
                     GameMenuInput.instance.Disable();
                     PauseInput.instance.Disable();
                     HandCannonInput.instance.Disable();
-                    PassMapData();
+                    UpdateMap();
                 }
             }
         }
-        private void PassMapData()
+        private void UpdateMap()
         {
             animator.SetTrigger("Detected");
             light.SetTrigger("Activated");
-            miniMapForLevel.ForEach(item =>
-            {
-                item.SetTile();
-            });
-            //minimapTiles=null;
         }
         /// <summary>
         /// Called in animation event.
         /// </summary>
         public void Completed()
         {
-            var obj = Instantiate(acqPanel, References.current.canvas.position, Quaternion.identity, References.current.canvas);
-            panelText = obj.GetChild(0).GetComponent<TextMeshProUGUI>();
-            panelText.text = "Map update completed";
+            MessageHandler.instance.SetMessage("Map update completed", 1f);
             GameSessionData.instance.AddMapTerminal(id);
-            Destroy(obj, 1f);
             Invoke("TransitionToMinimap", 1f);
         }
-        private void ClearReferences()
-        {
-            panelText = null;
-            acqPanel = null;
-        }
+
         private void TransitionToMinimap()
         {
-            float time = GameEvents.instance.StartTransition.Invoke();
-            Invoke("EnablePlayer", time / 2);
-        }
-        private void EnablePlayer()
-        {
-            TurnOff();
-            panelText.text = "";
-            ClearReferences();
-            arm.SetActive(false);
-            armLeft.SetActive(false);
-            PlayerControllerInput.instance.Enable();
-            GameMenuInput.instance.Enable();
-            PauseInput.instance.Enable();
-            HandCannonInput.instance.Enable();
-            active = false;
+            FadeAnimationCanvas.instance.StartFadeIn(
+                () =>
+                {
+                    GameEvents.instance.MapTerminal(rooms);
+                    FadeAnimationCanvas.instance.StartFadeOut();
+                }
+            );
         }
         private void TurnOff()
         {
             light.gameObject.SetActive(false);
             animator.enabled = false;
-            miniMapForLevel = null;
         }
     }
 }

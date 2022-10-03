@@ -7,6 +7,8 @@ using MetroidDX.Player;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.Audio;
+using UnityEngine.ResourceManagement.AsyncOperations;
+
 namespace MetroidDX.Game.Interactable
 {
     public class Warp : MonoBehaviour
@@ -40,6 +42,14 @@ namespace MetroidDX.Game.Interactable
                 PauseInput.instance.Disable();
             }
         }
+        private void OnDisable()
+        {
+            nextzone.InstantiateAsync().Completed -= SetCurrentScenario;
+        }
+        private void SetCurrentScenario(AsyncOperationHandle<GameObject> g)
+        {
+            SceneHandler.current.scenario = g.Result;
+        }
         IEnumerator Resume()
         {
             yield return new WaitForSecondsRealtime(.5f);
@@ -47,10 +57,7 @@ namespace MetroidDX.Game.Interactable
             playerController.SetTransformCenter(new Vector3(exit.position.x, playerController.transform.position.y, 0));
             transform.SetParent(null);
             currentZone.SetActive(false);
-            nextzone.InstantiateAsync().Completed += (g) =>
-            {
-                SceneHandler.current.SetCurrentScenario(g.Result);
-            };
+            nextzone.InstantiateAsync().Completed += (g) => { SetCurrentScenario(g); };
             playerController.enabled = true;
             yield return new WaitForSecondsRealtime(2f);
             sounds.audioMixer.SetFloat("SE volume", vol);
