@@ -78,6 +78,7 @@ namespace MetroidDX.Game.Scenario
                 {
                     GameEvents.instance.MapTerminal(rooms);
                     FadeAnimationCanvas.instance.StartFadeOut();
+                    TurnOff();
                 }
             );
         }
@@ -85,6 +86,7 @@ namespace MetroidDX.Game.Scenario
         {
             light.gameObject.SetActive(false);
             animator.enabled = false;
+            active = false;
         }
     }
 }

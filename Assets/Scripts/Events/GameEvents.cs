@@ -23,8 +23,9 @@ namespace MetroidDX.Events
             }
         }
 
-        public event Action onGameStart;
+        public event Action onGameStart, onBossDead;
         public event Action<int> onAmmoItemAcquired;
+        public event Action<Vector3> onDoorOpened;
         public event Action<int, int> onUpdateAmmo;
         public event Action<int, int, int> onUpdateHealth;
         public event Action<int, bool> onUpdateAmmoSelection;
@@ -35,6 +36,16 @@ namespace MetroidDX.Events
         public event Action onMapTerminalCompleted;
         public Action<Vector2> OnMissileImpact;
         public Action<Vector2> OnCrumble;
+        public void BossDead()
+        {
+            if (onBossDead != null)
+                onBossDead();
+        }
+        public void DoorOpened(Vector3 pos)
+        {
+            if (onDoorOpened != null)
+                onDoorOpened(pos);
+        }
         public void MapTerminal(string[] rooms)
         {
             if (onMapTerminalStarted != null)

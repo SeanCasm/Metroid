@@ -164,8 +164,6 @@ GameObject:
   - component: {fileID: 4654677181835970068}
   - component: {fileID: 4829828745782629847}
   - component: {fileID: 1991755953845880250}
-  - component: {fileID: 3853674367818213462}
-  - component: {fileID: 7313615588402304890}
   - component: {fileID: 315116740410891070}
   m_Layer: 5
   m_Name: Door Pop Up
@@ -253,44 +251,6 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!225 &3853674367818213462
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3695534345686404637}
-  m_Enabled: 1
-  m_Alpha: 0
-  m_Interactable: 0
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
---- !u!114 &7313615588402304890
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3695534345686404637}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Padding:
-    m_Left: 0
-    m_Right: 0
-    m_Top: 0
-    m_Bottom: 0
-  m_ChildAlignment: 4
-  m_Spacing: 0
-  m_ChildForceExpandWidth: 0
-  m_ChildForceExpandHeight: 0
-  m_ChildControlWidth: 1
-  m_ChildControlHeight: 1
-  m_ChildScaleWidth: 0
-  m_ChildScaleHeight: 0
-  m_ReverseArrangement: 0
 --- !u!114 &315116740410891070
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -339,10 +299,10 @@ RectTransform:
   m_Father: {fileID: 9056781912970688993}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 0.07, y: 0.1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2431924675615541305
 CanvasRenderer:
@@ -773,7 +733,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bossDoor: 0
-  isDefault: 1
+  isDefault: 0
   openEvent:
     m_PersistentCalls:
       m_Calls:
@@ -804,12 +764,11 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  defaultSprite: {fileID: -6709996260003573752, guid: 29cb496cd0a820e499b51ab4cf82b023, type: 3}
-  lockedSprite: {fileID: 6350064902736675665, guid: 29cb496cd0a820e499b51ab4cf82b023, type: 3}
   weaponHint: {fileID: 315116740410891070}
   weaponTierToUnlock: 2
   id: 0
-  blueDoorColor: {r: 0, g: 0.8117647, b: 1, a: 1}
+  blueDoorColor: {r: 0.25882354, g: 0.6784314, b: 1, a: 1}
+  lockColor: {r: 0.4627451, g: 0.28627452, b: 0.28627452, a: 1}
   audioClip: {fileID: 6450752170507936173}
   clip: {fileID: 8300000, guid: efbd98783e53db2419fdf540a54a5be1, type: 3}
   clip2: {fileID: 8300000, guid: 62ddddc16a76d2447ad975bd16d168e2, type: 3}

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Data;
+using MetroidDX.Events;
 using MetroidDX.Game.Interactable;
 using UnityEngine;
 
@@ -18,13 +19,7 @@ namespace MetroidDX.Enemy
         }
         public void OnDeath()
         {
-            GameSessionData gameDataContainer = GameSessionData.instance;
-            foreach (Sensor element in roomDoors)
-            {
-                element.EnableDoor();
-                gameDataContainer.AddDoor(element.ID);
-            }
-            gameDataContainer.AddBoss(iD);
+            GameSessionData.instance.AddBoss(iD);
         }
     }
 }

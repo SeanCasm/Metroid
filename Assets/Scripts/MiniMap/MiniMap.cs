@@ -15,21 +15,31 @@ namespace MetroidDX.Game.Scenario
         [SerializeField] Color topDoor = Color.black, rightDoor = Color.black;
         [SerializeField] Color bottomDoor = Color.black, leftDoor = Color.black;
         [SerializeField] Tile itemPickedUp, item;
-        private bool hasDoor
+        public bool hasDoor
         {
             get => topDoor != Color.black || rightDoor != Color.black || bottomDoor != Color.black || leftDoor != Color.black;
         }
         public bool explored { get; private set; }
         public bool itemCollected { get; private set; }
         public Tile tile { get; set; }
+        public Tile doorTile { get; set; }
         public Vector3Int cellPos => mainTilemap.WorldToCell(transform.position);
         public Tilemap mainTilemap { get; private set; }
         private Tilemap itemTilemap, doorTilemap;
+        private void OnEnable()
+        {
+            GameEvents.instance.onDoorOpened += UpdateDoor;
+        }
+        private void OnDisable()
+        {
+            GameEvents.instance.onDoorOpened -= UpdateDoor;
+        }
         private void Start()
         {
             mainTilemap = GetComponentInParent<Tilemap>();
 
             Vector3Int m = Vector3Int.FloorToInt(transform.position / 2.56f);
+
             tile = mainTilemap.GetTile<Tile>(new Vector3Int(m.x, m.y));
 
             // if (itemArea)
@@ -39,24 +49,31 @@ namespace MetroidDX.Game.Scenario
         {
             if (col.CompareTag("Player"))
             {
-                if (!explored)
-                {
-                    if (hasDoor) CreateDoor();
-
-                    GameEvents.instance.MapUpdate(this);
-                    explored = true;
-                }
+                if (hasDoor) CreateDoor();
+                GameEvents.instance.MapUpdate(this);
+                explored = true;
             }
         }
-        private void CreateDoor()
+        public void UpdateDoor(Vector3 pos)
         {
-            doorTilemap = mainTilemap.transform.parent.GetChild(0).GetComponent<Tilemap>();
-
-            Texture2D doorTex = new Texture2D(8, 8);
-            Sprite sprite = Sprite.Create(doorTex, new Rect(0, 0, 8, 8), Vector2.one / 2, 8);
-            for (int x = 0; x < 7; x++)
+            Vector3Int m = Vector3Int.FloorToInt(pos / 2.56f);
+            if (cellPos == m)
             {
-                for (int y = 0; y < 7; y++)
+                CreateDoor();
+                mainTilemap.SetTile(cellPos, tile);
+            }
+        }
+        public void CreateDoor()
+        {
+            doorTilemap = mainTilemap.transform.parent.gameObject.GetChild(0).GetComponent<Tilemap>();
+            Texture2D doorTex = new Texture2D(8, 8);
+            doorTex.filterMode = FilterMode.Point;
+            doorTex.wrapMode = TextureWrapMode.Clamp;
+            doorTex.mipMapBias = 0;
+            Sprite sprite = Sprite.Create(doorTex, new Rect(0, 0, 8, 8), Vector2.one / 2, 8);
+            for (int x = 0; x < 8; x++)
+            {
+                for (int y = 0; y < 8; y++)
                 {
                     doorTex.SetPixel(x, y, new Color(0, 0, 0, 0));
                 }
@@ -82,7 +99,7 @@ namespace MetroidDX.Game.Scenario
                 doorTex.SetPixel(0, 4, leftDoor);
             }
             doorTex.Apply();
-            Tile doorTile = ScriptableObject.CreateInstance<Tile>();
+            doorTile = ScriptableObject.CreateInstance<Tile>();
             doorTile.sprite = sprite;
             doorTilemap.SetTile(cellPos, doorTile);
         }

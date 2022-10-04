@@ -82,11 +82,11 @@ namespace MetroidDX.Game.UI
             {
                 if (currentMenu == CurrentMenu.Selection)
                 {
-                    if (dir >= 1)
+                    if (dir > 0)
                     {
                         EnableMinimap();
                     }
-                    else
+                    else if (dir < 0)
                     {
                         EnableInventory();
                     }
