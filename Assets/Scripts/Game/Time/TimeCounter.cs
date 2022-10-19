@@ -29,11 +29,11 @@ public class TimeCounter : MonoBehaviour
     public void StartCounter()
     {
         textMesh.gameObject.SetActive(false);
-        StartCoroutine("Counter");
+        StartCoroutine(nameof(Counter));
     }
     public void PauseTimer()
     {
-        StopCoroutine("Counter");
+        StopCoroutine(nameof(Counter));
         textMesh.gameObject.SetActive(true);
         textMesh.text = TimeArrayIntToString();
     }

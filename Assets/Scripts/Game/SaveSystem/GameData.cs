@@ -13,13 +13,13 @@ namespace MetroidDX.Data
     {
         public int totalETanks, currentETanks, health;
         public float[] position = new float[2];
-        public string actualSector;
+        public string actualRoom;
         public List<int> reserve = new List<int>();
         public Dictionary<int, (int, int)> ammoMunition = new Dictionary<int, (int, int)>();//id and (max,actual) munition
         public List<(int id, bool selected)> items = new List<(int id, bool selected)>();
-        public List<int> bossesDefeated = new List<int>();
-        public List<int> mappers = new List<int>();
-        public List<(int, bool, bool, int, int)> tileInfo { get; set; } = new List<(int, bool, bool, int, int)>();
+        public List<int> allBosses = new List<int>();
+        public List<int> mapTerminals = new List<int>();
+        public List<(string, bool, bool,bool, int, int)> tileInfo { get; set; } = new List<(string, bool, bool, bool, int, int)>();
         public List<int> doorsUnlocked = new List<int>();
         public string timeString;
         public float time;
@@ -27,7 +27,7 @@ namespace MetroidDX.Data
         public GameData(PlayerInventory inventory, PlayerHealth energy, GameMapData map, float[] pos, string sectorName, HandCannon gun)
         {
             GameSessionData gameDataContainer = GameSessionData.instance;
-            actualSector = sectorName;
+            actualRoom = sectorName;
 
             ammoMunition = gun.limitedAmmo.ToDictionary(
                 p => p.Key,
@@ -35,9 +35,7 @@ namespace MetroidDX.Data
             );
 
             tileInfo = map.tiles
-            .Select(
-                item => item.DataToTuple()
-            )
+            .Select(item => item.DataToTuple())
             .ToList();
 
             timeString = TimeCounter.instance.TimeArrayIntToString();
@@ -49,13 +47,12 @@ namespace MetroidDX.Data
             currentETanks = energy.currentETanks;
             health = energy.MyHealth;
 
-            bossesDefeated = new List<int>(gameDataContainer.bosess);
+            allBosses = new List<int>(gameDataContainer.bosess);
             doorsUnlocked = new List<int>(gameDataContainer.doors);
 
-            position[0] = pos[0];
-            position[1] = pos[1];
+            position = pos;
 
-            mappers = new List<int>(gameDataContainer.mapTerminals);
+            mapTerminals = new List<int>(gameDataContainer.mapTerminals);
         }
         void SelectItemsData(PlayerInventory inventory)
         {

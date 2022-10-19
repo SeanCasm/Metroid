@@ -48,6 +48,7 @@ namespace MetroidDX.Game.Interactable
         }
         private void SetCurrentScenario(AsyncOperationHandle<GameObject> g)
         {
+            Addressables.Release<GameObject>(SceneHandler.current.scenario);
             SceneHandler.current.scenario = g.Result;
         }
         IEnumerator Resume()

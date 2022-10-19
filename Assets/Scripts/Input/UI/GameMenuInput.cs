@@ -17,6 +17,13 @@ namespace MetroidDX.GameInput
             BaseGameInput.current.inputClass.GameMenu.SetCallbacks(callbacks);
             BaseGameInput.current.inputClass.GameMenu.Enable();
         }
+        public void SetActiveHorizontal(bool enable)
+        {
+            if (enable)
+                BaseGameInput.current.inputClass.GameMenu.AD.Enable();
+            else
+                BaseGameInput.current.inputClass.GameMenu.AD.Disable();
+        }
         public void Disable()
         {
             BaseGameInput.current.inputClass.GameMenu.Disable();

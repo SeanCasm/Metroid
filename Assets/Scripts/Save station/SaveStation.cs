@@ -10,8 +10,14 @@ namespace MetroidDX.Game.Interactable
     public class SaveStation : MonoBehaviour
     {
         [SerializeField] Transform spawn;
-        [SerializeField] string sectorName;
         public static bool loaded;
+        private string sectorName;
+        private void Start()
+        {
+            sectorName = transform.parent.name;
+            if (sectorName.EndsWith("(Clone)"))
+                sectorName = sectorName.Split("(")[0];
+        }
         private void OnDisable()
         {
             loaded = false;

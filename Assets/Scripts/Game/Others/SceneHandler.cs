@@ -19,7 +19,7 @@ namespace MetroidDX.Game
         public static SceneHandler current;
         [SerializeField] AssetReference initialRoom;
         private Action OnLoadGame;
-        public GameObject scenario{ get; set; }
+        public GameObject scenario { get; set; }
         private InputSystemUIInputModule inputModule;
         private void Awake()
         {
@@ -36,10 +36,6 @@ namespace MetroidDX.Game
         {
             inputModule.enabled = true;
             SceneManager.LoadSceneAsync(0, LoadSceneMode.Single);
-        }
-        private void StartingLoad()
-        {
-
         }
         public void LoadRetryScene()
         {
@@ -59,7 +55,10 @@ namespace MetroidDX.Game
         public void LoadFromRetryScreen()
         {
             inputModule.enabled = false;
-            StartingLoad();
+            if (DataHandler.gameData != null)
+                LoadFromSaveGame();
+            else
+                LoadFromNewGame();
         }
         public void LoadFromSaveGame()
         {
@@ -67,7 +66,8 @@ namespace MetroidDX.Game
             FadeAnimationCanvas.instance.StartFadeIn(() =>
             {
                 SaveStation.loaded = true;
-                SceneManager.LoadSceneAsync(1, LoadSceneMode.Single);
+                AsyncOperation operation = SceneManager.LoadSceneAsync(1, LoadSceneMode.Single);
+                StartCoroutine(WaitForSceneLoadedGame(operation));
             });
         }
         IEnumerator WaitForSceneLoadedGame(AsyncOperation operation)
@@ -91,25 +91,25 @@ namespace MetroidDX.Game
             }
             initialRoom.InstantiateAsync(Vector3.zero, Quaternion.identity, null).Completed += OnNewGameCompleteLoad;
         }
-        void OnLoadCompleteSaveGame(AsyncOperationHandle<GameObject> obj)
+        private void OnLoadCompleteSaveGame(AsyncOperationHandle<GameObject> obj)
         {
-            inputModule.enabled = true;
-
-            Time.timeScale = 1f;
-            DataHandler.isRestarting = false;
-            GameEvents.instance.GameStart();
-            scenario = obj.Result;
+            StartGame(obj);
             GameEvents.instance.RoomChange(scenario.name);
         }
-        void OnNewGameCompleteLoad(AsyncOperationHandle<GameObject> obj)
+        private void OnNewGameCompleteLoad(AsyncOperationHandle<GameObject> obj)
         {
-            inputModule.enabled = true;
-            scenario = obj.Result;
+            StartGame(obj);
             DataHandler.LoadPlayerDefaultData();
+            GameEvents.instance.RoomChange("s_0");
+        }
+        private void StartGame(AsyncOperationHandle<GameObject> obj)
+        {
             Time.timeScale = 1f;
             GameEvents.instance.GameStart();
-            DataHandler.isRestarting = false;
-            GameEvents.instance.RoomChange("s_0");
+            scenario = obj.Result;
+            inputModule.enabled = true;
+            DataHandler.navigationMenu = NavigationMenu.None;
+            References.current.playerController.gameObject.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
         }
     }
 }

@@ -33,7 +33,7 @@ namespace MetroidDX.Player.Mechanincs
             speedBoosterComp.Cancel();
         }
 
-        public float RunningVelCalculaiton(float xInput, float slow) => xInput * (currentSpeed * slow) * Time.deltaTime;
+        public float RunningVelocity(float xInput, float slow) => xInput * (currentSpeed * slow) * Time.deltaTime;
         public void SetSpeedToDefault() => maxSpeed = runningSpeed;
         public void SetSpeedToBooster() => maxSpeed = speedBooster;
         public bool isMaxSpeedDefault => maxSpeed == runningSpeed;

@@ -1,25 +1,15 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Events;
 using UnityEngine;
-
-public class PlayTrack : MonoBehaviour
+namespace MetroidDX.Audio
 {
-    private AudioSource audioPlayer;
-    
-    private void OnTriggerEnter2D(Collider2D collision)
+    public class PlayTrack : MonoBehaviour
     {
-        if (collision.CompareTag("PlayerDetect"))
+        [SerializeField] AudioClip track;
+        private void Start()
         {
-            audioPlayer = GetComponent<AudioSource>();
-            audioPlayer.Play();
-        }
-    }
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if (collision.CompareTag("PlayerDetect"))
-        {
-            audioPlayer = GetComponent<AudioSource>();
-            audioPlayer.Stop();
+            GlobalMusic.current.Play(track);
         }
     }
 }

@@ -104,14 +104,12 @@ namespace MetroidDX.Game.UI
                 saveLoad.LoadPlayerSlot(slotIndex);
                 DataHandler.gameData = data;
                 SceneHandler.current.LoadFromSaveGame();
-
             }
             else
             {
                 //new game
                 SaveAndLoad.newGame = true;
-                if (!DataHandler.isRestarting) SceneHandler.current.LoadFromNewGame();
-                else SceneHandler.current.LoadFromRetryScreen();
+                SceneHandler.current.LoadFromNewGame();
             }
         }
     }

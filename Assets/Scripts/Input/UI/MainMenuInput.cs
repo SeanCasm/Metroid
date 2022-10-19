@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Data;
 using MetroidDX.Game.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -9,7 +10,6 @@ namespace MetroidDX.GameInput
     public class MainMenuInput : MonoBehaviour, IMainMenuActions
     {
         [SerializeField] MainMenu mainMenu;
-        public CurrentMenu currentMenu { get; set; } = CurrentMenu.SlotsPanel;
         private void OnEnable()
         {
             BaseGameInput.current.inputClass.MainMenu.Enable();
@@ -24,20 +24,32 @@ namespace MetroidDX.GameInput
         {
             if (context.started)
             {
-                if (currentMenu == CurrentMenu.InSlot && !mainMenu.isConfirmingDeletion)
+                switch (DataHandler.navigationMenu)
                 {
-                    mainMenu.Button_BackFromSlotOptionPanel();
-                }
-                else if (currentMenu == CurrentMenu.InSlot && mainMenu.isConfirmingDeletion)
-                {
-                    mainMenu.CancelDeletion();
+                    case NavigationMenu.InSlot:
+                        if (!mainMenu.isConfirmingDeletion)
+                            mainMenu.Button_BackFromSlotOptionPanel();
+                        else
+                            mainMenu.CancelDeletion();
+                        break;
+                    case NavigationMenu.Options:
+                        SettingsMenu.instance.DisableOptions();
+                        mainMenu.Enable();
+                        DataHandler.navigationMenu = NavigationMenu.Main;
+                        break;
+                    case NavigationMenu.Audio:
+                        SettingsMenu.instance.DisableAudioMenu();
+                        break;
+                    case NavigationMenu.Video:
+                        SettingsMenu.instance.DisableVideoMenu();
+                        break;
+                    case NavigationMenu.KeyBinding:
+                        SettingsMenu.instance.DisableKeyBindingMenu();
+                        break;
                 }
             }
         }
-        public enum CurrentMenu
-        {
-            SlotsPanel, InSlot
-        }
+
     }
 
 }

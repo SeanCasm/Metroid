@@ -103,8 +103,7 @@ namespace MetroidDX.Game.Scenario.Items
             if (item.iType == ItemType.Suit)
             {
                 suitUI.sprite = gravity.portait;
-                skin = References.current.skinSwapper;
-                skin.SetGravitySuit();
+                GameEvents.instance.GravityPickUp();
             }
             AddToPlayerInventory(item);
             audioPlayer.clip = itemAcquired;

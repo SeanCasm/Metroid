@@ -63,7 +63,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1381847776}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.15, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -738,6 +738,7 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     randomizeRotationDirection: 0
+    gravitySource: 0
     maxNumParticles: 1000
     customEmitterVelocity: {x: 0, y: 0, z: 0}
     size3D: 0
@@ -4122,6 +4123,7 @@ ParticleSystem:
         m_RotationOrder: 4
     minVertexDistance: 0.48
     textureMode: 0
+    textureScale: {x: 1, y: 1}
     ribbonCount: 1
     shadowBias: 0.5
     worldSpace: 0
@@ -4973,6 +4975,7 @@ MonoBehaviour:
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
   m_OverlapOperation: 0
   m_NormalMapDistance: 3
   m_NormalMapQuality: 2
@@ -5209,6 +5212,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 2181901
   m_SortingOrder: 92
   m_TargetDisplay: 0
@@ -5301,6 +5305,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 2181901
   m_SortingOrder: 99
   m_TargetDisplay: 0
@@ -6205,7 +6210,7 @@ MonoBehaviour:
   firePoint: {fileID: 8898891342875543825}
   beams: {fileID: 11400000, guid: 88f1c8eabe8ff2a47a83a76cd83e5b3f, type: 2}
   pool: {fileID: 3881644217251450263}
-  groundChecker: {fileID: 210899528}
+  baseData: {fileID: 11400000, guid: 6a01ece67ea3b1a4dbe2b2a45cc65d66, type: 2}
   charge: {fileID: 8577092141467555868}
   pCont: {fileID: 8898891342960035913}
   jumpController: {fileID: 1086071677}
@@ -6225,7 +6230,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   timeInWall: 0.12
   jumpTime: 0.33
-  jumpForce: 88
+  jumpForce: 20
   wallJumpCheckDistance: 0.14
   spinOffset: 0.42
   overHeadCheck: 0.1
@@ -6375,6 +6380,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 2
     m_TransformParent: {fileID: 8898891342875543825}
     m_Modifications:
     - target: {fileID: 3833076472179374530, guid: f334e4df56e0a9b4aa52b2b12cdabb91, type: 3}
@@ -6458,6 +6464,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_AddedGameObjects: []
   m_SourcePrefab: {fileID: 100100000, guid: f334e4df56e0a9b4aa52b2b12cdabb91, type: 3}
 --- !u!4 &2772086584705147518 stripped
 Transform:

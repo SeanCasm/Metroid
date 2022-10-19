@@ -29,13 +29,13 @@ namespace MetroidDX.Enemy
             if (!isSubscribed)
             {
                 OnBecameInvisible();
-                Pause.OnPause += SetBehaviour;
+                Pause.onGamePause += SetBehaviour;
                 isSubscribed = true;
             }
         }
         protected void OnDestroy()
         {
-            Pause.OnPause -= SetBehaviour;
+            Pause.onGamePause -= SetBehaviour;
         }
         private void SetBehaviour(bool value)
         {

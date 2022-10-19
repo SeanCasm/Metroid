@@ -22,8 +22,8 @@ namespace MetroidDX.Events
                 Destroy(this);
             }
         }
-
         public event Action onGameStart, onBossDead;
+        public event Action onGravityPickUp;
         public event Action<int> onAmmoItemAcquired;
         public event Action<Vector3> onDoorOpened;
         public event Action<int, int> onUpdateAmmo;
@@ -36,6 +36,11 @@ namespace MetroidDX.Events
         public event Action onMapTerminalCompleted;
         public Action<Vector2> OnMissileImpact;
         public Action<Vector2> OnCrumble;
+        public void GravityPickUp()
+        {
+            if (onGravityPickUp != null)
+                onGravityPickUp();
+        }
         public void BossDead()
         {
             if (onBossDead != null)

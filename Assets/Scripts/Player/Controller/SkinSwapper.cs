@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Events;
 using UnityEngine;
 using UnityEngine.UI;
 namespace MetroidDX.Player
@@ -16,6 +17,14 @@ namespace MetroidDX.Player
         public bool Gravity { get => gravityEquiped; }
         private List<Sprite> suitLeft = new List<Sprite>();
         private List<Sprite> suitRight = new List<Sprite>();
+        private void OnEnable()
+        {
+            GameEvents.instance.onGravityPickUp += SetGravitySuit;
+        }
+        private void OnDisable()
+        {
+            GameEvents.instance.onGravityPickUp -= SetGravitySuit;
+        }
         void Start()
         {
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();

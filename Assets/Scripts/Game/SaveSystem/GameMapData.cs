@@ -5,6 +5,9 @@ using UnityEngine.Tilemaps;
 using MetroidDX.Data;
 using MetroidDX.Events;
 using MetroidDX.Game.Scenario;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
+using System.Linq;
 
 namespace MetroidDX.Game.Map
 {
@@ -14,7 +17,6 @@ namespace MetroidDX.Game.Map
         [Tooltip("Main tilemap where tiles will be placed")]
         [SerializeField] Tilemap mainTilemap;
         [SerializeField] Tilemap[] gameMaps;
-        [SerializeField] Tile[] blueTiles;
         [SerializeField] Transform playerIcon;
         [SerializeField] Color explored;
         [SerializeField] Tilemap doorTilemap;
@@ -46,16 +48,12 @@ namespace MetroidDX.Game.Map
                 }
             }
         }
-        public void UpdateDoorTile()
-        {
-            
-        }
         public void UpdateTile(MiniMap miniMap)
         {
             playerIcon.position = miniMap.transform.position;
 
             if (!miniMap.explored)
-                TileRegister(miniMap);
+                TileRegister(miniMap, false, true);
         }
         private void UpdateTileFromTerminal(MiniMap miniMap)
         {
@@ -63,22 +61,32 @@ namespace MetroidDX.Game.Map
                 TileRegister(miniMap, true);
         }
         #region Private Methods
-        private void TileRegister(MiniMap miniMap, bool fromTerminal = false)
+        private void TileRegister(MiniMap miniMap, bool fromTerminal = false, bool explored = false)
         {
             tiles.Add(new TileGameMap(
-                GetTileIndex(miniMap.tile.sprite.name),
+                miniMap.tile.sprite.name,
                 miniMap.hasItem,
                 miniMap.itemCollected,
+                explored,
                 new Vector2Int(miniMap.cellPos.x, miniMap.cellPos.y)
             ));
-            if (miniMap.hasDoor) 
+            if (miniMap.hasDoor)
                 doorTilemap.SetTile(miniMap.cellPos, miniMap.doorTile);
 
-            if(fromTerminal && miniMap.hasDoor)
+            if (fromTerminal && miniMap.hasDoor)
                 miniMap.CreateDoor();
-            
-            Tile tile = fromTerminal ? miniMap.tile : blueTiles[int.Parse(miniMap.tile.sprite.name)];
-            mainTilemap.SetTile(miniMap.cellPos, tile);
+
+            string path = fromTerminal ? "Map" : "Map blue";
+            Addressables.LoadAssetAsync<Tile>(
+                $"Assets/Tilemap/Tile Palettes/{path}/{miniMap.tile.sprite.name}.asset"
+            ).Completed += OnCompleted;
+
+            void OnCompleted(AsyncOperationHandle<Tile> obj)
+            {
+                Tile tile = fromTerminal ? miniMap.tile : obj.Result;
+                mainTilemap.SetTile(miniMap.cellPos, tile);
+                Addressables.Release(obj);
+            }
         }
 
         void UpdateMapFromTerminal(string[] rooms)
@@ -107,25 +115,31 @@ namespace MetroidDX.Game.Map
                 }
             }
         }
-        private int GetTileIndex(string tileName) => int.Parse(tileName);
-
         #endregion
         public void LoadMap(GameData data)
         {
-            EnableCurrentRoomTilemap(data.actualSector);
-            foreach (var item in data.tileInfo)
+            EnableCurrentRoomTilemap(data.actualRoom);
+            foreach (var tile in data.tileInfo)
             {
                 tiles.Add(new TileGameMap(
-                    item.Item1,
-                    item.Item2,
-                    item.Item3,
-                    new Vector2Int(item.Item4, item.Item5)
+                    tile.Item1,
+                    tile.Item2,
+                    tile.Item3,
+                    tile.Item4,
+                    new Vector2Int(tile.Item5, tile.Item6)
                 ));
             }
-            tiles.ForEach(item =>
+
+            foreach (TileGameMap item in tiles)
             {
-                mainTilemap.SetTile(item.position, blueTiles[item.tileIndex]);
-            });
+                Addressables.LoadAssetAsync<Tile>(
+                    $"Assets/Tilemap/Tile Palettes/Map blue/{item.tileName}.asset"
+                ).Completed += (AsyncOperationHandle<Tile> obj) =>
+                {
+                    mainTilemap.SetTile(item.position, obj.Result);
+                    Addressables.Release(obj);
+                };
+            }
         }
     }
 }

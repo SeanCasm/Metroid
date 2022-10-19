@@ -16,8 +16,8 @@ namespace MetroidDX.GameInput
                 current = this;
                 DontDestroyOnLoad(this);
                 inputClass = new Metroid();
-
-                inputClass.LoadBindingOverridesFromJson(PlayerPrefs.GetString("rebinds"));
+                if (PlayerPrefs.HasKey("rebinds"))
+                    inputClass.LoadBindingOverridesFromJson(PlayerPrefs.GetString("rebinds"));
             }
             else
             {

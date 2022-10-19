@@ -20,7 +20,7 @@ namespace MetroidDX.Data
             inventory.transform.position = spawn;
             inventory.SetSuit();
         }
-        public void SetGunData(HandCannon gun)
+        public override void SetHandCannon(HandCannon gun)
         {
             for (int i = 0; i < 4; i++)
             {

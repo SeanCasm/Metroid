@@ -36,7 +36,7 @@ namespace MetroidDX.Player
             rigid = GetComponent<Rigidbody2D>();
             curGroundDis = groundDistance;
         }
-        internal void FixedUpdateOnGround(float xInput, float xVelocity)
+        internal void MovementSpeed(float xInput, float xVelocity)
         {
             if (xInput != 0 && !wallInFront)
             {

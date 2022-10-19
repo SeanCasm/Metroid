@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MetroidDX.Audio;
 using MetroidDX.GameInput;
 using UnityEngine;
 using UnityEngine.Events;
@@ -18,6 +19,7 @@ namespace MetroidDX.Game.UI
         private void OnEnable()
         {
             GameMenuInput.instance.EnableAndSetCallbacks(this);
+            GameMenuInput.instance.SetActiveHorizontal(false);
         }
         public void OnCancel(InputAction.CallbackContext context)
         {
@@ -41,13 +43,6 @@ namespace MetroidDX.Game.UI
                 }
             }
         }
-
-        public void OnClick(InputAction.CallbackContext context)
-        {
-        }
-        public void OnSubmit(InputAction.CallbackContext context)
-        {
-        }
         public void OnPause(InputAction.CallbackContext context)
         {
             if (context.started)
@@ -55,26 +50,37 @@ namespace MetroidDX.Game.UI
                 switch (currentMenu)
                 {
                     case CurrentMenu.None:
-                        currentMenu = CurrentMenu.Selection;
-                        onPause?.Invoke();
-                        Time.timeScale = 0;
-                        PlayerControllerInput.instance.Disable();
-                        HandCannonInput.instance.Disable();
-                        PauseInput.instance.Disable();
-                        currentMenu = CurrentMenu.Selection;
+                        OpenSelection();
                         break;
                     case CurrentMenu.Selection:
-                        onPauseExit?.Invoke();
-                        Time.timeScale = 1;
-                        PlayerControllerInput.instance.Enable();
-                        HandCannonInput.instance.Enable();
-                        PauseInput.instance.Enable();
-                        currentMenu = CurrentMenu.None;
+                        Resume();
                         break;
                 }
             }
         }
-
+        private void OpenSelection()
+        {
+            currentMenu = CurrentMenu.Selection;
+            GameMenuInput.instance.SetActiveHorizontal(true);
+            onPause?.Invoke();
+            Time.timeScale = 0;
+            PlayerControllerInput.instance.Disable();
+            HandCannonInput.instance.Disable();
+            PauseInput.instance.Disable();
+            currentMenu = CurrentMenu.Selection;
+            GlobalMusic.current.HalfVolume();
+        }
+        private void Resume()
+        {
+            onPauseExit?.Invoke();
+            GameMenuInput.instance.SetActiveHorizontal(false);
+            Time.timeScale = 1;
+            PlayerControllerInput.instance.Enable();
+            HandCannonInput.instance.Enable();
+            PauseInput.instance.Enable();
+            currentMenu = CurrentMenu.None;
+            GlobalMusic.current.RestoreVolume();
+        }
         public void OnAD(InputAction.CallbackContext context)
         {
             float dir = context.ReadValue<float>();

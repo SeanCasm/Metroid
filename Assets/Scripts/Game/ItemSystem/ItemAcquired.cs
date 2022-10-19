@@ -13,7 +13,6 @@ namespace MetroidDX.Game.Scenario.Items
         private BoxCollider2D box;
 
         public int ID { get { return iD; } }
-        public string Message { get { return message; } }
         public ItemType iType { get { return itemType; } }
         #endregion
         #region Unity Methods
@@ -29,13 +28,12 @@ namespace MetroidDX.Game.Scenario.Items
         private void OnTriggerEnter2D(Collider2D collision)
         {
             if (collision.CompareTag("Player"))
-            {
                 CollectorManager.instance.HandlePickupItem(this);
-                if(itemType==ItemType.Suit)
-                    gameObject.GetChild(0).transform.SetParent(null);
-            }
         }
         #endregion
     }
 }
-public enum ItemType { Special, Suit, Beam }
+public enum ItemType
+{
+    Special, Suit, Beam
+}

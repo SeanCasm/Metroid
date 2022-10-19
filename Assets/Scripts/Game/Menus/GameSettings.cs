@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
-using TMPro;
 using UnityEngine.Rendering;
 public class GameSettings : MonoBehaviour
 {
@@ -20,6 +19,9 @@ public class GameSettings : MonoBehaviour
     private void Start()
     {
         LoadSettings();
+        soundSource.ignoreListenerPause = true;
+        musicSource.ignoreListenerPause = true;
+        GetComponent<AudioSource>().ignoreListenerPause = true;
         if (PlayerPrefs.HasKey(soundVolume))
         {
             volumeLevel = PlayerPrefs.GetFloat(soundVolume);

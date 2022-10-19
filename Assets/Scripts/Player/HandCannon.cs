@@ -18,7 +18,7 @@ namespace MetroidDX.Player.Gun
         [SerializeField] Transform firePoint;
         [SerializeField] Beams beams;
         [SerializeField] Pool pool;
-        [SerializeField] GroundChecker groundChecker;
+        [SerializeField] BaseData baseData;
         [SerializeField] GameObject charge;
         [SerializeField] PlayerController pCont;
         [SerializeField] JumpController jumpController;
@@ -127,7 +127,7 @@ namespace MetroidDX.Player.Gun
             if (countableID == 2) countableID = -999;
             if (CheckLimitedAmmo(countableID))
             {
-                var ammoPos = limitedAmmo[countableID];
+                LimitedAmmo ammoPos = limitedAmmo[countableID];
                 pool.ActiveNextPoolObject();
                 ammoPos.ActualAmmoCount(-1);
                 if (ammoPos.actualAmmo <= 0) SetBeam();
@@ -270,7 +270,11 @@ namespace MetroidDX.Player.Gun
                 Charge(false);
             }
         }
-
+        public void OnCancelSelection(InputAction.CallbackContext context)
+        {
+            if (context.started)
+                DisableSelection();
+        }
         public void OnTab(InputAction.CallbackContext context)
         {
             if (context.started)
@@ -279,7 +283,7 @@ namespace MetroidDX.Player.Gun
 
         public void LoadDefaultData()
         {
-            AddNewLimitedAmmo(0, 15);
+            baseData.SetHandCannon(this);
         }
     }
 }

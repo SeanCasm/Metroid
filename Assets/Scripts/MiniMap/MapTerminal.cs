@@ -77,6 +77,7 @@ namespace MetroidDX.Game.Scenario
                 () =>
                 {
                     GameEvents.instance.MapTerminal(rooms);
+                    Time.timeScale = 0;
                     FadeAnimationCanvas.instance.StartFadeOut();
                     TurnOff();
                 }

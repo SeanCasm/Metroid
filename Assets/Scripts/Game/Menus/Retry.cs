@@ -22,6 +22,8 @@ namespace MetroidDX.Game.UI
             FadeAnimationCanvas.instance.StartFadeOut(
                 () =>
                     {
+                        Time.timeScale = 1;
+                        AudioListener.pause = false;
                         SceneManager.LoadSceneAsync(0, LoadSceneMode.Single);
                     }
             );
@@ -31,7 +33,7 @@ namespace MetroidDX.Game.UI
             FadeAnimationCanvas.instance.StartFadeIn(
                 () =>
                     {
-                        SceneManager.LoadSceneAsync(1, LoadSceneMode.Single);
+                        SceneHandler.current.LoadFromRetryScreen();
                     }
             );
         }
