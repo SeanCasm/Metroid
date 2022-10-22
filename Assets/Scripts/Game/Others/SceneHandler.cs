@@ -93,14 +93,15 @@ namespace MetroidDX.Game
         }
         private void OnLoadCompleteSaveGame(AsyncOperationHandle<GameObject> obj)
         {
+            string scnName = obj.Result.name.Split("(")[0];
             StartGame(obj);
-            GameEvents.instance.RoomChange(scenario.name);
+            GameEvents.instance.RoomChange(scnName);
         }
         private void OnNewGameCompleteLoad(AsyncOperationHandle<GameObject> obj)
         {
             StartGame(obj);
-            DataHandler.LoadPlayerDefaultData();
             GameEvents.instance.RoomChange("s_0");
+            DataHandler.LoadPlayerDefaultData();
         }
         private void StartGame(AsyncOperationHandle<GameObject> obj)
         {

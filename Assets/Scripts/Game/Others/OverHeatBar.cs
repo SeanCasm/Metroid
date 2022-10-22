@@ -33,7 +33,7 @@ namespace MetroidDX.Game.UI
                 progressHotBar.sizeDelta = new Vector2(progressHotBar.sizeDelta.x - resizeHorBarOverTime, progressHotBar.sizeDelta.y);
             }
             progressHotBar.sizeDelta = new Vector2(minHotProgress, progressHotBar.sizeDelta.y);
-            HandCannonInput.instance.Enable();
+            HandCannonInput.instance.SetFire(true);
             overHeated = false;
             overHeat.SetActive(false);
         }
@@ -54,7 +54,7 @@ namespace MetroidDX.Game.UI
                 if (progressHotBar.sizeDelta.x >= maxBarSize)
                 {
                     overHeated = true;
-                    HandCannonInput.instance.Disable();
+                    HandCannonInput.instance.SetFire(false);
                     progressHotBar.sizeDelta = new Vector2(maxBarSize, progressHotBar.sizeDelta.y);
                     overHeat.SetActive(true);
                     StartCoroutine(coroutine);

@@ -8,9 +8,10 @@ public class CollectibleItem : MonoBehaviour
     [SerializeField] GameObject collectibleSound;
     [SerializeField] CollectibleType collectibleType;
     public int pointsRestoration;
-    private void Start() {
-        if(collectibleType!=CollectibleType.Special)
-            Destroy(gameObject,5f);
+    private void Start()
+    {
+        if (collectibleType != CollectibleType.Special)
+            Destroy(gameObject, 5f);
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -22,16 +23,16 @@ public class CollectibleItem : MonoBehaviour
             switch (collectibleType)
             {
                 case CollectibleType.Missile:
-                    gun.UpdateCapacity(0, pointsRestoration);
+                    gun.UpdateMissiles(pointsRestoration);
                     break;
                 case CollectibleType.SuperMissile:
-                    gun.UpdateCapacity(1, pointsRestoration);
+                    gun.UpdateSupers(pointsRestoration);
                     break;
                 case CollectibleType.SuperBomb:
-                    gun.UpdateCapacity(2, pointsRestoration);
+                    gun.UpdateSuperBombs(pointsRestoration);
                     break;
                 case CollectibleType.StickyBomb:
-                    gun.UpdateCapacity(3, pointsRestoration);
+                    gun.UpdateStickyBombs(pointsRestoration);
                     break;
                 case CollectibleType.Health:
                     pHealth.AddHealth(pointsRestoration);

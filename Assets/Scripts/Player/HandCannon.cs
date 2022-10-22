@@ -84,7 +84,11 @@ namespace MetroidDX.Player.Gun
                 }
             }
         }
-        public void UpdateCapacity(int id, int amount) => limitedAmmo[id].ActualAmmoCount(amount);
+        public int AmmoRemaining(int id) => limitedAmmo[id].remaining;
+        public void UpdateMissiles(int amount) => limitedAmmo[0].ActualAmmoCount(amount);
+        public void UpdateSupers(int amount) => limitedAmmo[1].ActualAmmoCount(amount);
+        public void UpdateSuperBombs(int amount) => limitedAmmo[2].ActualAmmoCount(amount);
+        public void UpdateStickyBombs(int amount) => limitedAmmo[3].ActualAmmoCount(amount);
         public void SetBombToPool(GameObject bomb) => pool.SetBombToPool(bomb);
         public void AddCapacityTo(int id, int amount) => limitedAmmo[id].AddCapacity(amount);
         public void AddNewLimitedAmmo(int id, int ammo)
@@ -239,8 +243,10 @@ namespace MetroidDX.Player.Gun
             void FireStarted()
             {
                 fireType = ShootMode.Normal;
-                CancelInvoke(nameof(CancelFire));
+                if (pCont.isMoving)
+                    CancelInvoke(nameof(CancelFire));
                 Invoke(nameof(CancelFire), timeRunAiming);
+
                 jumpController.TryShootOnAir();
 
                 if (pCont.groundState != GroundState.Morphball)
@@ -266,6 +272,7 @@ namespace MetroidDX.Player.Gun
                     Fire();
                     SetNormalShoot();
                 }
+                CancelFire();
                 CancelInvoke(nameof(Charged));
                 Charge(false);
             }

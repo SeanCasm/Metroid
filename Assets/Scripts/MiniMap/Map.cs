@@ -30,6 +30,7 @@ public class Map : MonoBehaviour, IMapActions
     {
         expandedTexture = new RenderTexture(Screen.width, Screen.height, 24);
         fullscreenMap.texture = expandedTexture;
+        MapInput.instance.SetCallbacks(this);
     }
     private void OnEnable()
     {
@@ -50,17 +51,15 @@ public class Map : MonoBehaviour, IMapActions
         pointer = mapVCAM.Follow;
         initialPosition = pointer.position;
         mapVCAM.Follow = null;
-        mapVCAM.transform.position = Vector3.back*10;
+        mapVCAM.transform.position = Vector3.back * 10;
         trParent.position = pointer.position;
         gameMenu.currentMenu = CurrentMenu.Map;
         minimapRender.SetActive(false);
-        PlayerControllerInput.instance.Disable();
-        PauseInput.instance.Disable();
-        GameMenuInput.instance.Disable();
-        MapInput.instance.EnableAndSetCallbacks(this);
+        MapInput.instance.Enable();
     }
     public void Button_Disable()
     {
+        StopAllCoroutines();
         mapVCAM.Follow = pointer;
         mapMainCam.targetTexture = mainCamRenderTex;
         mapVCAM.m_Lens.FieldOfView = defaultOrthoSize;
@@ -70,10 +69,8 @@ public class Map : MonoBehaviour, IMapActions
         leftArrow.SetActive(true);
         gameMenu.EnableInputFromMap();
         trParent.position = Vector3.zero;
-        gameMenu.currentMenu = CurrentMenu.Selection;
         minimapRender.SetActive(true);
         back?.Invoke();
-        GameMenuInput.instance.Enable();
         MapInput.instance.Disable();
     }
     public void OnWS(InputAction.CallbackContext context)
@@ -93,13 +90,9 @@ public class Map : MonoBehaviour, IMapActions
     {
         float dir = context.ReadValue<float>();
         if (context.started)
-        {
             StartCoroutine("MoveAD", dir);
-        }
         else if (context.canceled)
-        {
             StopCoroutine("MoveAD");
-        }
     }
 
     public void OnSubmit(InputAction.CallbackContext context)
@@ -113,9 +106,7 @@ public class Map : MonoBehaviour, IMapActions
     public void OnCancel(InputAction.CallbackContext context)
     {
         if (context.started)
-        {
             Button_Disable();
-        }
     }
     IEnumerator MoveAD(float x)
     {

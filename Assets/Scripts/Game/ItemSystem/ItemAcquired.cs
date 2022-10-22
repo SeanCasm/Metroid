@@ -18,6 +18,9 @@ namespace MetroidDX.Game.Scenario.Items
         #region Unity Methods
         private void OnEnable()
         {
+            if (name.Contains("("))
+                name = name.Split("(")[0];
+
             bool registered = GameEvents.instance.CheckExistence(iD, false);
             if (registered) Destroy(gameObject);
         }

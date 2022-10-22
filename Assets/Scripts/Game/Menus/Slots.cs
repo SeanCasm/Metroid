@@ -91,6 +91,8 @@ namespace MetroidDX.Game.UI
             stickySlots[slotToDelete].SetActive(false);
             energyTanksStack1[slotToDelete].sizeDelta = new Vector2(0, 0);
             energyTanksStack2[slotToDelete].sizeDelta = new Vector2(0, 0);
+            healthShadowsStack1[slotToDelete].sizeDelta = new Vector2(0, 0);
+            healthShadowsStack2[slotToDelete].sizeDelta = new Vector2(0, 0);
             energySlots[slotToDelete].SetActive(false);
         }
 

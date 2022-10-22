@@ -9,17 +9,16 @@ namespace MetroidDX.Enemy
 {
     public class Boss : MonoBehaviour
     {
-        [SerializeField] protected byte iD;
         public List<Sensor> roomDoors = new List<Sensor>();
         protected bool quarterReached, halfReached, lowReached;
-        public int ID { get => iD; }
+        public int id => transform.position.GetHashCode();
         protected void Start()
         {
             quarterReached = halfReached = lowReached = false;
         }
         public void OnDeath()
         {
-            GameSessionData.instance.AddBoss(iD);
+            GameSessionData.instance.AddBoss(id);
         }
     }
 }

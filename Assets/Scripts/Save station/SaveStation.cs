@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Data;
+using MetroidDX.Game.UI;
 using MetroidDX.GameInput;
 using MetroidDX.Player;
 using UnityEngine;
@@ -37,17 +38,18 @@ namespace MetroidDX.Game.Interactable
             PauseInput.instance.Disable();
             GameMenuInput.instance.Disable();
             HandCannonInput.instance.Disable();
+            MessageHandler.instance.SetMessage("Save completed");
         }
         private void SaveGame()
         {
             DataHandler.position = new float[] { spawn.position.x, spawn.position.y, spawn.position.z };
             DataHandler.sectorName = sectorName;
+            print(DataHandler.sectorName);
             SaveSystem.SavePlayerSlot(
                 References.current.playerInventory,
                 References.current.playerHealth,
                 References.current.gameMapData,
                 DataHandler.position,
-                sectorName,
                 DataHandler.currentSlot,
                 References.current.handCannon
             );

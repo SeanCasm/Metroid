@@ -19,15 +19,14 @@ namespace MetroidDX.Data
         public List<(int id, bool selected)> items = new List<(int id, bool selected)>();
         public List<int> allBosses = new List<int>();
         public List<int> mapTerminals = new List<int>();
-        public List<(string, bool, bool,bool, int, int)> tileInfo { get; set; } = new List<(string, bool, bool, bool, int, int)>();
+        public List<(string, int, bool,bool, int, int,string[])> tileInfo { get; set; } = new List<(string, int, bool, bool, int, int,string[])>();
         public List<int> doorsUnlocked = new List<int>();
         public string timeString;
         public float time;
-        public bool[] miniMapItem = new bool[40];
-        public GameData(PlayerInventory inventory, PlayerHealth energy, GameMapData map, float[] pos, string sectorName, HandCannon gun)
+        public GameData(PlayerInventory inventory, PlayerHealth energy, GameMapData map, float[] pos, HandCannon gun)
         {
             GameSessionData gameDataContainer = GameSessionData.instance;
-            actualRoom = sectorName;
+            actualRoom = DataHandler.sectorName;
 
             ammoMunition = gun.limitedAmmo.ToDictionary(
                 p => p.Key,

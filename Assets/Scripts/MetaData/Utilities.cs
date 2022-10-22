@@ -111,15 +111,4 @@ public static class Utilities
             if (!(element is Collider2D)) element.enabled = value;
         }
     }
-    /// <summary>
-    /// Gets a random position of list.
-    /// </summary>
-    /// <param name="list"></param>
-    /// <typeparam name="T"></typeparam>
-    /// <returns></returns>
-    public static T GetRandom<T>(this List<T> list)
-    {
-        int i = UnityEngine.Random.Range(0, list.Count);
-        return list[i];
-    }
 }

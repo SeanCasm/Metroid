@@ -12,17 +12,32 @@ namespace MetroidDX.GameInput
         {
             instance = this;
         }
-        public void EnableAndSetCallbacks(IGameMenuActions callbacks)
+        public void SetCallbacks(IGameMenuActions callbacks)
         {
             BaseGameInput.current.inputClass.GameMenu.SetCallbacks(callbacks);
-            BaseGameInput.current.inputClass.GameMenu.Enable();
+            BaseGameInput.current.inputClass.GameMenu.Pause.Enable();
+            BaseGameInput.current.inputClass.GameMenu.AD.Disable();
+            BaseGameInput.current.inputClass.GameMenu.Cancel.Disable();
         }
-        public void SetActiveHorizontal(bool enable)
+        public void SetAD(bool enable)
         {
             if (enable)
                 BaseGameInput.current.inputClass.GameMenu.AD.Enable();
             else
                 BaseGameInput.current.inputClass.GameMenu.AD.Disable();
+        }
+        public void SetCancelAndAD(bool enable)
+        {
+            if (enable)
+            {
+                BaseGameInput.current.inputClass.GameMenu.AD.Enable();
+                BaseGameInput.current.inputClass.GameMenu.Cancel.Enable();
+            }
+            else
+            {
+                BaseGameInput.current.inputClass.GameMenu.Cancel.Disable();
+                BaseGameInput.current.inputClass.GameMenu.AD.Disable();
+            }
         }
         public void Disable()
         {

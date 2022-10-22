@@ -85,7 +85,7 @@ namespace MetroidDX.Game.Scenario.Items
                     SetSpecialReserve(reserve);
                     break;
             }
-            References.current.playerInventory.reserveIdentifiers.Add(reserve.ID);
+            References.current.playerInventory.reserveIdentifiers.Add(reserve.id);
             audioPlayer.clip = reserveAcquired;
             audioPlayer.Play();
             Destroy(reserve.gameObject);

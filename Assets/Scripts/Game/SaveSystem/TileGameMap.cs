@@ -1,32 +1,33 @@
 using UnityEngine;
-using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine.Tilemaps;
 
 namespace MetroidDX.Game.Map
 {
     public class TileGameMap
     {
         public string tileName { get; private set; }
-        bool hasItem, itemPickedUp;
+        public string[] doors { get; private set; }
+        public bool itemGathered { get; private set; }
+        public int areaType { get; private set; }
         public bool explored { get; private set; }
         int posX;
         int posY;
 
-        public TileGameMap(string tileName, bool hasItem, bool itemPickedUp, bool explored, Vector2Int pos)
+        public TileGameMap(string tileName, int areaType, bool itemGathered, bool explored, Vector2Int pos, string[] doors)
         {
             this.tileName = tileName;
-            this.hasItem = hasItem;
-            this.itemPickedUp = itemPickedUp;
+            this.areaType = areaType;
+            this.itemGathered = itemGathered;
             this.explored = explored;
             this.posX = pos.x;
             this.posY = pos.y;
+            this.doors = this.doors;
         }
         public Vector3Int position => new Vector3Int(posX, posY, 0);
-        public (string, bool, bool, bool, int, int) DataToTuple()
+        public (string, int, bool, bool, int, int,string[]) DataToTuple()
         {
-            return (tileName, hasItem, itemPickedUp, explored, posX, posY);
+            return (tileName, (int)areaType, itemGathered, explored, posX, posY,doors);
         }
     }
 }

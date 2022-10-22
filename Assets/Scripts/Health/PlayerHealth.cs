@@ -18,6 +18,7 @@ namespace MetroidDX.Player.Health
         [SerializeField] UnityEvent death;
         public int healthRound { get => eTanks + 1; }
         public int currentETanks { get; private set; }
+        public int healthRemaining => healthRound * 99 - healthRound * health;
         public int eTanks { get; set; }
         private PlayerController player;
         private AudioSource audioPlayer;
@@ -189,7 +190,7 @@ namespace MetroidDX.Player.Health
                 currentETanks--;
                 health = 99 - healthPrev;
             }
-            GameEvents.instance.UpdateHealth(health, currentETanks, currentETanks);
+            GameEvents.instance.UpdateHealth(health, currentETanks, healthRound);
 
         }
         private void OnDeath()

@@ -18,8 +18,7 @@ namespace MetroidDX.Game.UI
         public CurrentMenu currentMenu { get; set; } = CurrentMenu.None;
         private void OnEnable()
         {
-            GameMenuInput.instance.EnableAndSetCallbacks(this);
-            GameMenuInput.instance.SetActiveHorizontal(false);
+            GameMenuInput.instance.SetCallbacks(this);
         }
         public void OnCancel(InputAction.CallbackContext context)
         {
@@ -29,6 +28,7 @@ namespace MetroidDX.Game.UI
                 {
                     case CurrentMenu.Selection:
                         backFromMenu?.Invoke();
+                        GameMenuInput.instance.SetCancelAndAD(false);
                         Time.timeScale = 1;
                         currentMenu = CurrentMenu.None;
                         onPauseExit?.Invoke();
@@ -38,6 +38,7 @@ namespace MetroidDX.Game.UI
                         break;
                     case CurrentMenu.Item:
                         backFromItemMenu?.Invoke();
+                        GameMenuInput.instance.SetAD(true);
                         currentMenu = CurrentMenu.Selection;
                         break;
                 }
@@ -60,8 +61,8 @@ namespace MetroidDX.Game.UI
         }
         private void OpenSelection()
         {
+            GameMenuInput.instance.SetCancelAndAD(true);
             currentMenu = CurrentMenu.Selection;
-            GameMenuInput.instance.SetActiveHorizontal(true);
             onPause?.Invoke();
             Time.timeScale = 0;
             PlayerControllerInput.instance.Disable();
@@ -72,8 +73,8 @@ namespace MetroidDX.Game.UI
         }
         private void Resume()
         {
+            GameMenuInput.instance.SetCancelAndAD(false);
             onPauseExit?.Invoke();
-            GameMenuInput.instance.SetActiveHorizontal(false);
             Time.timeScale = 1;
             PlayerControllerInput.instance.Enable();
             HandCannonInput.instance.Enable();
@@ -116,11 +117,13 @@ namespace MetroidDX.Game.UI
         public void EnableInputFromMap()
         {
             GameMenuInput.instance.Enable();
+            currentMenu = CurrentMenu.Selection;
         }
 
         public void EnableMinimap()
         {
             minimapPress?.Invoke();
+            GameMenuInput.instance.Disable();
             currentMenu = CurrentMenu.Map;
         }
         /// <summary>
@@ -129,6 +132,7 @@ namespace MetroidDX.Game.UI
         public void EnableInventory()
         {
             inventoryPress?.Invoke();
+            GameMenuInput.instance.SetAD(false);
             currentMenu = CurrentMenu.Item;
             FirstSelectItem();
         }

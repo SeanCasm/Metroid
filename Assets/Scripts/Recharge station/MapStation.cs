@@ -1,8 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using TMPro;
-using MetroidDX.Player.Gun;
 using MetroidDX.Player;
 using MetroidDX.GameInput;
 using MetroidDX.Events;
@@ -15,20 +13,18 @@ namespace MetroidDX.Game.Scenario
     /// <summary>
     /// Class attached to map revealer GameObjects in scene.
     /// </summary>
-    public class MapTerminal : MonoBehaviour
+    public class MapStation : Station
     {
-        [SerializeField] GameObject arm, armLeft;
         [SerializeField] Animator light;
         [Tooltip("Rooms to be discovered when player use this terminal")]
         [SerializeField] string[] rooms;
-        private int id;
+        private int id => transform.position.GetHashCode();
         private bool active = true;
-        private Animator animator;
-        private PlayerController pContr;
-        private void Awake()
+        private new void Awake()
         {
-            animator = GetComponent<Animator>();
+            base.Awake();
             bool registered = GameSessionData.instance.MapTerminalIsUsed(id);
+
             if (registered)
             {
                 active = false;
@@ -36,22 +32,19 @@ namespace MetroidDX.Game.Scenario
                 return;
             }
         }
-        private void OnTriggerEnter2D(Collider2D other)
+        private new void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.GetComponentInParent<HandCannon>() && active)
+            if (other.CompareTag("Player") && active)
             {
-                pContr = other.GetComponentInParent<PlayerController>();
-                Player.GroundChecker groundChecker = other.GetComponentInParent<Player.GroundChecker>();
-                Player.JumpController jumpC = other.GetComponentInParent<Player.JumpController>();
-                if (groundChecker.isGrounded && pContr.groundState == GroundState.Stand)
+                if (!groundChecker)
+                    groundChecker = other.GetComponentInParent<Player.GroundChecker>();
+                if (!pCont)
+                    pCont = other.GetComponentInParent<PlayerController>();
+
+
+                if (groundChecker.isGrounded && pCont.groundState == GroundState.Stand)
                 {
-                    if (other.transform.position.x > transform.position.x) arm.SetActive(true);
-                    else armLeft.SetActive(true);
-                    pContr.ResetState();
-                    PlayerControllerInput.instance.Disable();
-                    GameMenuInput.instance.Disable();
-                    PauseInput.instance.Disable();
-                    HandCannonInput.instance.Disable();
+                    base.OnTriggerEnter2D(other);
                     UpdateMap();
                 }
             }
@@ -79,12 +72,18 @@ namespace MetroidDX.Game.Scenario
                     GameEvents.instance.MapTerminal(rooms);
                     Time.timeScale = 0;
                     FadeAnimationCanvas.instance.StartFadeOut();
+                    
+                    PlayerControllerInput.instance.Disable();
+                    GameMenuInput.instance.Disable();
+                    PauseInput.instance.Disable();
+                    HandCannonInput.instance.Disable();
                     TurnOff();
                 }
             );
         }
         private void TurnOff()
         {
+            base.DisableArms();
             light.gameObject.SetActive(false);
             animator.enabled = false;
             active = false;

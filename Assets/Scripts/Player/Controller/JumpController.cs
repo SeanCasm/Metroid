@@ -275,7 +275,7 @@ namespace MetroidDX.Player
             if (jumpType == JumpType.None)
                 isFalling = true;
 
-            if (xInput != 0 && jumpType == JumpType.Default)
+            if (xInput != 0 && jumpType == JumpType.Default && playerController.groundState == GroundState.Stand)
             {
                 anim.SetTrigger("DoAirShoot");
                 CurrentJump = JumpType.Aim;

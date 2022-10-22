@@ -8,18 +8,14 @@ namespace MetroidDX.Game.Scenario.Items
     {
         #region Properties
         [SerializeField] ReserveType reserveType;
-        [SerializeField] int iD;
         [SerializeField] int amount;
         private BoxCollider2D box;
         public int Amount { get => amount; }
         public string nameItem { get; set; }
-        public int ID { get { return iD; } }
+        public int id => transform.position.GetHashCode();
         #endregion
-        #region Public Methods
-        public string Name { get { return name; } set { name = value; } }
         public ReserveType ItemType { get { return reserveType; } }
 
-        #endregion
         #region Unity Methods
         private void Awake()
         {
@@ -28,15 +24,13 @@ namespace MetroidDX.Game.Scenario.Items
         private void OnEnable()
         {
             nameItem = gameObject.name;
-            bool registered = GameEvents.instance.CheckExistence(iD, true);
+            bool registered = GameEvents.instance.CheckExistence(id, true);
             if (registered) Destroy(gameObject);
         }
         private void OnTriggerEnter2D(Collider2D collision)
         {
             if (collision.CompareTag("Player"))
-            {
                 CollectorManager.instance.HandlePickupReserve(this);
-            }
         }
 
         #endregion

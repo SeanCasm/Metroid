@@ -11,7 +11,6 @@ namespace MetroidDX.Player
         #region Properties
         [SerializeField] PlayerHealth health;
         [SerializeField] float knockBackPowUp, knockBackPowHor;
-        [SerializeField] GroundChecker groundChecker;
         private float dir;
         PlayerController player;
         #endregion
@@ -40,10 +39,19 @@ namespace MetroidDX.Player
         {
             health.AddDamage(damage);
 
-            if (collisionX >= myXPosition) { dir = -1; player.leftLook = false; player.OnLeft(false); }
-            else { player.leftLook = true; player.OnLeft(true); dir = 1; }
-            if (!groundChecker.GroundOverHead()) player.SetVelocity(new Vector2(dir * knockBackPowHor, knockBackPowUp));
-            player.SetDamageState();
+            if (collisionX >= myXPosition)
+            {
+                dir = -1;
+                player.leftLook = false;
+                player.OnLeft(false);
+            }
+            else
+            {
+                player.leftLook = true;
+                player.OnLeft(true);
+                dir = 1;
+            }
+            player.SetDamageState(new Vector2(dir * knockBackPowHor, knockBackPowUp));
         }
         #endregion
     }

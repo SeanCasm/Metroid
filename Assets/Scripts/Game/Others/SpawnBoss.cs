@@ -12,8 +12,8 @@ public class SpawnBoss : MonoBehaviour
     [SerializeField] PathCreation.PathCreator ridleyPath;
     void Awake()
     {
-        int iD = bossToSpawn.GetComponent<Boss>().ID;
-        if (!GameSessionData.instance.CheckBossExistence(iD))
+        int id = bossToSpawn.GetComponent<Boss>().id;
+        if (!GameSessionData.instance.CheckBossExistence(id))
         {
 
             GameObject boss = Instantiate(bossToSpawn, transform.position, Quaternion.identity);
@@ -23,8 +23,8 @@ public class SpawnBoss : MonoBehaviour
             {
                 bossComponent.roomDoors.Add(s);
             }
-            if (iD == 1 || iD == 2)
-            {//ridley
+            if (id == 1 || id == 2)
+            {
                 PathCreation.Examples.PathFollower ridleyPathFollower = boss.GetComponent<PathCreation.Examples.PathFollower>();
                 ridleyPathFollower.pathCreator = ridleyPath;
             }

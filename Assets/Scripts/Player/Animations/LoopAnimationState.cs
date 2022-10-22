@@ -8,14 +8,20 @@ public class LoopAnimationState : StateMachineBehaviour
     private AudioSource audioSource;
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        audioSource = animator.GetComponent<AudioSource>();
+        if (audioSource == null)
+            audioSource = animator.GetComponent<AudioSource>();
+
         audioSource.clip = audioStart;
         audioSource.Play();
-        audioSource.loop = true;
-        audioSource.clip = audioLoop;
     }
     override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
+        if (audioSource.clip.name != audioLoop.name && !audioSource.isPlaying)
+        {
+            audioSource.loop = true;
+            audioSource.clip = audioLoop;
+        }
+
         if (!audioSource.isPlaying)
             audioSource.Play();
     }

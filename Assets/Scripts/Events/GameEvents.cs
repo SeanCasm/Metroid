@@ -2,8 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
-using MetroidDX.Game.Scenario;
-using MetroidDX.Data;
+using MetroidDX.Game.Map;
 
 namespace MetroidDX.Events
 {
