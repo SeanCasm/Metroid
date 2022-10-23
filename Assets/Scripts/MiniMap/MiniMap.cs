@@ -24,7 +24,6 @@ namespace MetroidDX.Game.Map
         public bool itemCollected { get; private set; }
         private bool itemOrSaveGenerated;
         public Tile tile { get; set; }
-        public Tile doorTile { get; set; }
         public Vector3Int cellPos => mainTilemap.WorldToCell(transform.position);
         public Tilemap mainTilemap { get; private set; }
         public MapTileCreator mapTileCreator { get; private set; }
@@ -61,12 +60,12 @@ namespace MetroidDX.Game.Map
             }
         }
 
-        public void UpdateDoor(Vector3 pos)
+        private void UpdateDoor(Vector3 pos, string tileSide)
         {
             Vector3Int m = Vector3Int.FloorToInt(pos / 2.56f);
             if (cellPos == m)
             {
-                mapTileCreator.CreateDoor();
+                mapTileCreator.UpdateDoor(tileSide);
                 mainTilemap.SetTile(cellPos, tile);
             }
         }

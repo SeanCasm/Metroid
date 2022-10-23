@@ -3,7 +3,7 @@ using UnityEngine;
 using MetroidDX.Player.Health;
 using MetroidDX.Data;
 using MetroidDX.Player.Gun;
-using MetroidDX.Player.Mechanincs;
+using MetroidDX.Player.Habilities;
 
 namespace MetroidDX.Player.Inventory
 {
@@ -165,9 +165,7 @@ namespace MetroidDX.Player.Inventory
         public void ChangeJumpForce()
         {
             if (playerItems.ContainsKey(7))
-            {
-                jumpController.currentJumpForce = playerItems[7] ? baseData.jumpForceUp : baseData.jumpForce;
-            }
+                jumpController.ChangeJumpForce();
         }
         public void SetSpeedBooster()
         {

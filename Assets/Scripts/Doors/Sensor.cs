@@ -15,13 +15,28 @@ namespace MetroidDX.Game.Interactable
         [SerializeField] int weaponTierToUnlock;
         [SerializeField] int id;
         [SerializeField] Color blueDoorColor, lockColor;
-        [SerializeField] AudioSource audioClip;
+        AudioSource audioSource;
         SpriteRenderer sRen;
         private Animator _animator;
         public AudioClip clip;
         public AudioClip clip2;
         private bool isOpenedFirstTime;
         private Color originalColor;
+        private string tileSide
+        {
+            get
+            {
+                if (transform.parent.localScale.x == 1 && transform.parent.localRotation.z == 0)
+                    return "l";
+                else if (transform.localScale.x == -1 && transform.parent.localRotation.z == 0)
+                    return "r";
+                else if (transform.parent.localRotation.z == -90)
+                    return "t";
+                else if (transform.parent.localRotation.z == 90)
+                    return "b";
+                return "";
+            }
+        }
         #region Unity Methods
         private void OnEnable()
         {
@@ -31,10 +46,11 @@ namespace MetroidDX.Game.Interactable
         {
             GameEvents.instance.onBossDead -= EnableDoor;
         }
-        private void Awake()
+        private void Start()
         {
             sRen = GetComponent<SpriteRenderer>();
             _animator = GetComponent<Animator>();
+            audioSource = GetComponent<AudioSource>();
             originalColor = sRen.color;
             if (GameSessionData.instance.DoorExist(id))
             {
@@ -42,6 +58,7 @@ namespace MetroidDX.Game.Interactable
                 sRen.color = blueDoorColor;
                 isOpenedFirstTime = true;
                 bossDoor = false;
+                GameEvents.instance.DoorOpened(transform.position,tileSide);
             }
             if (bossDoor && !GameSessionData.instance.DoorExist(id))
                 LockDoor();
@@ -57,7 +74,7 @@ namespace MetroidDX.Game.Interactable
                 {
                     _animator.SetTrigger("Detect");
                     SetNewDoor();
-                    GameEvents.instance.DoorOpened(transform.position);
+                    GameEvents.instance.DoorOpened(transform.position,tileSide);
                     isOpenedFirstTime = true;
                 }
                 else if (pWeapon != null && pWeapon.weaponTier != weaponTierToUnlock && weaponHint != null && !isOpenedFirstTime)
@@ -94,13 +111,13 @@ namespace MetroidDX.Game.Interactable
         public void Open()
         {
             openEvent.Invoke();
-            audioClip.PlayOneShot(clip, PlayerPrefs.GetFloat("SE volume"));
+            audioSource.PlayOneShot(clip, PlayerPrefs.GetFloat("SE volume"));
         }
         public void Close()
         {
             closeEvent.Invoke();
             _animator.SetTrigger("Close");
-            audioClip.PlayOneShot(clip2, PlayerPrefs.GetFloat("SE volume"));
+            audioSource.PlayOneShot(clip2, PlayerPrefs.GetFloat("SE volume"));
         }
     }
 }

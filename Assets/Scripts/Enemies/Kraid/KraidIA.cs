@@ -8,7 +8,6 @@ namespace MetroidDX.Enemy.IA
     {
         [SerializeField] Animator head;
         [SerializeField] AudioClip roarClip;
-        private bool[] clawsInScene = new bool[3];
         private BossHealth health;
         private AudioSource audioPlayer;
         private bool onRoar;

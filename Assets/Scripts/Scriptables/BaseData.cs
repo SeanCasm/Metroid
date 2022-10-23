@@ -19,7 +19,6 @@ namespace MetroidDX.Data
         public int energyTanks;
         [Header("Misc")]
         public Vector3 spawn;
-        public float jumpForce, jumpForceUp;
         public Beams beams;
         public virtual void SetInventoryData(PlayerInventory inventory)
         {

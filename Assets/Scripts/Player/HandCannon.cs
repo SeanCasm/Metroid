@@ -4,16 +4,16 @@ using UnityEngine;
 using MetroidDX.Player.Weapon;
 using System;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Interactions;
 using MetroidDX.Data;
 using MetroidDX.Player.Inventory;
 using static Metroid;
-using MetroidDX.Events;
 using MetroidDX.GameInput;
 
 namespace MetroidDX.Player.Gun
 {
 
-    public class HandCannon : MonoBehaviour, IFulleable, IGunActions, IDataLoader
+    public class HandCannon : MonoBehaviour, IFulleable, IHandCannonActions, IDataLoader
     {
         [SerializeField] Transform firePoint;
         [SerializeField] Beams beams;
@@ -204,10 +204,12 @@ namespace MetroidDX.Player.Gun
             pool.SetBeamToPool(gObj);
             beamToShoot = gObj;
         }
-        public void DisableSelection()
+        public void DisableSelection(bool fromHold = false)
         {
             foreach (KeyValuePair<int, LimitedAmmo> element in limitedAmmo)
                 element.Value.Select(false);
+
+            if (fromHold) pressCount = -1;
 
             SetBeam();
         }
@@ -233,11 +235,22 @@ namespace MetroidDX.Player.Gun
         public void OnFire(InputAction.CallbackContext context)
         {
             if (context.started)
-                FireStarted();
+            {
+                if (context.interaction is PressInteraction)
+                    FireStarted();
+            }
             else if (context.performed)
-                FirePerformed();
+            {
+                if (context.interaction is HoldInteraction)
+                    FirePerformed();
+            }
             else if (context.canceled)
-                FireCanceled();
+            {
+                if (context.interaction is PressInteraction)
+                    FireCanceled();
+                if (context.interaction is HoldInteraction)
+                    FireHoldCanceled();
+            }
 
 
             void FireStarted()
@@ -260,11 +273,10 @@ namespace MetroidDX.Player.Gun
                 {
                     fireType = ShootMode.Charging;
                     Charge(true);
-                    Invoke(nameof(Charged), 1.8f);
+                    Invoke(nameof(Charged), 1.5f);
                 }
             }
-
-            void FireCanceled()
+            void FireHoldCanceled()
             {
                 if (fireType == ShootMode.Charged)
                 {
@@ -272,20 +284,27 @@ namespace MetroidDX.Player.Gun
                     Fire();
                     SetNormalShoot();
                 }
+                FireCanceled();
+            }
+            void FireCanceled()
+            {
                 CancelFire();
                 CancelInvoke(nameof(Charged));
                 Charge(false);
             }
         }
-        public void OnCancelSelection(InputAction.CallbackContext context)
-        {
-            if (context.started)
-                DisableSelection();
-        }
         public void OnTab(InputAction.CallbackContext context)
         {
             if (context.started)
-                AmmoSelection();
+            {
+                if (context.interaction is PressInteraction)
+                    AmmoSelection();
+            }
+            else if (context.performed)
+            {
+                if (context.interaction is HoldInteraction)
+                    DisableSelection(true);
+            }
         }
 
         public void LoadDefaultData()

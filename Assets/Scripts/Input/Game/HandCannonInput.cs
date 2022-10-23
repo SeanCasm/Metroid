@@ -12,25 +12,25 @@ namespace MetroidDX.GameInput
         {
             instance = this;
         }
-        public void EnableAndSetCallbacks(IGunActions callbacks)
+        public void EnableAndSetCallbacks(IHandCannonActions callbacks)
         {
-            BaseGameInput.current.inputClass.Gun.SetCallbacks(callbacks);
-            BaseGameInput.current.inputClass.Gun.Enable();
+            BaseGameInput.current.inputClass.HandCannon.SetCallbacks(callbacks);
+            BaseGameInput.current.inputClass.HandCannon.Enable();
         }
         public void SetFire(bool enable)
         {
             if (enable)
-                BaseGameInput.current.inputClass.Gun.Fire.Enable();
+                BaseGameInput.current.inputClass.HandCannon.Fire.Enable();
             else
-                BaseGameInput.current.inputClass.Gun.Fire.Disable();
+                BaseGameInput.current.inputClass.HandCannon.Fire.Disable();
         }
         public void Disable()
         {
-            BaseGameInput.current.inputClass.Gun.Disable();
+            BaseGameInput.current.inputClass.HandCannon.Disable();
         }
         public void Enable()
         {
-            BaseGameInput.current.inputClass.Gun.Enable();
+            BaseGameInput.current.inputClass.HandCannon.Enable();
         }
     }
 }

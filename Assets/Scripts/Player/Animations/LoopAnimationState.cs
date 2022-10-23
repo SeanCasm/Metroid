@@ -11,6 +11,7 @@ public class LoopAnimationState : StateMachineBehaviour
         if (audioSource == null)
             audioSource = animator.GetComponent<AudioSource>();
 
+        audioSource.loop = false;
         audioSource.clip = audioStart;
         audioSource.Play();
     }

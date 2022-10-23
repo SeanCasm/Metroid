@@ -27,6 +27,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -51,9 +52,16 @@ MonoBehaviour:
   invSuperBombs: 0
   invFreeze: 0
   invPlasma: 0
-  materials: {fileID: 11400000, guid: 57f0750b5c65c8944a3209add1eaf321, type: 2}
-  deathClip: {fileID: 5122862422074326034, guid: bccb81efe6a1c09469ab7d11ee28ede4, type: 3}
+  invCharged: 0
+  missiles: 0
+  superMissiles: 0
+  beams: 0
+  bombs: 0
+  superBombs: 0
+  plasma: 0
+  charged: 0
+  freeze: {fileID: 2100000, guid: 273f9c36d37770e4a8ef653f1436c123, type: 2}
   freezedCol: {fileID: 0}
   rigidCol: {fileID: 0}
+  pooleable: 0
   collideDamage: 0
-  deadPrefab: {fileID: 338955410158009082, guid: ed52c26abe576934ab72d20f58cd6283, type: 3}

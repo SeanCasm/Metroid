@@ -68,11 +68,9 @@ namespace MetroidDX.Game.Map
                 miniMap.itemCollected,
                 explored,
                 new Vector2Int(miniMap.cellPos.x, miniMap.cellPos.y),
-                miniMap.hasAnyDoor ? new string[] { } : miniMap.doorPositionAndType
+                miniMap.hasAnyDoor ? miniMap.doorPositionAndType : new string[] { }
             ));
-            if (miniMap.hasAnyDoor)
-                doorTilemap.SetTile(miniMap.cellPos, miniMap.doorTile);
-
+            
             if (miniMap.areaType == AreaType.Item)
                 miniMap.mapTileCreator.CreateItem();
             else
@@ -154,11 +152,10 @@ namespace MetroidDX.Game.Map
                         LoadItemTile(item);
                     else if (item.areaType == 2)
                         LoadSaveTile(item);
-
                     if (item.doors != null)
                     {
                         MapTileCreator createDoor = new MapTileCreator(mainTilemap, item.doors, item.position);
-                        doorTilemap = createDoor.CreateDoor();
+                        createDoor.CreateDoor();
                     }
 
                     Addressables.Release(obj);

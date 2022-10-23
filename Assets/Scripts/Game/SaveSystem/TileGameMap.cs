@@ -22,12 +22,12 @@ namespace MetroidDX.Game.Map
             this.explored = explored;
             this.posX = pos.x;
             this.posY = pos.y;
-            this.doors = this.doors;
+            this.doors = doors;
         }
         public Vector3Int position => new Vector3Int(posX, posY, 0);
-        public (string, int, bool, bool, int, int,string[]) DataToTuple()
+        public (string, int, bool, bool, int, int, string[]) DataToTuple()
         {
-            return (tileName, (int)areaType, itemGathered, explored, posX, posY,doors);
+            return (tileName, (int)areaType, itemGathered, explored, posX, posY, doors);
         }
     }
 }

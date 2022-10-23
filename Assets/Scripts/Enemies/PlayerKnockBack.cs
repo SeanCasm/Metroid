@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using MetroidDX.Events;
 using MetroidDX.Player.Health;
-using MetroidDX.Player.Mechanincs;
+using MetroidDX.Player.Habilities;
 using UnityEngine;
 namespace MetroidDX.Player
 {
@@ -13,10 +13,12 @@ namespace MetroidDX.Player
         [SerializeField] float knockBackPowUp, knockBackPowHor;
         private float dir;
         PlayerController player;
+        AudioSource audioSource;
         #endregion
         #region Unity Methods
         private void Start()
         {
+            audioSource = GetComponentInParent<AudioSource>();
             player = GetComponentInParent<PlayerController>();
         }
         #endregion
@@ -37,6 +39,7 @@ namespace MetroidDX.Player
         /// <param name="collisionX">collision X position</param>
         private void Hitted(float myXPosition, float collisionX, int damage)
         {
+            audioSource.Stop();
             health.AddDamage(damage);
 
             if (collisionX >= myXPosition)

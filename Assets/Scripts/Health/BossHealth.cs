@@ -8,7 +8,6 @@ namespace MetroidDX.Game.Health
     public class BossHealth : Health<float>, IDamageable<float>, IInvulnerable
     {
         [SerializeField] bool invMissiles, invSuperMissiles, invBeams, invBombs, invSuperBombs, invFreeze, invPlasma, invSpazer;
-        [SerializeField] Materials materials;
         [SerializeField] SpriteRenderer[] sprites;
         [SerializeField] HealthConfig healthConfig;
 

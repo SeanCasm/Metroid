@@ -2,14 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Events;
 using UnityEngine;
-namespace MetroidDX.Player.Mechanincs
+namespace MetroidDX.Player.Habilities
 {
     public class SpeedBooster : MonoBehaviour
     {
         [SerializeField] GameObject ghost;
         [SerializeField] float fadeSpeed;
         [SerializeField] float invokeRate;
-        [SerializeField] Materials materials;
+        [SerializeField] Material speedBooster,defaultMaterial;
         public bool isInvoking { get; private set; }
         SpriteRenderer spriteRenderer;
         private void Start()
@@ -19,13 +19,13 @@ namespace MetroidDX.Player.Mechanincs
         private void SetSpeedOnce(bool value)
         {
             spriteRenderer.material.SetFloat("_Fade", 1f);
-            if (value) { spriteRenderer.material = materials.speedBooster; }
-            else { spriteRenderer.material = materials.defaultMaterial; }
+            if (value) { spriteRenderer.material = speedBooster; }
+            else { spriteRenderer.material = defaultMaterial; }
         }
         public void MaterialFade(bool value)
         {
-            if (value) { spriteRenderer.material = materials.speedBooster; StartCoroutine("SpeedBoosterFade"); }
-            else { spriteRenderer.material = materials.defaultMaterial; StopCoroutine("SpeedBoosterFade"); }
+            if (value) { spriteRenderer.material = speedBooster; StartCoroutine("SpeedBoosterFade"); }
+            else { spriteRenderer.material = defaultMaterial; StopCoroutine("SpeedBoosterFade"); }
         }
         public void StartTail()
         {
@@ -52,7 +52,7 @@ namespace MetroidDX.Player.Mechanincs
         }
         IEnumerator SpeedBoosterFade()
         {
-            while (spriteRenderer.material != materials.defaultMaterial)
+            while (spriteRenderer.material != defaultMaterial)
             {
                 spriteRenderer.material.SetFloat("_Fade", .2f);
                 yield return new WaitForSeconds(fadeSpeed);

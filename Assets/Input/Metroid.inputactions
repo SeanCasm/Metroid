@@ -67,6 +67,15 @@
                     "processors": "",
                     "interactions": "Press(behavior=2)",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "MoonWalk",
+                    "type": "Button",
+                    "id": "7d6f578f-50e6-41d3-b4a3-faae951dab6d",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -287,6 +296,28 @@
                     "processors": "",
                     "groups": "Gamepad",
                     "action": "AngleAimUp",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a305e17d-81df-4f7b-bd01-7151213b066b",
+                    "path": "<Keyboard>/c",
+                    "interactions": "Press",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "MoonWalk",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a2435d2b-5df9-4cc2-a1e4-5db655ae525a",
+                    "path": "<Gamepad>/leftTrigger",
+                    "interactions": "Press",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "MoonWalk",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
@@ -853,7 +884,7 @@
             ]
         },
         {
-            "name": "Gun",
+            "name": "HandCannon",
             "id": "f4056d83-fca0-44e1-91e3-63db02c0efcb",
             "actions": [
                 {
@@ -862,7 +893,7 @@
                     "id": "62531a4e-ae0b-4de8-88e4-ff07f1bb803a",
                     "expectedControlType": "Button",
                     "processors": "",
-                    "interactions": "Hold(duration=0.5)",
+                    "interactions": "",
                     "initialStateCheck": false
                 },
                 {
@@ -880,7 +911,7 @@
                     "name": "",
                     "id": "2ccdd165-2b4b-421d-82da-dcf37d02f7b6",
                     "path": "<Keyboard>/j",
-                    "interactions": "",
+                    "interactions": "Hold,Press",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
                     "action": "Fire",
@@ -891,7 +922,7 @@
                     "name": "",
                     "id": "c46e9573-786a-4452-8962-e9d2a879adb1",
                     "path": "<Gamepad>/buttonWest",
-                    "interactions": "",
+                    "interactions": "Hold,Press",
                     "processors": "",
                     "groups": "Gamepad",
                     "action": "Fire",
@@ -902,7 +933,7 @@
                     "name": "",
                     "id": "7e517e34-f3dd-43dc-bdad-3d63d5baa13a",
                     "path": "<Keyboard>/tab",
-                    "interactions": "",
+                    "interactions": "Hold(duration=0.2),Press",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
                     "action": "Tab",
@@ -913,7 +944,7 @@
                     "name": "",
                     "id": "6debb835-6304-44f5-8280-7f3324da8aeb",
                     "path": "<Gamepad>/buttonNorth",
-                    "interactions": "",
+                    "interactions": "Hold(duration=0.2),Press",
                     "processors": "",
                     "groups": "Gamepad",
                     "action": "Tab",

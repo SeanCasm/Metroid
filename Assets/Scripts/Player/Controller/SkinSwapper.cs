@@ -10,7 +10,7 @@ namespace MetroidDX.Player
         [Tooltip("Menu player suit in background image")]
         [SerializeField] Image suit;
         [SerializeField] Suit power, gravity;
-        [SerializeField] Materials materials;
+        // [SerializeField] Material screwAttack, defaultMaterial;
         private SpriteRenderer spriteRenderer;
         private bool gravityEquiped;
         private PlayerController pCont;
@@ -40,8 +40,8 @@ namespace MetroidDX.Player
         }
         public void SetScrewAttack(bool value)
         {
-            if (value) spriteRenderer.material = materials.screwAttack;
-            else spriteRenderer.material = materials.defaultMaterial;
+            // if (value) spriteRenderer.material = screwAttack;
+            // else spriteRenderer.material = defaultMaterial;
         }
         public void SetGravitySuit()
         {

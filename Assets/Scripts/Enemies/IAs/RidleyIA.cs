@@ -9,7 +9,7 @@ namespace MetroidDX.Enemy.IA
 {
     public class RidleyIA : Boss
     {
-        [SerializeField] Materials materials;
+        [SerializeField] Material defaultMaterial, gold;
         [SerializeField] float speed, beginNeutralTime, projectilRepeatRate;
         [SerializeField] int totalAttackSize;
         [SerializeField] Animator animHead, animNeck, animBody;
@@ -95,7 +95,7 @@ namespace MetroidDX.Enemy.IA
                 if (onUltimate) UnsetUltimate();
                 attacking = false;
                 path.speed = pathSpeed;
-                LoadMaterial(materials.defaultMaterial);
+                LoadMaterial(defaultMaterial);
                 index++;
                 yield return new WaitForSeconds(attackPattern[index].time);//waits before start attack
                 index++;
@@ -132,7 +132,7 @@ namespace MetroidDX.Enemy.IA
             StopCoroutine("AttackRate");
             StartCoroutine("OnceUlti", blackHole);
             onUltimate = true;
-            LoadMaterial(materials.gold);
+            LoadMaterial(gold);
             health.GetComponent<Collider2D>().enabled = false;
 
         }

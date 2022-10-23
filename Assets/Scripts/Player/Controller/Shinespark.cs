@@ -10,7 +10,7 @@ using MetroidDX.Enemy;
 using MetroidDX.Game.Scenario;
 using MetroidDX.Events;
 
-namespace MetroidDX.Player.Mechanincs
+namespace MetroidDX.Player.Habilities
 {
     public class Shinespark : MonoBehaviour
     {

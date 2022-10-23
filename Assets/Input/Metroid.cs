@@ -89,6 +89,15 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": ""Press(behavior=2)"",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MoonWalk"",
+                    ""type"": ""Button"",
+                    ""id"": ""7d6f578f-50e6-41d3-b4a3-faae951dab6d"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -309,6 +318,28 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": ""Gamepad"",
                     ""action"": ""AngleAimUp"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""a305e17d-81df-4f7b-bd01-7151213b066b"",
+                    ""path"": ""<Keyboard>/c"",
+                    ""interactions"": ""Press"",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""MoonWalk"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""a2435d2b-5df9-4cc2-a1e4-5db655ae525a"",
+                    ""path"": ""<Gamepad>/leftTrigger"",
+                    ""interactions"": ""Press"",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""MoonWalk"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -875,7 +906,7 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
             ]
         },
         {
-            ""name"": ""Gun"",
+            ""name"": ""HandCannon"",
             ""id"": ""f4056d83-fca0-44e1-91e3-63db02c0efcb"",
             ""actions"": [
                 {
@@ -884,7 +915,7 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
                     ""id"": ""62531a4e-ae0b-4de8-88e4-ff07f1bb803a"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
-                    ""interactions"": ""Hold(duration=0.5)"",
+                    ""interactions"": """",
                     ""initialStateCheck"": false
                 },
                 {
@@ -902,7 +933,7 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
                     ""name"": """",
                     ""id"": ""2ccdd165-2b4b-421d-82da-dcf37d02f7b6"",
                     ""path"": ""<Keyboard>/j"",
-                    ""interactions"": """",
+                    ""interactions"": ""Hold,Press"",
                     ""processors"": """",
                     ""groups"": ""Keyboard&Mouse"",
                     ""action"": ""Fire"",
@@ -913,7 +944,7 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
                     ""name"": """",
                     ""id"": ""c46e9573-786a-4452-8962-e9d2a879adb1"",
                     ""path"": ""<Gamepad>/buttonWest"",
-                    ""interactions"": """",
+                    ""interactions"": ""Hold,Press"",
                     ""processors"": """",
                     ""groups"": ""Gamepad"",
                     ""action"": ""Fire"",
@@ -924,7 +955,7 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
                     ""name"": """",
                     ""id"": ""7e517e34-f3dd-43dc-bdad-3d63d5baa13a"",
                     ""path"": ""<Keyboard>/tab"",
-                    ""interactions"": """",
+                    ""interactions"": ""Hold(duration=0.2),Press"",
                     ""processors"": """",
                     ""groups"": ""Keyboard&Mouse"",
                     ""action"": ""Tab"",
@@ -935,7 +966,7 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
                     ""name"": """",
                     ""id"": ""6debb835-6304-44f5-8280-7f3324da8aeb"",
                     ""path"": ""<Gamepad>/buttonNorth"",
-                    ""interactions"": """",
+                    ""interactions"": ""Hold(duration=0.2),Press"",
                     ""processors"": """",
                     ""groups"": ""Gamepad"",
                     ""action"": ""Tab"",
@@ -1458,6 +1489,7 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
         m_Player_Jump = m_Player.FindAction("Jump", throwIfNotFound: true);
         m_Player_AngleAimUp = m_Player.FindAction("AngleAimUp", throwIfNotFound: true);
         m_Player_AngleAimDown = m_Player.FindAction("AngleAimDown", throwIfNotFound: true);
+        m_Player_MoonWalk = m_Player.FindAction("MoonWalk", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_TrackedDeviceOrientation = m_UI.FindAction("TrackedDeviceOrientation", throwIfNotFound: true);
@@ -1470,10 +1502,10 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
         m_UI_Cancel = m_UI.FindAction("Cancel", throwIfNotFound: true);
         m_UI_Submit = m_UI.FindAction("Submit", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
-        // Gun
-        m_Gun = asset.FindActionMap("Gun", throwIfNotFound: true);
-        m_Gun_Fire = m_Gun.FindAction("Fire", throwIfNotFound: true);
-        m_Gun_Tab = m_Gun.FindAction("Tab", throwIfNotFound: true);
+        // HandCannon
+        m_HandCannon = asset.FindActionMap("HandCannon", throwIfNotFound: true);
+        m_HandCannon_Fire = m_HandCannon.FindAction("Fire", throwIfNotFound: true);
+        m_HandCannon_Tab = m_HandCannon.FindAction("Tab", throwIfNotFound: true);
         // MainMenu
         m_MainMenu = asset.FindActionMap("MainMenu", throwIfNotFound: true);
         m_MainMenu_Cancel = m_MainMenu.FindAction("Cancel", throwIfNotFound: true);
@@ -1558,6 +1590,7 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Jump;
     private readonly InputAction m_Player_AngleAimUp;
     private readonly InputAction m_Player_AngleAimDown;
+    private readonly InputAction m_Player_MoonWalk;
     public struct PlayerActions
     {
         private @Metroid m_Wrapper;
@@ -1569,6 +1602,7 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
         public InputAction @Jump => m_Wrapper.m_Player_Jump;
         public InputAction @AngleAimUp => m_Wrapper.m_Player_AngleAimUp;
         public InputAction @AngleAimDown => m_Wrapper.m_Player_AngleAimDown;
+        public InputAction @MoonWalk => m_Wrapper.m_Player_MoonWalk;
         public InputActionMap Get() { return m_Wrapper.m_Player; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -1599,6 +1633,9 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
                 @AngleAimDown.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnAngleAimDown;
                 @AngleAimDown.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnAngleAimDown;
                 @AngleAimDown.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnAngleAimDown;
+                @MoonWalk.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnMoonWalk;
+                @MoonWalk.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnMoonWalk;
+                @MoonWalk.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnMoonWalk;
             }
             m_Wrapper.m_PlayerActionsCallbackInterface = instance;
             if (instance != null)
@@ -1624,6 +1661,9 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
                 @AngleAimDown.started += instance.OnAngleAimDown;
                 @AngleAimDown.performed += instance.OnAngleAimDown;
                 @AngleAimDown.canceled += instance.OnAngleAimDown;
+                @MoonWalk.started += instance.OnMoonWalk;
+                @MoonWalk.performed += instance.OnMoonWalk;
+                @MoonWalk.canceled += instance.OnMoonWalk;
             }
         }
     }
@@ -1734,34 +1774,34 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
     }
     public UIActions @UI => new UIActions(this);
 
-    // Gun
-    private readonly InputActionMap m_Gun;
-    private IGunActions m_GunActionsCallbackInterface;
-    private readonly InputAction m_Gun_Fire;
-    private readonly InputAction m_Gun_Tab;
-    public struct GunActions
+    // HandCannon
+    private readonly InputActionMap m_HandCannon;
+    private IHandCannonActions m_HandCannonActionsCallbackInterface;
+    private readonly InputAction m_HandCannon_Fire;
+    private readonly InputAction m_HandCannon_Tab;
+    public struct HandCannonActions
     {
         private @Metroid m_Wrapper;
-        public GunActions(@Metroid wrapper) { m_Wrapper = wrapper; }
-        public InputAction @Fire => m_Wrapper.m_Gun_Fire;
-        public InputAction @Tab => m_Wrapper.m_Gun_Tab;
-        public InputActionMap Get() { return m_Wrapper.m_Gun; }
+        public HandCannonActions(@Metroid wrapper) { m_Wrapper = wrapper; }
+        public InputAction @Fire => m_Wrapper.m_HandCannon_Fire;
+        public InputAction @Tab => m_Wrapper.m_HandCannon_Tab;
+        public InputActionMap Get() { return m_Wrapper.m_HandCannon; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
         public bool enabled => Get().enabled;
-        public static implicit operator InputActionMap(GunActions set) { return set.Get(); }
-        public void SetCallbacks(IGunActions instance)
+        public static implicit operator InputActionMap(HandCannonActions set) { return set.Get(); }
+        public void SetCallbacks(IHandCannonActions instance)
         {
-            if (m_Wrapper.m_GunActionsCallbackInterface != null)
+            if (m_Wrapper.m_HandCannonActionsCallbackInterface != null)
             {
-                @Fire.started -= m_Wrapper.m_GunActionsCallbackInterface.OnFire;
-                @Fire.performed -= m_Wrapper.m_GunActionsCallbackInterface.OnFire;
-                @Fire.canceled -= m_Wrapper.m_GunActionsCallbackInterface.OnFire;
-                @Tab.started -= m_Wrapper.m_GunActionsCallbackInterface.OnTab;
-                @Tab.performed -= m_Wrapper.m_GunActionsCallbackInterface.OnTab;
-                @Tab.canceled -= m_Wrapper.m_GunActionsCallbackInterface.OnTab;
+                @Fire.started -= m_Wrapper.m_HandCannonActionsCallbackInterface.OnFire;
+                @Fire.performed -= m_Wrapper.m_HandCannonActionsCallbackInterface.OnFire;
+                @Fire.canceled -= m_Wrapper.m_HandCannonActionsCallbackInterface.OnFire;
+                @Tab.started -= m_Wrapper.m_HandCannonActionsCallbackInterface.OnTab;
+                @Tab.performed -= m_Wrapper.m_HandCannonActionsCallbackInterface.OnTab;
+                @Tab.canceled -= m_Wrapper.m_HandCannonActionsCallbackInterface.OnTab;
             }
-            m_Wrapper.m_GunActionsCallbackInterface = instance;
+            m_Wrapper.m_HandCannonActionsCallbackInterface = instance;
             if (instance != null)
             {
                 @Fire.started += instance.OnFire;
@@ -1773,7 +1813,7 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
             }
         }
     }
-    public GunActions @Gun => new GunActions(this);
+    public HandCannonActions @HandCannon => new HandCannonActions(this);
 
     // MainMenu
     private readonly InputActionMap m_MainMenu;
@@ -2008,6 +2048,7 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
         void OnJump(InputAction.CallbackContext context);
         void OnAngleAimUp(InputAction.CallbackContext context);
         void OnAngleAimDown(InputAction.CallbackContext context);
+        void OnMoonWalk(InputAction.CallbackContext context);
     }
     public interface IUIActions
     {
@@ -2022,7 +2063,7 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
         void OnSubmit(InputAction.CallbackContext context);
         void OnNavigate(InputAction.CallbackContext context);
     }
-    public interface IGunActions
+    public interface IHandCannonActions
     {
         void OnFire(InputAction.CallbackContext context);
         void OnTab(InputAction.CallbackContext context);

@@ -10,7 +10,7 @@ namespace MetroiDX.Enemy.Serris
     {
         [SerializeField] float bodyHealth;
         [SerializeField] bool invMissiles, invSuperMissiles, invBeams, invBombs, invSuperBombs, invFreeze, invPlasma, invSpazer;
-        [SerializeField] Materials materials;
+        [SerializeField] Material freeze, defaultMaterial;
         [SerializeField] HealthConfig healthConfig;
 
         [System.Serializable]
@@ -98,14 +98,14 @@ namespace MetroiDX.Enemy.Serris
                 StopAllCoroutines();
                 freezed = true;
                 Invoke("Unfreeze", 4f);
-                spriteRenderer.material = materials.freeze;
+                spriteRenderer.material = freeze;
                 StartCoroutine(FreezeVisualFeedBack());
             }
         }
 
         public void Unfreeze()
         {
-            spriteRenderer.material = materials.defaultMaterial;
+            spriteRenderer.material = defaultMaterial;
             freezed = false;
             invMissiles = invSuperMissiles = invBeams = invBombs = invSuperBombs = invPlasma = true;
         }

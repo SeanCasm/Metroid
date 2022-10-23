@@ -11,7 +11,6 @@ namespace MetroidDX.Game.Scenario
     public class RechargeStation : Station
     {
         [SerializeField] RechargeType rechargeType;
-        [SerializeField] float timeCharging = 2f;
         private PlayerHealth playerHealth;
         private HandCannon handCannon;
         delegate void rechargeMethod(int amount);
@@ -60,7 +59,7 @@ namespace MetroidDX.Game.Scenario
             for (int i = 0; i <= amount; i++)
             {
                 r(1);
-                yield return new WaitForSeconds(timeCharging / amount);
+                yield return new WaitForSeconds(.05f);
             }
             yield return new WaitForSeconds(.25f);
             RechargeCompleted(rechargeType == RechargeType.Health ? "Health" : "Missiles");

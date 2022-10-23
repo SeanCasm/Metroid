@@ -12,7 +12,7 @@ namespace MetroidDX.Player.Health
     public class PlayerHealth : Health<int>, IDamageable<int>, IFreezeable, IDataLoader
     {
         #region Properties
-        [SerializeField] Materials materials;
+        [SerializeField] Material freeze, defaultMaterial;
         [SerializeField] BaseData baseData;
         [SerializeField] float invTime;
         [SerializeField] UnityEvent death;
@@ -55,7 +55,7 @@ namespace MetroidDX.Player.Health
                 CancelInvoke("Unfreeze");
                 StopAllCoroutines();
                 Invoke("Unfreeze", 4f);
-                _renderer.material = materials.freeze;
+                _renderer.material = freeze;
                 player.Freeze(true);
                 freezed = freezeInvulnerablility = true;
                 StartCoroutine(FreezeVisualFeedBack());
@@ -64,7 +64,7 @@ namespace MetroidDX.Player.Health
         public void Unfreeze()
         {
             Invoke("CanBeFreeze", 2.5f);
-            _renderer.material = materials.defaultMaterial;
+            _renderer.material = defaultMaterial;
             player.Freeze(false);
             freezed = false;
         }

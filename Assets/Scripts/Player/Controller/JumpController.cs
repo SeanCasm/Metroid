@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using UnityEngine.Events;
-using MetroidDX.Player.Mechanincs;
+using MetroidDX.Player.Habilities;
 using MetroidDX.Player.Audio;
 namespace MetroidDX.Player
 {
@@ -13,9 +13,7 @@ namespace MetroidDX.Player
         [Tooltip("Time in wall when is player in wall jumping")]
         [SerializeField] float timeInWall = .1f;
         [SerializeField, Range(.01f, 1f)] float jumpTime = 0.35f;
-        [SerializeField, Range(.01f, 200f)] float jumpForce = 88f;
-        [SerializeField] float wallJumpCheckDistance = .3f;
-        [SerializeField] float spinOffset;
+        [SerializeField, Range(1f, 100f)] float jumpForce = 45;
         [Header("Floor config")]
         [SerializeField] float overHeadCheck = .01f, wallDistance, wallEdgeOffset;
         [SerializeField] CapsuleCollider2D capsule;
@@ -32,7 +30,10 @@ namespace MetroidDX.Player
         private Rigidbody2D rb;
         private Animator anim;
         public float xInput { get; set; }
+        bool onSpin => jumpType == JumpType.Spin;
         private bool screwEnable, spaceEnable, isJumping, isFalling, canJump;
+        bool spaceJump => onSpin && spaceEnable && !screwEnable;
+        bool screwAttack => onSpin && screwEnable;
         public JumpType jumpType { get; private set; } = JumpType.None;
         public void SetSpaceJump() => OnJump = OnSpaceJump;
         public void SetNormalJump() => OnJump = OnNormalJump;
@@ -91,14 +92,14 @@ namespace MetroidDX.Player
                 switch (jumpType)
                 {
                     case JumpType.Spin:
-                        if (playerController.groundState == GroundState.Morphball)
+                        if (playerController.onMorphball)
                             controllerAudio.PlayMorphJump();
 
-                        if (screwEnable)
+                        if (screwEnable && !playerController.onMorphball)
                             onScrew?.Invoke(true);
                         break;
                     case JumpType.Default:
-                        if (playerController.groundState == GroundState.Morphball)
+                        if (playerController.onMorphball)
                             controllerAudio.PlayMorphJump();
                         break;
                     case JumpType.None:
@@ -113,10 +114,7 @@ namespace MetroidDX.Player
                         Invoke("StopWallJump", timeInWall);
                         break;
                 }
-
-                anim.SetBool(animatorHash[6], jumpType == JumpType.Spin); /*spin jump*/
-                anim.SetBool(animatorHash[8], jumpType == JumpType.Default);/*jump state*/
-                anim.SetBool(animatorHash[10], jumpType == JumpType.Spin && (spaceEnable || screwEnable));/*space jump*/
+                JumpAnimStates();
             }
         }
         private void Start()
@@ -130,6 +128,13 @@ namespace MetroidDX.Player
             animatorHash = new int[anim.parameterCount];
             for (int i = 0; i < anim.parameterCount; i++)
                 animatorHash[i] = Animator.StringToHash(anim.parameters[i].name);
+        }
+        public void ChangeJumpForce()
+        {
+            if (currentJumpForce == jumpForce)
+                currentJumpForce = jumpForce * 1.4f;
+            else
+                currentJumpForce = jumpForce;
         }
         public void DisableSpace()
         {
@@ -152,11 +157,16 @@ namespace MetroidDX.Player
         }
         public void AnimStates()
         {
-            anim.SetBool(animatorHash[6], jumpType == JumpType.Spin); /*spin jump*/
-            anim.SetBool(animatorHash[9], isFalling && jumpType == JumpType.None);
+            JumpAnimStates();
             anim.SetBool(animatorHash[7], jumpType == JumpType.Aim); /*air shoot*/
+            anim.SetBool(animatorHash[9], isFalling && jumpType == JumpType.None);
+        }
+        private void JumpAnimStates()
+        {
+            anim.SetBool(animatorHash[6], onSpin && !spaceEnable && !screwAttack); /*spin jump*/
             anim.SetBool(animatorHash[8], jumpType == JumpType.Default);/*jump state*/
-            anim.SetBool(animatorHash[10], jumpType == JumpType.Spin && (spaceEnable || screwEnable));/*space jump*/
+            anim.SetBool(animatorHash[10], spaceJump);/*space jump*/
+            anim.SetBool(animatorHash[14], screwAttack);/*screw attack*/
         }
         public void FirstOnGround()
         {
@@ -176,7 +186,7 @@ namespace MetroidDX.Player
         public void AirMovement(float xVelocity, float slow)
         {
             if (isJumping)
-                rb.AddForce(Vector2.up * currentJumpForce * slow * Time.deltaTime, ForceMode2D.Impulse);
+                rb.AddForce(Vector2.up * currentJumpForce * slow, ForceMode2D.Force);
             rb.velocity = new Vector2(xVelocity, rb.velocity.y);
         }
         private void OnSpaceJump()
@@ -191,8 +201,11 @@ namespace MetroidDX.Player
             }
             void OnMoving()
             {
-                if (playerController.groundState != GroundState.Morphball)
-                    CurrentJump = JumpType.Spin;
+                //fix morphball space jump
+                if (playerController.onMorphball && !groundChecker.isGrounded)
+                    playerController.groundState = GroundState.Stand;
+
+                CurrentJump = JumpType.Spin;
             }
         }
 
@@ -228,14 +241,14 @@ namespace MetroidDX.Player
                 return;
             StopCoroutine(nameof(WaitWallJumpSecuence));
             OnJump?.Invoke();
-            if (jumpType == JumpType.Spin && wallBehind.Item1 && playerController.groundState != GroundState.Morphball)
+            if (onSpin && wallBehind.Item1 && !playerController.onMorphball)
                 StartCoroutine(nameof(WaitWallJumpSecuence));
         }
         void StopWallJump() => CurrentJump = JumpType.Spin;
         IEnumerator WaitWallJumpSecuence()
         {
             bool behind = false;
-            while (jumpType == JumpType.Spin)
+            while (onSpin)
             {
                 if (wallBehind.Item1 && wallBehind.Item2.x != xInput && xInput != 0)
                     behind = true;

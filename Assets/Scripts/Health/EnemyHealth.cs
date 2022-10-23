@@ -17,7 +17,7 @@ namespace MetroidDX.Enemy
         [SerializeField] bool missiles;
         [SerializeField] bool superMissiles, beams, bombs, superBombs, plasma, charged;
         [Header("Misc")]
-        [SerializeField] Materials materials;
+        [SerializeField] Material freeze;
         [SerializeField] GameObject freezedCol;
         [SerializeField] Collider2D rigidCol;
         [SerializeField] bool pooleable;
@@ -118,7 +118,7 @@ namespace MetroidDX.Enemy
             freezedCol.SetActive(true);
             freezed = true;
             unFreezing = false;
-            _renderer.material = materials.freeze;
+            _renderer.material = freeze;
             rb2d.constraints = RigidbodyConstraints2D.FreezeAll;
             components = transform.parent.gameObject.GetComponents<Behaviour>();
             Utilities.SetBehaviours(components, false);
