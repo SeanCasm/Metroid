@@ -18,7 +18,7 @@ public class References : MonoBehaviour
     public PlayerHealth playerHealth;
     public GameMapData gameMapData;
     public Map mapReference;
-    public GameMenu gameMenu;
+    public Pause pause;
     public Transform canvas;
     private void Awake()
     {

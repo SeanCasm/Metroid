@@ -8,6 +8,8 @@ using MetroidDX.GameInput;
 using MetroidDX.Game.UI.Animations;
 using MetroidDX.Audio;
 using MetroidDX.Data;
+using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 namespace MetroidDX.Game.UI
 {
@@ -16,6 +18,12 @@ namespace MetroidDX.Game.UI
         #region Properties
         [SerializeField] UnityEvent<bool> onPause;
         [SerializeField] UnityEvent backToMain;
+        [SerializeField] UnityEvent<bool> onPlayerMenuPause;
+        [SerializeField] UnityEvent minimapPress, inventoryPress;
+        [SerializeField] UnityEvent backFromMenu, backFromItemMenu;
+        [SerializeField] ButtonUtilities buttonEssentials;
+        public CurrentMenu currentMenu { get; set; } = CurrentMenu.None;
+        private PauseType pauseType = PauseType.None;
         public static System.Action<bool> onGamePause;
         #endregion
         #region Unity Methods
@@ -23,14 +31,16 @@ namespace MetroidDX.Game.UI
         {
             PauseInput.instance.EnableAndSetCallbacks(this);
         }
+
         #endregion
+        #region Main pause
         void IPauseActions.OnPause(InputAction.CallbackContext context)
         {
             if (context.started)
             {
                 if (Time.timeScale == 0 && DataHandler.navigationMenu == NavigationMenu.Pause)
                     Resume();
-                else if (DataHandler.navigationMenu == NavigationMenu.None)
+                else if (DataHandler.navigationMenu == NavigationMenu.None && currentMenu == CurrentMenu.None)
                     SetPause();
             }
         }
@@ -42,7 +52,6 @@ namespace MetroidDX.Game.UI
             AudioListener.pause = true;
             GlobalMusic.current.HalfVolume();
             HandCannonInput.instance.Disable();
-            GameMenuInput.instance.Disable();
         }
         public void BackToMainMenu()
         {
@@ -51,7 +60,6 @@ namespace MetroidDX.Game.UI
             AudioListener.pause = false;
             PlayerControllerInput.instance.Disable();
             HandCannonInput.instance.Disable();
-            GameMenuInput.instance.Disable();
             PauseInput.instance.Disable();
             FadeAnimationCanvas.instance.StartFadeIn(() =>
             {
@@ -71,7 +79,8 @@ namespace MetroidDX.Game.UI
             PlayerControllerInput.instance.InvokeUnscaledActions();
             GlobalMusic.current.RestoreVolume();
             HandCannonInput.instance.Enable();
-            GameMenuInput.instance.Enable();
+            PauseInput.instance.SetPauseMenu(false);
+            pauseType = PauseType.None;
         }
         public void Options()
         {
@@ -82,32 +91,147 @@ namespace MetroidDX.Game.UI
         {
             Application.Quit();
         }
+
+
+        private void MainPauseNavigation()
+        {
+            switch (DataHandler.navigationMenu)
+            {
+                case NavigationMenu.Pause:
+                    Resume();
+                    break;
+                case NavigationMenu.Options:
+                    backToMain.Invoke();
+                    SettingsMenu.instance.DisableOptions();
+                    DataHandler.navigationMenu = NavigationMenu.Pause;
+                    PauseInput.instance.SetActivePause(true);
+                    break;
+                case NavigationMenu.Audio:
+                    SettingsMenu.instance.DisableAudioMenu();
+                    break;
+                case NavigationMenu.Video:
+                    SettingsMenu.instance.DisableVideoMenu();
+                    break;
+                case NavigationMenu.KeyBinding:
+                    SettingsMenu.instance.DisableKeyBindingMenu();
+                    break;
+            }
+        }
+        #endregion
+        #region Menu pause
         public void OnCancel(InputAction.CallbackContext context)
         {
             if (context.started)
             {
-                switch (DataHandler.navigationMenu)
+                if (pauseType == PauseType.Main)
+                    MainPauseNavigation();
+                else
                 {
-                    case NavigationMenu.Pause:
-                        Resume();
-                        break;
-                    case NavigationMenu.Options:
-                        backToMain.Invoke();
-                        SettingsMenu.instance.DisableOptions();
-                        DataHandler.navigationMenu = NavigationMenu.Pause;
-                        PauseInput.instance.SetActivePause(true);
-                        break;
-                    case NavigationMenu.Audio:
-                        SettingsMenu.instance.DisableAudioMenu();
-                        break;
-                    case NavigationMenu.Video:
-                        SettingsMenu.instance.DisableVideoMenu();
-                        break;
-                    case NavigationMenu.KeyBinding:
-                        SettingsMenu.instance.DisableKeyBindingMenu();
-                        break;
+                    switch (currentMenu)
+                    {
+                        case CurrentMenu.Selection:
+                            backFromMenu?.Invoke();
+                            ResumeFromMenu();
+                            break;
+                        case CurrentMenu.Item:
+                            backFromItemMenu?.Invoke();
+                            currentMenu = CurrentMenu.Selection;
+                            break;
+                    }
                 }
             }
         }
+        public void OnAD(InputAction.CallbackContext context)
+        {
+            float dir = context.ReadValue<float>();
+            if (context.started && currentMenu == CurrentMenu.Selection)
+            {
+                if (dir > 0)
+                    EnableMinimap();
+                else if (dir < 0)
+                    EnableInventory();
+            }
+        }
+
+        public void OnMenu(InputAction.CallbackContext context)
+        {
+            if (context.started)
+            {
+                if (Time.timeScale == 1 && currentMenu == CurrentMenu.None)
+                {
+                    pauseType = PauseType.Menu;
+                    OpenSelection();
+                }
+                else if (Time.timeScale == 0 && currentMenu == CurrentMenu.Selection)
+                {
+                    ResumeFromMenu();
+                }
+            }
+
+        }
+        private void OpenSelection()
+        {
+            currentMenu = CurrentMenu.Selection;
+            PauseInput.instance.SetPauseMenu(true);
+            onPlayerMenuPause?.Invoke(true);
+            Time.timeScale = 0;
+            PlayerControllerInput.instance.Disable();
+            HandCannonInput.instance.Disable();
+            GlobalMusic.current.HalfVolume();
+        }
+        private void ResumeFromMenu()
+        {
+            onPlayerMenuPause.Invoke(false);
+            Time.timeScale = 1;
+            PlayerControllerInput.instance.Enable();
+            HandCannonInput.instance.Enable();
+            GlobalMusic.current.RestoreVolume();
+            PauseInput.instance.SetPauseMenu(false);
+            currentMenu = CurrentMenu.None;
+            pauseType = PauseType.None;
+        }
+        public void FirstSelectItem()
+        {
+            foreach (KeyValuePair<int, ButtonItem> e in buttonEssentials.buttons)
+            {
+                if (e.Value.gameObject.activeSelf)
+                {
+                    Button firstItem = e.Value.GetComponent<Button>();
+                    firstItem.Select();
+                    EventSystem.current.SetSelectedGameObject(firstItem.gameObject);
+                    break;
+                }
+            }
+        }
+        public void EnableInputFromMap()
+        {
+            currentMenu = CurrentMenu.Selection;
+            PauseInput.instance.SetPauseMenu(true);
+        }
+
+        public void EnableMinimap()
+        {
+            minimapPress?.Invoke();
+            currentMenu = CurrentMenu.Map;
+            PauseInput.instance.SetPauseMenu(false);
+        }
+        /// <summary>
+        /// Called in android button press
+        /// </summary>
+        public void EnableInventory()
+        {
+            inventoryPress?.Invoke();
+            currentMenu = CurrentMenu.Item;
+            FirstSelectItem();
+        }
+        #endregion
+    }
+    public enum PauseType
+    {
+        None, Main, Menu
+    }
+    public enum CurrentMenu
+    {
+        Selection, Item, Map, None
     }
 }

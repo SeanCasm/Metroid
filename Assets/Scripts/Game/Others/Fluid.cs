@@ -1,8 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Events;
 using MetroidDX.Player;
 using MetroidDX.Player.Health;
-using MetroidDX.Player.Inventory;
 using UnityEngine;
 namespace MetroidDX.Game.Scenario
 {
@@ -10,53 +10,46 @@ namespace MetroidDX.Game.Scenario
     {
         protected SkinSwapper pSkin;
         protected PlayerHealth playerH;
-        protected PlayerController playerController;
-        protected GroundChecker groundChecker;
-        private Animator pAnimator;
-        private bool playerGravity;
-        protected void OnEnable()
+        private BoxCollider2D box;
+        private void Start()
         {
-            PlayerInventory.GravitySetted += UnsetSlow;
-            PlayerInventory.GravityUnsetted += SetSlow;
+            box = GetComponent<BoxCollider2D>();
         }
-        protected void OnDisable()
+        private void OnEnable()
         {
-            PlayerInventory.GravitySetted -= UnsetSlow;
-            PlayerInventory.GravityUnsetted -= SetSlow;
+            PlayerEvents.current.onGravity += ApplySlow;
+        }
+        private void OnDisable()
+        {
+            PlayerEvents.current.onGravity -= ApplySlow;
+        }
+        private void ApplySlow(bool usingGravity)
+        {
+            if (!usingGravity)
+            {
+                box.enabled = false;
+                box.enabled = true;
+            }
+
         }
         protected void OnTriggerEnter2D(Collider2D col)
         {
-            if (col.CompareTag("Player") && !playerGravity)
-            {
-                pAnimator = col.GetComponentInParent<Animator>();
-                pSkin = col.GetComponentInParent<SkinSwapper>();
-                playerController = col.GetComponentInParent<PlayerController>();
-                groundChecker = col.GetComponentInParent<Player.GroundChecker>();
-                if (!pSkin.Gravity) playerController.slow = .5f;
-                else playerGravity = true;
-
-            }
+            if (col.CompareTag("Player"))
+                SlowPlayer(col);
         }
+        protected void SlowPlayer(Collider2D col)
+        {
+            pSkin = col.GetComponentInParent<SkinSwapper>();
 
-        private void SetSlow()
-        {
-            playerGravity = false;
-            playerController.slow = .5f;
-        }
-        private void UnsetSlow()
-        {
-            playerGravity = true;
-            playerController.slow = 1;
+            if (!pSkin.usingGravity)
+                PlayerEvents.current.Slow(true);
         }
         protected void OnTriggerExit2D(Collider2D col)
         {
-            if (col.CompareTag("Player") && !playerGravity)
+            if (col.CompareTag("Player"))
             {
-                if (!pSkin.Gravity)
-                {
-                    playerController.slow = 1;
-                    groundChecker.ResetGravity();
-                }
+                if (!pSkin.usingGravity)
+                    PlayerEvents.current.Slow(false);
             }
         }
     }

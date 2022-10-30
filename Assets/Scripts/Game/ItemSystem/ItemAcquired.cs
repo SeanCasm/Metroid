@@ -10,10 +10,9 @@ namespace MetroidDX.Game.Scenario.Items
         [SerializeField] string message;
         [SerializeField] int iD;
         [SerializeField] ItemType itemType;
-        private BoxCollider2D box;
 
-        public int ID { get { return iD; } }
-        public ItemType iType { get { return itemType; } }
+        public int ID => iD;
+        public ItemType iType => itemType;
         #endregion
         #region Unity Methods
         private void OnEnable()
@@ -24,14 +23,14 @@ namespace MetroidDX.Game.Scenario.Items
             bool registered = GameEvents.instance.CheckExistence(iD, false);
             if (registered) Destroy(gameObject);
         }
-        private void Awake()
-        {
-            box = GetComponent<BoxCollider2D>();
-        }
+        
         private void OnTriggerEnter2D(Collider2D collision)
         {
-            if (collision.CompareTag("Player"))
+            if (collision.CompareTag("Player") && enabled)
+            {
+                GameEvents.instance.ItemPickUp(transform.position);
                 CollectorManager.instance.HandlePickupItem(this);
+            }
         }
         #endregion
     }

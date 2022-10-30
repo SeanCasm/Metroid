@@ -13,7 +13,6 @@ namespace MetroidDX.Game.Interactable
         [SerializeField] UnityEvent openEvent, closeEvent;
         [SerializeField] WeaponHint weaponHint;
         [SerializeField] int weaponTierToUnlock;
-        [SerializeField] int id;
         [SerializeField] Color blueDoorColor, lockColor;
         AudioSource audioSource;
         SpriteRenderer sRen;
@@ -21,6 +20,7 @@ namespace MetroidDX.Game.Interactable
         public AudioClip clip;
         public AudioClip clip2;
         private bool isOpenedFirstTime;
+        private int id=>transform.position.GetHashCode();
         private Color originalColor;
         private string tileSide
         {

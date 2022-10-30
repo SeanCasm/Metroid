@@ -23,7 +23,7 @@ namespace MetroidDX.Enemy
         protected new void OnEnable()
         {
             base.OnEnable();
-            playerPosition = References.current.playerController.TransformCenter();
+            playerPosition = References.current.playerController.transformCenter;
             Invoke("BackToShootPoint", livingTime);
         }
         protected void Start()

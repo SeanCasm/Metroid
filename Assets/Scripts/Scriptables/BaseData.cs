@@ -22,9 +22,7 @@ namespace MetroidDX.Data
         public Beams beams;
         public virtual void SetInventoryData(PlayerInventory inventory)
         {
-            inventory.AddToItems(4, true);//add the morfball item, initial game item by default.
             inventory.SetSuit();
-            inventory.bUtilities.SetButton(4, true);
         }
         public virtual void SetHandCannon(HandCannon gun)
         {

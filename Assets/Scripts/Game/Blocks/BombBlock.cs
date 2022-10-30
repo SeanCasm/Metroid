@@ -14,7 +14,6 @@ namespace MetroidDX.Game.Scenario
         {
             if (other.CompareTag(mainTag))
             {
-                print(other.tag);
                 anim.SetTrigger("Destroy");
             }
             else

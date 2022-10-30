@@ -92,7 +92,6 @@ namespace MetroidDX.Game.Map
                 Addressables.Release(obj);
             }
         }
-
         void UpdateMapFromTerminal(string[] rooms)
         {
             foreach (string r in rooms)
@@ -155,7 +154,8 @@ namespace MetroidDX.Game.Map
                     if (item.doors != null)
                     {
                         MapTileCreator createDoor = new MapTileCreator(mainTilemap, item.doors, item.position);
-                        createDoor.CreateDoor();
+                        foreach(string s in item.doors)
+                            createDoor.CreateDoor();
                     }
 
                     Addressables.Release(obj);

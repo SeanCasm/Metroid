@@ -137,7 +137,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.32, y: 0.02}
+  m_Size: {x: 0.32, y: 0.01}
   m_EdgeRadius: 0
 --- !u!95 &1338987652163913988
 Animator:
@@ -183,6 +183,7 @@ MonoBehaviour:
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
   m_OverlapOperation: 0
   m_NormalMapDistance: 3
   m_NormalMapQuality: 2
@@ -282,6 +283,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 2
     m_TransformParent: {fileID: 813454106324070075}
     m_Modifications:
     - target: {fileID: 813454106324070075, guid: a36b01e593307d44fbe764f1e362d68f, type: 3}
@@ -344,7 +346,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: Spazer child (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 7908505851473167409, guid: a36b01e593307d44fbe764f1e362d68f, type: 3}
+      propertyPath: m_Size.y
+      value: 0.01
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_AddedGameObjects: []
   m_SourcePrefab: {fileID: 100100000, guid: a36b01e593307d44fbe764f1e362d68f, type: 3}
 --- !u!1 &921899905218787677 stripped
 GameObject:
@@ -361,6 +368,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 2
     m_TransformParent: {fileID: 813454106324070075}
     m_Modifications:
     - target: {fileID: 813454106324070075, guid: a36b01e593307d44fbe764f1e362d68f, type: 3}
@@ -423,7 +431,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: Spazer child
       objectReference: {fileID: 0}
+    - target: {fileID: 7908505851473167409, guid: a36b01e593307d44fbe764f1e362d68f, type: 3}
+      propertyPath: m_Size.y
+      value: 0.01
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_AddedGameObjects: []
   m_SourcePrefab: {fileID: 100100000, guid: a36b01e593307d44fbe764f1e362d68f, type: 3}
 --- !u!1 &589699125427935898 stripped
 GameObject:

@@ -5,8 +5,6 @@ namespace MetroidDX.Game.Scenario
 {
     public class Water : Fluid
     {
-        // private AudioSource audioPlayer;
-        //public float damageCall;
         new void OnTriggerEnter2D(Collider2D col)
         {
             base.OnTriggerEnter2D(col);

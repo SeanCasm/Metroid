@@ -40,6 +40,11 @@ namespace MetroidDX.GameInput
             if (enabled) BaseGameInput.current.inputClass.Player.Jump.Enable();
             else BaseGameInput.current.inputClass.Player.Jump.Disable();
         }
+        public void SetActiveHorizontal(bool enabled)
+        {
+            if (enabled) BaseGameInput.current.inputClass.Player.Horizontal.Enable();
+            else BaseGameInput.current.inputClass.Player.Horizontal.Disable();
+        }
         public void Disable()
         {
             BaseGameInput.current.inputClass.Player.Disable();

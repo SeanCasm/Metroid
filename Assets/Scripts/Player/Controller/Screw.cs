@@ -9,9 +9,13 @@ namespace MetroidDX.Player.Habilities
     /// </summary>
     public class Screw : MonoBehaviour
     {
+        private void Start()
+        {
+
+        }
         private void OnTriggerEnter2D(Collider2D col)
         {
-            if (col.CompareTag("Enemy"))
+            if (col.CompareTag("Enemy") && enabled)
             {
                 EnemyHealth enemy = col.GetComponent<EnemyHealth>();
                 enemy.AddDamage(999);

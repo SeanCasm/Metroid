@@ -14,7 +14,7 @@ namespace MetroidDX.Enemy
         private PlayerController playerController;
         public Vector3 GetPlayerTransformCenter()
         {
-            return playerController.TransformCenter();
+            return playerController.transformCenter;
         }
         public System.Action OnDetection, OnOut;
         void OnTriggerEnter2D(Collider2D col)

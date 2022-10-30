@@ -27,7 +27,7 @@ namespace MetroidDX.Player
         private void StartAnimation()
         {
             gameObject.GetChild(0).SetActive(true);
-            Vector3 parentPos = References.current.playerController.TransformCenter();
+            Vector3 parentPos = References.current.playerController.transformCenter;
             transform.SetParent(null);
             FadeAnimationWorld.instance.StartFadeDeath();
             transform.position = parentPos;

@@ -25,6 +25,7 @@ namespace MetroidDX.Events
         public event Action onGravityPickUp;
         public event Action<int> onAmmoItemAcquired;
         public event Action<Vector3, string> onDoorOpened;
+        public event Action<Vector3> onItemPickUp;
         public event Action<int, int> onUpdateAmmo;
         public event Action<int, int, int> onUpdateHealth;
         public event Action<int, bool> onUpdateAmmoSelection;
@@ -35,6 +36,11 @@ namespace MetroidDX.Events
         public event Action onMapTerminalCompleted;
         public Action<Vector2> OnMissileImpact;
         public Action<Vector2> OnCrumble;
+        public void ItemPickUp(Vector3 pos)
+        {
+            if (onItemPickUp != null)
+                onItemPickUp(pos);
+        }
         public void GravityPickUp()
         {
             if (onGravityPickUp != null)
@@ -48,7 +54,7 @@ namespace MetroidDX.Events
         public void DoorOpened(Vector3 pos, string tileSide)
         {
             if (onDoorOpened != null)
-                onDoorOpened(pos,tileSide);
+                onDoorOpened(pos, tileSide);
         }
         public void MapTerminal(string[] rooms)
         {

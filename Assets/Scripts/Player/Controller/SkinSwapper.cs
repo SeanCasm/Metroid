@@ -12,9 +12,8 @@ namespace MetroidDX.Player
         [SerializeField] Suit power, gravity;
         // [SerializeField] Material screwAttack, defaultMaterial;
         private SpriteRenderer spriteRenderer;
-        private bool gravityEquiped;
+        public bool usingGravity { get; private set; }
         private PlayerController pCont;
-        public bool Gravity { get => gravityEquiped; }
         private List<Sprite> suitLeft = new List<Sprite>();
         private List<Sprite> suitRight = new List<Sprite>();
         private void OnEnable()
@@ -36,7 +35,7 @@ namespace MetroidDX.Player
             suit.sprite = power.portait;
             suitLeft = new List<Sprite>(power.suitLeft);
             suitRight = new List<Sprite>(power.suitRight);
-            gravityEquiped = false;
+            usingGravity = false;
         }
         public void SetScrewAttack(bool value)
         {
@@ -48,7 +47,7 @@ namespace MetroidDX.Player
             suit.sprite = gravity.portait;
             suitLeft = new List<Sprite>(gravity.suitLeft);
             suitRight = new List<Sprite>(gravity.suitRight);
-            gravityEquiped = true;
+            usingGravity = true;
         }
         void LateUpdate()
         {

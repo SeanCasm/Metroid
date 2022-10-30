@@ -30,7 +30,6 @@ namespace MetroidDX.Game.Scenario
         {
             PlayerControllerInput.instance.Disable();
             HandCannonInput.instance.Disable();
-            GameMenuInput.instance.Disable();
             PauseInput.instance.Disable();
         }
         protected void DisableArms()
@@ -41,7 +40,6 @@ namespace MetroidDX.Game.Scenario
         protected void EnableInputs()
         {
             PlayerControllerInput.instance.Enable();
-            GameMenuInput.instance.Enable();
             PauseInput.instance.Enable();
             HandCannonInput.instance.Enable();
         }

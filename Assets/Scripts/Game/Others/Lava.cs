@@ -13,14 +13,6 @@ namespace MetroidDX.Game.Scenario
         {
             audioPlayer = GetComponent<AudioSource>();
         }
-        new void OnEnable()
-        {
-            base.OnEnable();
-        }
-        new void OnDisable()
-        {
-            base.OnDisable();
-        }
         new void OnTriggerEnter2D(Collider2D col)
         {
             base.OnTriggerEnter2D(col);

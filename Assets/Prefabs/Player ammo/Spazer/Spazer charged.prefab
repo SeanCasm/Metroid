@@ -157,7 +157,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.34, y: 0.04}
+  m_Size: {x: 0.34, y: 0.02}
   m_EdgeRadius: 0
 --- !u!114 &7778460276316802369
 MonoBehaviour:
@@ -183,6 +183,7 @@ MonoBehaviour:
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
   m_OverlapOperation: 0
   m_NormalMapDistance: 3
   m_NormalMapQuality: 2
@@ -282,6 +283,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 2
     m_TransformParent: {fileID: 5244430373393653650}
     m_Modifications:
     - target: {fileID: 2622671122734110878, guid: 1776794cb0c611d40a797aafee451f89, type: 3}
@@ -344,16 +346,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: Spazer charged child
       objectReference: {fileID: 0}
+    - target: {fileID: 8860508394759861626, guid: 1776794cb0c611d40a797aafee451f89, type: 3}
+      propertyPath: m_Size.y
+      value: 0.02
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_AddedGameObjects: []
   m_SourcePrefab: {fileID: 100100000, guid: 1776794cb0c611d40a797aafee451f89, type: 3}
---- !u!1 &2285975584873055118 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6549151509881346881, guid: 1776794cb0c611d40a797aafee451f89, type: 3}
-  m_PrefabInstance: {fileID: 4997350955946334415}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &981183924988675933 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5244430373393653650, guid: 1776794cb0c611d40a797aafee451f89, type: 3}
+  m_PrefabInstance: {fileID: 4997350955946334415}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2285975584873055118 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6549151509881346881, guid: 1776794cb0c611d40a797aafee451f89, type: 3}
   m_PrefabInstance: {fileID: 4997350955946334415}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5531265238460662983
@@ -361,6 +368,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 2
     m_TransformParent: {fileID: 5244430373393653650}
     m_Modifications:
     - target: {fileID: 2622671122734110878, guid: 1776794cb0c611d40a797aafee451f89, type: 3}
@@ -423,15 +431,20 @@ PrefabInstance:
       propertyPath: m_Name
       value: Spazer charged child (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 8860508394759861626, guid: 1776794cb0c611d40a797aafee451f89, type: 3}
+      propertyPath: m_Size.y
+      value: 0.02
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_AddedGameObjects: []
   m_SourcePrefab: {fileID: 100100000, guid: 1776794cb0c611d40a797aafee451f89, type: 3}
---- !u!1 &1594347887559106438 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6549151509881346881, guid: 1776794cb0c611d40a797aafee451f89, type: 3}
-  m_PrefabInstance: {fileID: 5531265238460662983}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &289626544921369429 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5244430373393653650, guid: 1776794cb0c611d40a797aafee451f89, type: 3}
+  m_PrefabInstance: {fileID: 5531265238460662983}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1594347887559106438 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6549151509881346881, guid: 1776794cb0c611d40a797aafee451f89, type: 3}
   m_PrefabInstance: {fileID: 5531265238460662983}
   m_PrefabAsset: {fileID: 0}

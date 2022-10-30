@@ -10,29 +10,39 @@ namespace MetroidDX.GameInput
     public class PauseInput : MonoBehaviour
     {
         public static PauseInput instance;
+        private PauseActions pauseActions = BaseGameInput.current.inputClass.Pause;
         private void Awake()
         {
             instance = this;
         }
         public void EnableAndSetCallbacks(IPauseActions callbacks)
         {
-            BaseGameInput.current.inputClass.Pause.SetCallbacks(callbacks);
-            BaseGameInput.current.inputClass.Pause.Enable();
+            pauseActions.SetCallbacks(callbacks);
+            pauseActions.Enable();
+            SetPauseMenu(false);
         }
         public void SetActivePause(bool active)
         {
             if (active)
-                BaseGameInput.current.inputClass.Pause.Pause.Enable();
+                pauseActions.Pause.Enable();
             else
-                BaseGameInput.current.inputClass.Pause.Pause.Disable();
+                pauseActions.Pause.Disable();
         }
         public void Disable()
         {
-            BaseGameInput.current.inputClass.Pause.Disable();
+            pauseActions.Disable();
         }
         public void Enable()
         {
-            BaseGameInput.current.inputClass.Pause.Enable();
+            pauseActions.Enable();
+            SetPauseMenu(false);
+        }
+        public void SetPauseMenu(bool enabled)
+        {
+            if (enabled)
+                pauseActions.AD.Enable();
+            else
+                pauseActions.AD.Disable();
         }
     }
 }

@@ -22,6 +22,15 @@ namespace MetroidDX.Game.Map
             (Tilemap doorTilemap, Texture2D doorTex) = CreateTile();
             Color doorColor = new Color(0, 0, 0, 0);
             ColorUtility.TryParseHtmlString("#42ADFF", out doorColor);
+            for (int i = 0; i < doorColors.Length; i++)
+            {
+                string side = doorColors[i].Split("-")[0];
+                if (side == tileSide)
+                {
+                    doorColors[i] = side + "-#42ADFF";
+                    break;
+                }
+            }
             SetTilePixel(tileSide, doorTex, doorColor);
             Sprite sprite = Sprite.Create(doorTex, new Rect(0, 0, 8, 8), Vector2.one / 2, 8);
             Tile doorTile = ScriptableObject.CreateInstance<Tile>();
@@ -35,23 +44,43 @@ namespace MetroidDX.Game.Map
                 case "t":
                     doorTex.SetPixel(3, 7, doorColor);
                     doorTex.SetPixel(4, 7, doorColor);
+                    doorTex.SetPixel(3, 6, doorColor);
+                    doorTex.SetPixel(4, 6, doorColor);
+
+                    doorTex.SetPixel(2, 6, Color.white);
+                    doorTex.SetPixel(5, 6, Color.white);
                     break;
                 case "r":
                     doorTex.SetPixel(7, 3, doorColor);
                     doorTex.SetPixel(7, 4, doorColor);
+                    doorTex.SetPixel(6, 3, doorColor);
+                    doorTex.SetPixel(6, 4, doorColor);
+
+                    doorTex.SetPixel(6, 2, Color.white);
+                    doorTex.SetPixel(6, 5, Color.white);
                     break;
                 case "b":
                     doorTex.SetPixel(3, 0, doorColor);
                     doorTex.SetPixel(4, 0, doorColor);
+                    doorTex.SetPixel(3, 1, doorColor);
+                    doorTex.SetPixel(4, 1, doorColor);
+
+                    doorTex.SetPixel(2, 1, Color.white);
+                    doorTex.SetPixel(5, 1, Color.white);
                     break;
                 case "l":
                     doorTex.SetPixel(0, 3, doorColor);
                     doorTex.SetPixel(0, 4, doorColor);
+                    doorTex.SetPixel(1, 3, doorColor);
+                    doorTex.SetPixel(1, 4, doorColor);
+
+                    doorTex.SetPixel(1, 2, Color.white);
+                    doorTex.SetPixel(1, 5, Color.white);
                     break;
             }
             doorTex.Apply();
         }
-        public void CreateDoor()
+        public void CreateDoor(bool fromLoadGame = false)
         {
             if (created)
                 return;

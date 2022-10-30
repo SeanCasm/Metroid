@@ -13,6 +13,7 @@ namespace MetroidDX.Player
         [SerializeField] float knockBackPowUp, knockBackPowHor;
         private float dir;
         PlayerController player;
+        JumpController jumpController;
         AudioSource audioSource;
         #endregion
         #region Unity Methods
@@ -20,16 +21,18 @@ namespace MetroidDX.Player
         {
             audioSource = GetComponentInParent<AudioSource>();
             player = GetComponentInParent<PlayerController>();
+            jumpController = GetComponentInParent<JumpController>();
         }
         #endregion
         #region Private Methods
 
-        public void HitPlayer(int damage, float xPosition)
+        public void HitPlayer(int damage, float xPosition, bool fromProjectil = true)
         {
+            if (jumpController.screwAttack && !fromProjectil)
+                return;
+
             if (!health.invulnerable)
-            {
                 Hitted(transform.position.x, xPosition, damage);
-            }
         }
         /// <summary>
         /// Set the direction of the player knock back depending of player position in X axis and

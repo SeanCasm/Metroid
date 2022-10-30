@@ -14,7 +14,7 @@ namespace MetroidDX.Android.UI
         }
         public void EnableMinimap()
         {
-            References.current.gameMenu.EnableMinimap();
+            References.current.pause.EnableMinimap();
         }
 
     }

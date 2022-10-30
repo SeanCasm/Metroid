@@ -65,7 +65,7 @@ namespace MetroidDX.Enemy
                 if (References.current.playerController.status != Status.Powered)
                 {
                     PlayerKnockBack playerKnockBack = other.GetComponent<PlayerKnockBack>();
-                    playerKnockBack.HitPlayer(collideDamage, transform.position.x);
+                    playerKnockBack.HitPlayer(collideDamage, transform.position.x, false);
                 }
             }
         }
@@ -74,15 +74,15 @@ namespace MetroidDX.Enemy
         private void AddDefaultInv2Dictionary()
         {
             defaultInv = new Dictionary<string, bool>()
-        {
-            {nameof(invMissiles),invMissiles},
-            {nameof(invSuperMissiles),invSuperMissiles},
-            {nameof(invBeams),invBeams},
-            {nameof(invBombs),invBombs},
-            {nameof(invCharged),invCharged},
-            {nameof(invPlasma),invPlasma},
-            {nameof(invSuperBombs),invSuperBombs}
-        };
+            {
+                {nameof(invMissiles),invMissiles},
+                {nameof(invSuperMissiles),invSuperMissiles},
+                {nameof(invBeams),invBeams},
+                {nameof(invBombs),invBombs},
+                {nameof(invCharged),invCharged},
+                {nameof(invPlasma),invPlasma},
+                {nameof(invSuperBombs),invSuperBombs}
+            };
         }
         private void SetFreezedInv()
         {

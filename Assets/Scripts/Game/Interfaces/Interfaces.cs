@@ -44,5 +44,4 @@ public interface IRejectable
 }
 public interface ICollecteable
 {
-
 }

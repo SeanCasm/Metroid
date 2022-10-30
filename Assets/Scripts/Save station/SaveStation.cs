@@ -36,7 +36,6 @@ namespace MetroidDX.Game.Interactable
         private void OnSaveStation()
         {
             PauseInput.instance.Disable();
-            GameMenuInput.instance.Disable();
             HandCannonInput.instance.Disable();
             MessageHandler.instance.SetMessage("Save completed");
         }

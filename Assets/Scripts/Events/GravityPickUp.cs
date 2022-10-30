@@ -28,12 +28,12 @@ namespace MetroidDX.Events
         private void OnPlayerEnter()
         {
             spriteRenderer.enabled = true;
+            transform.SetParent(null);
             PlayerController playerController = References.current.playerController;
             playerController.ResetState();
             playerController.OnEvent(transform.position, timeAnimation);
             HandCannonInput.instance.Disable();
             PauseInput.instance.Disable();
-            GameMenuInput.instance.Disable();
             StartCoroutine("StartAnimation");
         }
         IEnumerator StartAnimation()
@@ -54,8 +54,7 @@ namespace MetroidDX.Events
             PlayerControllerInput.instance.Enable();
             HandCannonInput.instance.Enable();
             PauseInput.instance.Enable();
-            GameMenuInput.instance.Enable();
-            Destroy(transform.parent.gameObject);
+            Destroy(gameObject);
         }
     }
 }

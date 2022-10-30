@@ -5,13 +5,12 @@ using UnityEngine.InputSystem;
 using Cinemachine;
 using static Metroid;
 using MetroidDX.Game.UI;
-using MetroidDX.GameInput;
 using MetroidDX.Events;
 using UnityEngine.UI;
 
 public class Map : MonoBehaviour, IMapActions
 {
-    [SerializeField] GameMenu gameMenu;
+    [SerializeField] Pause pause;
     [SerializeField] GameObject minimapRender;
     [SerializeField] float limitX, limitY;
     [SerializeField] float movementSpeed, newOrthoSize;
@@ -53,7 +52,7 @@ public class Map : MonoBehaviour, IMapActions
         mapVCAM.Follow = null;
         mapVCAM.transform.position = Vector3.back * 10;
         trParent.position = pointer.position;
-        gameMenu.currentMenu = CurrentMenu.Map;
+        pause.currentMenu = CurrentMenu.Map;
         minimapRender.SetActive(false);
         MapInput.instance.Enable();
     }
@@ -67,7 +66,7 @@ public class Map : MonoBehaviour, IMapActions
         upArrow.SetActive(true);
         downArrow.SetActive(true);
         leftArrow.SetActive(true);
-        gameMenu.EnableInputFromMap();
+        pause.EnableInputFromMap();
         trParent.position = Vector3.zero;
         minimapRender.SetActive(true);
         back?.Invoke();

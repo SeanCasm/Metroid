@@ -1015,140 +1015,6 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
             ]
         },
         {
-            ""name"": ""GameMenu"",
-            ""id"": ""d10a9d6d-d279-4bbe-b634-68cf63324831"",
-            ""actions"": [
-                {
-                    ""name"": ""Pause"",
-                    ""type"": ""Button"",
-                    ""id"": ""d25b8c08-cbc6-4568-82f0-d7c199405563"",
-                    ""expectedControlType"": ""Button"",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""AD"",
-                    ""type"": ""Button"",
-                    ""id"": ""b673ad63-e52c-4f95-accc-91b50780edbc"",
-                    ""expectedControlType"": ""Button"",
-                    ""processors"": """",
-                    ""interactions"": ""Press(behavior=2)"",
-                    ""initialStateCheck"": true
-                },
-                {
-                    ""name"": ""Cancel"",
-                    ""type"": ""Button"",
-                    ""id"": ""1cb145ca-c4a0-460b-8094-da881d9dddee"",
-                    ""expectedControlType"": ""Button"",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                }
-            ],
-            ""bindings"": [
-                {
-                    ""name"": """",
-                    ""id"": ""504ed96a-4f1c-4a9d-90a8-55f49cc22d5c"",
-                    ""path"": ""<Keyboard>/enter"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": ""Keyboard&Mouse"",
-                    ""action"": ""Pause"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""0b376f82-aa73-4ca2-97cf-ef3ea096e0d9"",
-                    ""path"": ""<Gamepad>/select"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": ""Gamepad"",
-                    ""action"": ""Pause"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""40a1b02e-2f7f-4c9d-b75c-1bc9c23b05d8"",
-                    ""path"": ""<Keyboard>/x"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": ""Keyboard&Mouse"",
-                    ""action"": ""Cancel"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""cb6fde42-dd2c-4b23-9f2a-f6768ea59285"",
-                    ""path"": ""<Gamepad>/buttonEast"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": ""Gamepad"",
-                    ""action"": ""Cancel"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": ""1D Axis"",
-                    ""id"": ""38b12eb1-f8db-4e0a-891e-3d3104cb134c"",
-                    ""path"": ""1DAxis"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""AD"",
-                    ""isComposite"": true,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": ""positive"",
-                    ""id"": ""829662e6-cdb6-4967-9cfc-e0547877c9cd"",
-                    ""path"": ""<Keyboard>/d"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": ""Keyboard&Mouse"",
-                    ""action"": ""AD"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": true
-                },
-                {
-                    ""name"": ""negative"",
-                    ""id"": ""57e1189f-644a-40ee-b3d3-3bc19e2868bc"",
-                    ""path"": ""<Keyboard>/a"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": ""Keyboard&Mouse"",
-                    ""action"": ""AD"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": true
-                },
-                {
-                    ""name"": ""positive"",
-                    ""id"": ""6dda6717-c0ff-4978-999a-58af76c9cdcf"",
-                    ""path"": ""<Gamepad>/dpad/right"",
-                    ""interactions"": """",
-                    ""processors"": ""StickDeadzone"",
-                    ""groups"": ""Gamepad"",
-                    ""action"": ""AD"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": true
-                },
-                {
-                    ""name"": ""negative"",
-                    ""id"": ""abfd2a4b-18dd-495d-a1de-d53a77cf5696"",
-                    ""path"": ""<Gamepad>/dpad/left"",
-                    ""interactions"": """",
-                    ""processors"": ""StickDeadzone"",
-                    ""groups"": ""Gamepad"",
-                    ""action"": ""AD"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": true
-                }
-            ]
-        },
-        {
             ""name"": ""Pause"",
             ""id"": ""0a24405c-4c28-491c-ba10-c8e74236dcf2"",
             ""actions"": [
@@ -1165,6 +1031,24 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
                     ""name"": ""Cancel"",
                     ""type"": ""Button"",
                     ""id"": ""d1258cb9-f0d1-4dca-90b8-31e15dfe327c"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""AD"",
+                    ""type"": ""Button"",
+                    ""id"": ""c22de2ac-be29-482f-9daa-7bc7e9c6c2b1"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": ""Press(behavior=2)"",
+                    ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""Menu"",
+                    ""type"": ""Button"",
+                    ""id"": ""f40d4f30-4b6e-4b84-9c0b-04c05820b941"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """",
@@ -1213,6 +1097,83 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": ""Gamepad"",
                     ""action"": ""Cancel"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""1D Axis"",
+                    ""id"": ""a81b43ea-eff6-4bbd-9afb-505e545e9165"",
+                    ""path"": ""1DAxis"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""AD"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""positive"",
+                    ""id"": ""cd8da4e5-b625-4c33-92bd-cc72b857a952"",
+                    ""path"": ""<Keyboard>/d"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""AD"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""negative"",
+                    ""id"": ""5aeeddb7-7a95-47fb-b514-c607548fbe8c"",
+                    ""path"": ""<Keyboard>/a"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""AD"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""positive"",
+                    ""id"": ""0f28f5fc-8295-4b98-8b63-c6fa2a77d89a"",
+                    ""path"": ""<Gamepad>/dpad/right"",
+                    ""interactions"": """",
+                    ""processors"": ""StickDeadzone"",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""AD"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""negative"",
+                    ""id"": ""002a761e-dfc5-4948-8200-932027960009"",
+                    ""path"": ""<Gamepad>/dpad/left"",
+                    ""interactions"": """",
+                    ""processors"": ""StickDeadzone"",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""AD"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""16c59233-0e5e-4fbd-8582-dd3c604d50b7"",
+                    ""path"": ""<Keyboard>/enter"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""Menu"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""3e77f161-c1d0-4b06-b5ca-d040bed5a583"",
+                    ""path"": ""<Gamepad>/select"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""Menu"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1509,15 +1470,12 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
         // MainMenu
         m_MainMenu = asset.FindActionMap("MainMenu", throwIfNotFound: true);
         m_MainMenu_Cancel = m_MainMenu.FindAction("Cancel", throwIfNotFound: true);
-        // GameMenu
-        m_GameMenu = asset.FindActionMap("GameMenu", throwIfNotFound: true);
-        m_GameMenu_Pause = m_GameMenu.FindAction("Pause", throwIfNotFound: true);
-        m_GameMenu_AD = m_GameMenu.FindAction("AD", throwIfNotFound: true);
-        m_GameMenu_Cancel = m_GameMenu.FindAction("Cancel", throwIfNotFound: true);
         // Pause
         m_Pause = asset.FindActionMap("Pause", throwIfNotFound: true);
         m_Pause_Pause = m_Pause.FindAction("Pause", throwIfNotFound: true);
         m_Pause_Cancel = m_Pause.FindAction("Cancel", throwIfNotFound: true);
+        m_Pause_AD = m_Pause.FindAction("AD", throwIfNotFound: true);
+        m_Pause_Menu = m_Pause.FindAction("Menu", throwIfNotFound: true);
         // Map
         m_Map = asset.FindActionMap("Map", throwIfNotFound: true);
         m_Map_WS = m_Map.FindAction("WS", throwIfNotFound: true);
@@ -1848,66 +1806,21 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
     }
     public MainMenuActions @MainMenu => new MainMenuActions(this);
 
-    // GameMenu
-    private readonly InputActionMap m_GameMenu;
-    private IGameMenuActions m_GameMenuActionsCallbackInterface;
-    private readonly InputAction m_GameMenu_Pause;
-    private readonly InputAction m_GameMenu_AD;
-    private readonly InputAction m_GameMenu_Cancel;
-    public struct GameMenuActions
-    {
-        private @Metroid m_Wrapper;
-        public GameMenuActions(@Metroid wrapper) { m_Wrapper = wrapper; }
-        public InputAction @Pause => m_Wrapper.m_GameMenu_Pause;
-        public InputAction @AD => m_Wrapper.m_GameMenu_AD;
-        public InputAction @Cancel => m_Wrapper.m_GameMenu_Cancel;
-        public InputActionMap Get() { return m_Wrapper.m_GameMenu; }
-        public void Enable() { Get().Enable(); }
-        public void Disable() { Get().Disable(); }
-        public bool enabled => Get().enabled;
-        public static implicit operator InputActionMap(GameMenuActions set) { return set.Get(); }
-        public void SetCallbacks(IGameMenuActions instance)
-        {
-            if (m_Wrapper.m_GameMenuActionsCallbackInterface != null)
-            {
-                @Pause.started -= m_Wrapper.m_GameMenuActionsCallbackInterface.OnPause;
-                @Pause.performed -= m_Wrapper.m_GameMenuActionsCallbackInterface.OnPause;
-                @Pause.canceled -= m_Wrapper.m_GameMenuActionsCallbackInterface.OnPause;
-                @AD.started -= m_Wrapper.m_GameMenuActionsCallbackInterface.OnAD;
-                @AD.performed -= m_Wrapper.m_GameMenuActionsCallbackInterface.OnAD;
-                @AD.canceled -= m_Wrapper.m_GameMenuActionsCallbackInterface.OnAD;
-                @Cancel.started -= m_Wrapper.m_GameMenuActionsCallbackInterface.OnCancel;
-                @Cancel.performed -= m_Wrapper.m_GameMenuActionsCallbackInterface.OnCancel;
-                @Cancel.canceled -= m_Wrapper.m_GameMenuActionsCallbackInterface.OnCancel;
-            }
-            m_Wrapper.m_GameMenuActionsCallbackInterface = instance;
-            if (instance != null)
-            {
-                @Pause.started += instance.OnPause;
-                @Pause.performed += instance.OnPause;
-                @Pause.canceled += instance.OnPause;
-                @AD.started += instance.OnAD;
-                @AD.performed += instance.OnAD;
-                @AD.canceled += instance.OnAD;
-                @Cancel.started += instance.OnCancel;
-                @Cancel.performed += instance.OnCancel;
-                @Cancel.canceled += instance.OnCancel;
-            }
-        }
-    }
-    public GameMenuActions @GameMenu => new GameMenuActions(this);
-
     // Pause
     private readonly InputActionMap m_Pause;
     private IPauseActions m_PauseActionsCallbackInterface;
     private readonly InputAction m_Pause_Pause;
     private readonly InputAction m_Pause_Cancel;
+    private readonly InputAction m_Pause_AD;
+    private readonly InputAction m_Pause_Menu;
     public struct PauseActions
     {
         private @Metroid m_Wrapper;
         public PauseActions(@Metroid wrapper) { m_Wrapper = wrapper; }
         public InputAction @Pause => m_Wrapper.m_Pause_Pause;
         public InputAction @Cancel => m_Wrapper.m_Pause_Cancel;
+        public InputAction @AD => m_Wrapper.m_Pause_AD;
+        public InputAction @Menu => m_Wrapper.m_Pause_Menu;
         public InputActionMap Get() { return m_Wrapper.m_Pause; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -1923,6 +1836,12 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
                 @Cancel.started -= m_Wrapper.m_PauseActionsCallbackInterface.OnCancel;
                 @Cancel.performed -= m_Wrapper.m_PauseActionsCallbackInterface.OnCancel;
                 @Cancel.canceled -= m_Wrapper.m_PauseActionsCallbackInterface.OnCancel;
+                @AD.started -= m_Wrapper.m_PauseActionsCallbackInterface.OnAD;
+                @AD.performed -= m_Wrapper.m_PauseActionsCallbackInterface.OnAD;
+                @AD.canceled -= m_Wrapper.m_PauseActionsCallbackInterface.OnAD;
+                @Menu.started -= m_Wrapper.m_PauseActionsCallbackInterface.OnMenu;
+                @Menu.performed -= m_Wrapper.m_PauseActionsCallbackInterface.OnMenu;
+                @Menu.canceled -= m_Wrapper.m_PauseActionsCallbackInterface.OnMenu;
             }
             m_Wrapper.m_PauseActionsCallbackInterface = instance;
             if (instance != null)
@@ -1933,6 +1852,12 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
                 @Cancel.started += instance.OnCancel;
                 @Cancel.performed += instance.OnCancel;
                 @Cancel.canceled += instance.OnCancel;
+                @AD.started += instance.OnAD;
+                @AD.performed += instance.OnAD;
+                @AD.canceled += instance.OnAD;
+                @Menu.started += instance.OnMenu;
+                @Menu.performed += instance.OnMenu;
+                @Menu.canceled += instance.OnMenu;
             }
         }
     }
@@ -2072,16 +1997,12 @@ public partial class @Metroid : IInputActionCollection2, IDisposable
     {
         void OnCancel(InputAction.CallbackContext context);
     }
-    public interface IGameMenuActions
-    {
-        void OnPause(InputAction.CallbackContext context);
-        void OnAD(InputAction.CallbackContext context);
-        void OnCancel(InputAction.CallbackContext context);
-    }
     public interface IPauseActions
     {
         void OnPause(InputAction.CallbackContext context);
         void OnCancel(InputAction.CallbackContext context);
+        void OnAD(InputAction.CallbackContext context);
+        void OnMenu(InputAction.CallbackContext context);
     }
     public interface IMapActions
     {

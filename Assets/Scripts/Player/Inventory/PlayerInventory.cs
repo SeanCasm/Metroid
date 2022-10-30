@@ -4,6 +4,7 @@ using MetroidDX.Player.Health;
 using MetroidDX.Data;
 using MetroidDX.Player.Gun;
 using MetroidDX.Player.Habilities;
+using MetroidDX.Events;
 
 namespace MetroidDX.Player.Inventory
 {
@@ -20,9 +21,7 @@ namespace MetroidDX.Player.Inventory
         [SerializeField] TouchpadHandler touchpadHandler;
         [SerializeField] PlayerRunning playerRunning;
         [SerializeField] PlayerController playerController;
-        public static System.Action GravitySetted;
         public ButtonUtilities bUtilities { get => buttonEssentials; set => buttonEssentials = value; }
-        public static System.Action GravityUnsetted;
         private GameData data;
         private JumpController jumpController;
         public Dictionary<int, bool> playerItems { get; set; } = new Dictionary<int, bool>();
@@ -48,6 +47,7 @@ namespace MetroidDX.Player.Inventory
                 case 1: DisablePlasma(); break;
                 case 2: DisablePlasma(); break;
                 case 3: SetSuit(); break;
+                case 4: SetStickyBall(selected); break;
                 case 5: SetScrewAttack(); break;
                 case 6: gun.SetBombToPool(beams.bomb); break;
                 case 7: ChangeJumpForce(); break;
@@ -66,10 +66,14 @@ namespace MetroidDX.Player.Inventory
             playerItems[itemID] = item;
             switch (itemID)
             {
+                case 4: SetStickyBall(item); break;
                 case 5: SetScrewAttack(); break;
                 case 9: SetSpaceJump(); break;
-                case 4: SwapMorphItem(item); break;
             }
+        }
+        private void SetStickyBall(bool enabled)
+        {
+            playerController.canStick = enabled;
         }
         /// <summary>
         /// Disable plasma beam from ice or spazer beam selection UI.
@@ -98,10 +102,6 @@ namespace MetroidDX.Player.Inventory
                 buttonEssentials.SetButton(2, false);
             }
         }
-        public void SwapMorphItem(bool active)
-        {
-            playerController.canMorph = active;
-        }
         /// <summary>
         /// Checks if a item is selected.
         /// 0=charge beam, 1=ice beam, 2=spazer beam, 3=gravity suit, 4=morphball,
@@ -122,27 +122,21 @@ namespace MetroidDX.Player.Inventory
             this.data = data;
             reserveIdentifiers = new List<int>(data.reserve);
             foreach ((int id, bool selected) element in data.items)
-            {
-
-                if (element.id != 4) AddToItems(element.id, element.selected);
-                else
-                {
-                    buttonEssentials.SetButton(element.id, element.selected);
-                }
-            }
+                AddToItems(element.id, element.selected);
         }
         public void SetSuit()
         {
             if (ItemIsSelected(3))
             {
                 skin.SetGravitySuit();
-                GravitySetted?.Invoke();
+                playerController.RecoverSpeed();
+                PlayerEvents.current.Gravity(true);
                 touchpadHandler?.SwapSpriteSuits("gravity");
             }
             else
             {
                 skin.SetPowerSuit();
-                GravityUnsetted?.Invoke();
+                PlayerEvents.current.Gravity(false);
                 touchpadHandler?.SwapSpriteSuits("power");
             }
         }

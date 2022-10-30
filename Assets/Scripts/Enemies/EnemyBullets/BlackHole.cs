@@ -12,7 +12,7 @@ namespace MetroidDX.Enemy
         private bool collided;
         protected new void OnEnable()
         {
-            playerPosition = References.current.playerController.TransformCenter();
+            playerPosition = References.current.playerController.transformCenter;
             Invoke("Anim", 5f);
         }
         void Awake()
@@ -41,14 +41,9 @@ namespace MetroidDX.Enemy
             {
                 PlayerKnockBack playerKnockBack = collision.GetComponent<PlayerKnockBack>();
                 playerKnockBack.HitPlayer(damage, transform.position.x);
-                pContr = collision.GetComponentInParent<PlayerController>();
-                pContr.slow = .5f;
+                
                 Anim();
             }
-        }
-        private void OnTriggerExit2D(Collider2D other)
-        {
-            if (other.CompareTag("Player")) pContr.slow = 1f;
         }
         public void Destroy()
         {
