@@ -85,6 +85,7 @@ namespace MetroidDX.Player
             set
             {
                 jumpType = value;
+                StopCoroutine(nameof(StartJump));
                 switch (jumpType)
                 {
                     case JumpType.Spin:
@@ -106,16 +107,14 @@ namespace MetroidDX.Player
                         break;
                     case JumpType.None:
                         jumpTimeCounter = jumpTime;
-                        StopCoroutine(nameof(StartJump));
                         onScrew?.Invoke(false);
                         break;
                     case JumpType.WallJump:
-                        JumpState();
                         anim.SetTrigger("WallJump");
                         Invoke("StopWallJump", timeInWall);
-                        jumpTimeCounter = jumpTime;
                         rb.velocity = new Vector2(rb.velocity.x, 0);
                         onAirShoot = false;
+                        JumpState();
                         break;
                     case JumpType.Aim:
                         if (!onAirShoot)
@@ -139,11 +138,9 @@ namespace MetroidDX.Player
         }
         private void JumpState()
         {
-            if (isJumping)
-                return;
-
             groundChecker.OnAir();
             isJumping = true;
+
             StartCoroutine(nameof(StartJump));
         }
         public void ChangeJumpForce()
@@ -303,6 +300,7 @@ namespace MetroidDX.Player
         }
         IEnumerator StartJump()
         {
+            jumpTimeCounter = jumpTime;
             while (jumpTimeCounter > 0)
             {
                 jumpTimeCounter -= Time.deltaTime;

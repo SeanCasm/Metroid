@@ -156,6 +156,7 @@ namespace MetroidDX.Player
             {
                 if (onSpin) transform.position = new Vector3(transform.position.x, transform.position.y + spriteCenter, 0);
                 edgeCollider.enabled = false; playerController.rb.gravityScale = 1 * slow; firstAir = true;
+                rigid.velocity = Vector2.zero;
                 OnAir();
             }
         }
