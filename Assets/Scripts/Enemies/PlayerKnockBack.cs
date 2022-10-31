@@ -57,6 +57,7 @@ namespace MetroidDX.Player
                 player.OnLeft(true);
                 dir = 1;
             }
+            PlayerEvents.current.ResetController();
             player.SetDamageState(new Vector2(dir * knockBackPowHor, knockBackPowUp));
         }
         #endregion

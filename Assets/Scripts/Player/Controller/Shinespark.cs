@@ -61,6 +61,14 @@ namespace MetroidDX.Player.Habilities
             powerGhost.InstantiateAsync(transform.position, Quaternion.identity, transform).Completed += OnCompleted;
             powerGhost.InstantiateAsync(transform.position, Quaternion.identity, transform).Completed += OnCompleted;
         }
+        private void OnEnable()
+        {
+            PlayerEvents.current.onResetController += AbortHyperJump;
+        }
+        private void OnDisable()
+        {
+            PlayerEvents.current.onResetController -= AbortHyperJump;
+        }
         private void OnTriggerEnter2D(Collider2D col)
         {
             if (col.CompareTag("Enemy"))
@@ -76,28 +84,6 @@ namespace MetroidDX.Player.Habilities
                 health.AddDamage(20);
             }
         }
-        /// <summary>
-        /// Disable shinespark when time to do it is over.
-        /// </summary>
-        public void AbortHyperJump()
-        {
-            if (SparkState == SparkSate.Charged || SparkState == SparkSate.Prepared)
-            {
-                StopCoroutine("StartFixedUpdate");
-                SparkState = SparkSate.None;
-            }
-            speedBooster.MaterialFade(false);
-        }
-        public void StartShineSpark()
-        {
-            CancelInvoke(nameof(AbortHyperJump));
-            hurtBox.enabled = true;
-            playerController.enabled = false;
-            rb.gravityScale = 0;
-            PlayerControllerInput.instance.Disable();
-            speedBooster.StartTail();
-            StartCoroutine("StartFixedUpdate");
-        }
         private void DisableShinespark()
         {
             hurtBox.enabled = false;
@@ -111,6 +97,18 @@ namespace MetroidDX.Player.Habilities
             playerController.ResetState();
             playerController.RestoreValuesAfterHit();
         }
+        private void OnCollision()
+        {
+            collision = true;
+            Vector2 perp = Vector2.Perpendicular(hyperJumpDir);
+            hyperJumpDir = Vector2.zero;
+            rb.velocity = Vector2.zero;
+            pgClone1.SetActive(true);
+            pgClone2.SetActive(true);
+            pgClone1.GetComponent<SpriteRenderer>().sprite = spriteRenderer.sprite;
+            pgClone2.GetComponent<SpriteRenderer>().sprite = spriteRenderer.sprite;
+            StartCoroutine(MovePowerGhost(perp));
+        }
         private void DisableGhost()
         {
             pgClone1.SetActive(false);
@@ -123,34 +121,66 @@ namespace MetroidDX.Player.Habilities
             if (pgClone1 == null) pgClone1 = obj.Result;
             else pgClone2 = obj.Result;
         }
-        public void SetJumpToDirection(Vector2 dir)
+        private void StartShineSpark()
         {
-            hyperJumpDir = dir;
-            SparkState = SparkSate.Spark;
+            CancelInvoke(nameof(AbortHyperJump));
+            hurtBox.enabled = true;
+            playerController.enabled = false;
+            rb.gravityScale = 0;
+            PlayerControllerInput.instance.Disable();
+            speedBooster.StartTail();
+            StartCoroutine("StartFixedUpdate");
         }
-        public void SetJumpAngleUp(bool leftLook)
+        public void TryUpShineSpark(Animator animator)
+        {
+            if (SparkState == SparkSate.Prepared)
+            {
+                SetJumpUp();
+                animator.SetTrigger("HyperJump up");
+            }
+        }
+
+        public void TryAngleShineSpark(bool leftLook, Animator animator)
+        {
+            if (SparkState == SparkSate.Prepared)
+            {
+                SetJumpAngleUp(leftLook);
+                animator.SetTrigger("HyperJump LR");
+            }
+        }
+        /// <summary>
+        /// Disable shinespark when time to do it is over.
+        /// </summary>
+        private void AbortHyperJump()
+        {
+            if (SparkState == SparkSate.Charged || SparkState == SparkSate.Prepared)
+            {
+                StopCoroutine("StartFixedUpdate");
+                SparkState = SparkSate.None;
+            }
+            speedBooster.MaterialFade(false);
+        }
+        public void TrySetDirection(float xInput, Animator animator)
+        {
+            if (SparkState == SparkSate.Prepared)
+            {
+                hyperJumpDir = new Vector2(xInput, 0);
+                SparkState = SparkSate.Spark;
+                animator.SetTrigger("HyperJump LR");
+            }
+        }
+        
+        private void SetJumpAngleUp(bool leftLook)
         {
             if (leftLook) hyperJumpDir = Vector2.left + Vector2.up;
             else hyperJumpDir = Vector2.one;
 
             SparkState = SparkSate.Spark;
         }
-        public void SetJumpUp()
+        private void SetJumpUp()
         {
             hyperJumpDir = Vector2.up;
             SparkState = SparkSate.Spark;
-        }
-        private void OnCollision()
-        {
-            collision = true;
-            Vector2 perp = Vector2.Perpendicular(hyperJumpDir);
-            hyperJumpDir = Vector2.zero;
-            rb.velocity = Vector2.zero;
-            pgClone1.SetActive(true);
-            pgClone2.SetActive(true);
-            pgClone1.GetComponent<SpriteRenderer>().sprite = spriteRenderer.sprite;
-            pgClone2.GetComponent<SpriteRenderer>().sprite = spriteRenderer.sprite;
-            StartCoroutine(MovePowerGhost(perp));
         }
         IEnumerator MovePowerGhost(Vector2 perp)
         {

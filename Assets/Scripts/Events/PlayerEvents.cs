@@ -5,8 +5,8 @@ namespace MetroidDX.Events
     public class PlayerEvents : MonoBehaviour
     {
         public static PlayerEvents current;
-        public event Action onPlayerDeathStart;
-        public event Action<bool> onSlow,onGravity;
+        public event Action onPlayerDeathStart, onResetController;
+        public event Action<bool> onSlow, onGravity;
         private void Start()
         {
             current = this;
@@ -26,6 +26,10 @@ namespace MetroidDX.Events
             if (onGravity != null)
                 onGravity(applySlow);
         }
-
+        public void ResetController()
+        {
+            if (onResetController != null)
+                onResetController();
+        }
     }
 }

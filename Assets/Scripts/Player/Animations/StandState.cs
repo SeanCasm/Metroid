@@ -3,8 +3,9 @@ using System.Collections.Generic;
 using MetroidDX.Player;
 using UnityEngine;
 
-public class StandUp : StateMachineBehaviour
+public class StandState : StateMachineBehaviour
 {
+    [SerializeField] GroundState newGroundState;
     PlayerController playerController;
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
@@ -13,6 +14,6 @@ public class StandUp : StateMachineBehaviour
     }
     override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        playerController.groundState = GroundState.Stand;
+        playerController.groundState = newGroundState;
     }
 }

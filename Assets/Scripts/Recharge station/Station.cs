@@ -1,6 +1,7 @@
 using MetroidDX.GameInput;
 using MetroidDX.Player;
 using UnityEngine;
+using MetroidDX.Events;
 namespace MetroidDX.Game.Scenario
 {
     public class Station : MonoBehaviour
@@ -23,7 +24,7 @@ namespace MetroidDX.Game.Scenario
             if (playerOnRight && pCont.leftLook) armRight.SetActive(true);
             else if (playerOnLeft && !pCont.leftLook) armLeft.SetActive(true);
 
-            pCont.OnStation();
+            PlayerEvents.current.ResetController();
             DisableInputs();
         }
         private void DisableInputs()

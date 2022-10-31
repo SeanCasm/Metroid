@@ -25,6 +25,14 @@ namespace MetroidDX.Player.Habilities
             currentSpeed = speed;
             maxSpeed = speed;
         }
+        private void OnEnable()
+        {
+            PlayerEvents.current.onResetController += StopRun;
+        }
+        private void OnDisable()
+        {
+            PlayerEvents.current.onResetController -= StopRun;
+        }
         public void StopRun()
         {
             currentSpeed = speed;

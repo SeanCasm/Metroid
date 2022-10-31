@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Events;
 using UnityEngine;
 
 namespace MetroidDX.Player
@@ -28,16 +29,27 @@ namespace MetroidDX.Player
         public bool onSlope { get; set; }
         public bool wallInFront { get; private set; }
         public bool checkFloor { get; set; } = true;
-        public bool GroundOverHead()
+        public bool groundOverHead
         {
-            Debug.DrawRay(capsule.bounds.max, Vector2.up * overHeadCheck, Color.blue);
-            return Physics2D.Raycast(capsule.bounds.max, Vector2.up, overHeadCheck, groundLayer);
+            get
+            {
+                Debug.DrawRay(capsule.bounds.max, Vector2.up * overHeadCheck, Color.blue);
+                return Physics2D.Raycast(capsule.bounds.max, Vector2.up, overHeadCheck, groundLayer);
+            }
         }
 
         private void Start()
         {
             rigid = GetComponent<Rigidbody2D>();
             curGroundDis = groundDistance;
+        }
+        private void OnEnable()
+        {
+            PlayerEvents.current.onResetController += OnAir;
+        }
+        private void OnDisable()
+        {
+            PlayerEvents.current.onResetController -= OnAir;
         }
         internal void OnGroundSpeed(float xInput, float xVelocity)
         {
@@ -50,6 +62,10 @@ namespace MetroidDX.Player
                     rigid.SetVelocity(new Vector2(rigid.velocity.x, 0f));
                 }
             }
+        }
+        private void OnShinesparkNone()
+        {
+            checkFloor = true;
         }
         internal void SetFloorChecking(float xInput, float slow)
         {
@@ -78,17 +94,12 @@ namespace MetroidDX.Player
             );
 
             Debug.DrawRay(new Vector2(capsule.bounds.center.x + (capsule.size.x / 2) * xInput, capsule.bounds.center.y), new Vector2(xInput, 0) * wallDistance, Color.blue);
-
             wallInFront = wallHit && Mathf.Round(Vector2.Angle(wallHit.normal, Vector2.up)) == 90;
         }
         public void OnAir()
         {
             checkFloor = isGrounded = isLanding = wallInFront = onSlope = false;
             CancelAndInvoke(nameof(CheckFloor), .3f);
-        }
-        internal void ResetState()
-        {
-            OnAir();
         }
         internal void CheckSlopesAndEdges(float xInput)
         {
@@ -154,7 +165,7 @@ namespace MetroidDX.Player
         {
             if (!firstAir)
             {
-                if (onSpin) transform.position = new Vector3(transform.position.x, transform.position.y + spriteCenter, 0);
+                if (onSpin) rigid.position = new Vector3(transform.position.x, transform.position.y + spriteCenter, 0);
                 edgeCollider.enabled = false; playerController.rb.gravityScale = 1 * slow; firstAir = true;
                 rigid.velocity = Vector2.zero;
                 OnAir();

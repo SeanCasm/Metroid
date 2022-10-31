@@ -30,7 +30,6 @@ namespace MetroidDX.Events
             spriteRenderer.enabled = true;
             transform.SetParent(null);
             PlayerController playerController = References.current.playerController;
-            playerController.ResetState();
             playerController.OnEvent(transform.position, timeAnimation);
             HandCannonInput.instance.Disable();
             PauseInput.instance.Disable();
