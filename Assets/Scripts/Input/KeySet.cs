@@ -4,14 +4,17 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
 using MetroidDX.GameInput;
+using static UnityEngine.InputSystem.InputActionRebindingExtensions;
+using UnityEngine.InputSystem.Utilities;
 
 namespace MetroidDX.Game.UI
 {
     public class KeySet : MonoBehaviour
     {
         [SerializeField] bool keyboardKey = true;
-        [SerializeField] int compositeIndex = -1;
         [SerializeField] InputActionReference actionReference;
+        [SerializeField] int compositeIndex, compositeIndexUI = -1;
+        [SerializeField] InputActionReference[] duplicates;
         private string actionTextAux;
         private const string text = "Waiting input...";
         private InputActionRebindingExtensions.RebindingOperation rebindingOperation;
@@ -36,7 +39,7 @@ namespace MetroidDX.Game.UI
             keyText.text = BindToText();
         }
 
-        public void StartRebindind()
+        public void StartRebinding()
         {
             if (!binding)
             {
@@ -58,22 +61,30 @@ namespace MetroidDX.Game.UI
             actionReference.action.Disable();
             if (keyboardKey)
             {
-                rebindingOperation = actionReference.action.PerformInteractiveRebinding()
+                rebindingOperation = actionReference.action.PerformInteractiveRebinding(compositeIndex)
                 .WithControlsExcluding("Mouse")
                 .WithControlsExcluding("Gamepad").
+                OnMatchWaitForAnother(.1f).
                 OnCancel(op => RebindCancel()).
-                OnComplete(operation => RebindComplete()).
+                OnComplete(operation => RebindComplete(operation)).
                 Start();
             }
             else
             {
-                rebindingOperation = actionReference.action.PerformInteractiveRebinding()
-                .WithControlsExcluding("Mouse").
+                rebindingOperation = actionReference.action.PerformInteractiveRebinding(compositeIndex).
+                WithControlsExcluding("Mouse").
                 WithControlsExcluding("Keyboard").
+                OnMatchWaitForAnother(.1f).
                 OnCancel(op => RebindCancel()).
-                OnComplete(operation => RebindComplete()).
+                OnComplete(operation => RebindComplete(operation)).
                 Start();
             }
+        }
+        private void OnMatch(RebindingOperation op)
+        {
+            op.Cancel();
+            print(op);
+            StartRebinding();
         }
         private void RebindCancel()
         {
@@ -83,13 +94,32 @@ namespace MetroidDX.Game.UI
             rebindingOperation.Dispose();
             actionText.text = actionTextAux;
         }
-        private void RebindComplete()
+
+        private void RebindComplete(RebindingOperation op)
         {
             binding = false;
             actionReference.action.Enable();
             keyText.text = BindToText();
+            string path = rebindingOperation.selectedControl.path;
+            if (duplicates.Length > 0 && duplicates != null)
+                foreach (InputActionReference i in duplicates)
+                {
+                    if (i.action.enabled)
+                        i.action.Disable();
+
+                    if (compositeIndexUI == -1)
+                        i.action.ApplyBindingOverride(compositeIndex, path);
+                    else
+                        i.action.ApplyBindingOverride(compositeIndexUI, path);
+
+
+                    if (!i.action.enabled)
+                        i.action.Enable();
+                }
+
             rebindingOperation.Dispose();
             actionText.text = actionTextAux;
+
             string rebinds = actionReference.action.SaveBindingOverridesAsJson();
             BaseGameInput.current.SaveBindings(rebinds);
         }

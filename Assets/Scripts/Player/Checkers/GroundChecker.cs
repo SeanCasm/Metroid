@@ -151,7 +151,6 @@ namespace MetroidDX.Player
             if (onSlope && xInput == 0)
             {
                 rigid.gravityScale = 0;
-                // transform.position = new Vector3(transform.position.x, raycastHit2D.point.y, 0);
             }
             else if (!onSlope || xInput != 0)
             {
@@ -161,13 +160,13 @@ namespace MetroidDX.Player
             firstAir = false;
             isLanding = true;
         }
-        internal void FirstAir(bool onSpin, float slow, float spriteCenter)
+        internal void FirstAir(bool onSpin, float spriteCenter)
         {
             if (!firstAir)
             {
-                if (onSpin) rigid.position = new Vector3(transform.position.x, transform.position.y + spriteCenter, 0);
-                edgeCollider.enabled = false; playerController.rb.gravityScale = 1 * slow; firstAir = true;
-                rigid.velocity = Vector2.zero;
+                rigid.gravityScale = 1;
+                edgeCollider.enabled = false;
+                firstAir = true;
                 OnAir();
             }
         }

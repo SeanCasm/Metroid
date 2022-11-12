@@ -16,7 +16,6 @@ namespace MetroidDX.Game.Interactable
         [SerializeField] AssetReference nextzone;
         [SerializeField] AudioMixerGroup sounds;
         [SerializeField] Transform exit;
-        private CameraTransition cameraTransition;
         private GameObject currentZone;
         private PlayerController playerController;
         private float vol;
@@ -24,8 +23,6 @@ namespace MetroidDX.Game.Interactable
         void Start()
         {
             currentZone = transform.root.gameObject;
-            if (transform.parent.localScale.x > 0) cameraTransition = CameraTransition.Left;
-            else cameraTransition = CameraTransition.Right;
         }
 
         private void OnTriggerEnter2D(Collider2D other)
@@ -36,15 +33,10 @@ namespace MetroidDX.Game.Interactable
                 sounds.audioMixer.SetFloat("SE volume", -80);
                 playerController = other.GetComponentInParent<PlayerController>();
                 playerController.enabled = false;
-                FadeAnimationWorld.instance.StartFadeIn();
-                WarpAnimationCamera.current.MoveTo(cameraTransition);
+                FadeAnimationCanvas.instance.StartFadeIn();
                 StartCoroutine("Resume");
                 PauseInput.instance.Disable();
             }
-        }
-        private void OnDisable()
-        {
-            nextzone.InstantiateAsync().Completed -= SetCurrentScenario;
         }
         private void SetCurrentScenario(AsyncOperationHandle<GameObject> g)
         {
@@ -54,7 +46,7 @@ namespace MetroidDX.Game.Interactable
         IEnumerator Resume()
         {
             yield return new WaitForSecondsRealtime(.5f);
-
+            FadeAnimationCanvas.instance.StartFadeOut();
             playerController.SetTransformCenter(new Vector3(exit.position.x, playerController.transform.position.y, 0));
             transform.SetParent(null);
             currentZone.SetActive(false);

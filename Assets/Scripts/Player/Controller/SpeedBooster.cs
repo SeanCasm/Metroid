@@ -1,45 +1,18 @@
 using System.Collections;
 using System.Collections.Generic;
-using MetroidDX.Events;
 using UnityEngine;
 namespace MetroidDX.Player.Habilities
 {
-    public class SpeedBooster : MonoBehaviour
+    public class SpeedBooster : SpeedBoost
     {
-        [SerializeField] GameObject ghost;
-        [SerializeField] float fadeSpeed;
-        [SerializeField] float invokeRate;
-        [SerializeField] Material speedBooster,defaultMaterial;
-        public bool isInvoking { get; private set; }
-        SpriteRenderer spriteRenderer;
-        private void Start()
-        {
-            spriteRenderer = GetComponent<SpriteRenderer>();
-        }
-        private void SetSpeedOnce(bool value)
-        {
-            spriteRenderer.material.SetFloat("_Fade", 1f);
-            if (value) { spriteRenderer.material = speedBooster; }
-            else { spriteRenderer.material = defaultMaterial; }
-        }
-        public void MaterialFade(bool value)
-        {
-            if (value) { spriteRenderer.material = speedBooster; StartCoroutine("SpeedBoosterFade"); }
-            else { spriteRenderer.material = defaultMaterial; StopCoroutine("SpeedBoosterFade"); }
-        }
-        public void StartTail()
-        {
-            if (!isInvoking)
-            {
-                SetSpeedOnce(true);
-                StartCoroutine("Ghost");
-                isInvoking = true;
-            }
-        }
+        [SerializeField] Shinespark shinespark;
         public void Cancel()
         {
-            CancelGhost();
-            MaterialFade(false);
+            if (shinespark.SparkState == SparkSate.None)
+            {
+                CancelGhost();
+                MaterialFade(false);
+            }
         }
         public void CancelGhost()
         {
@@ -50,28 +23,7 @@ namespace MetroidDX.Player.Habilities
                 StopCoroutine("Ghost");
             }
         }
-        IEnumerator SpeedBoosterFade()
-        {
-            while (spriteRenderer.material != defaultMaterial)
-            {
-                spriteRenderer.material.SetFloat("_Fade", .2f);
-                yield return new WaitForSeconds(fadeSpeed);
-                spriteRenderer.material.SetFloat("_Fade", 1f);
-                yield return new WaitForSeconds(fadeSpeed);
-            }
-        }
-        IEnumerator Ghost()
-        {
-            while (true)
-            {
-                GameObject gg = Instantiate(ghost, transform.position, Quaternion.identity, null);
-                gg.transform.eulerAngles = transform.parent.eulerAngles;
-                Ghost g = gg.GetComponent<Ghost>();
-                yield return new WaitForEndOfFrame();
-                g.SetSprite(spriteRenderer.sprite, spriteRenderer.flipX);
-                yield return new WaitForSeconds(invokeRate);
-            }
-        }
+
     }
 }
 

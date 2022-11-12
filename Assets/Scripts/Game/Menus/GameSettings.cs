@@ -4,6 +4,8 @@ using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
 using UnityEngine.Rendering;
+using MetroidDX.GameInput;
+
 public class GameSettings : MonoBehaviour
 {
     [SerializeField] AudioMixer audioMixer, musicMixer;
@@ -19,6 +21,18 @@ public class GameSettings : MonoBehaviour
     private void Start()
     {
         LoadSettings();
+        if (PlayerPrefs.HasKey("fullscreen"))
+        {
+            bool fullScreen = PlayerPrefs.GetString("fullscreen") == "true";
+            SetFullScreen(fullScreen);
+            Screen.SetResolution(800, 600, fullScreen);
+        }
+        else
+        {
+            Screen.SetResolution(800, 600, false);
+            SetFullScreen(false);
+        }
+
         soundSource.ignoreListenerPause = true;
         musicSource.ignoreListenerPause = true;
         GetComponent<AudioSource>().ignoreListenerPause = true;
@@ -40,8 +54,11 @@ public class GameSettings : MonoBehaviour
         }
         else musicMixer.SetFloat(musicVolume, Mathf.Log10(initialVolumeLevel) * 20);
     }
+    public void RestoreBindings()
+    {
+        BaseGameInput.current.ResetBindings();
+    }
     #region Sounds volume
-
     public void SetEffectsVolume(float volume)
     {
         float newVol = Mathf.Log10(volume) * 20;

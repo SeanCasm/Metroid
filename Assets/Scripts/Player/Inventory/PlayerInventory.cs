@@ -18,7 +18,6 @@ namespace MetroidDX.Player.Inventory
         [SerializeField] HandCannon gun;
         [SerializeField] SkinSwapper skin;
         [SerializeField] PlayerHealth playerHealth;
-        [SerializeField] TouchpadHandler touchpadHandler;
         [SerializeField] PlayerRunning playerRunning;
         [SerializeField] PlayerController playerController;
         public ButtonUtilities bUtilities { get => buttonEssentials; set => buttonEssentials = value; }
@@ -57,19 +56,6 @@ namespace MetroidDX.Player.Inventory
             }
             buttonEssentials.SetButton(id, selected);
             gun.DisableAndSetBeam(id);
-        }
-        //Called from a onClick event
-        public void SetSelectedItems(int itemID)
-        {
-            bool item = playerItems[itemID];
-            buttonEssentials.SetButton(itemID, item = !item);
-            playerItems[itemID] = item;
-            switch (itemID)
-            {
-                case 4: SetStickyBall(item); break;
-                case 5: SetScrewAttack(); break;
-                case 9: SetSpaceJump(); break;
-            }
         }
         private void SetStickyBall(bool enabled)
         {
@@ -131,13 +117,11 @@ namespace MetroidDX.Player.Inventory
                 skin.SetGravitySuit();
                 playerController.RecoverSpeed();
                 PlayerEvents.current.Gravity(true);
-                touchpadHandler?.SwapSpriteSuits("gravity");
             }
             else
             {
                 skin.SetPowerSuit();
                 PlayerEvents.current.Gravity(false);
-                touchpadHandler?.SwapSpriteSuits("power");
             }
         }
 

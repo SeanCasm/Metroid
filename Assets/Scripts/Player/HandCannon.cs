@@ -85,10 +85,10 @@ namespace MetroidDX.Player.Gun
             }
         }
         public int AmmoRemaining(int id) => limitedAmmo[id].remaining;
-        public void UpdateMissiles(int amount) => limitedAmmo[0].ActualAmmoCount(amount);
-        public void UpdateSupers(int amount) => limitedAmmo[1].ActualAmmoCount(amount);
-        public void UpdateSuperBombs(int amount) => limitedAmmo[2].ActualAmmoCount(amount);
-        public void UpdateStickyBombs(int amount) => limitedAmmo[3].ActualAmmoCount(amount);
+        public void UpdateMissiles(int amount) => limitedAmmo[0].Add(amount);
+        public void UpdateSupers(int amount) => limitedAmmo[1].Add(amount);
+        public void UpdateSuperBombs(int amount) => limitedAmmo[2].Add(amount);
+        public void UpdateStickyBombs(int amount) => limitedAmmo[3].Add(amount);
         public void SetBombToPool(GameObject bomb) => pool.SetBombToPool(bomb);
         public void AddCapacityTo(int id, int amount) => limitedAmmo[id].AddCapacity(amount);
         public void AddNewLimitedAmmo(int id, int ammo)
@@ -133,7 +133,7 @@ namespace MetroidDX.Player.Gun
             {
                 LimitedAmmo ammoPos = limitedAmmo[countableID];
                 pool.ActiveNextPoolObject();
-                ammoPos.ActualAmmoCount(-1);
+                ammoPos.Take(1);
                 if (ammoPos.actualAmmo <= 0) SetBeam();
             }
         }
@@ -146,7 +146,7 @@ namespace MetroidDX.Player.Gun
                 if (ammo.hasAmmo && ammo.selected)
                 {
                     GameObject mb = Instantiate(ammo.ammoPrefab, firePoint.position, Quaternion.identity) as GameObject;
-                    ammo.ActualAmmoCount(-1);
+                    ammo.Take(1);
                 }
             }
             if ((ammo == null || !ammo.selected) && inventory.ItemIsSelected(6))
@@ -283,12 +283,14 @@ namespace MetroidDX.Player.Gun
                     SetChargedShoot();
                     Fire();
                     SetNormalShoot();
+                    Invoke(nameof(CancelFire), timeRunAiming);
                 }
                 FireCanceled();
             }
             void FireCanceled()
             {
-                CancelFire();
+                if (!pCont.isMoving)
+                    CancelFire();
                 CancelInvoke(nameof(Charged));
                 Charge(false);
             }

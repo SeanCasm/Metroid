@@ -60,7 +60,6 @@ namespace MetroidDX.Game.UI.Animations
                 {
                     // set color with i as alpha
                     blackScreen.color = new Color(0, 0, 0, i);
-                    print(i);
                     yield return null;
                 }
             }

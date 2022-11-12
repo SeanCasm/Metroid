@@ -5299,8 +5299,10 @@ MonoBehaviour:
   ghost: {fileID: 4464123086143944863, guid: 14008fda0b146c047b0ada5d900e02e0, type: 3}
   fadeSpeed: 0.025
   invokeRate: 0.1
-  speedBooster: {fileID: 2100000, guid: 269d2b355068ef34b97eaa45e26976ee, type: 2}
+  yOffset: 0
+  boostMaterial: {fileID: 2100000, guid: 269d2b355068ef34b97eaa45e26976ee, type: 2}
   defaultMaterial: {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  shinespark: {fileID: 1752309219}
 --- !u!82 &4616773723644404712
 AudioSource:
   m_ObjectHideFlags: 0
@@ -10806,7 +10808,7 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDrag: 1
+  m_LinearDrag: 0
   m_AngularDrag: 0
   m_GravityScale: 5
   m_Material: {fileID: 6200000, guid: 3e1dfec5313c9a446884704017d6c992, type: 2}
@@ -10847,7 +10849,6 @@ MonoBehaviour:
   gun: {fileID: 1086071670}
   skin: {fileID: 5876600726841306740}
   playerHealth: {fileID: 210899530}
-  touchpadHandler: {fileID: 0}
   playerRunning: {fileID: 1086071682}
   playerController: {fileID: 8898891342960035913}
 --- !u!114 &3881644217251450263
@@ -10978,7 +10979,7 @@ MonoBehaviour:
   checkRadius: 0.08
   timeInWall: 0.12
   jumpTime: 0.55
-  jumpForce: 15
+  jumpForce: 900
   overHeadCheck: 0.01
   wallDistance: 0.08
   wallEdgeOffset: 0.1
@@ -11134,14 +11135,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b8b222868f323e4cb60b3fcea75026a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ghost: {fileID: 4464123086143944863, guid: 14008fda0b146c047b0ada5d900e02e0, type: 3}
+  fadeSpeed: 0.025
+  invokeRate: 0.1
+  yOffset: -0.175
+  boostMaterial: {fileID: 2100000, guid: 269d2b355068ef34b97eaa45e26976ee, type: 2}
+  defaultMaterial: {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
   triggerTime: 3.5
   damage: 24
-  shinesParkVel: 222
+  shinesParkVel: 400
   speedBooster: {fileID: 1603253076}
   capsule: {fileID: 1086071663}
   hurtBox: {fileID: 581072862244883511}
   rb: {fileID: 9101013206072337508}
-  spriteRenderer: {fileID: 4423377101258200405}
   powerGhost:
     m_AssetGUID: 21d40e19763852d4e92282795ef63d6f
     m_SubObjectName: 

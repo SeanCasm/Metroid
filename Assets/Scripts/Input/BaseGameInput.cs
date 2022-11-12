@@ -24,6 +24,10 @@ namespace MetroidDX.GameInput
                 Destroy(this);
             }
         }
+        public void ResetBindings()
+        {
+            inputClass.RemoveAllBindingOverrides();
+        }
         public void SaveBindings(string rebinds)
         {
             PlayerPrefs.SetString("rebinds", rebinds);

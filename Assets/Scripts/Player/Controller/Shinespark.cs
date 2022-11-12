@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
-using UnityEngine.Events;
 using MetroidDX.Player.Health;
 using MetroidDX.GameInput;
 using MetroidDX.Enemy;
@@ -12,18 +11,16 @@ using MetroidDX.Events;
 
 namespace MetroidDX.Player.Habilities
 {
-    public class Shinespark : MonoBehaviour
+    public class Shinespark : SpeedBoost
     {
         [Header("Settings")]
         [SerializeField] float triggerTime = 3.5f;
-        [SerializeField] float damage;
-        [SerializeField] float shinesParkVel;
+        [SerializeField] float damage, shinesParkVel;
         [Header("References")]
         [SerializeField] SpeedBooster speedBooster;
         [SerializeField] CapsuleCollider2D capsule;
         [SerializeField] BoxCollider2D hurtBox;
         [SerializeField] Rigidbody2D rb;
-        [SerializeField] SpriteRenderer spriteRenderer;
         [SerializeField] AssetReference powerGhost;
         [SerializeField] PlayerHealth health;
         private GameObject pgClone1, pgClone2;
@@ -46,8 +43,9 @@ namespace MetroidDX.Player.Habilities
                     case SparkSate.None:
                         break;
                     case SparkSate.Charged:
+                        speedBooster.Cancel();
                         CancelInvoke(nameof(AbortHyperJump));
-                        speedBooster.MaterialFade(true);
+                        MaterialFade(true);
                         Invoke(nameof(AbortHyperJump), triggerTime);
                         break;
                     case SparkSate.Prepared:
@@ -55,11 +53,12 @@ namespace MetroidDX.Player.Habilities
                 }
             }
         }
-        private void Start()
+        private new void Start()
         {
+            spriteRenderer = GetComponentInParent<SpriteRenderer>();
             playerController = GetComponentInParent<PlayerController>();
-            powerGhost.InstantiateAsync(transform.position, Quaternion.identity, transform).Completed += OnCompleted;
-            powerGhost.InstantiateAsync(transform.position, Quaternion.identity, transform).Completed += OnCompleted;
+            powerGhost.InstantiateAsync(transform).Completed += OnCompleted;
+            powerGhost.InstantiateAsync(transform).Completed += OnCompleted;
         }
         private void OnEnable()
         {
@@ -90,7 +89,7 @@ namespace MetroidDX.Player.Habilities
             rb.gravityScale = 1;
             playerController.enabled = true;
             StopCoroutine("StartFixedUpdate");
-            speedBooster.Cancel();
+            Cancel();
             DisableGhost();
             collision = false;
             SparkState = SparkSate.None;
@@ -128,8 +127,22 @@ namespace MetroidDX.Player.Habilities
             playerController.enabled = false;
             rb.gravityScale = 0;
             PlayerControllerInput.instance.Disable();
-            speedBooster.StartTail();
+            StartTail();
             StartCoroutine("StartFixedUpdate");
+        }
+        private void Cancel()
+        {
+            CancelGhost();
+            MaterialFade(false);
+        }
+        public void CancelGhost()
+        {
+            if (isInvoking)
+            {
+                SetSpeedOnce(false);
+                isInvoking = false;
+                StopCoroutine("Ghost");
+            }
         }
         public void TryUpShineSpark(Animator animator)
         {
@@ -158,7 +171,7 @@ namespace MetroidDX.Player.Habilities
                 StopCoroutine("StartFixedUpdate");
                 SparkState = SparkSate.None;
             }
-            speedBooster.MaterialFade(false);
+            MaterialFade(false);
         }
         public void TrySetDirection(float xInput, Animator animator)
         {
@@ -169,7 +182,7 @@ namespace MetroidDX.Player.Habilities
                 animator.SetTrigger("HyperJump LR");
             }
         }
-        
+
         private void SetJumpAngleUp(bool leftLook)
         {
             if (leftLook) hyperJumpDir = Vector2.left + Vector2.up;
@@ -186,8 +199,6 @@ namespace MetroidDX.Player.Habilities
         {
             while (pgClone1.activeSelf)
             {
-                //Debug.DrawRay(transform.position,perp*10,Color.red);
-                //Debug.DrawRay(transform.position,-perp*10,Color.red);
                 pgClone1.transform.Translate(perp * Time.deltaTime * 3, Space.World);
                 pgClone2.transform.Translate(-perp * Time.deltaTime * 3, Space.World);
                 yield return null;

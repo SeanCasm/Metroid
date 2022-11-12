@@ -1,13 +1,11 @@
 trackSelection = true
 fetchPreview = true
-wantsMore = false
+defaultFlags = 0
 keepOpen = false
-itemIconSize = 1
 queryFolder = "Assets"
 onBoardingDoNotAskAgain = true
 showPackageIndexes = false
 showStatusBar = false
-debounceMs = 250
 scopes = {
 	"last_search.B6046BBC" = "packages"
 	"asset.B6046BBC" = "True"
@@ -18,6 +16,9 @@ scopes = {
 	"m_SideBarSplitter.B6046BBC" = "180"
 	"m_DetailsPanelSplitter.B6046BBC" = "700"
 	"currentGroup.B6046BBC" = "all"
+	"last_search.8C24D059" = ""
+	"OpenInspectorPreview.8C24D059" = "0"
+	"currentGroup.8C24D059" = "all"
 }
 providers = {
 	asset = {
@@ -60,7 +61,28 @@ providers = {
 		priority = 100
 		defaultAction = null
 	}
+	adb = {
+		active = false
+		priority = 2500
+		defaultAction = null
+	}
+	performance = {
+		active = false
+		priority = 100
+		defaultAction = null
+	}
+}
+objectSelectors = {
 }
 recentSearches = [
 ]
+searchItemFavorites = [
+]
 savedSearchesSortOrder = 0
+showSavedSearchPanel = false
+expandedQueries = [
+]
+queryBuilder = false
+ignoredProperties = "id;name;classname;imagecontentshash"
+helperWidgetCurrentArea = "all"
+disabledIndexers = ""

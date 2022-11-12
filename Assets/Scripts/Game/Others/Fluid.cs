@@ -23,6 +23,10 @@ namespace MetroidDX.Game.Scenario
         {
             PlayerEvents.current.onGravity -= ApplySlow;
         }
+        private void OnDestroy()
+        {
+            UnslowPlayer();
+        }
         private void ApplySlow(bool usingGravity)
         {
             if (!usingGravity)
@@ -37,6 +41,11 @@ namespace MetroidDX.Game.Scenario
             if (col.CompareTag("Player"))
                 SlowPlayer(col);
         }
+        protected void UnslowPlayer()
+        {
+            if (!pSkin.usingGravity)
+                PlayerEvents.current.Slow(false);
+        }
         protected void SlowPlayer(Collider2D col)
         {
             pSkin = col.GetComponentInParent<SkinSwapper>();
@@ -47,10 +56,7 @@ namespace MetroidDX.Game.Scenario
         protected void OnTriggerExit2D(Collider2D col)
         {
             if (col.CompareTag("Player"))
-            {
-                if (!pSkin.usingGravity)
-                    PlayerEvents.current.Slow(false);
-            }
+                UnslowPlayer();
         }
     }
 }
