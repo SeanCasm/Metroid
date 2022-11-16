@@ -5,7 +5,6 @@ namespace MetroidDX.Enemy.IA
 {
     public class CovidIA : EnemyBase
     {
-        [SerializeField] GameObject projectil;
         [SerializeField] Collider2D detector;
         private float currentSpeed;
         private PlayerDetector pD;
@@ -33,24 +32,12 @@ namespace MetroidDX.Enemy.IA
             if (collision.CompareTag("Suelo") && moving)
             {
                 speed = 0f;
-                Invoke(nameof(Shoot), .7f);
+                Invoke("Hide", 1.9f);
             }
         }
         private void FixedUpdate()
         {
             if (moving) rigid.velocity = new Vector2(0f, -speed * 2f);
-        }
-        private void Shoot()
-        {
-            int degrees = 0;
-            for (int i = 0; i < 5; i++)
-            {
-                var b = Instantiate(projectil, transform.position, Quaternion.identity);
-                var w = b.GetComponent<Weapon>();
-                w.SetDirectionAround(degrees);
-                degrees += 45;
-            }
-            Invoke("Hide", 1.2f);
         }
         private void Hide()
         {

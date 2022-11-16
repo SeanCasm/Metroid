@@ -164,6 +164,7 @@ namespace MetroidDX.Player
         {
             if (!firstAir)
             {
+                rigid.velocity = Vector2.zero;
                 rigid.gravityScale = 1;
                 edgeCollider.enabled = false;
                 firstAir = true;

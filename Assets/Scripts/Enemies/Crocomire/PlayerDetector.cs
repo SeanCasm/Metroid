@@ -7,7 +7,7 @@ namespace MetroidDX.Enemy
 {
     public class PlayerDetector : MonoBehaviour
     {
-        [SerializeField] Collider2D detector;
+        public Collider2D detector;
         public bool detected { get; set; }
         public GameObject player { get; set; }
         public PlayerHealth playerHealth { get; private set; }

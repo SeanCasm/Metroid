@@ -47,6 +47,7 @@ namespace MetroidDX.Game.UI
         private void SetPause()
         {
             Time.timeScale = 0;
+            pauseType = PauseType.Main;
             DataHandler.navigationMenu = NavigationMenu.Pause;
             onPause.Invoke(true);
             AudioListener.pause = true;
@@ -57,6 +58,7 @@ namespace MetroidDX.Game.UI
         {
             Time.timeScale = 1;
             DataHandler.navigationMenu = NavigationMenu.None;
+            pauseType = PauseType.None;
             AudioListener.pause = false;
             PlayerControllerInput.instance.Disable();
             HandCannonInput.instance.Disable();
@@ -74,6 +76,7 @@ namespace MetroidDX.Game.UI
         {
             Time.timeScale = 1;
             DataHandler.navigationMenu = NavigationMenu.None;
+            pauseType = PauseType.None;
             AudioListener.pause = false;
             onPause.Invoke(false);
             PlayerControllerInput.instance.InvokeUnscaledActions();
@@ -91,7 +94,6 @@ namespace MetroidDX.Game.UI
         {
             Application.Quit();
         }
-
 
         private void MainPauseNavigation()
         {

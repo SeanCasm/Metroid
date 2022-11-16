@@ -103,15 +103,18 @@ namespace MetroidDX.Player
         }
         private void CapsulePosition()
         {
-            spriteCenter = spriteRenderer.bounds.size.y / 2;
-            capsule.offset = new Vector2(0, .026f);
+            float y = spriteRenderer.bounds.size.y;
+            spriteCenter = y / 2;
+            float yDiff = y - (y - .026f);
 
-            capsule.size = new Vector2(.075f, spriteRenderer.bounds.size.y - .026f);
+
+            capsule.offset = new Vector2(0, .026f);
+            capsule.size = new Vector2(.075f, y - .026f);
 
             if (jumpController.jumpType == JumpType.Spin)
                 capsule.transform.localPosition = new Vector3(0, 0);
             else
-                capsule.transform.localPosition = new Vector3(0, spriteCenter);
+                capsule.transform.localPosition = new Vector3(0, spriteCenter - yDiff);
         }
         private void FrameActions()
         {
@@ -321,6 +324,7 @@ namespace MetroidDX.Player
         }
         public void Freeze(bool freeze)
         {
+            gameObject.GetChild(0).GetComponent<AudioSource>().mute = freeze;
             if (freeze)
             {
                 xInput = yInput = 0;
