@@ -154,23 +154,6 @@ namespace MetroidDX.Player.Gun
                 pool.EnableNextBombPoolObject();
             }
         }
-        public void SelectAmmoFromAndroid(int id)
-        {
-            DisableSelection();
-            LimitedAmmo lAmmo = limitedAmmo[id];
-            lAmmo.Select(!lAmmo.selected);
-
-            canShootBeams = lAmmo.selected;
-            if (lAmmo.selected)
-            {
-                countableID = id;
-                pool.SetBeamToPool(lAmmo.ammoPrefab);
-                if (lAmmo.iD != 2)
-                {
-                    SetLimitedShoot();
-                }
-            }
-        }
         public void LoadData(GameData data)
         {
             limitedAmmo.Clear();
@@ -188,19 +171,18 @@ namespace MetroidDX.Player.Gun
             SetNormalShoot();
             canShootBeams = true;
             if (inventory.ItemIsSelected(2))//spazer beam
-            {
                 Ammo.ammoSelected = inventory.ItemIsSelected(1) ? 5 : 7;
-            }
             else
             {
                 if (!inventory.ItemIsSelected(1))//ice beam
-                {
                     Ammo.ammoSelected = inventory.ItemIsSelected(10) ? 6 : 3;
-                }
                 else Ammo.ammoSelected = 4;//ice
             }
-            if (inventory.ItemIsSelected(0)) pool.SetChargedBeamToPool(beams.GetAmmoPrefab(-Ammo.ammoSelected));
-            var gObj = beams.GetAmmoPrefab(Ammo.ammoSelected);
+
+            if (inventory.ItemIsSelected(0))
+                pool.SetChargedBeamToPool(beams.GetAmmoPrefab(-Ammo.ammoSelected));
+
+            GameObject gObj = beams.GetAmmoPrefab(Ammo.ammoSelected);
             pool.SetBeamToPool(gObj);
             beamToShoot = gObj;
         }

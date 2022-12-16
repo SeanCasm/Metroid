@@ -14,6 +14,7 @@ namespace MetroidDX.Game.UI
         [SerializeField] TextMeshProUGUI health, healthAdd;
         [SerializeField] Image healthStack1, healthStack2;
         [SerializeField] Image healthShadowStack1, healthShadowStack2;
+        [SerializeField] Image dashProgress, dashIcon;
         [SerializeField] List<GameObject> hudElements;
         private Dictionary<int, GameObject> ammoElements = new Dictionary<int, GameObject>();
         private Dictionary<int, (TextMeshProUGUI curr, TextMeshProUGUI max, TextMeshProUGUI add)> ammoText =
@@ -38,6 +39,9 @@ namespace MetroidDX.Game.UI
             GameEvents.instance.onUpdateAmmoSelection += UpdateSelection;
             GameEvents.instance.onAmmoItemAcquired += SetEnable;
             GameEvents.instance.onUpdateHealth += UpdateHealth;
+            GameEvents.instance.onDashPickedUp += EnableDash;
+
+            PlayerEvents.current.onDashStart += UpdateDashBar;
         }
         private void OnDisable()
         {
@@ -45,8 +49,21 @@ namespace MetroidDX.Game.UI
             GameEvents.instance.onUpdateAmmoSelection -= UpdateSelection;
             GameEvents.instance.onAmmoItemAcquired -= SetEnable;
             GameEvents.instance.onUpdateHealth -= UpdateHealth;
+            GameEvents.instance.onDashPickedUp -= EnableDash;
+
+            PlayerEvents.current.onDashStart -= UpdateDashBar;
         }
         #endregion
+        private void EnableDash()
+        {
+            dashIcon.gameObject.SetActive(true);
+        }
+        private void UpdateDashBar()
+        {
+            dashProgress.rectTransform.sizeDelta = new Vector2(0, 2);
+            dashIcon.color = new Color(.4f, .4f, .4f);
+            StartCoroutine(nameof(LoadDash));
+        }
         private void UpdateText(int id, int amount, int maxAmmo, int newAmmo)
         {
             var (curr, max, add) = ammoText[id];
@@ -58,6 +75,18 @@ namespace MetroidDX.Game.UI
 
             add.text = "+" + newAmmo.ToString();
             StartCoroutine("FadeText", add);
+        }
+        IEnumerator LoadDash()
+        {
+            RectTransform rt = dashProgress.rectTransform;
+            while (rt.sizeDelta.x < 30)
+            {
+                rt.sizeDelta = new Vector2(rt.sizeDelta.x + (30 / 2 * Time.deltaTime), 2);
+                yield return null;
+            }
+            rt.sizeDelta = new Vector2(30, 2);
+            dashIcon.color = new Color(1, 1, 1);
+            PlayerEvents.current.DashCompletedLoad();
         }
         IEnumerator FadeText(TextMeshProUGUI add)
         {
@@ -96,7 +125,7 @@ namespace MetroidDX.Game.UI
                 healthStack2.rectTransform.sizeDelta = new Vector2(Mathf.Clamp((tanks - 6) * 16, 0, 96), 16);
                 healthShadowStack2.rectTransform.sizeDelta = new Vector2(Mathf.Clamp(((healthRound - 1) - 6) * 16, 0, 96), 16);
             }
-            
+
             if (add == 0)
                 return;
 

@@ -54,13 +54,20 @@ namespace MetroidDX.Player
         internal void OnGroundSpeed(float xInput, float xVelocity)
         {
             if (xInput != 0 && !wallInFront)
+                SlopeMovement(xVelocity);
+        }
+        private void SlopeMovement(float xVelocity)
+        {
+            rigid.velocity = (!onSlope) ?
+            new Vector2(xVelocity, 0f) :
+            new Vector2(-xVelocity * slopePerp.x, -xVelocity * slopePerp.y);
+
+            if ((frontAngle == 0 && backAngle != 0 && slopeAngle == 0) &&
+            ((frontHit.point.y > backHit.point.y) ||
+            (frontHit.point.y < backHit.point.y)))
             {
-                rigid.velocity = (!onSlope) ? new Vector2(xVelocity, 0f) : new Vector2(-xVelocity * slopePerp.x, -xVelocity * slopePerp.y);
-                if ((frontAngle == 0 && backAngle != 0 && slopeAngle == 0) && ((frontHit.point.y > backHit.point.y) || (frontHit.point.y < backHit.point.y)))
-                {
-                    transform.position.Set(frontHit.point.x, frontHit.point.y, 0);
-                    rigid.SetVelocity(new Vector2(rigid.velocity.x, 0f));
-                }
+                transform.position.Set(frontHit.point.x, frontHit.point.y, 0);
+                rigid.SetVelocity(new Vector2(rigid.velocity.x, 0f));
             }
         }
         private void OnShinesparkNone()

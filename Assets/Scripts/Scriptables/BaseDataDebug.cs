@@ -14,11 +14,10 @@ namespace MetroidDX.Data
 
             for (int i = 0; i < 11; i++)
             {
-                inventory.AddToItems(i, true);
+                inventory.AddItem(i, true);
                 inventory.bUtilities.SetButton(i, true);
             }
             inventory.transform.position = spawn;
-            inventory.SetSuit();
         }
         public override void SetHandCannon(HandCannon gun)
         {

@@ -10552,7 +10552,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8386294590609936280}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.035, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10583,7 +10583,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.075, y: 0.075}
+  m_Size: {x: 0.075, y: 0.005}
   m_EdgeRadius: 0
 --- !u!1 &8898891342875543824
 GameObject:
@@ -10980,6 +10980,8 @@ MonoBehaviour:
   timeInWall: 0.12
   jumpTime: 0.55
   jumpForce: 900
+  dashForce: 7666
+  dashingTime: 0.2
   overHeadCheck: 0.01
   wallDistance: 0.08
   wallEdgeOffset: 0.1
@@ -11059,8 +11061,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 88
   speedBoosterComp: {fileID: 1603253076}
-  shinespark: {fileID: 1752309219}
   runningSpeed: 130
+  speedDelay: 4.25
   speedBooster: 180
   maxSpeed: 0
   speedIncreaseOverTime: 1.5

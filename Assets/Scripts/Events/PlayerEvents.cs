@@ -5,11 +5,21 @@ namespace MetroidDX.Events
     public class PlayerEvents : MonoBehaviour
     {
         public static PlayerEvents current;
-        public event Action onPlayerDeathStart, onResetController;
+        public event Action onPlayerDeathStart, onResetController,onDashStart,onDashCompleteLoad;
         public event Action<bool> onSlow, onGravity;
         private void Start()
         {
             current = this;
+        }
+        public void DashStart()
+        {
+            if (onDashStart != null)
+                onDashStart();
+        }
+        public void DashCompletedLoad()
+        {
+            if (onDashCompleteLoad != null)
+                onDashCompleteLoad();
         }
         public void PlayerDeathStart()
         {

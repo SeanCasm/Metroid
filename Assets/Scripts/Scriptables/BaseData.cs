@@ -22,7 +22,6 @@ namespace MetroidDX.Data
         public Beams beams;
         public virtual void SetInventoryData(PlayerInventory inventory)
         {
-            inventory.SetSuit();
         }
         public virtual void SetHandCannon(HandCannon gun)
         {

@@ -108,7 +108,7 @@ namespace MetroidDX.Player
             float yDiff = y - (y - .026f);
 
 
-            capsule.offset = new Vector2(0, .026f);
+            capsule.offset = new Vector2(0, .046f);
             capsule.size = new Vector2(.075f, y - .026f);
 
             if (jumpController.jumpType == JumpType.Spin)
@@ -474,8 +474,6 @@ namespace MetroidDX.Player
 
             if (onStand)
                 StartCoroutine("WaitShinespark", playerRunning.runningState);
-            else
-                playerRunning.StopRun();
         }
         void StartedHorizontal()
         {
@@ -496,7 +494,6 @@ namespace MetroidDX.Player
         }
         IEnumerator WaitShinespark(RunningState prev)
         {
-            playerRunning.StopRun();
             yield return new WaitForSeconds(.1f);
             if (groundState == GroundState.Crouched && prev == RunningState.Running
             && !playerRunning.isMaxSpeedDefault)
@@ -552,7 +549,7 @@ namespace MetroidDX.Player
             if (context.started)
             {
                 if (groundState != GroundState.Crouched)
-                    jumpController.Jump(spriteCenter);
+                    jumpController.Jump(spriteCenter, aim.isAiming, onMorphball, canStickyToWall);
                 if (onMoonWalk)
                 {
                     groundState = GroundState.Stand;
