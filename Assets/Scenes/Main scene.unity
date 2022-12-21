@@ -8264,11 +8264,12 @@ MonoBehaviour:
   audioMixer: {fileID: 24100000, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
   musicMixer: {fileID: 24100000, guid: 4d98966d540b3cf46a733ceff99b1cee, type: 2}
   initialVolumeLevel: 0.5
+  sliderValue: {fileID: 0}
   soundSlider: {fileID: 1988130099}
   musicSlider: {fileID: 944228003}
   quality: {fileID: 975563627}
+  hud: {fileID: 0}
   fullScreen: {fileID: 771056902}
-  dpadEnabled: {fileID: 0}
   qualityLevels:
   - {fileID: 11400000, guid: fac4887eaba3f0645af65df8103f4acd, type: 2}
   - {fileID: 11400000, guid: 532c69f1f413d17418e99c26273d9db0, type: 2}
@@ -8285,7 +8286,7 @@ AudioSource:
   m_GameObject: {fileID: 533298383}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 7264074854812415809, guid: de11f8d6370b5c7499aea12003178512, type: 2}
+  OutputAudioMixerGroup: {fileID: 24300002, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
   m_audioClip: {fileID: 8300000, guid: fceffe73474adee4f9dbd9a89b270a12, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -10593,7 +10594,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 400.13812, y: -307.39648}
+  m_AnchoredPosition: {x: 400, y: -352.5}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &771056902
@@ -11594,7 +11595,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 400.13812, y: -344.89648}
+  m_AnchoredPosition: {x: 400, y: -420}
   m_SizeDelta: {x: 80, y: 35}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &869066880
@@ -26567,7 +26568,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 400.13812, y: -262.39648}
+  m_AnchoredPosition: {x: 400, y: -187.5}
   m_SizeDelta: {x: 160, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2081279571

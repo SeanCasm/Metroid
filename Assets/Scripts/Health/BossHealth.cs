@@ -44,7 +44,7 @@ namespace MetroidDX.Game.Health
             totalHealth = health;
             currentHealthColor = Color.white;
         }
-        public void AddDamage(float damage)
+        public void Take(float damage)
         {
             if (!onInvulnerable)
             {

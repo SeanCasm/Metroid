@@ -17,6 +17,7 @@ namespace MetroidDX.Player.Habilities
         [SerializeField, Range(0.14f, 10)] float speedIncreaseOverTime = 1.5f;
         private Rigidbody2D rb;
         private float currentSpeed, delayX, curxInput;
+        public bool onSpeedBooster => currentSpeed == speedBooster;
         public RunningState runningState { get; set; } = RunningState.Default;
 
         private void Start()
@@ -39,7 +40,8 @@ namespace MetroidDX.Player.Habilities
             currentSpeed = speed;
             rb.velocity = new Vector2(0, rb.velocity.y);
             runningState = RunningState.Default;
-            speedBoosterComp.Cancel();
+            speedBoosterComp.CancelTail();
+            speedBoosterComp.CancelFade();
         }
 
         public float RunningVelocity(float xInput, float slow)
@@ -54,11 +56,17 @@ namespace MetroidDX.Player.Habilities
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="xInput">input press for x</param>
+        /// <param name="xInput">input value for x</param>
         /// <param name="currentSpeed">player current running speed</param>
         /// <param name="slow">slow value to movements</param>
         public void Run(float xInput, float slow)
         {
+            if (xInput == 0)
+            {
+                currentSpeed = speed;
+                speedBoosterComp.Cancel();
+            }
+
             if (runningState != RunningState.Running)
                 currentSpeed = speed;
             else
@@ -68,12 +76,9 @@ namespace MetroidDX.Player.Habilities
                 if (currentSpeed >= maxSpeed)
                     currentSpeed = maxSpeed;
 
+                // print($"Current speed:{currentSpeed} - Speed booster: {speedBooster} - Max speed: {maxSpeed}");
                 if (currentSpeed >= speedBooster)
-                {
                     speedBoosterComp.StartTail();
-                }
-                else
-                    speedBoosterComp.CancelGhost();
             }
         }
         private float DelayedMovement(float xInput)

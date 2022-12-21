@@ -10,31 +10,39 @@ namespace MetroidDX.Player.Habilities
         [SerializeField] protected float fadeSpeed, invokeRate, yOffset;
         [SerializeField] protected Material boostMaterial, defaultMaterial;
         public bool isInvoking { get; protected set; }
-
         protected SpriteRenderer spriteRenderer;
         protected void Start()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
         }
-        public void MaterialFade(bool value)
-        {
-            if (value) { spriteRenderer.material = boostMaterial; StartCoroutine(nameof(Fade)); }
-            else { spriteRenderer.material = defaultMaterial; StopCoroutine(nameof(Fade)); }
-        }
         public void StartTail()
         {
             if (!isInvoking)
             {
-                SetSpeedOnce(true);
-                StartCoroutine(nameof(Ghost));
+                CancelFade();
+                StartFade();
                 isInvoking = true;
+                StartCoroutine(nameof(Tail));
             }
         }
-        protected void SetSpeedOnce(bool value)
+        public void CancelTail()
+        {
+            if (isInvoking)
+            {
+                isInvoking = false;
+            }
+        }
+        public void StartFade()
+        {
+            spriteRenderer.material = boostMaterial;
+            spriteRenderer.material.SetFloat("_Fade", 1f);
+            StartCoroutine(nameof(Fade));
+        }
+        public void CancelFade()
         {
             spriteRenderer.material.SetFloat("_Fade", 1f);
-            if (value) { spriteRenderer.material = boostMaterial; }
-            else { spriteRenderer.material = defaultMaterial; }
+            spriteRenderer.material = defaultMaterial;
+            StopCoroutine(nameof(Fade));
         }
         IEnumerator Fade()
         {
@@ -46,15 +54,16 @@ namespace MetroidDX.Player.Habilities
                 yield return new WaitForSeconds(fadeSpeed);
             }
         }
-        protected IEnumerator Ghost()
+        protected IEnumerator Tail()
         {
-            while (true)
+            while (isInvoking)
             {
                 GameObject gg = Instantiate(ghost, new Vector3(transform.position.x, transform.position.y + yOffset), Quaternion.identity, null);
                 gg.transform.eulerAngles = transform.parent.eulerAngles;
                 Ghost g = gg.GetComponent<Ghost>();
                 yield return new WaitForEndOfFrame();
                 g.SetSprite(spriteRenderer.sprite, spriteRenderer.flipX);
+                print("Ghost");
                 yield return new WaitForSeconds(invokeRate);
             }
         }

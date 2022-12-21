@@ -5,13 +5,15 @@ using UnityEngine.Audio;
 using UnityEngine.UI;
 using UnityEngine.Rendering;
 using MetroidDX.GameInput;
+using MetroidDX.Game.UI;
 
 public class GameSettings : MonoBehaviour
 {
     [SerializeField] AudioMixer audioMixer, musicMixer;
     [SerializeField] float initialVolumeLevel;
+    [SerializeField] TMPro.TextMeshProUGUI sliderValue;
     [SerializeField] Slider soundSlider, musicSlider, quality;
-    [SerializeField] Toggle fullScreen, dpadEnabled;
+    [SerializeField] Toggle fullScreen;
     [SerializeField] RenderPipelineAsset[] qualityLevels;
     [SerializeField] TouchpadHandler touchpadHandler;
     [SerializeField] AudioSource soundSource, musicSource;
@@ -106,9 +108,8 @@ public class GameSettings : MonoBehaviour
         }
 
         if (PlayerPrefs.HasKey("fullScreen"))
-        {
             fullScreen.isOn = PlayerPrefs.GetString("fullScreen").Equals("true");
-        }
+
     }
     public void SetFullScreen(bool value)
     {

@@ -31,11 +31,11 @@ namespace MetroidDX.Game.Scenario
                     else
                         handCannon = other.GetComponentInParent<HandCannon>();
 
-                    if (playerHealth != null && playerHealth.healthRemaining > 0)
+                    if (playerHealth != null && playerHealth.healthDiff > 0)
                     {
                         base.OnTriggerEnter2D(other);
                         animator.SetBool("Activate", true);
-                        StartCoroutine(Recharge(playerHealth.healthRemaining));
+                        StartCoroutine(Recharge(playerHealth.healthDiff));
                     }
                     else
                     if (handCannon != null && !handCannon.limitedAmmo[0].isFullCapacity)
@@ -51,7 +51,7 @@ namespace MetroidDX.Game.Scenario
         {
             rechargeMethod r = rechargeType == RechargeType.Health
             ?
-            playerHealth.AddHealth
+            playerHealth.Add
             :
             handCannon.UpdateMissiles;
 

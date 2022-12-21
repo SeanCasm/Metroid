@@ -61,7 +61,7 @@ namespace MetroiDX.Enemy.Serris
         {
             spriteRenderer.color = currentColor;
         }
-        public void AddDamage(float damage)
+        public void Take(float damage)
         {
             if (bodyHealth > 0 && !serrisIA.invulnerable)
             {

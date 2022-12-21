@@ -25,7 +25,8 @@ namespace MetroidDX.Game.Scenario
         }
         private void OnDestroy()
         {
-            UnslowPlayer();
+            if (pSkin != null)
+                UnslowPlayer();
         }
         private void ApplySlow(bool usingGravity)
         {

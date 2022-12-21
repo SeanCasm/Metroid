@@ -43,9 +43,8 @@ namespace MetroidDX.Player.Habilities
                     case SparkSate.None:
                         break;
                     case SparkSate.Charged:
-                        speedBooster.Cancel();
+                        speedBooster.CancelTail();
                         CancelInvoke(nameof(AbortHyperJump));
-                        MaterialFade(true);
                         Invoke(nameof(AbortHyperJump), triggerTime);
                         break;
                     case SparkSate.Prepared:
@@ -73,24 +72,23 @@ namespace MetroidDX.Player.Habilities
             if (col.CompareTag("Enemy"))
             {
                 EnemyHealth enemy = col.GetComponent<EnemyHealth>();
-                enemy.AddDamage(damage);
+                enemy.Take(damage);
             }
             else
             if ((col.CompareTag("Suelo") || col.CompareTag("Crumble")) && !col.GetComponent<SpeedBlock>())
             {
                 OnCollision();
                 Invoke("DisableShinespark", 1.1f);
-                health.AddDamage(20);
+                health.Take(20);
             }
         }
         private void DisableShinespark()
         {
             hurtBox.enabled = false;
+            DisableGhost();
             rb.gravityScale = 1;
             playerController.enabled = true;
             StopCoroutine("StartFixedUpdate");
-            Cancel();
-            DisableGhost();
             collision = false;
             SparkState = SparkSate.None;
             playerController.ResetState();
@@ -99,6 +97,8 @@ namespace MetroidDX.Player.Habilities
         private void OnCollision()
         {
             collision = true;
+            CancelTail();
+            CancelFade();
             Vector2 perp = Vector2.Perpendicular(hyperJumpDir);
             hyperJumpDir = Vector2.zero;
             rb.velocity = Vector2.zero;
@@ -130,20 +130,6 @@ namespace MetroidDX.Player.Habilities
             StartTail();
             StartCoroutine("StartFixedUpdate");
         }
-        private void Cancel()
-        {
-            CancelGhost();
-            MaterialFade(false);
-        }
-        public void CancelGhost()
-        {
-            if (isInvoking)
-            {
-                SetSpeedOnce(false);
-                isInvoking = false;
-                StopCoroutine("Ghost");
-            }
-        }
         public void TryUpShineSpark(Animator animator)
         {
             if (SparkState == SparkSate.Prepared)
@@ -171,7 +157,8 @@ namespace MetroidDX.Player.Habilities
                 StopCoroutine("StartFixedUpdate");
                 SparkState = SparkSate.None;
             }
-            MaterialFade(false);
+            speedBooster.CancelFade();
+            CancelTail();
         }
         public void TrySetDirection(float xInput, Animator animator)
         {

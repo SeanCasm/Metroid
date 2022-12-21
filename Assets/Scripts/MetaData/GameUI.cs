@@ -10,6 +10,7 @@ namespace MetroidDX.Game.UI
 {
     public class GameUI : MonoBehaviour
     {
+        public static GameUI current;
         #region Properties
         [SerializeField] TextMeshProUGUI health, healthAdd;
         [SerializeField] Image healthStack1, healthStack2;
@@ -21,6 +22,8 @@ namespace MetroidDX.Game.UI
         new Dictionary<int, (TextMeshProUGUI, TextMeshProUGUI, TextMeshProUGUI)>();
         private void Start()
         {
+            if (current == null)
+                current = this;
             for (int i = 0; i < hudElements.Count; i++)
             {
                 ammoElements.Add(i, hudElements[i]);

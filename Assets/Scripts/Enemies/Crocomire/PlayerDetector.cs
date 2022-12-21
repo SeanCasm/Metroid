@@ -21,11 +21,11 @@ namespace MetroidDX.Enemy
         {
             if (col.CompareTag("Player"))
             {
-                OnDetection?.Invoke();
                 detected = true;
                 playerHealth = col.GetComponentInParent<PlayerHealth>();
                 player = col.GetComponentInParent<PlayerController>().gameObject;
                 playerController = col.GetComponentInParent<PlayerController>();
+                OnDetection?.Invoke();
             }
         }
         private void OnTriggerExit2D(Collider2D collision)

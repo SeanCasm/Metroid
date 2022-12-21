@@ -18,7 +18,7 @@ namespace MetroidDX.Player.Habilities
             if (col.CompareTag("Enemy") && enabled)
             {
                 EnemyHealth enemy = col.GetComponent<EnemyHealth>();
-                enemy.AddDamage(999);
+                enemy.Take(999);
             }
         }
     }

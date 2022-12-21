@@ -44,6 +44,10 @@ namespace MetroidDX.Data
         {
             doors = newList;
         }
+        public void InitGadoraList(List<int> newList)
+        {
+            gadora = newList;
+        }
         public void InitBossList(List<int> newList)
         {
             bosess = newList;

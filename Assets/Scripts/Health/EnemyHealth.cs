@@ -5,6 +5,7 @@ using System;
 using MetroidDX.Game.Health;
 using MetroidDX.Player;
 using MetroidDX.Game.Enemy.Utils;
+using MetroidDX.Events;
 
 namespace MetroidDX.Enemy
 {
@@ -20,7 +21,6 @@ namespace MetroidDX.Enemy
         [SerializeField] Material freeze;
         [SerializeField] GameObject freezedCol;
         [SerializeField] Collider2D rigidCol;
-        [SerializeField] bool pooleable;
         protected List<Behaviour> componentsToDisable = new List<Behaviour>();
         protected Action OnDeath;
         public Action OnDamage;
@@ -37,6 +37,8 @@ namespace MetroidDX.Enemy
         public bool InvSuperBombs => invSuperBombs; public bool InvFreeze => invFreeze;
         private Dictionary<string, bool> defaultInv = new Dictionary<string, bool>();
         public bool InvSpazer => invCharged;
+        private bool isInside;
+        private Collider2D playerBox;
 
         #region Unity methods
         protected void Start()
@@ -44,6 +46,14 @@ namespace MetroidDX.Enemy
             maxHealth = health;
             AddDefaultInv2Dictionary();
             OnDeath = DestroyOnDeath;
+        }
+        private void OnEnable()
+        {
+            PlayerEvents.current.onVulnerable += CheckIfCollided;
+        }
+        private void OnDisable()
+        {
+            PlayerEvents.current.onVulnerable -= CheckIfCollided;
         }
         private void Awake()
         {
@@ -66,11 +76,24 @@ namespace MetroidDX.Enemy
                 {
                     PlayerKnockBack playerKnockBack = other.GetComponent<PlayerKnockBack>();
                     playerKnockBack.HitPlayer(collideDamage, transform.position.x, false);
+                    playerBox = other;
+                    isInside = true;
+                }
+            }
+        }
+        private void OnTriggerExit2D(Collider2D other)
+        {
+            if (other.CompareTag("Player") && !freezed)
+            {
+                if (References.current.playerController.status != Status.Powered)
+                {
+                    playerBox = null;
+                    isInside = false;
                 }
             }
         }
         #endregion
-        #region Public methods
+
         private void AddDefaultInv2Dictionary()
         {
             defaultInv = new Dictionary<string, bool>()
@@ -139,7 +162,7 @@ namespace MetroidDX.Enemy
             hurtbox.enabled = true;
             SetDefaultInvulnerabilities();
         }
-        public void AddDamage(float amount)
+        public void Take(float amount)
         {
             health -= amount;
             OnDamage?.Invoke();
@@ -152,8 +175,13 @@ namespace MetroidDX.Enemy
             }
             else StartCoroutine(VisualFeedBack());
         }
-        #endregion
         #region Private methods
+        private void CheckIfCollided()
+        {
+            // print($"[{transform.parent.name}] Player is inside box: {isInside}, player: {playerBox}");
+            if (isInside)
+                OnTriggerEnter2D(playerBox);
+        }
         IEnumerator Dissolve()
         {
             float fade = 1;

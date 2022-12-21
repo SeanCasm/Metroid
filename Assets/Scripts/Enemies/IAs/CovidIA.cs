@@ -6,43 +6,51 @@ namespace MetroidDX.Enemy.IA
     public class CovidIA : EnemyBase
     {
         [SerializeField] Collider2D detector;
+        [SerializeField] GameObject target;
         private float currentSpeed;
-        private PlayerDetector pD;
-        bool moving, detected;
+        private Vector3 playerPos;
+        bool moving, detected, hide;
         // Start is called before the first frame update
         new void Awake()
         {
             currentSpeed = speed;
             base.Awake();
-            pD = GetComponentInChildren<PlayerDetector>();
         }
-        // Update is called once per frame
-        void Update()
+        private new void OnEnable()
         {
-
-            if (pD.detected)
-            {
-                detected = moving = true;
-                transform.position = Vector3.MoveTowards(transform.position, pD.player.transform.position, speed * Time.deltaTime);
-                detector.enabled = false;
-            }
+            base.OnEnable();
+            pDetect.OnDetection += PlayerDetected;
+        }
+        private void OnDisable()
+        {
+            pDetect.OnDetection -= PlayerDetected;
+        }
+        private void PlayerDetected()
+        {
+            playerPos = pDetect.GetPlayerTransformCenter();
+            detected = moving = true;
+            detector.enabled = false;
         }
         private void OnTriggerEnter2D(Collider2D collision)
         {
             if (collision.CompareTag("Suelo") && moving)
             {
                 speed = 0f;
-                Invoke("Hide", 1.9f);
+                hide = true;
+                Invoke("Hide", 1.5f);
+                moving = false;
             }
         }
         private void FixedUpdate()
         {
-            if (moving) rigid.velocity = new Vector2(0f, -speed * 2f);
+            if (moving)
+                transform.position = Vector2.MoveTowards(transform.position, target.transform.position, speed * Time.deltaTime);
+            else if (hide)
+                rigid.velocity = new Vector2(0, -.1f);
         }
         private void Hide()
         {
-            speed = currentSpeed / 2.5f;
-            Destroy(gameObject, 1.8f);
+            Destroy(gameObject, 1);
         }
         private void LateUpdate()
         {

@@ -9,21 +9,13 @@ namespace MetroidDX.Player.Habilities
         public void Cancel()
         {
             if (shinespark.SparkState == SparkSate.None)
-            {
-                CancelGhost();
-                MaterialFade(false);
-            }
+                CancelTail();
         }
-        public void CancelGhost()
+        public new void CancelFade()
         {
-            if (isInvoking)
-            {
-                SetSpeedOnce(false);
-                isInvoking = false;
-                StopCoroutine("Ghost");
-            }
+            if (shinespark.SparkState == SparkSate.None)
+                base.CancelFade();
         }
-
     }
 }
 

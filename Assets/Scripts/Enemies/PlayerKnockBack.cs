@@ -28,11 +28,10 @@ namespace MetroidDX.Player
 
         public void HitPlayer(int damage, float xPosition, bool fromProjectil = true)
         {
-            if (jumpController.screwAttack && !fromProjectil)
+            if ((jumpController.screwAttack && !fromProjectil) || health.invulnerable)
                 return;
 
-            if (!health.invulnerable)
-                Hitted(transform.position.x, xPosition, damage);
+            Hitted(transform.position.x, xPosition, damage);
         }
         /// <summary>
         /// Set the direction of the player knock back depending of player position in X axis and
@@ -43,7 +42,7 @@ namespace MetroidDX.Player
         private void Hitted(float myXPosition, float collisionX, int damage)
         {
             audioSource.Stop();
-            health.AddDamage(damage);
+            health.Take(damage);
 
             if (collisionX >= myXPosition)
             {

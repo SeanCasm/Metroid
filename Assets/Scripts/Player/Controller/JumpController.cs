@@ -38,10 +38,11 @@ namespace MetroidDX.Player
         private bool onSpin => jumpType == JumpType.Spin;
         private bool firstAir;
         public bool sticky { get; private set; }
-        private bool screwEnable, spaceEnable, isJumping, isFalling, onAirShoot, canDash, dashEnable;
+        private bool screwEnable, spaceEnable, isJumping, isFalling, onAirShoot, dashEnable;
         private bool spaceJump => onSpin && spaceEnable && !screwEnable;
         public bool screwAttack => onSpin && screwEnable;
         public JumpType jumpType { get; private set; } = JumpType.None;
+        private DashState dashState = DashState.Waiting;
         public void SetSpaceJump() => OnJump = OnSpaceJump;
         public void SetNormalJump() => OnJump = OnNormalJump;
         private Action OnJump = delegate { };
@@ -151,7 +152,7 @@ namespace MetroidDX.Player
         }
         private void LoadDash()
         {
-            canDash = true;
+            dashState = DashState.Waiting;
         }
         private void JumpState()
         {
@@ -213,7 +214,7 @@ namespace MetroidDX.Player
         }
         public void EnableDash()
         {
-            dashEnable = canDash = true;
+            dashEnable = true;
         }
         public void DisableDash()
         {
@@ -261,7 +262,7 @@ namespace MetroidDX.Player
         }
         private void OnDash()
         {
-            canDash = false;
+            dashState = DashState.Dashing;
             isJumping = false;
             dashFactor = 0;
             PlayerEvents.current.DashStart();
@@ -280,6 +281,7 @@ namespace MetroidDX.Player
                 time -= Time.deltaTime;
                 yield return null;
             }
+            dashState = DashState.Loading;
             dashFactor = 1;
             rb.velocity = Vector2.zero;
             CurrentJump = JumpType.None;
@@ -313,7 +315,7 @@ namespace MetroidDX.Player
         {
             this.spriteCenter = spriteCenter;
 
-            if (CurrentJump == JumpType.Spin && !spaceJump && !onMorph && dashEnable && canDash)
+            if (CurrentJump == JumpType.Spin && !spaceJump && !onMorph && dashEnable && dashState == DashState.Waiting)
                 CurrentJump = JumpType.Dash;
 
             if (canStickyToWall)
@@ -406,6 +408,10 @@ namespace MetroidDX.Player
             }
         }
 
+    }
+    public enum DashState
+    {
+        Waiting, Dashing, Loading
     }
     public enum JumpType
     {

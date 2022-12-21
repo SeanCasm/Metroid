@@ -22,29 +22,29 @@ namespace MetroidDX.Player.Weapon
             switch (beamType)
             {
                 case WeaponType.Beam:
-                    if (!iInvulnerable.InvBeams) healthManager.AddDamage(damage);
+                    if (!iInvulnerable.InvBeams) healthManager.Take(damage);
                     else rejected = true;
                     break;
                 case WeaponType.Plasma:
-                    if (!iInvulnerable.InvPlasma) healthManager.AddDamage(damage);
+                    if (!iInvulnerable.InvPlasma) healthManager.Take(damage);
                     else rejected = true;
                     break;
                 case WeaponType.Missile:
-                    if (!iInvulnerable.InvMissiles) healthManager.AddDamage(damage);
+                    if (!iInvulnerable.InvMissiles) healthManager.Take(damage);
                     else rejected = true;
                     break;
                 case WeaponType.SuperMissile:
-                    if (!iInvulnerable.InvSuperMissiles) healthManager.AddDamage(damage);
+                    if (!iInvulnerable.InvSuperMissiles) healthManager.Take(damage);
                     else rejected = true;
                     break;
                 case WeaponType.Bomb:
-                    if (!iInvulnerable.InvBombs) healthManager.AddDamage(damage);
+                    if (!iInvulnerable.InvBombs) healthManager.Take(damage);
                     break;
                 case WeaponType.SuperBomb:
-                    if (!iInvulnerable.InvSuperBombs) healthManager.AddDamage(damage);
+                    if (!iInvulnerable.InvSuperBombs) healthManager.Take(damage);
                     break;
                 case WeaponType.Spazer:
-                    if (!iInvulnerable.InvSpazer) healthManager.AddDamage(damage);
+                    if (!iInvulnerable.InvSpazer) healthManager.Take(damage);
                     break;
             }
             healthManager.SetDide(transform.position.x);

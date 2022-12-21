@@ -14,7 +14,7 @@ namespace MetroidDX.Game.Health
     }
     public interface IDamageable<T>
     {
-        void AddDamage(T damage);
+        void Take(T damage);
         void SetDide(float side);
     }
     public interface IDamageableTwo

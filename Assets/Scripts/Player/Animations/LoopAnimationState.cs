@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class LoopAnimationState : StateMachineBehaviour
 {
-    [SerializeField] AudioClip audioStart, audioLoop;
-    private AudioSource audioSource;
+    [SerializeField] protected AudioClip audioStart, audioLoop;
+    protected AudioSource audioSource;
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
         if (audioSource == null)

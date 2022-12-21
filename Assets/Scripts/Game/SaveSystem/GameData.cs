@@ -18,8 +18,9 @@ namespace MetroidDX.Data
         public Dictionary<int, (int, int)> ammoMunition = new Dictionary<int, (int, int)>();//id and (max,actual) munition
         public List<(int id, bool selected)> items = new List<(int id, bool selected)>();
         public List<int> allBosses = new List<int>();
+        public List<int> allGadora = new List<int>();
         public List<int> mapTerminals = new List<int>();
-        public List<(string, int, bool,bool, int, int,string[])> tileInfo { get; set; } = new List<(string, int, bool, bool, int, int,string[])>();
+        public List<(string, int, bool, bool, int, int, string[])> tileInfo { get; set; } = new List<(string, int, bool, bool, int, int, string[])>();
         public List<int> doorsUnlocked = new List<int>();
         public string timeString;
         public float time;
@@ -46,6 +47,7 @@ namespace MetroidDX.Data
             currentETanks = energy.currentETanks;
             health = energy.MyHealth;
 
+            allGadora = new List<int>(gameDataContainer.gadora);
             allBosses = new List<int>(gameDataContainer.bosess);
             doorsUnlocked = new List<int>(gameDataContainer.doors);
 

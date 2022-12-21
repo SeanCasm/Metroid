@@ -98,20 +98,6 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
---- !u!114 &-9097758203476333844
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d569ddb80c65b8e4bb9c637a30bfbda6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  audioStart: {fileID: 8300000, guid: c8e486d4819c686488fb03bc205fd1c4, type: 3}
-  audioLoop: {fileID: 8300000, guid: 55e5e84634f20724d9ed0a5be6338c1e, type: 3}
 --- !u!1101 &-9081163591794655747
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -2566,6 +2552,37 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
+--- !u!1101 &-6814356614258009173
+AnimatorStateTransition:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_Conditions:
+  - m_ConditionMode: 1
+    m_ConditionEvent: RunOnGround
+    m_EventTreshold: 0
+  - m_ConditionMode: 1
+    m_ConditionEvent: Crouch
+    m_EventTreshold: 0
+  - m_ConditionMode: 2
+    m_ConditionEvent: Morph
+    m_EventTreshold: 0
+  m_DstStateMachine: {fileID: 0}
+  m_DstState: {fileID: -8496799219402938892}
+  m_Solo: 0
+  m_Mute: 0
+  m_IsExit: 0
+  serializedVersion: 3
+  m_TransitionDuration: 0
+  m_TransitionOffset: 0
+  m_ExitTime: 0.75
+  m_HasExitTime: 0
+  m_HasFixedDuration: 1
+  m_InterruptionSource: 0
+  m_OrderedInterruption: 1
+  m_CanTransitionToSelf: 0
 --- !u!114 &-6805508781910883436
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -5798,37 +5815,6 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
---- !u!1101 &-3883136968507210676
-AnimatorStateTransition:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_Conditions:
-  - m_ConditionMode: 1
-    m_ConditionEvent: Land
-    m_EventTreshold: 0
-  - m_ConditionMode: 6
-    m_ConditionEvent: AngleAim
-    m_EventTreshold: 0
-  - m_ConditionMode: 6
-    m_ConditionEvent: UpDown
-    m_EventTreshold: 0
-  m_DstStateMachine: {fileID: 0}
-  m_DstState: {fileID: -3626818029951823499}
-  m_Solo: 0
-  m_Mute: 0
-  m_IsExit: 0
-  serializedVersion: 3
-  m_TransitionDuration: 0
-  m_TransitionOffset: 0
-  m_ExitTime: 0.75000006
-  m_HasExitTime: 0
-  m_HasFixedDuration: 1
-  m_InterruptionSource: 3
-  m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 0
 --- !u!1101 &-3867649477739692020
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -6011,32 +5997,6 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
---- !u!1102 &-3626818029951823499
-AnimatorState:
-  serializedVersion: 6
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Land
-  m_Speed: 1
-  m_CycleOffset: 0
-  m_Transitions: []
-  m_StateMachineBehaviours: []
-  m_Position: {x: 50, y: 50, z: 0}
-  m_IKOnFeet: 0
-  m_WriteDefaultValues: 1
-  m_Mirror: 0
-  m_SpeedParameterActive: 0
-  m_MirrorParameterActive: 0
-  m_CycleOffsetParameterActive: 0
-  m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 93b43f97054e9d346b0bf3ca2763e583, type: 2}
-  m_Tag: 
-  m_SpeedParameter: 
-  m_MirrorParameter: 
-  m_CycleOffsetParameter: 
-  m_TimeParameter: 
 --- !u!1101 &-3619328720782258823
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -7194,6 +7154,21 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
+--- !u!114 &-2643821789987599265
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6dd53f832a207274cb2a2f45f01a725e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  audioStart: {fileID: 8300000, guid: c8e486d4819c686488fb03bc205fd1c4, type: 3}
+  audioLoop: {fileID: 8300000, guid: 55e5e84634f20724d9ed0a5be6338c1e, type: 3}
+  spinSlowered: {fileID: 8300000, guid: 1bd7635625ac2fd469d7a094baa0cf4a, type: 3}
 --- !u!1101 &-2634447524233102570
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -10390,12 +10365,6 @@ AnimatorController:
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
-  - m_Name: Land
-    m_Type: 9
-    m_DefaultFloat: 0
-    m_DefaultInt: 0
-    m_DefaultBool: 0
-    m_Controller: {fileID: 9100000}
   - m_Name: DoAirShoot
     m_Type: 9
     m_DefaultFloat: 0
@@ -11190,7 +11159,7 @@ AnimatorState:
   m_Transitions:
   - {fileID: 1331997245277922784}
   m_StateMachineBehaviours:
-  - {fileID: 8392431448871741534}
+  - {fileID: -2643821789987599265}
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -15808,7 +15777,7 @@ AnimatorState:
   m_Transitions:
   - {fileID: -127496619230572839}
   m_StateMachineBehaviours:
-  - {fileID: -9097758203476333844}
+  - {fileID: 4267453686356318586}
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -15921,6 +15890,21 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
+--- !u!114 &4267453686356318586
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6dd53f832a207274cb2a2f45f01a725e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  audioStart: {fileID: 8300000, guid: c8e486d4819c686488fb03bc205fd1c4, type: 3}
+  audioLoop: {fileID: 8300000, guid: 55e5e84634f20724d9ed0a5be6338c1e, type: 3}
+  spinSlowered: {fileID: 8300000, guid: 1bd7635625ac2fd469d7a094baa0cf4a, type: 3}
 --- !u!1101 &4268102143317769539
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -18017,9 +18001,6 @@ AnimatorStateMachine:
   - serializedVersion: 1
     m_State: {fileID: 2821878613291064865}
     m_Position: {x: -110, y: 20, z: 0}
-  - serializedVersion: 1
-    m_State: {fileID: -3626818029951823499}
-    m_Position: {x: 580, y: 200, z: 0}
   m_ChildStateMachines:
   - serializedVersion: 1
     m_StateMachine: {fileID: 8182187267155229988}
@@ -18069,12 +18050,12 @@ AnimatorStateMachine:
   - {fileID: 714146704558657690}
   - {fileID: 1263980331643770244}
   - {fileID: 6321466400017406272}
-  - {fileID: -3883136968507210676}
   - {fileID: 1746943521518134798}
   - {fileID: 6625365361116563723}
   - {fileID: 3094084019597758201}
   - {fileID: -8079475729139097530}
   - {fileID: 5738264488927185782}
+  - {fileID: -6814356614258009173}
   m_EntryTransitions: []
   m_StateMachineTransitions:
   - first: {fileID: -4070023105730912780}
@@ -20655,20 +20636,6 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
---- !u!114 &8392431448871741534
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d569ddb80c65b8e4bb9c637a30bfbda6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  audioStart: {fileID: 8300000, guid: c8e486d4819c686488fb03bc205fd1c4, type: 3}
-  audioLoop: {fileID: 8300000, guid: 55e5e84634f20724d9ed0a5be6338c1e, type: 3}
 --- !u!1101 &8416783381083068122
 AnimatorStateTransition:
   m_ObjectHideFlags: 1

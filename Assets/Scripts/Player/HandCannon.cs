@@ -9,6 +9,7 @@ using MetroidDX.Data;
 using MetroidDX.Player.Inventory;
 using static Metroid;
 using MetroidDX.GameInput;
+using MetroidDX.Events;
 
 namespace MetroidDX.Player.Gun
 {
@@ -147,6 +148,7 @@ namespace MetroidDX.Player.Gun
                 {
                     GameObject mb = Instantiate(ammo.ammoPrefab, firePoint.position, Quaternion.identity) as GameObject;
                     ammo.Take(1);
+                    PlayerEvents.current.CrystalFlash();
                 }
             }
             if ((ammo == null || !ammo.selected) && inventory.ItemIsSelected(6))

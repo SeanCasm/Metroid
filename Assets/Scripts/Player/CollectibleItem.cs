@@ -35,7 +35,7 @@ public class CollectibleItem : MonoBehaviour
                     gun.UpdateStickyBombs(pointsRestoration);
                     break;
                 case CollectibleType.Health:
-                    pHealth.AddHealth(pointsRestoration);
+                    pHealth.Add(pointsRestoration);
                     break;
                 case CollectibleType.Special:
                     gun.SetFullCapacity();

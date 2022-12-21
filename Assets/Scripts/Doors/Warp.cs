@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Events;
 using MetroidDX.Game;
 using MetroidDX.Game.UI.Animations;
 using MetroidDX.GameInput;
@@ -42,6 +43,7 @@ namespace MetroidDX.Game.Interactable
         {
             Addressables.Release<GameObject>(SceneHandler.current.scenario);
             SceneHandler.current.scenario = g.Result;
+            GameEvents.instance.RoomChange(g.Result.name.Split("(")[0]);
         }
         IEnumerator Resume()
         {

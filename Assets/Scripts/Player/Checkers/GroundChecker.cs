@@ -106,7 +106,7 @@ namespace MetroidDX.Player
         public void OnAir()
         {
             checkFloor = isGrounded = isLanding = wallInFront = onSlope = false;
-            CancelAndInvoke(nameof(CheckFloor), .3f);
+            CancelAndInvoke(nameof(CheckFloor), .25f);
         }
         internal void CheckSlopesAndEdges(float xInput)
         {

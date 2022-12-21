@@ -34,7 +34,7 @@ public class IceBeam : Beam, IBossFreezeable
     {
         if (!iInvulnerable.InvFreeze)
         {
-            if (ifreeze.freezed && !ifreeze.unFreezing) healthManager.AddDamage(damage);
+            if (ifreeze.freezed && !ifreeze.unFreezing) healthManager.Take(damage);
             ifreeze.FreezeMe();
         }
         else rejected = true;

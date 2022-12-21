@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2058728575843890884
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2554207629457829998}
+  m_Layer: 9
+  m_Name: target
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2554207629457829998
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2058728575843890884}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 295669834541930353}
+  m_RootOrder: -1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3106832998927084118
 GameObject:
   m_ObjectHideFlags: 0
@@ -170,6 +201,7 @@ Transform:
   - {fileID: 1868643120257712956}
   - {fileID: 2634589238297259914}
   - {fileID: 1743973186352374398}
+  - {fileID: 2554207629457829998}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -211,9 +243,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 2181901
-  m_SortingLayer: 2
-  m_SortingOrder: 10
+  m_SortingLayerID: 930449575
+  m_SortingLayer: 1
+  m_SortingOrder: 14
   m_Sprite: {fileID: -7940451141992525510, guid: 04eae3ff68dfa004587569f7c74380c1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -253,14 +285,14 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5221374413264815730}
-  m_BodyType: 1
+  m_BodyType: 0
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDrag: 0
   m_AngularDrag: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_Interpolate: 0
   m_SleepingMode: 1
@@ -278,11 +310,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33a5a315cf2303848a44e56b031b0970, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 1
-  detectPlayer: 0
+  speed: 3
+  detectPlayer: 1
   stopAll: 1
-  projectil: {fileID: 2604744191709347511, guid: d61bd5d9b3c8d0447b817d4c3f8a4943, type: 3}
   detector: {fileID: 7920352398929668922}
+  target: {fileID: 2058728575843890884}
 --- !u!1001 &3728667778065211758
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -58,16 +58,37 @@ namespace MetroidDX.Player.Inventory
                 case 5: jumpController.EnableScrew(); break;
                 case 6: gun.SetBombToPool(beams.bomb); break;
                 case 7: jumpController.ChangeJumpForce(); break;
-                case 8: playerRunning.SetSpeedToDefault(); break;
-                case 9: jumpController.EnableSpace(); break;
+                case 8: playerRunning.SetSpeedToBooster(); break;
+                case 9:
+                    SpaceFirst();
+                    break;
                 case 10:
                     DisableSpazerAndIce();
                     gun.DisableAndSetBeam(10); break;
                 case 11:
-                    jumpController.EnableDash();
-                    GameEvents.instance.DashPickedUp(); break;
+                    DashFirst();
+                    break;
             }
             buttonEssentials.SetButton(id, true);
+        }
+        private void SpaceFirst()
+        {
+            if (playerItems.ContainsKey(11))
+                playerItems[11] = false;
+
+            jumpController.EnableSpace();
+            jumpController.DisableDash();
+            buttonEssentials.SetButton(11, false);
+        }
+
+        private void DashFirst()
+        {
+            if (playerItems.ContainsKey(9))
+                playerItems[9] = false;
+            jumpController.EnableDash();
+            jumpController.DisableSpace();
+            buttonEssentials.SetButton(9, false);
+            GameEvents.instance.DashPickedUp();
         }
         public void SetPlasma()
         {
@@ -122,9 +143,18 @@ namespace MetroidDX.Player.Inventory
             if (ItemIsSelected(11))
             {
                 jumpController.EnableDash();
+                jumpController.DisableSpace();
+                if (playerItems.ContainsKey(9))
+                {
+                    buttonEssentials.SetButton(9, false);
+                    playerItems[9] = false;
+                }
                 GameEvents.instance.DashPickedUp();
             }
-            else jumpController.DisableDash();
+            else
+            {
+                jumpController.DisableDash();
+            }
 
         }
         public void SetStickyBall()
@@ -203,7 +233,15 @@ namespace MetroidDX.Player.Inventory
         {
             playerItems[9] = !playerItems[9];
             if (ItemIsSelected(9))
+            {
                 jumpController.EnableSpace();
+                jumpController.DisableDash();
+                if (playerItems.ContainsKey(11))
+                {
+                    buttonEssentials.SetButton(11, false);
+                    playerItems[11] = false;
+                }
+            }
             else
                 jumpController.DisableSpace();
         }

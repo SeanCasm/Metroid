@@ -26,6 +26,7 @@ namespace MetroidDX.Data
         private static void LoadToGameSession()
         {
             GameSessionData.instance.InitBossList(gameData.allBosses);
+            GameSessionData.instance.InitGadoraList(gameData.allGadora);
             GameSessionData.instance.InitMapTerminalsList(gameData.mapTerminals);
             GameSessionData.instance.InitDoorsList(gameData.doorsUnlocked);
         }
