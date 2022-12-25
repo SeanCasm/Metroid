@@ -129,7 +129,6 @@ namespace MetroidDX.Game.UI
                     MainPauseNavigation();
                 else
                 {
-                    print(currentMenu);
                     switch (currentMenu)
                     {
                         case CurrentMenu.Selection:

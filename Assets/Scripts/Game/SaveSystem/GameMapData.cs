@@ -143,7 +143,6 @@ namespace MetroidDX.Game.Map
         #endregion
         public void LoadMap(GameData data)
         {
-            EnableCurrentRoomTilemap(data.actualRoom);
             foreach (var tile in data.tileInfo)
             {
                 tiles.Add(new TileGameMap(
@@ -164,7 +163,6 @@ namespace MetroidDX.Game.Map
                 ).Completed += (AsyncOperationHandle<Tile> obj) =>
                 {
                     mainTilemap.SetTile(item.position, obj.Result);
-
                     if (item.areaType == 1)
                         LoadItemTile(item);
                     else if (item.areaType == 2)
