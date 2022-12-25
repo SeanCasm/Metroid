@@ -1,53 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &2206742965590126434
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 9097291510815889389}
-  - component: {fileID: 4411294274188969379}
-  m_Layer: 9
-  m_Name: colliders
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &9097291510815889389
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2206742965590126434}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.05, y: 0.2, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4797035500508930270}
-  m_RootOrder: 4
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!70 &4411294274188969379
-CapsuleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2206742965590126434}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 0.04, y: 0.4}
-  m_Direction: 0
 --- !u!1 &3472207313562483290
 GameObject:
   m_ObjectHideFlags: 0
@@ -149,7 +101,6 @@ Transform:
   - {fileID: 8327087444589706009}
   - {fileID: 9037832798313222587}
   - {fileID: 7130451473489154830}
-  - {fileID: 9097291510815889389}
   - {fileID: 1245667052090756026}
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -362,7 +313,6 @@ MonoBehaviour:
     m_Bits: 16392
   slopeFrontRay: 0.303
   groundHitSlope: 0.303
-  coll: {fileID: 4411294274188969379}
   canFlip: 1
 --- !u!114 &-4301795562785522963
 MonoBehaviour:
@@ -640,10 +590,6 @@ PrefabInstance:
       propertyPath: invBombs
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
-      propertyPath: rigidCol
-      value: 
-      objectReference: {fileID: 4411294274188969379}
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: freezedCol
       value: 

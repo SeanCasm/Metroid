@@ -53,6 +53,7 @@ public class Map : MonoBehaviour, IMapActions
         mapVCAM.transform.position = Vector3.back * 10;
         trParent.position = pointer.position;
         pause.currentMenu = CurrentMenu.Map;
+        pause.pauseType = PauseType.Menu;
         minimapRender.SetActive(false);
         MapInput.instance.Enable();
     }

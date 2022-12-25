@@ -22,7 +22,7 @@ namespace MetroidDX.Game.UI.Animations
         {
             blackScreen.enabled = true;
             blackScreen.color = new Color(0, 0, 0, 1);
-            StartCoroutine(FadeImage(true));
+            StartCoroutine(FadeImage(true, startCallback));
         }
         public void StartFadeDeath()
         {

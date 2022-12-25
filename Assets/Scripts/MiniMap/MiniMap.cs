@@ -39,7 +39,8 @@ namespace MetroidDX.Game.Map
         }
         private void Start()
         {
-            localTilemap = GetComponentInParent<Tilemap>();
+            if (localTilemap == null)
+                localTilemap = GetComponentInParent<Tilemap>();
 
             Vector3Int m = Vector3Int.FloorToInt(transform.position / 2.56f);
 
@@ -68,6 +69,8 @@ namespace MetroidDX.Game.Map
             {
                 mapTileCreator.CreateItem(true);
                 localTilemap.SetTile(cellPos, tile);
+                itemCollected = true;
+                GameEvents.instance.MapUpdate(this);
             }
         }
         private void UpdateDoor(Vector3 pos, string tileSide)

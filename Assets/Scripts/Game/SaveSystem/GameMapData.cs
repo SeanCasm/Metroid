@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using MetroidDX.Data;
@@ -17,6 +18,7 @@ namespace MetroidDX.Game.Map
         [SerializeField] Transform playerIcon;
         [SerializeField] Tilemap doorTilemap, itemTilemap;
         GameObject currentArea;
+        AsyncOperationHandle<IList<GameObject>> loadHandle;
         public List<TileGameMap> tiles { get; set; } = new List<TileGameMap>();
         #endregion
         #region Unity Methods
@@ -51,8 +53,11 @@ namespace MetroidDX.Game.Map
         {
             playerIcon.position = miniMap.transform.position;
 
-            if (!miniMap.explored)
+            if (!miniMap.explored && !miniMap.itemCollected)
                 TileRegister(miniMap, false, true);
+            else if (miniMap.explored && miniMap.itemCollected)
+                UpdateTileRegistered(miniMap);
+
         }
         private void UpdateTileFromTerminal(MiniMap miniMap)
         {
@@ -60,8 +65,18 @@ namespace MetroidDX.Game.Map
                 TileRegister(miniMap, true);
         }
         #region Private Methods
+        private void UpdateTileRegistered(MiniMap miniMap)
+        {
+            TileGameMap prevTile = tiles.Find((TileGameMap item) => item.position == miniMap.cellPos);
+            prevTile.itemGathered = true;
+        }
         private void TileRegister(MiniMap miniMap, bool fromTerminal = false, bool explored = false)
         {
+            // print($"Tile: {miniMap.tile}");
+            // print($"Cellpos: {miniMap.cellPos}");
+            // print($"Area: {miniMap.areaType}");
+            // print($"Item collected: {miniMap.itemCollected}");
+            // print($"Explored area: {miniMap.explored}");
             tiles.Add(new TileGameMap(
                 miniMap.tile.sprite.name,
                 (int)miniMap.areaType,
@@ -70,7 +85,7 @@ namespace MetroidDX.Game.Map
                 new Vector2Int(miniMap.cellPos.x, miniMap.cellPos.y),
                 miniMap.hasAnyDoor ? miniMap.doorPositionAndType : new string[] { }
             ));
-            
+
             if (miniMap.areaType == AreaType.Item)
                 miniMap.mapTileCreator.CreateItem();
             else
@@ -92,34 +107,37 @@ namespace MetroidDX.Game.Map
                 Addressables.Release(obj);
             }
         }
-        void UpdateMapFromTerminal(string[] rooms)
+        void UpdateMapFromTerminal(List<string> rooms)
         {
-            foreach (string r in rooms)
+            StartCoroutine(nameof(LoadAssets), rooms);
+        }
+        IEnumerator LoadAssets(List<string> rooms)
+        {
+            loadHandle = Addressables.LoadAssetsAsync<GameObject>(rooms, Callback, Addressables.MergeMode.Intersection);
+            yield return loadHandle;
+            Addressables.Release(loadHandle);
+
+            void Callback(GameObject obj)
             {
-                if (r == currentArea.name)
-                {
-                    ChildTileUpdate();
-                }
+                if (obj.name != currentArea.name)
+                    StartCoroutine(nameof(LoadMapTileWithDelay), obj);
                 else
                 {
-                    Addressables.InstantiateAsync(
-                    $"Assets/Prefabs/Map/{r}.prefab"
-                    ).Completed -= (AsyncOperationHandle<GameObject> obj) =>
-                    {
-                        ChildTileUpdate();
-
-                        if (currentArea.name != r)
-                            Addressables.Release(obj.Result);
-                    };
+                    foreach (GameObject c in currentArea.GetChilds())
+                        UpdateTileFromTerminal(c.GetComponent<MiniMap>());
                 }
 
             }
-            void ChildTileUpdate()
-            {
-                GameObject[] childs = currentArea.GetChilds();
 
-                foreach (GameObject c in childs)
-                    UpdateTileFromTerminal(c.GetComponent<MiniMap>());
+        }
+        IEnumerator LoadMapTileWithDelay(GameObject obj)
+        {
+            GameObject t = Instantiate(obj, transform.position, Quaternion.identity, transform);
+            yield return new WaitForSecondsRealtime(.2f);
+            foreach (GameObject c in t.GetChilds())
+            {
+                MiniMap m = c.GetComponent<MiniMap>();
+                UpdateTileFromTerminal(m);
             }
         }
         #endregion
@@ -154,7 +172,7 @@ namespace MetroidDX.Game.Map
                     if (item.doors != null)
                     {
                         MapTileCreator createDoor = new MapTileCreator(mainTilemap, item.doors, item.position);
-                        foreach(string s in item.doors)
+                        foreach (string s in item.doors)
                             createDoor.CreateDoor();
                     }
 

@@ -38,15 +38,15 @@ namespace MetroidDX.Enemy.IA
         }
         void Update()
         {
-            if (pDetect.detected && efd.OnGround)
+            if (pDetect.detected && efd.onGround)
             {
                 if (pDetect.GetPlayerTransformCenter().x < transform.position.x)
                 {
-                    if (efd.FacingRight) { efd.Flip(); }
+                    if (efd.facingRight) { efd.Flip(); }
                 }
                 else if (pDetect.GetPlayerTransformCenter().x > transform.position.x)
                 {
-                    if (!efd.FacingRight) { efd.Flip(); }
+                    if (!efd.facingRight) { efd.Flip(); }
                 }
                 if (!idleShooting)
                 {
@@ -95,11 +95,11 @@ namespace MetroidDX.Enemy.IA
         {
             if (!pDetect.detected)
             {
-                if (side < transform.position.x && efd.FacingRight)
+                if (side < transform.position.x && efd.facingRight)
                 {
                     efd.Flip();
                 }
-                else if (side > transform.position.x && !efd.FacingRight)
+                else if (side > transform.position.x && !efd.facingRight)
                 {
                     efd.Flip();
                 }

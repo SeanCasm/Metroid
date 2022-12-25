@@ -5,6 +5,14 @@ namespace MetroidDX.Game.Scenario
 {
     public class Water : Fluid
     {
+        private new void OnDisable()
+        {
+            base.OnDisable();
+        }
+        private new void OnEnable()
+        {
+            base.OnEnable();
+        }
         new void OnTriggerEnter2D(Collider2D col)
         {
             base.OnTriggerEnter2D(col);

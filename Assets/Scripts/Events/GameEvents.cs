@@ -22,7 +22,7 @@ namespace MetroidDX.Events
             }
         }
         public event Action onGameStart, onBossDead;
-        public event Action onGravityPickUp,onDashPickedUp;
+        public event Action onGravityPickUp, onDashPickedUp;
         public event Action<int> onAmmoItemAcquired;
         public event Action<Vector3, string> onDoorOpened;
         public event Action<Vector3> onItemPickUp;
@@ -32,7 +32,7 @@ namespace MetroidDX.Events
         public event Action<MiniMap> onMapUpdate;
         public event Func<int, bool, bool> onCheckExistence;
         public event Action<string> onRoomChange;
-        public event Action<string[]> onMapTerminalStarted;
+        public event Action<List<string>> onMapTerminalStarted;
         public event Action onMapTerminalCompleted;
         public Action<Vector2> OnMissileImpact;
         public Action<Vector2> OnCrumble;
@@ -61,7 +61,7 @@ namespace MetroidDX.Events
             if (onDoorOpened != null)
                 onDoorOpened(pos, tileSide);
         }
-        public void MapTerminal(string[] rooms)
+        public void MapTerminal(List<string> rooms)
         {
             if (onMapTerminalStarted != null)
             {

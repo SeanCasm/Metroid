@@ -23,7 +23,7 @@ namespace MetroidDX.Game.UI
         [SerializeField] UnityEvent backFromMenu, backFromItemMenu;
         [SerializeField] ButtonUtilities buttonEssentials;
         public CurrentMenu currentMenu { get; set; } = CurrentMenu.None;
-        private PauseType pauseType = PauseType.None;
+        public PauseType pauseType { get; set; } = PauseType.None;
         public static System.Action<bool> onGamePause;
         #endregion
         #region Unity Methods
@@ -129,6 +129,7 @@ namespace MetroidDX.Game.UI
                     MainPauseNavigation();
                 else
                 {
+                    print(currentMenu);
                     switch (currentMenu)
                     {
                         case CurrentMenu.Selection:
@@ -208,7 +209,7 @@ namespace MetroidDX.Game.UI
         public void EnableInputFromMap()
         {
             currentMenu = CurrentMenu.Selection;
-            PauseInput.instance.SetPauseMenu(true);
+            PauseInput.instance.Enable(true);
         }
 
         public void EnableMinimap()

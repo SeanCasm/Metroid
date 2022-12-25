@@ -10,10 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 4132778431123493390}
   - component: {fileID: 4132778431123493391}
-  - component: {fileID: 1729595988427098451}
   - component: {fileID: 8447751729010566517}
   - component: {fileID: 7628647581906624937}
   - component: {fileID: 5345353530380637069}
+  - component: {fileID: 7073456175901707358}
   m_Layer: 9
   m_Name: Ly Fire
   m_TagString: Untagged
@@ -90,22 +90,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &1729595988427098451
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4132778431123493385}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9806602d13159d46ac284631265a074, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 2
-  detectPlayer: 0
-  stopAll: 0
-  direction: {x: 1, y: 1}
 --- !u!50 &8447751729010566517
 Rigidbody2D:
   serializedVersion: 4
@@ -173,6 +157,28 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.0928327, y: 0.095817916}
   m_EdgeRadius: 0
+--- !u!114 &7073456175901707358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4132778431123493385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95b84ca1036b6f84f9c3a91d16ca2ef7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 1.65
+  detectPlayer: 0
+  stopAll: 0
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  verticalSpeed: 45
+  verticalTime: 1
+  groundDistance: 0.1
+  groundInFrontDistance: 0.16
 --- !u!1 &8135425860435042026
 GameObject:
   m_ObjectHideFlags: 0

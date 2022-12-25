@@ -22,7 +22,11 @@ namespace MetroidDX.Enemy.IA
         private new void OnEnable()
         {
             if (GameSessionData.instance.GadoraExist(id))
+            {
+                doorCollider.enabled = true;
                 Destroy(gameObject);
+                return;
+            }
 
             base.OnEnable();
             doorCollider.enabled = false;

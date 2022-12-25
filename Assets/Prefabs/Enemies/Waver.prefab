@@ -25,7 +25,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6377817677158165994}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.3296432, y: 0.5850754, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -70,8 +70,8 @@ GameObject:
   - component: {fileID: 6889940001584225963}
   - component: {fileID: 360030195333828119}
   - component: {fileID: 3628447217452534361}
-  - component: {fileID: 5842492012906932506}
   - component: {fileID: 5115146579679767826}
+  - component: {fileID: 3712315335651821962}
   m_Layer: 9
   m_Name: Waver
   m_TagString: Untagged
@@ -92,7 +92,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5839251117390510964}
-  - {fileID: 5887532741285227579}
   - {fileID: 1616028094313331590}
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -183,39 +182,13 @@ Animator:
   m_Controller: {fileID: 9100000, guid: 19994864e7a3fe348ba11f64a95a5f59, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
-  m_ApplyRootMotion: 1
+  m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!61 &5842492012906932506
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6889940001584225962}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: -0.0041446686, y: -0.0062179565}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.26, y: 0.11}
-    newSize: {x: 0.26, y: 0.11}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.1812439, y: 0.07269287}
-  m_EdgeRadius: 0
 --- !u!114 &5115146579679767826
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -228,61 +201,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95b84ca1036b6f84f9c3a91d16ca2ef7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 42
+  speed: 1.65
   detectPlayer: 0
   stopAll: 0
-  direction: {x: 1, y: 1}
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
---- !u!1 &8631883446290072926
-GameObject:
+  verticalSpeed: 45
+  verticalTime: 1
+  groundDistance: 0.1
+  groundInFrontDistance: 0.16
+--- !u!61 &3712315335651821962
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5887532741285227579}
-  - component: {fileID: 883300415316800239}
-  m_Layer: 6
-  m_Name: Player detector
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5887532741285227579
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8631883446290072926}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -26.214003, y: 116.60657, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6889940001584225960}
-  m_RootOrder: 1
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!70 &883300415316800239
-CapsuleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8631883446290072926}
+  m_GameObject: {fileID: 6889940001584225962}
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.0000021423448, y: 0.028712291}
-  m_Size: {x: 1.8932714, y: 1.0191504}
-  m_Direction: 1
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.26, y: 0.11}
+    newSize: {x: 0.26, y: 0.11}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 0.26, y: 0.11}
+  m_EdgeRadius: 0
 --- !u!1001 &5059860799491601808
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -295,10 +249,6 @@ PrefabInstance:
       propertyPath: health
       value: 12
       objectReference: {fileID: 0}
-    - target: {fileID: -5384935738484045062, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
-      propertyPath: rigidCol
-      value: 
-      objectReference: {fileID: 5842492012906932506}
     - target: {fileID: -5384935738484045062, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: freezedCol
       value: 
@@ -363,10 +313,6 @@ PrefabInstance:
       propertyPath: health
       value: 8
       objectReference: {fileID: 0}
-    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
-      propertyPath: rigidCol
-      value: 
-      objectReference: {fileID: 5842492012906932506}
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: freezedCol
       value: 

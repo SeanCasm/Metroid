@@ -32,10 +32,10 @@ namespace MetroidDX.GameInput
         {
             pauseActions.Disable();
         }
-        public void Enable()
+        public void Enable(bool enableAD = false)
         {
             pauseActions.Enable();
-            SetPauseMenu(false);
+            SetPauseMenu(enableAD);
         }
         public void SetPauseMenu(bool enabled)
         {

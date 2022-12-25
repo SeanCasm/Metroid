@@ -15,51 +15,17 @@ namespace MetroidDX.Data
         {
             instance = this;
         }
-        public void AddGadora(int id)
-        {
-            gadora.Add(id);
-        }
-        public void AddBoss(int id)
-        {
-            bosess.Add(id);
-        }
-        public void AddDoor(int id)
-        {
-            doors.Add(id);
-        }
+        public void AddGadora(int id) => gadora.Add(id);
+        public void AddBoss(int id) => bosess.Add(id);
+        public void AddDoor(int id) => doors.Add(id);
         public bool MapTerminalIsUsed(int id) => mapTerminals.Contains(id);
-        public bool GadoraExist(int id)
-        {
-            return gadora.Contains(id);
-        }
-        public bool DoorExist(int id)
-        {
-            return doors.Contains(id);
-        }
-        public bool CheckBossExistence(int id)
-        {
-            return bosess.Contains(id);
-        }
-        public void InitDoorsList(List<int> newList)
-        {
-            doors = newList;
-        }
-        public void InitGadoraList(List<int> newList)
-        {
-            gadora = newList;
-        }
-        public void InitBossList(List<int> newList)
-        {
-            bosess = newList;
-        }
-
-        public void InitMapTerminalsList(List<int> newList)
-        {
-            mapTerminals = newList;
-        }
-        public void AddMapTerminal(int id)
-        {
-            mapTerminals.Add(id);
-        }
+        public bool GadoraExist(int id) => gadora.Contains(id);
+        public bool DoorExist(int id) => doors.Contains(id);
+        public bool CheckBossExistence(int id) => bosess.Contains(id);
+        public void InitDoorsList(List<int> newList) => doors = newList;
+        public void InitGadoraList(List<int> newList) => gadora = newList;
+        public void InitBossList(List<int> newList) => bosess = newList;
+        public void InitMapTerminalsList(List<int> newList) => mapTerminals = newList;
+        public void AddMapTerminal(int id) => mapTerminals.Add(id);
     }
 }

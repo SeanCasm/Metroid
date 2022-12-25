@@ -17,7 +17,7 @@ namespace MetroidDX.Game.Scenario
     {
         [SerializeField] Animator light;
         [Tooltip("Rooms to be discovered when player use this terminal")]
-        [SerializeField] string[] rooms;
+        [SerializeField] List<string> keys = new List<string>() { "MapArea","Terminal_0" };
         private int id => transform.position.GetHashCode();
         private bool active = true;
         private new void Awake()
@@ -69,10 +69,10 @@ namespace MetroidDX.Game.Scenario
             FadeAnimationCanvas.instance.StartFadeIn(
                 () =>
                 {
-                    GameEvents.instance.MapTerminal(rooms);
+                    GameEvents.instance.MapTerminal(keys);
                     Time.timeScale = 0;
                     FadeAnimationCanvas.instance.StartFadeOut();
-                    
+
                     PlayerControllerInput.instance.Disable();
                     PauseInput.instance.Disable();
                     HandCannonInput.instance.Disable();

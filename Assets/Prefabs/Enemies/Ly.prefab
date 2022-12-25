@@ -70,8 +70,8 @@ GameObject:
   - component: {fileID: 3067192571556272881}
   - component: {fileID: 8274341881894856468}
   - component: {fileID: 2428920244013112089}
-  - component: {fileID: 6302278251804717910}
   - component: {fileID: 8564206100837043521}
+  - component: {fileID: 4245313958306902804}
   m_Layer: 9
   m_Name: Ly
   m_TagString: Untagged
@@ -189,22 +189,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &6302278251804717910
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3067192571556272886}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9806602d13159d46ac284631265a074, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 2
-  detectPlayer: 0
-  stopAll: 0
-  direction: {x: 1, y: -1}
 --- !u!61 &8564206100837043521
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -231,6 +215,28 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.10111208, y: 0.097291864}
   m_EdgeRadius: 0
+--- !u!114 &4245313958306902804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3067192571556272886}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95b84ca1036b6f84f9c3a91d16ca2ef7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 1.65
+  detectPlayer: 0
+  stopAll: 0
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  verticalSpeed: 45
+  verticalTime: 1
+  groundDistance: 0.1
+  groundInFrontDistance: 0.16
 --- !u!1001 &2206141667989526965
 PrefabInstance:
   m_ObjectHideFlags: 0

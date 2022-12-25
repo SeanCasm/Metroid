@@ -7,26 +7,30 @@ namespace MetroidDX.Enemy.IA
     {
         #region Properties
         [SerializeField] GameObject bulletPrefab;
-        [SerializeField] float rotationTime;
-        private bool canJump, isGrounded, resting = true, attacking;
-
+        [SerializeField] float rotationTime, groundDistance;
+        [SerializeField] LayerMask groundLayer;
+        private bool canJump, resting = false, attacking;
+        private SpriteRenderer spriteRenderer;
         private Transform shootpoint;
         float jumpTime = 2f;
         float currentJumpTime;
+        private bool groundOverHead => Physics2D.Raycast(spriteRenderer.bounds.max, Vector2.up, groundDistance, groundLayer);
+        private bool groundUnder => Physics2D.Raycast(spriteRenderer.bounds.min, Vector2.down, groundDistance, groundLayer);
         #endregion
         #region Unity Methods
         new void Awake()
         {
             base.Awake();
+            spriteRenderer = GetComponent<SpriteRenderer>();
             shootpoint = transform.Find("Shootpoint");
             currentJumpTime = jumpTime;
         }
         void Update()
         {
-            if (pDetect.detected && !canJump && resting)
+            if (pDetect.detected && !canJump && !resting)
             {
                 StartCoroutine(Jump());
-                canJump = true; isGrounded = false;
+                canJump = true;
             }
         }
         private void OnResting()
@@ -38,25 +42,26 @@ namespace MetroidDX.Enemy.IA
         }
         IEnumerator Jump()
         {
-            while (currentJumpTime > 0)
+            while (currentJumpTime > 0 && !groundOverHead)
             {
                 rigid.velocity = new Vector2(0, speed);
                 currentJumpTime -= 0.2f;
                 yield return new WaitForSeconds(0.1f);
             }
+            rigid.velocity = Vector2.zero;
             currentJumpTime = jumpTime;
             StartCoroutine(nameof(Attack));
         }
         IEnumerator Attack()
         {
-            float t = rotationTime;
+            float t = 0;
             attacking = true;
             StartCoroutine(Shoot());
-            while (t > 0)
+            while (t < rotationTime)
             {
-                t -= .1f;
-                transform.Rotate(new Vector3(0, 0, 15), Space.World);
-                yield return new WaitForSeconds(.1f);
+                t += Time.deltaTime;
+                transform.RotateAround(transform.position, transform.forward, 15);
+                yield return new WaitForFixedUpdate();
             }
             attacking = false;
             transform.localRotation = Quaternion.Euler(0, 0, 0);
@@ -64,15 +69,13 @@ namespace MetroidDX.Enemy.IA
         }
         IEnumerator Descend()
         {
-            while (currentJumpTime > 0)
+            while (!groundUnder)
             {
                 rigid.velocity = new Vector2(0, -speed / 2);
-                currentJumpTime -= 0.1f;
                 yield return new WaitForSeconds(0.1f);
             }
-            resting = isGrounded = true;
+            resting = true;
             canJump = false;
-            currentJumpTime = jumpTime;
             Invoke("StopRest", 2f);
         }
         void StopRest()
@@ -82,7 +85,7 @@ namespace MetroidDX.Enemy.IA
         void LateUpdate()
         {
             anim.SetBool("Jump", canJump);
-            anim.SetBool("Grounded", isGrounded);
+            anim.SetBool("Grounded", groundUnder);
         }
         #endregion
         IEnumerator Shoot()

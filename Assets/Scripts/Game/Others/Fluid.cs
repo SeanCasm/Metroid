@@ -15,18 +15,14 @@ namespace MetroidDX.Game.Scenario
         {
             box = GetComponent<BoxCollider2D>();
         }
-        private void OnEnable()
+        protected void OnEnable()
         {
             PlayerEvents.current.onGravity += ApplySlow;
         }
-        private void OnDisable()
+        protected void OnDisable()
         {
             PlayerEvents.current.onGravity -= ApplySlow;
-        }
-        private void OnDestroy()
-        {
-            if (pSkin != null)
-                UnslowPlayer();
+            UnslowPlayer();
         }
         private void ApplySlow(bool usingGravity)
         {
@@ -35,7 +31,6 @@ namespace MetroidDX.Game.Scenario
                 box.enabled = false;
                 box.enabled = true;
             }
-
         }
         protected void OnTriggerEnter2D(Collider2D col)
         {
@@ -44,8 +39,7 @@ namespace MetroidDX.Game.Scenario
         }
         protected void UnslowPlayer()
         {
-            if (!pSkin.usingGravity)
-                PlayerEvents.current.Slow(false);
+            PlayerEvents.current.Slow(false);
         }
         protected void SlowPlayer(Collider2D col)
         {

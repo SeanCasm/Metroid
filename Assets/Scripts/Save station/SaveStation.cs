@@ -43,7 +43,7 @@ namespace MetroidDX.Game.Interactable
         {
             DataHandler.position = new float[] { spawn.position.x, spawn.position.y, spawn.position.z };
             DataHandler.sectorName = sectorName;
-            print(DataHandler.sectorName);
+            // print(DataHandler.sectorName);
             SaveSystem.SavePlayerSlot(
                 References.current.playerInventory,
                 References.current.playerHealth,

@@ -28,7 +28,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2139196174266745951}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 22.80336, y: -116.03249, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -142,13 +142,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95b84ca1036b6f84f9c3a91d16ca2ef7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 42
+  speed: 1.65
   detectPlayer: 0
   stopAll: 0
-  direction: {x: 1, y: -1}
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
+  verticalSpeed: 45
+  verticalTime: 1
+  groundDistance: 0.1
+  groundInFrontDistance: 0.16
 --- !u!1 &8331522335515073416
 GameObject:
   m_ObjectHideFlags: 0

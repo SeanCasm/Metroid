@@ -15,7 +15,7 @@ namespace MetroidDX.Enemy.IA
             for (int i = 0; i < movement.Length; i++)
             {
                 movement[i].dir = new Vector3(Random.Range(-1f, 1f), Random.Range(-1f, 1f));
-                movement[i].time = Random.Range(2, 5);
+                movement[i].time = Random.Range(2, 4);
             }
             curMove = movement[Random.Range(0, movement.Length - 1)];
             InvokeRepeating(nameof(NewPatrolMove), curMove.time, curMove.time);
@@ -30,7 +30,7 @@ namespace MetroidDX.Enemy.IA
                 curMove.dir *= -1;
                 movingAway = true;
             }
-            transform.position = Vector2.MoveTowards(transform.position, transform.position + curMove.dir, speed * Time.deltaTime);
+            rigid.MovePosition(transform.position + curMove.dir * speed * Time.deltaTime);
         }
         private void StopMovingAway()
         {

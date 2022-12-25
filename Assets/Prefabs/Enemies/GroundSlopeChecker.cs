@@ -12,20 +12,17 @@ namespace MetroidDX.Enemy
         [SerializeField] LayerMask groundLayer;
         [SerializeField, Range(.01f, 1f)] float slopeFrontRay = 0.08f;
         [SerializeField, Range(.01f, 1f)] float groundHitSlope;
-        [SerializeField] CapsuleCollider2D coll;
         [SerializeField] bool canFlip;
-        private Vector2 slopePerp, posFrontRay;
+        private Vector2 slopePerp;
         private RaycastHit2D frontHit, slopeHit, midHit;
         private float slopeAngle, frontAngle;
-        private bool facingRight, wallInFront, onSlope;
-        private float spriteWitdh;
-        public bool FacingRight { get { return facingRight; } }
+        private bool wallInFront, onSlope;
+        private float spriteWidth => spriteRenderer.bounds.extents.x;
         public float xVelocity { get; private set; }
-        bool onGround;
+        public bool facingRight { get; private set; }
+        public bool onGround { get; private set; }
         private SpriteRenderer spriteRenderer;
-        public bool OnGround { get { return onGround; } }
-        public LayerMask GroundLayer => groundLayer;
-        public float dir { get; private set; }
+        private float dir;
         private EnemyBase enemyBase;
         private Rigidbody2D rigid;
 
@@ -33,7 +30,6 @@ namespace MetroidDX.Enemy
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
             enemyBase = GetComponent<EnemyBase>();
-            spriteWitdh = spriteRenderer.bounds.extents.x;
             rigid = GetComponent<Rigidbody2D>();
             if (transform.eulerAngles.y == 0) { dir = 1; facingRight = true; }
             else { facingRight = false; dir = -1; }
@@ -41,13 +37,22 @@ namespace MetroidDX.Enemy
         }
         void Update()
         {
-            CheckGround();
-            CheckWall();
-            if (wallInFront) Flip();
+            if (Time.timeScale > 0)
+            {
+                CheckGround();
+                CheckWall();
+                if (wallInFront) Flip();
+            }
         }
         private void CheckGround()
         {
-            RaycastHit2D hit2D = Physics2D.Raycast(new Vector2(coll.bounds.center.x + (coll.size.x / 2) * dir, coll.bounds.center.y), -transform.up, groundHitSlope, groundLayer);
+            RaycastHit2D hit2D = Physics2D.Raycast(
+                new Vector2(spriteRenderer.bounds.center.x + (spriteWidth / 2) * dir
+                , transform.position.y + .05f)
+                , -transform.up, groundHitSlope
+                , groundLayer
+            );
+            // Debug.DrawRay(new Vector2(spriteRenderer.bounds.center.x + (spriteWidth / 2) * dir, transform.position.y + .05f), -transform.up * groundHitSlope * 2, Color.green);
             if (!hit2D)
             {
                 onGround = false;
@@ -56,53 +61,63 @@ namespace MetroidDX.Enemy
             else
             {
                 onGround = true;
-                OnSlope();
+                CheckSlopes();
             }
-
-            //Debug.DrawRay(new Vector2(coll.bounds.center.x + (coll.size.x / 2) * dir, coll.bounds.center.y),-transform.up*groundHitSlope,Color.green);
         }
         private void CheckWall()
         {
-            RaycastHit2D wallHit = Physics2D.BoxCast(new Vector2(coll.bounds.center.x + (coll.size.x / 2) * dir,
-            coll.bounds.center.y),
-            new Vector2(wallDistance, coll.bounds.size.y - wallEdgeOffset), 0f, new Vector2(dir, 0), wallDistance, groundLayer);
-            if (wallHit && Vector2.Angle(wallHit.normal, Vector2.up) == 90)
-            {
+            RaycastHit2D wallHit = Physics2D.BoxCast(
+                new Vector2(spriteRenderer.bounds.center.x + (spriteRenderer.size.x / 2) * dir, spriteRenderer.bounds.center.y)
+                , new Vector2(wallDistance, spriteRenderer.bounds.size.y - wallEdgeOffset)
+                , 0f
+                , new Vector2(dir, 0)
+                , wallDistance
+                , groundLayer
+            );
+
+            if (wallHit && Mathf.RoundToInt(Vector2.Angle(wallHit.normal, Vector2.up)) == 90)
                 wallInFront = true;
-            }
-            else wallInFront = false;
+            else
+                wallInFront = false;
         }
         public void Flip()
         {
             facingRight = !facingRight;
             dir = facingRight ? 1 : -1;
-            transform.position = new Vector3(transform.position.x + (spriteWitdh / 2) * dir, transform.position.y, 0);
+            transform.position = new Vector3(transform.position.x + (spriteWidth / 2) * dir, transform.position.y, 0);
             if (canFlip) transform.RotateAround(transform.position, transform.up, 180);
             wallInFront = false;
         }
-        private void OnSlope()
+        private void CheckSlopes()
         {
-            posFrontRay = new Vector2((coll.bounds.center.x + (coll.bounds.size.x / 2) * dir), coll.bounds.center.y);
+            frontHit = Physics2D.Raycast(
+                new Vector2(spriteRenderer.bounds.center.x + (spriteWidth / 3) * dir, spriteRenderer.bounds.min.y + .05f)
+                , -transform.up
+                , slopeFrontRay
+                , groundLayer
+            );
 
-            frontHit = Physics2D.Raycast(posFrontRay, Vector2.down, slopeFrontRay, groundLayer);
-            RaycastHit2D slopeHit = Physics2D.Raycast(new Vector2(coll.bounds.min.x + coll.size.x / 2, coll.bounds.center.y), Vector2.down, groundHitSlope, groundLayer);
-            midHit = Physics2D.Raycast(new Vector2(coll.bounds.min.x + coll.size.x / 2, coll.bounds.min.y + .05f),
-            Vector2.down, groundHitSlope, groundLayer);
+            midHit = Physics2D.Raycast(
+                new Vector2(spriteRenderer.bounds.center.x
+                , spriteRenderer.bounds.min.y + .05f)
+                , -transform.up, groundHitSlope
+                , groundLayer
+            );
+            // Debug.DrawRay(new Vector2(spriteRenderer.bounds.center.x + spriteWidth / 3 * dir, spriteRenderer.bounds.min.y + .05f), -transform.up * slopeFrontRay * 2, Color.red);
+            // Debug.DrawRay(new Vector2(spriteRenderer.bounds.center.x, spriteRenderer.bounds.min.y + .05f), -transform.up * groundHitSlope, Color.blue);
             if (frontHit && midHit)
             {
                 slopeAngle = Vector2.Angle(midHit.normal, Vector2.up);
                 frontAngle = Vector2.Angle(frontHit.normal, Vector2.up);
                 slopePerp = Vector2.Perpendicular(frontHit.normal).normalized;
 
-                if ((slopePerp.y < 0 && dir < 0) || (slopePerp.y > 0 && dir > 0)) frontAngle *= -1;
+                if ((slopePerp.y < 0 && dir < 0) || (slopePerp.y > 0 && dir > 0))
+                    frontAngle *= -1;
+
                 if ((frontAngle > 0) || (frontAngle == 0 && slopeAngle != 0) || slopeAngle != 0)
-                {
                     onSlope = true;
-                }
                 else
-                {
                     onSlope = false;
-                }
             }
         }
         public void SetOnGroundVelocity(float speed)
@@ -112,6 +127,7 @@ namespace MetroidDX.Enemy
             if ((frontAngle == 0 && slopeAngle != 0) && (frontHit.point.y > slopeHit.point.y))
             {
                 rigid.velocity.Set(xVelocity, 0);
+                transform.position = new Vector3(transform.position.x, frontHit.point.y);
             }
         }
         private void OnBecameInvisible()

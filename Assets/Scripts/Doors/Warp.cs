@@ -34,9 +34,22 @@ namespace MetroidDX.Game.Interactable
                 sounds.audioMixer.SetFloat("SE volume", -80);
                 playerController = other.GetComponentInParent<PlayerController>();
                 playerController.enabled = false;
-                FadeAnimationCanvas.instance.StartFadeIn();
-                StartCoroutine("Resume");
+                playerController.rb.velocity = Vector2.zero;
+                playerController.ApplySlow(false);
                 PauseInput.instance.Disable();
+                PlayerControllerInput.instance.Disable();
+                HandCannonInput.instance.Disable();
+                Time.timeScale = 0;
+                FadeAnimationCanvas.instance.StartFadeIn(
+                    () =>
+                    {
+                        transform.parent.SetParent(null);
+                        currentZone.SetActive(false);
+                        Destroy(currentZone);
+                        playerController.SetTransformCenter(new Vector3(exit.position.x, playerController.transform.position.y, 0));
+                        nextzone.InstantiateAsync().Completed += (g) => { SetCurrentScenario(g); };
+                    }
+                );
             }
         }
         private void SetCurrentScenario(AsyncOperationHandle<GameObject> g)
@@ -44,21 +57,18 @@ namespace MetroidDX.Game.Interactable
             Addressables.Release<GameObject>(SceneHandler.current.scenario);
             SceneHandler.current.scenario = g.Result;
             GameEvents.instance.RoomChange(g.Result.name.Split("(")[0]);
-        }
-        IEnumerator Resume()
-        {
-            yield return new WaitForSecondsRealtime(.5f);
-            FadeAnimationCanvas.instance.StartFadeOut();
-            playerController.SetTransformCenter(new Vector3(exit.position.x, playerController.transform.position.y, 0));
-            transform.SetParent(null);
-            currentZone.SetActive(false);
-            nextzone.InstantiateAsync().Completed += (g) => { SetCurrentScenario(g); };
-            playerController.enabled = true;
-            yield return new WaitForSecondsRealtime(2f);
-            sounds.audioMixer.SetFloat("SE volume", vol);
-            PauseInput.instance.Enable();
-            Destroy(currentZone);
-            Destroy(gameObject);
+            FadeAnimationCanvas.instance.StartFadeOut(
+                () =>
+                {
+                    Time.timeScale = 1;
+                    sounds.audioMixer.SetFloat("SE volume", vol);
+                    PauseInput.instance.Enable();
+                    PlayerControllerInput.instance.Enable();
+                    HandCannonInput.instance.Enable();
+                    playerController.enabled = true;
+                    Destroy(transform.parent.gameObject);
+                }
+            );
         }
     }
 }

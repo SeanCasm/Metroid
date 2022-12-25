@@ -10,11 +10,13 @@ namespace MetroidDX.Enemy.IA
         public GameObject bulletPrefab;
         private bool _isAttacking;
         private int upsideDown = 1;
+        Transform shootPoint;
         GameObject[] bulletArray = new GameObject[5];
         Weapon[] bulletComponent = new Weapon[5];
         new void Awake()
         {
             base.Awake();
+            shootPoint = transform.GetChild(transform.childCount - 1);
             upsideDown = (Vector2)transform.up == Vector2.up ? 1 : -1;
             efd = GetComponent<GroundSlopeChecker>();
         }
@@ -42,7 +44,7 @@ namespace MetroidDX.Enemy.IA
         {
             for (int i = 0; i < 5; i++)
             {
-                bulletArray[i] = Instantiate(bulletPrefab, transform.position, Quaternion.identity) as GameObject;
+                bulletArray[i] = Instantiate(bulletPrefab, shootPoint.position, Quaternion.identity) as GameObject;
                 bulletComponent[i] = bulletArray[i].GetComponent<Weapon>();
             }
             int angle = 0;

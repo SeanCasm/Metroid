@@ -165,6 +165,7 @@ namespace MetroidDX.Player
         {
             ResetState();
             groundState = GroundState.Event;
+            jumpController.ResetState();
             PlayerControllerInput.instance.Disable();
             SetTransformCenter(position);
             rb.velocity = Vector2.zero;
@@ -191,13 +192,11 @@ namespace MetroidDX.Player
         {
             if (!onMorphball && !isMoving && aim.isAiming)
             {
-                groundState = GroundState.Land;
                 groundState = GroundState.Stand;
+                rb.velocity = Vector2.zero;
 
                 if (isMoving)
                     StartedHorizontal();
-                // else
-                //     CanceledHorizontal();
             }
 
             aim.StopAimDown();
@@ -302,6 +301,7 @@ namespace MetroidDX.Player
             CancelInvoke();
             xInput = yInput = 0;
             aim.ResetAim();
+            rb.velocity = Vector2.zero;
             handCannon.fireType = ShootMode.None;
             if (!onMorphball)
             {

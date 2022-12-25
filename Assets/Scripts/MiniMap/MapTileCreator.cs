@@ -31,13 +31,13 @@ namespace MetroidDX.Game.Map
                     break;
                 }
             }
-            SetTilePixel(tileSide, doorTex, doorColor);
+            SetDoorPixels(tileSide, doorTex, doorColor);
             Sprite sprite = Sprite.Create(doorTex, new Rect(0, 0, 8, 8), Vector2.one / 2, 8);
             Tile doorTile = ScriptableObject.CreateInstance<Tile>();
             doorTile.sprite = sprite;
             doorTilemap.SetTile(cellPos, doorTile);
         }
-        private void SetTilePixel(string tileSide, Texture2D doorTex, Color doorColor)
+        private void SetDoorPixels(string tileSide, Texture2D doorTex, Color doorColor)
         {
             switch (tileSide)
             {
@@ -98,7 +98,7 @@ namespace MetroidDX.Game.Map
                     Color doorColor = new Color(0, 0, 0, 0);
 
                     ColorUtility.TryParseHtmlString(color, out doorColor);
-                    SetTilePixel(tileSide, doorTex, doorColor);
+                    SetDoorPixels(tileSide, doorTex, doorColor);
                 }
             }
 

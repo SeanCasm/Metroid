@@ -8,9 +8,9 @@ namespace MetroidDX.Game.Map
     {
         public string tileName { get; private set; }
         public string[] doors { get; private set; }
-        public bool itemGathered { get; private set; }
         public int areaType { get; private set; }
         public bool explored { get; private set; }
+        public bool itemGathered { get; set; }
         int posX;
         int posY;
 
