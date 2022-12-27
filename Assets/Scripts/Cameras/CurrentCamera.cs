@@ -10,9 +10,11 @@ public class CurrentCamera : MonoBehaviour
     public static CurrentCamera current;
     [SerializeField] CinemachineConfiner2D CMConfiner;
     public CinemachineVirtualCamera virtualCam;
+    private CinemachineBrain cinemachineBrain;
     float aux;
     CinemachineFramingTransposer framingTransposer;
     private Collider2D scenarioConfiner, hideConfiner;
+    private Transform playerFollow;
     private void OnEnable()
     {
         PlayerEvents.current.onPlayerDeathStart += PlayerDeathCamera;
@@ -23,6 +25,7 @@ public class CurrentCamera : MonoBehaviour
     }
     private void Awake()
     {
+        cinemachineBrain = GetComponent<CinemachineBrain>();
         current = this;
     }
     private void PlayerDeathCamera()
@@ -45,6 +48,14 @@ public class CurrentCamera : MonoBehaviour
     {
         yield return new WaitForEndOfFrame();
         framingTransposer.m_DeadZoneHeight = aux;
+    }
+    public void CamSlideStarted()
+    {
+        cinemachineBrain.enabled = false;
+    }
+    public void CamSlideCompleted()
+    {
+        cinemachineBrain.enabled = true;
     }
     public void CamScenarioConfiner(Collider2D confiner)
     {

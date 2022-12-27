@@ -1,7 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Events;
-using MetroidDX.Game;
 using MetroidDX.Game.UI.Animations;
 using MetroidDX.GameInput;
 using MetroidDX.Player;
@@ -16,11 +15,10 @@ namespace MetroidDX.Game.Interactable
     {
         [SerializeField] AssetReference nextzone;
         [SerializeField] AudioMixerGroup sounds;
-        [SerializeField] Transform exit;
+        [SerializeField] Transform exit, camSlide;
         private GameObject currentZone;
         private PlayerController playerController;
         private float vol;
-
         void Start()
         {
             currentZone = transform.root.gameObject;
@@ -37,38 +35,42 @@ namespace MetroidDX.Game.Interactable
                 playerController.rb.velocity = Vector2.zero;
                 playerController.ApplySlow(false);
                 PauseInput.instance.Disable();
-                PlayerControllerInput.instance.Disable();
-                HandCannonInput.instance.Disable();
                 Time.timeScale = 0;
-                FadeAnimationCanvas.instance.StartFadeIn(
+                FadeAnimationWorld.instance.StartFadeIn(
                     () =>
                     {
                         transform.parent.SetParent(null);
                         currentZone.SetActive(false);
                         Destroy(currentZone);
-                        playerController.SetTransformCenter(new Vector3(exit.position.x, playerController.transform.position.y, 0));
-                        nextzone.InstantiateAsync().Completed += (g) => { SetCurrentScenario(g); };
+                        if (transform.eulerAngles.z == 0)
+                            playerController.SetTransformCenter(new Vector3(exit.position.x, playerController.transform.position.y, 0));
+                        else
+                            playerController.SetTransformCenter(new Vector3(playerController.transform.position.x, exit.position.y, 0));
+
+                        nextzone.InstantiateAsync().Completed += (AsyncOperationHandle<GameObject> g) => { SetCurrentScenario(g); };
+                        GameEvents.instance.DoorEnter(camSlide.position, FadeOut);
                     }
                 );
             }
+        }
+        private void FadeOut()
+        {
+            FadeAnimationWorld.instance.StartFadeOut(
+                () =>
+                {
+                    Time.timeScale = 1;
+                    sounds.audioMixer.SetFloat("SE volume", vol);
+                    PauseInput.instance.Enable();
+                    playerController.enabled = true;
+                    Destroy(transform.parent.gameObject);
+                }
+            );
         }
         private void SetCurrentScenario(AsyncOperationHandle<GameObject> g)
         {
             Addressables.Release<GameObject>(SceneHandler.current.scenario);
             SceneHandler.current.scenario = g.Result;
             GameEvents.instance.RoomChange(g.Result.name.Split("(")[0]);
-            FadeAnimationCanvas.instance.StartFadeOut(
-                () =>
-                {
-                    Time.timeScale = 1;
-                    sounds.audioMixer.SetFloat("SE volume", vol);
-                    PauseInput.instance.Enable();
-                    PlayerControllerInput.instance.Enable();
-                    HandCannonInput.instance.Enable();
-                    playerController.enabled = true;
-                    Destroy(transform.parent.gameObject);
-                }
-            );
         }
     }
 }

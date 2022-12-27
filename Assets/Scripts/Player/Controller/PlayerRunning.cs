@@ -40,8 +40,12 @@ namespace MetroidDX.Player.Habilities
             currentSpeed = speed;
             rb.velocity = new Vector2(0, rb.velocity.y);
             runningState = RunningState.Default;
-            speedBoosterComp.CancelTail();
+        }
+        public void StopRunWhenChangingDirections()
+        {
+            StopRun();
             speedBoosterComp.CancelFade();
+            speedBoosterComp.CancelTail();
         }
 
         public float RunningVelocity(float xInput, float slow)

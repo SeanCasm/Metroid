@@ -20,7 +20,7 @@ namespace MetroidDX.Game.Interactable
         public AudioClip clip;
         public AudioClip clip2;
         private bool isOpenedFirstTime;
-        private int id=>transform.position.GetHashCode();
+        private int id => transform.position.GetHashCode();
         private Color originalColor;
         private string tileSide
         {
@@ -28,7 +28,7 @@ namespace MetroidDX.Game.Interactable
             {
                 if (transform.parent.localScale.x == 1 && transform.parent.localRotation.z == 0)
                     return "l";
-                else if (transform.localScale.x == -1 && transform.parent.localRotation.z == 0)
+                else if (transform.parent.localScale.x == -1 && transform.parent.localRotation.z == 0)
                     return "r";
                 else if (transform.parent.localRotation.z == -90)
                     return "t";
@@ -58,7 +58,7 @@ namespace MetroidDX.Game.Interactable
                 sRen.color = blueDoorColor;
                 isOpenedFirstTime = true;
                 bossDoor = false;
-                GameEvents.instance.DoorOpened(transform.position,tileSide);
+                GameEvents.instance.DoorOpened(transform.position, tileSide);
             }
             if (bossDoor && !GameSessionData.instance.DoorExist(id))
                 LockDoor();
@@ -74,7 +74,7 @@ namespace MetroidDX.Game.Interactable
                 {
                     _animator.SetTrigger("Detect");
                     SetNewDoor();
-                    GameEvents.instance.DoorOpened(transform.position,tileSide);
+                    GameEvents.instance.DoorOpened(transform.position, tileSide);
                     isOpenedFirstTime = true;
                 }
                 else if (pWeapon != null && pWeapon.weaponTier != weaponTierToUnlock && weaponHint != null && !isOpenedFirstTime)

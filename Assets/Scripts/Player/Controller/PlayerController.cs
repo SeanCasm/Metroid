@@ -93,10 +93,7 @@ namespace MetroidDX.Player
         }
 
         #endregion
-        private bool CheckDownKey()
-        {
-            return yInput < 0;
-        }
+        private bool CheckDownKey() => yInput < 0;
         public void RecoverSpeed()
         {
             slow = 1;
@@ -489,7 +486,6 @@ namespace MetroidDX.Player
                 return;
 
             DelayCanceledHozizontal();
-
         }
         private void DelayCanceledHozizontal()
         {
@@ -521,6 +517,10 @@ namespace MetroidDX.Player
         void StartedHorizontal()
         {
             aim.StopAim();
+
+            if (onStand && isMoving && shinespark.SparkState == SparkSate.None)
+                playerRunning.StopRunWhenChangingDirections();
+
             if (groundState == GroundState.Crouched)
                 groundState = GroundState.Stand;
 

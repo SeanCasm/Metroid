@@ -63,7 +63,6 @@ namespace MetroidDX.Player.Habilities
                 Ghost g = gg.GetComponent<Ghost>();
                 yield return new WaitForEndOfFrame();
                 g.SetSprite(spriteRenderer.sprite, spriteRenderer.flipX);
-                print("Ghost");
                 yield return new WaitForSeconds(invokeRate);
             }
         }

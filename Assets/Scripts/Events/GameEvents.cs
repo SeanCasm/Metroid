@@ -21,6 +21,7 @@ namespace MetroidDX.Events
                 Destroy(this);
             }
         }
+        public event Action<Vector3, Action> onDoorEnter;
         public event Action onGameStart, onBossDead;
         public event Action onGravityPickUp, onDashPickedUp;
         public event Action<int> onAmmoItemAcquired;
@@ -40,6 +41,11 @@ namespace MetroidDX.Events
         {
             if (onDashPickedUp != null)
                 onDashPickedUp();
+        }
+        public void DoorEnter(Vector3 target, Action callback)
+        {
+            if (onDoorEnter != null)
+                onDoorEnter(target, callback);
         }
         public void ItemPickUp(Vector3 pos)
         {

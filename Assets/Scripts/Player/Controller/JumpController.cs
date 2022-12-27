@@ -222,9 +222,13 @@ namespace MetroidDX.Player
         }
         public void AirMovement(float xVelocity, float slow)
         {
+            float yVel = rb.velocity.y;
+            if (rb.velocity.y <= -5.5)
+                yVel = -5.5f;
+
             if (isJumping)
-                rb.AddForce(Vector2.up * currentJumpForce * slow * Time.deltaTime, ForceMode2D.Force);
-            rb.velocity = new Vector2(xVelocity * dashFactor, rb.velocity.y * fluidSlow);
+                rb.AddForce(Vector2.up * currentJumpForce * (slow + .2f) * Time.deltaTime, ForceMode2D.Force);
+            rb.velocity = new Vector2(xVelocity * dashFactor, yVel * fluidSlow);
         }
         private void OnSpaceJump()
         {
