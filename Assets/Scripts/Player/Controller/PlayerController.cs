@@ -363,9 +363,9 @@ namespace MetroidDX.Player
         {
             if (!groundOverHead)
             {
+                xInput = 0;
                 aim.DoAimUp();
                 groundState = GroundState.Unmorph;
-                xInput = 0;
                 rb.velocity = Vector2.zero;
                 handCannon.OnStand?.Invoke();
             }
@@ -450,7 +450,7 @@ namespace MetroidDX.Player
         private void CrouchOnSpeedBooster()
         {
             anim.Rebind();
-            CanceledHorizontal();
+            CancelHorizontalDelayed();
             xInput = 0;
             StopCoroutine(nameof(DelayCanceledHozizontal));
             groundState = GroundState.Crouched;
@@ -474,19 +474,21 @@ namespace MetroidDX.Player
             }
             else if (context.canceled && groundState != GroundState.MoonWalk)
             {
-                if (Time.timeScale > 0) CanceledHorizontal();
-                else PlayerControllerInput.instance.AddToUnscaledActions(0, CanceledHorizontal);
+                if (Time.timeScale > 0) CancelHorizontalDelayed();
+                else PlayerControllerInput.instance.AddToUnscaledActions(0, CancelHorizontalDelayed);
             }
         }
-        void CanceledHorizontal()
+        void CancelHorizontalDelayed()
         {
             aim.HorizontalCanceled();
 
             if (!groundChecker.isGrounded)
                 return;
 
-            DelayCanceledHozizontal();
+            if (!onMorphball)
+                DelayCanceledHozizontal();
         }
+
         private void DelayCanceledHozizontal()
         {
             StopCoroutine(nameof(DelayMove));
@@ -517,6 +519,13 @@ namespace MetroidDX.Player
         void StartedHorizontal()
         {
             aim.StopAim();
+
+            //fix a bug
+            if (groundState == GroundState.Unmorph)
+            {
+                PlayerControllerInput.instance.SetActiveJump(true);
+                groundState = GroundState.Stand;
+            }
 
             if (onStand && isMoving && shinespark.SparkState == SparkSate.None)
                 playerRunning.StopRunWhenChangingDirections();
@@ -581,6 +590,7 @@ namespace MetroidDX.Player
         {
             if (context.started)
             {
+                print(groundState);
                 if (groundState != GroundState.Crouched)
                     jumpController.Jump(spriteCenter, aim.isAiming, onMorphball, canStickyToWall);
                 if (onMoonWalk)
