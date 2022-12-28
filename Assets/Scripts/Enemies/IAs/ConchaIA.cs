@@ -62,11 +62,11 @@ namespace MetroidDX.Enemy.IA
         {
             sleep = false;
         }
-        private void OnDrawGizmos()
-        {
-            Gizmos.DrawCube(new Vector2(transform.position.x + spriteRenderer.bounds.extents.x * direction.x,
-                transform.position.y), new Vector2(groundInFrontDistance, spriteRenderer.bounds.extents.y));
-        }
+        // private void OnDrawGizmos()
+        // {
+        //     Gizmos.DrawCube(new Vector2(transform.position.x + spriteRenderer.bounds.extents.x * direction.x,
+        //         transform.position.y), new Vector2(groundInFrontDistance, spriteRenderer.bounds.extents.y));
+        // }
         private void FixedUpdate()
         {
             rigid.velocity = (direction * currentSpeed) + (Vector2.up * verticalSpeed) * Time.deltaTime;

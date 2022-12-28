@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5138500866198495879}
   - component: {fileID: 5138500866198495876}
-  - component: {fileID: 5138500866198495874}
   - component: {fileID: 5138500866198495875}
   - component: {fileID: 4803517718771716928}
   - component: {fileID: 5003932158134971474}
@@ -31,7 +30,8 @@ Transform:
   m_GameObject: {fileID: 5138500866198495872}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -12.9915, y: -1.443, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: -1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -88,25 +88,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!95 &5138500866198495874
-Animator:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5138500866198495872}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 6707006e0d7fcc54ba719d4107b66094, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 1
-  m_ApplyRootMotion: 1
-  m_LinearVelocityBlending: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!50 &5138500866198495875
 Rigidbody2D:
   serializedVersion: 4
@@ -156,13 +137,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d65eced29a651543afed8243cd8ee70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 22
+  damage: 19
   livingTime: 6
   startSound: {fileID: 0}
   direction: {x: 0, y: 0, z: 0}
-  speed: 1.1
+  speed: 1.15
   pooleable: 0
   collisionParticles: {fileID: 1445918874815795454, guid: e3371070540864848b55dba04588d5ad, type: 3}
+  canDestroyBeams: 0
   angleLimit: 0
 --- !u!82 &5877729169082455744
 AudioSource:

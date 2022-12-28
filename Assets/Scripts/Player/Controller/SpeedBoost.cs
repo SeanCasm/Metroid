@@ -9,12 +9,9 @@ namespace MetroidDX.Player.Habilities
         [SerializeField] protected GameObject ghost;
         [SerializeField] protected float fadeSpeed, invokeRate, yOffset;
         [SerializeField] protected Material boostMaterial, defaultMaterial;
+        [SerializeField] protected SpriteRenderer spriteRenderer;
+
         public bool isInvoking { get; protected set; }
-        protected SpriteRenderer spriteRenderer;
-        protected void Start()
-        {
-            spriteRenderer = GetComponent<SpriteRenderer>();
-        }
         public void StartTail()
         {
             if (!isInvoking)

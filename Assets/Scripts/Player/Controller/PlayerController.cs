@@ -129,7 +129,7 @@ namespace MetroidDX.Player
 
             if (status != Status.Damaged && groundState != GroundState.Event && Time.timeScale > 0)
             {
-                groundChecker.SetFloorChecking(xInput, slow);
+                groundChecker.SetFloorChecking(xInput, slow, FirstOnGround);
 
                 if (groundState == GroundState.MoonWalk)
                 {
@@ -156,7 +156,7 @@ namespace MetroidDX.Player
                 groundChecker.OnGroundSpeed(xInput, xVelocity);
             else
             if (!groundChecker.isGrounded && groundState != GroundState.Land)
-                jumpController.AirMovement(xVelocity, slow);
+                jumpController.AirMovement(xVelocity * .80f, slow);
         }
         public void OnEvent(Vector2 position, float time)
         {
@@ -291,7 +291,9 @@ namespace MetroidDX.Player
             handCannon.OnStand?.Invoke();
             groundState = GroundState.Stand;
             anim.Rebind();
-            groundChecker.isGrounded = false;
+            groundChecker.FirstAir(false, spriteCenter);
+            jumpController.isFalling = true;
+            AnimStates();
         }
         public void ResetState()
         {
@@ -344,6 +346,7 @@ namespace MetroidDX.Player
         {
             if (groundState != GroundState.Land)
             {
+                jumpController.DisableScrewWhenMorph();
                 groundState = GroundState.Morphball;
                 aim.ResetAim();
                 anim.SetTrigger("DoMorph");
@@ -590,7 +593,6 @@ namespace MetroidDX.Player
         {
             if (context.started)
             {
-                print(groundState);
                 if (groundState != GroundState.Crouched)
                     jumpController.Jump(spriteCenter, aim.isAiming, onMorphball, canStickyToWall);
                 if (onMoonWalk)

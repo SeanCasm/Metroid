@@ -38,7 +38,8 @@ namespace MetroidDX.Player
         private bool onSpin => jumpType == JumpType.Spin;
         private bool firstAir;
         public bool sticky { get; private set; }
-        private bool screwEnable, spaceEnable, isJumping, isFalling, onAirShoot, dashEnable;
+        public bool isFalling { get; set; }
+        private bool screwEnable, spaceEnable, isJumping, onAirShoot, dashEnable;
         private bool spaceJump => onSpin && spaceEnable && !screwEnable;
         public bool screwAttack => onSpin && screwEnable;
         public JumpType jumpType { get; private set; } = JumpType.None;
@@ -160,12 +161,13 @@ namespace MetroidDX.Player
             StartCoroutine(nameof(StartJump));
             isJumping = true;
         }
-        public void ChangeJumpForce()
+        public void DisableScrewWhenMorph()
         {
-            if (currentJumpForce == jumpForce)
-                currentJumpForce = jumpForce * 1.15f;
-            else
-                currentJumpForce = jumpForce;
+            onScrew?.Invoke(false);
+        }
+        public void ChangeJumpForce(bool selected)
+        {
+            currentJumpForce = selected ? jumpForce * 1.15f : jumpForce;
         }
         public void DisableSpace()
         {
@@ -211,6 +213,7 @@ namespace MetroidDX.Player
         public void ResetState()
         {
             FirstOnGround();
+            CancelStickyMorph();
         }
         public void EnableDash()
         {
@@ -337,11 +340,7 @@ namespace MetroidDX.Player
         {
             if (sticky)
             {
-                sticky = false;
-                playerController.OnStickyToWall(true);
-                rb.constraints &= ~RigidbodyConstraints2D.FreezePositionY;
-                rb.velocity = new Vector2(rb.velocity.x, -.01f);
-                onSticky.Invoke(false);
+                CancelStickyMorph();
                 return;
             }
 
@@ -356,10 +355,18 @@ namespace MetroidDX.Player
                 onSticky.Invoke(true);
             }
         }
-        private void OnDrawGizmos()
+        private void CancelStickyMorph()
         {
-            Gizmos.DrawSphere(playerController.transformCenter, checkRadius);
+            sticky = false;
+            playerController.OnStickyToWall(true);
+            rb.constraints &= ~RigidbodyConstraints2D.FreezePositionY;
+            rb.velocity = new Vector2(rb.velocity.x, -.01f);
+            onSticky.Invoke(false);
         }
+        // private void OnDrawGizmos()
+        // {
+        //     Gizmos.DrawSphere(playerController.transformCenter, checkRadius);
+        // }
         IEnumerator WaitWallJumpSecuence()
         {
             bool behind = false;
@@ -399,9 +406,6 @@ namespace MetroidDX.Player
         {
             groundChecker.FirstAir(onSpin, spriteCenter);
 
-            if (jumpType == JumpType.None)
-                isFalling = true;
-
             if (isMoving && jumpType == JumpType.Default && gr == GroundState.Stand)
                 AimOnJump();
 
@@ -410,6 +414,9 @@ namespace MetroidDX.Player
                 StopJump();
                 jumpTimeCounter = 0;
             }
+
+            if (jumpType == JumpType.None && !playerController.onMorphball)
+                isFalling = true;
         }
 
     }

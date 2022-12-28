@@ -12,7 +12,7 @@ namespace MetroidDX.Player.Inventory
         public int actualAmmo { get; set; }
         public bool isFullCapacity { get => maxAmmo == actualAmmo; }
         public bool hasAmmo { get => actualAmmo > 0; }
-        public int remaining => maxAmmo - actualAmmo;
+        public int remainingToMax => maxAmmo - actualAmmo;
         #endregion
         public LimitedAmmo(bool selected, int iD, GameObject ammoPrefab,
             int maxAmmo, int actualAmmo) : base(selected, iD, ammoPrefab)

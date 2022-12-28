@@ -11,7 +11,7 @@ namespace MetroidDX.Enemy
     {
         [SerializeField] GameObject explosion;
         [SerializeField] GameObject damageCol, ground;
-        Animator animator;
+        private Animator animator;
         public event Action OnDisable;
         private float curSpeed;
         new void Start()
@@ -19,6 +19,12 @@ namespace MetroidDX.Enemy
             base.Start();
             curSpeed = speed;
             animator = GetComponentInChildren<Animator>();
+            transform.localScale = new Vector3(-direction.x, 1, 0);
+        }
+        new void OnEnable()
+        {
+            rigid.bodyType = RigidbodyType2D.Kinematic;
+            speed = curSpeed;
         }
         new void OnTriggerEnter2D(Collider2D other)
         {
@@ -40,8 +46,6 @@ namespace MetroidDX.Enemy
         {
             ground.SetActive(false);
             Instantiate(explosion, transform.position, Quaternion.identity, null);
-            rigid.bodyType = RigidbodyType2D.Kinematic;
-            speed = curSpeed;
             damageCol.SetActive(true);
             animator.Rebind();
             OnDisable?.Invoke();

@@ -85,7 +85,9 @@ namespace MetroidDX.Player.Gun
                 }
             }
         }
-        public int AmmoRemaining(int id) => limitedAmmo[id].remaining;
+        public void TakeFromCrystalFlash(int id) => limitedAmmo[id].Take(1);
+        public bool HasAmmo(int id) => limitedAmmo[id].hasAmmo;
+        public int AmmoRemaining(int id) => limitedAmmo[id].remainingToMax;
         public void UpdateMissiles(int amount) => limitedAmmo[0].Add(amount);
         public void UpdateSupers(int amount) => limitedAmmo[1].Add(amount);
         public void UpdateSuperBombs(int amount) => limitedAmmo[2].Add(amount);
@@ -147,8 +149,13 @@ namespace MetroidDX.Player.Gun
                 if (ammo.hasAmmo && ammo.selected)
                 {
                     GameObject mb = Instantiate(ammo.ammoPrefab, firePoint.position, Quaternion.identity) as GameObject;
+                    if (limitedAmmo[0]?.actualAmmo >= 15 &&
+                        limitedAmmo[1]?.actualAmmo >= 10 &&
+                        limitedAmmo[2]?.actualAmmo >= 3)
+                    {
+                        PlayerEvents.current.CrystalFlash();
+                    }
                     ammo.Take(1);
-                    PlayerEvents.current.CrystalFlash();
                 }
             }
             if ((ammo == null || !ammo.selected) && inventory.ItemIsSelected(6))

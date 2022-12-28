@@ -40,36 +40,23 @@ namespace MetroidDX.Player.Inventory
         }
         public void AddItem(int id, bool selected = true)
         {
-            playerItems.Add(id, selected);
+            playerItems.Add(id, !selected);
             switch (id)
             {
-                case 0: gun.DisableAndSetBeam(0); break;
-                case 1:
-                    DisablePlasma();
-                    gun.DisableAndSetBeam(1); break;
-                case 2:
-                    gun.DisableAndSetBeam(2);
-                    DisablePlasma(); break;
-                case 3:
-                    skin.SetGravitySuit();
-                    playerController.RecoverSpeed();
-                    PlayerEvents.current.Gravity(true); break;
-                case 4: playerController.canStick = !playerController.canStick; break;
-                case 5: jumpController.EnableScrew(); break;
-                case 6: gun.SetBombToPool(beams.bomb); break;
-                case 7: jumpController.ChangeJumpForce(); break;
-                case 8: playerRunning.SetSpeedToBooster(); break;
-                case 9:
-                    SpaceFirst();
-                    break;
-                case 10:
-                    DisableSpazerAndIce();
-                    gun.DisableAndSetBeam(10); break;
-                case 11:
-                    DashFirst();
-                    break;
+                case 0: SetCharge(); break;
+                case 1: SetIce(); break;
+                case 2: SetSpazer(); break;
+                case 3: SetSuit(); break;
+                case 4: SetStickyBall(); break;
+                case 5: SetScrewAttack(); break;
+                case 6: SetBomb(); break;
+                case 7: ChangeJumpForce(); break;
+                case 8: SetSpeedBooster(); break;
+                case 9: SetSpaceJump(); break;
+                case 10: SetPlasma(); break;
+                case 11: SetDash(); break;
             }
-            buttonEssentials.SetButton(id, true);
+            buttonEssentials.SetButton(id, selected);
         }
         private void SpaceFirst()
         {
@@ -80,7 +67,6 @@ namespace MetroidDX.Player.Inventory
             jumpController.DisableDash();
             buttonEssentials.SetButton(11, false);
         }
-
         private void DashFirst()
         {
             if (playerItems.ContainsKey(9))
@@ -191,7 +177,7 @@ namespace MetroidDX.Player.Inventory
         }
         /// <summary>
         /// Checks if a item is selected.
-        /// 0: charge beam, 1: ice beam, 2: spazer beam, 3: gravity suit, 4: morphball,
+        /// 0: charge beam, 1: ice beam, 2: spazer beam, 3: gravity suit, 4: stickyball,
         /// 5: screw attack, 6: bomb,7: high jump, 8: speed booster, 9: space jump, 10: plasma,11: dash </summary>
         /// <param name="itemID">item iD to search</param>
         public bool ItemIsSelected(int itemID)
@@ -257,16 +243,15 @@ namespace MetroidDX.Player.Inventory
         public void ChangeJumpForce()
         {
             playerItems[7] = !playerItems[7];
-            if (playerItems.ContainsKey(7))
-                jumpController.ChangeJumpForce();
+            jumpController.ChangeJumpForce(playerItems[7]);
         }
         public void SetSpeedBooster()
         {
             playerItems[8] = !playerItems[8];
             if (ItemIsSelected(8))
-                playerRunning.SetSpeedToDefault();
-            else
                 playerRunning.SetSpeedToBooster();
+            else
+                playerRunning.SetSpeedToDefault();
         }
 
         #endregion

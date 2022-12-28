@@ -178,8 +178,9 @@ namespace MetroidDX.Player.Health
         }
         private void Damage(int amount)
         {
-            // print("Damage: " + amount);
             health -= amount;
+            // print($"Health:{health} - damage: {amount} ");
+
             if (curHealth <= 0)
             {
                 health = 0;
@@ -187,7 +188,7 @@ namespace MetroidDX.Player.Health
                 OnDeath();
                 return;
             }
-            else if (health < amount && curHealth > 0)
+            else if (health + amount < amount && curHealth > 0)
             {
                 currentETanks--;
                 // print($"Current Energy tanks: {currentETanks}");

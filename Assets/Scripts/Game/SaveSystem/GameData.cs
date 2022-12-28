@@ -6,6 +6,8 @@ using MetroidDX.Player.Gun;
 using MetroidDX.Player.Health;
 using MetroidDX.Player.Inventory;
 using System.Linq;
+using UnityEngine;
+
 namespace MetroidDX.Data
 {
     [System.Serializable]
@@ -57,9 +59,10 @@ namespace MetroidDX.Data
         }
         void SelectItemsData(PlayerInventory inventory)
         {
-            var items = inventory.playerItems;
-            foreach (var element in items)
+            foreach (var element in inventory.playerItems)
             {
+                Debug.Log(element.Key);
+                Debug.Log(element.Value);
                 this.items.Add((element.Key, element.Value));
             }
         }

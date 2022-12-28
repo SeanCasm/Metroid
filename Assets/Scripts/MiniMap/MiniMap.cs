@@ -22,34 +22,43 @@ namespace MetroidDX.Game.Map
         }
         public bool explored { get; private set; }
         public bool itemCollected { get; private set; }
-        private bool itemOrSaveGenerated;
         public Tile tile { get; set; }
         public Vector3Int cellPos => localTilemap.WorldToCell(transform.position);
         private Tilemap localTilemap;
-        // public MapTileCreator mapTileCreator { get; private set; }
+        // private static bool playerInside;
         private void Start()
         {
             Vector3Int m = Vector3Int.FloorToInt(transform.position / 2.56f);
             if (localTilemap == null)
                 localTilemap = GetComponentInParent<Tilemap>();
             tile = localTilemap.GetTile<Tile>(new Vector3Int(m.x, m.y));
-            // mapTileCreator = new MapTileCreator(localTilemap, doorPositionAndType, cellPos);
         }
         void OnTriggerEnter2D(Collider2D col)
         {
-            if (col.CompareTag("Player"))
+            if (col.CompareTag("Player") /*&& !playerInside*/)
             {
-                // if (hasAnyDoor && !explored) mapTileCreator.CreateDoor();
-
-                // if (areaType == AreaType.Item && !itemOrSaveGenerated)
-                //     mapTileCreator.CreateItem();
-                // if (areaType == AreaType.Save && !itemOrSaveGenerated)
-                //     mapTileCreator.CreateSave();
-
                 GameEvents.instance.MapUpdate(this);
-                itemOrSaveGenerated = explored = true;
+                // playerInside = 
+                explored = true;
             }
+            // else if (col.CompareTag("Player") && playerInside)
+            // {
+            //     StartCoroutine(nameof(WaitForPlayer), col);
+            // }
         }
+        // IEnumerator WaitForPlayer(Collider2D col)
+        // {
+        //     while (playerInside)
+        //     {
+        //         yield return null;
+        //     }
+        //     OnTriggerEnter2D(col);
+        // }
+        // private void OnTriggerExit2D(Collider2D other)
+        // {
+        //     if (other.CompareTag("Player") && playerInside)
+        //         playerInside = false;
+        // }
     }
     public enum AreaType
     {

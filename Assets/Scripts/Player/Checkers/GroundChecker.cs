@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Events;
 using UnityEngine;
+using MetroidDX.Player.Habilities;
+using System;
 
 namespace MetroidDX.Player
 {
@@ -16,10 +18,7 @@ namespace MetroidDX.Player
         [SerializeField, Range(-1, 1.5f)] float slopeEdgesOffset;
         [SerializeField] float wallDistance, wallEdgeOffset, edgesOffset;
         [SerializeField, Range(.001f, .88f)] float groundDistance = 0.18f, airGroundDistance = 0.18f;
-        [SerializeField] PlayerController playerController;
-        [Header("Morph bounce config")]
-        [SerializeField] float bounceInitForce;
-        [SerializeField] int bounceCount;
+        [SerializeField] PlayerRunning playerRunning;
         private RaycastHit2D frontHit, backHit;
         private Rigidbody2D rigid;
         private bool isLanding, firstAir;
@@ -74,18 +73,21 @@ namespace MetroidDX.Player
         {
             checkFloor = true;
         }
-        internal void SetFloorChecking(float xInput, float slow)
+        internal void SetFloorChecking(float xInput, float slow, Action<float> firstOnGroundCallback)
         {
             if (checkFloor)
             {
+                float groundDisRunning = playerRunning.isRunning ? curGroundDis * 1.35f : curGroundDis;
                 RaycastHit2D raycastHit2D = Physics2D.BoxCast(new Vector2(capsule.bounds.center.x, capsule.bounds.min.y),
-                new Vector2(capsule.bounds.size.x / edgesOffset, curGroundDis), 0f,
-                Vector2.down, curGroundDis, groundLayer);
+                new Vector2(capsule.bounds.size.x / edgesOffset, groundDisRunning), 0f,
+                Vector2.down, groundDisRunning, groundLayer);
 
                 isGrounded = raycastHit2D;
 
-                if (raycastHit2D) OnGround(raycastHit2D, xInput, slow);
-                else curGroundDis = airGroundDistance;
+                if (raycastHit2D)
+                    OnGround(raycastHit2D, xInput, slow, firstOnGroundCallback);
+                else
+                    curGroundDis = airGroundDistance;
             }
         }
         internal void WallAndSlopeCheck(float xInput)
@@ -148,22 +150,21 @@ namespace MetroidDX.Player
             }
             else edgeCollider.enabled = false;
         }
-        private void OnGround(RaycastHit2D raycastHit2D, float xInput, float slow)
+        private void OnGround(RaycastHit2D raycastHit2D, float xInput, float slow, Action<float> firstOnGroundCallback)
         {
             if (!isLanding)
-                playerController.FirstOnGround(raycastHit2D.point.y);
+            {
+                firstOnGroundCallback(raycastHit2D.point.y);
+                curGroundDis = groundDistance;
+            }
 
             if (xInput == 0) rigid.velocity = Vector2.zero;
 
             if (onSlope && xInput == 0)
-            {
                 rigid.gravityScale = 0;
-            }
             else if (!onSlope || xInput != 0)
-            {
                 rigid.gravityScale = 1 * slow;
-            }
-            curGroundDis = groundDistance;
+                
             firstAir = false;
             isLanding = true;
         }

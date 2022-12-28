@@ -31,6 +31,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -242,11 +243,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fe2ccd08fff5d34e937064b56c3dd0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 20
+  damage: 32
   livingTime: 3
   startSound: {fileID: 0}
   direction: {x: 0, y: 0, z: 0}
   speed: 2
   pooleable: 1
   collisionParticles: {fileID: 1445918874815795454, guid: e3371070540864848b55dba04588d5ad, type: 3}
+  canDestroyBeams: 0
   angleLimit: 45

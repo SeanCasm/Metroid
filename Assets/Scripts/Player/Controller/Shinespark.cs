@@ -17,14 +17,13 @@ namespace MetroidDX.Player.Habilities
         [SerializeField] float triggerTime = 3.5f;
         [SerializeField] float damage, shinesParkVel;
         [Header("References")]
+        [SerializeField] PlayerController playerController;
         [SerializeField] SpeedBooster speedBooster;
         [SerializeField] CapsuleCollider2D capsule;
-        [SerializeField] BoxCollider2D hurtBox;
         [SerializeField] Rigidbody2D rb;
         [SerializeField] AssetReference powerGhost;
         [SerializeField] PlayerHealth health;
         private GameObject pgClone1, pgClone2;
-        private PlayerController playerController;
         private Vector2 hyperJumpDir;
         private bool collision;
         private SparkSate sparkSate = SparkSate.None;
@@ -54,8 +53,6 @@ namespace MetroidDX.Player.Habilities
         }
         private new void Start()
         {
-            spriteRenderer = GetComponentInParent<SpriteRenderer>();
-            playerController = GetComponentInParent<PlayerController>();
             powerGhost.InstantiateAsync(transform).Completed += OnCompleted;
             powerGhost.InstantiateAsync(transform).Completed += OnCompleted;
         }
@@ -67,15 +64,17 @@ namespace MetroidDX.Player.Habilities
         {
             PlayerEvents.current.onResetController -= AbortHyperJump;
         }
-        private void OnTriggerEnter2D(Collider2D col)
+        private void OnCollisionEnter2D(Collision2D col)
         {
-            if (col.CompareTag("Enemy"))
+            if (!enabled) return;
+
+            if (col.gameObject.CompareTag("Enemy"))
             {
-                EnemyHealth enemy = col.GetComponent<EnemyHealth>();
+                EnemyHealth enemy = col.gameObject.GetComponent<EnemyHealth>();
                 enemy.Take(damage);
             }
             else
-            if ((col.CompareTag("Suelo") || col.CompareTag("Crumble")) && !col.GetComponent<SpeedBlock>())
+            if ((col.gameObject.CompareTag("Suelo") || col.gameObject.CompareTag("Crumble")) && !col.gameObject.GetComponent<SpeedBlock>())
             {
                 OnCollision();
                 Invoke("DisableShinespark", 1.1f);
@@ -84,7 +83,6 @@ namespace MetroidDX.Player.Habilities
         }
         private void DisableShinespark()
         {
-            hurtBox.enabled = false;
             DisableGhost();
             rb.gravityScale = 1;
             playerController.enabled = true;
@@ -107,6 +105,7 @@ namespace MetroidDX.Player.Habilities
             pgClone1.GetComponent<SpriteRenderer>().sprite = spriteRenderer.sprite;
             pgClone2.GetComponent<SpriteRenderer>().sprite = spriteRenderer.sprite;
             StartCoroutine(MovePowerGhost(perp));
+            enabled = false;
         }
         private void DisableGhost()
         {
@@ -122,8 +121,8 @@ namespace MetroidDX.Player.Habilities
         }
         private void StartShineSpark()
         {
+            enabled = true;
             CancelInvoke(nameof(AbortHyperJump));
-            hurtBox.enabled = true;
             playerController.enabled = false;
             rb.gravityScale = 0;
             PlayerControllerInput.instance.Disable();
@@ -195,10 +194,8 @@ namespace MetroidDX.Player.Habilities
         {
             while (!collision)
             {
-                capsule.size = new Vector2(spriteRenderer.bounds.size.x - .1f, spriteRenderer.bounds.size.y - .1f);
                 capsule.transform.localPosition = new Vector2(0, spriteRenderer.bounds.size.y / 2);
-
-                hurtBox.size = new Vector2(spriteRenderer.bounds.size.x, spriteRenderer.bounds.size.y);
+                capsule.size = new Vector2(spriteRenderer.bounds.size.x / 2, spriteRenderer.bounds.size.y - .15f);
 
                 rb.velocity = hyperJumpDir * shinesParkVel * Time.deltaTime;
                 yield return null;

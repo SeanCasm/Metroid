@@ -19,6 +19,7 @@ namespace MetroidDX.Player.Habilities
         private float currentSpeed, delayX, curxInput;
         public bool onSpeedBooster => currentSpeed == speedBooster;
         public RunningState runningState { get; set; } = RunningState.Default;
+        public bool isRunning => runningState == RunningState.Running;
 
         private void Start()
         {
