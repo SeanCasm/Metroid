@@ -38,14 +38,6 @@ namespace MetroidDX.Game.Interactable
             }
         }
         #region Unity Methods
-        private void OnEnable()
-        {
-            GameEvents.instance.onBossDead += EnableDoor;
-        }
-        private void OnDisable()
-        {
-            GameEvents.instance.onBossDead -= EnableDoor;
-        }
         private void Start()
         {
             sRen = GetComponent<SpriteRenderer>();

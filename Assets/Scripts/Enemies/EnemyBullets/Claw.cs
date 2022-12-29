@@ -15,17 +15,17 @@ namespace MetroidDX.Enemy
         new void OnTriggerEnter2D(Collider2D collision)
         {
             if (collision.GetComponent<IPlayerWeapon>() != null)
-            {
                 base.DoDrop();
-            }
-            base.OnTriggerEnter2D(collision);
+
+            if (collision.CompareTag("Player"))
+                SetDamage(collision);
         }
         IEnumerator Rotate()
         {
-            while (true)
+            while (gameObject.activeSelf)
             {
                 transform.Rotate(new Vector3(0, 0, 10), Space.Self);
-                yield return null;
+                yield return new WaitForFixedUpdate();
             }
         }
     }

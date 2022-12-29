@@ -13,6 +13,7 @@ public class SpawnBoss : MonoBehaviour
     void Awake()
     {
         int id = bossToSpawn.GetComponent<Boss>().id;
+        print(id);
         if (!GameSessionData.instance.CheckBossExistence(id))
         {
 
@@ -28,6 +29,10 @@ public class SpawnBoss : MonoBehaviour
                 PathCreation.Examples.PathFollower ridleyPathFollower = boss.GetComponent<PathCreation.Examples.PathFollower>();
                 ridleyPathFollower.pathCreator = ridleyPath;
             }
+        }
+        else
+        {
+            Destroy(gameObject);
         }
     }
 

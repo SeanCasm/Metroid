@@ -62,6 +62,7 @@ namespace MetroidDX.Game.Interactable
                     sounds.audioMixer.SetFloat("SE volume", vol);
                     PauseInput.instance.Enable();
                     playerController.enabled = true;
+                    GameEvents.instance?.OnFluidRendered(true);
                     Destroy(transform.parent.gameObject);
                 }
             );
@@ -71,6 +72,7 @@ namespace MetroidDX.Game.Interactable
             Addressables.Release<GameObject>(SceneHandler.current.scenario);
             SceneHandler.current.scenario = g.Result;
             GameEvents.instance.RoomChange(g.Result.name.Split("(")[0]);
+            GameEvents.instance?.OnFluidRendered(false);
         }
     }
 }

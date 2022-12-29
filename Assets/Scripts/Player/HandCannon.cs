@@ -10,6 +10,7 @@ using MetroidDX.Player.Inventory;
 using static Metroid;
 using MetroidDX.GameInput;
 using MetroidDX.Events;
+using MetroidDX.Game.UI;
 
 namespace MetroidDX.Player.Gun
 {
@@ -163,6 +164,12 @@ namespace MetroidDX.Player.Gun
                 pool.EnableNextBombPoolObject();
             }
         }
+        public void TryResetBeforePlayerHurt()
+        {
+            if (!OverHeatBar.overHeated)
+                HandCannonInput.instance.SetFire(true);
+        }
+
         public void LoadData(GameData data)
         {
             limitedAmmo.Clear();

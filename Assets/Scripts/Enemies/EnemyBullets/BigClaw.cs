@@ -11,20 +11,19 @@ namespace MetroidDX.Enemy
     {
         [SerializeField] GameObject explosion;
         [SerializeField] GameObject damageCol, ground;
-        private Animator animator;
         public event Action OnDisable;
+        private SpriteRenderer spriteRenderer;
         private float curSpeed;
         new void Start()
         {
             base.Start();
             curSpeed = speed;
-            animator = GetComponentInChildren<Animator>();
+            spriteRenderer = GetComponent<SpriteRenderer>();
             transform.localScale = new Vector3(-direction.x, 1, 0);
         }
-        new void OnEnable()
+        private new void FixedUpdate()
         {
-            rigid.bodyType = RigidbodyType2D.Kinematic;
-            speed = curSpeed;
+            base.FixedUpdate();
         }
         new void OnTriggerEnter2D(Collider2D other)
         {
@@ -33,22 +32,37 @@ namespace MetroidDX.Enemy
                 base.speed = 0;
                 damageCol.SetActive(false);
                 ground.SetActive(true);
-                rigid.bodyType = RigidbodyType2D.Static;
-                Invoke("Break", livingTime / 2);
+                StartCoroutine(nameof(StartToDissapear));
             }
         }
-        void Break()
+        IEnumerator StartToDissapear()
         {
-            animator.SetTrigger("Disappear");
-            Invoke("Explode", livingTime / 2);
-        }
-        void Explode()
-        {
+            yield return new WaitForSeconds(3);
+            StartCoroutine(nameof(FadeSprite));
+            yield return new WaitForSeconds(6);
+            StopCoroutine(nameof(FadeSprite));
             ground.SetActive(false);
             Instantiate(explosion, transform.position, Quaternion.identity, null);
+            rigid.bodyType = RigidbodyType2D.Kinematic;
             damageCol.SetActive(true);
-            animator.Rebind();
+            speed = curSpeed;
             OnDisable?.Invoke();
+        }
+        IEnumerator FadeSprite()
+        {
+            while (gameObject.activeSelf)
+            {
+                for (float i = 1; i >= .5f; i -= Time.deltaTime)
+                {
+                    spriteRenderer.color = new Color(1, 1, 1, i);
+                    yield return null;
+                }
+                for (float i = .5f; i <= 1; i += Time.deltaTime)
+                {
+                    spriteRenderer.color = new Color(1, 1, 1, i);
+                    yield return null;
+                }
+            }
         }
     }
 }

@@ -320,7 +320,7 @@ namespace MetroidDX.Player
                 handCannon.OnStand?.Invoke();
 
             PlayerControllerInput.instance.Enable();
-            HandCannonInput.instance.SetFire(true);
+            handCannon.TryResetBeforePlayerHurt();
             groundChecker.checkFloor = enabled = true;
         }
         public void Freeze(bool freeze)

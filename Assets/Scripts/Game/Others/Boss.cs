@@ -11,14 +11,21 @@ namespace MetroidDX.Enemy
     {
         public List<Sensor> roomDoors = new List<Sensor>();
         protected bool quarterReached, halfReached, lowReached;
-        public int id => transform.position.GetHashCode();
+        public int id;
         protected void Start()
         {
             quarterReached = halfReached = lowReached = false;
         }
+        private void OnEnable()
+        {
+            foreach (Sensor door in roomDoors)
+                door.LockDoor();
+        }
         public void OnDeath()
         {
             GameSessionData.instance.AddBoss(id);
+            foreach (Sensor door in roomDoors)
+                door.EnableDoor();
         }
     }
 }

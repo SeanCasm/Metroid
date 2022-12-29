@@ -8,11 +8,12 @@ namespace MetroidDX.Enemy.IA
         [SerializeField] Collider2D detector;
         [SerializeField] GameObject target;
         private float currentSpeed;
-        private Vector3 playerPos;
+        private Vector3 targetPos;
         bool moving, detected, hide;
         // Start is called before the first frame update
         new void Awake()
         {
+            targetPos = target.transform.position;
             currentSpeed = speed;
             base.Awake();
         }
@@ -27,7 +28,6 @@ namespace MetroidDX.Enemy.IA
         }
         private void PlayerDetected()
         {
-            playerPos = pDetect.GetPlayerTransformCenter();
             detected = moving = true;
             detector.enabled = false;
         }
@@ -44,7 +44,7 @@ namespace MetroidDX.Enemy.IA
         private void FixedUpdate()
         {
             if (moving)
-                transform.position = Vector2.MoveTowards(transform.position, target.transform.position, speed * Time.deltaTime);
+                transform.position = Vector2.MoveTowards(transform.position, targetPos, speed * Time.deltaTime);
             else if (hide)
                 rigid.velocity = new Vector2(0, -.1f);
         }

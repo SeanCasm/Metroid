@@ -12,7 +12,7 @@ namespace MetroidDX.Game.UI
         private RectTransform progressHotBar;
         public static Action<float> SetFill;
         private float minHotProgress;
-        private bool overHeated;
+        public static bool overHeated;
         IEnumerator coroutine;
 
         #region Unity methods

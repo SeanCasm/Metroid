@@ -81,10 +81,7 @@ namespace MetroidDX.Enemy
             switch (collision.tag)
             {
                 case "Player":
-                    PlayerKnockBack playerKnockBack = collision.GetComponent<PlayerKnockBack>();
-                    playerKnockBack.HitPlayer(damage, transform.position.x);
-                    Instantiate(collisionParticles, collision.ClosestPoint(transform.position), Quaternion.identity);
-                    BackToShootPoint();
+                    SetDamage(collision);
                     break;
                 case "Suelo":
                     Instantiate(collisionParticles, collision.ClosestPoint(transform.position), Quaternion.identity);
@@ -92,6 +89,13 @@ namespace MetroidDX.Enemy
                     break;
 
             }
+        }
+        protected void SetDamage(Collider2D collision)
+        {
+            PlayerKnockBack playerKnockBack = collision.GetComponent<PlayerKnockBack>();
+            playerKnockBack.HitPlayer(damage, transform.position.x);
+            Instantiate(collisionParticles, collision.ClosestPoint(transform.position), Quaternion.identity);
+            BackToShootPoint();
         }
         protected void FixedUpdate()
         {

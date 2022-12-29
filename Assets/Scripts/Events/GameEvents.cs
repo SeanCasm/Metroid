@@ -22,7 +22,7 @@ namespace MetroidDX.Events
             }
         }
         public event Action<Vector3, Action> onDoorEnter;
-        public event Action onGameStart, onBossDead;
+        public event Action onGameStart;
         public event Action onGravityPickUp, onDashPickedUp;
         public event Action<int> onAmmoItemAcquired;
         public event Action<Vector3, string> onDoorOpened;
@@ -37,6 +37,12 @@ namespace MetroidDX.Events
         public event Action onMapTerminalCompleted;
         public Action<Vector2> OnMissileImpact;
         public Action<Vector2> OnCrumble;
+        public event Action<bool> fluidRender;
+        public void OnFluidRendered(bool s)
+        {
+            if (fluidRender != null)
+                fluidRender(s);
+        }
         public void DashPickedUp()
         {
             if (onDashPickedUp != null)
@@ -56,11 +62,6 @@ namespace MetroidDX.Events
         {
             if (onGravityPickUp != null)
                 onGravityPickUp();
-        }
-        public void BossDead()
-        {
-            if (onBossDead != null)
-                onBossDead();
         }
         public void DoorOpened(Vector3 pos, string tileSide)
         {
