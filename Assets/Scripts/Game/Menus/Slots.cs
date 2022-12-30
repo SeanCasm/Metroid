@@ -17,7 +17,7 @@ namespace MetroidDX.Game.UI
         [SerializeField] SaveAndLoad saveLoad;
         [Tooltip("Array of play time in order: slot-1,slot-2,slot-3")]
         [SerializeField] TextMeshProUGUI[] times;
-        private GameData data;
+        private GameData[] data;
         public int slotIndex { get; set; }
         void Start()
         {
@@ -29,17 +29,19 @@ namespace MetroidDX.Game.UI
         }
         public void LoadDataToSlots()
         {
+            data = new GameData[3];
             for (int i = 0; i < 3; i++)
             {
                 if (SaveSystem.FileExists(i))
                 {
-                    data = SaveSystem.LoadPlayerSlot(i);
+                    data[i] = SaveSystem.LoadPlayerSlot(i);
                     ShowItems(i);
                 }
             }
         }
         void ShowItems(int slotIndex)
         {
+            GameData data = this.data[slotIndex];
             int totalTanks = data.totalETanks;
             for (int i = 0; i < 4; i++)
             {
@@ -98,19 +100,19 @@ namespace MetroidDX.Game.UI
 
         public void Play()
         {
-            DataHandler.currentSlot = slotIndex;
             if (SaveSystem.FileExists(slotIndex))
             {
                 //load game data
                 SaveAndLoad.newGame = false;
                 saveLoad.LoadPlayerSlot(slotIndex);
-                DataHandler.gameData = data;
+                DataHandler.gameData = data[slotIndex];
                 SceneHandler.current.LoadFromSaveGame();
             }
             else
             {
                 //new game
                 SaveAndLoad.newGame = true;
+                DataHandler.currentSlot = slotIndex;
                 SceneHandler.current.LoadFromNewGame();
             }
         }

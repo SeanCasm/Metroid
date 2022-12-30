@@ -11,8 +11,11 @@ namespace MetroidDX.Game.Scenario
         }
         void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.CompareTag("Speed")) anim.SetTrigger("Destroy");
-            else base.CheckCollisionTag(other.tag);
+            base.CheckCollisionTag(other.tag);
+        }
+        public void DestroyAfterCollision()
+        {
+            anim.SetTrigger("Destroy");
         }
     }
 }

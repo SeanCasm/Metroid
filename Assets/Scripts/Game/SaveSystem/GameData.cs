@@ -26,7 +26,7 @@ namespace MetroidDX.Data
         public List<int> doorsUnlocked = new List<int>();
         public string timeString;
         public float time;
-        public GameData(PlayerInventory inventory, PlayerHealth energy, GameMapData map, float[] pos, HandCannon gun)
+        public GameData(PlayerInventory inventory, PlayerHealth energy, GameMapData map, HandCannon gun)
         {
             GameSessionData gameDataContainer = GameSessionData.instance;
             actualRoom = DataHandler.sectorName;
@@ -53,7 +53,7 @@ namespace MetroidDX.Data
             allBosses = new List<int>(gameDataContainer.bosess);
             doorsUnlocked = new List<int>(gameDataContainer.doors);
 
-            position = pos;
+            position = DataHandler.position;
 
             mapTerminals = new List<int>(gameDataContainer.mapTerminals);
         }
@@ -61,8 +61,6 @@ namespace MetroidDX.Data
         {
             foreach (var element in inventory.playerItems)
             {
-                Debug.Log(element.Key);
-                Debug.Log(element.Value);
                 this.items.Add((element.Key, element.Value));
             }
         }

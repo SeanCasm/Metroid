@@ -13,20 +13,18 @@ namespace MetroidDX.Data
     public static class SaveSystem
     {
         public static void SavePlayerSlot(PlayerInventory inventory, PlayerHealth health,
-            GameMapData map, float[] pos, int slotIndex, HandCannon gun)
+            GameMapData map, HandCannon gun)
         {
-            string slotPath = GetSlotPath(slotIndex);
+            Debug.Log(DataHandler.currentSlot);
+            string slotPath = GetSlotPath(DataHandler.currentSlot);
             BinaryFormatter formatter = new BinaryFormatter();
             string path = Application.persistentDataPath + slotPath;
             FileStream stream = new FileStream(path, FileMode.Create);
-            GameData data = new GameData(inventory, health, map, pos, gun);
+            GameData data = new GameData(inventory, health, map, gun);
             formatter.Serialize(stream, data);
             stream.Close();
         }
-        private static string GetSlotPath(int slotIndex)
-        {
-            return $"/player.xd{slotIndex + 1}";
-        }
+        private static string GetSlotPath(int slotIndex) => $"/player.xd{slotIndex}";
         public static bool FileExists(int slotIndex)
         {
             string path = Application.persistentDataPath + GetSlotPath(slotIndex);
@@ -34,9 +32,7 @@ namespace MetroidDX.Data
         }
         public static GameData LoadPlayerSlot(int slotIndex)
         {
-
             string path = Application.persistentDataPath + GetSlotPath(slotIndex);
-
             if (File.Exists(path))
             {
                 BinaryFormatter formatter = new BinaryFormatter();

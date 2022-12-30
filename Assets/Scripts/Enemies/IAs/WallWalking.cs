@@ -11,8 +11,8 @@ namespace MetroidDX.Enemy.IA
         [SerializeField] int direction;
         [SerializeField] float floorAware, wallAware, fallAware;
         [SerializeField] LayerMask groundLayer;
-        private Transform floorCorner, groundUnder;
-        private Vector2 slopePerp;
+        private Transform floorCorner, groundUnder, fallCheck;
+        private Vector2 slopePerp, movementDir;
         private WalkBehaviour walkBehaviour = WalkBehaviour.OnWalk;
         private float wallAngle, slopeAngle, curSpeed, prevAngle;
         private bool wallInFront, fall;
@@ -39,14 +39,17 @@ namespace MetroidDX.Enemy.IA
         new void Awake()
         {
             base.Awake();
+            movementDir = transform.right;
             curSpeed = speed;
             floorCorner = transform.GetChild(0);
-            groundUnder = transform.GetChild(transform.childCount - 1);
+            groundUnder = transform.GetChild(transform.childCount - 2);
+            fallCheck = transform.GetChild(transform.childCount - 1);
         }
         void Update()
         {
             if (!fall)
             {
+                movementDir = transform.right;
                 //Debug.DrawRay(transform.position, -transform.up * floorAware, Color.blue);
                 if (!Physics2D.Raycast(floorCorner.position, -transform.up, floorAware, groundLayer) && isWalking)
                 {
@@ -67,22 +70,22 @@ namespace MetroidDX.Enemy.IA
             }
             else
             {
-                RaycastHit2D hit;
-                if (hit = Physics2D.Raycast(groundUnder.position, -Vector2.up, fallAware, groundLayer))
+                RaycastHit2D hit = Physics2D.Raycast(fallCheck.position, Vector2.down, fallAware, groundLayer);
+                Debug.DrawRay(fallCheck.position, Vector2.down * fallAware, Color.red);
+                transform.eulerAngles = new Vector3(0, 0, 270);
+                if (hit)
                 {
-                    rigid.bodyType = RigidbodyType2D.Kinematic;
                     rigid.velocity = Vector2.zero;
                     fall = false;
                     transform.position = hit.point;
                     transform.eulerAngles = new Vector3(0, 0, 0);
-                    speed = curSpeed;
+                    curSpeed = speed;
                 }
             }
         }
         private void FixedUpdate()
         {
-            Vector2 vel = fall == true ? -Vector2.up : transform.right;
-            rigid.velocity = curSpeed * Time.deltaTime * vel;
+            rigid.velocity = curSpeed * Time.deltaTime * movementDir;
         }
         #endregion
         #region Private Methods 
@@ -98,6 +101,8 @@ namespace MetroidDX.Enemy.IA
         private void Fall()
         {
             fall = true;
+            movementDir = Vector2.down;
+            curSpeed *= 2;
         }
         private void CheckAlign()
         {

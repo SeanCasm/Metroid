@@ -180,6 +180,8 @@ namespace MetroidDX.Game.Map
                 if (!tiles.Exists(item => item.position == m.cellPos))
                     UpdateTileFromTerminal(m);
             }
+            yield return new WaitForSecondsRealtime(.5f);
+            Destroy(t);
         }
         #endregion
         public void LoadMap(GameData data)

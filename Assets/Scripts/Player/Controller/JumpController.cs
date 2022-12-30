@@ -24,7 +24,7 @@ namespace MetroidDX.Player
         [SerializeField] LayerMask groundLayer;
         [SerializeField] GroundChecker groundChecker;
         [Header("Misc events")]
-        [SerializeField] UnityEvent<bool> onScrew;
+        public UnityEvent<bool> onScrew;
         [SerializeField] UnityEvent<bool> onSticky;
         [Header("References")]
         [SerializeField] PlayerController playerController;
@@ -39,6 +39,7 @@ namespace MetroidDX.Player
         private bool firstAir;
         public bool sticky { get; private set; }
         public bool isFalling { get; set; }
+        public bool firstSpaceJump { get; set; }
         private bool screwEnable, spaceEnable, isJumping, onAirShoot, dashEnable;
         private bool spaceJump => onSpin && spaceEnable && !screwEnable;
         public bool screwAttack => onSpin && screwEnable;
@@ -161,10 +162,6 @@ namespace MetroidDX.Player
             StartCoroutine(nameof(StartJump));
             isJumping = true;
         }
-        public void DisableScrewWhenMorph()
-        {
-            onScrew?.Invoke(false);
-        }
         public void ChangeJumpForce(bool selected)
         {
             currentJumpForce = selected ? jumpForce * 1.15f : jumpForce;
@@ -178,6 +175,11 @@ namespace MetroidDX.Player
         {
             spaceEnable = true;
             SetSpaceJump();
+        }
+        public void SetSpaceFromAnimatorState(bool enable)
+        {
+            if (spaceEnable)
+                firstSpaceJump = enable;
         }
         public void EnableScrew()
         {
@@ -206,7 +208,7 @@ namespace MetroidDX.Player
         }
         public void FirstOnGround()
         {
-            onAirShoot = isFalling = isJumping = firstAir = false;
+            firstSpaceJump = onAirShoot = isFalling = isJumping = firstAir = false;
             CurrentJump = JumpType.None;
         }
 
@@ -251,8 +253,16 @@ namespace MetroidDX.Player
                 if (playerController.onMorphball && !groundChecker.isGrounded)
                     playerController.groundState = GroundState.Stand;
 
-                rb.velocity = Vector2.zero;
-                CurrentJump = JumpType.Spin;
+                if (groundChecker.isGrounded && !firstSpaceJump)
+                {
+                    rb.velocity = Vector2.zero;
+                    CurrentJump = JumpType.Spin;
+                }
+                else if (firstSpaceJump)
+                {
+                    rb.velocity = Vector2.zero;
+                    CurrentJump = JumpType.Spin;
+                }
             }
         }
 
@@ -318,7 +328,7 @@ namespace MetroidDX.Player
                 onAirShoot = true;
             }
         }
-        public void Jump(float spriteCenter, bool isAiming, bool onMorph, bool canStickyToWall)
+        public void Jump(float spriteCenter, bool onMorph, bool canStickyToWall)
         {
             this.spriteCenter = spriteCenter;
 

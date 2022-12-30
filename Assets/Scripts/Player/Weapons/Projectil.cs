@@ -37,7 +37,7 @@ namespace MetroidDX.Player.Weapon
             base.OnEnable();
             collided = false;
             Invoke("BackToGun", livingTime);
-            OverHeatBar.SetFill.Invoke(hotPoints);
+            OverHeatBar.onFire.Invoke(hotPoints);
             if (parent != null)
             {
 

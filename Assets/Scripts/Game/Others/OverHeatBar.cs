@@ -10,9 +10,9 @@ namespace MetroidDX.Game.UI
         [SerializeField] GameObject overHeat;
         [SerializeField] float resizeHorBarOverTime, maxBarSize;
         private RectTransform progressHotBar;
-        public static Action<float> SetFill;
+        public static Func<float, bool> onFire;
         private float minHotProgress;
-        public static bool overHeated;
+        public static bool overHeated { get; private set; }
         IEnumerator coroutine;
 
         #region Unity methods
@@ -22,8 +22,8 @@ namespace MetroidDX.Game.UI
             minHotProgress = progressHotBar.sizeDelta.x;
             coroutine = UnHotBar();
         }
-        private void OnEnable() => SetFill += SetHot;
-        private void OnDisable() => SetFill -= SetHot;
+        private void OnEnable() => onFire += SetHot;
+        private void OnDisable() => onFire -= SetHot;
         IEnumerator UnHotBar()
         {
             yield return new WaitForSeconds(1f);
@@ -43,7 +43,7 @@ namespace MetroidDX.Game.UI
         /// Adds hot points to hot progress bar.
         /// </summary>
         /// <param name="hotPointsAmount">total hot points to add to the hot progress bar</param>
-        public void SetHot(float hotPointsAmount)
+        public bool SetHot(float hotPointsAmount)
         {
             if (!overHeated)
             {
@@ -53,13 +53,14 @@ namespace MetroidDX.Game.UI
                 StartCoroutine(coroutine);
                 if (progressHotBar.sizeDelta.x >= maxBarSize)
                 {
-                    overHeated = true;
                     HandCannonInput.instance.SetFire(false);
                     progressHotBar.sizeDelta = new Vector2(maxBarSize, progressHotBar.sizeDelta.y);
                     overHeat.SetActive(true);
                     StartCoroutine(coroutine);
+                    return overHeated = true;
                 }
             }
+            return false;
         }
 
         public void ResetHeatBar() => progressHotBar.sizeDelta = new Vector2(0, progressHotBar.sizeDelta.y);

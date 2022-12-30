@@ -346,7 +346,6 @@ namespace MetroidDX.Player
         {
             if (groundState != GroundState.Land)
             {
-                jumpController.DisableScrewWhenMorph();
                 groundState = GroundState.Morphball;
                 aim.ResetAim();
                 anim.SetTrigger("DoMorph");
@@ -594,7 +593,10 @@ namespace MetroidDX.Player
             if (context.started)
             {
                 if (groundState != GroundState.Crouched)
-                    jumpController.Jump(spriteCenter, aim.isAiming, onMorphball, canStickyToWall);
+                {
+                    aim.ResetAim();
+                    jumpController.Jump(spriteCenter, onMorphball, canStickyToWall);
+                }
                 if (onMoonWalk)
                 {
                     groundState = GroundState.Stand;

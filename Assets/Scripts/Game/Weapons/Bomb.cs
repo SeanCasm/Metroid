@@ -22,7 +22,7 @@ namespace MetroidDX.Player.Weapon
         #region Unity methods
         protected new void OnEnable() {
             base.OnEnable();
-            OverHeatBar.SetFill.Invoke(hotPoints);
+            OverHeatBar.onFire.Invoke(hotPoints);
             Invoke("Explode", timeToExplode);
         }
         protected void Start() {

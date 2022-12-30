@@ -7,6 +7,7 @@ using static Metroid;
 using MetroidDX.Game.UI;
 using MetroidDX.Events;
 using UnityEngine.UI;
+using UnityEngine.Tilemaps;
 
 public class Map : MonoBehaviour, IMapActions
 {
@@ -16,6 +17,7 @@ public class Map : MonoBehaviour, IMapActions
     [SerializeField] float movementSpeed, newOrthoSize;
     [SerializeField] UnityEvent back, enable;
     [SerializeField] GameObject upArrow, rightArrow, downArrow, leftArrow;
+    [SerializeField] Tilemap mainTilemap;
     [Header("Cameras")]
     [SerializeField] CinemachineVirtualCamera mapVCAM;
     [SerializeField] Camera mapMainCam;
@@ -24,6 +26,7 @@ public class Map : MonoBehaviour, IMapActions
     private Transform pointer;
     private RenderTexture mainCamRenderTex, expandedTexture;
     private Vector2 initialPosition;
+    private Vector3 mapCenter;
     private Transform trParent => mapVCAM.transform.parent;
     private void Start()
     {
@@ -42,6 +45,7 @@ public class Map : MonoBehaviour, IMapActions
     public void Button_Enable()
     {
         MessageHandler.instance.HideMessage();
+        mapCenter = mainTilemap.localBounds.center;
         enable?.Invoke();
         mainCamRenderTex = mapMainCam.targetTexture;
         mapMainCam.targetTexture = expandedTexture;
@@ -99,7 +103,8 @@ public class Map : MonoBehaviour, IMapActions
     {
         if (context.started)
         {
-
+            StopAllCoroutines();
+            trParent.position = pointer.position;
         }
     }
 
@@ -113,14 +118,14 @@ public class Map : MonoBehaviour, IMapActions
         while (x != 0)
         {
             trParent.position = new Vector3(
-                Mathf.Clamp(trParent.position.x + (movementSpeed * x), initialPosition.x - limitX, initialPosition.x + limitX),
+                Mathf.Clamp(trParent.position.x + (movementSpeed * x), mapCenter.x - limitX, mapCenter.x + limitX),
                 trParent.position.y,
                 0f
             );
-            if (trParent.position.x >= initialPosition.x + limitX) rightArrow.SetActive(false);
+            if (trParent.position.x >= mapCenter.x + limitX) rightArrow.SetActive(false);
             else rightArrow.SetActive(true);
 
-            if (trParent.position.x <= initialPosition.x - limitX) leftArrow.SetActive(false);
+            if (trParent.position.x <= mapCenter.x - limitX) leftArrow.SetActive(false);
             else leftArrow.SetActive(true);
             yield return new WaitForSecondsRealtime(.1f);
         }
@@ -131,13 +136,13 @@ public class Map : MonoBehaviour, IMapActions
         {
             trParent.position = new Vector3(
                 trParent.position.x,
-                Mathf.Clamp(trParent.position.y + (movementSpeed * y), initialPosition.y - limitY, initialPosition.y + limitY),
+                Mathf.Clamp(trParent.position.y + (movementSpeed * y), mapCenter.y - limitY, mapCenter.y + limitY),
                 0f
             );
-            if (trParent.position.y >= initialPosition.y + limitY) upArrow.SetActive(false);
+            if (trParent.position.y >= mapCenter.y + limitY) upArrow.SetActive(false);
             else upArrow.SetActive(true);
 
-            if (trParent.position.y <= initialPosition.y - limitY) downArrow.SetActive(false);
+            if (trParent.position.y <= mapCenter.y - limitY) downArrow.SetActive(false);
             else downArrow.SetActive(true);
             yield return new WaitForSecondsRealtime(.1f);
         }

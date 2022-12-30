@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 6586686696230442107}
   - component: {fileID: 6586686696230442108}
   - component: {fileID: 6586686696230442109}
-  - component: {fileID: 729226613668164210}
   - component: {fileID: 5669440645377911599}
+  - component: {fileID: 5036287767531036006}
   m_Layer: 9
   m_Name: Atomic
   m_TagString: Untagged
@@ -109,24 +109,6 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!114 &729226613668164210
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6586686696230442110}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 83f056f5f912dd945a588e1300fbc42e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 0.56
-  detectPlayer: 1
-  stopAll: 1
-  ground:
-    serializedVersion: 2
-    m_Bits: 8
 --- !u!50 &5669440645377911599
 Rigidbody2D:
   serializedVersion: 4
@@ -148,6 +130,28 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &5036287767531036006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6586686696230442110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95b84ca1036b6f84f9c3a91d16ca2ef7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 1.12
+  detectPlayer: 0
+  stopAll: 0
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  verticalSpeed: 29
+  verticalTime: 1
+  groundDistance: 0.1
+  groundInFrontDistance: 0.16
 --- !u!1 &8833819837983755383
 GameObject:
   m_ObjectHideFlags: 0

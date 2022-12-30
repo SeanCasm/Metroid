@@ -12,7 +12,6 @@ namespace MetroidDX.Game.UI
     public class MainMenu : MonoBehaviour
     {
         public static MainMenu current;
-        [SerializeField] MainMenuInput mainMenuInput;
         [SerializeField] Slots slotsReference;
         [SerializeField] GameObject slotsPanel, slotShow, eraseConfirmText, slotOptionsPanel;
         [SerializeField] Button eraseButton, continueButton;

@@ -67,19 +67,24 @@ namespace MetroidDX.Player.Habilities
         private void OnCollisionEnter2D(Collision2D col)
         {
             if (!enabled) return;
-
+            SpeedBlock speedBlock;
+            col.gameObject.TryGetComponent<SpeedBlock>(out speedBlock);
             if (col.gameObject.CompareTag("Enemy"))
             {
                 EnemyHealth enemy = col.gameObject.GetComponent<EnemyHealth>();
                 enemy.Take(damage);
             }
             else
-            if ((col.gameObject.CompareTag("Suelo") || col.gameObject.CompareTag("Crumble")) && !col.gameObject.GetComponent<SpeedBlock>())
+            if ((col.gameObject.CompareTag("Suelo") ||
+                col.gameObject.CompareTag("Crumble")) &&
+                !col.gameObject.GetComponent<SpeedBlock>())
             {
                 OnCollision();
                 Invoke("DisableShinespark", 1.1f);
                 health.Take(20);
             }
+            else if (speedBlock != null)
+                speedBlock.DestroyAfterCollision();
         }
         private void DisableShinespark()
         {
