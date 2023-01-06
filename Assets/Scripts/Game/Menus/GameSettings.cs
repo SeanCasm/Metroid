@@ -11,11 +11,9 @@ public class GameSettings : MonoBehaviour
 {
     [SerializeField] AudioMixer audioMixer, musicMixer;
     [SerializeField] float initialVolumeLevel;
-    [SerializeField] TMPro.TextMeshProUGUI sliderValue;
     [SerializeField] Slider soundSlider, musicSlider, quality;
     [SerializeField] Toggle fullScreen;
     [SerializeField] RenderPipelineAsset[] qualityLevels;
-    [SerializeField] TouchpadHandler touchpadHandler;
     [SerializeField] AudioSource soundSource, musicSource;
     private float volumeLevel, musicLevel;
     private const string soundVolume = "SE volume";
@@ -55,10 +53,6 @@ public class GameSettings : MonoBehaviour
 
         }
         else musicMixer.SetFloat(musicVolume, Mathf.Log10(initialVolumeLevel) * 20);
-    }
-    public void RestoreBindings()
-    {
-        BaseGameInput.current.ResetBindings();
     }
     #region Sounds volume
     public void SetEffectsVolume(float volume)
@@ -120,5 +114,6 @@ public class GameSettings : MonoBehaviour
     {
         Application.Quit();
     }
+    
 
 }

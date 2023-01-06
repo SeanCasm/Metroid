@@ -14,7 +14,7 @@ namespace MetroidDX.Game.Map
         int posX;
         int posY;
 
-        public TileGameMap(string tileName, int areaType, bool itemGathered, bool explored, Vector2Int pos, string[] doors)
+        public TileGameMap(string tileName, int areaType, bool itemGathered, bool explored, Vector3Int pos, string[] doors)
         {
             this.tileName = tileName;
             this.areaType = areaType;
@@ -23,7 +23,9 @@ namespace MetroidDX.Game.Map
             this.posX = pos.x;
             this.posY = pos.y;
             this.doors = doors;
+
         }
+        public bool ComparePosition(Vector3Int pos) => pos.x == posX && pos.y == posY;
         public Vector3Int position => new Vector3Int(posX, posY, 0);
         public (string, int, bool, bool, int, int, string[]) DataToTuple()
         {

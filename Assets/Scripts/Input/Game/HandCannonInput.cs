@@ -1,36 +1,53 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Player.Gun;
 using UnityEngine;
-using static Metroid;
+using UnityEngine.InputSystem;
 
 namespace MetroidDX.GameInput
 {
     public class HandCannonInput : MonoBehaviour
     {
         public static HandCannonInput instance;
-        private void Awake()
+        InputActionMap am;
+        HandCannon handCannon;
+        private void OnEnable()
         {
             instance = this;
+            am = BaseGameInput.current.GetActionMap("HandCannon");
         }
-        public void EnableAndSetCallbacks(IHandCannonActions callbacks)
+        private void OnDisable()
         {
-            BaseGameInput.current.inputClass.HandCannon.SetCallbacks(callbacks);
-            BaseGameInput.current.inputClass.HandCannon.Enable();
+            am.FindAction("Tab").started -= handCannon.OnTabStart;
+            am.FindAction("Tab").performed -= handCannon.OnTabPerform;
+            am.FindAction("Fire").started -= handCannon.OnFireStart;
+            am.FindAction("Fire").performed -= handCannon.OnFirePerform;
+            am.FindAction("Fire").canceled -= handCannon.OnFireCancel;
+        }
+        public void EnableAndSetCallbacks(HandCannon handCannon)
+        {
+            this.handCannon = handCannon;
+            am.FindAction("Tab").started += handCannon.OnTabStart;
+            am.FindAction("Tab").performed += handCannon.OnTabPerform;
+            am.FindAction("Fire").started += handCannon.OnFireStart;
+            am.FindAction("Fire").performed += handCannon.OnFirePerform;
+            am.FindAction("Fire").canceled += handCannon.OnFireCancel;
+            am.Enable();
         }
         public void SetFire(bool enable)
         {
             if (enable)
-                BaseGameInput.current.inputClass.HandCannon.Fire.Enable();
+                am.FindAction("Fire").Enable();
             else
-                BaseGameInput.current.inputClass.HandCannon.Fire.Disable();
+                am.FindAction("Fire").Disable();
         }
         public void Disable()
         {
-            BaseGameInput.current.inputClass.HandCannon.Disable();
+            am.Disable();
         }
         public void Enable()
         {
-            BaseGameInput.current.inputClass.HandCannon.Enable();
+            am.Enable();
         }
     }
 }

@@ -3190,7 +3190,7 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 859753143}
+        - m_Target: {fileID: 0}
           m_TargetAssemblyTypeName: MetroidDX.Android.UI.SelectorFromHUD, Assembly-CSharp
           m_MethodName: TryEquipAmmo
           m_Mode: 3
@@ -3300,7 +3300,7 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 859753143}
+        - m_Target: {fileID: 0}
           m_TargetAssemblyTypeName: MetroidDX.Android.UI.SelectorFromHUD, Assembly-CSharp
           m_MethodName: TryEquipAmmo
           m_Mode: 3
@@ -3797,7 +3797,7 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 859753143}
+        - m_Target: {fileID: 0}
           m_TargetAssemblyTypeName: MetroidDX.Android.UI.SelectorFromHUD, Assembly-CSharp
           m_MethodName: TryEquipAmmo
           m_Mode: 3
@@ -6193,11 +6193,11 @@ PrefabInstance:
       objectReference: {fileID: 1728978587}
     - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
       propertyPath: limitX
-      value: 6
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
       propertyPath: limitY
-      value: 6
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
       propertyPath: mapVCAM
@@ -6231,6 +6231,10 @@ PrefabInstance:
       propertyPath: mainTilemap
       value: 
       objectReference: {fileID: 684591090}
+    - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
+      propertyPath: newOrthoSize
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
       propertyPath: fullscreenMap
       value: 
@@ -6281,7 +6285,7 @@ PrefabInstance:
       objectReference: {fileID: 684591088}
     - target: {fileID: 3896840322745034202, guid: 347762ab402225348919782621c565d3, type: 3}
       propertyPath: m_RootOrder
-      value: 13
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 3896840322745034202, guid: 347762ab402225348919782621c565d3, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6561,11 +6565,11 @@ MonoBehaviour:
   m_Follow: {fileID: 684591087}
   m_Lens:
     FieldOfView: 64
-    OrthographicSize: 1.16
+    OrthographicSize: 7
     NearClipPlane: 3.9
     FarClipPlane: 4949.1
     Dutch: 0
-    ModeOverride: 0
+    ModeOverride: 1
     LensShift: {x: 0, y: 0}
     GateFit: 2
     m_SensorSize: {x: 1, y: 1}
@@ -7731,7 +7735,7 @@ AudioSource:
   m_GameObject: {fileID: 827539492}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 7264074854812415809, guid: de11f8d6370b5c7499aea12003178512, type: 2}
+  OutputAudioMixerGroup: {fileID: 24300002, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
   m_audioClip: {fileID: 8300000, guid: fceffe73474adee4f9dbd9a89b270a12, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -7831,7 +7835,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 14
+  m_RootOrder: 13
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &827539495
 MonoBehaviour:
@@ -7928,50 +7932,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 7
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &859753142
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 859753144}
-  - component: {fileID: 859753143}
-  m_Layer: 0
-  m_Name: '[ANDROID]'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &859753143
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 859753142}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 369271e48400602459bc7ababce3d54a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!4 &859753144
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 859753142}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 40.411488, y: 0.6231213, z: -119.93908}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_RootOrder: 11
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &861481427
 GameObject:
@@ -10073,7 +10033,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 293.1348, y: 44}
+  m_SizeDelta: {x: 310, y: 64}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &1120454041
 MonoBehaviour:
@@ -12335,7 +12295,7 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 859753143}
+        - m_Target: {fileID: 0}
           m_TargetAssemblyTypeName: MetroidDX.Android.UI.SelectorFromHUD, Assembly-CSharp
           m_MethodName: TryEquipAmmo
           m_Mode: 3
@@ -13940,7 +13900,7 @@ Transform:
   - {fileID: 698017215}
   - {fileID: 2073544763}
   m_Father: {fileID: 0}
-  m_RootOrder: 12
+  m_RootOrder: 11
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1658311183
 GameObject:
@@ -17636,8 +17596,8 @@ Camera:
   near clip plane: 3.9
   far clip plane: 4949.1
   field of view: 64
-  orthographic: 0
-  orthographic size: 1.16
+  orthographic: 1
+  orthographic size: 7
   m_Depth: 2
   m_CullingMask:
     serializedVersion: 2

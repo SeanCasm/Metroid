@@ -2,6 +2,8 @@ using MetroidDX.GameInput;
 using MetroidDX.Player;
 using UnityEngine;
 using MetroidDX.Events;
+using MetroidDX.Game.UI;
+
 namespace MetroidDX.Game.Scenario
 {
     public class Station : MonoBehaviour
@@ -31,7 +33,7 @@ namespace MetroidDX.Game.Scenario
         {
             PlayerControllerInput.instance.Disable();
             HandCannonInput.instance.Disable();
-            PauseInput.instance.Disable();
+            Pause.current.Disable();
         }
         protected void DisableArms()
         {
@@ -41,7 +43,7 @@ namespace MetroidDX.Game.Scenario
         protected void EnableInputs()
         {
             PlayerControllerInput.instance.Enable();
-            PauseInput.instance.Enable();
+            Pause.current.Enable();
             HandCannonInput.instance.Enable();
         }
     }

@@ -7,7 +7,7 @@ namespace MetroidDX.Game.Scenario.Items
     public class ItemAcquired : MonoBehaviour, ICollecteable
     {
         #region Properties
-        [SerializeField] string message;
+        public string message;
         [SerializeField] int iD;
         [SerializeField] ItemType itemType;
 

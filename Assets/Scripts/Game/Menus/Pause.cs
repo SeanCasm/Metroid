@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
-using static Metroid;
 using MetroidDX.GameInput;
 using MetroidDX.Game.UI.Animations;
 using MetroidDX.Audio;
@@ -13,9 +12,10 @@ using UnityEngine.EventSystems;
 
 namespace MetroidDX.Game.UI
 {
-    public class Pause : MonoBehaviour, IPauseActions
+    public class Pause : MonoBehaviour
     {
         #region Properties
+        public static Pause current;
         [SerializeField] UnityEvent<bool> onPause;
         [SerializeField] UnityEvent backToMain;
         [SerializeField] UnityEvent<bool> onPlayerMenuPause;
@@ -25,16 +25,33 @@ namespace MetroidDX.Game.UI
         public CurrentMenu currentMenu { get; set; } = CurrentMenu.None;
         public PauseType pauseType { get; set; } = PauseType.None;
         public static System.Action<bool> onGamePause;
+        InputActionMap pauseActions;
         #endregion
         #region Unity Methods
+        private void Awake()
+        {
+            current = this;
+        }
         private void OnEnable()
         {
-            PauseInput.instance.EnableAndSetCallbacks(this);
+            pauseActions = BaseGameInput.current.GetActionMap("Pause");
+            pauseActions.FindAction("Pause").started += OnPause;
+            pauseActions.FindAction("Cancel").started += OnCancel;
+            pauseActions.FindAction("AD").started += OnAD;
+            pauseActions.FindAction("Menu").started += OnMenu;
+            SetPauseMenu(false);
+            Enable();
         }
-
+        private void OnDisable()
+        {
+            pauseActions.FindAction("Pause").started -= OnPause;
+            pauseActions.FindAction("Cancel").started -= OnCancel;
+            pauseActions.FindAction("AD").started -= OnAD;
+            pauseActions.FindAction("Menu").started -= OnMenu;
+        }
         #endregion
         #region Main pause
-        void IPauseActions.OnPause(InputAction.CallbackContext context)
+        void OnPause(InputAction.CallbackContext context)
         {
             if (context.started)
             {
@@ -43,6 +60,29 @@ namespace MetroidDX.Game.UI
                 else if (DataHandler.navigationMenu == NavigationMenu.None && currentMenu == CurrentMenu.None)
                     SetPause();
             }
+        }
+        private void SetPauseMenu(bool enabled)
+        {
+            if (enabled)
+                pauseActions.FindAction("AD").Enable();
+            else
+                pauseActions.FindAction("AD").Disable();
+        }
+        public void SetActivePause(bool active)
+        {
+            if (active)
+                pauseActions.FindAction("Pause").Enable();
+            else
+                pauseActions.FindAction("Pause").Disable();
+        }
+        public void Disable()
+        {
+            pauseActions.Disable();
+        }
+        public void Enable(bool enableAD = false)
+        {
+            pauseActions.Enable();
+            SetPauseMenu(enableAD);
         }
         private void SetPause()
         {
@@ -54,6 +94,7 @@ namespace MetroidDX.Game.UI
             GlobalMusic.current.HalfVolume();
             HandCannonInput.instance.Disable();
         }
+
         public void BackToMainMenu()
         {
             Time.timeScale = 1;
@@ -62,7 +103,7 @@ namespace MetroidDX.Game.UI
             AudioListener.pause = false;
             PlayerControllerInput.instance.Disable();
             HandCannonInput.instance.Disable();
-            PauseInput.instance.Disable();
+            Disable();
             FadeAnimationCanvas.instance.StartFadeIn(() =>
             {
                 GlobalMusic.current.Stop();
@@ -82,13 +123,13 @@ namespace MetroidDX.Game.UI
             PlayerControllerInput.instance.InvokeUnscaledActions();
             GlobalMusic.current.RestoreVolume();
             HandCannonInput.instance.Enable();
-            PauseInput.instance.SetPauseMenu(false);
+            SetPauseMenu(false);
             pauseType = PauseType.None;
         }
         public void Options()
         {
             SettingsMenu.instance.Enable();
-            PauseInput.instance.SetActivePause(false);
+            SetActivePause(false);
         }
         public void QuitGame()
         {
@@ -106,7 +147,7 @@ namespace MetroidDX.Game.UI
                     backToMain.Invoke();
                     SettingsMenu.instance.DisableOptions();
                     DataHandler.navigationMenu = NavigationMenu.Pause;
-                    PauseInput.instance.SetActivePause(true);
+                    SetActivePause(true);
                     break;
                 case NavigationMenu.Audio:
                     SettingsMenu.instance.DisableAudioMenu();
@@ -174,7 +215,7 @@ namespace MetroidDX.Game.UI
         private void OpenSelection()
         {
             currentMenu = CurrentMenu.Selection;
-            PauseInput.instance.SetPauseMenu(true);
+            SetPauseMenu(true);
             onPlayerMenuPause?.Invoke(true);
             Time.timeScale = 0;
             PlayerControllerInput.instance.Disable();
@@ -188,7 +229,7 @@ namespace MetroidDX.Game.UI
             PlayerControllerInput.instance.Enable();
             HandCannonInput.instance.Enable();
             GlobalMusic.current.RestoreVolume();
-            PauseInput.instance.SetPauseMenu(false);
+            SetPauseMenu(false);
             currentMenu = CurrentMenu.None;
             pauseType = PauseType.None;
         }
@@ -208,14 +249,14 @@ namespace MetroidDX.Game.UI
         public void EnableInputFromMap()
         {
             currentMenu = CurrentMenu.Selection;
-            PauseInput.instance.Enable(true);
+            Enable(true);
         }
 
         public void EnableMinimap()
         {
             minimapPress?.Invoke();
             currentMenu = CurrentMenu.Map;
-            PauseInput.instance.SetPauseMenu(false);
+            SetPauseMenu(false);
         }
         /// <summary>
         /// Called in android button press

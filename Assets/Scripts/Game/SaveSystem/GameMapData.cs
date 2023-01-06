@@ -50,21 +50,18 @@ namespace MetroidDX.Game.Map
                 currentArea = obj.Result;
                 currentArea.transform.SetParent(transform);
                 currentArea.transform.localScale = Vector3.one;
-                currentArea.SetActive(true);
                 currentArea.name = currentArea.name.Split("(")[0];
+                currentArea.SetActive(true);
             };
         }
         public void UpdateTile(MiniMap miniMap)
         {
             playerIcon.position = miniMap.transform.position;
-            TileGameMap c = tiles.Find(item => item.position == miniMap.cellPos);
+            
+            TileGameMap c = tiles.FirstOrDefault(item => item.ComparePosition(miniMap.cellPos));
             if (c == null)
             {
-                if (!miniMap.explored && !miniMap.itemCollected)
-                    TileRegister(miniMap, false, true);
-                else if (miniMap.explored && miniMap.itemCollected)
-                    UpdateTileRegistered(miniMap);
-
+                TileRegister(miniMap, false, true);
             }
             else
             {
@@ -87,6 +84,7 @@ namespace MetroidDX.Game.Map
         }
         private void TileRegister(MiniMap miniMap, bool fromTerminal = false, bool explored = false)
         {
+            // print($"Ref: {miniMap}");
             // print($"Tile: {miniMap.tile}");
             // print($"Cellpos: {miniMap.cellPos}");
             // print($"Area: {miniMap.areaType}");
@@ -97,7 +95,7 @@ namespace MetroidDX.Game.Map
                 (int)miniMap.areaType,
                 miniMap.itemCollected,
                 explored,
-                new Vector2Int(miniMap.cellPos.x, miniMap.cellPos.y),
+                new Vector3Int(miniMap.cellPos.x, miniMap.cellPos.y),
                 miniMap.doorPositionAndType
             ));
             MapTileCreator mapTileCreator = new MapTileCreator(mainTilemap, miniMap.doorPositionAndType, miniMap.cellPos);
@@ -193,7 +191,7 @@ namespace MetroidDX.Game.Map
                     tile.Item2,
                     tile.Item3,
                     tile.Item4,
-                    new Vector2Int(tile.Item5, tile.Item6),
+                    new Vector3Int(tile.Item5, tile.Item6),
                     tile.Item7
                 ));
             }

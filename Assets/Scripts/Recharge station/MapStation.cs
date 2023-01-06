@@ -74,7 +74,7 @@ namespace MetroidDX.Game.Scenario
                     FadeAnimationCanvas.instance.StartFadeOut();
 
                     PlayerControllerInput.instance.Disable();
-                    PauseInput.instance.Disable();
+                    Pause.current.Disable();
                     HandCannonInput.instance.Disable();
                     TurnOff();
                 }

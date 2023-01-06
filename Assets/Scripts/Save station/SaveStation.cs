@@ -29,18 +29,15 @@ namespace MetroidDX.Game.Interactable
             && References.current.playerController.groundState != GroundState.Morphball)
             {
                 loaded = true;
-                References.current.playerController.OnEvent(spawn.position, 2f);
-                SaveGame();
+                References.current.playerController.OnSave(spawn.position, 2f);
+                OnSaveStation();
             }
         }
         private void OnSaveStation()
         {
-            PauseInput.instance.Disable();
+            Pause.current.Disable();
             HandCannonInput.instance.Disable();
             MessageHandler.instance.SetMessage("Save completed");
-        }
-        private void SaveGame()
-        {
             DataHandler.position = new float[] { spawn.position.x, spawn.position.y, spawn.position.z };
             DataHandler.sectorName = sectorName;
             SaveSystem.SavePlayerSlot(

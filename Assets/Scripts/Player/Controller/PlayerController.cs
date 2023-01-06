@@ -6,11 +6,12 @@ using MetroidDX.GameInput;
 using MetroidDX.Player.Gun;
 using MetroidDX.Player.Habilities;
 using MetroidDX.Events;
-using static Metroid;
+using UnityEngine.InputSystem.Interactions;
+using MetroidDX.Game.UI;
 
 namespace MetroidDX.Player
 {
-    public class PlayerController : MonoBehaviour, IPlayerActions
+    public class PlayerController : MonoBehaviour
     {
         #region Properties
         [Header("References")]
@@ -158,7 +159,7 @@ namespace MetroidDX.Player
             if (!groundChecker.isGrounded && groundState != GroundState.Land)
                 jumpController.AirMovement(xVelocity * .80f, slow);
         }
-        public void OnEvent(Vector2 position, float time)
+        public void OnSave(Vector2 position, float time)
         {
             ResetState();
             groundState = GroundState.Event;
@@ -174,7 +175,7 @@ namespace MetroidDX.Player
         public void StopAnimation()
         {
             groundState = GroundState.Stand;
-            PauseInput.instance.Enable();
+            Pause.current.Enable();
             PlayerControllerInput.instance.Enable();
             HandCannonInput.instance.Enable();
         }
@@ -465,7 +466,7 @@ namespace MetroidDX.Player
             transform.eulerAngles = value ? new Vector2(0, 180) : new Vector2(0, 0);
         }
         #endregion
-        public void OnHorizontal(InputAction.CallbackContext context)
+        public void OnHorizontalStart(InputAction.CallbackContext context)
         {
             xInput = (int)context.ReadValue<float>();
             if (context.started && groundState != GroundState.MoonWalk)
@@ -474,7 +475,11 @@ namespace MetroidDX.Player
                 if (Time.timeScale > 0) StartedHorizontal();
                 else PlayerControllerInput.instance.AddToUnscaledActions(2, StartedHorizontal);
             }
-            else if (context.canceled && groundState != GroundState.MoonWalk)
+        }
+        public void OnHorizontalCancel(InputAction.CallbackContext context)
+        {
+            xInput = (int)context.ReadValue<float>();
+            if (context.canceled && groundState != GroundState.MoonWalk)
             {
                 if (Time.timeScale > 0) CancelHorizontalDelayed();
                 else PlayerControllerInput.instance.AddToUnscaledActions(0, CancelHorizontalDelayed);
@@ -484,11 +489,12 @@ namespace MetroidDX.Player
         {
             aim.HorizontalCanceled();
 
-            if (!groundChecker.isGrounded)
+            //fixs a bug when player unmorph while moving on ground and 
+            //still pressing horizontal
+            if (groundState == GroundState.Crouched)
                 return;
 
-            if (!onMorphball)
-                DelayCanceledHozizontal();
+            DelayCanceledHozizontal();
         }
 
         private void DelayCanceledHozizontal()
@@ -516,7 +522,6 @@ namespace MetroidDX.Player
                 yield return null;
             }
             xInput = 0;
-            // playerRunning.StopRun();
         }
         void StartedHorizontal()
         {
@@ -546,7 +551,7 @@ namespace MetroidDX.Player
 
             shinespark.TrySetDirection(xInput, anim);
         }
-        public void OnVertical(InputAction.CallbackContext context)
+        public void OnVerticalStart(InputAction.CallbackContext context)
         {
             yInput = (int)context.ReadValue<float>();
             if (context.started && !jumpController.sticky)
@@ -554,16 +559,20 @@ namespace MetroidDX.Player
                 if (Time.timeScale > 0) StartedAction();
                 else PlayerControllerInput.instance.AddToUnscaledActions(3, StartedAction);
             }
-            else if (context.canceled)
-            {
-                if (Time.timeScale > 0) CanceledAction();
-                else PlayerControllerInput.instance.AddToUnscaledActions(1, CanceledAction);
-            }
 
             void StartedAction()
             {
                 if (yInput > 0f) CheckAimUp();
                 else if (yInput < 0f) CheckAimDown();
+            }
+        }
+        public void OnVerticalCancel(InputAction.CallbackContext context)
+        {
+            yInput = (int)context.ReadValue<float>();
+            if (context.canceled)
+            {
+                if (Time.timeScale > 0) CanceledAction();
+                else PlayerControllerInput.instance.AddToUnscaledActions(1, CanceledAction);
             }
 
             void CanceledAction()
@@ -588,7 +597,7 @@ namespace MetroidDX.Player
                     playerRunning.StopRun();
             }
         }
-        public void OnJump(InputAction.CallbackContext context)
+        public void OnJumpStart(InputAction.CallbackContext context)
         {
             if (context.started)
             {
@@ -603,42 +612,49 @@ namespace MetroidDX.Player
                     StartedHorizontal();
                 }
             }
-            else if (context.canceled)
-            {
-                if (groundState != GroundState.Crouched)
-                    jumpController.StopJump();
-            }
+        }
+        public void OnJumpCancel(InputAction.CallbackContext context)
+        {
+            if (context.canceled && groundState != GroundState.Crouched)
+                jumpController.StopJump();
         }
 
-        public void OnAngleAimUp(InputAction.CallbackContext context)
+        public void OnAngleAimUpStart(InputAction.CallbackContext context)
         {
             if (context.started && !jumpController.sticky)
                 DoAngleAimUp();
-            else if (context.canceled)
-                aim.AngleAimUpCanceled();
-
         }
-        public void OnAngleAimDown(InputAction.CallbackContext context)
+        public void OnAngleAimUpCancel(InputAction.CallbackContext context)
+        {
+            if (context.canceled)
+                aim.AngleAimUpCanceled();
+        }
+        public void OnAngleAimDownStart(InputAction.CallbackContext context)
         {
             if (context.started && !jumpController.sticky)
                 DoAngleAimDown();
-            else if (context.canceled)
+        }
+        public void OnAngleAimDownCancel(InputAction.CallbackContext context)
+        {
+            if (context.canceled)
                 aim.AngleAimDownCanceled();
         }
 
-        public void OnMoonWalk(InputAction.CallbackContext context)
+        public void OnMoonWalkStart(InputAction.CallbackContext context)
         {
-            if (context.started)
+            if (context.started && context.interaction is HoldInteraction)
             {
                 if (groundState == GroundState.Stand && !isMoving && groundChecker.isGrounded && aim.aimUpDown == 0)
                     groundState = GroundState.MoonWalk;
             }
-            else if (context.canceled)
+        }
+        public void OnMoonWalkCancel(InputAction.CallbackContext context)
+        {
+            if (context.canceled)
             {
                 groundState = GroundState.Stand;
                 StartedHorizontal();
             }
-
         }
     }
     public enum Status

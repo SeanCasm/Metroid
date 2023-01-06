@@ -6,6 +6,7 @@ using MetroidDX.Game.Health;
 using MetroidDX.Data;
 using MetroidDX.Events;
 using MetroidDX.GameInput;
+using MetroidDX.Game.UI;
 
 namespace MetroidDX.Player.Health
 {
@@ -201,7 +202,7 @@ namespace MetroidDX.Player.Health
         {
             PlayerEvents.current.PlayerDeathStart();
             PlayerControllerInput.instance.Disable();
-            PauseInput.instance.Disable();
+            Pause.current.Disable();
             HandCannonInput.instance.Disable();
             CancelInvoke();
 

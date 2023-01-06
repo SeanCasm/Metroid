@@ -112,7 +112,7 @@ namespace MetroidDX.Game.Scenario.Items
         }
         public void HandlePickupItem(ItemAcquired itemS)
         {
-            SetPickupMessage($"{itemS.name} picked up");
+            SetPickupMessage($"{itemS.name} picked up <br>{itemS.message}");
             ItemAcquired(itemS);
         }
         public void HandlePickupReserve(ReserveAcquired reserveItem)
@@ -122,7 +122,7 @@ namespace MetroidDX.Game.Scenario.Items
         }
         private void SetPickupMessage(string msg)
         {
-            MessageHandler.instance.SetMessage(msg, 3f);
+            MessageHandler.instance.SetMessage(msg, 5.5f);
         }
         #endregion
     }

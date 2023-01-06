@@ -5,20 +5,19 @@ using UnityEngine.InputSystem;
 using TMPro;
 using MetroidDX.GameInput;
 using static UnityEngine.InputSystem.InputActionRebindingExtensions;
-using UnityEngine.InputSystem.Utilities;
 
 namespace MetroidDX.Game.UI
 {
-    public class KeySet : MonoBehaviour
+    public class RebindKey : MonoBehaviour
     {
         [SerializeField] bool keyboardKey = true;
-        [SerializeField] InputActionReference actionReference;
         [SerializeField] int compositeIndex, compositeIndexUI = -1;
         [SerializeField] InputActionReference[] duplicates;
+        public InputActionReference actionReference;
         private string actionTextAux;
         private const string text = "Waiting input...";
         private InputActionRebindingExtensions.RebindingOperation rebindingOperation;
-        private bool binding;
+        private bool binding, prevDisabled;
         private TextMeshProUGUI keyText, actionText;
         public void Start()
         {
@@ -58,6 +57,7 @@ namespace MetroidDX.Game.UI
         public void PerformIR()
         {
             binding = true;
+            prevDisabled = actionReference.action.actionMap.enabled == false;
             actionReference.action.Disable();
             if (keyboardKey)
             {
@@ -83,7 +83,6 @@ namespace MetroidDX.Game.UI
         private void OnMatch(RebindingOperation op)
         {
             op.Cancel();
-            print(op);
             StartRebinding();
         }
         private void RebindCancel()
@@ -98,7 +97,8 @@ namespace MetroidDX.Game.UI
         private void RebindComplete(RebindingOperation op)
         {
             binding = false;
-            actionReference.action.Enable();
+            if (!prevDisabled)
+                actionReference.action.Enable();
             keyText.text = BindToText();
             string path = rebindingOperation.selectedControl.path;
             if (duplicates.Length > 0 && duplicates != null)
@@ -119,9 +119,13 @@ namespace MetroidDX.Game.UI
 
             rebindingOperation.Dispose();
             actionText.text = actionTextAux;
-
-            string rebinds = actionReference.action.SaveBindingOverridesAsJson();
-            BaseGameInput.current.SaveBindings(rebinds);
+            BaseGameInput.current.SaveBindings();
+        }
+        public void RemoveRebindsAndUpdateDisplay()
+        {
+            actionReference.action.RemoveAllBindingOverrides();
+            keyText.text = BindToText();
+            PlayerPrefs.DeleteKey("rebinds");
         }
     }
 }

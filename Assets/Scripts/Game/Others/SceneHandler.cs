@@ -41,7 +41,7 @@ namespace MetroidDX.Game
         {
             inputModule.enabled = true;
             AsyncOperation operation = SceneManager.LoadSceneAsync(2, LoadSceneMode.Single);
-            StartCoroutine(WaitForSceneLoadedGame(operation));
+            StartCoroutine(WaitForRetryScene(operation));
         }
         public void LoadFromNewGame()
         {
@@ -69,6 +69,13 @@ namespace MetroidDX.Game
                 AsyncOperation operation = SceneManager.LoadSceneAsync(1, LoadSceneMode.Single);
                 StartCoroutine(WaitForSceneLoadedGame(operation));
             });
+        }
+        IEnumerator WaitForRetryScene(AsyncOperation operation)
+        {
+            while (!operation.isDone)
+            {
+                yield return null;
+            }
         }
         IEnumerator WaitForSceneLoadedGame(AsyncOperation operation)
         {

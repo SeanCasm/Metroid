@@ -1,4 +1,5 @@
 using System.Collections;
+using MetroidDX.Game.UI;
 using MetroidDX.GameInput;
 using MetroidDX.Player;
 using UnityEngine;
@@ -30,9 +31,9 @@ namespace MetroidDX.Events
             spriteRenderer.enabled = true;
             transform.SetParent(null);
             PlayerController playerController = References.current.playerController;
-            playerController.OnEvent(transform.position, timeAnimation);
+            playerController.OnSave(transform.position, timeAnimation);
             HandCannonInput.instance.Disable();
-            PauseInput.instance.Disable();
+            Pause.current.Disable();
             StartCoroutine("StartAnimation");
         }
         IEnumerator StartAnimation()
@@ -52,7 +53,7 @@ namespace MetroidDX.Events
             }
             PlayerControllerInput.instance.Enable();
             HandCannonInput.instance.Enable();
-            PauseInput.instance.Enable();
+            Pause.current.Enable();
             Destroy(gameObject);
         }
     }

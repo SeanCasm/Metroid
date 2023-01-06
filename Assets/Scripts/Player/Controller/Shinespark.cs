@@ -131,6 +131,7 @@ namespace MetroidDX.Player.Habilities
             playerController.enabled = false;
             rb.gravityScale = 0;
             PlayerControllerInput.instance.Disable();
+            HandCannonInput.instance.Disable();
             StartTail();
             StartCoroutine("StartFixedUpdate");
         }

@@ -7,7 +7,6 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Interactions;
 using MetroidDX.Data;
 using MetroidDX.Player.Inventory;
-using static Metroid;
 using MetroidDX.GameInput;
 using MetroidDX.Events;
 using MetroidDX.Game.UI;
@@ -15,7 +14,7 @@ using MetroidDX.Game.UI;
 namespace MetroidDX.Player.Gun
 {
 
-    public class HandCannon : MonoBehaviour, IFulleable, IHandCannonActions, IDataLoader
+    public class HandCannon : MonoBehaviour, IFulleable, IDataLoader
     {
         [SerializeField] Transform firePoint;
         [SerializeField] Beams beams;
@@ -230,7 +229,7 @@ namespace MetroidDX.Player.Gun
         public void SetChargedShoot() => Fire = ChargedShoot;
         public void SetLimitedShoot() => Fire = LimitedShoot;
 
-        public void OnFire(InputAction.CallbackContext context)
+        public void OnFireStart(InputAction.CallbackContext context)
         {
             if (context.started)
             {
@@ -293,18 +292,61 @@ namespace MetroidDX.Player.Gun
                 Charge(false);
             }
         }
-        public void OnTab(InputAction.CallbackContext context)
+        public void OnFireCancel(InputAction.CallbackContext context)
         {
-            if (context.started)
+            if (context.canceled)
             {
                 if (context.interaction is PressInteraction)
-                    AmmoSelection();
+                    FireCanceled();
+                if (context.interaction is HoldInteraction)
+                    FireHoldCanceled();
             }
-            else if (context.performed)
+            void FireHoldCanceled()
+            {
+                if (fireType == ShootMode.Charged)
+                {
+                    SetChargedShoot();
+                    Fire();
+                    SetNormalShoot();
+                    Invoke(nameof(CancelFire), timeRunAiming);
+                }
+                FireCanceled();
+            }
+            void FireCanceled()
+            {
+                if (!pCont.isMoving)
+                    CancelFire();
+                CancelInvoke(nameof(Charged));
+                Charge(false);
+            }
+        }
+        public void OnFirePerform(InputAction.CallbackContext context)
+        {
+            if (context.performed)
             {
                 if (context.interaction is HoldInteraction)
-                    DisableSelection(true);
+                    FirePerformed();
             }
+
+            void FirePerformed()
+            {
+                if (inventory.ItemIsSelected(0) && canShootBeams)
+                {
+                    fireType = ShootMode.Charging;
+                    Charge(true);
+                    Invoke(nameof(Charged), 1.5f);
+                }
+            }
+        }
+        public void OnTabStart(InputAction.CallbackContext context)
+        {
+            if (context.started && context.interaction is PressInteraction)
+                AmmoSelection();
+        }
+        public void OnTabPerform(InputAction.CallbackContext context)
+        {
+            if (context.performed && context.interaction is HoldInteraction)
+                DisableSelection(true);
         }
 
         public void LoadDefaultData()

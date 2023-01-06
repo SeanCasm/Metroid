@@ -40,7 +40,7 @@ namespace MetroidDX.Game.UI
         {
             foreach (GameObject menu in keyBindingMenus)
                 menu.SetActive(false);
-
+                
             Enable();
         }
         public void Enable()
@@ -69,7 +69,7 @@ namespace MetroidDX.Game.UI
                     pauseRef = GameObject.FindObjectOfType<Pause>();
                 pauseRef.gameObject.GetChild(0).SetActive(true);
                 gameObject.GetChild(0).SetActive(false);
-                PauseInput.instance.Enable();
+                Pause.current.Enable();
             }
         }
     }

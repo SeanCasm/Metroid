@@ -4,21 +4,23 @@ using MetroidDX.Data;
 using MetroidDX.Game.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using static Metroid;
 namespace MetroidDX.GameInput
 {
-    public class MainMenuInput : MonoBehaviour, IMainMenuActions
+    public class MainMenuInput : MonoBehaviour
     {
         [SerializeField] MainMenu mainMenu;
+        InputActionMap am;
         private void OnEnable()
         {
-            BaseGameInput.current.inputClass.MainMenu.Enable();
-            BaseGameInput.current.inputClass.MainMenu.SetCallbacks(this);
+            am = BaseGameInput.current.GetActionMap("MainMenu");
+            am.Enable();
+            am.FindAction("Cancel").started += OnCancel;
         }
         private void OnDisable()
         {
-            BaseGameInput.current.inputClass.MainMenu.Disable();
-            BaseGameInput.current.inputClass.MainMenu.SetCallbacks(null);
+            am.Disable();
+            am.Disable();
+            am.FindAction("Cancel").started -= OnCancel;
         }
         public void OnCancel(InputAction.CallbackContext context)
         {

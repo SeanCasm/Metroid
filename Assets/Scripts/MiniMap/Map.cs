@@ -3,21 +3,19 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using Cinemachine;
-using static Metroid;
 using MetroidDX.Game.UI;
 using MetroidDX.Events;
 using UnityEngine.UI;
-using UnityEngine.Tilemaps;
+using MetroidDX.GameInput;
 
-public class Map : MonoBehaviour, IMapActions
+public class Map : MonoBehaviour
 {
     [SerializeField] Pause pause;
     [SerializeField] GameObject minimapRender;
     [SerializeField] float limitX, limitY;
-    [SerializeField] float movementSpeed, newOrthoSize;
+    [SerializeField] float movementSpeed, newOrthoSize = 29;
     [SerializeField] UnityEvent back, enable;
     [SerializeField] GameObject upArrow, rightArrow, downArrow, leftArrow;
-    [SerializeField] Tilemap mainTilemap;
     [Header("Cameras")]
     [SerializeField] CinemachineVirtualCamera mapVCAM;
     [SerializeField] Camera mapMainCam;
@@ -26,31 +24,42 @@ public class Map : MonoBehaviour, IMapActions
     private Transform pointer;
     private RenderTexture mainCamRenderTex, expandedTexture;
     private Vector2 initialPosition;
-    private Vector3 mapCenter;
     private Transform trParent => mapVCAM.transform.parent;
+    InputActionMap am;
     private void Start()
     {
         expandedTexture = new RenderTexture(Screen.width, Screen.height, 24);
         fullscreenMap.texture = expandedTexture;
-        MapInput.instance.SetCallbacks(this);
     }
     private void OnEnable()
     {
         GameEvents.instance.onMapTerminalCompleted += Button_Enable;
+        am = BaseGameInput.current.GetActionMap("Map");
+        am.FindAction("AD").started += OnADStarted;
+        am.FindAction("AD").canceled += OnADCanceled;
+        am.FindAction("WS").started += OnWSStarted;
+        am.FindAction("WS").canceled += OnWSCanceled;
+        am.FindAction("Submit").started += OnSubmit;
+        am.FindAction("Cancel").started += OnCancel;
     }
     private void OnDisable()
     {
         GameEvents.instance.onMapTerminalCompleted -= Button_Enable;
+        am.FindAction("AD").started -= OnADStarted;
+        am.FindAction("AD").canceled -= OnADCanceled;
+        am.FindAction("WS").started -= OnWSStarted;
+        am.FindAction("WS").canceled -= OnWSCanceled;
+        am.FindAction("Submit").started -= OnSubmit;
+        am.FindAction("Cancel").started -= OnCancel;
     }
     public void Button_Enable()
     {
         MessageHandler.instance.HideMessage();
-        mapCenter = mainTilemap.localBounds.center;
         enable?.Invoke();
         mainCamRenderTex = mapMainCam.targetTexture;
         mapMainCam.targetTexture = expandedTexture;
-        defaultOrthoSize = mapVCAM.m_Lens.FieldOfView;
-        mapVCAM.m_Lens.FieldOfView = newOrthoSize;
+        defaultOrthoSize = mapVCAM.m_Lens.OrthographicSize;
+        mapVCAM.m_Lens.OrthographicSize = newOrthoSize;
         pointer = mapVCAM.Follow;
         initialPosition = pointer.position;
         mapVCAM.Follow = null;
@@ -59,14 +68,14 @@ public class Map : MonoBehaviour, IMapActions
         pause.currentMenu = CurrentMenu.Map;
         pause.pauseType = PauseType.Menu;
         minimapRender.SetActive(false);
-        MapInput.instance.Enable();
+        am.Enable();
     }
     public void Button_Disable()
     {
         StopAllCoroutines();
         mapVCAM.Follow = pointer;
         mapMainCam.targetTexture = mainCamRenderTex;
-        mapVCAM.m_Lens.FieldOfView = defaultOrthoSize;
+        mapVCAM.m_Lens.OrthographicSize = defaultOrthoSize;
         rightArrow.SetActive(true);
         upArrow.SetActive(true);
         downArrow.SetActive(true);
@@ -75,27 +84,31 @@ public class Map : MonoBehaviour, IMapActions
         trParent.position = Vector3.zero;
         minimapRender.SetActive(true);
         back?.Invoke();
-        MapInput.instance.Disable();
+        am.Disable();
     }
-    public void OnWS(InputAction.CallbackContext context)
+    public void OnWSStarted(InputAction.CallbackContext context)
     {
         float dir = context.ReadValue<float>();
         if (context.started)
-        {
             StartCoroutine("MoveWS", dir);
-        }
-        else if (context.canceled)
-        {
+    }
+    public void OnWSCanceled(InputAction.CallbackContext context)
+    {
+        float dir = context.ReadValue<float>();
+        if (context.canceled)
             StopCoroutine("MoveWS");
-        }
     }
 
-    public void OnAD(InputAction.CallbackContext context)
+    public void OnADStarted(InputAction.CallbackContext context)
     {
         float dir = context.ReadValue<float>();
         if (context.started)
             StartCoroutine("MoveAD", dir);
-        else if (context.canceled)
+    }
+    public void OnADCanceled(InputAction.CallbackContext context)
+    {
+        float dir = context.ReadValue<float>();
+        if (context.canceled)
             StopCoroutine("MoveAD");
     }
 
@@ -118,14 +131,14 @@ public class Map : MonoBehaviour, IMapActions
         while (x != 0)
         {
             trParent.position = new Vector3(
-                Mathf.Clamp(trParent.position.x + (movementSpeed * x), mapCenter.x - limitX, mapCenter.x + limitX),
+                Mathf.Clamp(trParent.position.x + (movementSpeed * x), pointer.position.x - limitX, pointer.position.x + limitX),
                 trParent.position.y,
                 0f
             );
-            if (trParent.position.x >= mapCenter.x + limitX) rightArrow.SetActive(false);
+            if (trParent.position.x >= pointer.position.x + limitX) rightArrow.SetActive(false);
             else rightArrow.SetActive(true);
 
-            if (trParent.position.x <= mapCenter.x - limitX) leftArrow.SetActive(false);
+            if (trParent.position.x <= pointer.position.x - limitX) leftArrow.SetActive(false);
             else leftArrow.SetActive(true);
             yield return new WaitForSecondsRealtime(.1f);
         }
@@ -136,13 +149,13 @@ public class Map : MonoBehaviour, IMapActions
         {
             trParent.position = new Vector3(
                 trParent.position.x,
-                Mathf.Clamp(trParent.position.y + (movementSpeed * y), mapCenter.y - limitY, mapCenter.y + limitY),
+                Mathf.Clamp(trParent.position.y + (movementSpeed * y), pointer.position.y - limitY, pointer.position.y + limitY),
                 0f
             );
-            if (trParent.position.y >= mapCenter.y + limitY) upArrow.SetActive(false);
+            if (trParent.position.y >= pointer.position.y + limitY) upArrow.SetActive(false);
             else upArrow.SetActive(true);
 
-            if (trParent.position.y <= mapCenter.y - limitY) downArrow.SetActive(false);
+            if (trParent.position.y <= pointer.position.y - limitY) downArrow.SetActive(false);
             else downArrow.SetActive(true);
             yield return new WaitForSecondsRealtime(.1f);
         }

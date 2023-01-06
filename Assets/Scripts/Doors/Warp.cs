@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Events;
+using MetroidDX.Game.UI;
 using MetroidDX.Game.UI.Animations;
 using MetroidDX.GameInput;
 using MetroidDX.Player;
@@ -34,7 +35,7 @@ namespace MetroidDX.Game.Interactable
                 playerController.enabled = false;
                 playerController.rb.velocity = Vector2.zero;
                 playerController.ApplySlow(false);
-                PauseInput.instance.Disable();
+                Pause.current.Disable();
                 Time.timeScale = 0;
                 FadeAnimationWorld.instance.StartFadeIn(
                     () =>
@@ -60,7 +61,7 @@ namespace MetroidDX.Game.Interactable
                 {
                     Time.timeScale = 1;
                     sounds.audioMixer.SetFloat("SE volume", vol);
-                    PauseInput.instance.Enable();
+                    Pause.current.Enable();
                     playerController.enabled = true;
                     GameEvents.instance?.OnFluidRendered(true);
                     Destroy(transform.parent.gameObject);

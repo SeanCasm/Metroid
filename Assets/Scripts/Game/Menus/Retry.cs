@@ -19,23 +19,24 @@ namespace MetroidDX.Game.UI
         }
         public void Back2MainMenu()
         {
-            FadeAnimationCanvas.instance.StartFadeOut(
-                () =>
-                    {
-                        Time.timeScale = 1;
-                        AudioListener.pause = false;
-                        SceneManager.LoadSceneAsync(0, LoadSceneMode.Single);
-                    }
-            );
+            FadeAnimationCanvas.instance.StartFadeIn(Callback);
+
+            void Callback()
+            {
+                Time.timeScale = 1;
+                AudioListener.pause = false;
+                SceneManager.LoadSceneAsync(0, LoadSceneMode.Single);
+            }
         }
         public void ReloadScene()
         {
-            FadeAnimationCanvas.instance.StartFadeIn(
-                () =>
-                    {
-                        SceneHandler.current.LoadFromRetryScreen();
-                    }
-            );
+            // FadeAnimationCanvas.instance.StartFadeIn(
+            //     () =>
+            //         {
+            //             SceneHandler.current.LoadFromRetryScreen();
+            //         }
+            // );
+            SceneHandler.current.LoadFromRetryScreen();
         }
         public void Quit()
         {

@@ -1,19 +1,39 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Player;
 using UnityEngine;
-using static Metroid;
-
+using UnityEngine.InputSystem;
 namespace MetroidDX.GameInput
 {
 
     public class PlayerControllerInput : MonoBehaviour
     {
         public static PlayerControllerInput instance;
+        InputActionMap playerActions;
+        PlayerController playerController;
         private Dictionary<byte, Action> canceledUnscaledActions = new Dictionary<byte, Action>();
         private void Awake()
         {
             instance = this;
+            playerActions = BaseGameInput.current.GetActionMap("Player");
+        }
+        private void OnDisable()
+        {
+            playerActions.FindAction("Horizontal").started -= playerController.OnHorizontalStart;
+            playerActions.FindAction("Horizontal").canceled -= playerController.OnHorizontalCancel;
+            playerActions.FindAction("Vertical").started -= playerController.OnVerticalStart;
+            playerActions.FindAction("Vertical").canceled -= playerController.OnVerticalCancel;
+            playerActions.FindAction("Morphball").started -= playerController.OnMorphball;
+            playerActions.FindAction("Run").started -= playerController.OnRun;
+            playerActions.FindAction("Jump").started -= playerController.OnJumpStart;
+            playerActions.FindAction("Jump").canceled -= playerController.OnJumpCancel;
+            playerActions.FindAction("AngleAimUp").started -= playerController.OnAngleAimUpStart;
+            playerActions.FindAction("AngleAimUp").canceled -= playerController.OnAngleAimUpCancel;
+            playerActions.FindAction("AngleAimDown").started -= playerController.OnAngleAimDownStart;
+            playerActions.FindAction("AngleAimDown").canceled -= playerController.OnAngleAimDownCancel;
+            playerActions.FindAction("MoonWalk").started -= playerController.OnMoonWalkStart;
+            playerActions.FindAction("MoonWalk").canceled -= playerController.OnMoonWalkCancel;
         }
         public void AddToUnscaledActions(byte id, Action action)
         {
@@ -26,28 +46,42 @@ namespace MetroidDX.GameInput
 
             canceledUnscaledActions.Clear();
         }
-        public void EnableAndSetCallbacks(IPlayerActions callbacks)
+        public void EnableAndSetCallbacks(PlayerController playerController)
         {
-            BaseGameInput.current.inputClass.Player.SetCallbacks(callbacks);
-            BaseGameInput.current.inputClass.Player.Enable();
+            this.playerController = playerController;
+            playerActions.FindAction("Horizontal").started += playerController.OnHorizontalStart;
+            playerActions.FindAction("Horizontal").canceled += playerController.OnHorizontalCancel;
+            playerActions.FindAction("Vertical").started += playerController.OnVerticalStart;
+            playerActions.FindAction("Vertical").canceled += playerController.OnVerticalCancel;
+            playerActions.FindAction("Morphball").started += playerController.OnMorphball;
+            playerActions.FindAction("Run").started += playerController.OnRun;
+            playerActions.FindAction("Jump").started += playerController.OnJumpStart;
+            playerActions.FindAction("Jump").canceled += playerController.OnJumpCancel;
+            playerActions.FindAction("AngleAimUp").started += playerController.OnAngleAimUpStart;
+            playerActions.FindAction("AngleAimUp").canceled += playerController.OnAngleAimUpCancel;
+            playerActions.FindAction("AngleAimDown").started += playerController.OnAngleAimDownStart;
+            playerActions.FindAction("AngleAimDown").canceled += playerController.OnAngleAimDownCancel;
+            playerActions.FindAction("MoonWalk").started += playerController.OnMoonWalkStart;
+            playerActions.FindAction("MoonWalk").canceled += playerController.OnMoonWalkCancel;
+            playerActions.Enable();
         }
         public void Enable()
         {
-            BaseGameInput.current.inputClass.Player.Enable();
+            playerActions.Enable();
         }
         public void SetActiveJump(bool enabled)
         {
-            if (enabled) BaseGameInput.current.inputClass.Player.Jump.Enable();
-            else BaseGameInput.current.inputClass.Player.Jump.Disable();
+            if (enabled) playerActions.FindAction("Jump").Enable();
+            else playerActions.FindAction("Jump").Disable();
         }
         public void SetActiveHorizontal(bool enabled)
         {
-            if (enabled) BaseGameInput.current.inputClass.Player.Horizontal.Enable();
-            else BaseGameInput.current.inputClass.Player.Horizontal.Disable();
+            if (enabled) playerActions.FindAction("Horizontal").Enable();
+            else playerActions.FindAction("Horizontal").Disable();
         }
         public void Disable()
         {
-            BaseGameInput.current.inputClass.Player.Disable();
+            playerActions.Disable();
         }
     }
 }

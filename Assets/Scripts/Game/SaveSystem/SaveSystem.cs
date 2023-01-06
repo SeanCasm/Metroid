@@ -15,7 +15,6 @@ namespace MetroidDX.Data
         public static void SavePlayerSlot(PlayerInventory inventory, PlayerHealth health,
             GameMapData map, HandCannon gun)
         {
-            Debug.Log(DataHandler.currentSlot);
             string slotPath = GetSlotPath(DataHandler.currentSlot);
             BinaryFormatter formatter = new BinaryFormatter();
             string path = Application.persistentDataPath + slotPath;
