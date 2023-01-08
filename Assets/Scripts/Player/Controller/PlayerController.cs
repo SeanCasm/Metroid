@@ -299,6 +299,7 @@ namespace MetroidDX.Player
         public void ResetState()
         {
             CancelInvoke();
+            StopAllCoroutines();
             xInput = yInput = 0;
             aim.ResetAim();
             rb.velocity = Vector2.zero;

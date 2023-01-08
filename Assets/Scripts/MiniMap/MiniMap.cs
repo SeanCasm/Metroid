@@ -24,11 +24,20 @@ namespace MetroidDX.Game.Map
         public bool itemCollected { get; private set; }
         public Tile tile { get; set; }
         public Vector3Int cellPos { get; private set; }
-        private Tilemap localTilemap;
+        [SerializeField] Tilemap localTilemap;
         private void OnEnable()
         {
-            if (localTilemap == null)
-                localTilemap = GetComponentInParent<Tilemap>();
+            Vector3Int m = Vector3Int.FloorToInt(transform.position / 2.56f);
+            tile = localTilemap.GetTile<Tile>(m);
+            cellPos = localTilemap.WorldToCell(transform.position);
+        }
+        public void PrepareForMapStation()
+        {
+            print(localTilemap);
+            Vector3Int m = Vector3Int.FloorToInt(transform.position / 2.56f);
+            tile = localTilemap.GetTile<Tile>(m);
+            cellPos = localTilemap.WorldToCell(transform.position);
+            Time.timeScale = 0;
         }
         void OnTriggerEnter2D(Collider2D col)
         {

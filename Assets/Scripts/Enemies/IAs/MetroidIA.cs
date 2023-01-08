@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Player.Health;
 using UnityEngine;
@@ -50,13 +50,9 @@ namespace MetroidDX.Enemy.IA
                 {
                     followPlayer = true;
                     if (transform.position.x < pDetect.GetPlayerTransformCenter().x)
-                    {
                         transform.rotation = Quaternion.Euler(0, 0, -sideRotation);
-                    }
                     else
-                    {
                         transform.rotation = Quaternion.Euler(0, 0, sideRotation);
-                    }
                     transform.position = Vector2.MoveTowards(transform.position, pDetect.GetPlayerTransformCenter(), speed * Time.deltaTime);
                 }
                 else if (onPlayer)
@@ -74,6 +70,12 @@ namespace MetroidDX.Enemy.IA
             anim.speed = 1;
             startChecks = true;
             hurtbox.enabled = true;
+        }
+        public void OnFreeze(bool freezed)
+        {
+            startChecks = !freezed;
+            onPlayer = false;
+            CancelInvoke();
         }
         void Damage()
         {

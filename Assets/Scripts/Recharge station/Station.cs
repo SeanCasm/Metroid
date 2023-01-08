@@ -9,6 +9,7 @@ namespace MetroidDX.Game.Scenario
     public class Station : MonoBehaviour
     {
         [SerializeField] protected GameObject armRight, armLeft;
+        [SerializeField] protected Transform groundPivotR, groundPivotL;
         protected Player.GroundChecker groundChecker;
         protected PlayerController pCont;
         protected Animator animator;
@@ -20,14 +21,29 @@ namespace MetroidDX.Game.Scenario
 
         protected void OnTriggerEnter2D(Collider2D other)
         {
-            bool playerOnRight = other.transform.position.x > transform.position.x;
-            bool playerOnLeft = other.transform.position.x < transform.position.x;
+            if (other.CompareTag("Player"))
+            {
+                pCont = other.GetComponentInParent<PlayerController>();
+                if (!groundChecker.isGrounded || pCont.groundState != GroundState.Stand)
+                    return;
 
-            if (playerOnRight && pCont.leftLook) armRight.SetActive(true);
-            else if (playerOnLeft && !pCont.leftLook) armLeft.SetActive(true);
+                DisableInputs();
+                bool playerOnRight = other.transform.position.x > transform.position.x;
+                bool playerOnLeft = other.transform.position.x < transform.position.x;
+                float playerYPosition = pCont.transform.position.y;
+                if (playerOnRight && pCont.leftLook)
+                {
+                    armRight.SetActive(true);
+                    pCont.SetTransformCenter(new Vector3(groundPivotR.position.x, playerYPosition));
+                }
+                else if (playerOnLeft && !pCont.leftLook)
+                {
+                    armLeft.SetActive(true);
+                    pCont.SetTransformCenter(new Vector3(groundPivotL.position.x, playerYPosition));
+                }
 
-            PlayerEvents.current.ResetController();
-            DisableInputs();
+                pCont.ResetState();
+            }
         }
         private void DisableInputs()
         {

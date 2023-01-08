@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 using System;
 using MetroidDX.Game.Health;
 using MetroidDX.Player;
@@ -18,8 +19,8 @@ namespace MetroidDX.Enemy
         [SerializeField] bool missiles;
         [SerializeField] bool superMissiles, beams, bombs, superBombs, plasma, charged;
         [Header("Misc")]
+        [SerializeField] UnityEvent<bool> onFreeze;
         [SerializeField] Material freeze;
-        [SerializeField] GameObject freezedCol;
         [SerializeField] Collider2D rigidCol;
         protected List<Behaviour> componentsToDisable = new List<Behaviour>();
         protected Action OnDeath;
@@ -133,12 +134,12 @@ namespace MetroidDX.Enemy
             {
                 return;
             }
+            onFreeze.Invoke(true);
             CancelInvoke();
             StopAllCoroutines();
             SetFreezedInv();
             _renderer.color.SetColorRGB(1);
             if (rigidCol) rigidCol.enabled = false;
-            freezedCol.SetActive(true);
             freezed = true;
             unFreezing = false;
             _renderer.material = freeze;
@@ -151,8 +152,9 @@ namespace MetroidDX.Enemy
 
         public void Unfreeze()
         {
+            onFreeze?.Invoke(false);
             if (rigidCol) rigidCol.enabled = true;
-            freezedCol.SetActive(false); hurtbox.enabled = false;
+            hurtbox.enabled = false;
             Utilities.SetBehaviours(components, true);
             _renderer.material = dissolve;
             rb2d.constraints = RigidbodyConstraints2D.None;

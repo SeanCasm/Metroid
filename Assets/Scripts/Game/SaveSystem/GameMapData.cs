@@ -57,7 +57,7 @@ namespace MetroidDX.Game.Map
         public void UpdateTile(MiniMap miniMap)
         {
             playerIcon.position = miniMap.transform.position;
-            
+
             TileGameMap c = tiles.FirstOrDefault(item => item.ComparePosition(miniMap.cellPos));
             if (c == null)
             {
@@ -76,6 +76,7 @@ namespace MetroidDX.Game.Map
             if (!miniMap.explored)
                 TileRegister(miniMap, true);
         }
+
         #region Private Methods
         private void UpdateTileRegistered(MiniMap miniMap)
         {
@@ -162,23 +163,20 @@ namespace MetroidDX.Game.Map
                 if (obj.name != currentArea.name)
                     StartCoroutine(nameof(LoadMapTileWithDelay), obj);
                 else
-                {
-                    foreach (GameObject c in currentArea.GetChilds())
-                        UpdateTileFromTerminal(c.GetComponent<MiniMap>());
-                }
+                    StartCoroutine(nameof(LoadMapTileWithDelay), currentArea);
             }
         }
         IEnumerator LoadMapTileWithDelay(GameObject obj)
         {
             GameObject t = Instantiate(obj, transform.position, Quaternion.identity, transform);
-            yield return new WaitForSecondsRealtime(.2f);
-            foreach (GameObject c in t.GetChilds())
+            yield return t;
+            MiniMap[] minimaps = t.GetComponentsInChildren<MiniMap>();
+            yield return minimaps;
+            foreach (MiniMap m in minimaps)
             {
-                MiniMap m = c.GetComponent<MiniMap>();
                 if (!tiles.Exists(item => item.position == m.cellPos))
                     UpdateTileFromTerminal(m);
             }
-            yield return new WaitForSecondsRealtime(.5f);
             Destroy(t);
         }
         #endregion

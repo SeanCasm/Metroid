@@ -21,9 +21,8 @@ namespace MetroidDX.Player.Habilities
         [SerializeField] SpeedBooster speedBooster;
         [SerializeField] CapsuleCollider2D capsule;
         [SerializeField] Rigidbody2D rb;
-        [SerializeField] AssetReference powerGhost;
+        [SerializeField] GameObject[] shinesparkGhost;
         [SerializeField] PlayerHealth health;
-        private GameObject pgClone1, pgClone2;
         private Vector2 hyperJumpDir;
         private bool collision;
         private SparkSate sparkSate = SparkSate.None;
@@ -50,11 +49,6 @@ namespace MetroidDX.Player.Habilities
                         break;
                 }
             }
-        }
-        private new void Start()
-        {
-            powerGhost.InstantiateAsync(transform).Completed += OnCompleted;
-            powerGhost.InstantiateAsync(transform).Completed += OnCompleted;
         }
         private void OnEnable()
         {
@@ -105,24 +99,19 @@ namespace MetroidDX.Player.Habilities
             Vector2 perp = Vector2.Perpendicular(hyperJumpDir);
             hyperJumpDir = Vector2.zero;
             rb.velocity = Vector2.zero;
-            pgClone1.SetActive(true);
-            pgClone2.SetActive(true);
-            pgClone1.GetComponent<SpriteRenderer>().sprite = spriteRenderer.sprite;
-            pgClone2.GetComponent<SpriteRenderer>().sprite = spriteRenderer.sprite;
+            shinesparkGhost[0].SetActive(true);
+            shinesparkGhost[0].GetComponent<SpriteRenderer>().sprite = spriteRenderer.sprite;
+            shinesparkGhost[1].SetActive(true);
+            shinesparkGhost[1].GetComponent<SpriteRenderer>().sprite = spriteRenderer.sprite;
             StartCoroutine(MovePowerGhost(perp));
             enabled = false;
         }
         private void DisableGhost()
         {
-            pgClone1.SetActive(false);
-            pgClone2.SetActive(false);
-            pgClone1.transform.localPosition = Vector2.zero;
-            pgClone2.transform.localPosition = Vector2.zero;
-        }
-        private void OnCompleted(AsyncOperationHandle<GameObject> obj)
-        {
-            if (pgClone1 == null) pgClone1 = obj.Result;
-            else pgClone2 = obj.Result;
+            shinesparkGhost[0].SetActive(false);
+            shinesparkGhost[0].transform.localPosition = Vector2.zero;
+            shinesparkGhost[1].SetActive(false);
+            shinesparkGhost[1].transform.localPosition = Vector2.zero;
         }
         private void StartShineSpark()
         {
@@ -189,10 +178,10 @@ namespace MetroidDX.Player.Habilities
         }
         IEnumerator MovePowerGhost(Vector2 perp)
         {
-            while (pgClone1.activeSelf)
+            while (shinesparkGhost[0].activeSelf)
             {
-                pgClone1.transform.Translate(perp * Time.deltaTime * 3, Space.World);
-                pgClone2.transform.Translate(-perp * Time.deltaTime * 3, Space.World);
+                shinesparkGhost[0].transform.Translate(perp * Time.deltaTime * 3, Space.World);
+                shinesparkGhost[1].transform.Translate(-perp * Time.deltaTime * 3, Space.World);
                 yield return null;
             }
         }

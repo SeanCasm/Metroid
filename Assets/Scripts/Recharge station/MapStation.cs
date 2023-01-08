@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 using MetroidDX.Player;
 using MetroidDX.GameInput;
 using MetroidDX.Events;
@@ -16,8 +17,7 @@ namespace MetroidDX.Game.Scenario
     public class MapStation : Station
     {
         [SerializeField] Animator light;
-        [Tooltip("Rooms to be discovered when player use this terminal")]
-        [SerializeField] List<string> keys = new List<string>() { "MapArea","Terminal_0" };
+        [SerializeField] List<string> keys = new List<string>() { };
         private int id => transform.position.GetHashCode();
         private bool active = true;
         private new void Awake()
@@ -36,17 +36,12 @@ namespace MetroidDX.Game.Scenario
         {
             if (other.CompareTag("Player") && active)
             {
-                if (!groundChecker)
-                    groundChecker = other.GetComponentInParent<Player.GroundChecker>();
-                if (!pCont)
-                    pCont = other.GetComponentInParent<PlayerController>();
+                groundChecker = other.GetComponentInParent<Player.GroundChecker>();
 
+                base.OnTriggerEnter2D(other);
 
                 if (groundChecker.isGrounded && pCont.groundState == GroundState.Stand)
-                {
-                    base.OnTriggerEnter2D(other);
                     UpdateMap();
-                }
             }
         }
         private void UpdateMap()
