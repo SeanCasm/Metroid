@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Events;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 namespace MetroidDX.Player
 {
@@ -9,20 +10,22 @@ namespace MetroidDX.Player
     {
         [Tooltip("Menu player suit in background image")]
         [SerializeField] Image suit;
-        [SerializeField] Suit power, gravity;
+        [SerializeField] Suit power, gravity, healhty;
+        [SerializeField] UnityEvent<bool> onHealthySuit;
         // [SerializeField] Material screwAttack, defaultMaterial;
         private SpriteRenderer spriteRenderer;
-        public static bool usingGravity { get; private set; }
+        private static CurrentSuit currentSuit = CurrentSuit.Normal;
+        public static bool usingGravity { get => currentSuit == CurrentSuit.Gravity; }
         private PlayerController pCont;
         private List<Sprite> suitLeft = new List<Sprite>();
         private List<Sprite> suitRight = new List<Sprite>();
         private void OnEnable()
         {
-            GameEvents.instance.onGravityPickUp += SetGravitySuit;
+            GameEvents.instance.onSuitPickUp += SetSuit;
         }
         private void OnDisable()
         {
-            GameEvents.instance.onGravityPickUp -= SetGravitySuit;
+            GameEvents.instance.onSuitPickUp -= SetSuit;
         }
         void Start()
         {
@@ -32,22 +35,39 @@ namespace MetroidDX.Player
         }
         public void SetPowerSuit()
         {
+            onHealthySuit?.Invoke(false);
             suit.sprite = power.portait;
             suitLeft = new List<Sprite>(power.suitLeft);
             suitRight = new List<Sprite>(power.suitRight);
-            usingGravity = false;
+            currentSuit = CurrentSuit.Normal;
+        }
+        public void SetHealthySuit()
+        {
+            suit.sprite = healhty.portait;
+            suitLeft = new List<Sprite>(healhty.suitLeft);
+            suitRight = new List<Sprite>(healhty.suitRight);
+            currentSuit = CurrentSuit.Healthy;
+            onHealthySuit?.Invoke(true);
         }
         public void SetScrewAttack(bool value)
         {
             // if (value) spriteRenderer.material = screwAttack;
             // else spriteRenderer.material = defaultMaterial;
         }
+        public void SetSuit(string suitName)
+        {
+            if (suitName == "gravity")
+                SetGravitySuit();
+            else
+                SetHealthySuit();
+        }
         public void SetGravitySuit()
         {
+            onHealthySuit?.Invoke(false);
             suit.sprite = gravity.portait;
             suitLeft = new List<Sprite>(gravity.suitLeft);
             suitRight = new List<Sprite>(gravity.suitRight);
-            usingGravity = true;
+            currentSuit = CurrentSuit.Gravity;
         }
         void LateUpdate()
         {
@@ -58,5 +78,10 @@ namespace MetroidDX.Player
             }
         }
 
+    }
+    public enum CurrentSuit
+    {
+
+        Gravity, Normal, Healthy
     }
 }

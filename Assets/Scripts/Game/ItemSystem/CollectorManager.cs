@@ -22,12 +22,11 @@ namespace MetroidDX.Game.Scenario.Items
         public static CollectorManager instance;
         [SerializeField] AudioClip reserveAcquired, itemAcquired;
         [SerializeField] Image suitUI;
-        [SerializeField] Suit gravity, corrupt;
+        [SerializeField] Suit gravity, healthy;
         [SerializeField] ButtonUtilities buttonEssentials;
-        [SerializeField] AudioMixerGroup mixerToMute;
         [SerializeField] HandCannon gun;
         [SerializeField] PlayerHealth playerHealth;
-        private SkinSwapper skin;
+        [SerializeField] PlayerInventory playerInventory;
         private AudioSource audioPlayer;
 
         #endregion
@@ -35,14 +34,14 @@ namespace MetroidDX.Game.Scenario.Items
         private bool CheckRegisterItems(int id, bool isReserve)
         {
             if (isReserve)
-                return References.current.playerInventory.reserveIdentifiers.Contains(id);
+                return playerInventory.ContainsReserve(id);
 
-            return References.current.playerInventory.playerItems.ContainsKey(id);
+            return playerInventory.ContainsItem(id);
         }
         private void AddToPlayerInventory(ItemAcquired item)
         {
             buttonEssentials.SetButton(item.ID, true);
-            References.current.playerInventory.AddItem(item.ID, true);
+            playerInventory.AddItem(item.ID, true);
         }
         #endregion
         #region Unity Methods
@@ -85,7 +84,7 @@ namespace MetroidDX.Game.Scenario.Items
                     SetSpecialReserve(reserve);
                     break;
             }
-            References.current.playerInventory.reserveIdentifiers.Add(reserve.id);
+            playerInventory.AddReserve(reserve.id);
             audioPlayer.clip = reserveAcquired;
             audioPlayer.Play();
             Destroy(reserve.gameObject);
@@ -100,10 +99,15 @@ namespace MetroidDX.Game.Scenario.Items
         }
         private void ItemAcquired(ItemAcquired item)
         {
-            if (item.iType == ItemType.Suit)
+            if (item.iType == ItemType.Gravity)
             {
                 suitUI.sprite = gravity.portait;
-                GameEvents.instance.GravityPickUp();
+                GameEvents.instance.SuitPickUp("gravity");
+            }
+            else if (item.iType == ItemType.Healthy)
+            {
+                suitUI.sprite = healthy.portait;
+                GameEvents.instance.SuitPickUp("healthy");
             }
             AddToPlayerInventory(item);
             audioPlayer.clip = itemAcquired;

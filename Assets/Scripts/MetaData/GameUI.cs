@@ -12,7 +12,7 @@ namespace MetroidDX.Game.UI
     {
         public static GameUI current;
         #region Properties
-        [SerializeField] TextMeshProUGUI health, healthAdd;
+        [SerializeField] TextMeshProUGUI health;
         [SerializeField] Image healthStack1, healthStack2;
         [SerializeField] Image healthShadowStack1, healthShadowStack2;
         [SerializeField] Image dashProgress, dashIcon;

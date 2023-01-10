@@ -10924,6 +10924,7 @@ GameObject:
   - component: {fileID: 1086071670}
   - component: {fileID: 1086071677}
   - component: {fileID: 1086071682}
+  - component: {fileID: 2967193978571871167}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -11106,6 +11107,22 @@ MonoBehaviour:
   suit: {fileID: 0}
   power: {fileID: 11400000, guid: 402d6c0dd14b6334e95b4579216593ee, type: 2}
   gravity: {fileID: 11400000, guid: 353563f996c6afa44952ee87b053e45f, type: 2}
+  healhty: {fileID: 11400000, guid: 58a5b4adccf5b344a8f24a0cacc43e47, type: 2}
+  onHealthySuit:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2967193978571871167}
+        m_TargetAssemblyTypeName: MetroidDX.Player.HealthPassive, Assembly-CSharp
+        m_MethodName: StartIncreaseHealth
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &210899527
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11339,6 +11356,19 @@ MonoBehaviour:
   speedBooster: 180
   maxSpeed: 0
   speedIncreaseOverTime: 1.5
+--- !u!114 &2967193978571871167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8898891342960035920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03d76d3b38e13e84e90b859c6e63b320, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  amount: 1
 --- !u!1001 &135344131641413691
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -12,7 +12,7 @@ namespace MetroidDX.Enemy
         private bool collided;
         protected new void OnEnable()
         {
-            playerPosition = References.current.playerController.transformCenter;
+            playerPosition = GameEssentials.current.playerController.transformCenter;
             Invoke("Anim", 5f);
         }
         void Awake()

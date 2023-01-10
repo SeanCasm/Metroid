@@ -8,6 +8,7 @@ namespace MetroidDX.Events
 {
     public class GravityPickUp : MonoBehaviour
     {
+        [SerializeField] string suitName = "gravity";
         [Header("Animation")]
         [SerializeField] float timeAnimation;
         [SerializeField] float sizeSpeed = 3;
@@ -15,26 +16,28 @@ namespace MetroidDX.Events
         private SpriteRenderer spriteRenderer;
         private void OnEnable()
         {
-            GameEvents.instance.onGravityPickUp += OnPlayerEnter;
+            GameEvents.instance.onSuitPickUp += OnPlayerEnter;
         }
         private void OnDisable()
         {
-            GameEvents.instance.onGravityPickUp -= OnPlayerEnter;
+            GameEvents.instance.onSuitPickUp -= OnPlayerEnter;
         }
         private void Start()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
             audioSource = GetComponent<AudioSource>();
         }
-        private void OnPlayerEnter()
+        private void OnPlayerEnter(string suitName)
         {
-            spriteRenderer.enabled = true;
-            transform.SetParent(null);
-            PlayerController playerController = References.current.playerController;
-            playerController.OnSave(transform.position, timeAnimation);
-            HandCannonInput.instance.Disable();
-            Pause.current.Disable();
-            StartCoroutine("StartAnimation");
+            if (suitName == this.suitName)
+            {
+                spriteRenderer.enabled = true;
+                transform.SetParent(null);
+                GameEssentials.current.playerController.OnSave(transform.position, timeAnimation);
+                HandCannonInput.instance.Disable();
+                Pause.current.Disable();
+                StartCoroutine("StartAnimation");
+            }
         }
         IEnumerator StartAnimation()
         {

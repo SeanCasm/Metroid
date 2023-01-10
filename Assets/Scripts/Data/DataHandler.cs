@@ -13,10 +13,10 @@ namespace MetroidDX.Data
         public static NavigationMenu navigationMenu = NavigationMenu.None;
         private static void LoadToPlayer()
         {
-            References.current.handCannon.LoadData(gameData);
-            References.current.playerHealth.LoadHealth(gameData);
-            References.current.playerInventory.LoadInventory(gameData);
-            References.current.playerController.transform.position = new Vector3(gameData.position[0], gameData.position[1], 0);
+            GameEssentials.current.handCannon.LoadData(gameData);
+            GameEssentials.current.playerHealth.LoadHealth(gameData);
+            GameEssentials.current.playerInventory.LoadInventory(gameData);
+            GameEssentials.current.playerController.transform.position = new Vector3(gameData.position[0], gameData.position[1], 0);
         }
         private static void LoadToMap()
         {
@@ -32,9 +32,9 @@ namespace MetroidDX.Data
         }
         public static void LoadPlayerDefaultData()
         {
-            References.current.handCannon.LoadDefaultData();
-            References.current.playerHealth.LoadDefaultData();
-            References.current.playerInventory.LoadDefaultData();
+            GameEssentials.current.handCannon.LoadDefaultData();
+            GameEssentials.current.playerHealth.LoadDefaultData();
+            GameEssentials.current.playerInventory.LoadDefaultData();
         }
         public static void LoadAll()
         {

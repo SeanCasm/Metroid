@@ -43,5 +43,5 @@ namespace MetroidDX.Game.Scenario.Items
 }
 public enum ItemType
 {
-    Special, Suit, Beam
+    Special, Gravity, Healthy, Beam
 }

@@ -117,7 +117,7 @@ namespace MetroidDX.Game
             scenario = obj.Result;
             inputModule.enabled = true;
             DataHandler.navigationMenu = NavigationMenu.None;
-            References.current.playerController.gameObject.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
+            GameObject.FindGameObjectWithTag("Player").GetComponentInParent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
         }
     }
 }

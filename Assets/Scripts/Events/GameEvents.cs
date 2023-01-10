@@ -22,8 +22,8 @@ namespace MetroidDX.Events
             }
         }
         public event Action<Vector3, Action> onDoorEnter;
-        public event Action onGameStart;
-        public event Action onGravityPickUp, onDashPickedUp;
+        public event Action onGameStart, onDashPickedUp;
+        public event Action<string> onSuitPickUp;
         public event Action<int> onAmmoItemAcquired;
         public event Action<Vector3, string> onDoorOpened;
         public event Action<Vector3> onItemPickUp;
@@ -58,10 +58,10 @@ namespace MetroidDX.Events
             if (onItemPickUp != null)
                 onItemPickUp(pos);
         }
-        public void GravityPickUp()
+        public void SuitPickUp(string suitName)
         {
-            if (onGravityPickUp != null)
-                onGravityPickUp();
+            if (onSuitPickUp != null)
+                onSuitPickUp(suitName);
         }
         public void DoorOpened(Vector3 pos, string tileSide)
         {
@@ -120,7 +120,7 @@ namespace MetroidDX.Events
                 onUpdateAmmo(id, amount, maxAmmo);
             }
         }
-        public void UpdateHealth(int health, int rounds, int healthRound )
+        public void UpdateHealth(int health, int rounds, int healthRound)
         {
             if (onUpdateHealth != null)
             {

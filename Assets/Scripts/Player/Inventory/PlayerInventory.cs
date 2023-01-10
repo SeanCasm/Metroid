@@ -38,6 +38,9 @@ namespace MetroidDX.Player.Inventory
         {
             baseData.SetInventoryData(this);
         }
+        public bool ContainsReserve(int id) => reserveIdentifiers.Contains(id);
+        public bool ContainsItem(int id) => playerItems.ContainsKey(id);
+        public void AddReserve(int id) => reserveIdentifiers.Add(id);
         public void AddItem(int id, bool selected = true)
         {
             playerItems.Add(id, !selected);
@@ -46,7 +49,7 @@ namespace MetroidDX.Player.Inventory
                 case 0: SetCharge(); break;
                 case 1: SetIce(); break;
                 case 2: SetSpazer(); break;
-                case 3: SetSuit(); break;
+                case 3: SetGravitySuit(); break;
                 case 4: SetStickyBall(); break;
                 case 5: SetScrewAttack(); break;
                 case 6: SetBomb(); break;
@@ -55,6 +58,7 @@ namespace MetroidDX.Player.Inventory
                 case 9: SetSpaceJump(); break;
                 case 10: SetPlasma(); break;
                 case 11: SetDash(); break;
+                case 12: SetHealthySuit(); break;
             }
             buttonEssentials.SetButton(id, selected);
         }
@@ -178,7 +182,8 @@ namespace MetroidDX.Player.Inventory
         /// <summary>
         /// Checks if a item is selected.
         /// 0: charge beam, 1: ice beam, 2: spazer beam, 3: gravity suit, 4: stickyball,
-        /// 5: screw attack, 6: bomb,7: high jump, 8: speed booster, 9: space jump, 10: plasma,11: dash </summary>
+        /// 5: screw attack, 6: bomb,7: high jump, 8: speed booster, 9: space jump, 10: plasma 
+        /// 11: dash, 12: healthy suit</summary>
         /// <param name="itemID">item iD to search</param>
         public bool ItemIsSelected(int itemID)
         {
@@ -199,22 +204,41 @@ namespace MetroidDX.Player.Inventory
                 AddItem(element.id, element.selected);
             }
         }
-        public void SetSuit()
+        public void SetGravitySuit()
         {
             playerItems[3] = !playerItems[3];
             if (ItemIsSelected(3))
             {
                 skin.SetGravitySuit();
+                playerItems[12] = false;
+                buttonEssentials.SetButton(12, false);
                 playerController.RecoverSpeed();
                 PlayerEvents.current.Gravity(true);
             }
-            else
+        }
+        public void SetHealthySuit()
+        {
+            playerItems[12] = !playerItems[12];
+            if (ItemIsSelected(12))
             {
-                skin.SetPowerSuit();
-                PlayerEvents.current.Gravity(false);
+                skin.SetHealthySuit();
+                playerItems[3] = false;
+                buttonEssentials.SetButton(3, false);
+                playerController.RecoverSpeed();
+                PlayerEvents.current.Gravity(true);
             }
         }
-
+        public void TrySetPowerSuit()
+        {
+            if (!ItemIsSelected(3) && !ItemIsSelected(12))
+            {
+                skin.SetPowerSuit();
+                playerItems[12] = false;
+                playerItems[3] = false;
+                buttonEssentials.SetButton(12, false);
+                buttonEssentials.SetButton(3, false);
+            }
+        }
         public void SetSpaceJump()
         {
             playerItems[9] = !playerItems[9];

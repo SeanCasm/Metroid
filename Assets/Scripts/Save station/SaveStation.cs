@@ -26,10 +26,10 @@ namespace MetroidDX.Game.Interactable
         void OnTriggerEnter2D(Collider2D col)
         {
             if (col.CompareTag("Player") && !loaded
-            && References.current.playerController.groundState != GroundState.Morphball)
+            && GameEssentials.current.playerController.groundState != GroundState.Morphball)
             {
                 loaded = true;
-                References.current.playerController.OnSave(spawn.position, 2f);
+                GameEssentials.current.playerController.OnSave(spawn.position, 2f);
                 OnSaveStation();
             }
         }
@@ -41,10 +41,10 @@ namespace MetroidDX.Game.Interactable
             DataHandler.position = new float[] { spawn.position.x, spawn.position.y, spawn.position.z };
             DataHandler.sectorName = sectorName;
             SaveSystem.SavePlayerSlot(
-                References.current.playerInventory,
-                References.current.playerHealth,
-                References.current.gameMapData,
-                References.current.handCannon
+                GameEssentials.current.playerInventory,
+                GameEssentials.current.playerHealth,
+                GameEssentials.current.gameMapData,
+                GameEssentials.current.handCannon
             );
         }
         #region Private methods
