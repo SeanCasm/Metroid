@@ -180,7 +180,6 @@ namespace MetroidDX.Enemy
         #region Private methods
         private void CheckIfCollided()
         {
-            // print($"[{transform.parent.name}] Player is inside box: {isInside}, player: {playerBox}");
             if (isInside)
                 OnTriggerEnter2D(playerBox);
         }

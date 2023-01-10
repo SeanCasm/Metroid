@@ -56,7 +56,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: 15e62be6b8268bd42859b35c7e6c75d3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -117,7 +117,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11b0f8c214ff5f14a9fe4fdb8c5a6789, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bodyHealth: 35
+  bodyHealth: 24
   invMissiles: 1
   invSuperMissiles: 1
   invBeams: 1
@@ -125,13 +125,13 @@ MonoBehaviour:
   invSuperBombs: 1
   invFreeze: 0
   invPlasma: 1
-  invSpazer: 0
+  invSpazer: 1
   freeze: {fileID: 2100000, guid: 273f9c36d37770e4a8ef653f1436c123, type: 2}
-  defaultMaterial: {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
   healthConfig:
     quarterHealth: {r: 0.8413064, g: 0.8679245, b: 0, a: 1}
     halfHealth: {r: 0.8235294, g: 0.38918576, b: 0, a: 1}
     lowHealth: {r: 0.7924528, g: 0, b: 0, a: 1}
+    deadBody: {r: 0.34901962, g: 0, b: 0, a: 1}
   serrisIA: {fileID: 1367119140286748052}
 --- !u!114 &5707543030059084105
 MonoBehaviour:
@@ -218,7 +218,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: 15e62be6b8268bd42859b35c7e6c75d3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -279,7 +279,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11b0f8c214ff5f14a9fe4fdb8c5a6789, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bodyHealth: 35
+  bodyHealth: 24
   invMissiles: 1
   invSuperMissiles: 1
   invBeams: 1
@@ -287,13 +287,13 @@ MonoBehaviour:
   invSuperBombs: 1
   invFreeze: 0
   invPlasma: 1
-  invSpazer: 0
+  invSpazer: 1
   freeze: {fileID: 2100000, guid: 273f9c36d37770e4a8ef653f1436c123, type: 2}
-  defaultMaterial: {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
   healthConfig:
     quarterHealth: {r: 0.8413064, g: 0.8679245, b: 0, a: 1}
     halfHealth: {r: 0.8235294, g: 0.38918576, b: 0, a: 1}
     lowHealth: {r: 0.7924528, g: 0, b: 0, a: 1}
+    deadBody: {r: 0.34901962, g: 0, b: 0, a: 1}
   serrisIA: {fileID: 1367119140286748052}
 --- !u!114 &1566186122363742518
 MonoBehaviour:
@@ -397,10 +397,10 @@ MonoBehaviour:
   invSuperMissile: 1
   invBomb: 1
   invSuperBomb: 1
-  invFreeze: 0
+  invFreeze: 1
   invBeam: 1
   invPlasma: 1
-  invSpazer: 0
+  invSpazer: 1
 --- !u!58 &2352330084952517190
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -486,7 +486,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: 15e62be6b8268bd42859b35c7e6c75d3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -547,7 +547,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11b0f8c214ff5f14a9fe4fdb8c5a6789, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bodyHealth: 35
+  bodyHealth: 24
   invMissiles: 1
   invSuperMissiles: 1
   invBeams: 1
@@ -555,13 +555,13 @@ MonoBehaviour:
   invSuperBombs: 1
   invFreeze: 0
   invPlasma: 1
-  invSpazer: 0
+  invSpazer: 1
   freeze: {fileID: 2100000, guid: 273f9c36d37770e4a8ef653f1436c123, type: 2}
-  defaultMaterial: {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
   healthConfig:
     quarterHealth: {r: 0.8413064, g: 0.8679245, b: 0, a: 1}
     halfHealth: {r: 0.8235294, g: 0.38918576, b: 0, a: 1}
     lowHealth: {r: 0.7924528, g: 0, b: 0, a: 1}
+    deadBody: {r: 0.34901962, g: 0, b: 0, a: 1}
   serrisIA: {fileID: 1367119140286748052}
 --- !u!114 &7636763653776431964
 MonoBehaviour:
@@ -644,7 +644,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: 15e62be6b8268bd42859b35c7e6c75d3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -795,7 +795,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: 15e62be6b8268bd42859b35c7e6c75d3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -856,7 +856,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11b0f8c214ff5f14a9fe4fdb8c5a6789, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bodyHealth: 35
+  bodyHealth: 24
   invMissiles: 1
   invSuperMissiles: 1
   invBeams: 1
@@ -866,11 +866,11 @@ MonoBehaviour:
   invPlasma: 1
   invSpazer: 1
   freeze: {fileID: 2100000, guid: 273f9c36d37770e4a8ef653f1436c123, type: 2}
-  defaultMaterial: {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
   healthConfig:
     quarterHealth: {r: 0.8413064, g: 0.8679245, b: 0, a: 1}
     halfHealth: {r: 0.8235294, g: 0.38918576, b: 0, a: 1}
     lowHealth: {r: 0.7924528, g: 0, b: 0, a: 1}
+    deadBody: {r: 0.34901962, g: 0, b: 0, a: 1}
   serrisIA: {fileID: 1367119140286748052}
 --- !u!114 &5300163451509437347
 MonoBehaviour:
@@ -962,7 +962,22 @@ MonoBehaviour:
   - {fileID: 1367119138968271882}
   - {fileID: 1367119140558284128}
   - {fileID: 1367119138678859562}
+  - {fileID: 1367119140249125498}
+  - {fileID: 1367119139247048229}
   bodyPaths:
+  - {fileID: 2096656568}
+  - {fileID: 1075502803}
+  - {fileID: 1972336946}
+  - {fileID: 1299595901}
+  - {fileID: 383584636}
+  - {fileID: 921801540}
+  - {fileID: 342073252}
+  - {fileID: 1426921360}
+  - {fileID: 2003803693}
+  - {fileID: 942281086}
+  - {fileID: 2077100953}
+  bodyPathsWithHead:
+  - {fileID: 1367119140286748053}
   - {fileID: 2096656568}
   - {fileID: 1075502803}
   - {fileID: 1972336946}
@@ -1049,7 +1064,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: 15e62be6b8268bd42859b35c7e6c75d3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1137,7 +1152,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: 15e62be6b8268bd42859b35c7e6c75d3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1198,7 +1213,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11b0f8c214ff5f14a9fe4fdb8c5a6789, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bodyHealth: 35
+  bodyHealth: 24
   invMissiles: 1
   invSuperMissiles: 1
   invBeams: 1
@@ -1206,13 +1221,13 @@ MonoBehaviour:
   invSuperBombs: 1
   invFreeze: 0
   invPlasma: 1
-  invSpazer: 0
+  invSpazer: 1
   freeze: {fileID: 2100000, guid: 273f9c36d37770e4a8ef653f1436c123, type: 2}
-  defaultMaterial: {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
   healthConfig:
     quarterHealth: {r: 0.8413064, g: 0.8679245, b: 0, a: 1}
     halfHealth: {r: 0.8235294, g: 0.38918576, b: 0, a: 1}
     lowHealth: {r: 0.7924528, g: 0, b: 0, a: 1}
+    deadBody: {r: 0.34901962, g: 0, b: 0, a: 1}
   serrisIA: {fileID: 1367119140286748052}
 --- !u!114 &1490834335035885468
 MonoBehaviour:
@@ -1299,7 +1314,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: 15e62be6b8268bd42859b35c7e6c75d3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1360,7 +1375,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11b0f8c214ff5f14a9fe4fdb8c5a6789, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bodyHealth: 35
+  bodyHealth: 24
   invMissiles: 1
   invSuperMissiles: 1
   invBeams: 1
@@ -1368,13 +1383,13 @@ MonoBehaviour:
   invSuperBombs: 1
   invFreeze: 0
   invPlasma: 1
-  invSpazer: 0
+  invSpazer: 1
   freeze: {fileID: 2100000, guid: 273f9c36d37770e4a8ef653f1436c123, type: 2}
-  defaultMaterial: {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
   healthConfig:
     quarterHealth: {r: 0.8413064, g: 0.8679245, b: 0, a: 1}
     halfHealth: {r: 0.8235294, g: 0.38918576, b: 0, a: 1}
     lowHealth: {r: 0.7924528, g: 0, b: 0, a: 1}
+    deadBody: {r: 0.34901962, g: 0, b: 0, a: 1}
   serrisIA: {fileID: 1367119140286748052}
 --- !u!114 &8151157464619432970
 MonoBehaviour:
@@ -1461,7 +1476,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: 15e62be6b8268bd42859b35c7e6c75d3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1522,7 +1537,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11b0f8c214ff5f14a9fe4fdb8c5a6789, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bodyHealth: 35
+  bodyHealth: 24
   invMissiles: 1
   invSuperMissiles: 1
   invBeams: 1
@@ -1530,13 +1545,13 @@ MonoBehaviour:
   invSuperBombs: 1
   invFreeze: 0
   invPlasma: 1
-  invSpazer: 0
+  invSpazer: 1
   freeze: {fileID: 2100000, guid: 273f9c36d37770e4a8ef653f1436c123, type: 2}
-  defaultMaterial: {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
   healthConfig:
     quarterHealth: {r: 0.8413064, g: 0.8679245, b: 0, a: 1}
     halfHealth: {r: 0.8235294, g: 0.38918576, b: 0, a: 1}
     lowHealth: {r: 0.7924528, g: 0, b: 0, a: 1}
+    deadBody: {r: 0.34901962, g: 0, b: 0, a: 1}
   serrisIA: {fileID: 1367119140286748052}
 --- !u!114 &3530821380768550154
 MonoBehaviour:
@@ -1623,7 +1638,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: 15e62be6b8268bd42859b35c7e6c75d3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1684,7 +1699,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11b0f8c214ff5f14a9fe4fdb8c5a6789, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bodyHealth: 35
+  bodyHealth: 24
   invMissiles: 1
   invSuperMissiles: 1
   invBeams: 1
@@ -1692,13 +1707,13 @@ MonoBehaviour:
   invSuperBombs: 1
   invFreeze: 0
   invPlasma: 1
-  invSpazer: 0
+  invSpazer: 1
   freeze: {fileID: 2100000, guid: 273f9c36d37770e4a8ef653f1436c123, type: 2}
-  defaultMaterial: {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
   healthConfig:
     quarterHealth: {r: 0.8413064, g: 0.8679245, b: 0, a: 1}
     halfHealth: {r: 0.8235294, g: 0.38918576, b: 0, a: 1}
     lowHealth: {r: 0.7924528, g: 0, b: 0, a: 1}
+    deadBody: {r: 0.34901962, g: 0, b: 0, a: 1}
   serrisIA: {fileID: 1367119140286748052}
 --- !u!114 &4474174514619563278
 MonoBehaviour:
@@ -1785,7 +1800,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: 15e62be6b8268bd42859b35c7e6c75d3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1846,7 +1861,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11b0f8c214ff5f14a9fe4fdb8c5a6789, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bodyHealth: 35
+  bodyHealth: 24
   invMissiles: 1
   invSuperMissiles: 1
   invBeams: 1
@@ -1854,13 +1869,13 @@ MonoBehaviour:
   invSuperBombs: 1
   invFreeze: 0
   invPlasma: 1
-  invSpazer: 0
+  invSpazer: 1
   freeze: {fileID: 2100000, guid: 273f9c36d37770e4a8ef653f1436c123, type: 2}
-  defaultMaterial: {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
   healthConfig:
     quarterHealth: {r: 0.8413064, g: 0.8679245, b: 0, a: 1}
     halfHealth: {r: 0.8235294, g: 0.38918576, b: 0, a: 1}
     lowHealth: {r: 0.7924528, g: 0, b: 0, a: 1}
+    deadBody: {r: 0.34901962, g: 0, b: 0, a: 1}
   serrisIA: {fileID: 1367119140286748052}
 --- !u!114 &4771980617034237239
 MonoBehaviour:
@@ -1947,7 +1962,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: 15e62be6b8268bd42859b35c7e6c75d3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2008,7 +2023,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11b0f8c214ff5f14a9fe4fdb8c5a6789, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bodyHealth: 35
+  bodyHealth: 24
   invMissiles: 1
   invSuperMissiles: 1
   invBeams: 1
@@ -2016,13 +2031,13 @@ MonoBehaviour:
   invSuperBombs: 1
   invFreeze: 0
   invPlasma: 1
-  invSpazer: 0
+  invSpazer: 1
   freeze: {fileID: 2100000, guid: 273f9c36d37770e4a8ef653f1436c123, type: 2}
-  defaultMaterial: {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
   healthConfig:
     quarterHealth: {r: 0.8413064, g: 0.8679245, b: 0, a: 1}
     halfHealth: {r: 0.8235294, g: 0.38918576, b: 0, a: 1}
     lowHealth: {r: 0.7924528, g: 0, b: 0, a: 1}
+    deadBody: {r: 0.34901962, g: 0, b: 0, a: 1}
   serrisIA: {fileID: 1367119140286748052}
 --- !u!114 &1726690964429997985
 MonoBehaviour:
@@ -2109,7 +2124,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: 15e62be6b8268bd42859b35c7e6c75d3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2170,7 +2185,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11b0f8c214ff5f14a9fe4fdb8c5a6789, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bodyHealth: 35
+  bodyHealth: 24
   invMissiles: 1
   invSuperMissiles: 1
   invBeams: 1
@@ -2178,13 +2193,13 @@ MonoBehaviour:
   invSuperBombs: 1
   invFreeze: 0
   invPlasma: 1
-  invSpazer: 0
+  invSpazer: 1
   freeze: {fileID: 2100000, guid: 273f9c36d37770e4a8ef653f1436c123, type: 2}
-  defaultMaterial: {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
   healthConfig:
     quarterHealth: {r: 0.8413064, g: 0.8679245, b: 0, a: 1}
     halfHealth: {r: 0.8235294, g: 0.38918576, b: 0, a: 1}
     lowHealth: {r: 0.7924528, g: 0, b: 0, a: 1}
+    deadBody: {r: 0.34901962, g: 0, b: 0, a: 1}
   serrisIA: {fileID: 1367119140286748052}
 --- !u!114 &8606350091306642826
 MonoBehaviour:

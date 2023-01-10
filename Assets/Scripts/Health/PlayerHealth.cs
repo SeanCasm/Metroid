@@ -179,6 +179,8 @@ namespace MetroidDX.Player.Health
         }
         private void Damage(int amount)
         {
+            if (SkinSwapper.usingGravity)
+                amount *= (3 / 4);
             health -= amount;
             // print($"Health:{health} - damage: {amount} ");
 

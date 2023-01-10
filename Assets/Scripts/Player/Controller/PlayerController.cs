@@ -110,16 +110,14 @@ namespace MetroidDX.Player
         {
             float y = spriteRenderer.bounds.size.y;
             spriteCenter = y / 2;
-            float yDiff = y - (y - .026f);
-
-
-            capsule.offset = new Vector2(0, .046f);
-            capsule.size = new Vector2(.075f, y - .026f);
 
             if (jumpController.jumpType == JumpType.Spin)
                 capsule.transform.localPosition = new Vector3(0, 0);
             else
-                capsule.transform.localPosition = new Vector3(0, spriteCenter - yDiff);
+                capsule.transform.localPosition = new Vector3(0, spriteCenter - .026f);
+
+            capsule.offset = new Vector2(0, .046f);
+            capsule.size = new Vector2(.075f, y - .026f);
         }
         private void FrameActions()
         {
@@ -604,7 +602,7 @@ namespace MetroidDX.Player
             {
                 if (groundState != GroundState.Crouched)
                 {
-                    aim.ResetAim();
+                    // aim.ResetAim();
                     jumpController.Jump(spriteCenter, onMorphball, canStickyToWall);
                 }
                 if (onMoonWalk)

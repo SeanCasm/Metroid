@@ -114,7 +114,7 @@ Transform:
   - {fileID: 3176688698673574927}
   - {fileID: 4884197386192403565}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &4160540817514644582
 SpriteRenderer:
@@ -224,7 +224,21 @@ MonoBehaviour:
   speed: 3
   detectPlayer: 1
   stopAll: 1
-  detector: {fileID: 798748158706842966}
+  onAttack:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 966858256966560919}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   target: {fileID: 5901855035723281513}
 --- !u!1 &5901855035723281513
 GameObject:

@@ -42,45 +42,31 @@ namespace MetroidDX.Enemy
             if (isVisible)
             {
                 if (!enemyHealth.freezed && value)
-                {
                     SetVisible();
-                }
                 else if (!enemyHealth.freezed && !value)
-                {
                     SetInvisible();
-                }
             }
         }
         private void SetVisible()
         {
             anim.enabled = true;
-            enabled = true;
-            rigid.gravityScale = curGravity;
         }
         private void SetInvisible()
         {
             anim.enabled = false;
-            enabled = false;
-            curGravity = rigid.gravityScale;
-            rigid.gravityScale = 0;
-            rigid.velocity = Vector2.zero;
         }
         public void OnBecameInvisible()
         {
             isVisible = false;
             if (!enemyHealth.freezed && stopAll)
-            {
                 SetInvisible();
-            }
         }
         public void OnBecameVisible()
         {
             isVisible = true;
 
             if (!enemyHealth.freezed && stopAll)
-            {
                 SetVisible();
-            }
         }
     }
 }

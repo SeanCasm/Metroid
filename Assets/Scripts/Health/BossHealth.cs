@@ -10,6 +10,7 @@ namespace MetroidDX.Game.Health
         [SerializeField] bool invMissiles, invSuperMissiles, invBeams, invBombs, invSuperBombs, invFreeze, invPlasma, invSpazer;
         [SerializeField] SpriteRenderer[] sprites;
         [SerializeField] HealthConfig healthConfig;
+        [SerializeField] MetroidDX.Enemy.Boss boss;
 
         [System.Serializable]
         public struct HealthConfig
@@ -19,8 +20,8 @@ namespace MetroidDX.Game.Health
             public Color lowHealth;
         }
         public Color currentHealthColor { get; private set; }
+        private HealthTier healthTier = HealthTier.Full;
         public Action OnDamage;
-        private MetroidDX.Enemy.Boss boss;
         public bool Damaged { get; set; }
         public bool onInvulnerable { get; set; }
         public bool InvPlasma => invPlasma;
@@ -34,12 +35,8 @@ namespace MetroidDX.Game.Health
         public bool InvSuperBombs => invSuperBombs; public bool InvFreeze => invFreeze;
         public bool InvSpazer => invSpazer;
 
-        private bool quarterReached, halfReached, lowReached;
         private void Awake()
         {
-            //anim = GetComponentInParent<Animator>();
-            //_renderer = GetComponentInParent<SpriteRenderer>();
-            boss = GetComponentInParent<MetroidDX.Enemy.Boss>();
             rb2d = GetComponentInParent<Rigidbody2D>();
             totalHealth = health;
             currentHealthColor = Color.white;
@@ -51,65 +48,81 @@ namespace MetroidDX.Game.Health
                 OnDamage?.Invoke();
                 StartCoroutine(VisualFeedBack());
                 health -= damage;
-                Damaged = true;
                 CheckHealthState();
-                if (health <= 0)
+                Damaged = true;
+                if (healthTier == HealthTier.High)
                 {
-                    OnDeath();
-                    Destroy(gameObject.GetParent());
+                    SetHealthColor(healthConfig.quarterHealth);
+                    currentHealthColor = healthConfig.quarterHealth;
+                }
+                else
+                if (healthTier == HealthTier.Half)
+                {
+                    SetHealthColor(healthConfig.halfHealth);
+                    currentHealthColor = healthConfig.halfHealth;
+                }
+                else
+                if (healthTier == HealthTier.Low)
+                {
+                    SetHealthColor(healthConfig.lowHealth);
+                    currentHealthColor = healthConfig.lowHealth;
+                }
+                if (health <= 0 && enabled)
+                {
+                    StartCoroutine(nameof(Dissolve));
+                    enabled = false;
                 }
             }
         }
         private IEnumerator VisualFeedBack()
         {
             foreach (SpriteRenderer element in sprites)
-            {
                 element.color = Color.red;
-            }
+
             yield return new WaitForSecondsRealtime(0.1f);
+
             foreach (SpriteRenderer element in sprites)
-            {
                 element.color = currentHealthColor;
-            }
         }
         private void CheckHealthState()
         {
-            if (health <= totalHealth * 3 / 4 && !quarterReached)
-            {
-                SetHealthColor(healthConfig.quarterHealth);
-                currentHealthColor = healthConfig.quarterHealth;
-                quarterReached = true;
-            }
-            else
-            if (health <= totalHealth * 2 / 4 && !halfReached)
-            {
-                SetHealthColor(healthConfig.halfHealth);
-                halfReached = true;
-                currentHealthColor = healthConfig.halfHealth;
-            }
-            else
-            if (health <= totalHealth * 1 / 4 && !lowReached)
-            {
-                SetHealthColor(healthConfig.lowHealth);
-                currentHealthColor = healthConfig.lowHealth;
-                lowReached = true;
-            }
+            if (health >= maxHealth * .75f && health <= maxHealth && healthTier == HealthTier.Full)
+                healthTier = HealthTier.High;
+            else if (health <= maxHealth * .5f && health > maxHealth * .25f && healthTier == HealthTier.High)
+                healthTier = HealthTier.Half;
+            else if (health <= maxHealth * .25f && health > 0 && healthTier == HealthTier.Half)
+                healthTier = HealthTier.Low;
         }
         private void OnDeath()
         {
-            Instantiate(DropManager.instance.reloadAll, transform.position, Quaternion.identity, null);
             boss.OnDeath();
+            Instantiate(DropManager.instance.reloadAll, transform.position, Quaternion.identity, null);
+            Destroy(gameObject.GetParent());
         }
         public void SetHealthColor(Color color)
         {
             foreach (SpriteRenderer element in sprites)
-            {
                 element.color = color;
-            }
         }
-
+        IEnumerator Dissolve()
+        {
+            float fade = 1;
+            while (fade > 0)
+            {
+                float localFade = fade -= Time.deltaTime;
+                foreach (SpriteRenderer sprite in sprites)
+                    sprite.material.SetFloat("_Fade", localFade);
+                yield return null;
+            }
+            OnDeath();
+        }
         public void SetDide(float side)
         {
         }
+
     }
+}
+public enum HealthTier
+{
+    Full, High, Half, Low, Dead
 }

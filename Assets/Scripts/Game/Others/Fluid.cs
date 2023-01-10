@@ -44,9 +44,8 @@ namespace MetroidDX.Game.Scenario
         }
         protected void SlowPlayer(Collider2D col)
         {
-            pSkin = col.GetComponentInParent<SkinSwapper>();
 
-            if (!pSkin.usingGravity)
+            if (!SkinSwapper.usingGravity)
                 PlayerEvents.current.Slow(true);
         }
         protected void OnTriggerExit2D(Collider2D col)

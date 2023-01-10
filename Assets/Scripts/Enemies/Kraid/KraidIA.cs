@@ -42,6 +42,13 @@ namespace MetroidDX.Enemy.IA
                 Invoke("StopRoar", 2.74f);
             }
         }
+        public void RoarOnDeath()
+        {
+            audioPlayer.Stop();
+            head.SetTrigger("Damaged");
+            CancelInvoke();
+            audioPlayer.Play();
+        }
         void StopRoar()
         {
             onRoar = false;

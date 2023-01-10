@@ -21,9 +21,15 @@ namespace MetroidDX.Game.Scenario.Items
                 name = name.Split("(")[0];
 
             bool registered = GameEvents.instance.CheckExistence(iD, false);
-            if (registered) Destroy(gameObject);
+            if (registered)
+            {
+                if (GetComponentInParent<ItemHider>() != null)
+                    Destroy(transform.parent.gameObject);
+                else
+                    Destroy(gameObject);
+            }
         }
-        
+
         private void OnTriggerEnter2D(Collider2D collision)
         {
             if (collision.CompareTag("Player") && enabled)

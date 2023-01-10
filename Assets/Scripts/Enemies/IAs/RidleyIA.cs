@@ -12,7 +12,7 @@ namespace MetroidDX.Enemy.IA
         [SerializeField] Material defaultMaterial, gold;
         [SerializeField] float speed, beginNeutralTime, projectilRepeatRate;
         [SerializeField] int totalAttackSize;
-        [SerializeField] Animator animHead, animNeck, animBody;
+        [SerializeField] Animator animHead, animNeck;
         [SerializeField] List<SpriteRenderer> ridleyAllRenderers;
         [SerializeField] GameObject fireBall, firePoint, blackHole;
         GameObject player;

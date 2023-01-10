@@ -149,9 +149,12 @@ namespace MetroidDX.Player.Gun
                 if (ammo.hasAmmo && ammo.selected)
                 {
                     GameObject mb = Instantiate(ammo.ammoPrefab, firePoint.position, Quaternion.identity) as GameObject;
-                    if (limitedAmmo[0]?.actualAmmo >= 15 &&
-                        limitedAmmo[1]?.actualAmmo >= 10 &&
-                        limitedAmmo[2]?.actualAmmo >= 3)
+                    limitedAmmo.TryGetValue(0, out LimitedAmmo lAmmo);
+                    limitedAmmo.TryGetValue(0, out LimitedAmmo lAmmoSuperM);
+                    limitedAmmo.TryGetValue(0, out LimitedAmmo lAmmoSuperB);
+                    if (lAmmo?.actualAmmo >= 15 &&
+                        lAmmoSuperM?.actualAmmo >= 10 &&
+                        lAmmoSuperB?.actualAmmo >= 3)
                     {
                         PlayerEvents.current.CrystalFlash();
                     }

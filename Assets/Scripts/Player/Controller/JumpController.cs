@@ -58,7 +58,7 @@ namespace MetroidDX.Player
                 return Physics2D.Raycast(capsule.bounds.max, Vector2.up, overHeadCheck, groundLayer);
             }
         }
-        private (bool, Vector2) wallBehind
+        private (bool canWalljump, Vector2 direction) wallBehind
         {
             get
             {
@@ -342,7 +342,7 @@ namespace MetroidDX.Player
 
             OnJump?.Invoke();
 
-            if (onSpin && wallBehind.Item1 && !onMorph)
+            if (onSpin && wallBehind.canWalljump && !onMorph && groundChecker.checkFloor)
                 StartCoroutine(nameof(WaitWallJumpSecuence));
         }
         void StopWallJump() => CurrentJump = JumpType.Spin;
@@ -382,7 +382,7 @@ namespace MetroidDX.Player
             bool behind = false;
             while (onSpin)
             {
-                if (wallBehind.Item1 && wallBehind.Item2.x != xInput && xInput != 0)
+                if (wallBehind.canWalljump && wallBehind.direction.x != xInput && xInput != 0)
                     behind = true;
                 if (behind)
                     CurrentJump = JumpType.WallJump;

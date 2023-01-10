@@ -12,7 +12,7 @@ namespace MetroidDX.Player
         [SerializeField] Suit power, gravity;
         // [SerializeField] Material screwAttack, defaultMaterial;
         private SpriteRenderer spriteRenderer;
-        public bool usingGravity { get; private set; }
+        public static bool usingGravity { get; private set; }
         private PlayerController pCont;
         private List<Sprite> suitLeft = new List<Sprite>();
         private List<Sprite> suitRight = new List<Sprite>();

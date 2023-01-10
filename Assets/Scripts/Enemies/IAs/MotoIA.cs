@@ -53,11 +53,13 @@ namespace MetroidDX.Enemy.IA
         {
             curState = CurrentState.Ramming;
             playerDetector.enabled = false;
+            enemyHealth.collideDamage *= 2;
             Invoke("StopRamming", 3f);
         }
         private void StopRamming()
         {
             playerDetector.enabled = true;
+            enemyHealth.collideDamage /= 2;
             curState = CurrentState.Default;
         }
     }

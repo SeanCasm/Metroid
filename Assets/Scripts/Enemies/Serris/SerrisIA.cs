@@ -10,14 +10,15 @@ namespace MetroidDX.Enemy.IA
         #region Properties
         [SerializeField] List<SpriteRenderer> bodyRenderers = new List<SpriteRenderer>();
         [SerializeField] List<PathFollower> bodyPaths = new List<PathFollower>();
+        [SerializeField] List<PathFollower> bodyPathsWithHead = new List<PathFollower>();
         [SerializeField] int boostCount;
         [SerializeField] float timeOffsetBodyParts, timeOffsetHead, rageSpeed;
         [SerializeField] Animator head, body;
         private PathFollower path;
         public bool invulnerable { get; private set; }
-        float calmSpeed;
-        private bool firstEntry;
+        float idleSpeed;
         private int damageCount;
+        public int bodyPartDeadCount { get; set; }
         public int DamageCount
         {
             get
@@ -54,7 +55,7 @@ namespace MetroidDX.Enemy.IA
         #region Serris initialization
         private void HeadSpeedDelay()
         {
-            calmSpeed = path.speed = 2.5f;
+            idleSpeed = path.speed = 2.5f;
             headDelayed = true;
         }
         private void SetBodyParts()
@@ -85,6 +86,12 @@ namespace MetroidDX.Enemy.IA
             }
         }
         #endregion
+        public void ApplyDeadBodyPart()
+        {
+            bodyPartDeadCount++;
+            if (bodyPartDeadCount >= 7)
+                StartCoroutine(nameof(Dissolve));
+        }
         private void LateUpdate()
         {
             head.SetBool("Injured", invulnerable);
@@ -102,14 +109,29 @@ namespace MetroidDX.Enemy.IA
         {
             invulnerable = false;
             damageCount = 0;
-            SpeedSwapper(calmSpeed);
+            SpeedSwapper(idleSpeed);
             OutRage?.Invoke();
         }
         new public void OnDeath()
         {
-            Instantiate(DropManager.instance.reloadAll, transform.position, Quaternion.identity, null);
+            Instantiate(DropManager.instance.reloadAll, GameObject.FindWithTag("Respawn").transform.position, Quaternion.identity, null);
             Destroy(gameObject);
             base.OnDeath();
+        }
+        IEnumerator Dissolve()
+        {
+            float fade = 1;
+            foreach (var item in bodyPathsWithHead)
+                item.speed = 0;
+
+            while (fade > 0)
+            {
+                float localFade = fade -= Time.deltaTime;
+                foreach (SpriteRenderer sprite in bodyRenderers)
+                    sprite.material.SetFloat("_Fade", localFade);
+                yield return null;
+            }
+            OnDeath();
         }
     }
 }

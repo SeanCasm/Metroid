@@ -1,15 +1,16 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 namespace MetroidDX.Enemy.IA
 {
     public class CovidIA : EnemyBase
     {
-        [SerializeField] Collider2D detector;
+        [SerializeField] UnityEvent<bool> onAttack;
         [SerializeField] GameObject target;
         private float currentSpeed;
         private Vector3 targetPos;
-        bool moving, detected, hide;
+        private State currentState = State.Idle;
         // Start is called before the first frame update
         new void Awake()
         {
@@ -28,24 +29,24 @@ namespace MetroidDX.Enemy.IA
         }
         private void PlayerDetected()
         {
-            detected = moving = true;
-            detector.enabled = false;
+            onAttack?.Invoke(false);
+            currentState = State.Attack;
+            enemyHealth.collideDamage *= 2;
         }
         private void OnTriggerEnter2D(Collider2D collision)
         {
-            if (collision.CompareTag("Suelo") && moving)
+            if (collision.CompareTag("Suelo") && currentState == State.Attack)
             {
                 speed = 0f;
-                hide = true;
+                currentState = State.Hide;
                 Invoke("Hide", 1.5f);
-                moving = false;
             }
         }
         private void FixedUpdate()
         {
-            if (moving)
+            if (currentState == State.Attack)
                 transform.position = Vector2.MoveTowards(transform.position, targetPos, speed * Time.deltaTime);
-            else if (hide)
+            else if (currentState == State.Hide)
                 rigid.velocity = new Vector2(0, -.1f);
         }
         private void Hide()
@@ -54,7 +55,11 @@ namespace MetroidDX.Enemy.IA
         }
         private void LateUpdate()
         {
-            anim.SetBool("EnemyDetected", detected);
+            anim.SetBool("EnemyDetected", currentState == State.Attack);
+        }
+        public enum State
+        {
+            Idle, Attack, Hide
         }
     }
 }

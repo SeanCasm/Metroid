@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Data;
-using MetroidDX.Events;
 using MetroidDX.Game.Interactable;
 using UnityEngine;
 
