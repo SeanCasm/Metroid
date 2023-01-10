@@ -15,6 +15,7 @@ namespace MetroidDX.Data
         {
             instance = this;
         }
+        public bool HasBoss(int id) => bosess.Exists(item => item == id);
         public void AddGadora(int id) => gadora.Add(id);
         public void AddBoss(int id) => bosess.Add(id);
         public void AddDoor(int id) => doors.Add(id);

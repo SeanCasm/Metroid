@@ -83,7 +83,7 @@ namespace MetroidDX.Player.Inventory
             if (ItemIsSelected(10))
             {
                 DisableSpazerAndIce();
-                gun.DisableAndSetBeam(10);
+                gun.DisableAndSetBeam();
             }
             else
             {
@@ -94,7 +94,7 @@ namespace MetroidDX.Player.Inventory
         {
             playerItems[0] = !playerItems[0];
             if (ItemIsSelected(0))
-                gun.DisableAndSetBeam(0);
+                gun.DisableAndSetBeam();
         }
         public void SetIce()
         {
@@ -102,7 +102,7 @@ namespace MetroidDX.Player.Inventory
             if (ItemIsSelected(1))
             {
                 DisablePlasma();
-                gun.DisableAndSetBeam(1);
+                gun.DisableAndSetBeam();
             }
             else
             {
@@ -114,7 +114,7 @@ namespace MetroidDX.Player.Inventory
             playerItems[2] = !playerItems[2];
             if (ItemIsSelected(2))
             {
-                gun.DisableAndSetBeam(2);
+                gun.DisableAndSetBeam();
                 DisablePlasma();
             }
         }

@@ -54,7 +54,7 @@ namespace MetroidDX.Enemy.IA
         }
         private void OnDamage()
         {
-            if (health.MyHealth < health.TotalHealth / 2.25f && !newPatterns)
+            if (health.MyHealth < health.maxHealth / 2.25f && !newPatterns)
             {
                 FillUltimateAttackPatern();
                 newPatterns = true;

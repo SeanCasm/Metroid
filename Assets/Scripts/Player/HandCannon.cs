@@ -44,8 +44,9 @@ namespace MetroidDX.Player.Gun
         {
             HandCannonInput.instance.EnableAndSetCallbacks(this);
         }
-        public void DisableAndSetBeam(int id)
+        public void DisableAndSetBeam()
         {
+            pressCount = -1;
             DisableSelection();
             SetBeam();
         }
@@ -64,26 +65,30 @@ namespace MetroidDX.Player.Gun
             // 4 = total kinds of ammo
             for (int i = pressCount; i < 4; i++)
             {
+                pressCount = i;
                 if (!limitedAmmo.ContainsKey(i) || !limitedAmmo[i].hasAmmo)
                     continue;
+                else
+                {
+                    limitedAmmo[i].Select(true);
+                    countableID = i;
+                    if (limitedAmmo[i].iD != 2)
+                    { //super bomb
+                        SetLimitedShoot();
+                        canShootBeams = false;
+                        pool.SetBeamToPool(limitedAmmo[i].ammoPrefab);
+                    }
 
-                limitedAmmo[i].Select(true);
-                countableID = i;
-
-                if (limitedAmmo[i].iD != 2)
-                { //super bomb
-                    SetLimitedShoot();
-                    canShootBeams = false;
-                    pool.SetBeamToPool(limitedAmmo[i].ammoPrefab);
+                    if (pCont.groundState != GroundState.Morphball)
+                    {
+                        OnStand = BombSelectionOnStand;
+                        OnStand.Invoke();
+                    }
                     return;
                 }
-
-                if (pCont.groundState != GroundState.Morphball)
-                {
-                    OnStand = BombSelectionOnStand;
-                    OnStand.Invoke();
-                }
             }
+            pressCount = -1;
+            DisableSelection();
         }
         public void TakeFromCrystalFlash(int id) => limitedAmmo[id].Take(1);
         public bool HasAmmo(int id) => limitedAmmo[id].hasAmmo;
@@ -137,7 +142,8 @@ namespace MetroidDX.Player.Gun
                 LimitedAmmo ammoPos = limitedAmmo[countableID];
                 pool.ActiveNextPoolObject();
                 ammoPos.Take(1);
-                if (ammoPos.actualAmmo <= 0) SetBeam();
+                // if (ammoPos.actualAmmo <= 0) SetBeam();
+                if (ammoPos.actualAmmo <= 0) DisableAndSetBeam();
             }
         }
         private void SetBomb()

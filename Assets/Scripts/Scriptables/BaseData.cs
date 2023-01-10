@@ -36,7 +36,7 @@ namespace MetroidDX.Data
         {
             playerHealth.MyHealth = health;
             playerHealth.eTanks = energyTanks;
-            GameEvents.instance.UpdateHealth(health, energyTanks, playerHealth.healthRound, 0);
+            GameEvents.instance.UpdateHealth(health, energyTanks, playerHealth.healthRound);
         }
     }
 }

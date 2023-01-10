@@ -25,9 +25,6 @@ namespace MetroidDX.Game.Health
         public bool Damaged { get; set; }
         public bool onInvulnerable { get; set; }
         public bool InvPlasma => invPlasma;
-        private float totalHealth;
-        public float TotalHealth { get => totalHealth; }
-
         public bool InvMissiles => invMissiles; public bool InvSuperMissiles => invSuperMissiles;
 
         public bool InvBeams => invBeams; public bool InvBombs => invBombs;
@@ -38,7 +35,7 @@ namespace MetroidDX.Game.Health
         private void Awake()
         {
             rb2d = GetComponentInParent<Rigidbody2D>();
-            totalHealth = health;
+            maxHealth = health;
             currentHealthColor = Color.white;
         }
         public void Take(float damage)

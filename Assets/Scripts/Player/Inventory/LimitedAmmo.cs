@@ -22,7 +22,7 @@ namespace MetroidDX.Player.Inventory
             this.ammoPrefab = ammoPrefab;
             this.maxAmmo = maxAmmo;
             this.actualAmmo = actualAmmo;
-            GameEvents.instance.UpdateAmmo(this.iD, this.actualAmmo, this.maxAmmo, this.actualAmmo);
+            GameEvents.instance.UpdateAmmo(this.iD, this.actualAmmo, this.maxAmmo);
             GameEvents.instance.AmmoItemAcquired(this.iD);
         }
 
@@ -31,14 +31,14 @@ namespace MetroidDX.Player.Inventory
         {
             maxAmmo += amount;
             this.actualAmmo += amount;
-            GameEvents.instance.UpdateAmmo(this.iD, this.actualAmmo, this.maxAmmo, amount);
+            GameEvents.instance.UpdateAmmo(this.iD, this.actualAmmo, this.maxAmmo);
         }
         public void Add(int amount)
         {
             actualAmmo += amount;
             if (actualAmmo >= maxAmmo)
                 actualAmmo = maxAmmo;
-            GameEvents.instance.UpdateAmmo(this.iD, this.actualAmmo, this.maxAmmo, amount);
+            GameEvents.instance.UpdateAmmo(this.iD, this.actualAmmo, this.maxAmmo);
         }
         public void Take(int amount)
         {
@@ -48,7 +48,7 @@ namespace MetroidDX.Player.Inventory
                 actualAmmo = 0;
                 Select(false);
             }
-            GameEvents.instance.UpdateAmmo(this.iD, this.actualAmmo, this.maxAmmo, 0);
+            GameEvents.instance.UpdateAmmo(this.iD, this.actualAmmo, this.maxAmmo);
         }
         public void Select(bool select)
         {
@@ -59,7 +59,7 @@ namespace MetroidDX.Player.Inventory
         public void SetFullCapacity()
         {
             this.actualAmmo = maxAmmo;
-            GameEvents.instance.UpdateAmmo(this.iD, this.actualAmmo, this.maxAmmo, this.actualAmmo);
+            GameEvents.instance.UpdateAmmo(this.iD, this.actualAmmo, this.maxAmmo);
         }
         #endregion
     }

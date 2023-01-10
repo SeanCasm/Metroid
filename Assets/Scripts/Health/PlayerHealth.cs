@@ -84,7 +84,7 @@ namespace MetroidDX.Player.Health
             eTanks = data.totalETanks;
             currentETanks = data.currentETanks;
             health = data.health;
-            GameEvents.instance.UpdateHealth(health, currentETanks, healthRound, 0);
+            GameEvents.instance.UpdateHealth(health, currentETanks, healthRound);
         }
         /// <summary>
         /// Adds a tank to the total tanks count and refill the player health
@@ -94,7 +94,7 @@ namespace MetroidDX.Player.Health
             eTanks += 1;
             health = 100;
             currentETanks = eTanks;
-            GameEvents.instance.UpdateHealth(health, currentETanks, healthRound, health);
+            GameEvents.instance.UpdateHealth(health, currentETanks, healthRound);
         }
         /// <summary>
         /// Sets damage to the player
@@ -124,7 +124,7 @@ namespace MetroidDX.Player.Health
                 currentETanks++;
                 health = healthNext;
             }
-            GameEvents.instance.UpdateHealth(health, currentETanks, healthRound, amount);
+            GameEvents.instance.UpdateHealth(health, currentETanks, healthRound);
         }
 
         #endregion
@@ -198,7 +198,7 @@ namespace MetroidDX.Player.Health
                 // print($"Current health: {health}");
                 health = 100 - Mathf.Abs(health);
             }
-            GameEvents.instance.UpdateHealth(health, currentETanks, healthRound, 0);
+            GameEvents.instance.UpdateHealth(health, currentETanks, healthRound);
         }
         private void OnDeath()
         {
@@ -216,7 +216,7 @@ namespace MetroidDX.Player.Health
         {
             this.health = 100;
             currentETanks = eTanks;
-            GameEvents.instance.UpdateHealth(health, currentETanks, healthRound, health);
+            GameEvents.instance.UpdateHealth(health, currentETanks, healthRound);
         }
 
         public void SetDide(float side)

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Audio;
 using MetroidDX.Data;
 using MetroidDX.Game.Interactable;
 using UnityEngine;
@@ -22,6 +23,7 @@ namespace MetroidDX.Enemy
         }
         public void OnDeath()
         {
+            GameObject.FindObjectOfType<PlayTrack>().PlayNormalTrack();
             GameSessionData.instance.AddBoss(id);
             foreach (Sensor door in roomDoors)
                 door.EnableDoor();

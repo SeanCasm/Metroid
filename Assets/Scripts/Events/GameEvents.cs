@@ -27,8 +27,8 @@ namespace MetroidDX.Events
         public event Action<int> onAmmoItemAcquired;
         public event Action<Vector3, string> onDoorOpened;
         public event Action<Vector3> onItemPickUp;
-        public event Action<int, int, int, int> onUpdateAmmo;
-        public event Action<int, int, int, int> onUpdateHealth;
+        public event Action<int, int, int> onUpdateAmmo;
+        public event Action<int, int, int> onUpdateHealth;
         public event Action<int, bool> onUpdateAmmoSelection;
         public event Action<MiniMap> onMapUpdate;
         public event Func<int, bool, bool> onCheckExistence;
@@ -113,18 +113,18 @@ namespace MetroidDX.Events
                 onUpdateAmmoSelection(id, select);
             }
         }
-        public void UpdateAmmo(int id, int amount, int maxAmmo, int newAmmo)
+        public void UpdateAmmo(int id, int amount, int maxAmmo)
         {
             if (onUpdateAmmo != null)
             {
-                onUpdateAmmo(id, amount, maxAmmo, newAmmo);
+                onUpdateAmmo(id, amount, maxAmmo);
             }
         }
-        public void UpdateHealth(int health, int rounds, int healthRound, int add)
+        public void UpdateHealth(int health, int rounds, int healthRound )
         {
             if (onUpdateHealth != null)
             {
-                onUpdateHealth(health, rounds, healthRound, add);
+                onUpdateHealth(health, rounds, healthRound);
             }
         }
         public void GameStart()
