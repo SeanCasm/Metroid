@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using Enemy;
+using MetroidDX.Enemy;
 namespace MetroidDX.Enemy.IA
 {
     public class ConchaIA : EnemyBase

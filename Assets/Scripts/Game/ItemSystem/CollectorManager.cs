@@ -40,8 +40,9 @@ namespace MetroidDX.Game.Scenario.Items
         }
         private void AddToPlayerInventory(ItemAcquired item)
         {
-            buttonEssentials.SetButton(item.ID, true);
-            playerInventory.AddItem(item.ID, true);
+            int id = item.ID;
+            buttonEssentials.SetButton(id, true);
+            playerInventory.AddItem(id, true);
         }
         #endregion
         #region Unity Methods

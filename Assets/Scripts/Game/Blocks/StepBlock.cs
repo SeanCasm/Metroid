@@ -7,16 +7,16 @@ namespace MetroidDX.Game.Scenario
     {
         new void Awake()
         {
-            base.Awake();
+            anim = GetComponentInParent<Animator>();
         }
-        void OnCollisionEnter2D(Collision2D collision)
+        void OnTriggerEnter2D(Collider2D collision)
         {
-            if (collision.gameObject.CompareTag("Player") && collision.transform.position.y > transform.position.y)
+            if (collision.CompareTag("Player"))
                 anim.SetBool("Hide", true);
         }
-        private void OnCollisionExit2D(Collision2D collision)
+        private void OnTriggerExit2D(Collider2D collision)
         {
-            if (collision.gameObject.CompareTag("Player"))
+            if (collision.CompareTag("Player"))
                 Invoke("ResetState", 2f);
         }
 

@@ -10,12 +10,10 @@ namespace MetroidDX.Enemy
         [Header("Enemy settings")]
         [SerializeField] protected float speed;
         [SerializeField] protected bool detectPlayer;
-        [SerializeField] bool stopAll;
         public Animator anim { get; set; }
         public Rigidbody2D rigid { get; set; }
         protected EnemyHealth enemyHealth;
         protected PlayerDetector pDetect;
-        private float curGravity;
         protected bool isVisible, isSubscribed;
         protected void Awake()
         {
@@ -58,14 +56,14 @@ namespace MetroidDX.Enemy
         public void OnBecameInvisible()
         {
             isVisible = false;
-            if (!enemyHealth.freezed && stopAll)
+            if (!enemyHealth.freezed)
                 SetInvisible();
         }
         public void OnBecameVisible()
         {
             isVisible = true;
 
-            if (!enemyHealth.freezed && stopAll)
+            if (!enemyHealth.freezed)
                 SetVisible();
         }
     }

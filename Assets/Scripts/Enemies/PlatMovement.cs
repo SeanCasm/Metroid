@@ -1,6 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
-using Enemy;
+using MetroidDX.Enemy;
 using UnityEngine;
 namespace MetroidDX.Enemy
 {

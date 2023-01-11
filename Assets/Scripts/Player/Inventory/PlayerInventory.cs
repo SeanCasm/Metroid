@@ -210,8 +210,11 @@ namespace MetroidDX.Player.Inventory
             if (ItemIsSelected(3))
             {
                 skin.SetGravitySuit();
-                playerItems[12] = false;
-                buttonEssentials.SetButton(12, false);
+                if (ContainsItem(12))
+                {
+                    playerItems[12] = false;
+                    buttonEssentials.SetButton(12, false);
+                }
                 playerController.RecoverSpeed();
                 PlayerEvents.current.Gravity(true);
             }
@@ -222,8 +225,11 @@ namespace MetroidDX.Player.Inventory
             if (ItemIsSelected(12))
             {
                 skin.SetHealthySuit();
-                playerItems[3] = false;
-                buttonEssentials.SetButton(3, false);
+                if (ContainsItem(3))
+                {
+                    playerItems[3] = false;
+                    buttonEssentials.SetButton(3, false);
+                }
                 playerController.RecoverSpeed();
                 PlayerEvents.current.Gravity(true);
             }
@@ -233,10 +239,16 @@ namespace MetroidDX.Player.Inventory
             if (!ItemIsSelected(3) && !ItemIsSelected(12))
             {
                 skin.SetPowerSuit();
-                playerItems[12] = false;
-                playerItems[3] = false;
-                buttonEssentials.SetButton(12, false);
-                buttonEssentials.SetButton(3, false);
+                if (ContainsItem(12))
+                {
+                    playerItems[12] = false;
+                    buttonEssentials.SetButton(12, false);
+                }
+                if (ContainsItem(3))
+                {
+                    playerItems[3] = false;
+                    buttonEssentials.SetButton(3, false);
+                }
             }
         }
         public void SetSpaceJump()

@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-namespace Enemy
+namespace MetroidDX.Enemy
 {
     public class BodyShield : MonoBehaviour, IInvulnerable
     {

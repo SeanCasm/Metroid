@@ -84,7 +84,7 @@ GameObject:
   - component: {fileID: 3016908630048350455}
   m_Layer: 3
   m_Name: freezed
-  m_TagString: Untagged
+  m_TagString: Suelo
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -174,7 +174,7 @@ GameObject:
   - component: {fileID: 7660444720830459434}
   - component: {fileID: 7582196516298147412}
   - component: {fileID: 4016996625106324352}
-  - component: {fileID: 7031206450131693865}
+  - component: {fileID: 983732631549543775}
   m_Layer: 9
   m_Name: Cacatar
   m_TagString: Untagged
@@ -287,7 +287,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 15
   detectPlayer: 1
-  stopAll: 1
   bulletPrefab: {fileID: 7655227758275712113, guid: 38a651ad823c8b149bab66549f69948d, type: 3}
 --- !u!50 &4016996625106324352
 Rigidbody2D:
@@ -310,7 +309,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &7031206450131693865
+--- !u!114 &983732631549543775
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -323,12 +322,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   wallDistance: 0.02
-  wallEdgeOffset: 0.1
+  wallEdgeOffset: 0
+  hurtbox: {fileID: 1524118292086616314}
   groundLayer:
     serializedVersion: 2
-    m_Bits: 16392
-  slopeFrontRay: 0.163
-  groundHitSlope: 0.163
+    m_Bits: 8
+  slopeFrontRay: 0.16
+  groundHitSlope: 0.16
   canFlip: 0
 --- !u!1001 &534725548718869745
 PrefabInstance:
