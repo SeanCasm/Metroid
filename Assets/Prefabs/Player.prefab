@@ -10965,16 +10965,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96939387ec6514d689034d4f0e4a907a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  shinespark: {fileID: 5992512962085593907}
-  playerRunning: {fileID: 1086071682}
   jumpController: {fileID: 1086071677}
+  playerRunning: {fileID: 1086071682}
+  shinespark: {fileID: 5992512962085593907}
   handCannon: {fileID: 1086071670}
   capsule: {fileID: 1086071663}
+  edge: {fileID: 4824138708365256273}
   camHandle: {fileID: 1334037074}
   spriteRenderer: {fileID: 4423377101258200405}
   groundChecker: {fileID: 210899528}
-  delayInputZeroMultiplier: 5
-  delayPrecision: 0.05
+  maxDelay: 0.25
 --- !u!82 &8898891342960035912
 AudioSource:
   m_ObjectHideFlags: 0
@@ -11137,12 +11137,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   beams: {fileID: 11400000, guid: 88f1c8eabe8ff2a47a83a76cd83e5b3f, type: 2}
   baseData: {fileID: 11400000, guid: 6a01ece67ea3b1a4dbe2b2a45cc65d66, type: 2}
-  buttonEssentials: {fileID: 0}
   gun: {fileID: 1086071670}
   skin: {fileID: 5876600726841306740}
-  playerHealth: {fileID: 210899530}
   playerRunning: {fileID: 1086071682}
   playerController: {fileID: 8898891342960035913}
+  notesMenu: {fileID: 0}
+  buttonEssentials: {fileID: 0}
 --- !u!114 &3881644217251450263
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11231,7 +11231,7 @@ MonoBehaviour:
   wallEdgeOffset: 0.1
   edgesOffset: 2.79
   groundDistance: 0.04
-  airGroundDistance: 0.015
+  airGroundDistance: 0.05
   playerRunning: {fileID: 1086071682}
 --- !u!114 &1086071670
 MonoBehaviour:
@@ -11349,10 +11349,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a38b09e7646ae44bb353d0598889c1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playerController: {fileID: 8898891342960035913}
   speed: 88
   speedBoosterComp: {fileID: 1603253076}
   runningSpeed: 130
-  speedDelay: 4.25
   speedBooster: 180
   maxSpeed: 0
   speedIncreaseOverTime: 1.5

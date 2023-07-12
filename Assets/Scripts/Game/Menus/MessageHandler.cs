@@ -3,16 +3,19 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using MetroidDX.Events;
+using UnityEngine.UI;
 
 namespace MetroidDX.Game.UI
 {
     public class MessageHandler : MonoBehaviour
     {
         public static MessageHandler instance;
+
+        [SerializeField] TextMeshProUGUI panelText;
+        [SerializeField] Image itemIcon;
         [Tooltip("Amount of speed for characters to be printed in UI message")]
         [SerializeField] float charSpeed;
-        private TextMeshProUGUI messageText;
-        private int messageLength { get => messageText.text.Length; }
+        private Animator animator;
         private void OnEnable()
         {
             PlayerEvents.current.onPlayerDeathStart += HideMessage;
@@ -24,45 +27,34 @@ namespace MetroidDX.Game.UI
         private void Start()
         {
             instance = this;
-            messageText = GetComponent<TextMeshProUGUI>();
+            animator = GetComponent<Animator>();
         }
 
-        public void SetMessage(string msg, float hideIn = 5f)
+        public void SetMessage(string msg, float hideIn = 5f, Sprite sprite = null)
         {
-            if (messageText.text != "")
-            {
-                StopAllCoroutines();
-                messageText.text = "";
-            }
-            StartCoroutine(ShowMessage(msg, hideIn));
+            StopAllCoroutines();
+            panelText.text = "";
+            StartCoroutine(ShowMessage(msg, hideIn, sprite));
         }
-        IEnumerator ShowMessage(string msg, float hideIn)
+        IEnumerator ShowMessage(string msg, float hideIn, Sprite sprite)
         {
-            while (messageText.text != msg)
+            animator.SetTrigger("Start");
+            itemIcon.sprite = sprite;
+            while (panelText.text != msg)
             {
                 for (int i = 0; i < msg.Length; i++)
                 {
-                    messageText.text = messageText.text + msg[i];
+                    panelText.text = panelText.text + msg[i];
                     yield return new WaitForSeconds(charSpeed);
                 }
             }
             yield return new WaitForSeconds(hideIn);
-            StartCoroutine(nameof(HideMessageOverTime));
-        }
-        IEnumerator HideMessageOverTime()
-        {
-            while (messageText.text != "")
-            {
-                for (int i = 0; i < messageLength; i++)
-                {
-                    messageText.text = messageText.text.Remove(messageLength - 1);
-                    yield return new WaitForSeconds(charSpeed);
-                }
-            }
+            animator.SetTrigger("End");
+            HideMessage();
         }
         public void HideMessage()
         {
-            messageText.text = "";
+            panelText.text = "";
         }
     }
 }

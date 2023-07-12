@@ -7,10 +7,10 @@ namespace MetroidDX.Game.Scenario.Items
     public class ReserveAcquired : MonoBehaviour, ICollecteable
     {
         #region Properties
+        public ItemInfo itemInfo;
         [SerializeField] ReserveType reserveType;
         [SerializeField] int amount;
         public int Amount { get => amount; }
-        public string nameItem { get; private set; }
         public int id => transform.position.GetHashCode();
         #endregion
         public ReserveType ItemType => reserveType;
@@ -18,7 +18,6 @@ namespace MetroidDX.Game.Scenario.Items
         #region Unity Methods
         private void OnEnable()
         {
-            nameItem = name.Split("(")[0];
             bool registered = GameEvents.instance.CheckExistence(id, true);
             if (registered)
             {

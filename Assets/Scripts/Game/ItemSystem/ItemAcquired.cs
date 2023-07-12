@@ -7,20 +7,14 @@ namespace MetroidDX.Game.Scenario.Items
     public class ItemAcquired : MonoBehaviour, ICollecteable
     {
         #region Properties
-        public string message;
-        [SerializeField] int iD;
-        [SerializeField] ItemType itemType;
+        public ItemInfo itemInfo;
+        public ItemType itemType;
 
-        public int ID => iD;
-        public ItemType iType => itemType;
         #endregion
         #region Unity Methods
         private void OnEnable()
         {
-            if (name.Contains("("))
-                name = name.Split("(")[0];
-
-            bool registered = GameEvents.instance.CheckExistence(iD, false);
+            bool registered = GameEvents.instance.CheckExistence(itemInfo.id, false);
             if (registered)
             {
                 if (GetComponentInParent<ItemHider>() != null)

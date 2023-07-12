@@ -56,15 +56,16 @@ namespace MetroidDX.Player.Weapon
             {
                 health = collision.GetComponent<IDamageable<float>>();
                 iInvulnerable = collision.GetComponent<IInvulnerable>();
+                Vector2 impactPoint = collision.ClosestPoint(transform.position);
                 if (health == null && iInvulnerable != null)
                 {
-                    Instantiate(impactPrefab, transform.position, Quaternion.identity, null);
+                    Instantiate(impactPrefab, impactPoint, Quaternion.identity, null);
                     Reject();
                 }
                 else if (health != null && iInvulnerable != null)
                 {
                     TryDoDamage(damage, health, beamType, iInvulnerable);
-                    if (!collided) Instantiate(impactPrefab, transform.position, Quaternion.identity, null);
+                    if (!collided) Instantiate(impactPrefab, impactPoint, Quaternion.identity, null);
                     if (rejected) Reject();
                 }
                 BackToGun();
@@ -74,15 +75,16 @@ namespace MetroidDX.Player.Weapon
         }
         protected void CheckCollisions(Collider2D collision)
         {
+            Vector2 impactPoint = collision.ClosestPoint(transform.position);
             if (collision.CompareTag("EnemyBeam"))
             {
                 IDrop iDrop = collision.GetComponent<IDrop>();
-                if (iDrop != null) FloorCollision();
+                if (iDrop != null) FloorCollision(impactPoint);
             }
-            else if (collision.CompareTag("Suelo") && collision.name != "freezed") FloorCollision();
+            else if (collision.CompareTag("Suelo") && collision.name != "freezed") FloorCollision(impactPoint);
             else if (collision.CompareTag("Crumble"))
             {
-                collision.GetComponent<CrumbleBlock>().CheckCollision(gameObject.tag, FloorCollision);
+                collision.GetComponent<CrumbleBlock>().CheckCollision(gameObject.tag, FloorCollision, impactPoint);
             }
         }
         private void PoolChanged()
@@ -101,10 +103,10 @@ namespace MetroidDX.Player.Weapon
             collided = true;
             rejected = false;
         }
-        public void FloorCollision()
+        public void FloorCollision(Vector2 impactPoint)
         {
             if (impactClip) Instantiate(impactClip);
-            if (!collided) Instantiate(impactPrefab, transform.position, Quaternion.identity, null);
+            if (!collided) Instantiate(impactPrefab, impactPoint, Quaternion.identity, null);
             BackToGun();
         }
         protected void OnBecameInvisible()

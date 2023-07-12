@@ -1,15 +1,17 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using MetroidDX.Player.Weapon;
-namespace MetroidDX.Player.Weapon{
+namespace MetroidDX.Player.Weapon
+{
     public class Beam : Projectil
     {
         #region Unity methods
-        new private void Awake() {
+        new private void Awake()
+        {
             base.Awake();
         }
-        new void OnEnable() {
+        new void OnEnable()
+        {
             base.OnEnable();
         }
         protected new void OnDisable()
@@ -35,4 +37,3 @@ namespace MetroidDX.Player.Weapon{
         }
     }
 }
- 

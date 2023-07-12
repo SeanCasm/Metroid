@@ -1,22 +1,25 @@
 using MetroidDX.Events;
 using UnityEngine;
-namespace MetroidDX.Player.Habilities
+using UnityEngine.InputSystem;
+using MetroidDX.Player.Habilities;
+using System.Collections;
+
+namespace MetroidDX.Player
 {
     public class PlayerRunning : MonoBehaviour
     {
-
+        [SerializeField] PlayerController playerController;
         [Header("Running and Speed Booster config")]
         [SerializeField, Range(0, 200)] float speed = 88f;
         [SerializeField] SpeedBooster speedBoosterComp;
         [Tooltip("Standard running without any boost.")]
         [SerializeField, Range(0, 250)] float runningSpeed = 100;
-        [SerializeField] float speedDelay = 4.25f;
         [Tooltip("Speed Booster max speed")]
         [SerializeField, Range(100, 350)] float speedBooster = 140;
         [SerializeField, Range(100, 350)] float maxSpeed;
         [SerializeField, Range(0.14f, 10)] float speedIncreaseOverTime = 1.5f;
         private Rigidbody2D rb;
-        private float currentSpeed, delayX, curxInput;
+        private float currentSpeed;
         public bool onSpeedBooster => currentSpeed == speedBooster;
         public RunningState runningState { get; set; } = RunningState.Default;
         public bool isRunning => runningState == RunningState.Running;
@@ -37,7 +40,6 @@ namespace MetroidDX.Player.Habilities
         }
         public void StopRun()
         {
-            delayX = 0;
             currentSpeed = speed;
             rb.velocity = new Vector2(0, rb.velocity.y);
             runningState = RunningState.Default;
@@ -49,11 +51,7 @@ namespace MetroidDX.Player.Habilities
             speedBoosterComp.CancelTail();
         }
 
-        public float RunningVelocity(float xInput, float slow)
-        {
-            xInput = DelayedMovement(xInput);
-            return xInput * (currentSpeed * slow) * Time.deltaTime;
-        }
+        public float RunningVelocity(float xInput, float slow) => xInput * (currentSpeed * slow) * Time.deltaTime;
         public float MoonWalkVelocity(float xInput, float slow) => xInput * (currentSpeed / 3 * slow) * Time.deltaTime;
         public void SetSpeedToDefault() => maxSpeed = runningSpeed;
         public void SetSpeedToBooster() => maxSpeed = speedBooster;
@@ -86,23 +84,19 @@ namespace MetroidDX.Player.Habilities
                     speedBoosterComp.StartTail();
             }
         }
-        private float DelayedMovement(float xInput)
+        public void OnRun(InputAction.CallbackContext context)
         {
-            if (curxInput != xInput)
-                curxInput = xInput;
-            if (xInput == 0 && delayX > 0)
+            if (!playerController.isMoving) return;
+
+            if (context.started)
             {
-                delayX -= Time.deltaTime * speedDelay;
-                if (delayX <= 0)
+                if (playerController.onStand && runningState == RunningState.Default)
+                    runningState = RunningState.Running;
+                else if (playerController.onStand && runningState == RunningState.Running)
                     StopRun();
             }
-            else if (xInput != 0)
-            {
-                delayX += Time.deltaTime * speedDelay;
-                if (delayX >= 1) delayX = 1;
-            }
-            return xInput = delayX * xInput;
         }
+
     }
     public enum RunningState
     {

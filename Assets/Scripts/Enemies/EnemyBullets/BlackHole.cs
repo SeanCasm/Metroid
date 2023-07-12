@@ -34,14 +34,15 @@ namespace MetroidDX.Enemy
             }
             else if (collision.GetComponent<Player.Weapon.Projectil>() != null)
             {
+                Vector2 impactPoint = collision.ClosestPoint(transform.position);
                 var b = collision.GetComponent<Player.Weapon.Projectil>();
-                b.FloorCollision();
+                b.FloorCollision(impactPoint);
             }
             else if (collision.CompareTag("Player"))
             {
                 PlayerKnockBack playerKnockBack = collision.GetComponent<PlayerKnockBack>();
                 playerKnockBack.HitPlayer(damage, transform.position.x);
-                
+
                 Anim();
             }
         }

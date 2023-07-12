@@ -1,15 +1,10 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.Audio;
-using TMPro;
 using UnityEngine.UI;
 using MetroidDX.Player.Health;
 using MetroidDX.Player.Inventory;
-using MetroidDX.Player;
 using MetroidDX.Player.Gun;
-using MetroidDX.GameInput;
 using MetroidDX.Events;
 using MetroidDX.Game.UI;
 
@@ -38,9 +33,8 @@ namespace MetroidDX.Game.Scenario.Items
 
             return playerInventory.ContainsItem(id);
         }
-        private void AddToPlayerInventory(ItemAcquired item)
+        private void AddToPlayerInventory(int id)
         {
-            int id = item.ID;
             buttonEssentials.SetButton(id, true);
             playerInventory.AddItem(id, true);
         }
@@ -100,34 +94,34 @@ namespace MetroidDX.Game.Scenario.Items
         }
         private void ItemAcquired(ItemAcquired item)
         {
-            if (item.iType == ItemType.Gravity)
+            if (item.itemType == ItemType.Gravity)
             {
                 suitUI.sprite = gravity.portait;
                 GameEvents.instance.SuitPickUp("gravity");
             }
-            else if (item.iType == ItemType.Healthy)
+            else if (item.itemType == ItemType.Healthy)
             {
                 suitUI.sprite = healthy.portait;
                 GameEvents.instance.SuitPickUp("healthy");
             }
-            AddToPlayerInventory(item);
+            AddToPlayerInventory(item.itemInfo.id);
             audioPlayer.clip = itemAcquired;
             Destroy(item.gameObject);
             audioPlayer.Play();
         }
         public void HandlePickupItem(ItemAcquired itemS)
         {
-            SetPickupMessage($"{itemS.name} picked up <br>{itemS.message}");
+            SetPickupMessage($"{itemS.itemInfo.itemName} picked up", itemS.itemInfo.icon);
             ItemAcquired(itemS);
         }
         public void HandlePickupReserve(ReserveAcquired reserveItem)
         {
-            SetPickupMessage($"{reserveItem.nameItem} picked up");
+            SetPickupMessage($"{reserveItem.itemInfo.itemName} picked up", reserveItem.itemInfo.icon);
             ReserveAcquired(reserveItem);
         }
-        private void SetPickupMessage(string msg)
+        private void SetPickupMessage(string msg, Sprite itemSprite)
         {
-            MessageHandler.instance.SetMessage(msg, 5.5f);
+            MessageHandler.instance.SetMessage(msg, 5.5f, itemSprite);
         }
         #endregion
     }

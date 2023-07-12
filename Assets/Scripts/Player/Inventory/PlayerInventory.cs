@@ -5,6 +5,7 @@ using MetroidDX.Data;
 using MetroidDX.Player.Gun;
 using MetroidDX.Player.Habilities;
 using MetroidDX.Events;
+using MetroidDX.Game.UI;
 
 namespace MetroidDX.Player.Inventory
 {
@@ -14,13 +15,12 @@ namespace MetroidDX.Player.Inventory
         #region Properties
         [SerializeField] Beams beams;
         [SerializeField] BaseData baseData;
-        [SerializeField] ButtonUtilities buttonEssentials;
         [SerializeField] HandCannon gun;
         [SerializeField] SkinSwapper skin;
-        [SerializeField] PlayerHealth playerHealth;
         [SerializeField] PlayerRunning playerRunning;
         [SerializeField] PlayerController playerController;
-        public ButtonUtilities bUtilities { get => buttonEssentials; set => buttonEssentials = value; }
+        [SerializeField] NotesMenu notesMenu;
+        public ButtonUtilities buttonEssentials;
         private GameData data;
         private JumpController jumpController;
         public Dictionary<int, bool> playerItems { get; set; } = new Dictionary<int, bool>();
@@ -44,6 +44,7 @@ namespace MetroidDX.Player.Inventory
         public void AddItem(int id, bool selected = true)
         {
             playerItems.Add(id, !selected);
+            // notesMenu.LoadItem()
             switch (id)
             {
                 case 0: SetCharge(); break;

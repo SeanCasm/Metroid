@@ -6,6 +6,7 @@ using UnityEngine.Events;
 using MetroidDX.Player.Habilities;
 using MetroidDX.Player.Audio;
 using MetroidDX.Events;
+using UnityEngine.InputSystem;
 
 namespace MetroidDX.Player
 {
@@ -225,6 +226,26 @@ namespace MetroidDX.Player
         {
             dashEnable = false;
         }
+        public void OnJumpStart(InputAction.CallbackContext context)
+        {
+            if (context.started)
+            {
+                GroundState groundState = playerController.groundState;
+                if (groundState != GroundState.Crouched)
+                    Jump();
+
+                if (playerController.onMoonWalk)
+                {
+                    playerController.groundState = GroundState.Stand;
+                    playerController.StartedHorizontal();
+                }
+            }
+        }
+        public void OnJumpCancel(InputAction.CallbackContext context)
+        {
+            if (context.canceled && playerController.groundState != GroundState.Crouched)
+                StopJump();
+        }
         public void AirMovement(float xVelocity, float slow)
         {
             float yVel = rb.velocity.y;
@@ -328,11 +349,14 @@ namespace MetroidDX.Player
                 onAirShoot = true;
             }
         }
-        public void Jump(float spriteCenter, bool onMorph, bool canStickyToWall)
+        public void Jump()
         {
-            this.spriteCenter = spriteCenter;
+            rb.velocity = new Vector2(rb.velocity.x, 0);
 
-            if (CurrentJump == JumpType.Spin && !spaceJump && !onMorph && dashEnable && dashState == DashState.Waiting)
+            bool onMorph = playerController.onMorphball;
+            bool canStickyToWall = playerController.canStickyToWall;
+
+            if (onSpin && !spaceJump && !onMorph && dashEnable && dashState == DashState.Waiting && !wallBehind.canWalljump)
                 CurrentJump = JumpType.Dash;
 
             if (canStickyToWall)
@@ -354,7 +378,9 @@ namespace MetroidDX.Player
                 return;
             }
 
-            RaycastHit2D raycastHit2D = Physics2D.CircleCast(playerController.transformCenter, checkRadius, Vector2.zero, 0, groundLayer);
+            RaycastHit2D raycastHit2D = Physics2D.CircleCast(
+                playerController.transformCenter, checkRadius, Vector2.zero, 0, groundLayer
+            );
             if (raycastHit2D && !sticky)
             {
                 FirstOnGround();
@@ -414,7 +440,8 @@ namespace MetroidDX.Player
         }
         public void OnAir(float spriteCenter, bool isMoving, GroundState gr)
         {
-            groundChecker.FirstAir(onSpin, spriteCenter);
+            this.spriteCenter = spriteCenter;
+            groundChecker.FirstAir();
 
             if (isMoving && jumpType == JumpType.Default && gr == GroundState.Stand)
                 AimOnJump();
@@ -430,6 +457,7 @@ namespace MetroidDX.Player
         }
 
     }
+
     public enum DashState
     {
         Waiting, Dashing, Loading

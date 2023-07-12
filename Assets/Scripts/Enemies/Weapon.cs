@@ -75,7 +75,8 @@ namespace MetroidDX.Enemy
             Player.Weapon.Projectil p = null;
             if (canDestroyBeams && (p = collision.GetComponent<Player.Weapon.Projectil>()) != null)
             {
-                p.FloorCollision();
+                Vector2 impactPoint = collision.ClosestPoint(transform.position);
+                p.FloorCollision(impactPoint);
                 return;
             }
             switch (collision.tag)

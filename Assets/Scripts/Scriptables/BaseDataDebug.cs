@@ -15,7 +15,7 @@ namespace MetroidDX.Data
             for (int i = 0; i < 11; i++)
             {
                 inventory.AddItem(i, true);
-                inventory.bUtilities.SetButton(i, true);
+                inventory.buttonEssentials.SetButton(i, true);
             }
             inventory.transform.position = spawn;
         }

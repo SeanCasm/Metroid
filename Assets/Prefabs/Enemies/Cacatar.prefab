@@ -263,7 +263,7 @@ Animator:
   m_GameObject: {fileID: 8094040256350370145}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 9a6a210594cd08f40afada0799014526, type: 2}
+  m_Controller: {fileID: 22100000, guid: 6365b8f11f2141a4e84edf3a0042dcca, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -282,11 +282,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 8094040256350370145}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1a82e083fa4fbfb48867683542ad3303, type: 3}
+  m_Script: {fileID: 11500000, guid: 43ec69e13b943954fad719f66cb4d06d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 15
   detectPlayer: 1
+  cooldownTime: 2.5
   bulletPrefab: {fileID: 7655227758275712113, guid: 38a651ad823c8b149bab66549f69948d, type: 3}
 --- !u!50 &4016996625106324352
 Rigidbody2D:
@@ -323,7 +324,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   wallDistance: 0.02
   wallEdgeOffset: 0
-  hurtbox: {fileID: 1524118292086616314}
   groundLayer:
     serializedVersion: 2
     m_Bits: 8

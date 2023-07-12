@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Events;
 using UnityEngine;
+using System.Linq;
 namespace MetroidDX.Game.Scenario
 {
     public class CrumbleBlock : MonoBehaviour
@@ -20,43 +21,29 @@ namespace MetroidDX.Game.Scenario
             childRenderer = GetComponentInChildren<SpriteRenderer>();
         }
         #endregion
-        public void CheckCollision(string tag, System.Action onCollide)
+        public void CheckCollision(string tag, System.Action<Vector2> onCollide, Vector2 impactPoint)
         {
             if (tag.Equals(mainTag))
             {
                 anim.SetTrigger("Destroy");
-                onCollide?.Invoke();
+                onCollide?.Invoke(impactPoint);
                 return;
             }
             if (tags.Length == 0)
             {
-                onCollide?.Invoke();
+                onCollide?.Invoke(impactPoint);
                 return;
             }
-            CheckCollisionTag(tag, onCollide);
-        }
-        protected void CheckCollisionTag(string tag, System.Action onCollide)
-        {
-            foreach (string element in tags)
+            if (tags.Any(element => tag.Equals(element)))
             {
-                if (tag.Equals(element))
-                {
-                    anim.SetBool("Show", true);
-                    onCollide?.Invoke();
-                    return;
-                }
+                anim.SetBool("Show", true);
+                onCollide?.Invoke(impactPoint);
             }
         }
         protected void CheckCollisionTag(string tag)
         {
-            foreach (string element in tags)
-            {
-                if (tag.Equals(element))
-                {
-                    anim.SetBool("Show", true);
-                    return;
-                }
-            }
+            if (tags.Any(element => tag.Equals(element)))
+                anim.SetBool("Show", true);
         }
         #region Private methods
 
