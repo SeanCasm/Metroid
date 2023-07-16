@@ -21,7 +21,7 @@ namespace MetroidDX.Enemy.IA
         }
         private new void OnEnable()
         {
-            if (GameSessionData.instance.GadoraExist(id))
+            if (RuntimeData.instance.GadoraExist(id))
             {
                 doorCollider.enabled = true;
                 Destroy(gameObject);
@@ -42,7 +42,7 @@ namespace MetroidDX.Enemy.IA
             if (enemyHealth.MyHealth <= 0)
             {
                 doorCollider.enabled = true;
-                GameSessionData.instance.AddGadora(id);
+                RuntimeData.instance.AddGadora(id);
             }
 
             hurtbox.enabled = false;
@@ -61,7 +61,7 @@ namespace MetroidDX.Enemy.IA
             GameObject blast = Instantiate(gadoraBlast, shootPoint.position, Quaternion.identity);
             blast.transform.localRotation = new Quaternion(0, 0, facingRight ? 0 : 90, 0);
             Weapon blastBullet = blast.GetComponent<Weapon>();
-            blastBullet.Direction = facingRight ? Vector2.right : Vector2.left;
+            blastBullet.direction = facingRight ? Vector2.right : Vector2.left;
         }
     }
 }

@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using MetroidDX.GameInput;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using MetroidDX.Data;
@@ -27,8 +26,8 @@ namespace MetroidDX.Game.UI
             Time.timeScale = 1;
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
-            Application.targetFrameRate = 45;
-            DataHandler.navigationMenu = NavigationMenu.Main;
+            Application.targetFrameRate = 60;
+            RuntimeData.instance.navigationMenu = NavigationMenu.Main;
             FadeAnimationCanvas.instance.StartFadeOut();
         }
         public void Enable()
@@ -59,7 +58,7 @@ namespace MetroidDX.Game.UI
             slotToDelete = slotIndex;
             slotsPanel.SetActive(false);
             slotOptionsPanel.SetActive(true);
-            DataHandler.navigationMenu = NavigationMenu.InSlot;
+            Data.RuntimeData.instance.navigationMenu = NavigationMenu.InSlot;
         }
         public void Button_BackFromSlotOptionPanel()
         {
@@ -73,7 +72,7 @@ namespace MetroidDX.Game.UI
             isConfirmingDeletion = false;
             slotsPanel.SetActive(true);
             slotOptionsPanel.SetActive(false);
-            DataHandler.navigationMenu = NavigationMenu.SlotsPanel;
+            Data.RuntimeData.instance.navigationMenu = NavigationMenu.SlotsPanel;
         }
         public void Button_Erase()
         {

@@ -13,14 +13,12 @@ namespace MetroidDX.Player.Weapon
         [Tooltip("When beam collides generates this impact.")]
         [SerializeField] protected GameObject impactPrefab;
         [SerializeField] bool pooleable;
-        protected Rigidbody2D rigid;
         protected IDamageable<float> health;
         private bool poolRemoved;
         protected bool collided;
         protected IInvulnerable iInvulnerable;
 
         public Transform parent { get; set; }
-        bool IPooleable.pooleable { get => this.pooleable; set => this.pooleable = value; }
 
         #region Unity methods
         protected void Awake()
@@ -37,10 +35,10 @@ namespace MetroidDX.Player.Weapon
             base.OnEnable();
             collided = false;
             Invoke("BackToGun", livingTime);
-            OverHeatBar.onFire.Invoke(hotPoints);
+            if (hotPoints > 0)
+                OverHeatBar.onFire.Invoke(hotPoints);
             if (parent != null)
             {
-
                 direction = parent.right;
                 transform.eulerAngles = parent.eulerAngles;
             }

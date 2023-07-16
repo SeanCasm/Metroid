@@ -94,7 +94,7 @@ namespace MetroidDX.Game.UI
         }
         public void UpdateHealth(int amount, int tanks, int healthRound)
         {
-            health.text = "Energy: " + amount.ToString();
+            health.text = amount.ToString();
             healthStack1.rectTransform.sizeDelta = new Vector2(Mathf.Clamp(tanks * 16, 0, 96), 16);
             healthShadowStack1.rectTransform.sizeDelta = new Vector2(Mathf.Clamp((healthRound - 1) * 16, 0, 96), 16);
             if (tanks * 16 > 96)

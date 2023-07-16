@@ -99,7 +99,7 @@ namespace MetroidDX.Enemy.IA
                 if (i == 0)
                 {
                     GameObject bullet = Instantiate(bulletPrefab, shootpoint.position, transform.rotation);
-                    bullet.GetComponent<Weapon>().Direction = -transform.up;
+                    bullet.GetComponent<Weapon>().direction = -transform.up;
                 }
                 yield return new WaitForSeconds(.1f);
                 yield return new WaitWhile(() => enemyHealth.freezed);

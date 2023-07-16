@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Events;
 using UnityEngine;
-using MetroidDX.Player.Habilities;
 using System;
 
 namespace MetroidDX.Player
@@ -27,13 +26,23 @@ namespace MetroidDX.Player
         private Vector2 frontRay, posBackRay, slopePerp;
         public bool onSlope { get; set; }
         public bool wallInFront { get; private set; }
-        public bool checkFloor { get; set; } = true;
+        public bool canCheckGround { get; set; } = true;
         public bool groundOverHead
         {
             get
             {
-                Debug.DrawRay(capsule.bounds.max, Vector2.up * overHeadCheck, Color.blue);
-                return Physics2D.Raycast(capsule.bounds.max, Vector2.up, overHeadCheck, groundLayer);
+                Vector2 topSide = new Vector2(capsule.bounds.center.x, capsule.bounds.max.y + .005f);
+                Vector2 size = new Vector2(capsule.size.x, overHeadCheck);
+                // Vector2 topLeft = topSide + new Vector2(-size.x / 2f, 0);
+                // Vector2 topRight = topSide + new Vector2(size.x / 2f, 0);
+                // Vector2 bottomLeft = topLeft + new Vector2(0, -size.y);
+                // Vector2 bottomRight = topRight + new Vector2(0, -size.y);
+
+                // Debug.DrawLine(topLeft, topRight, Color.red);
+                // Debug.DrawLine(topRight, bottomRight, Color.red);
+                // Debug.DrawLine(bottomRight, bottomLeft, Color.red);
+                // Debug.DrawLine(bottomLeft, topLeft, Color.red);
+                return Physics2D.BoxCast(topSide, size, 0, Vector2.up, 0, groundLayer);
             }
         }
 
@@ -54,7 +63,7 @@ namespace MetroidDX.Player
         {
             if (xInput == 0 || wallInFront)
             {
-                rigid.velocity = new Vector2(0, rigid.velocity.y);
+                rigid.velocity = Vector2.zero;
                 return;
             }
             rigid.velocity = (!onSlope) ?
@@ -71,31 +80,38 @@ namespace MetroidDX.Player
         }
         private void OnShinesparkNone()
         {
-            checkFloor = true;
+            canCheckGround = true;
         }
-        internal void FloorCheck(float xInput, float slow, Action<float> firstOnGroundCallback)
+        private IEnumerator FixLand(float yGround)
         {
-            if (checkFloor)
-            {
-                float groundDisRunning = playerRunning.isRunning ? curGroundDis * 1.35f : curGroundDis;
-                RaycastHit2D raycastHit2D = Physics2D.BoxCast(new Vector2(capsule.bounds.center.x, capsule.bounds.min.y),
-                new Vector2(capsule.bounds.size.x / edgesOffset, groundDisRunning), 0f,
-                Vector2.down, groundDisRunning, groundLayer);
+            yield return new WaitForEndOfFrame();
+            rigid.MovePosition(new Vector2(rigid.position.x, yGround));
+            isGrounded = true;
+        }
+        internal void FloorCheck(float xInput, float slow, Action firstOnGroundCallback)
+        {
+            if (!canCheckGround)
+                return;
 
-                isGrounded = raycastHit2D;
+            float groundDisRunning = playerRunning.isRunning ? curGroundDis * 1.35f : curGroundDis;
+            RaycastHit2D raycastHit2D = Physics2D.BoxCast(new Vector2(capsule.bounds.center.x, capsule.bounds.min.y),
+            new Vector2(capsule.bounds.size.x / edgesOffset, groundDisRunning), 0f,
+            Vector2.down, groundDisRunning, groundLayer);
+            if (raycastHit2D.collider != null)
+                Debug.DrawRay(raycastHit2D.point, Vector2.down * groundDisRunning, Color.red);
 
-                if (raycastHit2D) OnGround(raycastHit2D);
-                else curGroundDis = airGroundDistance;
-            }
+            if (raycastHit2D) OnGround(raycastHit2D);
+            else curGroundDis = airGroundDistance;
 
             void OnGround(RaycastHit2D raycastHit2D)
             {
 
                 if (!isLanding)
                 {
-                    firstOnGroundCallback(raycastHit2D.point.y);
+                    firstOnGroundCallback();
                     curGroundDis = groundDistance;
                     edgeCollider.enabled = false;
+                    StartCoroutine(nameof(FixLand), raycastHit2D.point.y);
                 }
                 if (onSlope && xInput == 0) rigid.gravityScale = 0;
                 else if (!onSlope || xInput != 0) rigid.gravityScale = 1 * slow;
@@ -126,8 +142,8 @@ namespace MetroidDX.Player
         }
         public void OnAir()
         {
-            checkFloor = isGrounded = isLanding = wallInFront = onSlope = false;
-            CancelAndInvoke(nameof(CheckFloor), .25f);
+            curGroundDis = airGroundDistance;
+            isGrounded = isLanding = wallInFront = onSlope = false;
         }
         internal void CheckSlopesAndEdges(float xInput)
         {
@@ -177,7 +193,6 @@ namespace MetroidDX.Player
                 OnAir();
             }
         }
-        void CheckFloor() => checkFloor = true;
         private void CancelAndInvoke(string method, float time)
         {
             CancelInvoke(method);

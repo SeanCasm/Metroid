@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using MetroidDX.Player.Gun;
 using MetroidDX.Player.Inventory;
 using UnityEngine;
@@ -11,20 +12,34 @@ namespace MetroidDX.Data
     {
         public override void SetInventoryData(PlayerInventory inventory)
         {
-
-            for (int i = 0; i < 11; i++)
+            TextAsset textAsset = Resources.Load<TextAsset>("Data/MajorItemMap");
+            if (textAsset)
             {
-                inventory.AddItem(i, true);
-                inventory.buttonEssentials.SetButton(i, true);
+                StringReader reader = new StringReader(textAsset.text);
+                string line;
+                while ((line = reader.ReadLine()) != null)
+                {
+                    string[] keyValuePair = line.Split(":");
+                    int id = int.Parse(keyValuePair[0]);
+                    inventory.AddItem(id, true);
+                    inventory.buttonEssentials.SetButton(id, true);
+                }
+                reader.Close();
             }
-            inventory.transform.position = spawn;
         }
+
         public override void SetHandCannon(HandCannon gun)
         {
-            for (int i = 0; i < 4; i++)
-            {
-                gun.limitedAmmo.Add(0, new LimitedAmmo(false, i, beams.limitedAmmo[i], missileAmmo, missileAmmo));
-            }
+            base.SetHandCannon(gun);
         }
+    }
+    public class ItemData
+    {
+        public int id;
+        public string name;
+    }
+    public class ItemMapData
+    {
+        public List<ItemData> items = new List<ItemData>();
     }
 }

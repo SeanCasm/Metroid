@@ -13,9 +13,14 @@ namespace MetroidDX.Game.UI
 
         [SerializeField] TextMeshProUGUI panelText;
         [SerializeField] Image itemIcon;
+        [SerializeField] Sprite defaultIcon;
+        [SerializeField] GameObject infoMsg, grabImage;
+        [SerializeField] Pause pause;
         [Tooltip("Amount of speed for characters to be printed in UI message")]
         [SerializeField] float charSpeed;
         private Animator animator;
+        public bool infoAvailable { get; private set; }
+        public string itemName { get; private set; }
         private void OnEnable()
         {
             PlayerEvents.current.onPlayerDeathStart += HideMessage;
@@ -30,10 +35,16 @@ namespace MetroidDX.Game.UI
             animator = GetComponent<Animator>();
         }
 
-        public void SetMessage(string msg, float hideIn = 5f, Sprite sprite = null)
+        public void SetMessage(string msg, float hideIn = 5f, Sprite sprite = null, bool showInfoInput = true)
         {
+            if (!sprite)
+                sprite = defaultIcon;
+            infoAvailable = true;
+            itemName = msg;
+            grabImage.SetActive(showInfoInput);
+            infoMsg.SetActive(showInfoInput);
+            HideMessage();
             StopAllCoroutines();
-            panelText.text = "";
             StartCoroutine(ShowMessage(msg, hideIn, sprite));
         }
         IEnumerator ShowMessage(string msg, float hideIn, Sprite sprite)
@@ -50,11 +61,13 @@ namespace MetroidDX.Game.UI
             }
             yield return new WaitForSeconds(hideIn);
             animator.SetTrigger("End");
-            HideMessage();
+            infoAvailable = false;
+            itemName = "";
         }
         public void HideMessage()
         {
             panelText.text = "";
+            itemIcon.sprite = null;
         }
     }
 }

@@ -40,20 +40,20 @@ namespace MetroidDX.Game.UI
         {
             foreach (GameObject menu in keyBindingMenus)
                 menu.SetActive(false);
-                
+
             Enable();
         }
         public void Enable()
         {
             optionsMenu.SetActive(true);
-            DataHandler.navigationMenu = NavigationMenu.Options;
+            RuntimeData.instance.navigationMenu = NavigationMenu.Options;
         }
         #region UI
-        public void SetAudioCurrentMenu() => DataHandler.navigationMenu = NavigationMenu.Audio;
-        public void SetVideoCurrentMenu() => DataHandler.navigationMenu = NavigationMenu.Video;
-        public void SetOptionsCurrentMenu() => DataHandler.navigationMenu = NavigationMenu.Options;
-        public void SetKeyBindingCurrentMenu() => DataHandler.navigationMenu = NavigationMenu.KeyBinding;
-        public void SetMainCurrentMenu() => DataHandler.navigationMenu = NavigationMenu.Pause;
+        public void SetAudioCurrentMenu() => RuntimeData.instance.navigationMenu = NavigationMenu.Audio;
+        public void SetVideoCurrentMenu() => RuntimeData.instance.navigationMenu = NavigationMenu.Video;
+        public void SetOptionsCurrentMenu() => RuntimeData.instance.navigationMenu = NavigationMenu.Options;
+        public void SetKeyBindingCurrentMenu() => RuntimeData.instance.navigationMenu = NavigationMenu.KeyBinding;
+        public void SetMainCurrentMenu() => RuntimeData.instance.navigationMenu = NavigationMenu.Pause;
         #endregion
         public void Back()
         {

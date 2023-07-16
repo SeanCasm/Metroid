@@ -18,7 +18,7 @@ namespace MetroidDX.Enemy.IA
         [SerializeField] Collider2D coll;
         [SerializeField] float spriteHeight;
         private GroundChecker efd;
-        private float currentSpeed, hideAmount;
+        private float hideAmount;
         private bool hiding;
         private void Start()
         {
@@ -36,7 +36,7 @@ namespace MetroidDX.Enemy.IA
             pDetect.OnDetection -= OnDetected;
             pDetect.OnOut -= OnOut;
         }
-        private void Awake()
+        private new void Awake()
         {
             base.Awake();
             currentSpeed = speed;

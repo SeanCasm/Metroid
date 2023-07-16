@@ -3,23 +3,20 @@ using System.Collections.Generic;
 using UnityEngine;
 namespace MetroidDX.Enemy.IA
 {
-    public class CacatarIA : EnemyBase
+    public class CacatarIA : EnemyGrounded
     {
         [SerializeField] float cooldownTime = 2.5f;
-        private float currentSpeed;
-        private GroundSlopeChecker efd;
         public GameObject bulletPrefab;
         private bool canAttack = true;
         private int upsideDown = 1;
-        Transform shootPoint;
-        GameObject[] bulletArray = new GameObject[5];
-        Weapon[] bulletComponent = new Weapon[5];
+        private Transform shootPoint;
+        private GameObject[] bulletArray = new GameObject[5];
+        private Weapon[] bulletComponent = new Weapon[5];
         new void Awake()
         {
             base.Awake();
             shootPoint = transform.GetChild(transform.childCount - 1);
             upsideDown = (Vector2)transform.up == Vector2.up ? 1 : -1;
-            efd = GetComponent<GroundSlopeChecker>();
         }
         private new void OnEnable()
         {
@@ -30,19 +27,26 @@ namespace MetroidDX.Enemy.IA
         {
             pDetect.OnDetection -= PlayerDetected;
         }
-        void Start() => currentSpeed = speed;
-        void FixedUpdate() => efd.SetOnGroundVelocity(currentSpeed);
         private void Cooldown()
         {
             canAttack = true;
-            currentSpeed = speed;
             pDetect.detector.enabled = true;
         }
+        private void Update()
+        {
+            UpdateCheck();
+        }
+        private void FixedUpdate()
+        {
+            rigid.velocity = velocity;
+        }
+        private void Move() => currentSpeed = speed;
         private void PlayerDetected()
         {
             if (canAttack)
             {
-                currentSpeed = 0f;
+                rigid.velocity = Vector2.zero;
+                currentSpeed = 0;
                 anim.SetTrigger("Attack");
                 Invoke(nameof(Cooldown), cooldownTime);
                 canAttack = false;
@@ -59,7 +63,8 @@ namespace MetroidDX.Enemy.IA
             int angle = 0;
             for (int i = 0; i < bulletComponent.Length; i++)
             {
-                bulletComponent[i].SetDirectionAround(angle);
+                bulletComponent[i].direction = Quaternion.Euler(0, 0, angle) * Vector2.right;
+                bulletComponent[i].transform.eulerAngles = new Vector3(0, 0, angle);
                 angle += (45 * upsideDown);
             }
         }

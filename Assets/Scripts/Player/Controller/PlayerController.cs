@@ -19,7 +19,7 @@ namespace MetroidDX.Player
         [SerializeField] Shinespark shinespark;
         [SerializeField] HandCannon handCannon;
         [SerializeField] CapsuleCollider2D capsule;
-        [SerializeField] BoxCollider2D edge;
+        [SerializeField] BoxCollider2D edge, headCollider;
         [SerializeField] Transform camHandle;
         [SerializeField] SpriteRenderer spriteRenderer;
         [Header("Floor config")]
@@ -95,21 +95,23 @@ namespace MetroidDX.Player
         public void ApplySlow(bool applySlow) => slow = applySlow ? .65f : 1;
         private void CapsulePosition()
         {
-            float y = spriteRenderer.bounds.size.y;
+            float y = spriteRenderer.size.y;
             spriteCenter = y / 2;
-
-            capsule.size = new Vector2(.075f, y - .026f);
             if (jumpController.jumpType == JumpType.Spin)
             {
                 capsule.size = new Vector2(.075f, .25f);
                 capsule.transform.localPosition = Vector3.zero;
-
             }
             else
             {
                 //feets touching the ground
+                capsule.size = new Vector2(.075f, spriteRenderer.size.y - 0.026f);
                 capsule.transform.localPosition = new Vector3(0, spriteCenter + .026f);
             }
+            headCollider.transform.position = new Vector3(
+                capsule.bounds.center.x,
+                capsule.bounds.max.y - headCollider.size.y / 2
+            );
             edge.transform.position = new Vector3(
                 capsule.bounds.center.x,
                 capsule.bounds.min.y + edge.size.y
@@ -124,7 +126,7 @@ namespace MetroidDX.Player
                 : playerRunning.RunningVelocity(xInput, slow);
 
             CapsulePosition();
-            if (status == Status.Hurt || groundState == GroundState.Event || Time.timeScale == 0)
+            if (status == Status.Hurt || groundState == GroundState.Event)
                 return;
 
             groundChecker.FloorCheck(xInput, slow, FirstOnGround);
@@ -177,33 +179,23 @@ namespace MetroidDX.Player
             groundChecker.WallAndSlopeCheck(xInput);
             playerRunning.Run(xInput, slow);
         }
-        internal void FirstOnGround(float y)
+        internal void FirstOnGround()
         {
-            if (!onMorphball && !isMoving && aim.isAiming)
-            {
-                groundState = GroundState.Stand;
-                rb.velocity = Vector2.zero;
-
-                if (isMoving)
-                    StartedHorizontal();
-            }
+            // if (!onMorphball && !isMoving && aim.isAiming)
+            //     groundState = GroundState.Stand;
 
             aim.StopAimDown();
-
-            if (jumpController.jumpType != JumpType.Default &&
-            jumpController.jumpType != JumpType.None && groundOverHead)
-            {
-                handCannon.OnStand?.Invoke();
-            }
-
             jumpController.FirstOnGround();
-        }
 
-        #endregion
-        public void JumpAnimStates()
-        {
-            jumpController.AnimStates(animHash);
+            if (jumpController.jumpType == JumpType.Default)
+                return;
+
+            if (jumpController.jumpType == JumpType.None || !groundOverHead)
+                return;
+
+            handCannon.OnStand?.Invoke();
         }
+        #endregion
         private void AnimStates()
         {
             bool isRunning = isGrounded && isMoving && !groundChecker.wallInFront && !isLand;
@@ -221,7 +213,6 @@ namespace MetroidDX.Player
             anim.SetFloat(animHash[16], slow);
             anim.SetFloat(animHash[18], rb.velocity.y);
 
-            jumpController.AnimStates(animHash);
             aim.AnimStates(anim, animHash);
         }
         #region Public methods
@@ -239,7 +230,7 @@ namespace MetroidDX.Player
             if (status != Status.Hurt)
                 status = Status.Normal;
 
-            groundChecker.checkFloor = true;
+            groundChecker.canCheckGround = true;
         }
         public void SetDamageState(Vector2 knockBackForce)
         {
@@ -247,12 +238,14 @@ namespace MetroidDX.Player
             HandCannonInput.instance.SetFire(false);
             status = Status.Hurt;
             rb.velocity = Vector2.zero;
+            groundChecker.canCheckGround = false;
             if (!onMorphball)
                 anim.SetTrigger("Hitted");
 
             if (!groundOverHead)
                 rb.AddForce(knockBackForce);
 
+            Invoke(nameof(RestoreValuesAfterHit), 0.33f);
         }
         public void OnStickyToWall(bool enabled)
         {
@@ -297,7 +290,7 @@ namespace MetroidDX.Player
 
             PlayerControllerInput.instance.Enable();
             handCannon.TryResetBeforePlayerHurt();
-            groundChecker.checkFloor = enabled = true;
+            groundChecker.canCheckGround = enabled = true;
         }
         public void Freeze(bool freeze)
         {
@@ -588,7 +581,9 @@ namespace MetroidDX.Player
             if (context.canceled)
             {
                 groundState = GroundState.Stand;
-                StartedHorizontal();
+                if (isMoving)
+                    if (xInput < 0 && !leftLook) OnLeft(true);
+                    else if (xInput > 0 && leftLook) OnLeft(false);
             }
         }
     }

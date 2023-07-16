@@ -4,12 +4,11 @@ using UnityEngine;
 namespace MetroidDX.Enemy.IA
 {
 
-    public class ScizerIA : EnemyBase
+    public class ScizerIA : EnemyGrounded
     {
         [SerializeField] GameObject scizerBulltet;
         [SerializeField] Transform[] shootPoints;
         Throw pF;
-        private GroundSlopeChecker efd;
         bool attacking;
         private new void OnEnable()
         {
@@ -25,12 +24,13 @@ namespace MetroidDX.Enemy.IA
         new void Awake()
         {
             base.Awake();
-            efd = GetComponent<GroundSlopeChecker>();
         }
         private void FixedUpdate()
         {
-            if (!attacking) efd.SetOnGroundVelocity(speed);
-            else rigid.SetVelocity(0f, 0f);
+            if (!attacking)
+                rigid.velocity = velocity;
+            else
+                rigid.velocity = Vector2.zero;
         }
         public void Attack()
         {

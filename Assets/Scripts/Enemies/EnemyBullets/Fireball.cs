@@ -1,19 +1,13 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
-using Cinemachine.Utility;
 using UnityEngine;
 namespace MetroidDX.Enemy
 {
-    public class Fireball : LookPlayerFirst
+    public class Fireball : AimToPlayer
     {
         [SerializeField] private GameObject groundFireBall;
         [SerializeField] float groundFireBallTime;
-        void Awake()
-        {
-            base.OnEnable();
-            transform.SetParent(null);
-            base.SetDirectionAndRotation();
-        }
+
         new void OnTriggerEnter2D(Collider2D collision)
         {
             base.OnTriggerEnter2D(collision);

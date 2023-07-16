@@ -1,15 +1,13 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
-using MetroidDX.Game;
-using MetroidDX.Game.Map;
 using UnityEngine;
 namespace MetroidDX.Data
 {
     public class SaveAndLoad : MonoBehaviour
     {
-        private GameData data;
+        private PersistentData data;
         public static bool newGame;
-        
+
         public void LoadPlayerSlot(int slotIndex)
         {
             data = SaveSystem.LoadPlayerSlot(slotIndex);
@@ -19,7 +17,7 @@ namespace MetroidDX.Data
             }
             else
             {
-                DataHandler.currentSlot = slotIndex;
+                RuntimeData.instance.currentSlot = slotIndex;
                 dataLoader();
             }
         }
@@ -29,7 +27,7 @@ namespace MetroidDX.Data
         /// <param name="data">reference to GameData script to load the game data</param>
         private void dataLoader()
         {
-            DataHandler.sectorName = data.actualRoom;
+            RuntimeData.instance.sectorName = data.actualRoom;
             Vector3 position = new Vector3();
             position.x = data.position[0];
             position.y = data.position[1];

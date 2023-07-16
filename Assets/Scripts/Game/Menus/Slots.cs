@@ -1,11 +1,9 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
-using System.IO;
 using UnityEngine;
 using TMPro;
 using UnityEngine.Events;
 using MetroidDX.Data;
-using MetroidDX.GameInput;
 
 namespace MetroidDX.Game.UI
 {
@@ -15,21 +13,19 @@ namespace MetroidDX.Game.UI
         [SerializeField] RectTransform[] energyTanksStack1, energyTanksStack2;
         [SerializeField] RectTransform[] healthShadowsStack1, healthShadowsStack2;
         [SerializeField] SaveAndLoad saveLoad;
+        [SerializeField] UnityEvent<int> onChooseDifficult;
         [Tooltip("Array of play time in order: slot-1,slot-2,slot-3")]
         [SerializeField] TextMeshProUGUI[] times;
-        private GameData[] data;
+        private PersistentData[] data;
         public int slotIndex { get; set; }
         void Start()
         {
             LoadDataToSlots();
         }
-        public bool SlotHasData(int slotIndex)
-        {
-            return SaveSystem.FileExists(slotIndex);
-        }
+        public bool SlotHasData(int slotIndex) => SaveSystem.FileExists(slotIndex);
         public void LoadDataToSlots()
         {
-            data = new GameData[3];
+            data = new PersistentData[3];
             for (int i = 0; i < 3; i++)
             {
                 if (SaveSystem.FileExists(i))
@@ -41,7 +37,7 @@ namespace MetroidDX.Game.UI
         }
         void ShowItems(int slotIndex)
         {
-            GameData data = this.data[slotIndex];
+            PersistentData data = this.data[slotIndex];
             int totalTanks = data.totalETanks;
             for (int i = 0; i < 4; i++)
             {
@@ -91,10 +87,10 @@ namespace MetroidDX.Game.UI
             superMissileSlots[slotToDelete].SetActive(false);
             superBombSlots[slotToDelete].SetActive(false);
             stickySlots[slotToDelete].SetActive(false);
-            energyTanksStack1[slotToDelete].sizeDelta = new Vector2(0, 0);
-            energyTanksStack2[slotToDelete].sizeDelta = new Vector2(0, 0);
-            healthShadowsStack1[slotToDelete].sizeDelta = new Vector2(0, 0);
-            healthShadowsStack2[slotToDelete].sizeDelta = new Vector2(0, 0);
+            energyTanksStack1[slotToDelete].sizeDelta = Vector2.zero;
+            energyTanksStack2[slotToDelete].sizeDelta = Vector2.zero;
+            healthShadowsStack1[slotToDelete].sizeDelta = Vector2.zero;
+            healthShadowsStack2[slotToDelete].sizeDelta = Vector2.zero;
             energySlots[slotToDelete].SetActive(false);
         }
 
@@ -105,15 +101,12 @@ namespace MetroidDX.Game.UI
                 //load game data
                 SaveAndLoad.newGame = false;
                 saveLoad.LoadPlayerSlot(slotIndex);
-                DataHandler.gameData = data[slotIndex];
+                RuntimeData.instance.gameData = data[slotIndex];
                 SceneHandler.current.LoadFromSaveGame();
             }
             else
             {
-                //new game
-                SaveAndLoad.newGame = true;
-                DataHandler.currentSlot = slotIndex;
-                SceneHandler.current.LoadFromNewGame();
+                onChooseDifficult?.Invoke(slotIndex);
             }
         }
     }

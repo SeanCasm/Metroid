@@ -5,8 +5,9 @@ namespace MetroidDX.Player
 {
     public class HealthPassive : MonoBehaviour
     {
-        [Tooltip("Amount of health to restore every 2 seconds")]
+        [Tooltip("Amount of health to restore over rate time")]
         [SerializeField] int amount;
+        [SerializeField] int rate = 2;
         private bool increasingHealth;
         private PlayerHealth playerHealth;
         private void Start()
@@ -15,18 +16,21 @@ namespace MetroidDX.Player
         }
         public void StartIncreaseHealth(bool start)
         {
+            StopCoroutine(nameof(AddHealth));
+
             increasingHealth = start;
             if (increasingHealth)
                 StartCoroutine(nameof(AddHealth));
             else
                 StopCoroutine(nameof(AddHealth));
         }
-        public IEnumerator AddHealth()
+        private IEnumerator AddHealth()
         {
             while (increasingHealth)
             {
-                playerHealth.Add(amount);
-                yield return new WaitForSeconds(2);
+                yield return new WaitForSeconds(rate);
+                if (playerHealth.healthDiff != 0)
+                    playerHealth.Add(amount);
             }
         }
     }

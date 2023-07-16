@@ -23,7 +23,7 @@ namespace MetroidDX.Game.Scenario
         private new void Awake()
         {
             base.Awake();
-            bool registered = GameSessionData.instance.MapTerminalIsUsed(id);
+            bool registered = RuntimeData.instance.MapTerminalIsUsed(id);
 
             if (registered)
             {
@@ -55,7 +55,7 @@ namespace MetroidDX.Game.Scenario
         public void Completed()
         {
             MessageHandler.instance.SetMessage("Map update completed", 1f);
-            GameSessionData.instance.AddMapTerminal(id);
+            RuntimeData.instance.AddMapTerminal(id);
             Invoke("TransitionToMinimap", 1f);
         }
 

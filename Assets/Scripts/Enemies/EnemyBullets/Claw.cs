@@ -4,12 +4,11 @@ using UnityEngine;
 
 namespace MetroidDX.Enemy
 {
-    public class Claw : LookPlayerFirst, IDrop
+    public class Claw : AimToPlayer, IDrop
     {
         private new void OnEnable()
         {
             base.OnEnable();
-            base.SetDirectionAndRotation();
             StartCoroutine(nameof(Rotate));
         }
         new void OnTriggerEnter2D(Collider2D collision)
@@ -18,7 +17,7 @@ namespace MetroidDX.Enemy
                 base.DoDrop();
 
             if (collision.CompareTag("Player"))
-                SetDamage(collision);
+                SetCollisionDamage(collision);
         }
         IEnumerator Rotate()
         {

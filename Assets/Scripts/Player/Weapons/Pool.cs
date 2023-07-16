@@ -25,7 +25,6 @@ namespace MetroidDX.Player.Weapon
         /// <param name="beamPrefab"></param>
         public void SetBeamToPool(GameObject beamPrefab)
         {
-            if (!beamPrefab.GetComponent<IPooleable>().pooleable) return;
             OnPoolChanged?.Invoke();
             pool.ForEach(item =>
             {
@@ -54,7 +53,6 @@ namespace MetroidDX.Player.Weapon
         }
         public void SetChargedBeamToPool(GameObject beamPrefab)
         {
-            if (!beamPrefab.GetComponent<IPooleable>().pooleable) return;
             OnPoolChanged?.Invoke();
             chargedPool.ForEach(item =>
             {

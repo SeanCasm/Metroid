@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using MetroidDX.Player;
 using MetroidDX.Player.Gun;
+using MetroidDX.Data;
 
 public class GameEssentials : MonoBehaviour
 {

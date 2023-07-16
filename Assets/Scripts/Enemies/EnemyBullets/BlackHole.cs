@@ -4,15 +4,15 @@ using UnityEngine;
 using MetroidDX.Player;
 namespace MetroidDX.Enemy
 {
-    public class BlackHole : LookPlayerFirst
+    public class BlackHole : AimToPlayer
     {
         [SerializeField] CircleCollider2D circleCollider;
         private Animator anim;
-        private PlayerController pContr;
+        private Vector3 playerPos;
         private bool collided;
         protected new void OnEnable()
         {
-            playerPosition = GameEssentials.current.playerController.transformCenter;
+            playerPos = GameEssentials.current.playerController.transformCenter;
             Invoke("Anim", 5f);
         }
         void Awake()
@@ -22,7 +22,8 @@ namespace MetroidDX.Enemy
         }
         private void Update()
         {
-            if (!collided) SetDirection();
+            if (!collided)
+                direction = (playerPos - transform.position).normalized;
             else speed = 0;
         }
 

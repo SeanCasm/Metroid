@@ -9,6 +9,7 @@ namespace MetroidDX.GameInput
     public class MainMenuInput : MonoBehaviour
     {
         [SerializeField] MainMenu mainMenu;
+        [SerializeField] UnityEngine.Events.UnityEvent onDifficultBack;
         InputActionMap am;
         private void OnEnable()
         {
@@ -19,14 +20,13 @@ namespace MetroidDX.GameInput
         private void OnDisable()
         {
             am.Disable();
-            am.Disable();
             am.FindAction("Cancel").started -= OnCancel;
         }
         public void OnCancel(InputAction.CallbackContext context)
         {
             if (context.started)
             {
-                switch (DataHandler.navigationMenu)
+                switch (RuntimeData.instance.navigationMenu)
                 {
                     case NavigationMenu.InSlot:
                         if (!mainMenu.isConfirmingDeletion)
@@ -37,7 +37,7 @@ namespace MetroidDX.GameInput
                     case NavigationMenu.Options:
                         SettingsMenu.instance.DisableOptions();
                         mainMenu.Enable();
-                        DataHandler.navigationMenu = NavigationMenu.Main;
+                        RuntimeData.instance.navigationMenu = NavigationMenu.Main;
                         break;
                     case NavigationMenu.Audio:
                         SettingsMenu.instance.DisableAudioMenu();
@@ -47,6 +47,10 @@ namespace MetroidDX.GameInput
                         break;
                     case NavigationMenu.KeyBinding:
                         SettingsMenu.instance.DisableKeyBindingMenu();
+                        break;
+                    case NavigationMenu.ChooseDifficult:
+                        RuntimeData.instance.navigationMenu = NavigationMenu.InSlot;
+                        onDifficultBack?.Invoke();
                         break;
                 }
             }

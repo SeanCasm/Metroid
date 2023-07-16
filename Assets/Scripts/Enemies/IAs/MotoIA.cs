@@ -3,12 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 namespace MetroidDX.Enemy.IA
 {
-    public class MotoIA : EnemyBase
+    public class MotoIA : EnemyGrounded
     {
         #region Properties
         [SerializeField] BoxCollider2D playerDetector;
-        private GroundSlopeChecker efd;
-        private float currentSpeed;
         private CurrentState curState = CurrentState.Default;
         private enum CurrentState
         {
@@ -20,26 +18,28 @@ namespace MetroidDX.Enemy.IA
         {
             base.Awake();
             pDetect.OnDetection += () => curState = CurrentState.Charging;
-
             currentSpeed = speed;
-            efd = GetComponentInChildren<GroundSlopeChecker>();
         }
         private void OnDisable()
         {
             pDetect.OnDetection -= () => curState = CurrentState.Charging;
+        }
+        private void Update()
+        {
+            UpdateCheck();
         }
         private void FixedUpdate()
         {
             switch (curState)
             {
                 case CurrentState.Default:
-                    efd.SetOnGroundVelocity(currentSpeed);
+                    rigid.velocity = new Vector2(currentSpeed, rigid.velocity.y);
                     break;
                 case CurrentState.Charging:
                     rigid.velocity = new Vector2(0f, 0f);
                     break;
                 case CurrentState.Ramming:
-                    efd.SetOnGroundVelocity(currentSpeed * 1.85f);
+                    rigid.velocity = new Vector2(currentSpeed * 1.85f, rigid.velocity.y);
                     break;
             }
         }

@@ -71,9 +71,8 @@ GameObject:
   - component: {fileID: 7166945843266349744}
   - component: {fileID: 2474954557359816546}
   - component: {fileID: 4552512665245189555}
-  - component: {fileID: 85172685}
   - component: {fileID: 8950548213099278661}
-  - component: {fileID: 5508823421176573434}
+  - component: {fileID: 1062622068524136406}
   m_Layer: 9
   m_Name: Black Pirate
   m_TagString: Untagged
@@ -290,26 +289,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &85172685
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2439020459736602653}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d466ff41eb6d8141a0579ac563f9693, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  wallDistance: 0.02
-  wallEdgeOffset: 0.1
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 16392
-  slopeFrontRay: 0.303
-  groundHitSlope: 0.303
-  canFlip: 1
 --- !u!114 &8950548213099278661
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -331,7 +310,7 @@ MonoBehaviour:
   - {fileID: 6726278828629599563}
   - {fileID: 4903963648580586947}
   poolSize: 4
---- !u!114 &5508823421176573434
+--- !u!114 &1062622068524136406
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -340,14 +319,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 2439020459736602653}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eb10b9fef2cdf604ab8db81441c859d2, type: 3}
+  m_Script: {fileID: 11500000, guid: e9234c694661dc9429c68f7da2c4448a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 37
-  detectPlayer: 1
-  stopAll: 1
-  bulletsPool: {fileID: 8950548213099278661}
-  minAltitude: 0.2
+  speed: 0
+  detectPlayer: 0
+  wallDistance: 0
+  wallEdgeOffset: 0
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  groundCheckDistance: 0.016
+  extraGroundCheck: 0.08
+  canFlip: 0
+  bulletsPool: {fileID: 0}
+  minAltitude: 0
 --- !u!1 &2542759771964458624
 GameObject:
   m_ObjectHideFlags: 0

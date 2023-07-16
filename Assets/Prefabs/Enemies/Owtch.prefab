@@ -143,7 +143,6 @@ GameObject:
   - component: {fileID: 2467915168192659946}
   - component: {fileID: 613115713862632211}
   - component: {fileID: 8544884531438308950}
-  - component: {fileID: 3635028020622233595}
   m_Layer: 0
   m_Name: Owtch
   m_TagString: Untagged
@@ -256,7 +255,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 12
   detectPlayer: 1
-  stopAll: 1
   speedMultiplier: 1.5
   hurt: {fileID: 1718925715400393171}
   hideTime: 0.5
@@ -285,23 +283,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &3635028020622233595
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7371563966880816432}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d96599f8a24dfa4ca23112992329045, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  wallAware: 0.11
-  floorAware: 0.11
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 8
 --- !u!1 &8845189505691729967
 GameObject:
   m_ObjectHideFlags: 0

@@ -11,15 +11,18 @@ public class ButtonUtilities : MonoBehaviour
     public Dictionary<int, ButtonItem> buttons { get; set; }
     void Awake()
     {
-        buttons = buttonItems.ToDictionary(x => x.iD, x => x);
+        buttons = buttonItems.ToDictionary(x => x.itemInfo.id, x => x);
         buttonItems.ForEach(b => b.gameObject.SetActive(false));
     }
-    public void SetButton(int iD, bool isSelected)
+    public void SetButton(int id, bool isSelected)
     {
-        ButtonItem button = buttons[iD];
+        if (!buttons.ContainsKey(id))
+            return;
+
+        ButtonItem button = buttons[id];
         button.gameObject.SetActive(true);
         Button b = button.GetComponent<Button>();
-        Image i = button.GetComponent<Image>();
+        Image i = button.gameObject.GetChild(0).GetComponent<Image>();
         if (isSelected)
         {
             b.image.color = selected;
@@ -32,5 +35,9 @@ public class ButtonUtilities : MonoBehaviour
             i.sprite = uncheck;
             button.selected = false;
         }
+    }
+    public void SetButton()
+    {
+
     }
 }

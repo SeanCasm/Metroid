@@ -9,7 +9,7 @@ namespace MetroidDX.Audio
         [SerializeField] int bossId = -1;
         private void Start()
         {
-            if (bossId == -1 || Data.GameSessionData.instance.HasBoss(bossId))
+            if (bossId == -1 || Data.RuntimeData.instance.HasBoss(bossId))
                 GlobalMusic.current.Play(track);
             else
                 GlobalMusic.current.Play(bossTrack);

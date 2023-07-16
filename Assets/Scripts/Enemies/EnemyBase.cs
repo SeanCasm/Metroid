@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Game.UI;
@@ -15,12 +14,14 @@ namespace MetroidDX.Enemy
         protected EnemyHealth enemyHealth;
         protected PlayerDetector pDetect;
         protected bool isVisible, isSubscribed;
+        protected float currentSpeed { get; set; }
         protected void Awake()
         {
             if (detectPlayer) pDetect = GetComponentInChildren<PlayerDetector>();
             anim = GetComponent<Animator>();
             enemyHealth = GetComponentInChildren<EnemyHealth>();
             rigid = GetComponent<Rigidbody2D>();
+            currentSpeed = speed;
         }
         protected void OnEnable()
         {

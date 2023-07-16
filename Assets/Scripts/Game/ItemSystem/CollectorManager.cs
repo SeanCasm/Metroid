@@ -15,6 +15,7 @@ namespace MetroidDX.Game.Scenario.Items
     {
         #region Properties
         public static CollectorManager instance;
+        [SerializeField] NotesMenu notesMenu;
         [SerializeField] AudioClip reserveAcquired, itemAcquired;
         [SerializeField] Image suitUI;
         [SerializeField] Suit gravity, healthy;
@@ -23,7 +24,6 @@ namespace MetroidDX.Game.Scenario.Items
         [SerializeField] PlayerHealth playerHealth;
         [SerializeField] PlayerInventory playerInventory;
         private AudioSource audioPlayer;
-
         #endregion
         #region Public Methods
         private bool CheckRegisterItems(int id, bool isReserve)
@@ -70,7 +70,7 @@ namespace MetroidDX.Game.Scenario.Items
                     SetReserve(reserve, 2);
                     break;
                 case ReserveType.EnergyTank:
-                    playerHealth.FillHealth();
+                    playerHealth.FillHealth(1);
                     break;
                 case ReserveType.StickyBomb:
                     SetReserve(reserve, 3);
@@ -89,7 +89,11 @@ namespace MetroidDX.Game.Scenario.Items
         }
         private void SetReserve(ReserveAcquired reserve, int id)
         {
-            if (!gun.CheckLimitedAmmo(id)) gun.AddNewLimitedAmmo(id, reserve.Amount);
+            if (!gun.CheckLimitedAmmo(id))
+            {
+                notesMenu.AddItem(reserve.itemInfo.id);
+                gun.AddNewLimitedAmmo(id, reserve.Amount);
+            }
             else gun.AddCapacityTo(id, reserve.Amount);
         }
         private void ItemAcquired(ItemAcquired item)
@@ -111,12 +115,13 @@ namespace MetroidDX.Game.Scenario.Items
         }
         public void HandlePickupItem(ItemAcquired itemS)
         {
-            SetPickupMessage($"{itemS.itemInfo.itemName} picked up", itemS.itemInfo.icon);
+            SetPickupMessage($"{itemS.itemInfo.itemName}", itemS.itemInfo.icon);
+            notesMenu.AddItem(itemS.itemInfo);
             ItemAcquired(itemS);
         }
         public void HandlePickupReserve(ReserveAcquired reserveItem)
         {
-            SetPickupMessage($"{reserveItem.itemInfo.itemName} picked up", reserveItem.itemInfo.icon);
+            SetPickupMessage($"{reserveItem.itemInfo.itemName}", reserveItem.itemInfo.icon);
             ReserveAcquired(reserveItem);
         }
         private void SetPickupMessage(string msg, Sprite itemSprite)

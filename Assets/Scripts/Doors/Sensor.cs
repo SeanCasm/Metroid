@@ -44,7 +44,7 @@ namespace MetroidDX.Game.Interactable
             _animator = GetComponent<Animator>();
             audioSource = GetComponent<AudioSource>();
             originalColor = sRen.color;
-            if (GameSessionData.instance.DoorExist(id))
+            if (RuntimeData.instance.DoorExist(id))
             {
                 weaponTierToUnlock = 0;
                 sRen.color = blueDoorColor;
@@ -52,7 +52,7 @@ namespace MetroidDX.Game.Interactable
                 bossDoor = false;
                 GameEvents.instance.DoorOpened(transform.position, tileSide);
             }
-            if (bossDoor && !GameSessionData.instance.DoorExist(id))
+            if (bossDoor && !RuntimeData.instance.DoorExist(id))
                 LockDoor();
 
         }
@@ -78,9 +78,9 @@ namespace MetroidDX.Game.Interactable
         #endregion
         private void SetNewDoor()
         {
-            if (!GameSessionData.instance.DoorExist(id))
+            if (!RuntimeData.instance.DoorExist(id))
             {
-                GameSessionData.instance.AddDoor(id);
+                RuntimeData.instance.AddDoor(id);
                 weaponTierToUnlock = 0;
             }
         }

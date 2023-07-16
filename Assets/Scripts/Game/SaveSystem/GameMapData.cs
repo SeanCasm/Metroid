@@ -180,7 +180,7 @@ namespace MetroidDX.Game.Map
             Destroy(t);
         }
         #endregion
-        public void LoadMap(GameData data)
+        public void LoadMap(PersistentData data)
         {
             foreach (var tile in data.tileInfo)
             {

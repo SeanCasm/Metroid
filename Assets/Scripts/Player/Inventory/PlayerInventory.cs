@@ -1,9 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
-using MetroidDX.Player.Health;
 using MetroidDX.Data;
 using MetroidDX.Player.Gun;
-using MetroidDX.Player.Habilities;
 using MetroidDX.Events;
 using MetroidDX.Game.UI;
 
@@ -14,14 +12,13 @@ namespace MetroidDX.Player.Inventory
 
         #region Properties
         [SerializeField] Beams beams;
-        [SerializeField] BaseData baseData;
         [SerializeField] HandCannon gun;
         [SerializeField] SkinSwapper skin;
         [SerializeField] PlayerRunning playerRunning;
         [SerializeField] PlayerController playerController;
         [SerializeField] NotesMenu notesMenu;
         public ButtonUtilities buttonEssentials;
-        private GameData data;
+        private PersistentData data;
         private JumpController jumpController;
         public Dictionary<int, bool> playerItems { get; set; } = new Dictionary<int, bool>();
         public List<int> reserveIdentifiers { get; set; } = new List<int>();
@@ -34,17 +31,13 @@ namespace MetroidDX.Player.Inventory
         }
         #endregion
         #region Public methods
-        public void LoadDefaultData()
-        {
-            baseData.SetInventoryData(this);
-        }
         public bool ContainsReserve(int id) => reserveIdentifiers.Contains(id);
         public bool ContainsItem(int id) => playerItems.ContainsKey(id);
         public void AddReserve(int id) => reserveIdentifiers.Add(id);
         public void AddItem(int id, bool selected = true)
         {
             playerItems.Add(id, !selected);
-            // notesMenu.LoadItem()
+            notesMenu.AddItem(id);
             switch (id)
             {
                 case 0: SetCharge(); break;
@@ -196,7 +189,7 @@ namespace MetroidDX.Player.Inventory
             else return false;
         }
 
-        public void LoadInventory(GameData data)
+        public void LoadInventory(PersistentData data)
         {
             this.data = data;
             reserveIdentifiers = new List<int>(data.reserve);
@@ -289,6 +282,11 @@ namespace MetroidDX.Player.Inventory
                 playerRunning.SetSpeedToBooster();
             else
                 playerRunning.SetSpeedToDefault();
+        }
+
+        public void LoadDefaultData(BaseData baseData)
+        {
+            baseData.SetInventoryData(this);
         }
 
         #endregion

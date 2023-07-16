@@ -11,6 +11,9 @@ using MetroidDX.Events;
 using MetroidDX.Game.UI.Animations;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.EventSystems;
+using MetroidDX.Player.Gun;
+using MetroidDX.Player.Inventory;
+using MetroidDX.Player.Health;
 
 namespace MetroidDX.Game
 {
@@ -55,7 +58,7 @@ namespace MetroidDX.Game
         public void LoadFromRetryScreen()
         {
             inputModule.enabled = false;
-            if (DataHandler.gameData != null)
+            if (Data.RuntimeData.instance.gameData != null)
                 LoadFromSaveGame();
             else
                 LoadFromNewGame();
@@ -84,9 +87,9 @@ namespace MetroidDX.Game
                 yield return null;
             }
             inputModule.enabled = true;
-            DataHandler.LoadAll();
+            RuntimeData.instance.LoadAll();
             Addressables.InstantiateAsync(
-                $"Assets/Prefabs/Scenarios/{DataHandler.sectorName}.prefab"
+                $"Assets/Prefabs/Scenarios/{RuntimeData.instance.sectorName}.prefab"
             )
             .Completed += OnLoadCompleteSaveGame;
         }
@@ -96,6 +99,7 @@ namespace MetroidDX.Game
             {
                 yield return null;
             }
+
             initialRoom.InstantiateAsync(Vector3.zero, Quaternion.identity, null).Completed += OnNewGameCompleteLoad;
         }
         private void OnLoadCompleteSaveGame(AsyncOperationHandle<GameObject> obj)
@@ -108,7 +112,6 @@ namespace MetroidDX.Game
         {
             StartGame(obj);
             GameEvents.instance.RoomChange("s_0");
-            DataHandler.LoadPlayerDefaultData();
         }
         private void StartGame(AsyncOperationHandle<GameObject> obj)
         {
@@ -116,8 +119,10 @@ namespace MetroidDX.Game
             GameEvents.instance.GameStart();
             scenario = obj.Result;
             inputModule.enabled = true;
-            DataHandler.navigationMenu = NavigationMenu.None;
-            GameObject.FindGameObjectWithTag("Player").GetComponentInParent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            player.GetComponentInParent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
+
+            RuntimeData.instance.LoadInitialKit();
         }
     }
 }

@@ -48,7 +48,7 @@ namespace MetroidDX.Enemy.IA
         private void Shoot()
         {
             GameObject bullet = Instantiate(ammo, shootPoint.position, shooter.rotation, null);
-            bullet.GetComponent<Weapon>().Direction = direction;
+            bullet.GetComponent<Weapon>().direction = direction;
         }
     }
 }

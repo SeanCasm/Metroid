@@ -143,7 +143,6 @@ GameObject:
   - component: {fileID: 6269663693729443161}
   - component: {fileID: 9125021139728052071}
   - component: {fileID: 8907362496291718211}
-  - component: {fileID: 927007680064984111}
   m_Layer: 9
   m_Name: Moto
   m_TagString: Untagged
@@ -276,28 +275,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 22
   detectPlayer: 1
-  stopAll: 1
-  playerDetector: {fileID: 7872416709262100088}
---- !u!114 &927007680064984111
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6269663693729443160}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d466ff41eb6d8141a0579ac563f9693, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  wallDistance: 0.02
-  wallEdgeOffset: 0.1
+  wallDistance: 0.05
+  wallEdgeOffset: 0
   groundLayer:
     serializedVersion: 2
-    m_Bits: 16392
-  slopeFrontRay: 0.129
-  groundHitSlope: 0.221
-  canFlip: 1
+    m_Bits: 8
+  groundCheckDistance: 0.016
+  extraGroundCheck: 0.08
+  canFlip: 0
+  playerDetector: {fileID: 7872416709262100088}
 --- !u!1001 &4615481048980065036
 PrefabInstance:
   m_ObjectHideFlags: 0

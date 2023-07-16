@@ -13,7 +13,7 @@ public class SpawnBoss : MonoBehaviour
     void Awake()
     {
         int id = bossToSpawn.GetComponent<Boss>().id;
-        if (!GameSessionData.instance.CheckBossExistence(id))
+        if (!RuntimeData.instance.CheckBossExistence(id))
         {
 
             GameObject boss = Instantiate(bossToSpawn, transform.position, Quaternion.identity);

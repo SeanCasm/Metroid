@@ -6,9 +6,7 @@ public class BouncingBomb : Bomb, IPooleable
 {
     [SerializeField] float speed;
     [SerializeField] bool pooleable;
-    private Rigidbody2D rigid;
     private bool poolRemoved, isExploding;
-    bool IPooleable.pooleable { get => this.pooleable; set => this.pooleable = value; }
     Collider2D bombCollider;
     private float currentSpeed;
     new void Start()

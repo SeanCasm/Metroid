@@ -24,7 +24,7 @@ namespace MetroidDX.Enemy
         public void OnDeath()
         {
             GameObject.FindObjectOfType<PlayTrack>().PlayNormalTrack();
-            GameSessionData.instance.AddBoss(id);
+            RuntimeData.instance.AddBoss(id);
             foreach (Sensor door in roomDoors)
                 door.EnableDoor();
         }

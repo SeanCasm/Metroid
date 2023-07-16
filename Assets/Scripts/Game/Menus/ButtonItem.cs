@@ -4,14 +4,14 @@ using UnityEngine;
 
 public class ButtonItem : MonoBehaviour
 {
-    public int iD;
     [SerializeField] ButtonUtilities buttonEssentials;
+    public ItemInfo itemInfo;
     public bool selected { get; set; }
     /// <summary>
     /// Called from UI
     /// </summary>
     public void SetStatus()
     {
-        buttonEssentials.SetButton(iD, !selected);
+        buttonEssentials.SetButton(itemInfo.id, !selected);
     }
 }

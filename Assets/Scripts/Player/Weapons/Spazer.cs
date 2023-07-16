@@ -12,12 +12,10 @@ namespace MetroidDX.Player.Weapon
         }
         private void InitSpazerChild()
         {
-            foreach (var item in spazerChilds)
+            foreach (var child in spazerChilds)
             {
-                item.transform.SetParent(transform);
-                var spazer = item.GetComponent<Projectil>();
-                spazer.parent = transform;
-                item.SetActive(true);
+                child.transform.SetParent(transform);
+                child.SetActive(true);
             }
         }
     }

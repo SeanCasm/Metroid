@@ -7,27 +7,27 @@ using MetroidDX.Game.UI;
 
 namespace MetroidDX.Player.Weapon
 {
-    public class Bomb : Weapon,IPooleable
+    public class Bomb : Weapon, IPooleable
     {
         [SerializeField] protected AudioClip bombExplosion;
         [SerializeField] protected float timeToExplode;
-        [SerializeField] bool pooleable;
         protected Animator animator;
         protected AudioSource audioPlayer;
         protected IDamageable<float> health;
         protected IInvulnerable iInvulnerable;
         protected System.Action OnExplosion;
         public Transform parent { get; set; }
-        bool IPooleable.pooleable { get => this.pooleable; set => this.pooleable=value; }
         #region Unity methods
-        protected new void OnEnable() {
+        protected new void OnEnable()
+        {
             base.OnEnable();
             OverHeatBar.onFire.Invoke(hotPoints);
             Invoke("Explode", timeToExplode);
         }
-        protected void Start() {
+        protected void Start()
+        {
             audioPlayer = GetComponent<AudioSource>();
-            animator=GetComponent<Animator>();
+            animator = GetComponent<Animator>();
         }
         protected void OnTriggerEnter2D(Collider2D col)
         {
@@ -42,7 +42,7 @@ namespace MetroidDX.Player.Weapon
             }
         }
         #endregion
-        private void Explode()=>animator.SetTrigger("Explode");
+        private void Explode() => animator.SetTrigger("Explode");
         #region Public methods
         public void PlayExplosion()
         {

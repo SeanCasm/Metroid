@@ -19,7 +19,6 @@ namespace MetroidDX.Player.Gun
         [SerializeField] Transform firePoint;
         [SerializeField] Beams beams;
         [SerializeField] Pool pool;
-        [SerializeField] BaseData baseData;
         [SerializeField] GameObject charge;
         [SerializeField] PlayerController pCont;
         [SerializeField] JumpController jumpController;
@@ -177,8 +176,11 @@ namespace MetroidDX.Player.Gun
             if (!OverHeatBar.overHeated)
                 HandCannonInput.instance.SetFire(true);
         }
-
-        public void LoadData(GameData data)
+        public void LoadDefaultData(BaseData baseData)
+        {
+            baseData.SetHandCannon(this);
+        }
+        public void LoadData(PersistentData data)
         {
             limitedAmmo.Clear();
             foreach (KeyValuePair<int, (int, int)> item in data.ammoMunition)
@@ -358,10 +360,6 @@ namespace MetroidDX.Player.Gun
                 DisableSelection(true);
         }
 
-        public void LoadDefaultData()
-        {
-            baseData.SetHandCannon(this);
-        }
     }
 }
 public enum ShootMode

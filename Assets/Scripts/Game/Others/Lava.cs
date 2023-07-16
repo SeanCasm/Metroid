@@ -36,7 +36,7 @@ namespace MetroidDX.Game.Scenario
         void SetDamage()
         {
             audioPlayer.Play();
-            playerH.SetConstantDamage(damage);
+            playerH.ConstantDamage(damage);
         }
     }
 }

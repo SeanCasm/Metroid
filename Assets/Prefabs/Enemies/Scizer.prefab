@@ -253,7 +253,6 @@ GameObject:
   - component: {fileID: 4165269250544351963}
   - component: {fileID: 6508352632883495193}
   - component: {fileID: 832765022750713564}
-  - component: {fileID: 8204384134163644616}
   m_Layer: 9
   m_Name: Scizer
   m_TagString: Untagged
@@ -389,31 +388,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 10
   detectPlayer: 1
-  stopAll: 0
+  wallDistance: 0.05
+  wallEdgeOffset: 0
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  groundCheckDistance: 0.016
+  extraGroundCheck: 0.08
+  canFlip: 0
   scizerBulltet: {fileID: 2604744191709347511, guid: d34c768be95c87946b32272ee608c2b3, type: 3}
   shootPoints:
   - {fileID: 6355246825849175320}
   - {fileID: 1351216050516055915}
---- !u!114 &8204384134163644616
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8403556570265012511}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d466ff41eb6d8141a0579ac563f9693, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  wallDistance: 0.02
-  wallEdgeOffset: 0.1
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 16392
-  slopeFrontRay: 0.163
-  groundHitSlope: 0.163
-  canFlip: 0
 --- !u!1001 &221265109106624293
 PrefabInstance:
   m_ObjectHideFlags: 0

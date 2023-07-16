@@ -11,7 +11,7 @@ namespace MetroidDX.Player
         [Tooltip("Menu player suit in background image")]
         [SerializeField] Image suit;
         [SerializeField] Suit power, gravity, healhty;
-        [SerializeField] UnityEvent<bool> onHealthySuit;
+        [SerializeField] HealthPassive healthPassive;
         // [SerializeField] Material screwAttack, defaultMaterial;
         private SpriteRenderer spriteRenderer;
         private static CurrentSuit currentSuit = CurrentSuit.Normal;
@@ -35,7 +35,7 @@ namespace MetroidDX.Player
         }
         public void SetPowerSuit()
         {
-            onHealthySuit?.Invoke(false);
+            healthPassive.StartIncreaseHealth(false);
             suit.sprite = power.portait;
             suitLeft = new List<Sprite>(power.suitLeft);
             suitRight = new List<Sprite>(power.suitRight);
@@ -47,7 +47,7 @@ namespace MetroidDX.Player
             suitLeft = new List<Sprite>(healhty.suitLeft);
             suitRight = new List<Sprite>(healhty.suitRight);
             currentSuit = CurrentSuit.Healthy;
-            onHealthySuit?.Invoke(true);
+            healthPassive.StartIncreaseHealth(true);
         }
         public void SetScrewAttack(bool value)
         {
@@ -63,7 +63,7 @@ namespace MetroidDX.Player
         }
         public void SetGravitySuit()
         {
-            onHealthySuit?.Invoke(false);
+            healthPassive.StartIncreaseHealth(false);
             suit.sprite = gravity.portait;
             suitLeft = new List<Sprite>(gravity.suitLeft);
             suitRight = new List<Sprite>(gravity.suitRight);

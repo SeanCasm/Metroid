@@ -64,7 +64,8 @@ namespace MetroidDX.Enemy.IA
             {
                 var b = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
                 var w = b.GetComponent<Weapon>();
-                w.SetDirectionAround(degrees);
+                w.direction = Quaternion.Euler(0, 0, degrees) * Vector2.right;
+                w.transform.eulerAngles = new Vector3(0, 0, degrees);
                 degrees += 45;
             }
             ignoring = true;

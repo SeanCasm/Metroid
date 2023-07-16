@@ -1,14 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Data;
 using UnityEngine;
 public interface IDataLoader
 {
-    void LoadDefaultData();
+    void LoadDefaultData(BaseData baseData);
 }
 public interface IPooleable
 {
     Transform parent { get; set; }
-    bool pooleable { get; set; }
 }
 public interface IBossFreezeable
 {
