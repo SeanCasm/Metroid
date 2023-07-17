@@ -1,13 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
 using UnityEngine;
 namespace MetroidDX.Enemy.IA
 {
     public class LyIA : EnemyBase
     {
         [SerializeField] Vector2 direction;
-        private float currentSpeed;
         Vector2 lastVelocity;
         new void Awake()
         {

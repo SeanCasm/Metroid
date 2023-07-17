@@ -322,18 +322,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9234c694661dc9429c68f7da2c4448a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 0
-  detectPlayer: 0
-  wallDistance: 0
-  wallEdgeOffset: 0
+  speed: 22
+  detectPlayer: 1
+  wallDistance: 0.05
+  wallEdgeOffset: 0.016
   groundLayer:
     serializedVersion: 2
-    m_Bits: 0
-  groundCheckDistance: 0.016
-  extraGroundCheck: 0.08
-  canFlip: 0
-  bulletsPool: {fileID: 0}
-  minAltitude: 0
+    m_Bits: 8
+  checkDistance: 0.17
+  sideMargin: 0.016
+  frontDownwardsCheck: 0.1
+  canFlip: 1
+  bulletsPool: {fileID: 8950548213099278661}
+  minAltitude: 0.5
 --- !u!1 &2542759771964458624
 GameObject:
   m_ObjectHideFlags: 0

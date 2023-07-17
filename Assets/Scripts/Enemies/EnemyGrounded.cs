@@ -26,51 +26,81 @@ namespace MetroidDX.Enemy
         protected new void Awake()
         {
             base.Awake();
+            RaycastHit2D midHit = Physics2D.Raycast(transform.position, -transform.up, checkDistance, groundLayer);
+            transform.position = midHit.point;
             hurtbox = transform.Find("HurtBox").GetComponent<Collider2D>();
             if (transform.eulerAngles.y == 0) { dir = 1; facingRight = true; }
             else { facingRight = false; dir = -1; }
         }
         protected void UpdateCheck()
         {
+            if (Time.deltaTime == 0)
+                return;
             CheckGround();
             CheckWall();
-            if (wallInFront) Flip();
         }
         protected void CheckWall()
         {
-            RaycastHit2D wallHit = Physics2D.BoxCast(
-                new Vector2(hurtbox.bounds.center.x + (hurtbox.bounds.size.x / 2) * dir, hurtbox.bounds.center.y)
-                , new Vector2(wallDistance, hurtbox.bounds.size.y - wallEdgeOffset)
-                , 0f
-                , new Vector2(dir, 0)
-                , wallDistance
-                , groundLayer
+            Vector2 boxCastOrigin = new Vector2(
+                hurtbox.bounds.center.x + hurtbox.bounds.extents.x * dir
+                , hurtbox.bounds.center.y
             );
-            int wallAngle = Mathf.RoundToInt(Vector2.Angle(wallHit.normal, Vector2.up));
-            wallInFront = wallHit && wallAngle % 90 == 0 && !onSlope;
 
+            RaycastHit2D wallHit = Physics2D.BoxCast(
+                boxCastOrigin,
+                new Vector2(wallDistance, hurtbox.bounds.size.y - wallEdgeOffset),
+                0f,
+                new Vector2(dir, 0),
+                wallDistance,
+                groundLayer
+            );
+
+            float wallAngle = Vector2.Angle(wallHit.normal, Vector2.up);
+            wallInFront = wallHit && Mathf.RoundToInt(wallAngle) == 90 && wallHit.point.y > boxCastOrigin.y - wallDistance;
+            if (wallInFront) Flip();
+
+#if UNITY_EDITOR
+
+            Vector2 topLeft = boxCastOrigin + new Vector2(0, (hurtbox.bounds.size.y - wallEdgeOffset) * 0.5f);
+            Vector2 bottomLeft = boxCastOrigin - new Vector2(0, (hurtbox.bounds.size.y - wallEdgeOffset) * 0.5f);
+            Vector2 topRight = topLeft + new Vector2(wallDistance * dir, 0);
+            Vector2 bottomRight = bottomLeft + new Vector2(wallDistance * dir, 0);
+
+            Debug.DrawRay(topLeft, topRight - topLeft, Color.red);
+            Debug.DrawRay(topRight, bottomRight - topRight, Color.red);
+            Debug.DrawRay(bottomRight, bottomLeft - bottomRight, Color.red);
+            Debug.DrawRay(bottomLeft, topLeft - bottomLeft, Color.red);
+#endif
         }
+
         protected void Flip()
         {
+            rigid.velocity = Vector2.zero;
             facingRight = !facingRight;
             dir = facingRight ? 1 : -1;
-            transform.position = new Vector3(transform.position.x + (boxWidth / 2) * dir, transform.position.y, 0);
             if (canFlip) transform.RotateAround(transform.position, transform.up, 180);
             wallInFront = false;
         }
+        protected void Flip(RaycastHit2D raycastHit2D)
+        {
+            Flip();
+            transform.position = raycastHit2D.point;
+        }
         protected void CheckGround()
         {
-            Vector2 hurtboxMid = new Vector2(hurtbox.bounds.center.x, hurtbox.bounds.min.y + .02f);
-            Vector2 frontRay = new Vector2(hurtbox.bounds.max.x * dir, hurtbox.bounds.min.y + .02f);
+            Vector2 hurtboxMid = new Vector2(hurtbox.bounds.center.x, hurtbox.bounds.min.y + .08f);
+            Vector2 frontRay = new Vector2(hurtbox.bounds.center.x + hurtbox.bounds.extents.x * dir, hurtbox.bounds.min.y);
             RaycastHit2D frontHit = Physics2D.Raycast(frontRay, -transform.up, frontDownwardsCheck, groundLayer);
             RaycastHit2D middleHit = Physics2D.Raycast(hurtboxMid, -transform.up, checkDistance, groundLayer);
 
             RaycastHit2D groundHit = Physics2D.BoxCast(hurtboxMid
-                , new Vector2(hurtboxMid.x - sideMargin, hurtboxMid.y * checkDistance)
+                , new Vector2(sideMargin * 2f, checkDistance)
                 , 0f
                 , -transform.up
                 , groundLayer
             );
+#if UNITY_EDITOR
+
             Debug.DrawRay(frontRay, -transform.up * frontDownwardsCheck, Color.red);
             Debug.DrawRay(hurtboxMid, -transform.up * checkDistance, Color.blue);
 
@@ -79,36 +109,33 @@ namespace MetroidDX.Enemy
             Debug.DrawRay(hurtboxMid + boxSize / 2f, Vector2.left * boxSize.x, Color.green);
             Debug.DrawRay(hurtboxMid - boxSize / 2f, Vector2.up * boxSize.y, Color.green);
             Debug.DrawRay(hurtboxMid + boxSize / 2f, Vector2.up * boxSize.y, Color.green);
+#endif
 
             isGrounded = groundHit;
-            float xVelocity = currentSpeed * dir;
             if (!frontHit)
-            {
-                Flip();
-                return;
-            }
+                Flip(middleHit);
 
             if (middleHit)
             {
                 float midGroundAngle = Vector2.SignedAngle(middleHit.normal, Vector2.up);
                 Vector2 slopePerp = Vector2.Perpendicular(middleHit.normal).normalized;
-
-                print(slopePerp);
                 if (slopePerp.y * dir < 0)
                     midGroundAngle *= -1;
+                int maxSlopeAngle = 45;
+                midGroundAngle = Mathf.RoundToInt(midGroundAngle);
+                onSlope = Mathf.Abs(midGroundAngle) <= maxSlopeAngle;
 
-                onSlope = midGroundAngle != 0;
-                velocity = new Vector2(-xVelocity * slopePerp.x, -xVelocity * slopePerp.y) * Time.deltaTime;
-            }
-            else
-            {
-                onSlope = false;
-                velocity = new Vector2(xVelocity, 0f) * Time.deltaTime;
-                transform.position = new Vector3(transform.position.x, groundHit.point.y);
+                if (onSlope)
+                    velocity = new Vector2(-currentSpeed * slopePerp.x * dir, -currentSpeed * slopePerp.y) * Time.deltaTime;
+                else
+                {
+                    velocity = new Vector2(currentSpeed, 0f) * Time.deltaTime;
+                }
+                transform.position = new Vector3(transform.position.x, middleHit.point.y);
             }
             if (!positionFix && onSlope)
             {
-                transform.position = new Vector3(transform.position.x, groundHit.point.y);
+                transform.position = new Vector3(transform.position.x, middleHit.point.y);
                 positionFix = true;
             }
             else if (!onSlope && positionFix)

@@ -22,9 +22,12 @@ namespace MetroidDX.Enemy
             if (col.CompareTag("Player"))
             {
                 detected = true;
-                playerHealth = col.GetComponentInParent<PlayerHealth>();
-                player = col.GetComponentInParent<PlayerController>().gameObject;
-                playerController = col.GetComponentInParent<PlayerController>();
+                if (!playerHealth)
+                    playerHealth = col.GetComponentInParent<PlayerHealth>();
+                if (!player)
+                    player = col.GetComponentInParent<PlayerController>().gameObject;
+                if (!playerController)
+                    playerController = col.GetComponentInParent<PlayerController>();
                 OnDetection?.Invoke();
             }
         }
@@ -34,8 +37,6 @@ namespace MetroidDX.Enemy
             {
                 OnOut?.Invoke();
                 detected = false;
-                player = null;
-                playerHealth = null;
             }
         }
     }

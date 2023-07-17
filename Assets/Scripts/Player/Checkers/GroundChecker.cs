@@ -101,7 +101,7 @@ namespace MetroidDX.Player
                 Debug.DrawRay(raycastHit2D.point, Vector2.down * groundDisRunning, Color.red);
 
             if (raycastHit2D) OnGround(raycastHit2D);
-            else curGroundDis = airGroundDistance;
+            else FirstAir();
 
             void OnGround(RaycastHit2D raycastHit2D)
             {
@@ -113,8 +113,8 @@ namespace MetroidDX.Player
                     edgeCollider.enabled = false;
                     StartCoroutine(nameof(FixLand), raycastHit2D.point.y);
                 }
-                if (onSlope && xInput == 0) rigid.gravityScale = 0;
-                else if (!onSlope || xInput != 0) rigid.gravityScale = 1 * slow;
+                // if (onSlope && xInput == 0) rigid.gravityScale = 0;
+                // else if (!onSlope || xInput != 0) rigid.gravityScale = 1 * slow;
 
                 firstAir = false;
                 isLanding = true;

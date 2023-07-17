@@ -8,15 +8,14 @@ namespace MetroidDX.Player.Weapon
         [SerializeField] float yOffset;
         private new void OnEnable()
         {
-            Invoke("BackToGun", livingTime);
-            direction = parent.right;
-            transform.localPosition = new Vector2(transform.localPosition.x, yOffset);
+            this.parent = transform.parent;
+            base.OnEnable();
             transform.SetParent(null);
         }
         protected override void BackToGun()
         {
             transform.SetParent(parent);
-            transform.position = parent.position;
+            transform.localPosition = new Vector3(0, yOffset);
             gameObject.SetActive(false);
             collided = true;
             rejected = false;

@@ -7,21 +7,14 @@ namespace MetroidDX.Enemy.IA
     public class PirateIA : EnemyGrounded
     {
         #region Properties
-        [SerializeField] Pool bulletsPool;
-        [SerializeField] float minAltitude;
-        private bool idleShooting, isIdle;
-        private int[] idleTime = new int[10];
+        [SerializeField] protected Pool bulletsPool;
+        [SerializeField] protected float minAltitude;
+        private bool isAttacking;
         #endregion
         #region Unity Methods
         protected new void Awake()
         {
             base.Awake();
-            for (int i = 0; i < idleTime.Length; i++)
-            {
-                idleTime[i] = Random.Range(4, 7);
-            }
-            currentSpeed = speed;
-            enemyHealth = GetComponentInChildren<EnemyHealth>();
         }
         protected new void OnEnable()
         {
@@ -34,54 +27,52 @@ namespace MetroidDX.Enemy.IA
         }
         protected void Update()
         {
-            if (Time.deltaTime > 0)
+            UpdateCheck();
+            if (pDetect.detected && !isAttacking && Time.deltaTime > 0)
             {
-                UpdateCheck();
-                if (pDetect.detected && isGrounded)
-                {
-                    if (pDetect.GetPlayerTransformCenter().x < transform.position.x && facingRight)
-                        Flip();
-                    else if (pDetect.GetPlayerTransformCenter().x > transform.position.x && !facingRight)
-                        Flip();
-                    if (!idleShooting)
-                    {
-                        if (pDetect.GetPlayerTransformCenter().y >= transform.position.y + minAltitude)
-                            anim.SetTrigger("Shoot D up");
+                PlayerPositionCheck();
+                AttackCheck();
+            }
+            else if (!pDetect.detected && !isAttacking && Time.deltaTime > 0)
+                currentSpeed = speed;
 
-                        else if (pDetect.GetPlayerTransformCenter().y < transform.position.y - minAltitude)
-                            anim.SetTrigger("Shoot D down");
+        }
+        private void Anim_StopAttack()
+        {
+            isAttacking = false;
+        }
+        private void AttackCheck()
+        {
+            if (!isAttacking)
+            {
+                if (pDetect.GetPlayerTransformCenter().y >= transform.position.y + minAltitude)
+                    anim.SetTrigger("Shoot D up");
 
-                        else anim.SetTrigger("Shoot");
+                else if (pDetect.GetPlayerTransformCenter().y < transform.position.y - minAltitude)
+                    anim.SetTrigger("Shoot D down");
 
-                        idleShooting = true;
-                        Invoke("StartCheck", 2f);
-                    }
-                }
-                else if (!pDetect.detected)
-                {
-                    if (!IsInvoking(nameof(SetIdleState)))
-                        Invoke(nameof(SetIdleState), idleTime[Random.Range(0, idleTime.Length)]);
-                    currentSpeed = speed;
-                }
+                else anim.SetTrigger("Shoot");
+
+                currentSpeed = 0;
+                isAttacking = true;
             }
         }
-        protected void LateUpdate() => anim.SetBool("Idle", pDetect.detected || isIdle);
+        private void PlayerPositionCheck()
+        {
+            float playerX = pDetect.GetPlayerTransformCenter().x;
+            float selfX = transform.position.x;
+            if (playerX < selfX && facingRight)
+                Flip();
+            else if (playerX > selfX && !facingRight)
+                Flip();
+        }
+        protected void LateUpdate() => anim.SetBool("Idle", pDetect.detected || isAttacking);
         protected void FixedUpdate()
         {
-            if (pDetect.detected || (isIdle && !pDetect.detected && !idleShooting))
-                currentSpeed = 0;
-            else if (!pDetect.detected && !idleShooting)
-            {
-                Vector3 speed = pDetect.detected ? velocity * 2f : velocity;
-                rigid.velocity = speed;
-            }
+            rigid.velocity = velocity;
         }
 
         #endregion
-        protected void SetIdleState()
-        {
-            isIdle = !true;
-        }
         protected void OnDamage(float side)
         {
             if (pDetect.detected)
@@ -93,7 +84,6 @@ namespace MetroidDX.Enemy.IA
                 Flip();
         }
 
-        protected void StartCheck() => idleShooting = false;
         public void ShootEvent()
         {
             foreach (Transform element in bulletsPool.ShootPoint)

@@ -14,7 +14,6 @@ GameObject:
   - component: {fileID: 4312700504762056292}
   - component: {fileID: 8860508394759861626}
   - component: {fileID: 7778460276316802369}
-  - component: {fileID: 1130045662026060434}
   - component: {fileID: 2425002589233027824}
   m_Layer: 6
   m_Name: Spazer charged
@@ -238,21 +237,6 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
---- !u!114 &1130045662026060434
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6549151509881346881}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 99000098488ec0c458daeca3d6025d87, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  spazerChilds:
-  - {fileID: 2285975584873055118}
-  - {fileID: 1594347887559106438}
 --- !u!114 &2425002589233027824
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -268,7 +252,6 @@ MonoBehaviour:
   damage: 10
   livingTime: 3
   startSound: {fileID: 6051933038019189946, guid: 1bd5c655935a62c4f90661eef2a1de61, type: 3}
-  direction: {x: 0, y: 0, z: 0}
   hotPoints: 20
   iD: -7
   tier: 0
@@ -366,11 +349,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5244430373393653650, guid: 1776794cb0c611d40a797aafee451f89, type: 3}
   m_PrefabInstance: {fileID: 4997350955946334415}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &2285975584873055118 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6549151509881346881, guid: 1776794cb0c611d40a797aafee451f89, type: 3}
-  m_PrefabInstance: {fileID: 4997350955946334415}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5531265238460662983
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -457,10 +435,5 @@ PrefabInstance:
 --- !u!4 &289626544921369429 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5244430373393653650, guid: 1776794cb0c611d40a797aafee451f89, type: 3}
-  m_PrefabInstance: {fileID: 5531265238460662983}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1594347887559106438 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6549151509881346881, guid: 1776794cb0c611d40a797aafee451f89, type: 3}
   m_PrefabInstance: {fileID: 5531265238460662983}
   m_PrefabAsset: {fileID: 0}

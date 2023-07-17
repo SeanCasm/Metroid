@@ -16,7 +16,6 @@ GameObject:
   - component: {fileID: 597375515122172766}
   - component: {fileID: 3209590409056653015}
   - component: {fileID: 8516764098712237514}
-  - component: {fileID: 5831574908789824613}
   m_Layer: 6
   m_Name: Ice Spazer charged
   m_TagString: Beam
@@ -175,7 +174,6 @@ MonoBehaviour:
   damage: 3.5
   livingTime: 3
   startSound: {fileID: 4389104937895887863, guid: 5f3cf6df8fc17e84eaddd378d64345b3, type: 3}
-  direction: {x: 0, y: 0, z: 0}
   hotPoints: 35
   iD: -5
   tier: 0
@@ -361,21 +359,6 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
---- !u!114 &5831574908789824613
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2950322049571986289}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 99000098488ec0c458daeca3d6025d87, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  spazerChilds:
-  - {fileID: 2477556959679327597}
-  - {fileID: 497972397760282742}
 --- !u!1001 &762140401926026780
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -460,11 +443,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2950322049571986292, guid: 66172df4c7c362346873d97602a8d38f, type: 3}
   m_PrefabInstance: {fileID: 762140401926026780}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &2477556959679327597 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2950322049571986289, guid: 66172df4c7c362346873d97602a8d38f, type: 3}
-  m_PrefabInstance: {fileID: 762140401926026780}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3321546580134075143
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -547,10 +525,5 @@ PrefabInstance:
 --- !u!4 &497972397760282739 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2950322049571986292, guid: 66172df4c7c362346873d97602a8d38f, type: 3}
-  m_PrefabInstance: {fileID: 3321546580134075143}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &497972397760282742 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2950322049571986289, guid: 66172df4c7c362346873d97602a8d38f, type: 3}
   m_PrefabInstance: {fileID: 3321546580134075143}
   m_PrefabAsset: {fileID: 0}

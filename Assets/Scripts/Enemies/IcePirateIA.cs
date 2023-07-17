@@ -5,7 +5,6 @@ namespace MetroidDX.Enemy.IA
 {
     public class IcePirateIA : PirateIA
     {
-        [SerializeField] PlayerDetector playerDetector;
         bool waitAfterFreeze = false;
         private new void Awake()
         {
@@ -15,9 +14,24 @@ namespace MetroidDX.Enemy.IA
         {
             if (!waitAfterFreeze)
                 base.Update();
-
-            if (playerDetector.playerHealth != null && playerDetector.playerHealth.freezed) waitAfterFreeze = true;
-            else waitAfterFreeze = false;
+            if (Time.deltaTime > 0 && pDetect.playerHealth != null)
+            {
+                if (pDetect.playerHealth.freezed && !waitAfterFreeze)
+                {
+                    currentSpeed = 0;
+                    waitAfterFreeze = true;
+                    UpdateCheck();
+                }
+                else if (!pDetect.playerHealth.freezed && waitAfterFreeze)
+                {
+                    currentSpeed = speed;
+                    waitAfterFreeze = false;
+                }
+            }
+        }
+        private new void FixedUpdate()
+        {
+            base.FixedUpdate();
         }
         private new void LateUpdate()
         {

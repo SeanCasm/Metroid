@@ -8,7 +8,6 @@ namespace MetroidDX.Enemy.IA
     {
         [SerializeField] UnityEvent<bool> onAttack;
         [SerializeField] GameObject target;
-        private float currentSpeed;
         private Vector3 targetPos;
         private State currentState = State.Idle;
         // Start is called before the first frame update

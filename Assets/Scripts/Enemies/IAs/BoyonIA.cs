@@ -1,8 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using MetroidDX.Enemy;
-using MetroidDX.Player.Weapon;
 namespace MetroidDX.Enemy.IA
 {
     public class BoyonIA : EnemyBase
@@ -11,7 +9,7 @@ namespace MetroidDX.Enemy.IA
         [SerializeField] Transform target;
         private Animator animator;
         private Vector2 spawn, curTarget;
-        private float currentSpeed, curIdleTime;
+        private float curIdleTime;
         private void Start()
         {
             target.SetParent(null);

@@ -15,8 +15,8 @@ namespace MetroidDX.Player.Weapon
         protected override void BackToGun()
         {
             transform.SetParent(parent);
+            transform.eulerAngles = parent.eulerAngles;
             transform.localPosition = new Vector3(0, yOffset);
-            gameObject.SetActive(false);
             collided = true;
             rejected = false;
         }

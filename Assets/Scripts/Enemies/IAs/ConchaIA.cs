@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using MetroidDX.Enemy;
 namespace MetroidDX.Enemy.IA
 {
     public class ConchaIA : EnemyBase
@@ -12,7 +11,7 @@ namespace MetroidDX.Enemy.IA
         private SpriteRenderer spriteRenderer;
         private Vector2 direction;
         private bool sleep;
-        private float currentSpeed, curVerticalTime;
+        private float curVerticalTime;
         private bool groundOverHead => Physics2D.Raycast(spriteRenderer.bounds.max, Vector2.up, groundDistance, groundLayer);
         private bool groundUnder => Physics2D.Raycast(spriteRenderer.bounds.min, Vector2.down, groundDistance, groundLayer);
         new void Awake()

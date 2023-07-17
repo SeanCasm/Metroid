@@ -9,7 +9,6 @@ namespace MetroidDX.Enemy.IA
         [SerializeField] Pool bulletsPool;
         [SerializeField] LayerMask layerMask;
         [SerializeField] float groundAware;
-        private float currentSpeed;
         private int dir = 1;
         private new void OnEnable()
         {

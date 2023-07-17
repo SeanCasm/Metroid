@@ -45,7 +45,6 @@ GameObject:
   - component: {fileID: 1578709582}
   - component: {fileID: -2637492250937147470}
   - component: {fileID: 6481960626006166184}
-  - component: {fileID: 6683611792559617418}
   m_Layer: 9
   m_Name: Ice Pirate
   m_TagString: Untagged
@@ -198,31 +197,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc86bead3c96fdf4e9eed41f54c320cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 37
+  speed: 22
   detectPlayer: 1
-  bulletsPool: {fileID: -2637492250937147470}
-  minAltitude: 0
-  playerDetector: {fileID: 1263482251045205264}
---- !u!114 &6683611792559617418
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 164532759450319849}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0f7030cecf4e8f4c989051adaf580f7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
   wallDistance: 0.05
-  wallEdgeOffset: 0
+  wallEdgeOffset: 0.016
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
-  groundCheckDistance: 0.016
-  extraGroundCheck: 0.08
+  checkDistance: 0.17
+  sideMargin: 0.016
+  frontDownwardsCheck: 0.1
   canFlip: 1
+  bulletsPool: {fileID: -2637492250937147470}
+  minAltitude: 0.5
 --- !u!1 &164532760072587562
 GameObject:
   m_ObjectHideFlags: 0
