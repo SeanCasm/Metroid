@@ -2,18 +2,17 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine.UI;
-using System.IO;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using MetroidDX.GameInput;
-using UnityEngine.Events;
 
 namespace MetroidDX.Game.UI
 {
     public class NotesMenu : MonoBehaviour
     {
+        [SerializeField] AudioSource audioSource;
         [SerializeField] List<ItemInfo> items;
         [Header("Fields for description panel")]
         [SerializeField] TextMeshProUGUI itemName;
@@ -129,6 +128,7 @@ namespace MetroidDX.Game.UI
         private void OnNavigation(InputAction.CallbackContext context)
         {
             Vector2 dir = context.ReadValue<Vector2>();
+            audioSource.Play();
             if (dir.x > 0)
             {
                 UpdatePanel(1);

@@ -13,19 +13,31 @@ namespace MetroidDX.Player
     public class PlayerController : MonoBehaviour
     {
         #region Properties
+        [Header("Floor config")]
+        [SerializeField] GroundChecker groundChecker;
+        [Tooltip("The amount of time to reach the running speed")]
+        [SerializeField] float maxDelay = 1.25f;
+        [Header("Running and Speed Booster config")]
+        [SerializeField, Range(0, 200)] float speed = 88f;
+        [SerializeField] SpeedBooster speedBoosterComp;
+        [Tooltip("Standard running without any boost.")]
+        [SerializeField, Range(0, 250)] float runningSpeed = 100;
+        [Tooltip("Speed Booster max speed")]
+        [SerializeField, Range(100, 350)] float speedBooster = 140;
+        [SerializeField, Range(100, 350)] float maxSpeed;
+        [SerializeField, Range(0.14f, 10)] float speedIncreaseOverTime = 1.5f;
         [Header("References")]
         [SerializeField] JumpController jumpController;
-        [SerializeField] PlayerRunning playerRunning;
         [SerializeField] Shinespark shinespark;
         [SerializeField] HandCannon handCannon;
         [SerializeField] CapsuleCollider2D capsule;
         [SerializeField] BoxCollider2D edge, headCollider;
         [SerializeField] Transform camHandle;
         [SerializeField] SpriteRenderer spriteRenderer;
-        [Header("Floor config")]
-        [SerializeField] GroundChecker groundChecker;
-        [Tooltip("The amount of time to reach the running speed")]
-        [SerializeField] float maxDelay = 1.25f;
+        private float currentSpeed;
+        public bool onSpeedBooster => currentSpeed == speedBooster;
+        public RunningState runningState { get; set; } = RunningState.Default;
+        public bool isRunning => runningState == RunningState.Running;
         private float yInput = 0, spriteCenter, xInput = 0;
         private float slow = 1, xVelocity = 0;
         private bool isGrounded = true;
@@ -55,6 +67,8 @@ namespace MetroidDX.Player
             rb = GetComponent<Rigidbody2D>();
             anim = GetComponentInChildren<Animator>();
             animHash = new int[anim.parameterCount];
+            currentSpeed = speed;
+            maxSpeed = speed;
             for (int i = 0; i < anim.parameterCount; i++)
                 animHash[i] = Animator.StringToHash(anim.parameters[i].name);
 
@@ -65,12 +79,14 @@ namespace MetroidDX.Player
             PlayerEvents.current.onSlow += ApplySlow;
             PlayerEvents.current.onResetController += ResetState;
             PlayerEvents.current.onDownflash += CheckDownKey;
+            PlayerEvents.current.onResetController += StopRun;
         }
         private void OnDisable()
         {
             PlayerEvents.current.onSlow -= ApplySlow;
             PlayerEvents.current.onResetController -= ResetState;
             PlayerEvents.current.onDownflash -= CheckDownKey;
+            PlayerEvents.current.onResetController -= StopRun;
         }
         void Update()
         {
@@ -95,8 +111,9 @@ namespace MetroidDX.Player
         public void ApplySlow(bool applySlow) => slow = applySlow ? .65f : 1;
         private void CapsulePosition()
         {
-            float y = spriteRenderer.size.y;
+            float y = spriteRenderer.bounds.size.y;
             spriteCenter = y / 2;
+            capsule.size = new Vector2(.075f, y - 0.026f);
             if (jumpController.jumpType == JumpType.Spin)
             {
                 capsule.size = new Vector2(.075f, .25f);
@@ -104,8 +121,6 @@ namespace MetroidDX.Player
             }
             else
             {
-                //feets touching the ground
-                capsule.size = new Vector2(.075f, spriteRenderer.size.y - 0.026f);
                 capsule.transform.localPosition = new Vector3(0, spriteCenter + .026f);
             }
             headCollider.transform.position = new Vector3(
@@ -122,16 +137,15 @@ namespace MetroidDX.Player
             camHandle.position = transformCenter;
             groundOverHead = groundChecker.groundOverHead;
             xVelocity = onMoonWalk
-                ? playerRunning.MoonWalkVelocity(xInput, slow)
-                : playerRunning.RunningVelocity(xInput, slow);
+                ? MoonWalkVelocity(xInput, slow)
+                : RunningVelocity(xInput, slow);
 
             CapsulePosition();
             if (status == Status.Hurt || groundState == GroundState.Event)
                 return;
 
-            groundChecker.FloorCheck(xInput, slow, FirstOnGround);
+            groundChecker.CheckGround(xInput, slow, FirstOnGround);
             isGrounded = groundChecker.isGrounded;
-
 
             if (groundState == GroundState.MoonWalk)
             {
@@ -147,10 +161,10 @@ namespace MetroidDX.Player
         private void CalculatePhysics()
         {
             if (isGrounded && !isLand)
-                groundChecker.SlopeMovement(xInput, xVelocity);
+                rb.velocity = groundChecker.OnGroundMovement(xVelocity);
             else
             if (!isGrounded && !isLand)
-                jumpController.AirMovement(xVelocity * .80f, slow);
+                rb.velocity = jumpController.AirMovement(xVelocity * .80f, slow);
         }
         public void OnSave(Vector2 position, float time)
         {
@@ -176,8 +190,7 @@ namespace MetroidDX.Player
         #region On ground methods
         void OnGround()
         {
-            groundChecker.WallAndSlopeCheck(xInput);
-            playerRunning.Run(xInput, slow);
+            Run(xInput, slow);
         }
         internal void FirstOnGround()
         {
@@ -185,7 +198,6 @@ namespace MetroidDX.Player
             //     groundState = GroundState.Stand;
 
             aim.StopAimDown();
-            jumpController.FirstOnGround();
 
             if (jumpController.jumpType == JumpType.Default)
                 return;
@@ -311,6 +323,7 @@ namespace MetroidDX.Player
                 rb.bodyType = RigidbodyType2D.Dynamic;
             }
         }
+
         private void DoMorph()
         {
             if (!isLand)
@@ -320,6 +333,63 @@ namespace MetroidDX.Player
                 anim.SetTrigger("DoMorph");
             }
         }
+        public void StopRun()
+        {
+            currentSpeed = speed;
+            rb.velocity = new Vector2(0, rb.velocity.y);
+            runningState = RunningState.Default;
+        }
+        public void StopRunWhenChangingDirections()
+        {
+            StopRun();
+            speedBoosterComp.CancelFade();
+            speedBoosterComp.CancelTail();
+        }
+
+        public float RunningVelocity(float xInput, float slow) => xInput * (currentSpeed * slow) * Time.deltaTime;
+        public float MoonWalkVelocity(float xInput, float slow) => xInput * (currentSpeed / 3 * slow) * Time.deltaTime;
+        public void SetSpeedToDefault() => maxSpeed = runningSpeed;
+        public void SetSpeedToBooster() => maxSpeed = speedBooster;
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="xInput">input value for x</param>
+        /// <param name="currentSpeed">player current running speed</param>
+        /// <param name="slow">slow value to movements</param>
+        public void Run(float xInput, float slow)
+        {
+            if (xInput == 0)
+            {
+                currentSpeed = speed;
+                speedBoosterComp.Cancel();
+            }
+
+            if (runningState != RunningState.Running)
+                currentSpeed = speed;
+            else
+            if (runningState == RunningState.Running && slow == 1)
+            {
+                currentSpeed += speedIncreaseOverTime;
+                if (currentSpeed >= maxSpeed)
+                    currentSpeed = maxSpeed;
+
+                if (currentSpeed >= speedBooster)
+                    speedBoosterComp.StartTail();
+            }
+        }
+        public void OnRun(InputAction.CallbackContext context)
+        {
+            if (!isMoving) return;
+
+            if (context.started)
+            {
+                if (onStand && runningState == RunningState.Default)
+                    runningState = RunningState.Running;
+                else if (onStand && runningState == RunningState.Running)
+                    StopRun();
+            }
+        }
+
         #region Aim methods
 
         private void AimUpWhenCrouch()
@@ -334,10 +404,19 @@ namespace MetroidDX.Player
         {
             if (!groundOverHead)
             {
-                xInput = 0;
+                // xInput = 0;
                 aim.DoAimUp();
                 groundState = GroundState.Unmorph;
-                rb.velocity = Vector2.zero;
+                // rb.velocity = Vector2.zero;
+                handCannon.OnStand?.Invoke();
+            }
+        }
+        private void AimDownAtMorph()
+        {
+            if (!groundOverHead)
+            {
+                aim.DoAimDown();
+                groundState = GroundState.Unmorph;
                 handCannon.OnStand?.Invoke();
             }
         }
@@ -351,10 +430,9 @@ namespace MetroidDX.Player
         }
         private void CheckAimDown()
         {
-            if (!isGrounded)
+            if (!isGrounded && !onMorphball)
             {
-                if (!onMorphball)
-                    aim.DoAimDown();
+                aim.DoAimDown();
                 return;
             }
 
@@ -366,7 +444,7 @@ namespace MetroidDX.Player
                         groundState = GroundState.Crouched;
                         handCannon.OnStand?.Invoke();
                     }
-                    if (playerRunning.onSpeedBooster)
+                    if (onSpeedBooster)
                         CrouchOnSpeedBooster();
 
                     break;
@@ -412,7 +490,7 @@ namespace MetroidDX.Player
         private void DoAngleAimDown()
         {
             if (onMorphball)
-                AimUpAtMorph();
+                AimDownAtMorph();
 
             aim.DoAngleAimDown();
         }
@@ -502,7 +580,7 @@ namespace MetroidDX.Player
             }
 
             if (onStand && isMoving && shinespark.SparkState == SparkSate.None)
-                playerRunning.StopRunWhenChangingDirections();
+                StopRunWhenChangingDirections();
 
             if (isCrouched)
                 groundState = GroundState.Stand;
@@ -586,6 +664,14 @@ namespace MetroidDX.Player
                     else if (xInput > 0 && leftLook) OnLeft(false);
             }
         }
+    }
+    public enum RunningState
+    {
+        Default, Running
+    }
+    public enum SparkSate
+    {
+        Charged, Prepared, Spark, None
     }
     public enum Status
     {

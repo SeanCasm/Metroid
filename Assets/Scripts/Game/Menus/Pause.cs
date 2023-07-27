@@ -23,6 +23,7 @@ namespace MetroidDX.Game.UI
         [SerializeField] UnityEvent backFromMenu, backFromItemMenu, backFromNotes;
         [SerializeField] ButtonUtilities buttonEssentials;
         [SerializeField] MessageHandler messageHandler;
+        [SerializeField] MetroidDX.Game.Scenes.GameScene gameScene;
         public CurrentMenu currentMenu { get; set; } = CurrentMenu.None;
         public PauseType pauseType { get; set; } = PauseType.None;
         public static System.Action<bool> onGamePause;
@@ -116,7 +117,7 @@ namespace MetroidDX.Game.UI
             FadeAnimationCanvas.instance.StartFadeIn(() =>
             {
                 GlobalMusic.current.Stop();
-                SceneHandler.current.BackToMainMenu();
+                gameScene.BackToMainMenu();
             });
         }
         /// <summary>

@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 namespace MetroidDX.Enemy.IA
 {
-    public class CovidIA : EnemyBase
+    public class SkreeAI : EnemyBase
     {
         [SerializeField] UnityEvent<bool> onAttack;
         [SerializeField] GameObject target;

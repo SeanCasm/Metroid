@@ -6,7 +6,6 @@ namespace MetroidDX.Data
     public class SaveAndLoad : MonoBehaviour
     {
         private PersistentData data;
-        public static bool newGame;
 
         public void LoadPlayerSlot(int slotIndex)
         {

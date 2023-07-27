@@ -170,8 +170,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 1.65
-  detectPlayer: 0
-  stopAll: 0
+  detectPlayer: 1
+  projectil: {fileID: 713739263067028680, guid: 9a7c56c5b7c2ef0439de56d7f9f63bbf, type: 3}
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -179,6 +179,8 @@ MonoBehaviour:
   verticalTime: 1
   groundDistance: 0.1
   groundInFrontDistance: 0.16
+  attackingTime: 5
+  pDetector: {fileID: 2318205099419941885}
 --- !u!1 &8135425860435042026
 GameObject:
   m_ObjectHideFlags: 0
@@ -189,6 +191,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4386658536497697724}
   - component: {fileID: 5545196927105621699}
+  - component: {fileID: 2318205099419941885}
   m_Layer: 6
   m_Name: Player detector
   m_TagString: Untagged
@@ -227,6 +230,19 @@ CapsuleCollider2D:
   m_Offset: {x: -0.0000021423448, y: 0.028712291}
   m_Size: {x: 1.8932714, y: 1.0191504}
   m_Direction: 1
+--- !u!114 &2318205099419941885
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8135425860435042026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dad78ba38f70fa45a8110efd4e7c79b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  detector: {fileID: 5545196927105621699}
 --- !u!1001 &5312361485282800235
 PrefabInstance:
   m_ObjectHideFlags: 0

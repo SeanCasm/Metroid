@@ -1,7 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using MetroidDX.Game.UI.Animations;
 using UnityEngine.EventSystems;
@@ -13,6 +12,7 @@ namespace MetroidDX.Game.UI
     /// </summary>
     public class Retry : MonoBehaviour
     {
+        [SerializeField] MetroidDX.Game.Scenes.RetryScene retryScene;
         private void OnEnable()
         {
             EventSystem.current.firstSelectedGameObject = gameObject.GetChild(0);
@@ -36,7 +36,7 @@ namespace MetroidDX.Game.UI
             //             SceneHandler.current.LoadFromRetryScreen();
             //         }
             // );
-            SceneHandler.current.LoadFromRetryScreen();
+            retryScene.LoadFromRetryScreen();
         }
         public void Quit()
         {

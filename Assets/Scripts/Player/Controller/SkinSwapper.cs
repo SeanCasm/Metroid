@@ -36,10 +36,10 @@ namespace MetroidDX.Player
         public void SetPowerSuit()
         {
             healthPassive.StartIncreaseHealth(false);
-            suit.sprite = power.portait;
             suitLeft = new List<Sprite>(power.suitLeft);
             suitRight = new List<Sprite>(power.suitRight);
             currentSuit = CurrentSuit.Normal;
+            suit.sprite = power.portait;
         }
         public void SetHealthySuit()
         {

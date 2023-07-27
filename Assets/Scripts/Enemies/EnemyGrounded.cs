@@ -17,11 +17,11 @@ namespace MetroidDX.Enemy
         [SerializeField] bool canFlip;
         private Collider2D hurtbox;
         private bool wallInFront, onSlope, positionFix;
-        private float boxWidth => hurtbox.bounds.extents.x;
         public bool facingRight { get; private set; }
         public bool isGrounded { get; private set; }
         private float dir;
         protected Vector2 velocity { get; private set; }
+        private Vector2 slopePerp;
 
         protected new void Awake()
         {
@@ -34,7 +34,7 @@ namespace MetroidDX.Enemy
         }
         protected void UpdateCheck()
         {
-            if (Time.deltaTime == 0)
+            if (Time.timeScale == 0)
                 return;
             CheckGround();
             CheckWall();
@@ -72,12 +72,12 @@ namespace MetroidDX.Enemy
             Debug.DrawRay(bottomLeft, topLeft - bottomLeft, Color.red);
 #endif
         }
-
+        ///TODO: Fix flip velocity(?)
         protected void Flip()
         {
-            rigid.velocity = Vector2.zero;
+            velocity = rigid.velocity = Vector2.zero;
             facingRight = !facingRight;
-            dir = facingRight ? 1 : -1;
+            dir *= -1;
             if (canFlip) transform.RotateAround(transform.position, transform.up, 180);
             wallInFront = false;
         }
@@ -97,8 +97,10 @@ namespace MetroidDX.Enemy
                 , new Vector2(sideMargin * 2f, checkDistance)
                 , 0f
                 , -transform.up
+                , 0
                 , groundLayer
             );
+            ///TODO: UPDATE rays with the new groundHit boxcast
 #if UNITY_EDITOR
 
             Debug.DrawRay(frontRay, -transform.up * frontDownwardsCheck, Color.red);
@@ -108,7 +110,7 @@ namespace MetroidDX.Enemy
             Debug.DrawRay(hurtboxMid - boxSize / 2f, Vector2.right * boxSize.x, Color.green);
             Debug.DrawRay(hurtboxMid + boxSize / 2f, Vector2.left * boxSize.x, Color.green);
             Debug.DrawRay(hurtboxMid - boxSize / 2f, Vector2.up * boxSize.y, Color.green);
-            Debug.DrawRay(hurtboxMid + boxSize / 2f, Vector2.up * boxSize.y, Color.green);
+            Debug.DrawRay(hurtboxMid + boxSize / 2f, Vector2.down * boxSize.y, Color.green);
 #endif
 
             isGrounded = groundHit;
@@ -118,19 +120,17 @@ namespace MetroidDX.Enemy
             if (middleHit)
             {
                 float midGroundAngle = Vector2.SignedAngle(middleHit.normal, Vector2.up);
-                Vector2 slopePerp = Vector2.Perpendicular(middleHit.normal).normalized;
+                slopePerp = Vector2.Perpendicular(middleHit.normal).normalized;
                 if (slopePerp.y * dir < 0)
                     midGroundAngle *= -1;
                 int maxSlopeAngle = 45;
                 midGroundAngle = Mathf.RoundToInt(midGroundAngle);
-                onSlope = Mathf.Abs(midGroundAngle) <= maxSlopeAngle;
+#if UNITY_EDITOR
+                // print($"dir: {dir} - slopePerp: {slopePerp} - midGroundAngle: {midGroundAngle} - maxSlopeAngle: {maxSlopeAngle} ");
+#endif
+                onSlope = Mathf.Approximately(Mathf.Abs(midGroundAngle), maxSlopeAngle);
 
-                if (onSlope)
-                    velocity = new Vector2(-currentSpeed * slopePerp.x * dir, -currentSpeed * slopePerp.y) * Time.deltaTime;
-                else
-                {
-                    velocity = new Vector2(currentSpeed, 0f) * Time.deltaTime;
-                }
+
                 transform.position = new Vector3(transform.position.x, middleHit.point.y);
             }
             if (!positionFix && onSlope)
@@ -143,6 +143,13 @@ namespace MetroidDX.Enemy
                 positionFix = false;
             }
 
+        }
+        protected void OnFixedUpdate()
+        {
+            if (onSlope)
+                velocity = new Vector2(-currentSpeed * slopePerp.x * dir, -currentSpeed * slopePerp.y) * Time.deltaTime;
+            else
+                velocity = new Vector2(currentSpeed * dir, 0f) * Time.deltaTime;
         }
     }
 }

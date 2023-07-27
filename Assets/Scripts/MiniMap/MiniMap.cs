@@ -33,7 +33,6 @@ namespace MetroidDX.Game.Map
         }
         public void PrepareForMapStation()
         {
-            print(localTilemap);
             Vector3Int m = Vector3Int.FloorToInt(transform.position / 2.56f);
             tile = localTilemap.GetTile<Tile>(m);
             cellPos = localTilemap.WorldToCell(transform.position);

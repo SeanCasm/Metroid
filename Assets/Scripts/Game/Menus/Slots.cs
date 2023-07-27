@@ -99,10 +99,9 @@ namespace MetroidDX.Game.UI
             if (SaveSystem.FileExists(slotIndex))
             {
                 //load game data
-                SaveAndLoad.newGame = false;
+                RuntimeData.newGame = false;
                 saveLoad.LoadPlayerSlot(slotIndex);
                 RuntimeData.instance.gameData = data[slotIndex];
-                SceneHandler.current.LoadFromSaveGame();
             }
             else
             {

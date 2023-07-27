@@ -10,7 +10,7 @@ public class Unmorph : StateMachineBehaviour
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
         if (playerController == null)
-            playerController = animator.gameObject.GetComponentInParent<PlayerController>();
+            playerController = animator.GetComponentInParent<PlayerController>();
 
         PlayerControllerInput.instance.SetActiveJump(false);
     }

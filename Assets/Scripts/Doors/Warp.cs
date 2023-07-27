@@ -1,9 +1,9 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Data;
 using MetroidDX.Events;
 using MetroidDX.Game.UI;
 using MetroidDX.Game.UI.Animations;
-using MetroidDX.GameInput;
 using MetroidDX.Player;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -22,7 +22,7 @@ namespace MetroidDX.Game.Interactable
         private float vol;
         void Start()
         {
-            currentZone = transform.root.gameObject;
+            currentZone = RuntimeData.instance.scenario;
         }
 
         private void OnTriggerEnter2D(Collider2D other)
@@ -70,8 +70,8 @@ namespace MetroidDX.Game.Interactable
         }
         private void SetCurrentScenario(AsyncOperationHandle<GameObject> g)
         {
-            Addressables.Release<GameObject>(SceneHandler.current.scenario);
-            SceneHandler.current.scenario = g.Result;
+            Addressables.Release<GameObject>(RuntimeData.instance.scenario);
+            RuntimeData.instance.scenario = g.Result;
             GameEvents.instance.RoomChange(g.Result.name.Split("(")[0]);
             GameEvents.instance?.OnFluidRendered(false);
         }

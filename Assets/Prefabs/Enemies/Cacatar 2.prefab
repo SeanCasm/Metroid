@@ -136,13 +136,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 8
   detectPlayer: 1
-  wallDistance: 0.08
+  wallDistance: 0.03
   wallEdgeOffset: 0
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
-  groundCheckDistance: 0.1
-  extraGroundCheck: 0.08
+  checkDistance: 0.125
+  sideMargin: 0.016
+  frontDownwardsCheck: 0.158
   canFlip: 0
   cooldownTime: 2.5
   bulletPrefab: {fileID: 7655227758275712113, guid: da0e46845dbb9d64fb2cad818f4afcbb, type: 3}

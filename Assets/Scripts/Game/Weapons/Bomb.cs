@@ -1,7 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using MetroidDX.Player.Weapon;
 using MetroidDX.Game.Health;
 using MetroidDX.Game.UI;
 
@@ -23,6 +22,7 @@ namespace MetroidDX.Player.Weapon
             base.OnEnable();
             OverHeatBar.onFire.Invoke(hotPoints);
             Invoke("Explode", timeToExplode);
+            transform.SetParent(null);
         }
         protected void Start()
         {

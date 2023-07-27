@@ -9,18 +9,17 @@ namespace MetroidDX.GameInput
     public class PlayerControllerInput : MonoBehaviour
     {
         public static PlayerControllerInput instance;
-        PlayerRunning playerRunning;
         JumpController jumpController;
         InputActionMap playerActions;
         PlayerController playerController;
+        LookAroundController lookController;
         private Dictionary<byte, Action> canceledUnscaledActions = new Dictionary<byte, Action>();
         private void Awake()
         {
             instance = this;
-            GameObject player = GameObject.FindGameObjectWithTag("Player");
-            playerRunning = player.GetComponent<PlayerRunning>();
-            playerController = player.GetComponent<PlayerController>();
-            jumpController = player.GetComponent<JumpController>();
+            playerController = GameEssentials.current.playerController;
+            jumpController = GameEssentials.current.playerController.GetComponent<JumpController>();
+            lookController = playerController.GetComponent<LookAroundController>();
             playerActions = BaseGameInput.current.GetActionMap("Player");
         }
         private void OnEnable()
@@ -30,7 +29,7 @@ namespace MetroidDX.GameInput
             playerActions.FindAction("Vertical").started += playerController.OnVerticalStart;
             playerActions.FindAction("Vertical").canceled += playerController.OnVerticalCancel;
             playerActions.FindAction("Morphball").started += playerController.OnMorphball;
-            playerActions.FindAction("Run").started += playerRunning.OnRun;
+            playerActions.FindAction("Run").started += playerController.OnRun;
             playerActions.FindAction("Jump").started += jumpController.OnJumpStart;
             playerActions.FindAction("Jump").canceled += jumpController.OnJumpCancel;
             playerActions.FindAction("AngleAimUp").started += playerController.OnAngleAimUpStart;
@@ -39,6 +38,10 @@ namespace MetroidDX.GameInput
             playerActions.FindAction("AngleAimDown").canceled += playerController.OnAngleAimDownCancel;
             playerActions.FindAction("MoonWalk").started += playerController.OnMoonWalkStart;
             playerActions.FindAction("MoonWalk").canceled += playerController.OnMoonWalkCancel;
+            playerActions.FindAction("StartLook").performed += lookController.OnStartLookPerformed;
+            playerActions.FindAction("StartLook").canceled += lookController.OnStartLookCanceled;
+            playerActions.FindAction("LookAround").started += lookController.OnLookAroundStarted;
+            playerActions.FindAction("LookAround").canceled += lookController.OnLookAroundCanceled;
             playerActions.Enable();
         }
         private void OnDisable()
@@ -48,7 +51,7 @@ namespace MetroidDX.GameInput
             playerActions.FindAction("Vertical").started -= playerController.OnVerticalStart;
             playerActions.FindAction("Vertical").canceled -= playerController.OnVerticalCancel;
             playerActions.FindAction("Morphball").started -= playerController.OnMorphball;
-            playerActions.FindAction("Run").started -= playerRunning.OnRun;
+            playerActions.FindAction("Run").started -= playerController.OnRun;
             playerActions.FindAction("Jump").started -= jumpController.OnJumpStart;
             playerActions.FindAction("Jump").canceled -= jumpController.OnJumpCancel;
             playerActions.FindAction("AngleAimUp").started -= playerController.OnAngleAimUpStart;
@@ -57,6 +60,10 @@ namespace MetroidDX.GameInput
             playerActions.FindAction("AngleAimDown").canceled -= playerController.OnAngleAimDownCancel;
             playerActions.FindAction("MoonWalk").started -= playerController.OnMoonWalkStart;
             playerActions.FindAction("MoonWalk").canceled -= playerController.OnMoonWalkCancel;
+            playerActions.FindAction("StartLook").performed -= lookController.OnStartLookPerformed;
+            playerActions.FindAction("StartLook").canceled -= lookController.OnLookAroundCanceled;
+            playerActions.FindAction("LookAround").started += lookController.OnLookAroundStarted;
+            playerActions.FindAction("LookAround").canceled += lookController.OnLookAroundCanceled;
         }
         public void AddToUnscaledActions(byte id, Action action)
         {
@@ -88,6 +95,16 @@ namespace MetroidDX.GameInput
         public void Disable()
         {
             playerActions.Disable();
+        }
+        public void DisableMovementOnLookAround()
+        {
+            playerActions.FindAction("Horizontal").Disable();
+            playerActions.FindAction("Vertical").Disable();
+        }
+        public void EnableMovementOnLookAround()
+        {
+            playerActions.FindAction("Horizontal").Enable();
+            playerActions.FindAction("Vertical").Enable();
         }
     }
 }

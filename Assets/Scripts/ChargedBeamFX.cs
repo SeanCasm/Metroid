@@ -1,12 +1,11 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 
 public class ChargedBeamFX : MonoBehaviour
 {
-    [SerializeField]Animator childAnim;
-    public AudioClip chargingClip,chargedClip;
+    [SerializeField] Animator childAnim;
+    public AudioClip chargingClip, chargedClip;
     private AudioSource audioPlayer;
     private Animator anim;
     void Awake()

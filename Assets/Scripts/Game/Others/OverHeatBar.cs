@@ -7,7 +7,6 @@ namespace MetroidDX.Game.UI
 {
     public class OverHeatBar : MonoBehaviour
     {
-        [SerializeField] GameObject overHeat;
         [SerializeField] float resizeHorBarOverTime, maxBarSize;
         private RectTransform progressHotBar;
         public static Func<float, bool> onFire;
@@ -35,7 +34,6 @@ namespace MetroidDX.Game.UI
             progressHotBar.sizeDelta = new Vector2(minHotProgress, progressHotBar.sizeDelta.y);
             HandCannonInput.instance.SetFire(true);
             overHeated = false;
-            overHeat.SetActive(false);
         }
         #endregion
 
@@ -55,7 +53,6 @@ namespace MetroidDX.Game.UI
                 {
                     HandCannonInput.instance.SetFire(false);
                     progressHotBar.sizeDelta = new Vector2(maxBarSize, progressHotBar.sizeDelta.y);
-                    overHeat.SetActive(true);
                     StartCoroutine(coroutine);
                     return overHeated = true;
                 }

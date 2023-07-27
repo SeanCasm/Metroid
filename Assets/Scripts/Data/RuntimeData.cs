@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Game.Map;
 using UnityEngine;
+
 namespace MetroidDX.Data
 {
     public class RuntimeData : MonoBehaviour
@@ -9,14 +10,17 @@ namespace MetroidDX.Data
         public static RuntimeData instance;
         public BaseData choosedData { get; set; }
         public string sectorName { get; set; }
+        public static bool newGame;
         public int currentSlot { get; set; }
         public PersistentData gameData { get; set; }
+        public GameObject scenario { get; set; }
         public float[] position { get; set; } = new float[3];
         public NavigationMenu navigationMenu { get; set; } = NavigationMenu.None;
         public List<int> bosess { get; private set; } = new List<int>();
         public List<int> mapTerminals { get; private set; } = new List<int>();
         public List<int> doors { get; private set; } = new List<int>();
         public List<int> gadora { get; private set; } = new List<int>();
+        public List<int> cinematics { get; private set; } = new List<int>();
         public bool HasBoss(int id) => bosess.Exists(item => item == id);
         public void AddGadora(int id) => gadora.Add(id);
         public void AddBoss(int id) => bosess.Add(id);
@@ -71,4 +75,5 @@ namespace MetroidDX.Data
     {
         None, Main, Pause, Options, Audio, Video, KeyBinding, SlotsPanel, InSlot, ChooseDifficult
     }
+
 }

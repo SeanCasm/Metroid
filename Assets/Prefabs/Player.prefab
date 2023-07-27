@@ -1,36 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &1334037073
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1334037074}
-  m_Layer: 8
-  m_Name: camHandle
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1334037074
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1334037073}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 8898891342960035921}
-  m_RootOrder: 1
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1381847776
 GameObject:
   m_ObjectHideFlags: 0
@@ -5724,6 +5693,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   deathCanvas: {fileID: 1912570277}
+  gameScene: {fileID: 0}
 --- !u!1 &4084844388431274048
 GameObject:
   m_ObjectHideFlags: 0
@@ -10982,8 +10952,8 @@ GameObject:
   - component: {fileID: 210899528}
   - component: {fileID: 1086071670}
   - component: {fileID: 1086071677}
-  - component: {fileID: 1086071682}
   - component: {fileID: 2967193978571871167}
+  - component: {fileID: 4699348671982735275}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -11004,7 +10974,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3926644864004323400}
-  - {fileID: 1334037074}
   - {fileID: 3724897394393242836}
   - {fileID: 1795949630295298642}
   - {fileID: 920426544946141444}
@@ -11024,17 +10993,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96939387ec6514d689034d4f0e4a907a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  groundChecker: {fileID: 210899528}
+  maxDelay: 0.25
+  speed: 88
+  speedBoosterComp: {fileID: 1603253076}
+  runningSpeed: 130
+  speedBooster: 180
+  maxSpeed: 0
+  speedIncreaseOverTime: 1.5
   jumpController: {fileID: 1086071677}
-  playerRunning: {fileID: 1086071682}
   shinespark: {fileID: 5992512962085593907}
   handCannon: {fileID: 1086071670}
   capsule: {fileID: 1086071663}
   edge: {fileID: 4824138708365256273}
   headCollider: {fileID: 3420884590425336422}
-  camHandle: {fileID: 1334037074}
+  camHandle: {fileID: 0}
   spriteRenderer: {fileID: 4423377101258200405}
-  groundChecker: {fileID: 210899528}
-  maxDelay: 0.25
 --- !u!82 &8898891342960035912
 AudioSource:
   m_ObjectHideFlags: 0
@@ -11139,14 +11113,14 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8898891342960035920}
-  m_BodyType: 2
+  m_BodyType: 1
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDrag: 0
   m_AngularDrag: 0
-  m_GravityScale: 5
+  m_GravityScale: 1
   m_Material: {fileID: 6200000, guid: 3e1dfec5313c9a446884704017d6c992, type: 2}
   m_Interpolate: 0
   m_SleepingMode: 1
@@ -11184,7 +11158,6 @@ MonoBehaviour:
   beams: {fileID: 11400000, guid: 88f1c8eabe8ff2a47a83a76cd83e5b3f, type: 2}
   gun: {fileID: 1086071670}
   skin: {fileID: 5876600726841306740}
-  playerRunning: {fileID: 1086071682}
   playerController: {fileID: 8898891342960035913}
   notesMenu: {fileID: 0}
   buttonEssentials: {fileID: 0}
@@ -11200,11 +11173,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7daf535a12d0c4746a4b005038671644, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  beams: {fileID: 11400000, guid: 88f1c8eabe8ff2a47a83a76cd83e5b3f, type: 2}
+  beams: {fileID: 0}
   shootPoint: {fileID: 8898891342875543825}
   poolSize: 10
-  chargedPoolSize: 5
-  bombPoolSize: 12
+  chargedPoolSize: 7
+  bombPoolSize: 10
 --- !u!114 &210899530
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11263,20 +11236,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   capsule: {fileID: 1086071663}
   edgeCollider: {fileID: 4824138708365256273}
+  jumpController: {fileID: 1086071677}
+  playerController: {fileID: 8898891342960035913}
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
   overHeadCheck: 0.015
-  slopeFrontRay: 0.095
-  slopeBackRay: 0.095
-  groundHitSlope: 0.152
-  slopeEdgesOffset: 0
+  checkDistance: 0.125
   wallDistance: 0.05
-  wallEdgeOffset: 0.1
-  edgesOffset: 2.79
-  groundDistance: 0.04
-  airGroundDistance: 0.1
-  playerRunning: {fileID: 1086071682}
+  wallEdgeOffset: 0.016
+  sideMargin: 0.016
+  frontDownwardsCheck: 0.1
 --- !u!114 &1086071670
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11315,7 +11285,6 @@ MonoBehaviour:
   jumpForce: 650
   dashForce: 7666
   dashingTime: 0.2
-  overHeadCheck: 0.015
   wallDistance: 0.08
   wallEdgeOffset: 0.1
   capsule: {fileID: 1086071663}
@@ -11380,25 +11349,6 @@ MonoBehaviour:
   playerController: {fileID: 8898891342960035913}
   shineSpark: {fileID: 5992512962085593907}
   controllerAudio: {fileID: 2933695650017637350}
---- !u!114 &1086071682
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8898891342960035920}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4a38b09e7646ae44bb353d0598889c1b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerController: {fileID: 8898891342960035913}
-  speed: 88
-  speedBoosterComp: {fileID: 1603253076}
-  runningSpeed: 130
-  speedBooster: 180
-  maxSpeed: 0
-  speedIncreaseOverTime: 1.5
 --- !u!114 &2967193978571871167
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11413,6 +11363,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   amount: 2
   rate: 2
+--- !u!114 &4699348671982735275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8898891342960035920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7346a0d28390e8f4987abf085ff199de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  virtualCam: {fileID: 0}
+  MaxTrackedOffsetTarget: {x: 0.85, y: 0.65}
+  MinTrackedOffsetTarget: {x: -0.85, y: -0.65}
+  speed: 15
 --- !u!1001 &135344131641413691
 PrefabInstance:
   m_ObjectHideFlags: 0

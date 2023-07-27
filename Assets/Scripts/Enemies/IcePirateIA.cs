@@ -14,7 +14,7 @@ namespace MetroidDX.Enemy.IA
         {
             if (!waitAfterFreeze)
                 base.Update();
-            if (Time.deltaTime > 0 && pDetect.playerHealth != null)
+            if (Time.timeScale > 0 && pDetect.playerHealth != null)
             {
                 if (pDetect.playerHealth.freezed && !waitAfterFreeze)
                 {

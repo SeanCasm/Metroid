@@ -5,13 +5,15 @@ namespace MetroidDX.Enemy.IA
 {
     public class ConchaIA : EnemyBase
     {
+        [SerializeField] GameObject projectil;
         [SerializeField] LayerMask groundLayer;
         [SerializeField] float verticalSpeed = 23, verticalTime = 1.2f;
-        [SerializeField] float groundDistance, groundInFrontDistance;
+        [SerializeField] float groundDistance, groundInFrontDistance, attackingTime;
+        [SerializeField] PlayerDetector pDetector;
         private SpriteRenderer spriteRenderer;
         private Vector2 direction;
         private bool sleep;
-        private float curVerticalTime;
+        private float curVerticalTime, curVerticalSpeed;
         private bool groundOverHead => Physics2D.Raycast(spriteRenderer.bounds.max, Vector2.up, groundDistance, groundLayer);
         private bool groundUnder => Physics2D.Raycast(spriteRenderer.bounds.min, Vector2.down, groundDistance, groundLayer);
         new void Awake()
@@ -22,6 +24,18 @@ namespace MetroidDX.Enemy.IA
             ChangeDirection();
             currentSpeed = speed;
             curVerticalTime = verticalTime;
+            curVerticalSpeed = verticalSpeed;
+        }
+        private new void OnEnable()
+        {
+            base.OnEnable();
+            if (detectPlayer)
+                pDetector.OnDetection += Attack;
+        }
+        private void OnDisable()
+        {
+            if (detectPlayer)
+                pDetector.OnDetection -= Attack;
         }
         private void Update()
         {
@@ -57,18 +71,33 @@ namespace MetroidDX.Enemy.IA
                 curVerticalTime = verticalTime;
             }
         }
-        private void AwakeCheck()
+        private void Attack()
         {
-            sleep = false;
+            curVerticalSpeed = currentSpeed = 0;
+            rigid.velocity = Vector2.zero;
+            StartCoroutine(nameof(Shoot));
         }
-        // private void OnDrawGizmos()
-        // {
-        //     Gizmos.DrawCube(new Vector2(transform.position.x + spriteRenderer.bounds.extents.x * direction.x,
-        //         transform.position.y), new Vector2(groundInFrontDistance, spriteRenderer.bounds.extents.y));
-        // }
+        private IEnumerator Shoot()
+        {
+            float time = attackingTime;
+            float angle = 0;
+            yield return new WaitForSeconds(.5f);
+            while (time > 0)
+            {
+                var p = Instantiate(projectil, transform.position, Quaternion.identity);
+                p.transform.eulerAngles = new Vector3(0, 0, angle);
+                p.GetComponent<Fireball>().direction = Quaternion.Euler(0, 0, angle) * Vector2.right;
+                yield return new WaitForSeconds(attackingTime / 8);
+                angle += 360 / 8;
+                time -= attackingTime / 8;
+            }
+            currentSpeed = speed;
+            curVerticalSpeed = verticalSpeed;
+        }
+        private void AwakeCheck() => sleep = false;
         private void FixedUpdate()
         {
-            rigid.velocity = (direction * currentSpeed) + (Vector2.up * verticalSpeed) * Time.deltaTime;
+            rigid.velocity = (direction * currentSpeed) + (Vector2.up * curVerticalSpeed) * Time.deltaTime;
         }
         private void ChangeDirection()
         {

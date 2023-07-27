@@ -49,6 +49,33 @@ namespace MetroidDX.Player.Weapon
             }
             healthManager.SetDide(transform.position.x);
         }
+        protected void TryAvoidBodyShield(WeaponType beamType, IInvulnerable iInvulnerable)
+        {
+            switch (beamType)
+            {
+                case WeaponType.Beam:
+                    if (iInvulnerable.InvBeams) rejected = true;
+                    break;
+                case WeaponType.Plasma:
+                    if (iInvulnerable.InvPlasma) rejected = true;
+                    break;
+                case WeaponType.Missile:
+                    if (iInvulnerable.InvMissiles) rejected = true;
+                    break;
+                case WeaponType.SuperMissile:
+                    if (iInvulnerable.InvSuperMissiles) rejected = true;
+                    break;
+                case WeaponType.Bomb:
+                    if (iInvulnerable.InvBombs) rejected = true;
+                    break;
+                case WeaponType.SuperBomb:
+                    if (iInvulnerable.InvSuperBombs) rejected = true;
+                    break;
+                case WeaponType.Spazer:
+                    if (iInvulnerable.InvSpazer) rejected = true;
+                    break;
+            }
+        }
     }
 }
 public enum WeaponType { Missile, SuperMissile, Beam, IceBeam, Plasma, Bomb, SuperBomb, Spazer, All }

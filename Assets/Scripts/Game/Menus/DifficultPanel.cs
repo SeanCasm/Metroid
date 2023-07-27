@@ -7,6 +7,7 @@ namespace MetroidDX.Game.UI
     public class DifficultPanel : MonoBehaviour
     {
         [SerializeField] BaseData defaultKit, expertKit;
+        [SerializeField] MetroidDX.Game.Scenes.MainScene mainScene;
         public int slotIndex { get; set; }
         private void OnEnable()
         {
@@ -14,17 +15,15 @@ namespace MetroidDX.Game.UI
         }
         public void ChooseDefault()
         {
-            SaveAndLoad.newGame = true;
             RuntimeData.instance.currentSlot = slotIndex;
-            SceneHandler.current.LoadFromNewGame();
+            mainScene.LoadIntroNewGame();
             RuntimeData.instance.navigationMenu = NavigationMenu.None;
             RuntimeData.instance.choosedData = defaultKit;
         }
         public void ChooseExpert()
         {
-            SaveAndLoad.newGame = true;
             RuntimeData.instance.currentSlot = slotIndex;
-            SceneHandler.current.LoadFromNewGame();
+            mainScene.LoadIntroNewGame();
             RuntimeData.instance.navigationMenu = NavigationMenu.None;
             RuntimeData.instance.choosedData = expertKit;
         }

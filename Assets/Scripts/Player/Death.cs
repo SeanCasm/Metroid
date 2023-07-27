@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Audio;
 using MetroidDX.Events;
-using MetroidDX.Game;
 using MetroidDX.Game.UI.Animations;
 using UnityEngine;
 namespace MetroidDX.Player
@@ -10,6 +10,7 @@ namespace MetroidDX.Player
     {
         public static Death current;
         [SerializeField] Animator deathCanvas;
+        [SerializeField] MetroidDX.Game.Scenes.GameScene gameScene;
         private Animator animator;
         private void Start()
         {
@@ -26,6 +27,7 @@ namespace MetroidDX.Player
         }
         private void StartAnimation()
         {
+            GlobalMusic.current.DeathMusic();
             gameObject.GetChild(0).SetActive(true);
             Vector3 parentPos = GameEssentials.current.playerController.transformCenter;
             transform.SetParent(null);
@@ -35,9 +37,6 @@ namespace MetroidDX.Player
             deathCanvas.SetTrigger("Start");
         }
 
-        private void AnimationFinished()
-        {
-            SceneHandler.current.LoadRetryScene();
-        }
+        private void AnimationFinished() => gameScene.LoadRetryScene();
     }
 }

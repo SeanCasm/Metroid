@@ -28,12 +28,12 @@ namespace MetroidDX.Enemy.IA
         protected void Update()
         {
             UpdateCheck();
-            if (pDetect.detected && !isAttacking && Time.deltaTime > 0)
+            if (pDetect.detected && !isAttacking && Time.timeScale > 0)
             {
                 PlayerPositionCheck();
                 AttackCheck();
             }
-            else if (!pDetect.detected && !isAttacking && Time.deltaTime > 0)
+            else if (!pDetect.detected && !isAttacking && Time.timeScale > 0)
                 currentSpeed = speed;
 
         }
@@ -69,6 +69,7 @@ namespace MetroidDX.Enemy.IA
         protected void LateUpdate() => anim.SetBool("Idle", pDetect.detected || isAttacking);
         protected void FixedUpdate()
         {
+            base.OnFixedUpdate();
             rigid.velocity = velocity;
         }
 

@@ -2,23 +2,20 @@ using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Player.Weapon;
 using UnityEngine;
-[CreateAssetMenu(fileName ="new Beams",menuName ="ScriptableObjects/Beams")]
+using System.Linq;
+
+[CreateAssetMenu(fileName = "new Beams", menuName = "ScriptableObjects/Beams")]
 public class Beams : ScriptableObject
 {
-    public GameObject  bomb,chargingLoad;
+    public GameObject bomb, chargingLoad;
     public GameObject[] limitedAmmo;
-    public GameObject[] beams;
-    /// <summary>
-    /// Gives the correct ammo prefab by iD.
-    /// </summary>
-    /// <param name="iD">beam ammo iD</param>
-    /// <returns></returns>
-    public GameObject GetAmmoPrefab(int iD){
-        foreach(GameObject element in beams){
-            if(element.GetComponent<Weapon>().ID==iD){
-                return element;
-            }
-        }
-        return null;
+    public List<GameObject> beams = new List<GameObject>();
+    private Dictionary<int, GameObject> beamsDictionary = new Dictionary<int, GameObject>();
+    public GameObject GetAmmoPrefab(int id)
+    {
+        if (beamsDictionary.Count == 0)
+            beamsDictionary = beams.ToDictionary(item => item.GetComponent<Weapon>().ID, x => x);
+
+        return beamsDictionary[id];
     }
 }

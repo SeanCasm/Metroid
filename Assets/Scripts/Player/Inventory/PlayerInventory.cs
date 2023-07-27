@@ -14,7 +14,6 @@ namespace MetroidDX.Player.Inventory
         [SerializeField] Beams beams;
         [SerializeField] HandCannon gun;
         [SerializeField] SkinSwapper skin;
-        [SerializeField] PlayerRunning playerRunning;
         [SerializeField] PlayerController playerController;
         [SerializeField] NotesMenu notesMenu;
         public ButtonUtilities buttonEssentials;
@@ -279,9 +278,9 @@ namespace MetroidDX.Player.Inventory
         {
             playerItems[8] = !playerItems[8];
             if (ItemIsSelected(8))
-                playerRunning.SetSpeedToBooster();
+                playerController.SetSpeedToBooster();
             else
-                playerRunning.SetSpeedToDefault();
+                playerController.SetSpeedToDefault();
         }
 
         public void LoadDefaultData(BaseData baseData)

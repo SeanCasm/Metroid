@@ -38,6 +38,7 @@ namespace MetroidDX.Enemy.IA
         }
         private void FixedUpdate()
         {
+            base.OnFixedUpdate();
             rigid.velocity = velocity;
         }
         private void Move() => currentSpeed = speed;

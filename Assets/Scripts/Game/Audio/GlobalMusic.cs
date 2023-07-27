@@ -8,6 +8,7 @@ namespace MetroidDX.Audio
     {
         public static GlobalMusic current;
         [SerializeField] AudioSource audioSource;
+        [SerializeField] AudioClip deathMusic;
         private bool halfVolume;
         void Start()
         {
@@ -18,6 +19,7 @@ namespace MetroidDX.Audio
             }
             else
             {
+                current.audioSource.loop = true;
                 Destroy(gameObject);
             }
             audioSource.ignoreListenerPause = true;
@@ -30,6 +32,12 @@ namespace MetroidDX.Audio
                 audioSource.volume = currentVol / 2;
                 halfVolume = true;
             }
+        }
+        public void DeathMusic()
+        {
+            audioSource.loop = false;
+            audioSource.clip = deathMusic;
+            audioSource.Play();
         }
         public void RestoreVolume()
         {

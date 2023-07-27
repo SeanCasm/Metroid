@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Game.Map;
 using MetroidDX.Player.Gun;
@@ -21,6 +20,7 @@ namespace MetroidDX.Data
         public List<int> allBosses = new List<int>();
         public List<int> allGadora = new List<int>();
         public List<int> mapTerminals = new List<int>();
+        public List<int> cinematics = new List<int>();
         public List<(string, int, bool, bool, int, int, string[])> tileInfo { get; set; } = new List<(string, int, bool, bool, int, int, string[])>();
         public List<int> doorsUnlocked = new List<int>();
         public string timeString;

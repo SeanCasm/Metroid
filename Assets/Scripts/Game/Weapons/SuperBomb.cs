@@ -8,17 +8,19 @@ public class SuperBomb : Bomb
 {
     #region Unity methods
     private Collider2D coll2D;
-    public class EnemyQueue{
+    public class EnemyQueue
+    {
         public IDamageable<float> health;
         public IInvulnerable iInv;
     }
-    private Queue enemies=new Queue();
+    private Queue enemies = new Queue();
     new void Start()
     {
         base.Start();
-        coll2D=GetComponent<Collider2D>();
+        coll2D = GetComponent<Collider2D>();
     }
-    new private void OnEnable() {
+    new private void OnEnable()
+    {
         base.OnEnable();
         InvokeRepeating("RepeatingDamage", .25f, .25f);
     }
@@ -29,14 +31,15 @@ public class SuperBomb : Bomb
             health = col.GetComponent<IDamageable<float>>();
             iInvulnerable = col.GetComponent<IInvulnerable>();
             if (health != null && iInvulnerable != null)
-                enemies.Enqueue(new EnemyQueue{health=health,iInv=iInvulnerable});
+                enemies.Enqueue(new EnemyQueue { health = health, iInv = iInvulnerable });
         }
     }
-    private void OnTriggerExit2D(Collider2D col) {
-        if (col.CompareTag("Enemy") && enemies.Count>0)
+    private void OnTriggerExit2D(Collider2D col)
+    {
+        if (col.CompareTag("Enemy") && enemies.Count > 0)
         {
-            var enemy=enemies.Dequeue() as EnemyQueue;
-            TryDoDamage(damage,enemy.health,beamType,enemy.iInv);
+            var enemy = enemies.Dequeue() as EnemyQueue;
+            TryDoDamage(damage, enemy.health, beamType, enemy.iInv);
         }
     }
     #endregion
@@ -49,13 +52,13 @@ public class SuperBomb : Bomb
     {
         base.PlayExplosion();
     }
-    public new void Destroy()
+    public void Destroy()
     {
         Destroy(gameObject);
     }
     #endregion
     private void RepeatingDamage()
     {
-        coll2D.enabled=!coll2D.enabled;
+        coll2D.enabled = !coll2D.enabled;
     }
 }

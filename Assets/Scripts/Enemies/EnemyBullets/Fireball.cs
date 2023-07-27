@@ -13,7 +13,9 @@ namespace MetroidDX.Enemy
             base.OnTriggerEnter2D(collision);
             if (collision.CompareTag("Suelo"))
             {
-                GameObject gF = Instantiate(groundFireBall, transform.GetChild(0).transform.position, Quaternion.identity, null);
+                Vector2 pos = collision.ClosestPoint(transform.position);
+                GameObject gF = Instantiate(groundFireBall, pos, Quaternion.identity, null);
+                gF.transform.localScale = transform.localScale;
                 Destroy(gF, groundFireBallTime);
                 transform.SetParent(gF.transform);
                 gameObject.SetActive(false);

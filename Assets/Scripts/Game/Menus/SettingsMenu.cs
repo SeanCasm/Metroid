@@ -1,4 +1,3 @@
-using MetroidDX.GameInput;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using MetroidDX.Data;
@@ -12,15 +11,7 @@ namespace MetroidDX.Game.UI
         private Pause pauseRef;
         private void Awake()
         {
-            if (instance == null || (instance != null && SceneManager.GetActiveScene().buildIndex == 0))
-            {
-                instance = this;
-                DontDestroyOnLoad(gameObject);
-            }
-            else
-            {
-                Destroy(gameObject);
-            }
+            instance = this;
         }
         public void DisableAudioMenu()
         {

@@ -20,7 +20,7 @@ namespace MetroidDX.Player
         [SerializeField, Range(.01f, 1f)] float jumpTime = 0.35f;
         [SerializeField] float jumpForce = 45, dashForce = 10, dashingTime = .25f;
         [Header("Floor config")]
-        [SerializeField] float overHeadCheck = .01f, wallDistance, wallEdgeOffset;
+        [SerializeField] float wallDistance, wallEdgeOffset;
         [SerializeField] CapsuleCollider2D capsule;
         [SerializeField] LayerMask groundLayer;
         [SerializeField] GroundChecker groundChecker;
@@ -51,24 +51,6 @@ namespace MetroidDX.Player
         private Action OnJump = delegate { };
         public float currentJumpForce { get; set; }
         private byte dashFactor = 1;
-        private bool groundOverHead
-        {
-            get
-            {
-                Vector2 topSide = new Vector2(capsule.bounds.center.x, capsule.bounds.max.y + .005f);
-                Vector2 size = new Vector2(capsule.size.x, overHeadCheck);
-                // Vector2 topLeft = topSide + new Vector2(-size.x / 2f, 0);
-                // Vector2 topRight = topSide + new Vector2(size.x / 2f, 0);
-                // Vector2 bottomLeft = topLeft + new Vector2(0, -size.y);
-                // Vector2 bottomRight = topRight + new Vector2(0, -size.y);
-
-                // Debug.DrawLine(topLeft, topRight, Color.red);
-                // Debug.DrawLine(topRight, bottomRight, Color.red);
-                // Debug.DrawLine(bottomRight, bottomLeft, Color.red);
-                // Debug.DrawLine(bottomLeft, topLeft, Color.red);
-                return Physics2D.BoxCast(topSide, size, 0, Vector2.up, 0, groundLayer);
-            }
-        }
         private (bool canWalljump, Vector2 direction) wallBehind
         {
             get
@@ -77,8 +59,6 @@ namespace MetroidDX.Player
                     new Vector2(capsule.bounds.center.x + (capsule.size.x / 2) * -xInput, capsule.bounds.center.y),
                     new Vector2(wallDistance, capsule.bounds.size.y - wallEdgeOffset), 0f, new Vector2(-xInput, 0), wallDistance, groundLayer
                 );
-
-                // Debug.DrawRay(new Vector2(capsule.bounds.center.x + (capsule.size.x / 2) * xInput, capsule.bounds.center.y), new Vector2(-xInput, 0) * wallDistance, Color.cyan);
 
                 return (wallHit && Mathf.Round(Vector2.Angle(wallHit.normal, Vector2.up)) == 90, Vector2.right * -xInput);
             }
@@ -148,7 +128,6 @@ namespace MetroidDX.Player
             if (!firstAir)
             {
                 rb.position = new Vector2(transform.position.x, transform.position.y + capsule.size.y / 2);
-                rb.gravityScale = 1;
                 firstAir = true;
             }
 
@@ -162,10 +141,7 @@ namespace MetroidDX.Player
 
             onAirShoot = false;
         }
-        private void LoadDash()
-        {
-            dashState = DashState.Waiting;
-        }
+        private void LoadDash() => dashState = DashState.Waiting;
         private void JumpState()
         {
             groundChecker.OnAir();
@@ -209,13 +185,7 @@ namespace MetroidDX.Player
             anim.SetBool("Screw", screwAttack);/*screw attack*/
             anim.SetBool("Fall", isFalling);
         }
-        public void ApplySlow(bool applySlow)
-        {
-            if (applySlow)
-                fluidSlow = .90f;
-            else
-                fluidSlow = 1;
-        }
+        public void ApplySlow(bool applySlow) => fluidSlow = applySlow ? .90f : 1;
         public void FirstOnGround()
         {
             firstSpaceJump = onAirShoot = isFalling = isJumping = firstAir = false;
@@ -226,14 +196,8 @@ namespace MetroidDX.Player
             FirstOnGround();
             CancelStickyMorph();
         }
-        public void EnableDash()
-        {
-            dashEnable = true;
-        }
-        public void DisableDash()
-        {
-            dashEnable = false;
-        }
+        public void EnableDash() => dashEnable = true;
+        public void DisableDash() => dashEnable = false;
         public void OnJumpStart(InputAction.CallbackContext context)
         {
             if (context.started)
@@ -247,25 +211,25 @@ namespace MetroidDX.Player
                     playerController.groundState = GroundState.Stand;
                     playerController.StartedHorizontal();
                 }
-                groundChecker.canCheckGround = false;
             }
         }
         public void OnJumpCancel(InputAction.CallbackContext context)
         {
             if (context.canceled && playerController.groundState != GroundState.Crouched)
-                StartCoroutine(nameof(FixJumpEarlyCancel));
+                StartCoroutine(nameof(CancelJumpDelay));
         }
-        private IEnumerator FixJumpEarlyCancel()
+        public Vector2 AirMovement(float xVelocity, float slow)
+        {
+            if (isJumping)
+                rb.AddForce(Vector2.up * currentJumpForce * (slow + .2f) * Time.deltaTime, ForceMode2D.Force);
+
+            return new Vector2(xVelocity * dashFactor, rb.velocity.y * fluidSlow);
+        }
+        private IEnumerator CancelJumpDelay()
         {
             yield return new WaitForSeconds(.1f);
             groundChecker.canCheckGround = true;
             StopJump();
-        }
-        public void AirMovement(float xVelocity, float slow)
-        {
-            if (isJumping)
-                rb.AddForce(Vector2.up * currentJumpForce * (slow + .2f) * Time.deltaTime, ForceMode2D.Force);
-            rb.velocity = new Vector2(xVelocity * dashFactor, rb.velocity.y * fluidSlow);
         }
         private void OnSpaceJump()
         {
@@ -408,10 +372,7 @@ namespace MetroidDX.Player
             rb.velocity = new Vector2(rb.velocity.x, -.01f);
             onSticky.Invoke(false);
         }
-        // private void OnDrawGizmos()
-        // {
-        //     Gizmos.DrawSphere(playerController.transformCenter, checkRadius);
-        // }
+
         IEnumerator WaitWallJumpSecuence()
         {
             bool behind = false;
@@ -433,10 +394,10 @@ namespace MetroidDX.Player
                 jumpTimeCounter -= Time.deltaTime;
                 yield return null;
             }
-            jumpTimeCounter = 0;
+            groundChecker.canCheckGround = true;
             StopJump();
         }
-        public void StopJump() => isJumping = false;
+        public void StopJump() { isJumping = false; jumpTimeCounter = 0; }
         private void OnShinesparkFull()
         {
             isJumping = false;
@@ -454,16 +415,16 @@ namespace MetroidDX.Player
             if (isMoving && jumpType == JumpType.Default && gr == GroundState.Stand)
                 AimOnJump();
 
-            if (groundOverHead)
-            {
-                rb.velocity = new Vector2(rb.velocity.x, 0);
-                StopJump();
-                StopCoroutine(nameof(StartJump));
-                jumpTimeCounter = 0;
-            }
+            // if (groundOverHead)
+            // {
+            //     rb.velocity = new Vector2(rb.velocity.x, 0);
+            //     StopJump();
+            //     StopCoroutine(nameof(StartJump));
+            //     jumpTimeCounter = 0;
+            // }
 
             if (jumpType == JumpType.None && !playerController.onMorphball)
-                isFalling = true;
+                isFalling = groundChecker.canCheckGround = true;
         }
 
     }

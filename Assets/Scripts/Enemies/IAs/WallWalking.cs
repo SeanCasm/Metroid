@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using MetroidDX.Enemy;
 using MetroidDX.Events;
 using UnityEngine;
 namespace MetroidDX.Enemy.IA

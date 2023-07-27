@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Enemy
 {
@@ -11,7 +10,7 @@ namespace MetroidDX.Enemy
         protected new void OnEnable()
         {
             base.OnEnable();
-            playerPosition = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>().transformCenter;
+            playerPosition = GameEssentials.current.playerController.transformCenter;
             SetDirection();
             float rotationZ = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             transform.rotation = Quaternion.Euler(0, 0, rotationZ);
