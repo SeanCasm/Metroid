@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using MetroidDX.Player.Health;
 using MetroidDX.GameInput;
-using MetroidDX.Enemy;
+using MetroidDX.Enemies;
 using MetroidDX.Game.Scenario;
 using MetroidDX.Events;
 

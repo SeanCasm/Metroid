@@ -2,9 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using MetroidDX.Player.Weapon;
-using MetroidDX.Game.Health;
+using MetroidDX.Enemies;
 
-public class IceBeam : Beam, IBossFreezeable
+public class IceBeam : Beam
 {
     [SerializeField] AudioClip freezeClip;
     #region Unity Methods
@@ -12,12 +12,10 @@ public class IceBeam : Beam, IBossFreezeable
     {
         if (other.CompareTag("Enemy"))
         {
-            IDamageable<float> health = other.GetComponent<IDamageable<float>>();
-            IFreezeable ifreeze = other.GetComponent<IFreezeable>();
-            IInvulnerable iInvulnerable = other.GetComponent<IInvulnerable>();
-            if (ifreeze != null && health != null)
+            EnemyHealth health = other.GetComponent<EnemyHealth>();
+            if (health != null)
             {
-                TryDoFreeze(health, ifreeze, iInvulnerable);
+                TryDoFreeze(health);
                 if (!rejected) { Instantiate(impactPrefab, transform.position, Quaternion.identity, null); base.BackToGun(); }
                 else Reject();
             }
@@ -30,12 +28,12 @@ public class IceBeam : Beam, IBossFreezeable
         base.OnBecameInvisible();
     }
     #endregion
-    private void TryDoFreeze(IDamageable<float> healthManager, IFreezeable ifreeze, IInvulnerable iInvulnerable)
+    private void TryDoFreeze(EnemyHealth health)
     {
-        if (!iInvulnerable.InvFreeze)
+        if (!health.inv.freeze)
         {
-            if (ifreeze.freezed && !ifreeze.unFreezing) healthManager.Take(damage);
-            ifreeze.FreezeMe();
+            if (health.freezed && !health.unFreezing) health.Take(damage);
+            health.FreezeMe();
         }
         else rejected = true;
     }

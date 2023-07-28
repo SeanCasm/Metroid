@@ -49,7 +49,7 @@ namespace MetroidDX.Player
                 return;
             direction = context.ReadValue<Vector2>();
             if (direction.x < 0) playerController.OnLeft(true);
-            else playerController.OnLeft(false);
+            else if (direction.x > 0) playerController.OnLeft(false);
             cameraState = CameraState.Moving;
             StartCoroutine(nameof(MoveCamera));
         }

@@ -1,5 +1,5 @@
 using System.Collections;
-using MetroidDX.Enemy;
+using MetroidDX.Enemies;
 using UnityEngine;
 namespace MetroidDX.Boss.Kraid
 {

@@ -1,15 +1,16 @@
 using System.Collections;
 using System.Collections.Generic;
-using MetroidDX.Enemy.IA;
+using MetroidDX.Enemies.IA;
 using MetroidDX.Game.Health;
+using MetroidDX.Enemies;
 using UnityEngine;
 
 namespace MetroiDX.Enemy.Serris
 {
-    public class BodyPart : MonoBehaviour, IDamageable<float>, IInvulnerable, IFreezeUndamageable, IFreezeable
+    public class BodyPart : MonoBehaviour, IFreezeable
     {
+        public InvulnerableFields inv;
         [SerializeField] float bodyHealth;
-        [SerializeField] bool invMissiles, invSuperMissiles, invBeams, invBombs, invSuperBombs, invFreeze, invPlasma, invSpazer;
         [SerializeField] Material freeze;
         [SerializeField] HealthConfig healthConfig;
 
@@ -22,17 +23,9 @@ namespace MetroiDX.Enemy.Serris
             public Color deadBody;
         }
         [SerializeField] SerrisIA serrisIA;
-        public bool InvMissiles => invMissiles;
-        public bool InvSuperMissiles => invSuperMissiles;
-        public bool InvBeams => invBeams;
-        public bool InvBombs => invBombs;
-        public bool InvSuperBombs => invSuperBombs;
-        public bool InvFreeze => invFreeze;
-        public bool InvPlasma => invPlasma;
         public bool unFreezing { get; set; }
         public bool freezed { get; set; }
         private Material dissolve;
-        public bool InvSpazer => invSpazer;
         private float maxHealth;
         private HealthTier healthTier = HealthTier.Full;
         private SpriteRenderer spriteRenderer;
@@ -89,8 +82,7 @@ namespace MetroiDX.Enemy.Serris
                 StopAllCoroutines();
                 spriteRenderer.material = dissolve;
                 serrisIA.ApplyDeadBodyPart();
-                invMissiles = invSuperMissiles = invBeams = invBombs = invFreeze = invPlasma
-                = invSpazer = invSuperBombs = true;
+                inv.FullInv(true);
 
                 spriteRenderer.color = healthConfig.deadBody;
                 currentColor = healthConfig.deadBody;
@@ -110,7 +102,7 @@ namespace MetroiDX.Enemy.Serris
         {
             if (!serrisIA.invulnerable && bodyHealth > 0)
             {
-                invMissiles = invSuperMissiles = invSpazer = invBeams = invSuperBombs = invPlasma = false;
+                inv.FullInv(false);
                 CancelInvoke("Unfreeze");
                 StopAllCoroutines();
                 freezed = true;
@@ -125,7 +117,7 @@ namespace MetroiDX.Enemy.Serris
             spriteRenderer.material = dissolve;
             spriteRenderer.color = currentColor;
             freezed = false;
-            invMissiles = invSuperMissiles = invSpazer = invBeams = invBombs = invSuperBombs = invPlasma = true;
+            inv.FullInv(true);
         }
         private void DefaultColor()
         {

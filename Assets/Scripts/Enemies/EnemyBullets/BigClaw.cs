@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System;
 using UnityEngine;
-namespace MetroidDX.Enemy
+namespace MetroidDX.Enemies
 {
     /// <summary>
     /// Kraid big claw projectil

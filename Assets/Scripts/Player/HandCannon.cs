@@ -14,7 +14,7 @@ using MetroidDX.Game.UI;
 namespace MetroidDX.Player.Gun
 {
 
-    public class HandCannon : MonoBehaviour, IFulleable, IDataLoader
+    public class HandCannon : MonoBehaviour, IFullable, IDataLoader
     {
         [SerializeField] Transform firePoint;
         [SerializeField] Beams beams;

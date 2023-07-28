@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-namespace MetroidDX.Enemy
+namespace MetroidDX.Enemies
 {
     public class PoolEnemyHealth : EnemyHealth
     {

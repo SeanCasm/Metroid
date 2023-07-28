@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using MetroidDX.Enemy;
-using MetroidDX.Game.Health;
+using MetroidDX.Enemies;
 using MetroidDX.Game.Scenario;
 using MetroidDX.Game.UI;
 using UnityEngine;
@@ -15,10 +14,8 @@ namespace MetroidDX.Player.Weapon
         [SerializeField] protected GameObject impactPrefab;
         [SerializeField] bool pooleable;
         public System.Action onCollision;
-        protected IDamageable<float> health;
         private bool poolRemoved;
         protected bool collided;
-        protected IInvulnerable iInvulnerable;
         public Transform parent { get; set; }
 
         #region Unity methods
@@ -35,7 +32,7 @@ namespace MetroidDX.Player.Weapon
         {
             base.OnEnable();
             collided = false;
-            Invoke("BackToGun", livingTime);
+            Invoke("BackToGun", lifeTime);
             if (hotPoints > 0)
                 OverHeatBar.onFire?.Invoke(hotPoints);
             if (parent != null)
@@ -55,13 +52,12 @@ namespace MetroidDX.Player.Weapon
             if (collision.CompareTag("Enemy"))
             {
                 BodyShield bs;
-                health = collision.GetComponent<IDamageable<float>>();
-                iInvulnerable = collision.GetComponent<IInvulnerable>();
+                EnemyHealth health = collision.GetComponent<EnemyHealth>();
                 bool hasShield = collision.TryGetComponent<BodyShield>(out bs);
                 Vector2 impactPoint = collision.ClosestPoint(transform.position);
                 if (hasShield)
                 {
-                    base.TryAvoidBodyShield(beamType, bs);
+                    base.TryAvoidBodyShield(beamType, bs.inv);
                     if (!collided && rejected)
                     {
                         Instantiate(impactPrefab, impactPoint, Quaternion.identity, null);
@@ -69,15 +65,15 @@ namespace MetroidDX.Player.Weapon
                         BackToGun();
                     }
                 }
-                else if (health == null && iInvulnerable != null)
+                else if (health == null)
                 {
                     Instantiate(impactPrefab, impactPoint, Quaternion.identity, null);
                     Reject();
                     BackToGun();
                 }
-                else if (health != null && iInvulnerable != null)
+                else if (health != null)
                 {
-                    TryDoDamage(damage, health, beamType, iInvulnerable);
+                    TryDoDamage(damage, health, beamType);
                     if (!collided) Instantiate(impactPrefab, impactPoint, Quaternion.identity, null);
                     if (rejected) Reject();
                     BackToGun();
@@ -89,12 +85,7 @@ namespace MetroidDX.Player.Weapon
         protected void CheckCollisions(Collider2D collision)
         {
             Vector2 impactPoint = collision.ClosestPoint(transform.position);
-            if (collision.CompareTag("EnemyBeam"))
-            {
-                IDrop iDrop = collision.GetComponent<IDrop>();
-                if (iDrop != null) FloorCollision(impactPoint);
-            }
-            else if (collision.CompareTag("Suelo") && collision.name != "freezed") FloorCollision(impactPoint);
+            if (collision.CompareTag("Suelo") && collision.name != "freezed") FloorCollision(impactPoint);
             else if (collision.CompareTag("Crumble"))
             {
                 collision.GetComponent<CrumbleBlock>().CheckCollision(gameObject.tag, FloorCollision, impactPoint);

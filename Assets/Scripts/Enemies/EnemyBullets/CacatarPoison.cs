@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Player.Health;
 using UnityEngine;
-namespace MetroidDX.Enemy
+namespace MetroidDX.Enemies
 {
     public class CacatarPoison : Weapon
     {

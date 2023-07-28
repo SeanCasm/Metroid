@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using MetroidDX.Game.Health;
 using UnityEngine;
-namespace MetroidDX.Enemy.IA
+namespace MetroidDX.Enemies.IA
 {
     public class KraidIA : Boss
     {

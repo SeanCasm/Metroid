@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-namespace MetroidDX.Enemy.IA
+namespace MetroidDX.Enemies.IA
 {
     public class ChootIA : EnemyBase
     {

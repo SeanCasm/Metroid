@@ -10,7 +10,7 @@ using MetroidDX.Game.UI;
 
 namespace MetroidDX.Player.Health
 {
-    public class PlayerHealth : Health<int>, IDamageable<int>, IFreezeable, IDataLoader
+    public class PlayerHealth : Health<int>, IFreezeable, IDataLoader
     {
         #region Properties
         [SerializeField] Material freeze, defaultMaterial;
@@ -28,10 +28,7 @@ namespace MetroidDX.Player.Health
         public bool invulnerable { get; set; }
         public bool freezed { get; set; }
         private bool freezeInvulnerablility;
-        public bool CheckCurrentHealth()
-        {
-            return (healthRound * health < healthRound * maxHealth) ? true : false;
-        }
+        public bool isFullHealth => (healthRound * health < healthRound * maxHealth) ? true : false;
         public bool unFreezing { get; set; }
         #endregion
         #region Unity Methods
@@ -99,7 +96,7 @@ namespace MetroidDX.Player.Health
         /// Sets damage to the player
         /// </summary>
         /// <param name="amount">amount of damage received</param>
-        public void Take(int amount)
+        public override void Take(int amount)
         {
             if (!invulnerable)
             {
@@ -233,7 +230,7 @@ namespace MetroidDX.Player.Health
             GameEvents.instance.UpdateHealth(health, currentETanks, healthRound);
         }
 
-        public void SetDide(float side)
+        public override void SetDide(float side)
         {
         }
         #endregion

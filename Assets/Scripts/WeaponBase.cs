@@ -7,12 +7,12 @@ namespace MetroidDX.Game.Weapon
     {
         [Header("Weapon settings")]
         [SerializeField] protected T damage;
-        [SerializeField] protected float livingTime;
+        [SerializeField] protected float lifeTime;
         [SerializeField] protected GameObject startSound;
         public Vector3 direction { get; set; } = Vector3.right;
 
         protected Rigidbody2D rigid;
-        private void Start()
+        protected void Start()
         {
             rigid = GetComponent<Rigidbody2D>();
         }

@@ -48,7 +48,7 @@ namespace MetroidDX.Player
         private bool isCrouched => groundState == GroundState.Crouched;
         public bool onMorphball => groundState == GroundState.Morphball;
         public bool onStand => groundState == GroundState.Stand;
-        public bool isLand => groundState == GroundState.Land;
+        public bool isLandingOnGround => groundState == GroundState.Land;
         public bool onMoonWalk => groundState == GroundState.MoonWalk && isMoving;
         public bool canStickyToWall => onMorphball && canStick && !isGrounded;
         private bool groundOverHead;
@@ -160,10 +160,10 @@ namespace MetroidDX.Player
         }
         private void CalculatePhysics()
         {
-            if (isGrounded && !isLand)
+            if (isGrounded && !isLandingOnGround)
                 rb.velocity = groundChecker.OnGroundMovement(xVelocity);
             else
-            if (!isGrounded && !isLand)
+            if (!isGrounded && !isLandingOnGround)
                 rb.velocity = jumpController.AirMovement(xVelocity * .80f, slow);
         }
         public void OnSave(Vector2 position, float time)
@@ -210,8 +210,8 @@ namespace MetroidDX.Player
         #endregion
         private void AnimStates()
         {
-            bool isRunning = isGrounded && isMoving && !groundChecker.wallInFront && !isLand;
-            bool isIdle = isGrounded && (!isMoving || groundChecker.wallInFront) && !isLand;
+            bool isRunning = isGrounded && isMoving && !groundChecker.wallInFront && !isLandingOnGround;
+            bool isIdle = isGrounded && (!isMoving || groundChecker.wallInFront) && !isLandingOnGround;
 
             anim.SetBool(animHash[0], onMorphball);
             anim.SetBool(animHash[1], isRunning && groundState != GroundState.MoonWalk); //walk
@@ -326,7 +326,7 @@ namespace MetroidDX.Player
 
         private void DoMorph()
         {
-            if (!isLand)
+            if (!isLandingOnGround)
             {
                 groundState = GroundState.Morphball;
                 aim.ResetAim();

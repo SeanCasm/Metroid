@@ -2,9 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace MetroidDX.Enemy
+namespace MetroidDX.Enemies
 {
-    public class Claw : AimToPlayer, IDrop
+    public class Claw : AimToPlayer
     {
         private new void OnEnable()
         {
@@ -13,9 +13,6 @@ namespace MetroidDX.Enemy
         }
         new void OnTriggerEnter2D(Collider2D collision)
         {
-            if (collision.GetComponent<IPlayerWeapon>() != null)
-                base.DoDrop();
-
             if (collision.CompareTag("Player"))
                 SetCollisionDamage(collision);
         }

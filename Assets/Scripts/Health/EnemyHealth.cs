@@ -5,19 +5,19 @@ using UnityEngine.Events;
 using System;
 using MetroidDX.Game.Health;
 using MetroidDX.Player;
-using MetroidDX.Game.Enemy.Utils;
+using MetroidDX.Game;
 using MetroidDX.Events;
 
-namespace MetroidDX.Enemy
+namespace MetroidDX.Enemies
 {
-    public class EnemyHealth : Health<float>, IDamageable<float>, IFreezeable, IInvulnerable
+    public class EnemyHealth : Health<float>, IFreezeable
     {
         [Header("Default invulnerabilities")]
-        [SerializeField] bool invMissiles;
-        [SerializeField] bool invSuperMissiles, invBeams, invBombs, invSuperBombs, invFreeze, invPlasma, invCharged;
-        [Header("Invulnerabilities after being freezed")]
-        [SerializeField] bool missiles;
-        [SerializeField] bool superMissiles, beams, bombs, superBombs, plasma, charged;
+        public InvulnerableFields inv;
+        [SerializeField] InvulnerableFields invOnFreeze;
+        [Header("Drop settings")]
+        [SerializeField] bool dropeable = true;
+        [SerializeField] DropProbs dropProbs;
         [Header("Misc")]
         [SerializeField] UnityEvent<bool> onFreeze;
         [SerializeField] Material freeze;
@@ -32,12 +32,7 @@ namespace MetroidDX.Enemy
         protected Material dissolve;
         public bool unFreezing { get; set; }
         public bool freezed { get; set; }
-        public bool InvPlasma => invPlasma;
-        public bool InvMissiles => invMissiles; public bool InvSuperMissiles => invSuperMissiles;
-        public bool InvBeams => invBeams; public bool InvBombs => invBombs;
-        public bool InvSuperBombs => invSuperBombs; public bool InvFreeze => invFreeze;
         private Dictionary<string, bool> defaultInv = new Dictionary<string, bool>();
-        public bool InvSpazer => invCharged;
         private bool isInside;
         private Collider2D playerBox;
 
@@ -61,7 +56,7 @@ namespace MetroidDX.Enemy
             anim = GetComponentInParent<Animator>();
             componentsToDisable = new List<Behaviour>(){
                 anim,
-                GetComponentInParent<Enemy.EnemyBase>()
+                GetComponentInParent<Enemies.EnemyBase>()
             };
             _renderer = GetComponentInParent<SpriteRenderer>();
             dissolve = _renderer.material;
@@ -99,34 +94,34 @@ namespace MetroidDX.Enemy
         {
             defaultInv = new Dictionary<string, bool>()
             {
-                {nameof(invMissiles),invMissiles},
-                {nameof(invSuperMissiles),invSuperMissiles},
-                {nameof(invBeams),invBeams},
-                {nameof(invBombs),invBombs},
-                {nameof(invCharged),invCharged},
-                {nameof(invPlasma),invPlasma},
-                {nameof(invSuperBombs),invSuperBombs}
+                {nameof(inv.missiles),inv.missiles},
+                {nameof(inv.supers),inv.supers},
+                {nameof(inv.beams),inv.beams},
+                {nameof(inv.bombs),inv.bombs},
+                {nameof(inv.charge),inv.charge},
+                {nameof(inv.plasma),inv.plasma},
+                {nameof(inv.powerBombs),inv.powerBombs}
             };
         }
         private void SetFreezedInv()
         {
-            invMissiles = missiles;
-            invSuperBombs = superBombs;
-            invBeams = beams;
-            invCharged = charged;
-            invPlasma = plasma;
-            invSuperMissiles = superMissiles;
-            invBombs = bombs;
+            inv.missiles = invOnFreeze.missiles;
+            inv.powerBombs = invOnFreeze.powerBombs;
+            inv.beams = invOnFreeze.beams;
+            inv.charge = invOnFreeze.charge;
+            inv.plasma = invOnFreeze.plasma;
+            inv.supers = invOnFreeze.supers;
+            inv.bombs = invOnFreeze.bombs;
         }
         private void SetDefaultInvulnerabilities()
         {
-            invMissiles = defaultInv[nameof(invMissiles)];
-            invSuperBombs = defaultInv[nameof(invSuperBombs)];
-            invBeams = defaultInv[nameof(invBeams)];
-            invCharged = defaultInv[nameof(invCharged)];
-            invPlasma = defaultInv[nameof(invPlasma)];
-            invSuperMissiles = defaultInv[nameof(invSuperMissiles)];
-            invBombs = defaultInv[nameof(invBombs)];
+            inv.missiles = defaultInv[nameof(inv.missiles)];
+            inv.powerBombs = defaultInv[nameof(inv.powerBombs)];
+            inv.beams = defaultInv[nameof(inv.beams)];
+            inv.charge = defaultInv[nameof(inv.charge)];
+            inv.plasma = defaultInv[nameof(inv.plasma)];
+            inv.supers = defaultInv[nameof(inv.supers)];
+            inv.bombs = defaultInv[nameof(inv.bombs)];
         }
         public void FreezeMe()
         {
@@ -164,7 +159,7 @@ namespace MetroidDX.Enemy
             hurtbox.enabled = true;
             SetDefaultInvulnerabilities();
         }
-        public void Take(float amount)
+        public override void Take(float amount)
         {
             health -= amount;
             OnDamage?.Invoke();
@@ -187,7 +182,8 @@ namespace MetroidDX.Enemy
         {
             float fade = 1;
             _renderer.material = dissolve;
-            DropManager.instance.TryToDrop(transform.position);
+            if (dropeable)
+                DropManager.instance.TryToDrop(transform.position, dropProbs);
             foreach (var item in componentsToDisable)
             {
                 item.enabled = false;
@@ -235,7 +231,7 @@ namespace MetroidDX.Enemy
             Unfreeze();
         }
 
-        public void SetDide(float side)
+        public override void SetDide(float side)
         {
             if (!freezed)
             {
@@ -245,15 +241,4 @@ namespace MetroidDX.Enemy
         }
         #endregion
     }
-}
-public interface IInvulnerable
-{
-    bool InvMissiles { get; }
-    bool InvSuperMissiles { get; }
-    bool InvBeams { get; }
-    bool InvBombs { get; }
-    bool InvSuperBombs { get; }
-    bool InvFreeze { get; }
-    bool InvPlasma { get; }
-    bool InvSpazer { get; }
 }

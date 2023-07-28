@@ -1,26 +1,25 @@
 using System.Collections;
 using System.Collections.Generic;
-using MetroidDX.Game.Enemy.Utils;
+using MetroidDX.Game;
 using MetroidDX.Game.Weapon;
 using MetroidDX.Player;
 using UnityEngine;
-namespace MetroidDX.Enemy
+namespace MetroidDX.Enemies
 {
     public class Weapon : WeaponBase<int>, IPooleable
     {
         [SerializeField] protected float speed;
         [SerializeField] bool pooleable;
-        [SerializeField] GameObject collisionParticles;
         [SerializeField] bool canDestroyBeams;
+        [SerializeField] GameObject collisionParticles;
+        [Header("Drop settings")]
+        [SerializeField] bool dropeable;
+        [SerializeField] DropProbs dropProbs;
         public Transform parent { get; set; }
         protected new void OnEnable()
         {
             base.OnEnable();
-            Invoke("BackToShootPoint", livingTime);
-        }
-        protected void Start()
-        {
-            rigid = GetComponent<Rigidbody2D>();
+            Invoke("BackToShootPoint", lifeTime);
         }
         protected void OnBecameInvisible()
         {
@@ -28,7 +27,7 @@ namespace MetroidDX.Enemy
         }
         protected void BackToShootPoint()
         {
-            CancelInvoke(nameof(BackToShootPoint));
+            // CancelInvoke(nameof(BackToShootPoint));
             if (!pooleable)
             {
                 Destroy(gameObject);
@@ -43,24 +42,41 @@ namespace MetroidDX.Enemy
 
         protected void OnTriggerEnter2D(Collider2D collision)
         {
-            Player.Weapon.Projectil p = collision.GetComponent<Player.Weapon.Projectil>();
-            Vector2 impactPoint = Vector2.zero;
-            if (canDestroyBeams && p != null)
+            Player.Weapon.Projectil weapon;
+            bool isPlayerWeapon = collision.TryGetComponent<Player.Weapon.Projectil>(out weapon);
+            Vector2 impactPoint = collision.ClosestPoint(transform.position);
+            if (canDestroyBeams && isPlayerWeapon)
             {
-                impactPoint = collision.ClosestPoint(transform.position);
-                p.FloorCollision(impactPoint);
+                InstantiateParticles();
+                weapon.FloorCollision(impactPoint);
+                BackToShootPoint();
+                return;
+            }
+
+            if (isPlayerWeapon && dropeable)
+            {
+                DropManager.instance.TryToDrop(transform.position, dropProbs);
+                InstantiateParticles();
+                weapon.FloorCollision(impactPoint);
+                BackToShootPoint();
                 return;
             }
             switch (collision.tag)
             {
                 case "Player":
-                    Instantiate(collisionParticles, impactPoint, Quaternion.identity);
+                    InstantiateParticles();
                     SetCollisionDamage(collision);
                     break;
                 case "Suelo":
-                    Instantiate(collisionParticles, impactPoint, Quaternion.identity);
+                    InstantiateParticles();
                     BackToShootPoint();
                     break;
+
+            }
+            void InstantiateParticles()
+            {
+                if (collisionParticles)
+                    Instantiate(collisionParticles, impactPoint, Quaternion.identity);
 
             }
         }
@@ -68,17 +84,13 @@ namespace MetroidDX.Enemy
         {
             PlayerKnockBack playerKnockBack = collision.GetComponent<PlayerKnockBack>();
             playerKnockBack.HitPlayer(damage, transform.position.x);
-            Instantiate(collisionParticles, collision.ClosestPoint(transform.position), Quaternion.identity);
+            if (collisionParticles)
+                Instantiate(collisionParticles, collision.ClosestPoint(transform.position), Quaternion.identity);
             BackToShootPoint();
         }
-        protected void FixedUpdate()
+        protected virtual void FixedUpdate()
         {
             rigid.MovePosition(transform.position + direction * Time.deltaTime * speed);
-        }
-        protected void DoDrop()
-        {
-            DropManager.instance.TryToDrop(transform.position);
-            BackToShootPoint();
         }
     }
 }

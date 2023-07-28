@@ -10,6 +10,7 @@ namespace MetroidDX.Game.UI
         [SerializeField] Button gamepadBinding, keyboardBinding;
         [SerializeField] GameObject gamepadBindingPanel, keyboardBindingPanel;
         [SerializeField] GameObject options;
+        [SerializeField] RebindKey[] keyboardRebinds, gamepadRebinds;
         private void OnEnable()
         {
             StartCoroutine("CheckForConnectedInputs");
@@ -17,6 +18,16 @@ namespace MetroidDX.Game.UI
         private void OnDisable()
         {
             StopAllCoroutines();
+        }
+        public void ResetKeyboardBindings()
+        {
+            foreach (RebindKey item in keyboardRebinds)
+                item.RemoveRebindsAndUpdateDisplay();
+        }
+        public void ResetGamepadBindings()
+        {
+            foreach (RebindKey item in gamepadRebinds)
+                item.RemoveRebindsAndUpdateDisplay();
         }
         IEnumerator CheckForConnectedInputs()
         {

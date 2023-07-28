@@ -2,14 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Events;
 using UnityEngine;
-namespace MetroidDX.Enemy.IA
+namespace MetroidDX.Enemies.IA
 {
     public class WallWalking : EnemyBase
     {
         #region Properties
         [SerializeField] int direction;
-        [SerializeField] float floorAware, wallAware, fallAware;
-        [SerializeField] LayerMask groundLayer;
+        [SerializeField] protected float floorAware, wallAware, fallAware;
+        [SerializeField] protected LayerMask groundLayer;
         private Transform floorCorner, groundUnder, fallCheck;
         private Vector2 slopePerp, movementDir;
         private WalkBehaviour walkBehaviour = WalkBehaviour.OnWalk;
@@ -18,24 +18,24 @@ namespace MetroidDX.Enemy.IA
         private bool isWalking => walkBehaviour == WalkBehaviour.OnWalk;
         #endregion
         #region Unity Methods
-        private new void OnEnable()
+        protected new void OnEnable()
         {
             base.OnEnable();
             GameEvents.instance.OnMissileImpact += ReactToMissileImpact;
             GameEvents.instance.OnCrumble += ReactToCrumbleBlock;
         }
-        private void OnDisable()
+        protected void OnDisable()
         {
             GameEvents.instance.OnMissileImpact -= ReactToMissileImpact;
             GameEvents.instance.OnCrumble -= ReactToCrumbleBlock;
         }
-        private new void OnDestroy()
+        protected new void OnDestroy()
         {
             base.OnDestroy();
             GameEvents.instance.OnMissileImpact -= ReactToMissileImpact;
             GameEvents.instance.OnCrumble -= ReactToCrumbleBlock;
         }
-        new void Awake()
+        protected new void Awake()
         {
             base.Awake();
             movementDir = transform.right;
@@ -44,7 +44,7 @@ namespace MetroidDX.Enemy.IA
             groundUnder = transform.GetChild(transform.childCount - 2);
             fallCheck = transform.GetChild(transform.childCount - 1);
         }
-        void Update()
+        protected void Update()
         {
             if (!fall)
             {
@@ -82,7 +82,7 @@ namespace MetroidDX.Enemy.IA
                 }
             }
         }
-        private void FixedUpdate()
+        protected void FixedUpdate()
         {
             rigid.velocity = curSpeed * Time.deltaTime * movementDir;
         }

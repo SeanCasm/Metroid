@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
-namespace MetroidDX.Enemy
+namespace MetroidDX.Enemies
 {
     public class Pool : MonoBehaviour
     {
@@ -23,13 +23,15 @@ namespace MetroidDX.Enemy
             if (shootPoint.Length == 0) { shootPoint = new Transform[1]; shootPoint[0] = transform; }
             bulletPrefab.LoadAssetAsync<GameObject>().Completed += OnLoadDone;
         }
-        public void ActiveNextPoolObject()
+        public bool anyBulletIntoPool => pool.Count > 0;
+        public GameObject ActiveNextPoolObject()
         {
-            if (actual == poolSize) actual = 0;
             OnShoot.Invoke();
             pool[actual].SetActive(true);
             pool[actual].transform.SetParent(null);
             actual++;
+            if (actual == poolSize) actual = 0;
+            return pool[actual];
         }
         //Solo para Kraid
         public void ActivePrevPoolObject()

@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-namespace MetroidDX.Enemy
+namespace MetroidDX.Enemies
 {
     public class Throw : Weapon
     {
@@ -16,7 +16,7 @@ namespace MetroidDX.Enemy
         }
         new void OnEnable()
         {
-            Invoke("BackToShootPoint", livingTime);
+            Invoke("BackToShootPoint", lifeTime);
         }
         new void OnBecameInvisible()
         {

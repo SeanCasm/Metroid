@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-namespace MetroidDX.Enemy
+namespace MetroidDX.Enemies
 {
     public class EnemyGrounded : EnemyBase
     {
@@ -19,6 +19,7 @@ namespace MetroidDX.Enemy
         private bool wallInFront, onSlope, positionFix;
         public bool facingRight { get; private set; }
         public bool isGrounded { get; private set; }
+        protected int upsideDown = 1;
         private float dir;
         protected Vector2 velocity { get; private set; }
         private Vector2 slopePerp;
@@ -31,13 +32,14 @@ namespace MetroidDX.Enemy
             hurtbox = transform.Find("HurtBox").GetComponent<Collider2D>();
             if (transform.eulerAngles.y == 0) { dir = 1; facingRight = true; }
             else { facingRight = false; dir = -1; }
+            upsideDown = (Vector2)transform.up == Vector2.up ? 1 : -1;
         }
         protected void UpdateCheck()
         {
             if (Time.timeScale == 0)
                 return;
             CheckGround();
-            CheckWall();
+            // CheckWall();
         }
         protected void CheckWall()
         {
@@ -88,8 +90,8 @@ namespace MetroidDX.Enemy
         }
         protected void CheckGround()
         {
-            Vector2 hurtboxMid = new Vector2(hurtbox.bounds.center.x, hurtbox.bounds.min.y + .08f);
-            Vector2 frontRay = new Vector2(hurtbox.bounds.center.x + hurtbox.bounds.extents.x * dir, hurtbox.bounds.min.y);
+            Vector2 hurtboxMid = new Vector2(hurtbox.bounds.center.x, hurtbox.bounds.min.y + .08f * upsideDown);
+            Vector2 frontRay = new Vector2(hurtbox.bounds.center.x + hurtbox.bounds.extents.x * dir, hurtbox.bounds.center.y + hurtbox.bounds.extents.y * upsideDown);
             RaycastHit2D frontHit = Physics2D.Raycast(frontRay, -transform.up, frontDownwardsCheck, groundLayer);
             RaycastHit2D middleHit = Physics2D.Raycast(hurtboxMid, -transform.up, checkDistance, groundLayer);
 

@@ -77,7 +77,7 @@ namespace MetroidDX.Player
                 RaycastHit2D midHit = Physics2D.Raycast(
                     transform.position
                     , -transform.up
-                    , checkDistance * 2
+                    , curGroundDis * 2
                     , groundLayer
                 );
                 if (midHit)
@@ -102,7 +102,7 @@ namespace MetroidDX.Player
             RaycastHit2D midHit = Physics2D.Raycast(
                     transform.position
                     , -transform.up
-                    , checkDistance
+                    , curGroundDis
                     , groundLayer
                 );
             if (midHit)
@@ -156,10 +156,10 @@ namespace MetroidDX.Player
             Vector2 hurtboxMid = new Vector2(centerX, minY);
             Vector2 frontRay = new Vector2(centerX + capsule.bounds.extents.x * dir, minY);
             RaycastHit2D frontHit = Physics2D.Raycast(frontRay, -transform.up, frontDownwardsCheck, groundLayer);
-            RaycastHit2D middleHit = Physics2D.Raycast(hurtboxMid, -transform.up, checkDistance, groundLayer);
+            RaycastHit2D middleHit = Physics2D.Raycast(hurtboxMid, -transform.up, curGroundDis, groundLayer);
 
             RaycastHit2D groundHit = Physics2D.BoxCast(hurtboxMid
-                , new Vector2(sideMargin * 2f, checkDistance)
+                , new Vector2(sideMargin * 2f, curGroundDis)
                 , 0f
                 , -transform.up
                 , 0
@@ -169,9 +169,9 @@ namespace MetroidDX.Player
 #if UNITY_EDITOR
 
             Debug.DrawRay(frontRay, -transform.up * frontDownwardsCheck, Color.red);
-            Debug.DrawRay(hurtboxMid, -transform.up * checkDistance, Color.blue);
+            Debug.DrawRay(hurtboxMid, -transform.up * curGroundDis, Color.blue);
 
-            Vector2 boxSize = new Vector2(capsule.bounds.size.x - sideMargin, checkDistance);
+            Vector2 boxSize = new Vector2(capsule.bounds.size.x - sideMargin, curGroundDis);
             Debug.DrawRay(hurtboxMid - boxSize / 2f, Vector2.right * boxSize.x, Color.green);
             Debug.DrawRay(hurtboxMid + boxSize / 2f, Vector2.left * boxSize.x, Color.green);
             Debug.DrawRay(hurtboxMid - boxSize / 2f, Vector2.up * boxSize.y, Color.green);
@@ -181,7 +181,8 @@ namespace MetroidDX.Player
             isGrounded = groundHit;
 
             edgeCollider.enabled = !frontHit && isGrounded;
-            CheckWallInFront();
+            if (isGrounded)
+                CheckWallInFront();
 
             if (middleHit)
             {

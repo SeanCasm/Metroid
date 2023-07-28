@@ -1,25 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-namespace MetroidDX.Enemy
+namespace MetroidDX.Enemies
 {
-    public class BodyShield : MonoBehaviour, IInvulnerable
+    public class BodyShield : MonoBehaviour
     {
-        [SerializeField]bool invMissile,invSuperMissile,invBomb,invSuperBomb,invFreeze,invBeam,invPlasma,invSpazer;
-        public bool InvMissiles => invMissile;
-
-        public bool InvSuperMissiles => invSuperMissile;
-        public bool InvPlasma=>invPlasma;
-
-        public bool InvBeams => invBeam;
-
-        public bool InvBombs => invBomb;
-
-        public bool InvSuperBombs => invSuperBomb;
-
-        public bool InvFreeze => invFreeze;
-
-        public bool InvSpazer => invSpazer;
+        public InvulnerableFields inv;
     }
 }
- 
+

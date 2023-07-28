@@ -5,7 +5,7 @@ using PathCreation.Examples;
 using MetroidDX.Game.Health;
 using MetroidDX.Player;
 
-namespace MetroidDX.Enemy.IA
+namespace MetroidDX.Enemies.IA
 {
     public class RidleyIA : Boss
     {

@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Events;
-using MetroidDX.Player.Gun;
 using UnityEngine;
 namespace MetroidDX.Player.Inventory
 {

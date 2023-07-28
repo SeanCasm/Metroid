@@ -1,8 +1,8 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
-using MetroidDX.Enemy;
+using MetroidDX.Enemies;
 using UnityEngine;
-namespace MetroidDX.Enemy
+namespace MetroidDX.Enemies
 {
     public class PlatMovement : EnemyBase
     {

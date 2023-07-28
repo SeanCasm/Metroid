@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using MetroidDX.Game.Weapon;
-using MetroidDX.Game.Health;
+using MetroidDX.Enemies;
 
 namespace MetroidDX.Player.Weapon
 {
@@ -17,65 +17,65 @@ namespace MetroidDX.Player.Weapon
 
         public int weaponTier => tier;
 
-        public void TryDoDamage(float damage, IDamageable<float> healthManager, WeaponType beamType, IInvulnerable iInvulnerable)
+        public void TryDoDamage(float damage, EnemyHealth health, WeaponType beamType)
         {
             switch (beamType)
             {
                 case WeaponType.Beam:
-                    if (!iInvulnerable.InvBeams) healthManager.Take(damage);
+                    if (!health.inv.beams) health.Take(damage);
                     else rejected = true;
                     break;
                 case WeaponType.Plasma:
-                    if (!iInvulnerable.InvPlasma) healthManager.Take(damage);
+                    if (!health.inv.plasma) health.Take(damage);
                     else rejected = true;
                     break;
                 case WeaponType.Missile:
-                    if (!iInvulnerable.InvMissiles) healthManager.Take(damage);
+                    if (!health.inv.missiles) health.Take(damage);
                     else rejected = true;
                     break;
                 case WeaponType.SuperMissile:
-                    if (!iInvulnerable.InvSuperMissiles) healthManager.Take(damage);
+                    if (!health.inv.supers) health.Take(damage);
                     else rejected = true;
                     break;
                 case WeaponType.Bomb:
-                    if (!iInvulnerable.InvBombs) healthManager.Take(damage);
+                    if (!health.inv.bombs) health.Take(damage);
                     break;
-                case WeaponType.SuperBomb:
-                    if (!iInvulnerable.InvSuperBombs) healthManager.Take(damage);
+                case WeaponType.PoweBomb:
+                    if (!health.inv.powerBombs) health.Take(damage);
                     break;
                 case WeaponType.Spazer:
-                    if (!iInvulnerable.InvSpazer) healthManager.Take(damage);
+                    if (!health.inv.spazer) health.Take(damage);
                     break;
             }
-            healthManager.SetDide(transform.position.x);
+            health.SetDide(transform.position.x);
         }
-        protected void TryAvoidBodyShield(WeaponType beamType, IInvulnerable iInvulnerable)
+        protected void TryAvoidBodyShield(WeaponType beamType, InvulnerableFields inv)
         {
             switch (beamType)
             {
                 case WeaponType.Beam:
-                    if (iInvulnerable.InvBeams) rejected = true;
+                    if (inv.beams) rejected = true;
                     break;
                 case WeaponType.Plasma:
-                    if (iInvulnerable.InvPlasma) rejected = true;
+                    if (inv.plasma) rejected = true;
                     break;
                 case WeaponType.Missile:
-                    if (iInvulnerable.InvMissiles) rejected = true;
+                    if (inv.missiles) rejected = true;
                     break;
                 case WeaponType.SuperMissile:
-                    if (iInvulnerable.InvSuperMissiles) rejected = true;
+                    if (inv.supers) rejected = true;
                     break;
                 case WeaponType.Bomb:
-                    if (iInvulnerable.InvBombs) rejected = true;
+                    if (inv.bombs) rejected = true;
                     break;
-                case WeaponType.SuperBomb:
-                    if (iInvulnerable.InvSuperBombs) rejected = true;
+                case WeaponType.PoweBomb:
+                    if (inv.powerBombs) rejected = true;
                     break;
                 case WeaponType.Spazer:
-                    if (iInvulnerable.InvSpazer) rejected = true;
+                    if (inv.spazer) rejected = true;
                     break;
             }
         }
     }
 }
-public enum WeaponType { Missile, SuperMissile, Beam, IceBeam, Plasma, Bomb, SuperBomb, Spazer, All }
+public enum WeaponType { Missile, SuperMissile, Beam, IceBeam, Plasma, Bomb, PoweBomb, Spazer, All }

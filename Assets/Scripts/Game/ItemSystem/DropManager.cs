@@ -1,23 +1,67 @@
-﻿using System;
-using System.Collections;
+﻿using System.Collections;
+using System.Linq;
 using System.Collections.Generic;
+using MetroidDX.Enemies;
 using MetroidDX.Player.Gun;
 using MetroidDX.Player.Health;
 using MetroidDX.Player.Inventory;
 using UnityEngine;
-using System.Linq;
-namespace MetroidDX.Game.Enemy.Utils
+namespace MetroidDX.Game
 {
     public class DropManager : MonoBehaviour
     {
         public static DropManager instance;
-        public GameObject[] ammoDrops, healthDrops;
+        [SerializeField] List<Drop> drops;
         public GameObject reloadAll;
+        private Dictionary<string, GameObject> dropsMap = new Dictionary<string, GameObject>();
         private void Awake()
         {
             instance = this;
+            dropsMap = drops.ToDictionary(key => key.itemName.ToLower(), val => val.item);
         }
-        private List<LimitedAmmo> CheckForDrop(HandCannon playerI)
+        public void TryToDrop(Vector2 position, DropProbs dropProbs)
+        {
+
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            PlayerHealth health = player.GetComponentInParent<PlayerHealth>();
+            HandCannon inventory = player.GetComponentInParent<HandCannon>();
+            List<KeyValuePair<string, float>> probs = CreateProbs(dropProbs, inventory, health);
+            List<LimitedAmmo> ammo = GetNotFulledAmmo(inventory);
+
+
+            float randomValue = Random.Range(0f, 1f);
+
+
+            ///TODO: exclude not adquired ammo
+            if (randomValue <= probs[0].Value)
+                Instantiate(dropsMap[probs[0].Key], position, Quaternion.identity, null);
+
+        }
+        private List<KeyValuePair<string, float>> CreateProbs(DropProbs dropProbs, HandCannon handCannon, PlayerHealth health)
+        {
+            List<KeyValuePair<string, float>> probs = new List<KeyValuePair<string, float>>();
+
+            if (handCannon.limitedAmmo.ContainsKey(0) && handCannon.limitedAmmo[0].hasAmmo)
+                probs.Add(new KeyValuePair<string, float>("missile", dropProbs.missilePrb));
+            if (handCannon.limitedAmmo.ContainsKey(1) && handCannon.limitedAmmo[1].hasAmmo)
+                probs.Add(new KeyValuePair<string, float>("super", dropProbs.superPrb));
+            if (handCannon.limitedAmmo.ContainsKey(2) && handCannon.limitedAmmo[2].hasAmmo)
+                probs.Add(new KeyValuePair<string, float>("bomb", dropProbs.bombPrb));
+            if (handCannon.limitedAmmo.ContainsKey(3) && handCannon.limitedAmmo[3].hasAmmo)
+                probs.Add(new KeyValuePair<string, float>("sticky", dropProbs.stickyPrb));
+
+
+            if (!health.isFullHealth)
+                probs.Add(new KeyValuePair<string, float>("health", dropProbs.healthPrb));
+            if (!health.isFullHealth)
+                probs.Add(new KeyValuePair<string, float>("bigHealth", dropProbs.bigHealthPrb));
+
+
+            probs = probs.OrderBy(x => x.Value).ToList();
+
+            return probs;
+        }
+        private List<LimitedAmmo> GetNotFulledAmmo(HandCannon playerI)
         {
             List<LimitedAmmo> ammoDrop = new List<LimitedAmmo>();
             foreach (var item in playerI.limitedAmmo)
@@ -26,32 +70,6 @@ namespace MetroidDX.Game.Enemy.Utils
                     ammoDrop.Add(item.Value);
             }
             return ammoDrop;
-        }
-        private bool CheckForDrop(PlayerHealth playerH)
-        {
-            if (playerH.CheckCurrentHealth()) return true;
-            return false;
-        }
-        public void TryToDrop(Vector2 position)
-        {
-            GameObject player = GameObject.FindGameObjectWithTag("Player");
-            PlayerHealth playerHealth = player.GetComponentInParent<PlayerHealth>();
-            HandCannon playerInventory = player.GetComponentInParent<HandCannon>();
-            bool health = CheckForDrop(playerHealth);
-            int i = UnityEngine.Random.Range(1, 21);
-            List<LimitedAmmo> ammo = CheckForDrop(playerInventory);
-            int k = -1;
-            if (health && ammo.Count > 0) k = UnityEngine.Random.Range(0, 2);
-            if ((ammo.Count > 0 && !health) || k == 1)
-            {
-                int a = UnityEngine.Random.Range(0, ammo.Count);
-                Instantiate(ammoDrops[ammo[a].iD], position, Quaternion.identity);
-
-            }
-            else if ((health && ammo.Count == 0) || k == 0)
-            {
-                Instantiate(healthDrops[UnityEngine.Random.Range(0, healthDrops.Length)], position, Quaternion.identity);
-            }
         }
     }
 }

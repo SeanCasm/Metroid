@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Player.Health;
 using UnityEngine;
-namespace MetroidDX.Enemy.IA
+namespace MetroidDX.Enemies.IA
 {
     public class MetroidIA : EnemyBase
     {

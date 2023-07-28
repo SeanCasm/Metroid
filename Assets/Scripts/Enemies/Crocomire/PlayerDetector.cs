@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using MetroidDX.Player;
 using MetroidDX.Player.Health;
 using UnityEngine;
-namespace MetroidDX.Enemy
+namespace MetroidDX.Enemies
 {
     public class PlayerDetector : MonoBehaviour
     {
@@ -16,7 +16,7 @@ namespace MetroidDX.Enemy
         {
             return playerController.transformCenter;
         }
-        public System.Action OnDetection, OnOut;
+        public event System.Action OnDetection, OnOut;
         void OnTriggerEnter2D(Collider2D col)
         {
             if (col.CompareTag("Player"))

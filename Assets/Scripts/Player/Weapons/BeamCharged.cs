@@ -9,7 +9,7 @@ namespace MetroidDX.Player.Weapon
     {
         new void OnEnable()
         {
-            Invoke("BackToGun", livingTime);
+            Invoke("BackToGun", lifeTime);
             OverHeatBar.onFire.Invoke(hotPoints);
             direction = transform.parent.right;
             transform.eulerAngles = transform.parent.eulerAngles;

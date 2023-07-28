@@ -1,9 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
-using MetroidDX.Game.Enemy.Utils;
+using MetroidDX.Game;
 using PathCreation.Examples;
 using UnityEngine;
-namespace MetroidDX.Enemy.IA
+namespace MetroidDX.Enemies.IA
 {
     public class SerrisIA : Boss
     {

@@ -1,6 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-namespace MetroidDX.Enemy
+namespace MetroidDX.Enemies
 {
     public class Ray : AimToPlayer, IPooleable
     {

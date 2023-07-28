@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Enemies;
 using MetroidDX.Game.Health;
 using UnityEngine;
 namespace MetroidDX.Player.Weapon
@@ -11,7 +12,8 @@ namespace MetroidDX.Player.Weapon
         {
             base.Awake();
         }
-        new void OnEnable() {
+        new void OnEnable()
+        {
             base.OnEnable();
         }
         new void FixedUpdate()
@@ -22,12 +24,11 @@ namespace MetroidDX.Player.Weapon
         {
             if (collision.CompareTag("Enemy"))
             {
-                health = collision.GetComponent<IDamageable<float>>();
-                iInvulnerable = collision.GetComponent<IInvulnerable>();
-                if (health == null && iInvulnerable != null) Reject();
-                if (health != null && iInvulnerable != null)
+                EnemyHealth health = collision.GetComponent<EnemyHealth>();
+                if (health == null) Reject();
+                if (health != null)
                 {
-                    TryDoDamage(damage, health, beamType, iInvulnerable);
+                    TryDoDamage(damage, health, beamType);
                     if (rejected) Reject();
                 }
             }

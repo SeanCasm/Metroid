@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Game.UI;
 using UnityEngine;
-namespace MetroidDX.Enemy
+namespace MetroidDX.Enemies
 {
     public class EnemyBase : MonoBehaviour
     {

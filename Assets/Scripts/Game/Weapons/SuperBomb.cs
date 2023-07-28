@@ -3,17 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using MetroidDX.Player.Weapon;
 using MetroidDX.Game.Health;
+using MetroidDX.Enemies;
 
 public class SuperBomb : Bomb
 {
     #region Unity methods
     private Collider2D coll2D;
-    public class EnemyQueue
-    {
-        public IDamageable<float> health;
-        public IInvulnerable iInv;
-    }
-    private Queue enemies = new Queue();
+    private Queue<EnemyHealth> enemies = new Queue<EnemyHealth>();
     new void Start()
     {
         base.Start();
@@ -28,18 +24,17 @@ public class SuperBomb : Bomb
     {
         if (col.CompareTag("Enemy"))
         {
-            health = col.GetComponent<IDamageable<float>>();
-            iInvulnerable = col.GetComponent<IInvulnerable>();
-            if (health != null && iInvulnerable != null)
-                enemies.Enqueue(new EnemyQueue { health = health, iInv = iInvulnerable });
+            EnemyHealth health = col.GetComponent<EnemyHealth>();
+            if (health != null)
+                enemies.Enqueue(health);
         }
     }
     private void OnTriggerExit2D(Collider2D col)
     {
         if (col.CompareTag("Enemy") && enemies.Count > 0)
         {
-            var enemy = enemies.Dequeue() as EnemyQueue;
-            TryDoDamage(damage, enemy.health, beamType, enemy.iInv);
+            var enemy = enemies.Dequeue();
+            TryDoDamage(damage, enemy, beamType);
         }
     }
     #endregion

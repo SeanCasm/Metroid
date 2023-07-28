@@ -1,14 +1,13 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-namespace MetroidDX.Enemy.IA
+namespace MetroidDX.Enemies.IA
 {
     public class CacatarIA : EnemyGrounded
     {
         [SerializeField] float cooldownTime = 2.5f;
         public GameObject bulletPrefab;
         private bool canAttack = true;
-        private int upsideDown = 1;
         private Transform shootPoint;
         private GameObject[] bulletArray = new GameObject[5];
         private Weapon[] bulletComponent = new Weapon[5];
@@ -16,7 +15,6 @@ namespace MetroidDX.Enemy.IA
         {
             base.Awake();
             shootPoint = transform.GetChild(transform.childCount - 1);
-            upsideDown = (Vector2)transform.up == Vector2.up ? 1 : -1;
         }
         private new void OnEnable()
         {

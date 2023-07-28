@@ -5,7 +5,7 @@ using MetroidDX.Data;
 using MetroidDX.Game.Interactable;
 using UnityEngine;
 
-namespace MetroidDX.Enemy
+namespace MetroidDX.Enemies
 {
     public class Boss : MonoBehaviour
     {

@@ -119,7 +119,7 @@ namespace MetroidDX.Player
         {
             anim.SetTrigger("WallJump");
             Invoke("StopWallJump", timeInWall);
-            rb.velocity = new Vector2(rb.velocity.x, 0);
+            rb.velocity = rb.velocity / 2;
             onAirShoot = false;
             JumpState();
         }

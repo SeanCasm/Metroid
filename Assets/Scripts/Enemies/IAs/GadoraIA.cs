@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Data;
 using UnityEngine;
-namespace MetroidDX.Enemy.IA
+namespace MetroidDX.Enemies.IA
 {
     public class GadoraIA : EnemyBase
     {

@@ -4,7 +4,7 @@ using UnityEngine;
 using MetroidDX.Events;
 namespace MetroidDX.Game.Scenario.Items
 {
-    public class ItemAcquired : MonoBehaviour, ICollecteable
+    public class ItemAcquired : MonoBehaviour, ICollectable
     {
         #region Properties
         public ItemInfo itemInfo;

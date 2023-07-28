@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using MetroidDX.Game.Health;
 using MetroidDX.Game.UI;
+using MetroidDX.Enemies;
 
 namespace MetroidDX.Player.Weapon
 {
@@ -12,8 +13,6 @@ namespace MetroidDX.Player.Weapon
         [SerializeField] protected float timeToExplode;
         protected Animator animator;
         protected AudioSource audioPlayer;
-        protected IDamageable<float> health;
-        protected IInvulnerable iInvulnerable;
         protected System.Action OnExplosion;
         public Transform parent { get; set; }
         #region Unity methods
@@ -24,7 +23,7 @@ namespace MetroidDX.Player.Weapon
             Invoke("Explode", timeToExplode);
             transform.SetParent(null);
         }
-        protected void Start()
+        protected new void Start()
         {
             audioPlayer = GetComponent<AudioSource>();
             animator = GetComponent<Animator>();
@@ -33,12 +32,9 @@ namespace MetroidDX.Player.Weapon
         {
             if (col.CompareTag("Enemy"))
             {
-                health = col.GetComponent<IDamageable<float>>();
-                iInvulnerable = col.GetComponent<IInvulnerable>();
-                if (health != null && iInvulnerable != null)
-                {
-                    TryDoDamage(damage, health, beamType, iInvulnerable);
-                }
+                EnemyHealth health = col.GetComponent<EnemyHealth>();
+                if (health != null && health != null)
+                    TryDoDamage(damage, health, beamType);
             }
         }
         #endregion

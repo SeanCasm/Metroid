@@ -1,16 +1,16 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using MetroidDX.Game.Enemy.Utils;
+using MetroidDX.Enemies;
 using UnityEngine;
 namespace MetroidDX.Game.Health
 {
-    public class BossHealth : Health<float>, IDamageable<float>, IInvulnerable
+    public class BossHealth : Health<float>
     {
-        [SerializeField] bool invMissiles, invSuperMissiles, invBeams, invBombs, invSuperBombs, invFreeze, invPlasma, invSpazer;
+        public InvulnerableFields inv;
         [SerializeField] SpriteRenderer[] sprites;
         [SerializeField] HealthConfig healthConfig;
-        [SerializeField] MetroidDX.Enemy.Boss boss;
+        [SerializeField] MetroidDX.Enemies.Boss boss;
 
         [System.Serializable]
         public struct HealthConfig
@@ -24,13 +24,6 @@ namespace MetroidDX.Game.Health
         public Action OnDamage;
         public bool Damaged { get; set; }
         public bool onInvulnerable { get; set; }
-        public bool InvPlasma => invPlasma;
-        public bool InvMissiles => invMissiles; public bool InvSuperMissiles => invSuperMissiles;
-
-        public bool InvBeams => invBeams; public bool InvBombs => invBombs;
-
-        public bool InvSuperBombs => invSuperBombs; public bool InvFreeze => invFreeze;
-        public bool InvSpazer => invSpazer;
 
         private void Awake()
         {
@@ -38,7 +31,7 @@ namespace MetroidDX.Game.Health
             maxHealth = health;
             currentHealthColor = Color.white;
         }
-        public void Take(float damage)
+        public override void Take(float damage)
         {
             if (!onInvulnerable)
             {
@@ -113,10 +106,12 @@ namespace MetroidDX.Game.Health
             }
             OnDeath();
         }
-        public void SetDide(float side)
-        {
-        }
 
+
+        public override void SetDide(float side)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
 public enum HealthTier

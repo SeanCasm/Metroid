@@ -1,7 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-namespace MetroidDX.Enemy{
+namespace MetroidDX.Enemies
+{
     public class ShooterLook : Weapon
     {
         new void Start()
@@ -11,15 +12,16 @@ namespace MetroidDX.Enemy{
         new void OnEnable()
         {
             base.OnEnable();
-            direction=transform.right;
+            direction = transform.right;
         }
-        new void FixedUpdate() {
+        new void FixedUpdate()
+        {
             base.FixedUpdate();
         }
-        new void OnTriggerEnter2D(Collider2D other) {
+        new void OnTriggerEnter2D(Collider2D other)
+        {
             base.OnTriggerEnter2D(other);
         }
     }
 
 }
- 
