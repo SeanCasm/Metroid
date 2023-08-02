@@ -1,6 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using MetroidDX.Player.Gun;
+using MetroidDX.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
 

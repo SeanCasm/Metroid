@@ -31,7 +31,7 @@ namespace MetroidDX.Player
         [SerializeField] PlayerController playerController;
         [SerializeField] Shinespark shineSpark;
         [SerializeField] ControllerAudio controllerAudio;
-        private float jumpTimeCounter, fluidSlow = 1;
+        private float jumpTimeCounter;
         private Rigidbody2D rb;
         private Animator anim;
         public float xInput { get; set; }
@@ -107,13 +107,11 @@ namespace MetroidDX.Player
         {
             PlayerEvents.current.onDashCompleteLoad += LoadDash;
             PlayerEvents.current.onResetController += ResetState;
-            PlayerEvents.current.onSlow += ApplySlow;
         }
         private void OnDisable()
         {
             PlayerEvents.current.onDashCompleteLoad -= LoadDash;
             PlayerEvents.current.onResetController -= ResetState;
-            PlayerEvents.current.onSlow -= ApplySlow;
         }
         private void OnWallJump()
         {
@@ -185,7 +183,6 @@ namespace MetroidDX.Player
             anim.SetBool("Screw", screwAttack);/*screw attack*/
             anim.SetBool("Fall", isFalling);
         }
-        public void ApplySlow(bool applySlow) => fluidSlow = applySlow ? .90f : 1;
         public void FirstOnGround()
         {
             firstSpaceJump = onAirShoot = isFalling = isJumping = firstAir = false;
@@ -218,12 +215,12 @@ namespace MetroidDX.Player
             if (context.canceled && playerController.groundState != GroundState.Crouched)
                 StartCoroutine(nameof(CancelJumpDelay));
         }
-        public Vector2 AirMovement(float xVelocity, float slow)
+        public Vector2 AirMovement(float xVelocity)
         {
             if (isJumping)
-                rb.AddForce(Vector2.up * currentJumpForce * (slow + .2f) * Time.deltaTime, ForceMode2D.Force);
+                rb.AddForce(Vector2.up * currentJumpForce * Time.deltaTime, ForceMode2D.Force);
 
-            return new Vector2(xVelocity * dashFactor, rb.velocity.y * fluidSlow);
+            return new Vector2(xVelocity * dashFactor, rb.velocity.y);
         }
         private IEnumerator CancelJumpDelay()
         {

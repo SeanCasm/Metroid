@@ -34,7 +34,7 @@ namespace MetroidDX.Game.Interactable
                 playerController = other.GetComponentInParent<PlayerController>();
                 playerController.enabled = false;
                 playerController.rb.velocity = Vector2.zero;
-                playerController.ApplySlow(false);
+                playerController.RevokeSlow();
                 Pause.current.Disable();
                 Time.timeScale = 0;
                 FadeAnimationWorld.instance.StartFadeIn(

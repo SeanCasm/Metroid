@@ -8,7 +8,7 @@ namespace MetroidDX.GameInput
     public class BaseGameInput : MonoBehaviour
     {
         public static BaseGameInput current;
-        [SerializeField] PlayerInput playerInput;
+        private PlayerInput currentRef;
         private void Awake()
         {
             if (current == null)
@@ -17,19 +17,34 @@ namespace MetroidDX.GameInput
                 DontDestroyOnLoad(this);
                 string rebinds = PlayerPrefs.GetString("rebinds", string.Empty);
                 if (string.IsNullOrEmpty(rebinds)) return;
-
-                playerInput.actions.LoadBindingOverridesFromJson(rebinds);
+                currentRef = GameObject.FindObjectOfType<PlayerInput>();
+                currentRef.actions.LoadBindingOverridesFromJson(rebinds);
             }
             else
             {
                 Destroy(this);
             }
         }
-        public InputActionMap GetActionMap(string actionMapName) => playerInput.actions.FindActionMap(actionMapName);
-        public InputAction GetAction(string actionMapName) => playerInput.actions.FindAction(actionMapName);
+        private void FindPlayerInput()
+        {
+            if (!currentRef)
+                currentRef = GameObject.FindObjectOfType<PlayerInput>();
+        }
+        public InputActionMap GetActionMap(string actionMapName)
+        {
+            FindPlayerInput();
+            return currentRef.actions.FindActionMap(actionMapName);
+        }
+        public InputAction GetAction(string actionMapName)
+        {
+
+            FindPlayerInput();
+            return currentRef.actions.FindAction(actionMapName);
+        }
         public void SaveBindings()
         {
-            string rebinds = playerInput.actions.SaveBindingOverridesAsJson();
+            FindPlayerInput();
+            string rebinds = currentRef.actions.SaveBindingOverridesAsJson();
             rebinds = rebinds.Replace("interactions", "");
             PlayerPrefs.SetString("rebinds", rebinds);
         }

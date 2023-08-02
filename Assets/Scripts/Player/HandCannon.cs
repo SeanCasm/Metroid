@@ -6,12 +6,11 @@ using System;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Interactions;
 using MetroidDX.Data;
-using MetroidDX.Player.Inventory;
 using MetroidDX.GameInput;
 using MetroidDX.Events;
 using MetroidDX.Game.UI;
 
-namespace MetroidDX.Player.Gun
+namespace MetroidDX.Player
 {
 
     public class HandCannon : MonoBehaviour, IFullable, IDataLoader

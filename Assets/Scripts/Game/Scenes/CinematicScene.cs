@@ -3,14 +3,23 @@ using System.Collections.Generic;
 using MetroidDX.Data;
 using MetroidDX.Game.UI.Animations;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 namespace MetroidDX.Game.Scenes
 {
-    public class ShipScene : SceneHandler
+    public class CinematicScene : SceneHandler
     {
+        [SerializeField] PlayerInput playerInput;
+        [SerializeField] GameObject eventSystem;
         public void LoadGameScene()
         {
+            if (!playerInput.enabled)
+                return;
+
+            playerInput.enabled = false;
+            Destroy(playerInput);
+            Destroy(eventSystem);
             FadeAnimationCanvas.instance.StartFadeIn(() =>
             {
                 RuntimeData.newGame = true;
@@ -18,6 +27,6 @@ namespace MetroidDX.Game.Scenes
                 operation.completed += OnComplete;
             });
         }
-        private new void OnComplete(AsyncOperation asyncOperation) => SceneManager.UnloadSceneAsync(3);
+        private void OnComplete(AsyncOperation asyncOperation) => SceneManager.UnloadSceneAsync(3);
     }
 }

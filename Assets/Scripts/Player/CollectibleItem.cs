@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
-using MetroidDX.Player.Gun;
 using MetroidDX.Player.Health;
+using MetroidDX.Player;
 using UnityEngine;
 public class CollectibleItem : MonoBehaviour
 {

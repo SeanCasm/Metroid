@@ -1,5 +1,63 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &552212822
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 552212823}
+  - component: {fileID: 552212824}
+  m_Layer: 9
+  m_Name: coll
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &552212823
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 552212822}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.024, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4329372747705198139}
+  m_RootOrder: -1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &552212824
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 552212822}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 0.36, y: 0.32}
+  m_EdgeRadius: 0
 --- !u!1 &569902380140686975
 GameObject:
   m_ObjectHideFlags: 0
@@ -10,6 +68,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3314964894004218276}
   - component: {fileID: 3796637215915462929}
+  - component: {fileID: 5735700830014411653}
   m_Layer: 6
   m_Name: PlayerDetector
   m_TagString: Untagged
@@ -58,6 +117,19 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 2.6, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &5735700830014411653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 569902380140686975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dad78ba38f70fa45a8110efd4e7c79b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  detector: {fileID: 3796637215915462929}
 --- !u!1 &2169832457242915781
 GameObject:
   m_ObjectHideFlags: 0
@@ -71,7 +143,7 @@ GameObject:
   - component: {fileID: 2083436758084069804}
   - component: {fileID: 141688594077587896}
   m_Layer: 7
-  m_Name: Hurtbox
+  m_Name: HurtBox
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -85,7 +157,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2169832457242915781}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.024, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -105,7 +177,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.0033755302, y: -0.022558898}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -116,7 +188,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.4864033, y: 0.31679982}
+  m_Size: {x: 0.36, y: 0.32}
   m_EdgeRadius: 0
 --- !u!114 &2083436758084069804
 MonoBehaviour:
@@ -131,21 +203,35 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   health: 20
-  invMissiles: 0
-  invSuperMissiles: 0
-  invBeams: 0
-  invBombs: 0
-  invSuperBombs: 0
-  invFreeze: 0
-  invPlasma: 0
-  invCharged: 0
-  missiles: 0
-  superMissiles: 0
-  beams: 0
-  bombs: 0
-  superBombs: 0
-  plasma: 0
-  charged: 0
+  inv:
+    missiles: 0
+    supers: 0
+    beams: 0
+    bombs: 0
+    powerBombs: 0
+    freeze: 0
+    plasma: 0
+    charge: 0
+    spazer: 0
+  invOnFreeze:
+    missiles: 0
+    supers: 0
+    beams: 0
+    bombs: 0
+    powerBombs: 0
+    freeze: 0
+    plasma: 0
+    charge: 0
+    spazer: 0
+  dropeable: 1
+  dropProbs:
+    missilePrb: 0
+    superPrb: 0
+    bombPrb: 0
+    stickyPrb: 0
+    healthPrb: 0
+    bigHealthPrb: 0
+    refull: 0
   onFreeze:
     m_PersistentCalls:
       m_Calls:
@@ -162,8 +248,8 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   freeze: {fileID: 2100000, guid: 273f9c36d37770e4a8ef653f1436c123, type: 2}
-  rigidCol: {fileID: 2892707146637418247}
-  collideDamage: 35
+  rigidCol: {fileID: 552212824}
+  collideDamage: 30
 --- !u!114 &141688594077587896
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -176,8 +262,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64423e8cb5d3dbd4ab26e5bde3f71fbe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ammoDrops: []
-  healthDrops: []
+  drops: []
   reloadAll: {fileID: 0}
 --- !u!1 &4843773477548578959
 GameObject:
@@ -249,11 +334,9 @@ GameObject:
   - component: {fileID: 8292315779795244965}
   - component: {fileID: 1585276115395382574}
   - component: {fileID: 1262088404939045264}
-  - component: {fileID: 2892707146637418247}
   - component: {fileID: 4326981635054705709}
-  - component: {fileID: 3076081180176146606}
   m_Layer: 9
-  m_Name: Big jumper
+  m_Name: Dessgeega
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -271,11 +354,12 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5738060648533516135}
   - {fileID: 3314964894004218276}
+  - {fileID: 5738060648533516135}
   - {fileID: 3978432584334691023}
+  - {fileID: 552212823}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8292315779795244965
 SpriteRenderer:
@@ -359,42 +443,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 7308278558578410751}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1aa986219da439f47975e4135374ca86, type: 3}
+  m_Script: {fileID: 11500000, guid: 6824a15aa18d6784c908ca4e777e3978, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 44
+  speed: 62
   detectPlayer: 1
-  stopAll: 1
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
-  jumpForce: 44
---- !u!61 &2892707146637418247
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7308278558578410751}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0.0013734102, y: -0.03845583}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.54, y: 0.38}
-    newSize: {x: 0.54, y: 0.38}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.4293542, y: 0.29518944}
-  m_EdgeRadius: 0
+  wallDistance: 0.08
+  groundDistance: 0.04
+  wallEdgeOffset: 0.02
+  jumpForce: 52
+  idleAfterJump: 3
+  facingRight: 1
 --- !u!95 &4326981635054705709
 Animator:
   serializedVersion: 4
@@ -415,15 +477,3 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!114 &3076081180176146606
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7308278558578410751}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b813cade6cf801148bac04ee0cc25a66, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

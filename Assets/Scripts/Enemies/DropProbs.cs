@@ -7,6 +7,6 @@ namespace MetroidDX.Enemies
     public struct DropProbs
     {
         [SerializeField, Range(0, 1)]
-        public float missilePrb, superPrb, bombPrb, stickyPrb, healthPrb, bigHealthPrb;
+        public float missilePrb, superPrb, bombPrb, stickyPrb, healthPrb, bigHealthPrb, refull;
     }
 }

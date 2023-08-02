@@ -34,9 +34,7 @@ namespace MetroidDX.Enemies.IA
                 {
                     transform.localScale = new Vector3(1f, 1f);
                 }
-                currentSpeed = 0;
             }
-            else currentSpeed = speed;
             if (Physics2D.Raycast(transform.position, Vector2.up * dir, groundAware, layerMask))
             {
                 dir *= -1;
@@ -50,7 +48,6 @@ namespace MetroidDX.Enemies.IA
         private void OnPlayerExit()
         {
             anim.SetBool("Attack", false);
-            currentSpeed = speed;
         }
         public void Shoot()
         {

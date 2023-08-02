@@ -2,9 +2,8 @@
 using System.Linq;
 using System.Collections.Generic;
 using MetroidDX.Enemies;
-using MetroidDX.Player.Gun;
 using MetroidDX.Player.Health;
-using MetroidDX.Player.Inventory;
+using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Game
 {
@@ -30,11 +29,9 @@ namespace MetroidDX.Game
 
 
             float randomValue = Random.Range(0f, 1f);
-
-
             ///TODO: exclude not adquired ammo
             if (randomValue <= probs[0].Value)
-                Instantiate(dropsMap[probs[0].Key], position, Quaternion.identity, null);
+                Instantiate(dropsMap[probs[0].Key], position, Quaternion.identity);
 
         }
         private List<KeyValuePair<string, float>> CreateProbs(DropProbs dropProbs, HandCannon handCannon, PlayerHealth health)
@@ -55,6 +52,8 @@ namespace MetroidDX.Game
                 probs.Add(new KeyValuePair<string, float>("health", dropProbs.healthPrb));
             if (!health.isFullHealth)
                 probs.Add(new KeyValuePair<string, float>("bigHealth", dropProbs.bigHealthPrb));
+            if (!health.isFullHealth)
+                probs.Add(new KeyValuePair<string, float>("bigHealth", dropProbs.refull));
 
 
             probs = probs.OrderBy(x => x.Value).ToList();

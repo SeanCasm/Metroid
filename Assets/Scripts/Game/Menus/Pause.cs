@@ -26,7 +26,6 @@ namespace MetroidDX.Game.UI
         [SerializeField] MetroidDX.Game.Scenes.GameScene gameScene;
         public CurrentMenu currentMenu { get; set; } = CurrentMenu.None;
         public PauseType pauseType { get; set; } = PauseType.None;
-        public static System.Action<bool> onGamePause;
         InputActionMap pauseActions;
         #endregion
         #region Unity Methods

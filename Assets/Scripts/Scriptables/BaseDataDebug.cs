@@ -1,8 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using MetroidDX.Player.Gun;
-using MetroidDX.Player.Inventory;
+using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Data
 {

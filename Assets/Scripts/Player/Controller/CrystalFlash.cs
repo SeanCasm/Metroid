@@ -8,7 +8,7 @@ namespace MetroidDX.Player
 {
     public class CrystalFlash : MonoBehaviour
     {
-        [SerializeField] Gun.HandCannon handCannon;
+        [SerializeField] HandCannon handCannon;
         [SerializeField] PlayerHealth playerHealth;
         [SerializeField] GroundChecker groundChecker;
         [SerializeField] PlayerController playerController;

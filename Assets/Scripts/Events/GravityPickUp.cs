@@ -34,6 +34,7 @@ namespace MetroidDX.Events
                 spriteRenderer.enabled = true;
                 transform.SetParent(null);
                 GameEssentials.current.playerController.OnSave(transform.position, timeAnimation);
+                GameEssentials.current.playerHealth.invulnerable = true;
                 HandCannonInput.instance.Disable();
                 Pause.current.Disable();
                 StartCoroutine("StartAnimation");
@@ -54,6 +55,7 @@ namespace MetroidDX.Events
                 transform.localScale = new Vector3(i * sizeSpeed, i * sizeSpeed, 0);
                 yield return null;
             }
+            GameEssentials.current.playerHealth.invulnerable = false;
             PlayerControllerInput.instance.Enable();
             HandCannonInput.instance.Enable();
             Pause.current.Enable();

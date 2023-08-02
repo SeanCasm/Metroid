@@ -29,9 +29,8 @@ namespace MetroidDX.Enemies.IA
             GameEvents.instance.OnMissileImpact -= ReactToMissileImpact;
             GameEvents.instance.OnCrumble -= ReactToCrumbleBlock;
         }
-        protected new void OnDestroy()
+        protected void OnDestroy()
         {
-            base.OnDestroy();
             GameEvents.instance.OnMissileImpact -= ReactToMissileImpact;
             GameEvents.instance.OnCrumble -= ReactToCrumbleBlock;
         }

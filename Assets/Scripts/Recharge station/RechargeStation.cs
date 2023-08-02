@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Game.UI;
 using MetroidDX.Player;
-using MetroidDX.Player.Gun;
 using MetroidDX.Player.Health;
 using UnityEngine;
 

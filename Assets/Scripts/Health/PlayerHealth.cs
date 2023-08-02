@@ -13,6 +13,7 @@ namespace MetroidDX.Player.Health
     public class PlayerHealth : Health<int>, IFreezeable, IDataLoader
     {
         #region Properties
+        [SerializeField] SkinSwapper skinSwapper;
         [SerializeField] Material freeze, defaultMaterial;
         [SerializeField] float invTime;
         [SerializeField] UnityEvent death;
@@ -193,7 +194,7 @@ namespace MetroidDX.Player.Health
         }
         private void Damage(int amount)
         {
-            if (SkinSwapper.usingGravity)
+            if (skinSwapper.isUsingGravity)
                 amount *= (3 / 4);
             health -= amount;
 

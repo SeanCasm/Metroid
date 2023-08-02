@@ -85,7 +85,6 @@ GameObject:
   - component: {fileID: 967840832054649007}
   - component: {fileID: 967840832054648978}
   - component: {fileID: 6029202570946456882}
-  - component: {fileID: 2637364526660899066}
   m_Layer: 9
   m_Name: Hornad
   m_TagString: Untagged
@@ -111,7 +110,7 @@ Transform:
   - {fileID: 7074671285553945798}
   - {fileID: 1773871129954572737}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &967840832054649004
 SpriteRenderer:
@@ -218,28 +217,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 322f327b5303a9042afd00fce2fca4a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 33
+  speed: 43
   detectPlayer: 1
-  stopAll: 1
-  wallAware: 0.5
-  jumpForce: 33
-  wallLayer:
+  groundLayer:
     serializedVersion: 2
-    m_Bits: 16392
+    m_Bits: 8
+  wallDistance: 0.08
+  groundDistance: 0.04
+  wallEdgeOffset: 0.05
+  jumpForce: 33
+  idleAfterJump: 4
+  facingRight: 0
   bulletPrefab: {fileID: 3114208148307041601, guid: 36ee0f3708cd6f147bad1cd2476dab81, type: 3}
   _firePoint: {fileID: 255701976582115140}
---- !u!114 &2637364526660899066
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 967840832054649006}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b813cade6cf801148bac04ee0cc25a66, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &2221814876297334232
 GameObject:
   m_ObjectHideFlags: 0
@@ -307,7 +297,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1773871129954572737}
-  - component: {fileID: 4549438855201794814}
+  - component: {fileID: 2932083274425711454}
   m_Layer: 9
   m_Name: coll
   m_TagString: Untagged
@@ -323,15 +313,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6928138421556410554}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.09, z: 0}
+  m_LocalPosition: {x: 0, y: 0.08, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 967840832054649005}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!70 &4549438855201794814
-CapsuleCollider2D:
+--- !u!61 &2932083274425711454
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -344,8 +334,18 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
-  m_Size: {x: 0.06, y: 0.17}
-  m_Direction: 0
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 0.1354506, y: 0.1614355}
+  m_EdgeRadius: 0
 --- !u!1 &6967125565778324034
 GameObject:
   m_ObjectHideFlags: 0
@@ -415,7 +415,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1671138251056074468, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.1
+      value: 0.08
       objectReference: {fileID: 0}
     - target: {fileID: 1671138251056074468, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: m_LocalPosition.z
@@ -464,7 +464,7 @@ PrefabInstance:
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: rigidCol
       value: 
-      objectReference: {fileID: 4549438855201794814}
+      objectReference: {fileID: 2932083274425711454}
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: freezedCol
       value: 
@@ -526,7 +526,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.0005185455, y: -0.0016121082}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}

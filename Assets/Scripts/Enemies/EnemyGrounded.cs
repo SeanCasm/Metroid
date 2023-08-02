@@ -39,7 +39,7 @@ namespace MetroidDX.Enemies
             if (Time.timeScale == 0)
                 return;
             CheckGround();
-            // CheckWall();
+            CheckWall();
         }
         protected void CheckWall()
         {
@@ -149,9 +149,11 @@ namespace MetroidDX.Enemies
         protected void OnFixedUpdate()
         {
             if (onSlope)
-                velocity = new Vector2(-currentSpeed * slopePerp.x * dir, -currentSpeed * slopePerp.y) * Time.deltaTime;
+                velocity = new Vector2(-currentSpeed * slopePerp.x * dir, -currentSpeed * slopePerp.y) * slow * Time.deltaTime;
             else
-                velocity = new Vector2(currentSpeed * dir, 0f) * Time.deltaTime;
+                velocity = new Vector2(currentSpeed * dir, 0f) * slow * Time.deltaTime;
+
+
         }
     }
 }

@@ -1,9 +1,8 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Game.Map;
-using MetroidDX.Player.Gun;
 using MetroidDX.Player.Health;
-using MetroidDX.Player.Inventory;
+using MetroidDX.Player;
 using System.Linq;
 
 namespace MetroidDX.Data

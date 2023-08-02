@@ -20,16 +20,10 @@ public class SpinState : LoopAnimationState
     private void CheckAudio(Animator animator)
     {
         // Debug.Log(audioSource.clip.name != spinSlowered.name);}
-        if (animator.GetFloat("AnimSpeed") < 1 && audioSource.clip.name != spinSlowered.name)
-        {
-            audioSource.clip = spinSlowered;
-            audioSource.Play();
-        }
-
-        else if (animator.GetFloat("AnimSpeed") == 1 && audioSource.clip.name != audioLoop.name)
-        {
-            audioSource.clip = audioLoop;
-            audioSource.Play();
-        }
+        float speed = animator.GetFloat("AnimSpeed");
+        if (speed < 1 && audioSource.pitch == 1)
+            audioSource.pitch = speed;
+        else if (speed == 1 && audioSource.pitch != 1)
+            audioSource.pitch = speed;
     }
 }

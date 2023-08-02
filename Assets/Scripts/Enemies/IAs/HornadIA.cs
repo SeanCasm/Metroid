@@ -3,85 +3,33 @@ using System.Collections.Generic;
 using UnityEngine;
 namespace MetroidDX.Enemies.IA
 {
-    public class HornadIA : EnemyBase
+    public class HornadIA : Jumper
     {
-        [SerializeField] float wallAware;
-        private Jumper jumper;
-        public float jumpForce = 2f;
-
-        public LayerMask wallLayer;
         public GameObject bulletPrefab;
         public Transform _firePoint;
-        private SpriteRenderer spriteRenderer;
-        private new void OnEnable()
-        {
-            base.OnEnable();
-            jumper.OnJump += OnJump;
-            jumper.OutJump += OutJump;
-        }
-        private void OnDisable()
-        {
-            jumper.OnJump -= OnJump;
-            jumper.OutJump -= OutJump;
-        }
-        new void Awake()
-        {
-            base.Awake();
-            spriteRenderer = GetComponent<SpriteRenderer>();
-            jumper = GetComponent<Jumper>();
-        }
-        void Start()
-        {
-            if (transform.localScale.x > 0) { jumper.facingRight = true; }
-            else { jumper.facingRight = false; }
-        }
+        private
         void Update()
         {
-            //Debug.DrawRay(transform.position,transform.right*wallAware,Color.blue);
-            if (Physics2D.Raycast(new Vector2(transform.position.x, transform.position.y + spriteRenderer.size.y / 2), transform.right, wallAware, wallLayer)) SwapDirection();
-            if (pDetect.detected)
+            if (jumpState == JumpState.Falling)
+                base.CheckGround();
+            if (pDetect.detected && base.isGrounded)
             {
-                if (pDetect.player.transform.position.x < transform.position.x && jumper.facingRight) SwapDirection();
-                else if (pDetect.player.transform.position.x > transform.position.x && !jumper.facingRight) SwapDirection();
+                if (pDetect.player.transform.position.x < transform.position.x && facingRight)
+                    base.Flip();
+                else if (pDetect.player.transform.position.x > transform.position.x && !facingRight)
+                    base.Flip();
             }
 
-            if (!IsInvoking("RandomMovement") && !pDetect.detected) Invoke("RandomMovement", 2f);
-            if (pDetect.detected)
-            {
-                anim.SetTrigger("Moving");
-            }
-        }
-        private void SwapDirection()
-        {
-            jumper.Flip();
-            speed *= -1;
-        }
-        private void OnJump()
-        {
-            rigid.gravityScale = 0;
-        }
-        private void OutJump()
-        {
-            rigid.gravityScale = 1;
-        }
-        void RandomMovement()
-        {
-            int i = Random.Range(1, 5);
-            if (i == 1 || i == 2)
-            {
-                anim.SetTrigger("Moving");
-            }
+            if (base.isGrounded)
+                jumpState = JumpState.None;
+
+            if (!pDetect.detected && base.isGrounded)
+                base.CheckWall();
         }
         void LateUpdate()
         {
-            anim.SetBool("DetectedClose", pDetect.detected);
-        }
-        private void FixedUpdate()
-        {
-            if (jumper.doJump)
-            {
-                rigid.SetVelocity(speed * Time.deltaTime, jumpForce * Time.deltaTime);
-            }
+            anim.SetBool("isGrounded", base.isGrounded && jumpState == JumpState.None);
+            anim.SetBool("Attack", pDetect.detected);
         }
 
         public void Shoot()
@@ -90,5 +38,6 @@ namespace MetroidDX.Enemies.IA
             Throw bulletComponent = myBullet.GetComponent<Throw>();
             bulletComponent.ThrowPrefab(_firePoint, pDetect.GetPlayerTransformCenter());
         }
+
     }
 }

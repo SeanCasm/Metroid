@@ -26,7 +26,7 @@ namespace MetroidDX.Enemies
         public bool anyBulletIntoPool => pool.Count > 0;
         public GameObject ActiveNextPoolObject()
         {
-            OnShoot.Invoke();
+            OnShoot?.Invoke();
             pool[actual].SetActive(true);
             pool[actual].transform.SetParent(null);
             actual++;

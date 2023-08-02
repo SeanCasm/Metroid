@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-namespace MetroidDX.Player.Inventory
+namespace MetroidDX.Player
 {
     public class Ammo : Inventory
     {

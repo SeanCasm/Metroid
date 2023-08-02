@@ -3,8 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using MetroidDX.Player.Health;
-using MetroidDX.Player.Inventory;
-using MetroidDX.Player.Gun;
+using MetroidDX.Player;
 using MetroidDX.Events;
 using MetroidDX.Game.UI;
 
@@ -18,7 +17,7 @@ namespace MetroidDX.Game.Scenario.Items
         [SerializeField] NotesMenu notesMenu;
         [SerializeField] AudioClip reserveAcquired, itemAcquired;
         [SerializeField] Image suitUI;
-        [SerializeField] Suit gravity, healthy;
+        [SerializeField] Suit gravity, alpha, varia;
         [SerializeField] ButtonUtilities buttonEssentials;
         [SerializeField] HandCannon gun;
         [SerializeField] PlayerHealth playerHealth;
@@ -103,10 +102,15 @@ namespace MetroidDX.Game.Scenario.Items
                 suitUI.sprite = gravity.portait;
                 GameEvents.instance.SuitPickUp("gravity");
             }
-            else if (item.itemType == ItemType.Healthy)
+            else if (item.itemType == ItemType.Alpha)
             {
-                suitUI.sprite = healthy.portait;
-                GameEvents.instance.SuitPickUp("healthy");
+                suitUI.sprite = alpha.portait;
+                GameEvents.instance.SuitPickUp("alpha");
+            }
+            else if (item.itemType == ItemType.Varia)
+            {
+                suitUI.sprite = varia.portait;
+                GameEvents.instance.SuitPickUp("varia");
             }
             AddToPlayerInventory(item.itemInfo.id);
             audioPlayer.clip = itemAcquired;

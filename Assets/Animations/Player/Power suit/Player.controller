@@ -2041,9 +2041,6 @@ AnimatorStateTransition:
   m_PrefabAsset: {fileID: 0}
   m_Name: 
   m_Conditions:
-  - m_ConditionMode: 2
-    m_ConditionEvent: Morph
-    m_EventTreshold: 0
   - m_ConditionMode: 1
     m_ConditionEvent: RunOnGround
     m_EventTreshold: 0
@@ -5937,6 +5934,34 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
+--- !u!1101 &-3912190726563775410
+AnimatorStateTransition:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_Conditions:
+  - m_ConditionMode: 3
+    m_ConditionEvent: AngleAim
+    m_EventTreshold: 0
+  - m_ConditionMode: 1
+    m_ConditionEvent: Crouch
+    m_EventTreshold: 0
+  m_DstStateMachine: {fileID: 0}
+  m_DstState: {fileID: 5289645654068078178}
+  m_Solo: 0
+  m_Mute: 0
+  m_IsExit: 0
+  serializedVersion: 3
+  m_TransitionDuration: 0
+  m_TransitionOffset: 0
+  m_ExitTime: 1
+  m_HasExitTime: 1
+  m_HasFixedDuration: 0
+  m_InterruptionSource: 0
+  m_OrderedInterruption: 1
+  m_CanTransitionToSelf: 1
 --- !u!1101 &-3900410077506194016
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -7197,11 +7222,11 @@ AnimatorStateTransition:
   m_Mute: 0
   m_IsExit: 0
   serializedVersion: 3
-  m_TransitionDuration: 0.1
+  m_TransitionDuration: 0
   m_TransitionOffset: 0
-  m_ExitTime: 0
+  m_ExitTime: 1
   m_HasExitTime: 0
-  m_HasFixedDuration: 1
+  m_HasFixedDuration: 0
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 0
@@ -7275,7 +7300,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   audioStart: {fileID: 8300000, guid: c8e486d4819c686488fb03bc205fd1c4, type: 3}
   audioLoop: {fileID: 8300000, guid: 55e5e84634f20724d9ed0a5be6338c1e, type: 3}
-  spinSlowered: {fileID: 8300000, guid: 1bd7635625ac2fd469d7a094baa0cf4a, type: 3}
+  spinSlowered: {fileID: 8300000, guid: 55e5e84634f20724d9ed0a5be6338c1e, type: 3}
 --- !u!1101 &-2634447524233102570
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -11400,9 +11425,6 @@ AnimatorStateTransition:
   - m_ConditionMode: 3
     m_ConditionEvent: AngleAim
     m_EventTreshold: 0
-  - m_ConditionMode: 2
-    m_ConditionEvent: Morph
-    m_EventTreshold: 0
   - m_ConditionMode: 1
     m_ConditionEvent: RunOnGround
     m_EventTreshold: 0
@@ -12068,12 +12090,6 @@ AnimatorStateTransition:
     m_EventTreshold: 0
   - m_ConditionMode: 1
     m_ConditionEvent: IsGrounded
-    m_EventTreshold: 0
-  - m_ConditionMode: 2
-    m_ConditionEvent: Crouch
-    m_EventTreshold: 0
-  - m_ConditionMode: 2
-    m_ConditionEvent: Morph
     m_EventTreshold: 0
   - m_ConditionMode: 1
     m_ConditionEvent: Stand
@@ -14859,6 +14875,9 @@ AnimatorStateTransition:
   - m_ConditionMode: 2
     m_ConditionEvent: Morph
     m_EventTreshold: 0
+  - m_ConditionMode: 6
+    m_ConditionEvent: AngleAim
+    m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -1823023029678504222}
   m_Solo: 0
@@ -17147,11 +17166,11 @@ AnimatorStateTransition:
   m_Mute: 0
   m_IsExit: 1
   serializedVersion: 3
-  m_TransitionDuration: 0.1
+  m_TransitionDuration: 0
   m_TransitionOffset: 0
-  m_ExitTime: 0.25
+  m_ExitTime: 1
   m_HasExitTime: 1
-  m_HasFixedDuration: 1
+  m_HasFixedDuration: 0
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
@@ -17242,6 +17261,8 @@ AnimatorState:
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 3325589967718668024}
+  - {fileID: 7680900871157899894}
+  - {fileID: -3912190726563775410}
   m_StateMachineBehaviours:
   - {fileID: 6219908358213675419}
   m_Position: {x: 50, y: 50, z: 0}
@@ -18183,7 +18204,7 @@ AnimatorStateMachine:
     m_Position: {x: -90, y: 270, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -5105041471794840828}
-    m_Position: {x: 260, y: 280, z: 0}
+    m_Position: {x: 320, y: 290, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 639413872107667070}
     m_Position: {x: 680, y: 370, z: 0}
@@ -18192,7 +18213,7 @@ AnimatorStateMachine:
     m_Position: {x: 500, y: 20, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 2363763971117303970}
-    m_Position: {x: 170, y: 20, z: 0}
+    m_Position: {x: 140, y: 80, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -5042060205996572694}
     m_Position: {x: -350, y: 0, z: 0}
@@ -18205,7 +18226,7 @@ AnimatorStateMachine:
     m_Position: {x: -90, y: 190, z: 0}
   - serializedVersion: 1
     m_StateMachine: {fileID: -4070023105730912780}
-    m_Position: {x: -90, y: 520, z: 0}
+    m_Position: {x: -90, y: 420, z: 0}
   - serializedVersion: 1
     m_StateMachine: {fileID: 7436163146842448781}
     m_Position: {x: -390, y: 280, z: 0}
@@ -18214,19 +18235,19 @@ AnimatorStateMachine:
     m_Position: {x: -390, y: 420, z: 0}
   - serializedVersion: 1
     m_StateMachine: {fileID: -3527078714752743796}
-    m_Position: {x: -310, y: 110, z: 0}
+    m_Position: {x: 150, y: 170, z: 0}
   - serializedVersion: 1
     m_StateMachine: {fileID: -8482397557746232465}
-    m_Position: {x: 190, y: 350, z: 0}
+    m_Position: {x: 100, y: 350, z: 0}
   - serializedVersion: 1
     m_StateMachine: {fileID: -7915713105802403345}
-    m_Position: {x: 130, y: 160, z: 0}
+    m_Position: {x: -320, y: 160, z: 0}
   - serializedVersion: 1
     m_StateMachine: {fileID: -4766217809463818259}
     m_Position: {x: 610, y: 90, z: 0}
   - serializedVersion: 1
     m_StateMachine: {fileID: 4820376839106820791}
-    m_Position: {x: -390, y: 350, z: 0}
+    m_Position: {x: -380, y: 350, z: 0}
   m_AnyStateTransitions:
   - {fileID: -2786014738118112212}
   - {fileID: -1661857275832015592}
@@ -18265,7 +18286,7 @@ AnimatorStateMachine:
     second: []
   m_StateMachineBehaviours: []
   m_AnyStatePosition: {x: 340, y: 210, z: 0}
-  m_EntryPosition: {x: -330, y: 190, z: 0}
+  m_EntryPosition: {x: 140, y: 270, z: 0}
   m_ExitPosition: {x: 900, y: 300, z: 0}
   m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
   m_DefaultState: {fileID: 5573725718187080092}
@@ -18825,12 +18846,6 @@ AnimatorStateTransition:
   - m_ConditionMode: 1
     m_ConditionEvent: IsGrounded
     m_EventTreshold: 0
-  - m_ConditionMode: 2
-    m_ConditionEvent: Crouch
-    m_EventTreshold: 0
-  - m_ConditionMode: 2
-    m_ConditionEvent: Morph
-    m_EventTreshold: 0
   - m_ConditionMode: 1
     m_ConditionEvent: Stand
     m_EventTreshold: 0
@@ -19110,12 +19125,6 @@ AnimatorStateTransition:
     m_EventTreshold: 0
   - m_ConditionMode: 1
     m_ConditionEvent: IsGrounded
-    m_EventTreshold: 0
-  - m_ConditionMode: 2
-    m_ConditionEvent: Crouch
-    m_EventTreshold: 0
-  - m_ConditionMode: 2
-    m_ConditionEvent: Morph
     m_EventTreshold: 0
   - m_ConditionMode: 1
     m_ConditionEvent: Stand
@@ -20262,6 +20271,34 @@ AnimatorStateTransition:
   m_ExitTime: 0.6153846
   m_HasExitTime: 0
   m_HasFixedDuration: 1
+  m_InterruptionSource: 0
+  m_OrderedInterruption: 1
+  m_CanTransitionToSelf: 1
+--- !u!1101 &7680900871157899894
+AnimatorStateTransition:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_Conditions:
+  - m_ConditionMode: 4
+    m_ConditionEvent: AngleAim
+    m_EventTreshold: 0
+  - m_ConditionMode: 1
+    m_ConditionEvent: Crouch
+    m_EventTreshold: 0
+  m_DstStateMachine: {fileID: 0}
+  m_DstState: {fileID: -6099773867198651112}
+  m_Solo: 0
+  m_Mute: 0
+  m_IsExit: 0
+  serializedVersion: 3
+  m_TransitionDuration: 0
+  m_TransitionOffset: 0
+  m_ExitTime: 1
+  m_HasExitTime: 1
+  m_HasFixedDuration: 0
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1

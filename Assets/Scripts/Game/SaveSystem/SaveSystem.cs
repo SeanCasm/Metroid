@@ -2,9 +2,8 @@
 using UnityEngine;
 using System.IO;
 using System.Runtime.Serialization.Formatters.Binary;
-using MetroidDX.Player.Inventory;
 using MetroidDX.Player.Health;
-using MetroidDX.Player.Gun;
+using MetroidDX.Player;
 using MetroidDX.Game.Map;
 using System;
 

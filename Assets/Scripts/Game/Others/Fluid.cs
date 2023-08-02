@@ -9,7 +9,7 @@ namespace MetroidDX.Game.Scenario
 {
     public class Fluid : MonoBehaviour
     {
-        protected SkinSwapper pSkin;
+        [SerializeField, Range(0, 1)] float slow;
         protected PlayerHealth playerH;
         private BoxCollider2D box;
         private void Start()
@@ -23,7 +23,6 @@ namespace MetroidDX.Game.Scenario
         protected void OnDisable()
         {
             PlayerEvents.current.onGravity -= ApplySlow;
-            UnslowPlayer();
         }
         private void ApplySlow(bool usingGravity)
         {
@@ -35,23 +34,21 @@ namespace MetroidDX.Game.Scenario
         }
         protected void OnTriggerEnter2D(Collider2D col)
         {
-            if (col.CompareTag("Player"))
-                SlowPlayer(col);
-        }
-        protected void UnslowPlayer()
-        {
-            PlayerEvents.current.Slow(false);
-        }
-        protected void SlowPlayer(Collider2D col)
-        {
-
-            if (!SkinSwapper.usingGravity)
-                PlayerEvents.current.Slow(true);
+            if (col.CompareTag("Player") || col.CompareTag("Enemy"))
+                ApplySlow(col);
         }
         protected void OnTriggerExit2D(Collider2D col)
         {
-            if (col.CompareTag("Player"))
-                UnslowPlayer();
+            if (col.CompareTag("Player") || col.CompareTag("Enemy"))
+                RevokeSlow(col);
+        }
+        protected void RevokeSlow(Collider2D col)
+        {
+            col.GetComponentInParent<ISlowable>().RevokeSlow();
+        }
+        protected void ApplySlow(Collider2D col)
+        {
+            col.GetComponentInParent<ISlowable>().ApplySlow(slow);
         }
     }
 }

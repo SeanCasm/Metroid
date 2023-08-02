@@ -38,5 +38,5 @@ namespace MetroidDX.Game.Scenario.Items
 }
 public enum ItemType
 {
-    Special, Gravity, Healthy, Beam
+    Special, Gravity, Alpha, Beam, Varia
 }

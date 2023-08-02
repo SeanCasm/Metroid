@@ -1,8 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using MetroidDX.Player.Gun;
-using UnityEngine;
-namespace MetroidDX.Player.Inventory
+namespace MetroidDX.Player
 {
     public class Inventory
     {

@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Events;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.UI;
 namespace MetroidDX.Player
 {
@@ -10,64 +9,62 @@ namespace MetroidDX.Player
     {
         [Tooltip("Menu player suit in background image")]
         [SerializeField] Image suit;
-        [SerializeField] Suit power, gravity, healhty;
+        [SerializeField] Suit power, gravity, alpha, varia;
         [SerializeField] HealthPassive healthPassive;
-        // [SerializeField] Material screwAttack, defaultMaterial;
         private SpriteRenderer spriteRenderer;
-        private static CurrentSuit currentSuit = CurrentSuit.Normal;
-        public static bool usingGravity { get => currentSuit == CurrentSuit.Gravity; }
         private PlayerController pCont;
         private List<Sprite> suitLeft = new List<Sprite>();
         private List<Sprite> suitRight = new List<Sprite>();
-        private void OnEnable()
-        {
-            GameEvents.instance.onSuitPickUp += SetSuit;
-        }
-        private void OnDisable()
-        {
-            GameEvents.instance.onSuitPickUp -= SetSuit;
-        }
+        private Dictionary<int, CurrentSuit> suitsSelected = new Dictionary<int, CurrentSuit>();
+        public bool isUsingGravity => suitsSelected.ContainsKey(2);
         void Start()
         {
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
             pCont = GetComponent<PlayerController>();
             SetPowerSuit();
+            suitsSelected.Add(0, CurrentSuit.Power);
         }
         public void SetPowerSuit()
         {
-            healthPassive.StartIncreaseHealth(false);
             suitLeft = new List<Sprite>(power.suitLeft);
             suitRight = new List<Sprite>(power.suitRight);
-            currentSuit = CurrentSuit.Normal;
             suit.sprite = power.portait;
         }
-        public void SetHealthySuit()
+        public void SetAlphaSuit(bool equip)
         {
-            suit.sprite = healhty.portait;
-            suitLeft = new List<Sprite>(healhty.suitLeft);
-            suitRight = new List<Sprite>(healhty.suitRight);
-            currentSuit = CurrentSuit.Healthy;
-            healthPassive.StartIncreaseHealth(true);
+            suit.sprite = alpha.portait;
+            suitLeft = new List<Sprite>(alpha.suitLeft);
+            suitRight = new List<Sprite>(alpha.suitRight);
+            healthPassive.StartIncreaseHealth(equip);
+            if (equip && suitsSelected.ContainsKey(3))
+                suitsSelected.Add(3, CurrentSuit.Alpha);
+            else if (!equip && suitsSelected.ContainsKey(3))
+                suitsSelected.Remove(3);
+        }
+        public void SetVariaSuit(bool equip)
+        {
+            suit.sprite = varia.portait;
+            suitLeft = new List<Sprite>(varia.suitLeft);
+            suitRight = new List<Sprite>(varia.suitRight);
+            if (equip && suitsSelected.ContainsKey(1))
+                suitsSelected.Add(1, CurrentSuit.Varia);
+            else if (!equip && suitsSelected.ContainsKey(1))
+                suitsSelected.Remove(1);
         }
         public void SetScrewAttack(bool value)
         {
             // if (value) spriteRenderer.material = screwAttack;
             // else spriteRenderer.material = defaultMaterial;
         }
-        public void SetSuit(string suitName)
+        public void SetGravitySuit(bool equip)
         {
-            if (suitName == "gravity")
-                SetGravitySuit();
-            else
-                SetHealthySuit();
-        }
-        public void SetGravitySuit()
-        {
-            healthPassive.StartIncreaseHealth(false);
             suit.sprite = gravity.portait;
             suitLeft = new List<Sprite>(gravity.suitLeft);
             suitRight = new List<Sprite>(gravity.suitRight);
-            currentSuit = CurrentSuit.Gravity;
+            if (equip && suitsSelected.ContainsKey(2))
+                suitsSelected.Add(2, CurrentSuit.Gravity);
+            else if (!equip && suitsSelected.ContainsKey(2))
+                suitsSelected.Remove(2);
         }
         void LateUpdate()
         {
@@ -81,7 +78,9 @@ namespace MetroidDX.Player
     }
     public enum CurrentSuit
     {
-
-        Gravity, Normal, Healthy
+        Power = 1,
+        Varia = 2,
+        Gravity = 4,
+        Alpha = 8
     }
 }

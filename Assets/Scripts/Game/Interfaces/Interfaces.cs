@@ -26,3 +26,8 @@ public interface IRejectable
 public interface ICollectable
 {
 }
+public interface ISlowable
+{
+    void ApplySlow(float newSlow);
+    void RevokeSlow();
+}

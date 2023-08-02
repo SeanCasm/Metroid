@@ -1,11 +1,10 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 using MetroidDX.Data;
-using MetroidDX.Player.Gun;
 using MetroidDX.Events;
 using MetroidDX.Game.UI;
 
-namespace MetroidDX.Player.Inventory
+namespace MetroidDX.Player
 {
     public class PlayerInventory : MonoBehaviour, IDataLoader
     {
@@ -51,7 +50,8 @@ namespace MetroidDX.Player.Inventory
                 case 9: SetSpaceJump(); break;
                 case 10: SetPlasma(); break;
                 case 11: SetDash(); break;
-                case 12: SetHealthySuit(); break;
+                case 12: SetAlphaSuit(); break;
+                case 13: SetVariaSuit(); break;
             }
             buttonEssentials.SetButton(id, selected);
         }
@@ -173,17 +173,17 @@ namespace MetroidDX.Player.Inventory
             }
         }
         /// <summary>
-        /// Checks if a item is selected.
+        /// Checks if an item is selected.
         /// 0: charge beam, 1: ice beam, 2: spazer beam, 3: gravity suit, 4: stickyball,
         /// 5: screw attack, 6: bomb,7: high jump, 8: speed booster, 9: space jump, 10: plasma 
-        /// 11: dash, 12: healthy suit</summary>
+        /// 11: dash, 12: alpha suit,13: varia suit</summary>
         /// <param name="itemID">item iD to search</param>
         public bool ItemIsSelected(int itemID)
         {
             if (playerItems.ContainsKey(itemID))
             {
                 bool selected = playerItems[itemID];
-                return selected ? true : false;
+                return selected;
             }
             else return false;
         }
@@ -202,46 +202,44 @@ namespace MetroidDX.Player.Inventory
             playerItems[3] = !playerItems[3];
             if (ItemIsSelected(3))
             {
-                skin.SetGravitySuit();
-                if (ContainsItem(12))
-                {
-                    playerItems[12] = false;
-                    buttonEssentials.SetButton(12, false);
-                }
+                skin.SetGravitySuit(true);
                 playerController.RecoverSpeed();
                 PlayerEvents.current.Gravity(true);
+                buttonEssentials.SetButton(3, true);
+            }
+            else
+            {
+                skin.SetGravitySuit(false);
+                buttonEssentials.SetButton(3, false);
+                PlayerEvents.current.Gravity(false);
             }
         }
-        public void SetHealthySuit()
+        public void SetAlphaSuit()
         {
             playerItems[12] = !playerItems[12];
             if (ItemIsSelected(12))
             {
-                skin.SetHealthySuit();
-                if (ContainsItem(3))
-                {
-                    playerItems[3] = false;
-                    buttonEssentials.SetButton(3, false);
-                }
-                playerController.RecoverSpeed();
-                PlayerEvents.current.Gravity(true);
+                skin.SetAlphaSuit(true);
+                buttonEssentials.SetButton(12, true);
+            }
+            else
+            {
+                skin.SetAlphaSuit(false);
+                buttonEssentials.SetButton(12, false);
             }
         }
-        public void TrySetPowerSuit()
+        public void SetVariaSuit()
         {
-            if (!ItemIsSelected(3) && !ItemIsSelected(12))
+            playerItems[13] = !playerItems[13];
+            if (ItemIsSelected(13))
             {
-                skin.SetPowerSuit();
-                if (ContainsItem(12))
-                {
-                    playerItems[12] = false;
-                    buttonEssentials.SetButton(12, false);
-                }
-                if (ContainsItem(3))
-                {
-                    playerItems[3] = false;
-                    buttonEssentials.SetButton(3, false);
-                }
+                skin.SetVariaSuit(true);
+                buttonEssentials.SetButton(13, true);
+            }
+            else
+            {
+                skin.SetVariaSuit(false);
+                buttonEssentials.SetButton(13, false);
             }
         }
         public void SetSpaceJump()

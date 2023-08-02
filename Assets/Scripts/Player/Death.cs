@@ -9,6 +9,7 @@ namespace MetroidDX.Player
     public class Death : MonoBehaviour
     {
         public static Death current;
+        [SerializeField] PlayerInventory playerInventory;
         [SerializeField] Animator deathCanvas;
         [SerializeField] MetroidDX.Game.Scenes.GameScene gameScene;
         private Animator animator;
