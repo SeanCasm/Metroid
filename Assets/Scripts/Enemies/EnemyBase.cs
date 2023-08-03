@@ -5,10 +5,11 @@ namespace MetroidDX.Enemies
 {
     public class EnemyBase : MonoBehaviour, ISlowable
     {
-        [Header("Enemy settings")]
+        [Header("Enemy behaviour")]
         [SerializeField] protected bool waterSlowAffected = true;
-        [SerializeField] protected float speed;
         [SerializeField] protected bool detectPlayer;
+        [Header("Enemy settings")]
+        [SerializeField] protected float speed;
         public Animator anim { get; set; }
         public Rigidbody2D rigid { get; set; }
         protected EnemyHealth enemyHealth;

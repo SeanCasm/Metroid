@@ -35,6 +35,7 @@ Transform:
   - {fileID: 353652396908303040}
   - {fileID: 2289787065960222693}
   - {fileID: 6805212620810295620}
+  - {fileID: 4647357275271443730}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -122,17 +123,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11e95713b8e4b77458e7b17053daf90d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 1.45
+  waterSlowAffected: 1
   detectPlayer: 1
-  stopAll: 0
+  speed: 1.45
   damageDelay: 1
-  sideRotation: 5
+  sideRotation: -5
   catchRadius: 0.06
   catchPlayer: {fileID: 6805212620810295620}
   playerLayer:
     serializedVersion: 2
     m_Bits: 256
-  hurtbox: {fileID: 9159481578032313437}
+  hurtbox: {fileID: 8640971317338551644}
 --- !u!50 &7777340733800025959
 Rigidbody2D:
   serializedVersion: 4
@@ -185,6 +186,64 @@ Transform:
   m_Father: {fileID: 683834983112427278}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6805362838671556150
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4647357275271443730}
+  - component: {fileID: 7118441059463217868}
+  m_Layer: 3
+  m_Name: freezed
+  m_TagString: Suelo
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &4647357275271443730
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6805362838671556150}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.18, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 683834983112427278}
+  m_RootOrder: -1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &7118441059463217868
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6805362838671556150}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 0.24, y: 0.3}
+  m_EdgeRadius: 0
 --- !u!1 &8846327734011828094
 GameObject:
   m_ObjectHideFlags: 0
@@ -303,69 +362,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: HurtBox
       objectReference: {fileID: 0}
-    - target: {fileID: 5308001063827605019, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
-      propertyPath: beams
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
-      propertyPath: bombs
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
-      propertyPath: health
-      value: 25
-      objectReference: {fileID: 0}
-    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
-      propertyPath: plasma
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
-      propertyPath: charged
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
-      propertyPath: invBeams
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
-      propertyPath: invBombs
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
-      propertyPath: invPlasma
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
-      propertyPath: invCharged
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
-      propertyPath: invMissiles
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
-      propertyPath: collideDamage
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
-      propertyPath: invSuperBombs
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
-      propertyPath: invSuperMissiles
-      value: 1
+      propertyPath: rigidCol
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: onFreeze.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
-      propertyPath: onFreeze.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: onFreeze.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
@@ -378,34 +381,18 @@ PrefabInstance:
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: onFreeze.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
-      objectReference: {fileID: 5353804804134318484}
-    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
-      propertyPath: onFreeze.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 6805362838671556150}
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: onFreeze.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
-      propertyPath: onFreeze.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnFreeze
-      objectReference: {fileID: 0}
-    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: onFreeze.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: OnFreeze
-      objectReference: {fileID: 0}
-    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
-      propertyPath: onFreeze.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: MetroidDX.Enemy.IA.MetroidIA, Assembly-CSharp
+      value: SetActive
       objectReference: {fileID: 0}
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: onFreeze.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: MetroidDX.Enemy.IA.MetroidIA, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
-      propertyPath: onFreeze.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
+      value: UnityEngine.GameObject, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: onFreeze.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -424,19 +411,22 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5308001063827605019, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
   m_PrefabInstance: {fileID: 646238331898953985}
   m_PrefabAsset: {fileID: 0}
---- !u!70 &9159481578032313437
-CapsuleCollider2D:
+--- !u!114 &5723884928857273506
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4710246854682674970}
   m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 0.25, y: 0.33}
-  m_Direction: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57759ee0837dbfc44a6838a370efcb80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  knockbackTime: 0.5
+  knockbackForce: 2.5
+--- !u!70 &8640971317338551644 stripped
+CapsuleCollider2D:
+  m_CorrespondingSourceObject: {fileID: 9159481578032313437, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+  m_PrefabInstance: {fileID: 646238331898953985}
+  m_PrefabAsset: {fileID: 0}

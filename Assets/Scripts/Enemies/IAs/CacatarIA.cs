@@ -39,7 +39,18 @@ namespace MetroidDX.Enemies.IA
             base.OnFixedUpdate();
             rigid.velocity = velocity;
         }
-        private void Move() => currentSpeed = speed;
+        private void Move()
+        {
+            if (pDetect.detected)
+            {
+                canAttack = true;
+                PlayerDetected();
+            }
+            else
+            {
+                currentSpeed = speed;
+            }
+        }
         private void PlayerDetected()
         {
             if (canAttack)
@@ -49,7 +60,6 @@ namespace MetroidDX.Enemies.IA
                 anim.SetTrigger("Attack");
                 Invoke(nameof(Cooldown), cooldownTime);
                 canAttack = false;
-                pDetect.detector.enabled = false;
             }
         }
         public void Shoot()

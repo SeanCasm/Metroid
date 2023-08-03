@@ -89,54 +89,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.22, y: 0.12}
   m_EdgeRadius: 0
---- !u!1 &5872028538763629232
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 7035980016951647804}
-  - component: {fileID: 3669754201645900082}
-  m_Layer: 9
-  m_Name: col
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &7035980016951647804
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5872028538763629232}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.08, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2775370865536261731}
-  m_RootOrder: 4
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!70 &3669754201645900082
-CapsuleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5872028538763629232}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 0.04, y: 0.15}
-  m_Direction: 0
 --- !u!1 &6382456235544104552
 GameObject:
   m_ObjectHideFlags: 0
@@ -276,7 +228,6 @@ Transform:
   - {fileID: 7268518611475602690}
   - {fileID: 6355246825849175320}
   - {fileID: 1351216050516055915}
-  - {fileID: 7035980016951647804}
   - {fileID: 441554134021954612}
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -386,15 +337,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1aaa7d577951a994fac747a4bacad765, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 10
+  waterSlowAffected: 0
   detectPlayer: 1
+  speed: 9
   wallDistance: 0.05
   wallEdgeOffset: 0
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
-  groundCheckDistance: 0.016
-  extraGroundCheck: 0.08
+  checkDistance: 0.125
+  sideMargin: 0.016
+  frontDownwardsCheck: 0.158
   canFlip: 0
   scizerBulltet: {fileID: 2604744191709347511, guid: d34c768be95c87946b32272ee608c2b3, type: 3}
   shootPoints:
@@ -493,20 +446,68 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
-      propertyPath: rigidCol
-      value: 
-      objectReference: {fileID: 3669754201645900082}
+      propertyPath: inv.beams
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: inv.bombs
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: freezedCol
       value: 
       objectReference: {fileID: 2977601243736033157}
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: inv.charge
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: inv.plasma
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: inv.spazer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: inv.supers
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: inv.missiles
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: collideDamage
-      value: 17
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: inv.powerBombs
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: scriptableDrop
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: invOnFreeze.beams
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: invOnFreeze.bombs
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: invOnFreeze.charge
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: invOnFreeze.plasma
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: invOnFreeze.spazer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: onFreeze.m_PersistentCalls.m_Calls.Array.size
@@ -536,7 +537,8 @@ PrefabInstance:
       propertyPath: onFreeze.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 9159481578032313437, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
     m_AddedGameObjects: []
   m_SourcePrefab: {fileID: 100100000, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
 --- !u!4 &1451007986301323713 stripped

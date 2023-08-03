@@ -54,7 +54,7 @@ namespace MetroidDX.Game.UI
         #endregion
         void OnSubmit(InputAction.CallbackContext context)
         {
-            if (context.started && currentMenu == CurrentMenu.None && messageHandler.infoAvailable)
+            if (Time.timeScale == 1 && messageHandler.infoAvailable)
                 OpenMoreInfo();
         }
         private void OpenMoreInfo()

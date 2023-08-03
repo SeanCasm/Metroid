@@ -17,12 +17,12 @@ namespace MetroidDX.Enemies.IA
         new void Awake()
         {
             base.Awake();
-            pDetect.OnDetection += () => curState = CurrentState.Charging;
+            pDetect.OnDetection += OnCharge;
             currentSpeed = speed;
         }
         private void OnDisable()
         {
-            pDetect.OnDetection -= () => curState = CurrentState.Charging;
+            pDetect.OnDetection -= OnCharge;
         }
         private void Update()
         {
@@ -30,18 +30,14 @@ namespace MetroidDX.Enemies.IA
         }
         private void FixedUpdate()
         {
-            switch (curState)
+            if (curState != CurrentState.Charging)
             {
-                case CurrentState.Default:
-                    rigid.velocity = new Vector2(currentSpeed, rigid.velocity.y);
-                    break;
-                case CurrentState.Charging:
-                    rigid.velocity = new Vector2(0f, 0f);
-                    break;
-                case CurrentState.Ramming:
-                    rigid.velocity = new Vector2(currentSpeed * 1.85f, rigid.velocity.y);
-                    break;
+                base.OnFixedUpdate();
+                rigid.velocity = velocity;
             }
+            else
+                rigid.velocity = new Vector2(0f, 0f);
+
         }
         private void LateUpdate()
         {
@@ -49,6 +45,11 @@ namespace MetroidDX.Enemies.IA
             anim.SetBool("prepared", curState == CurrentState.Ramming);
         }
         #endregion
+        private void OnCharge()
+        {
+            currentSpeed *= 2;
+            curState = CurrentState.Charging;
+        }
         public void Charged()
         {
             curState = CurrentState.Ramming;

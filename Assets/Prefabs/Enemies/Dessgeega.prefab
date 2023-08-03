@@ -206,8 +206,8 @@ MonoBehaviour:
   inv:
     missiles: 0
     supers: 0
-    beams: 0
-    bombs: 0
+    beams: 1
+    bombs: 1
     powerBombs: 0
     freeze: 0
     plasma: 0
@@ -359,7 +359,7 @@ Transform:
   - {fileID: 3978432584334691023}
   - {fileID: 552212823}
   m_Father: {fileID: 0}
-  m_RootOrder: 2
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8292315779795244965
 SpriteRenderer:
@@ -446,8 +446,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6824a15aa18d6784c908ca4e777e3978, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 62
+  waterSlowAffected: 1
   detectPlayer: 1
+  speed: 62
   groundLayer:
     serializedVersion: 2
     m_Bits: 8

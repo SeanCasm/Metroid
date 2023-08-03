@@ -12,7 +12,8 @@ namespace MetroidDX.Enemies.IA
         [SerializeField] Transform catchPlayer;
         [SerializeField] LayerMask playerLayer;
         [SerializeField] Collider2D hurtbox;
-        private bool onPlayer, followPlayer, startChecks;
+        private bool onPlayer, followPlayer;
+        public bool canCheck { get; set; }
         private PlayerHealth pHealth;
         private new void Awake()
         {
@@ -31,7 +32,7 @@ namespace MetroidDX.Enemies.IA
         }
         private void Update()
         {
-            if (startChecks)
+            if (canCheck && Time.timeScale > 0)
             {
                 var hit = Physics2D.OverlapCircle(catchPlayer.position, catchRadius, playerLayer);
                 onPlayer = hit != null ? true : false;
@@ -62,18 +63,18 @@ namespace MetroidDX.Enemies.IA
                 }
             }
         }
-        /*private void OnDrawGizmos() {
-            Gizmos.DrawWireSphere(catchPlayer.position,catchRadius);
-        }*/
         private void EnableComp()
         {
             anim.speed = 1;
-            startChecks = true;
+        }
+        private void Attack()
+        {
+            canCheck = true;
             hurtbox.enabled = true;
         }
         public void OnFreeze(bool freezed)
         {
-            startChecks = !freezed;
+            canCheck = !freezed;
             onPlayer = false;
             CancelInvoke();
         }

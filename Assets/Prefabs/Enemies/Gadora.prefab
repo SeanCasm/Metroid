@@ -45,14 +45,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f574d9b504010264aa6173d6d9400def, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  invMissile: 1
-  invSuperMissile: 1
-  invBomb: 1
-  invSuperBomb: 1
-  invFreeze: 1
-  invBeam: 1
-  invPlasma: 1
-  invSpazer: 1
+  inv:
+    missiles: 0
+    supers: 0
+    beams: 0
+    bombs: 0
+    powerBombs: 0
+    freeze: 0
+    plasma: 0
+    charge: 0
+    spazer: 0
 --- !u!61 &3838641171617271482
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -262,9 +264,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f05e5ec1fb2b9a4cab55d546eb95c63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 0
+  waterSlowAffected: 1
   detectPlayer: 1
-  stopAll: 0
+  speed: 0
   gadoraBlast: {fileID: 1843530356404384999, guid: 8558d56c18a1fa145ac9337cad46db36, type: 3}
   shootPoint: {fileID: 5087077402712921751}
   hurtbox: {fileID: 7940985189559548081}
@@ -381,23 +383,39 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   health: 20
-  invMissiles: 0
-  invSuperMissiles: 0
-  invBeams: 1
-  invBombs: 1
-  invSuperBombs: 1
-  invFreeze: 1
-  invPlasma: 1
-  invCharged: 1
-  missiles: 0
-  superMissiles: 0
-  beams: 0
-  bombs: 0
-  superBombs: 0
-  plasma: 0
-  charged: 0
+  inv:
+    missiles: 0
+    supers: 0
+    beams: 1
+    bombs: 1
+    powerBombs: 1
+    freeze: 1
+    plasma: 1
+    charge: 1
+    spazer: 1
+  invOnFreeze:
+    missiles: 0
+    supers: 0
+    beams: 0
+    bombs: 0
+    powerBombs: 0
+    freeze: 0
+    plasma: 0
+    charge: 0
+    spazer: 0
+  dropeable: 1
+  dropProbs:
+    missilePrb: 0
+    superPrb: 0
+    bombPrb: 0
+    stickyPrb: 0
+    healthPrb: 0
+    bigHealthPrb: 0
+    refull: 0
+  onFreeze:
+    m_PersistentCalls:
+      m_Calls: []
   freeze: {fileID: 0}
-  freezedCol: {fileID: 0}
   rigidCol: {fileID: 0}
   collideDamage: 33
 --- !u!1 &8003527851385378797

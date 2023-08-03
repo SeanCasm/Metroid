@@ -1,13 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
-using MetroidDX.Events;
 using UnityEngine;
 using UnityEngine.UI;
 namespace MetroidDX.Player
 {
     public class SkinSwapper : MonoBehaviour
     {
-        [Tooltip("Menu player suit in background image")]
+        [Tooltip("Player suit background image on item menu")]
         [SerializeField] Image suit;
         [SerializeField] Suit power, gravity, alpha, varia;
         [SerializeField] HealthPassive healthPassive;
@@ -16,7 +15,9 @@ namespace MetroidDX.Player
         private List<Sprite> suitLeft = new List<Sprite>();
         private List<Sprite> suitRight = new List<Sprite>();
         private Dictionary<int, CurrentSuit> suitsSelected = new Dictionary<int, CurrentSuit>();
+        public bool isUsingVaria => suitsSelected.ContainsKey(1);
         public bool isUsingGravity => suitsSelected.ContainsKey(2);
+        public bool isUsingAlpha => suitsSelected.ContainsKey(3);
         void Start()
         {
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
@@ -50,11 +51,6 @@ namespace MetroidDX.Player
                 suitsSelected.Add(1, CurrentSuit.Varia);
             else if (!equip && suitsSelected.ContainsKey(1))
                 suitsSelected.Remove(1);
-        }
-        public void SetScrewAttack(bool value)
-        {
-            // if (value) spriteRenderer.material = screwAttack;
-            // else spriteRenderer.material = defaultMaterial;
         }
         public void SetGravitySuit(bool equip)
         {

@@ -8,29 +8,35 @@ namespace MetroidDX.Enemies.IA
     {
         [SerializeField] GameObject scizerBulltet;
         [SerializeField] Transform[] shootPoints;
-        Throw pF;
-        bool attacking;
+        private Throw pF;
+        private bool isAttacking;
         private new void OnEnable()
         {
             base.OnEnable();
             pDetect.OnDetection += SetAttack;
-            pDetect.OnOut += StopAttack;
         }
         private void OnDisable()
         {
             pDetect.OnDetection -= SetAttack;
-            pDetect.OnOut -= StopAttack;
         }
-        new void Awake()
+        private void Update()
         {
-            base.Awake();
+            if (!isAttacking)
+                base.UpdateCheck();
         }
         private void FixedUpdate()
         {
-            if (!attacking)
+            if (!isAttacking)
+            {
+                base.OnFixedUpdate();
                 rigid.velocity = velocity;
+            }
             else
                 rigid.velocity = Vector2.zero;
+        }
+        private void LateUpdate()
+        {
+            anim.SetBool("isAttacking", isAttacking);
         }
         public void Attack()
         {
@@ -45,13 +51,11 @@ namespace MetroidDX.Enemies.IA
         }
         private void SetAttack()
         {
-            attacking = true;
-            anim.SetBool("Attacking", true);
+            isAttacking = true;
         }
         private void StopAttack()
         {
-            attacking = false;
-            anim.SetBool("Attacking", false);
+            isAttacking = pDetect.detected;
         }
     }
 }

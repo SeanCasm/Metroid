@@ -73,14 +73,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f574d9b504010264aa6173d6d9400def, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  invMissile: 1
-  invSuperMissile: 1
-  invBomb: 1
-  invSuperBomb: 1
-  invFreeze: 1
-  invBeam: 1
-  invPlasma: 1
-  invSpazer: 1
+  inv:
+    missiles: 0
+    supers: 0
+    beams: 0
+    bombs: 0
+    powerBombs: 0
+    freeze: 0
+    plasma: 0
+    charge: 0
+    spazer: 0
 --- !u!1 &219372878814750858
 GameObject:
   m_ObjectHideFlags: 0
@@ -1840,14 +1842,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   health: 250
-  invMissiles: 0
-  invSuperMissiles: 0
-  invBeams: 1
-  invBombs: 1
-  invSuperBombs: 1
-  invFreeze: 1
-  invPlasma: 1
-  invSpazer: 1
+  inv:
+    missiles: 0
+    supers: 0
+    beams: 1
+    bombs: 1
+    powerBombs: 1
+    freeze: 1
+    plasma: 1
+    charge: 0
+    spazer: 1
   sprites:
   - {fileID: 8204309767945019667}
   - {fileID: 8689653712435404403}

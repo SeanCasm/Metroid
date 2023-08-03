@@ -1,7 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using MetroidDX.Game.Health;
 using MetroidDX.Game.UI;
 using MetroidDX.Enemies;
 
@@ -33,7 +32,7 @@ namespace MetroidDX.Player.Weapon
             if (col.CompareTag("Enemy"))
             {
                 EnemyHealth health = col.GetComponent<EnemyHealth>();
-                if (health != null && health != null)
+                if (health != null)
                     TryDoDamage(damage, health, beamType);
             }
         }

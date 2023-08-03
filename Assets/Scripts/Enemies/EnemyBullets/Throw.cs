@@ -5,7 +5,7 @@ namespace MetroidDX.Enemies
 {
     public class Throw : Weapon
     {
-        [SerializeField] float timeTillHit;
+        [SerializeField] float timeTillHit, maxTravelDistance = 1.2f, maxAltitude = 1f;
         new void Start()
         {
             base.Start();
@@ -33,10 +33,11 @@ namespace MetroidDX.Enemies
         /// <param name="target">transform of the target point</param>
         public void ThrowPrefab(Transform throwPoint, Vector3 target)
         {
-            float xdistance;
-            xdistance = target.x - throwPoint.position.x;
-            float ydistance;
-            ydistance = target.y - throwPoint.position.y;
+            float xdistance = target.x - throwPoint.position.x;
+            xdistance = Mathf.Clamp(Mathf.Abs(xdistance), 0.02f, maxTravelDistance) * Mathf.Sign(xdistance);
+
+            float ydistance = target.y - throwPoint.position.y;
+            ydistance = Mathf.Clamp(ydistance, 0.02f, maxAltitude);
             float throwAngle;
             throwAngle = Mathf.Atan((ydistance + 4.905f * (timeTillHit * timeTillHit)) / xdistance);
             float totalVelo = xdistance / (Mathf.Cos(throwAngle) * timeTillHit);

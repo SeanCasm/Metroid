@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1671138251056074468}
   - component: {fileID: 5999238706005282191}
+  - component: {fileID: 9159481578032313437}
   m_Layer: 7
   m_Name: HurtBox
   m_TagString: Enemy
@@ -30,7 +31,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5999238706005282191
 MonoBehaviour:
@@ -44,24 +45,67 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0efbd828323091b4a8f0eae89aa660d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: 0
-  invMissiles: 0
-  invSuperMissiles: 0
-  invBeams: 0
-  invBombs: 0
-  invSuperBombs: 0
-  invFreeze: 0
-  invPlasma: 0
-  invCharged: 0
-  missiles: 0
-  superMissiles: 0
-  beams: 0
-  bombs: 0
-  superBombs: 0
-  plasma: 0
-  charged: 0
+  health: 25
+  inv:
+    missiles: 1
+    supers: 1
+    beams: 1
+    bombs: 1
+    powerBombs: 1
+    freeze: 0
+    plasma: 1
+    charge: 1
+    spazer: 1
+  invOnFreeze:
+    missiles: 0
+    supers: 0
+    beams: 1
+    bombs: 1
+    powerBombs: 0
+    freeze: 0
+    plasma: 1
+    charge: 1
+    spazer: 1
+  dropeable: 1
+  dropProbs:
+    missilePrb: 0
+    superPrb: 0
+    bombPrb: 0
+    stickyPrb: 0
+    healthPrb: 0
+    bigHealthPrb: 0
+    refull: 0
+  onFreeze:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: MetroidDX.Enemy.IA.MetroidIA, Assembly-CSharp
+        m_MethodName: OnFreeze
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   freeze: {fileID: 2100000, guid: 273f9c36d37770e4a8ef653f1436c123, type: 2}
-  freezedCol: {fileID: 0}
   rigidCol: {fileID: 0}
-  pooleable: 0
-  collideDamage: 0
+  collideDamage: 20
+--- !u!70 &9159481578032313437
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5308001063827605019}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 0.25, y: 0.33}
+  m_Direction: 0
