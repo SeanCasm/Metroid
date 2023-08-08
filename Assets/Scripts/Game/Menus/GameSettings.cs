@@ -4,8 +4,6 @@ using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
 using UnityEngine.Rendering;
-using MetroidDX.GameInput;
-using MetroidDX.Game.UI;
 
 public class GameSettings : MonoBehaviour
 {
@@ -18,6 +16,7 @@ public class GameSettings : MonoBehaviour
     private float volumeLevel, musicLevel;
     private const string soundVolume = "SE volume";
     private const string musicVolume = "MU volume";
+
     private void Start()
     {
         LoadSettings();
@@ -114,6 +113,6 @@ public class GameSettings : MonoBehaviour
     {
         Application.Quit();
     }
-    
+
 
 }

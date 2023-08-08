@@ -47,7 +47,7 @@ namespace MetroidDX.Enemies.IA
         #endregion
         private void OnCharge()
         {
-            currentSpeed *= 2;
+            currentSpeed = speed * 2;
             curState = CurrentState.Charging;
         }
         public void Charged()

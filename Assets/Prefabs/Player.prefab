@@ -5153,7 +5153,6 @@ GameObject:
   - component: {fileID: 3926644864004323400}
   - component: {fileID: 2544012745409219673}
   - component: {fileID: 4423377101258200405}
-  - component: {fileID: 1603253076}
   - component: {fileID: 4616773723644404712}
   - component: {fileID: 2933695650017637350}
   m_Layer: 8
@@ -5254,26 +5253,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 1
---- !u!114 &1603253076
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1235263001855168379}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d46e113efb361194585c1cb1ba8df214, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ghost: {fileID: 4464123086143944863, guid: 14008fda0b146c047b0ada5d900e02e0, type: 3}
-  fadeSpeed: 0.025
-  invokeRate: 0.1
-  yOffset: 0
-  boostMaterial: {fileID: 2100000, guid: 269d2b355068ef34b97eaa45e26976ee, type: 2}
-  defaultMaterial: {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
-  spriteRenderer: {fileID: 4423377101258200405}
-  shinespark: {fileID: 5992512962085593907}
 --- !u!82 &4616773723644404712
 AudioSource:
   m_ObjectHideFlags: 0
@@ -5692,8 +5671,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 067b0d42103401248aa784dcb4ae57de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinSwapper: {fileID: 0}
   deathCanvas: {fileID: 1912570277}
   gameScene: {fileID: 0}
+  varia: []
+  gravity: []
+  alpha: []
 --- !u!1 &4084844388431274048
 GameObject:
   m_ObjectHideFlags: 0
@@ -10803,29 +10786,32 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8199000337012693979}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4b8b222868f323e4cb60b3fcea75026a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ghost: {fileID: 4464123086143944863, guid: 14008fda0b146c047b0ada5d900e02e0, type: 3}
+  triggerTime: 3.5
+  damage: 99
+  damageRate: 0.05
+  shinesParkVel: 400
+  impactDamage: 20
   fadeSpeed: 0.025
   invokeRate: 0.1
   yOffset: -0.175
-  boostMaterial: {fileID: 2100000, guid: 269d2b355068ef34b97eaa45e26976ee, type: 2}
-  defaultMaterial: {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
-  spriteRenderer: {fileID: 4423377101258200405}
-  triggerTime: 3.5
-  damage: 24
-  shinesParkVel: 400
+  tailLenght: 8
+  lifeTime: 0.6
+  ghost: {fileID: 4464123086143944863, guid: 14008fda0b146c047b0ada5d900e02e0, type: 3}
   playerController: {fileID: 8898891342960035913}
-  speedBooster: {fileID: 1603253076}
-  capsule: {fileID: 1086071663}
   rb: {fileID: 9101013206072337508}
   shinesparkGhost:
   - {fileID: 920426544946141448}
   - {fileID: 4328828466910816420}
   health: {fileID: 210899530}
+  groundChecker: {fileID: 210899528}
+  spriteRenderer: {fileID: 4423377101258200405}
+  boostMaterial: {fileID: 2100000, guid: 269d2b355068ef34b97eaa45e26976ee, type: 2}
+  defaultMaterial: {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
 --- !u!1 &8386294590609936280
 GameObject:
   m_ObjectHideFlags: 0
@@ -10996,18 +10982,17 @@ MonoBehaviour:
   groundChecker: {fileID: 210899528}
   maxDelay: 0.25
   speed: 88
-  speedBoosterComp: {fileID: 1603253076}
   runningSpeed: 130
   speedBooster: 180
   maxSpeed: 0
   speedIncreaseOverTime: 1.5
   jumpController: {fileID: 1086071677}
+  skinSwapper: {fileID: 5876600726841306740}
   shinespark: {fileID: 5992512962085593907}
   handCannon: {fileID: 1086071670}
   capsule: {fileID: 1086071663}
   edge: {fileID: 4824138708365256273}
   headCollider: {fileID: 3420884590425336422}
-  camHandle: {fileID: 0}
   spriteRenderer: {fileID: 4423377101258200405}
 --- !u!82 &8898891342960035912
 AudioSource:
@@ -11113,7 +11098,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8898891342960035920}
-  m_BodyType: 1
+  m_BodyType: 0
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -11141,7 +11126,8 @@ MonoBehaviour:
   suit: {fileID: 0}
   power: {fileID: 11400000, guid: 402d6c0dd14b6334e95b4579216593ee, type: 2}
   gravity: {fileID: 11400000, guid: 353563f996c6afa44952ee87b053e45f, type: 2}
-  healhty: {fileID: 11400000, guid: 58a5b4adccf5b344a8f24a0cacc43e47, type: 2}
+  alpha: {fileID: 0}
+  varia: {fileID: 0}
   healthPassive: {fileID: 2967193978571871167}
 --- !u!114 &210899527
 MonoBehaviour:
@@ -11191,6 +11177,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   health: 100
+  skinSwapper: {fileID: 0}
   freeze: {fileID: 2100000, guid: 273f9c36d37770e4a8ef653f1436c123, type: 2}
   defaultMaterial: {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
   invTime: 2
@@ -11282,7 +11269,8 @@ MonoBehaviour:
   checkRadius: 0.08
   timeInWall: 0.12
   jumpTime: 0.45
-  jumpForce: 650
+  bounceTime: 0.35
+  jumpForce: 15
   dashForce: 7666
   dashingTime: 0.2
   wallDistance: 0.08
@@ -11292,21 +11280,11 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   groundChecker: {fileID: 210899528}
+  bouncesAmount: 3
+  ySpeedToBounce: -0.65
   onScrew:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5876600726841306740}
-        m_TargetAssemblyTypeName: SkinSwapper, Assembly-CSharp
-        m_MethodName: SetScrewAttack
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1381847776}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -11361,7 +11339,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03d76d3b38e13e84e90b859c6e63b320, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  amount: 2
+  amount: 1
   rate: 2
 --- !u!114 &4699348671982735275
 MonoBehaviour:
@@ -11376,9 +11354,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   virtualCam: {fileID: 0}
-  MaxTrackedOffsetTarget: {x: 0.85, y: 0.65}
-  MinTrackedOffsetTarget: {x: -0.85, y: -0.65}
-  speed: 15
+  MaxTrackedOffsetTarget: {x: 0.6, y: 0.4}
+  MinTrackedOffsetTarget: {x: -0.6, y: -0.4}
+  speed: 5
 --- !u!1001 &135344131641413691
 PrefabInstance:
   m_ObjectHideFlags: 0

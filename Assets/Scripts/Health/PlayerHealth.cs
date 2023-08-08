@@ -29,7 +29,7 @@ namespace MetroidDX.Player.Health
         public bool invulnerable { get; set; }
         public bool freezed { get; set; }
         private bool freezeInvulnerablility;
-        public bool isFullHealth => (healthRound * health < healthRound * maxHealth) ? true : false;
+        public bool isFullHealth => (healthRound * health < healthRound * maxHealth);
         public bool unFreezing { get; set; }
         #endregion
         #region Unity Methods

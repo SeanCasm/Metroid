@@ -8,7 +8,7 @@ namespace MetroidDX.Player.Weapon
 {
     public class Bomb : Weapon, IPooleable
     {
-        [SerializeField] protected AudioClip bombExplosion;
+        [SerializeField] protected AudioClip bombExplosion, bomset;
         [SerializeField] protected float timeToExplode;
         protected Animator animator;
         protected AudioSource audioPlayer;
@@ -51,6 +51,7 @@ namespace MetroidDX.Player.Weapon
             animator.Rebind();
             transform.position = parent.position;
             gameObject.SetActive(false);
+            audioPlayer.clip = bomset;
         }
 
         #endregion 

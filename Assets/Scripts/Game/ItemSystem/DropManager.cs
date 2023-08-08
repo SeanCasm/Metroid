@@ -25,50 +25,48 @@ namespace MetroidDX.Game
             PlayerHealth health = player.GetComponentInParent<PlayerHealth>();
             HandCannon inventory = player.GetComponentInParent<HandCannon>();
             List<KeyValuePair<string, float>> probs = CreateProbs(dropProbs, inventory, health);
-            List<LimitedAmmo> ammo = GetNotFulledAmmo(inventory);
-
+            if (probs.Count == 0)
+                return;
 
             float randomValue = Random.Range(0f, 1f);
-            ///TODO: exclude not adquired ammo
             if (randomValue <= probs[0].Value)
                 Instantiate(dropsMap[probs[0].Key], position, Quaternion.identity);
-
+            else
+            {
+                for (int i = 1; i < probs.Count; i++)
+                {
+                    if (randomValue > probs[i - 1].Value && randomValue <= probs[i].Value)
+                    {
+                        Instantiate(dropsMap[probs[i].Key], position, Quaternion.identity);
+                    }
+                }
+            }
         }
         private List<KeyValuePair<string, float>> CreateProbs(DropProbs dropProbs, HandCannon handCannon, PlayerHealth health)
         {
             List<KeyValuePair<string, float>> probs = new List<KeyValuePair<string, float>>();
 
-            if (handCannon.limitedAmmo.ContainsKey(0) && handCannon.limitedAmmo[0].hasAmmo)
+            if (handCannon.limitedAmmo.ContainsKey(0) && !handCannon.limitedAmmo[0].isFullCapacity && dropProbs.missilePrb > 0)
                 probs.Add(new KeyValuePair<string, float>("missile", dropProbs.missilePrb));
-            if (handCannon.limitedAmmo.ContainsKey(1) && handCannon.limitedAmmo[1].hasAmmo)
+            if (handCannon.limitedAmmo.ContainsKey(1) && !handCannon.limitedAmmo[1].isFullCapacity && dropProbs.superPrb > 0)
                 probs.Add(new KeyValuePair<string, float>("super", dropProbs.superPrb));
-            if (handCannon.limitedAmmo.ContainsKey(2) && handCannon.limitedAmmo[2].hasAmmo)
+            if (handCannon.limitedAmmo.ContainsKey(2) && !handCannon.limitedAmmo[2].isFullCapacity && dropProbs.bombPrb > 0)
                 probs.Add(new KeyValuePair<string, float>("bomb", dropProbs.bombPrb));
-            if (handCannon.limitedAmmo.ContainsKey(3) && handCannon.limitedAmmo[3].hasAmmo)
+            if (handCannon.limitedAmmo.ContainsKey(3) && !handCannon.limitedAmmo[3].isFullCapacity && dropProbs.stickyPrb > 0)
                 probs.Add(new KeyValuePair<string, float>("sticky", dropProbs.stickyPrb));
 
 
             if (!health.isFullHealth)
                 probs.Add(new KeyValuePair<string, float>("health", dropProbs.healthPrb));
             if (!health.isFullHealth)
-                probs.Add(new KeyValuePair<string, float>("bigHealth", dropProbs.bigHealthPrb));
+                probs.Add(new KeyValuePair<string, float>("bighealth", dropProbs.bigHealthPrb));
             if (!health.isFullHealth)
-                probs.Add(new KeyValuePair<string, float>("bigHealth", dropProbs.refull));
+                probs.Add(new KeyValuePair<string, float>("refull", dropProbs.refull));
 
 
             probs = probs.OrderBy(x => x.Value).ToList();
 
             return probs;
-        }
-        private List<LimitedAmmo> GetNotFulledAmmo(HandCannon playerI)
-        {
-            List<LimitedAmmo> ammoDrop = new List<LimitedAmmo>();
-            foreach (var item in playerI.limitedAmmo)
-            {
-                if (!item.Value.isFullCapacity)
-                    ammoDrop.Add(item.Value);
-            }
-            return ammoDrop;
         }
     }
 }

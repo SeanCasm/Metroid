@@ -259,11 +259,12 @@ MonoBehaviour:
   damage: 5
   lifeTime: 5
   startSound: {fileID: 0}
-  hotPoints: 12
+  hotPoints: 14
   iD: 0
   tier: 0
   beamType: 5
   bombExplosion: {fileID: 8300000, guid: 0abb9a5cc2d161e43b874afc79462e61, type: 3}
+  bomset: {fileID: 0}
   timeToExplode: 1.5
 --- !u!114 &902315196351008925
 MonoBehaviour:
@@ -354,6 +355,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2072138666059803530}
   - component: {fileID: 2077834457558725936}
+  - component: {fileID: 1988636291348038624}
+  - component: {fileID: 1317039491855233602}
   m_Layer: 6
   m_Name: explosion
   m_TagString: Untagged
@@ -428,3 +431,31 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!58 &1988636291348038624
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8504530602933792442}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 0.06
+--- !u!114 &1317039491855233602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8504530602933792442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d79b9539386662d46979e325db142126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

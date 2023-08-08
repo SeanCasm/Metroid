@@ -313,7 +313,7 @@ MonoBehaviour:
   shootPoint:
   - {fileID: 4797035500108285593}
   - {fileID: 8327087444589706009}
-  poolSize: 4
+  poolSize: 8
 --- !u!114 &3913829025230922980
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -627,6 +627,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: dropProbs.superPrb
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: invOnFreeze.charge
       value: 0
       objectReference: {fileID: 0}
@@ -637,6 +641,22 @@ PrefabInstance:
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: invOnFreeze.spazer
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: dropProbs.healthPrb
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: dropProbs.stickyPrb
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: dropProbs.missilePrb
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: dropProbs.bigHealthPrb
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: onFreeze.m_PersistentCalls.m_Calls.Array.size

@@ -39,4 +39,13 @@ namespace MetroidDX.Game.Scenario.Items
         #endregion
     }
 }
-public enum ReserveType { Missile, SuperMissile, SuperBomb, EnergyTank, StickyBomb, Special }
+public enum ReserveType
+{
+    Missile,
+    SuperMissile,
+    SuperBomb,
+    EnergyTank,
+    StickyBomb,
+    Special,
+    ReserveTank
+}

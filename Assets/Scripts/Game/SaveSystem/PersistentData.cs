@@ -13,15 +13,16 @@ namespace MetroidDX.Data
         public int totalETanks, currentETanks, health;
         public float[] position = new float[2];
         public string actualRoom;
-        public List<int> reserve = new List<int>();
-        public Dictionary<int, (int, int)> ammoMunition = new Dictionary<int, (int, int)>();//id and (max,actual) munition
-        public List<(int id, bool selected)> items = new List<(int id, bool selected)>();
-        public List<int> allBosses = new List<int>();
-        public List<int> allGadora = new List<int>();
-        public List<int> mapTerminals = new List<int>();
-        public List<int> cinematics = new List<int>();
-        public List<(string, int, bool, bool, int, int, string[])> tileInfo { get; set; } = new List<(string, int, bool, bool, int, int, string[])>();
-        public List<int> doorsUnlocked = new List<int>();
+        public List<int> reserve = new();
+        public List<int> tasks = new();
+        public Dictionary<int, (int, int)> ammoMunition = new();//id and (max,actual) munition
+        public List<(int id, bool selected)> items = new();
+        public List<int> allBosses = new();
+        public List<int> allGadora = new();
+        public List<int> mapTerminals = new();
+        public List<int> cinematics = new();
+        public List<(string, int, bool, bool, int, int, string[])> tileInfo = new();
+        public List<int> doorsUnlocked = new();
         public string timeString;
         public float time;
         public PersistentData(PlayerInventory inventory, PlayerHealth energy, GameMapData map, HandCannon gun)

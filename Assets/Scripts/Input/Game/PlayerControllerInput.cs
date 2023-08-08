@@ -13,7 +13,7 @@ namespace MetroidDX.GameInput
         InputActionMap playerActions;
         PlayerController playerController;
         LookAroundController lookController;
-        private Dictionary<byte, Action> canceledUnscaledActions = new Dictionary<byte, Action>();
+        private Dictionary<byte, Action> canceledUnscaledActions = new();
         private void Awake()
         {
             instance = this;
@@ -30,11 +30,12 @@ namespace MetroidDX.GameInput
             playerActions.FindAction("Vertical").canceled += playerController.OnVerticalCancel;
             playerActions.FindAction("Morphball").started += playerController.OnMorphball;
             playerActions.FindAction("Run").started += playerController.OnRun;
+            playerActions.FindAction("Run").canceled += playerController.OnRunCanceled;
             playerActions.FindAction("Jump").started += jumpController.OnJumpStart;
             playerActions.FindAction("Jump").canceled += jumpController.OnJumpCancel;
-            playerActions.FindAction("AngleAimUp").started += playerController.OnAngleAimUpStart;
+            playerActions.FindAction("AngleAimUp").performed += playerController.OnAngleAimUpStart;
             playerActions.FindAction("AngleAimUp").canceled += playerController.OnAngleAimUpCancel;
-            playerActions.FindAction("AngleAimDown").started += playerController.OnAngleAimDownStart;
+            playerActions.FindAction("AngleAimDown").performed += playerController.OnAngleAimDownStart;
             playerActions.FindAction("AngleAimDown").canceled += playerController.OnAngleAimDownCancel;
             playerActions.FindAction("MoonWalk").started += playerController.OnMoonWalkStart;
             playerActions.FindAction("MoonWalk").canceled += playerController.OnMoonWalkCancel;
@@ -52,6 +53,7 @@ namespace MetroidDX.GameInput
             playerActions.FindAction("Vertical").canceled -= playerController.OnVerticalCancel;
             playerActions.FindAction("Morphball").started -= playerController.OnMorphball;
             playerActions.FindAction("Run").started -= playerController.OnRun;
+            playerActions.FindAction("Run").canceled -= playerController.OnRunCanceled;
             playerActions.FindAction("Jump").started -= jumpController.OnJumpStart;
             playerActions.FindAction("Jump").canceled -= jumpController.OnJumpCancel;
             playerActions.FindAction("AngleAimUp").started -= playerController.OnAngleAimUpStart;

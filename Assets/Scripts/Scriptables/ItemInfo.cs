@@ -9,7 +9,12 @@ public class ItemInfo : ScriptableObject
     [Multiline(5)]
     public string description = "Sample description here...";
     public string itemName = "Name here";
-    public int id = 0;
     public bool collected = false;
-    public int listOrder = 0;
+    public int id;
+    public Category category;
+
+    public enum Category
+    {
+        Suit, Beam, Weapon, Hability, Reserve
+    }
 }
