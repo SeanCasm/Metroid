@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "new ItemInfo", menuName = "ScriptableObjects/Items/Info")]
+[CreateAssetMenu(fileName = "new ItemInfo", menuName = "ScriptableObjects/Items/Item")]
 public class ItemInfo : ScriptableObject
 {
     public Sprite icon;
@@ -11,9 +11,10 @@ public class ItemInfo : ScriptableObject
     public string itemName = "Name here";
     public bool collected = false;
     public int id;
-    public Category category;
+    public Group category;
+    public ItemInfo itemRef;
 
-    public enum Category
+    public enum Group
     {
         Suit, Beam, Weapon, Hability, Reserve
     }

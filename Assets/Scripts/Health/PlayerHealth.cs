@@ -7,6 +7,7 @@ using MetroidDX.Data;
 using MetroidDX.Events;
 using MetroidDX.GameInput;
 using MetroidDX.Game.UI;
+using MetroidDX.Enemies;
 
 namespace MetroidDX.Player.Health
 {
@@ -17,11 +18,14 @@ namespace MetroidDX.Player.Health
         [SerializeField] Material freeze, defaultMaterial;
         [SerializeField] float invTime;
         [SerializeField] UnityEvent death;
+        [SerializeField] UnityEvent<int, int> supplyTextChange;
         public int healthRound { get => eTanks + 1; }
         public int currentETanks { get; private set; }
         private int curHealth => (currentETanks + 1) * maxHealth - (maxHealth - health);
         public int healthDiff => healthRound * maxHealth - curHealth;
         public int eTanks { get; set; }
+        public int eReserves { get; private set; }
+        public int eMaxReserves { get; private set; }
         private PlayerController player;
         private AudioSource audioPlayer;
         private PersistentData data;
@@ -29,6 +33,7 @@ namespace MetroidDX.Player.Health
         public bool invulnerable { get; set; }
         public bool freezed { get; set; }
         private bool freezeInvulnerablility;
+        private Coroutine healingCoroutine;
         public bool isFullHealth => (healthRound * health < healthRound * maxHealth);
         public bool unFreezing { get; set; }
         #endregion
@@ -83,6 +88,42 @@ namespace MetroidDX.Player.Health
             health = data.health;
             GameEvents.instance.UpdateHealth(health, currentETanks, healthRound);
         }
+        public void AddEnergyReserve(int amount)
+        {
+            this.eReserves += amount;
+            this.eMaxReserves += amount;
+            supplyTextChange?.Invoke(this.eReserves, this.eMaxReserves);
+        }
+        public void ReserveHealing()
+        {
+            if (healingCoroutine == null && healthDiff > 0)
+                healingCoroutine = StartCoroutine(nameof(Fill));
+            else if (healingCoroutine != null)
+            {
+                StopCoroutine(healingCoroutine);
+                healingCoroutine = null;
+            }
+        }
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (other.CompareTag("Enemy"))
+            {
+                EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>();
+                if (!enemyHealth.inv.speedBooster && player.onSpeedBooster)
+                    enemyHealth.Take(999);
+            }
+        }
+        private IEnumerator Fill()
+        {
+            while (this.eReserves > 0 && healthDiff > 0)
+            {
+                Add(1);
+                this.eReserves--;
+                supplyTextChange?.Invoke(this.eReserves, this.eMaxReserves);
+                yield return new WaitForSecondsRealtime(.035f);
+            }
+            healingCoroutine = null;
+        }
         /// <summary>
         /// Adds a tank to the total tanks count and refill the player health
         /// </summary>
@@ -106,8 +147,9 @@ namespace MetroidDX.Player.Health
             }
         }
         public void ConstantDamage(int damageAmount) => SetDamage(damageAmount);
+        public void ShinesparkDamage(int damageAmount) => Damage(damageAmount);
         /// <summary>
-        /// Add health points to player health count
+        /// Adds health points to player health count
         /// </summary>
         /// <param name="amount">amount of health earned</param>
         public void Add(int amount)

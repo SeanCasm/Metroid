@@ -42,7 +42,7 @@ namespace MetroidDX.Game.UI
             notesActions.Disable();
         }
 
-        public void InitDefaultPanel(List<ItemInfo> items, Dictionary<int, ItemUI> itemsMap)
+        public Dictionary<int, ItemUI> InitDefaultPanel(List<ItemInfo> items, Dictionary<int, ItemUI> itemsMap)
         {
             List<ItemUI> panelList = new List<ItemUI>();
 
@@ -99,6 +99,7 @@ namespace MetroidDX.Game.UI
             {
                 page.ForEach(item => item.refObject.SetActive(false));
             });
+            return itemsMap;
         }
 
         private void OnNavigation(InputAction.CallbackContext context)

@@ -16,14 +16,14 @@ namespace MetroidDX.Game
         public Dictionary<int, ItemUI> itemsMap { get; private set; } = new();
 
 
-        private void Start()
+        private void Awake()
         {
             Addressables.LoadAssetsAsync<ItemInfo>("ItemInfo", null).Completed += ItemInfoLoadComplete;
         }
         private void ItemInfoLoadComplete(AsyncOperationHandle<IList<ItemInfo>> obj)
         {
             items = obj.Result.ToList();
-            notesMenu.InitDefaultPanel(items, itemsMap);
+            itemsMap = notesMenu.InitDefaultPanel(items, itemsMap);
             notesMenu.UpdatePanel(0);
         }
 

@@ -47,5 +47,7 @@ public enum ReserveType
     EnergyTank,
     StickyBomb,
     Special,
-    ReserveTank
+    ReserveTank,
+    ReserveMissile,
+    ReserveSuper
 }

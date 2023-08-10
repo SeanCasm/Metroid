@@ -5,10 +5,13 @@ namespace MetroidDX.Enemies
     [Serializable]
     public struct InvulnerableFields
     {
-        public bool missiles, supers, beams, bombs, powerBombs, freeze, plasma, charge, spazer, screw, shinespark;
+        public bool missiles, supers, beams, bombs;
+        public bool powerBombs, freeze, plasma, charge;
+        public bool spazer, screw, shinespark, speedBooster;
         public void FullInv(bool invAll)
         {
-            screw = shinespark = missiles = supers = beams = bombs = powerBombs = freeze = plasma = charge = spazer = invAll;
+            speedBooster = screw = shinespark = missiles = supers = beams
+            = bombs = powerBombs = freeze = plasma = charge = spazer = invAll;
         }
     }
 }

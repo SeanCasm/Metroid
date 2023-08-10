@@ -10779,6 +10779,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 136614e22481aa541b87bb386ac3f703, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  powerState: {fileID: 8824198060313677728}
 --- !u!114 &5992512962085593907
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10812,6 +10813,7 @@ MonoBehaviour:
   spriteRenderer: {fileID: 4423377101258200405}
   boostMaterial: {fileID: 2100000, guid: 269d2b355068ef34b97eaa45e26976ee, type: 2}
   defaultMaterial: {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  powerState: {fileID: 8824198060313677728}
 --- !u!1 &8386294590609936280
 GameObject:
   m_ObjectHideFlags: 0
@@ -10940,6 +10942,7 @@ GameObject:
   - component: {fileID: 1086071677}
   - component: {fileID: 2967193978571871167}
   - component: {fileID: 4699348671982735275}
+  - component: {fileID: 8824198060313677728}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -11177,7 +11180,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   health: 100
-  skinSwapper: {fileID: 0}
+  skinSwapper: {fileID: 5876600726841306740}
   freeze: {fileID: 2100000, guid: 273f9c36d37770e4a8ef653f1436c123, type: 2}
   defaultMaterial: {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
   invTime: 2
@@ -11208,6 +11211,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  supplyTextChange:
+    m_PersistentCalls:
+      m_Calls: []
   damageClip: {fileID: 8300000, guid: 4020ca1de7d0526409c85ac4c7f8c527, type: 3}
 --- !u!114 &210899528
 MonoBehaviour:
@@ -11357,6 +11363,19 @@ MonoBehaviour:
   MaxTrackedOffsetTarget: {x: 0.6, y: 0.4}
   MinTrackedOffsetTarget: {x: -0.6, y: -0.4}
   speed: 5
+--- !u!114 &8824198060313677728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8898891342960035920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89b89649be009434d9b17c65b30a390e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentPower: 0
 --- !u!1001 &135344131641413691
 PrefabInstance:
   m_ObjectHideFlags: 0

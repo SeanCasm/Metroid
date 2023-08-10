@@ -68,13 +68,10 @@ namespace MetroidDX.Enemies
         {
             if (other.CompareTag("Player") && !freezed)
             {
-                if (other.GetComponentInParent<PlayerController>().status != Status.Power)
-                {
-                    PlayerKnockBack playerKnockBack = other.GetComponent<PlayerKnockBack>();
-                    playerKnockBack.HitPlayer(collideDamage, transform.position.x, false);
-                    playerBox = other;
-                    isInside = true;
-                }
+                PlayerKnockBack playerKnockBack = other.GetComponent<PlayerKnockBack>();
+                playerKnockBack.TryHitPlayer(collideDamage, transform.position.x, inv);
+                playerBox = other;
+                isInside = true;
             }
         }
         private void OnTriggerExit2D(Collider2D other)

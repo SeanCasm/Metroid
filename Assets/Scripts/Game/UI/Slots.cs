@@ -106,6 +106,7 @@ namespace MetroidDX.Game.UI
             else
             {
                 onChooseDifficult?.Invoke(slotIndex);
+                RuntimeData.newGame = true;
             }
         }
     }

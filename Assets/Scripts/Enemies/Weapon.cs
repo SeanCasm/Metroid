@@ -83,7 +83,7 @@ namespace MetroidDX.Enemies
         protected void SetCollisionDamage(Collider2D collision)
         {
             PlayerKnockBack playerKnockBack = collision.GetComponent<PlayerKnockBack>();
-            playerKnockBack.HitPlayer(damage, transform.position.x);
+            playerKnockBack.TryHitPlayer(damage, transform.position.x);
             if (collisionParticles)
                 Instantiate(collisionParticles, collision.ClosestPoint(transform.position), Quaternion.identity);
             BackToShootPoint();

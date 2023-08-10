@@ -8,9 +8,13 @@ using System.Linq;
 namespace MetroidDX.Data
 {
     [System.Serializable]
+    ///TODO:Add more data to save
     public class PersistentData
     {
         public int totalETanks, currentETanks, health;
+        public int eReserves, eMaxReserves;
+        public int mReserves, mMaxReserves;
+        public int sReserves, sMaxReserves;
         public float[] position = new float[2];
         public string actualRoom;
         public List<int> reserve = new();
@@ -46,6 +50,8 @@ namespace MetroidDX.Data
             totalETanks = energy.eTanks;
             currentETanks = energy.currentETanks;
             health = energy.MyHealth;
+            eReserves = energy.eReserves;
+            eMaxReserves = energy.eMaxReserves;
 
             allGadora = new List<int>(RuntimeData.instance.gadora);
             allBosses = new List<int>(RuntimeData.instance.bosess);

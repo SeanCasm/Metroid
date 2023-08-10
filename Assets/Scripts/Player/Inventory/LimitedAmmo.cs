@@ -8,10 +8,12 @@ namespace MetroidDX.Player
     {
         #region Properties
         public int maxAmmo { get; set; }
-        public int actualAmmo { get; set; }
+        public int actualAmmo { get; private set; }
         public bool isFullCapacity { get => maxAmmo == actualAmmo; }
         public bool hasAmmo { get => actualAmmo > 0; }
         public int remainingToMax => maxAmmo - actualAmmo;
+        public int actualReserve { get; set; }
+        public int maxReserve { get; set; }
         #endregion
         public LimitedAmmo(bool selected, int iD, GameObject ammoPrefab,
             int maxAmmo, int actualAmmo) : base(selected, iD, ammoPrefab)
@@ -26,6 +28,15 @@ namespace MetroidDX.Player
         }
 
         #region Public methods
+        public void AddReserveCapacity(int amount)
+        {
+            this.maxReserve += amount;
+        }
+        public void AddReserve(int amount)
+        {
+            if (this.actualAmmo + amount <= this.maxReserve)
+                this.actualAmmo += amount;
+        }
         public void AddCapacity(int amount)
         {
             maxAmmo += amount;

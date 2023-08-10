@@ -17,11 +17,11 @@ public class Ghost : MonoBehaviour
     }
     public void Enable()
     {
+        gameObject.SetActive(true);
         StartCoroutine(nameof(BackToQueue));
     }
     private IEnumerator BackToQueue()
     {
-        gameObject.SetActive(true);
         transform.position = parent.position;
         yield return new WaitForSeconds(lifeTime);
         tail.Enqueue(gameObject);
@@ -32,6 +32,5 @@ public class Ghost : MonoBehaviour
     {
         sRen.sprite = sprite;
         sRen.flipX = flipX;
-        gameObject.SetActive(true);
     }
 }

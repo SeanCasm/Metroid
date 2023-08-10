@@ -42,7 +42,7 @@ namespace MetroidDX.Enemies
             else if (collision.CompareTag("Player"))
             {
                 PlayerKnockBack playerKnockBack = collision.GetComponent<PlayerKnockBack>();
-                playerKnockBack.HitPlayer(damage, transform.position.x);
+                playerKnockBack.TryHitPlayer(damage, transform.position.x);
 
                 Anim();
             }

@@ -798,6 +798,9 @@ MonoBehaviour:
     plasma: 1
     charge: 1
     spazer: 1
+    screw: 0
+    shinespark: 0
+    speedBooster: 0
 --- !u!114 &1674108002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1036,14 +1039,23 @@ MonoBehaviour:
     freeze: 1
     plasma: 0
     charge: 0
-    spazer: 0
+    spazer: 1
+    screw: 1
+    shinespark: 1
+    speedBooster: 1
   sprites:
   - {fileID: 8285275780901873113}
+  - {fileID: 1570194912}
+  - {fileID: 736807332}
+  - {fileID: 947901005}
+  - {fileID: 416905254}
+  - {fileID: 1398228351}
+  - {fileID: 2114283200}
   healthConfig:
     quarterHealth: {r: 0.8413064, g: 0.8679245, b: 0, a: 1}
     halfHealth: {r: 0.8235294, g: 0.38918576, b: 0, a: 1}
     lowHealth: {r: 0.7924528, g: 0, b: 0, a: 1}
-  boss: {fileID: 0}
+  boss: {fileID: 8285275780901873115}
 --- !u!114 &6548660346706652401
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1114,6 +1126,9 @@ MonoBehaviour:
     plasma: 1
     charge: 1
     spazer: 1
+    screw: 0
+    shinespark: 0
+    speedBooster: 0
 --- !u!61 &5057186825159326834
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1231,6 +1246,9 @@ MonoBehaviour:
     plasma: 1
     charge: 1
     spazer: 1
+    screw: 0
+    shinespark: 0
+    speedBooster: 0
 --- !u!61 &4562534371618291718
 BoxCollider2D:
   m_ObjectHideFlags: 0

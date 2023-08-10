@@ -23,10 +23,10 @@ namespace MetroidDX.Player
             aimUpDown = -1;
             angleAim = 0;
         }
-        public void AnimStates(Animator anim, int[] animHash)
+        public void AnimStates(Animator anim, int angleId, int upDownId)
         {
-            anim.SetInteger(animHash[15], angleAim);
-            anim.SetInteger(animHash[17], aimUpDown);
+            anim.SetInteger(angleId, angleAim);
+            anim.SetInteger(upDownId, aimUpDown);
         }
         public void ResetAim()
         {

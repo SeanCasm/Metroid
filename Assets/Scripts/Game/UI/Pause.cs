@@ -20,7 +20,7 @@ namespace MetroidDX.Game.UI
         [SerializeField] UnityEvent backToMain;
         [SerializeField] UnityEvent<bool> onPlayerMenuPause;
         [SerializeField] UnityEvent minimapPress, inventoryPress, notesPress, missionPress;
-        [SerializeField] UnityEvent backFromMenu, backFromItemMenu, backFromNotes;
+        [SerializeField] UnityEvent backFromMenu, backFromItemMenu, backFromNotes, backFromTasks;
         [SerializeField] ButtonUtilities buttonEssentials;
         [SerializeField] MessageHandler messageHandler;
         [SerializeField] MetroidDX.Game.Scenes.GameScene gameScene;
@@ -188,8 +188,8 @@ namespace MetroidDX.Game.UI
                     backFromItemMenu?.Invoke();
                     currentMenu = CurrentMenu.Selection;
                     break;
-                case CurrentMenu.Mission:
-                    // backFromItemMenu?.Invoke();
+                case CurrentMenu.Tasks:
+                    backFromTasks?.Invoke();
                     currentMenu = CurrentMenu.Selection;
                     break;
                 case CurrentMenu.Notes:
@@ -276,7 +276,7 @@ namespace MetroidDX.Game.UI
         }
         public void EnableMission()
         {
-            currentMenu = CurrentMenu.Mission;
+            currentMenu = CurrentMenu.Tasks;
             missionPress?.Invoke();
         }
         public void EnableNotes()
@@ -305,6 +305,6 @@ namespace MetroidDX.Game.UI
     }
     public enum CurrentMenu
     {
-        Selection, Item, Map, Mission, Notes, None
+        Selection, Item, Map, Tasks, Notes, None
     }
 }

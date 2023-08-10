@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using System.Linq;
+
 public class ButtonUtilities : MonoBehaviour
 {
     [SerializeField] List<ButtonItem> buttonItems;
@@ -14,6 +15,7 @@ public class ButtonUtilities : MonoBehaviour
         buttons = buttonItems.ToDictionary(x => x.itemInfo.id, x => x);
         buttonItems.ForEach(b => b.gameObject.SetActive(false));
     }
+
     public void SetButton(int id, bool isSelected)
     {
         if (!buttons.ContainsKey(id))
@@ -36,8 +38,12 @@ public class ButtonUtilities : MonoBehaviour
             button.selected = false;
         }
     }
-    public void SetButton()
+    public void SetButton(int id)
     {
+        if (!buttons.ContainsKey(id))
+            return;
 
+        ButtonItem button = buttons[id];
+        button.gameObject.SetActive(true);
     }
 }

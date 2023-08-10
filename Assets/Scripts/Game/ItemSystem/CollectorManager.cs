@@ -63,19 +63,26 @@ namespace MetroidDX.Game.Scenario.Items
                     gun.AddCapacityTo(0, reserve.Amount);
                     break;
                 case ReserveType.SuperMissile:
-                    SetReserve(reserve, 1);
+                    SetAmmo(reserve, 1);
                     break;
                 case ReserveType.SuperBomb:
-                    SetReserve(reserve, 2);
+                    SetAmmo(reserve, 2);
                     break;
                 case ReserveType.EnergyTank:
                     playerHealth.FillHealth(1);
                     break;
                 case ReserveType.StickyBomb:
-                    SetReserve(reserve, 3);
+                    SetAmmo(reserve, 3);
                     break;
                 case ReserveType.Special:
                     SetSpecialReserve(reserve);
+                    break;
+                case ReserveType.ReserveTank:
+                    SetReserve(reserve);
+                    break;
+                case ReserveType.ReserveMissile:
+                    break;
+                case ReserveType.ReserveSuper:
                     break;
             }
             playerInventory.AddReserve(reserve.id);
@@ -86,7 +93,13 @@ namespace MetroidDX.Game.Scenario.Items
         private void SetSpecialReserve(ReserveAcquired reserve)
         {
         }
-        private void SetReserve(ReserveAcquired reserve, int id)
+        private void SetReserve(ReserveAcquired reserve)
+        {
+            playerHealth.AddEnergyReserve(reserve.Amount);
+            buttonEssentials.SetButton(reserve.itemInfo.id);
+            notesMenu.AddItem(reserve.itemInfo.id);
+        }
+        private void SetAmmo(ReserveAcquired reserve, int id)
         {
             if (!gun.CheckLimitedAmmo(id))
             {

@@ -39,7 +39,10 @@ namespace MetroidDX.GameInput
             if (enable)
                 am.FindAction("Fire").Enable();
             else
+            {
+                handCannon.CancelOnShinespark();
                 am.FindAction("Fire").Disable();
+            }
         }
         public void Disable()
         {

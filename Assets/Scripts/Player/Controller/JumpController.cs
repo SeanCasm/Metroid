@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using UnityEngine.Events;
-using MetroidDX.Player.Habilities;
 using MetroidDX.Player.Audio;
 using MetroidDX.Events;
 using UnityEngine.InputSystem;
@@ -39,21 +38,28 @@ namespace MetroidDX.Player
         private float jumpTimeCounter, currentBounceCount, currentJumpForce;
         private Rigidbody2D rb;
         private Animator anim;
+        private PlayerPowerState powerState;
         public float xInput { get; set; }
-        private bool onSpin => jumpType == JumpType.Spin;
+        private bool onSpin => jumpType == JumpType.Moving;
         private bool firstAir;
+        public bool onAirShoot { get; set; }
         public bool sticky { get; private set; }
         public bool isFalling { get; set; }
         public bool firstSpaceJump { get; set; }
-        private bool screwEnable, spaceEnable, isJumping, onAirShoot, dashEnable;
+        private bool screwEnable, spaceEnable, isJumping, dashEnable;
         private bool spaceJump => onSpin && spaceEnable && !screwEnable;
-        public bool screwAttack => onSpin && screwEnable;
+        private bool screwAttack => onSpin && screwEnable;
         public JumpType jumpType { get; private set; } = JumpType.None;
         private DashState dashState = DashState.Waiting;
         public void SetSpaceJump() => OnJump = OnSpaceJump;
         public void SetNormalJump() => OnJump = OnNormalJump;
         private Action OnJump = delegate { };
         private byte dashFactor = 1;
+        private int spin = Animator.StringToHash("Spin");
+        private int idleJump = Animator.StringToHash("IdleJump");
+        private int fall = Animator.StringToHash("Fall");
+        private int space = Animator.StringToHash("SpaceJump");
+        private int screw = Animator.StringToHash("Screw");
         private (bool canWalljump, Vector2 direction) wallBehind
         {
             get
@@ -72,7 +78,7 @@ namespace MetroidDX.Player
             StopCoroutine(nameof(StartJump));
             switch (jumpType)
             {
-                case JumpType.Spin:
+                case JumpType.Moving:
                     OnSpin();
                     break;
                 case JumpType.Default:
@@ -80,7 +86,6 @@ namespace MetroidDX.Player
                     if (playerController.onMorphball)
                         controllerAudio.PlayMorphJump();
 
-                    onAirShoot = false;
                     break;
                 case JumpType.None:
                     jumpTimeCounter = jumpTime;
@@ -106,6 +111,7 @@ namespace MetroidDX.Player
             currentBounceCount = 0;
             jumpTimeCounter = jumpTime;
             currentJumpForce = jumpForce;
+            powerState = GetComponent<PlayerPowerState>();
             rb = GetComponent<Rigidbody2D>();
             anim = GetComponentInChildren<Animator>();
         }
@@ -124,7 +130,6 @@ namespace MetroidDX.Player
             anim.SetTrigger("WallJump");
             Invoke("StopWallJump", timeInWall);
             rb.velocity = rb.velocity / 2;
-            onAirShoot = false;
             JumpState();
         }
         private void OnSpin()
@@ -139,12 +144,8 @@ namespace MetroidDX.Player
 
             if (playerController.onMorphball)
                 controllerAudio.PlayMorphJump();
-
-            if (screwEnable && !playerController.onMorphball)
-                onScrew?.Invoke(true);
-
-            onAirShoot = false;
         }
+
         private void LoadDash() => dashState = DashState.Waiting;
         private void JumpState(string jumpCoroutineName = "StartJump")
         {
@@ -180,18 +181,17 @@ namespace MetroidDX.Player
             screwEnable = false;
             onScrew?.Invoke(false);
         }
-        private void LateUpdate()
+        public void AnimStates(Animator anim)
         {
-            anim.SetBool("Spin", onSpin && !spaceEnable && !screwAttack); /*spin jump*/
-            anim.SetBool("AirShoot", onAirShoot); /*air shoot*/
-            anim.SetBool("JumpState", jumpType == JumpType.Default);/*jump state*/
-            anim.SetBool("SpaceJump", spaceJump);/*space jump*/
-            anim.SetBool("Screw", screwAttack);/*screw attack*/
-            anim.SetBool("Fall", isFalling);
+            anim.SetBool(spin, onSpin && !spaceEnable);
+            anim.SetBool(idleJump, jumpType == JumpType.Default);
+            anim.SetBool(space, spaceJump);
+            anim.SetBool(screw, screwAttack && !onAirShoot && !playerController.isAiming && !playerController.onMorphball);
+            anim.SetBool(fall, isFalling);
         }
         public bool FirstOnGround()
         {
-            firstSpaceJump = onAirShoot = isFalling = isJumping = firstAir = false;
+            onAirShoot = firstSpaceJump = isFalling = isJumping = firstAir = false;
             if (playerController.onMorphball && rb.velocity.y <= ySpeedToBounce)
             {
                 SetJump(JumpType.Bounce);
@@ -275,12 +275,12 @@ namespace MetroidDX.Player
                 if (groundChecker.isGrounded && !firstSpaceJump)
                 {
                     rb.velocity = Vector2.zero;
-                    SetJump(JumpType.Spin);
+                    SetJump(JumpType.Moving);
                 }
                 else if (firstSpaceJump)
                 {
                     rb.velocity = Vector2.zero;
-                    SetJump(JumpType.Spin);
+                    SetJump(JumpType.Moving);
                 }
             }
         }
@@ -297,7 +297,7 @@ namespace MetroidDX.Player
             }
 
             void OnIdle() => SetJump(JumpType.Default);
-            void OnMoving() => SetJump(JumpType.Spin);
+            void OnMoving() => SetJump(JumpType.Moving);
         }
         private void OnDash()
         {
@@ -342,14 +342,6 @@ namespace MetroidDX.Player
             else
                 moveJump.Invoke();
         }
-        public void AimOnJump()
-        {
-            if (!onAirShoot)
-            {
-                anim.SetTrigger("DoAirShoot");
-                onAirShoot = true;
-            }
-        }
         public void Jump(float jumpForce)
         {
             currentJumpForce = jumpForce;
@@ -369,7 +361,7 @@ namespace MetroidDX.Player
             if (onSpin && wallBehind.canWalljump && !onMorph && groundChecker.canCheckGround)
                 StartCoroutine(nameof(WaitWallJumpSecuence));
         }
-        void StopWallJump() => SetJump(JumpType.Spin);
+        void StopWallJump() => SetJump(JumpType.Moving);
         private void CheckForWallsToStick()
         {
             if (sticky)
@@ -464,16 +456,9 @@ namespace MetroidDX.Player
             isJumping = false;
             SetJump(JumpType.None);
         }
-        public void TryShootOnAir()
-        {
-            AimOnJump();
-        }
         public void OnAir(bool isMoving, GroundState gr)
         {
             groundChecker.FirstAir();
-
-            if (isMoving && jumpType == JumpType.Default && gr == GroundState.Stand)
-                AimOnJump();
 
             ///TODO: check if it is necessary
 
@@ -497,6 +482,6 @@ namespace MetroidDX.Player
     }
     public enum JumpType
     {
-        Default, Spin, WallJump, Dash, None, Bomb, Bounce
+        Default, Moving, WallJump, Dash, None, Bomb, Bounce
     }
 }

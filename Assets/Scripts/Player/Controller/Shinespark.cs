@@ -13,7 +13,7 @@ namespace MetroidDX.Player
     {
         [Header("Settings")]
         [SerializeField] float triggerTime = 3.5f;
-        [SerializeField] float damage, damageRate = .1f, shinesParkVel;
+        [SerializeField] float damage = 999, damageRate = .1f, shinesParkVel;
         [SerializeField] int impactDamage = 20;
         [SerializeField] float fadeSpeed, invokeRate, yOffset;
         [SerializeField] float tailLenght = 4F;
@@ -27,8 +27,7 @@ namespace MetroidDX.Player
         [SerializeField] GroundChecker groundChecker;
         [SerializeField] SpriteRenderer spriteRenderer;
         [SerializeField] Material boostMaterial, defaultMaterial;
-
-
+        [SerializeField] PlayerPowerState powerState;
         private Queue<GameObject> tail = new();
         public bool isInvoking { get; protected set; }
         private Vector2 hyperJumpDir;
@@ -46,6 +45,7 @@ namespace MetroidDX.Player
                         StartShineSpark();
                         break;
                     case SparkSate.None:
+                        powerState.currentPower = PowerState.None;
                         CancelTail();
                         break;
                     case SparkSate.Charged:
@@ -74,6 +74,8 @@ namespace MetroidDX.Player
         private void OnDisable()
         {
             PlayerEvents.current.onResetController -= AbortHyperJump;
+            hyperJumpDir = Vector2.zero;
+            isInvoking = false;
         }
 
         public void StartTail()
@@ -129,18 +131,35 @@ namespace MetroidDX.Player
                 g.Enable();
             }
         }
+        void OnTriggerEnter2D(Collider2D other)
+        {
+            if (other.CompareTag("Enemy"))
+            {
+                EnemyHealth enemy = other.GetComponent<EnemyHealth>();
+                if (!enemy.inv.shinespark)
+                    enemy.Take(damage);
+                else
+                    DisableAfterEnemy();
+            }
+        }
         private void OnCollisionEnter2D(Collision2D col)
         {
             if (sparkSate != SparkSate.Spark) return;
             SpeedBlock speedBlock;
             col.gameObject.TryGetComponent<SpeedBlock>(out speedBlock);
-            if (col.gameObject.CompareTag("Enemy"))
-            {
-                EnemyHealth enemy = col.gameObject.GetComponent<EnemyHealth>();
-                enemy.Take(damage);
-            }
-            else if (speedBlock != null)
+
+            if (speedBlock != null)
                 speedBlock.DestroyAfterCollision();
+        }
+        private void DisableAfterEnemy()
+        {
+            DisableGhost();
+            rb.velocity = Vector2.zero;
+            rb.gravityScale = 1;
+            playerController.enabled = true;
+            StopAllCoroutines();
+            SparkState = SparkSate.None;
+            enabled = collision = false;
         }
         private void DisableShinespark()
         {
@@ -149,9 +168,10 @@ namespace MetroidDX.Player
             playerController.enabled = true;
             StopAllCoroutines();
             collision = false;
-            SparkState = SparkSate.None;
             playerController.ResetState();
             playerController.RestoreValuesAfterHit();
+            SparkState = SparkSate.None;
+            enabled = false;
         }
         private void OnCollision()
         {
@@ -182,11 +202,12 @@ namespace MetroidDX.Player
         private void StartShineSpark()
         {
             enabled = true;
+            powerState.currentPower = PowerState.Shinespark;
             CancelInvoke(nameof(AbortHyperJump));
             playerController.enabled = false;
             rb.gravityScale = 0;
             PlayerControllerInput.instance.Disable();
-            HandCannonInput.instance.Disable();
+            HandCannonInput.instance.SetFire(false);
             StartTail();
             StartCoroutine(nameof(StartFixedUpdate));
         }
@@ -287,7 +308,7 @@ namespace MetroidDX.Player
                 if (timer >= damageRate)
                 {
                     timer = 0;
-                    health.ConstantDamage(1);
+                    health.ShinesparkDamage(1);
                 }
                 playerController.CapsulePosition();
                 yield return new WaitForEndOfFrame();
@@ -302,5 +323,9 @@ namespace MetroidDX.Player
                 yield return new WaitForFixedUpdate();
             }
         }
+    }
+    public enum SparkSate
+    {
+        Charged, Prepared, Spark, None
     }
 }

@@ -1,8 +1,8 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Enemies;
 using MetroidDX.Events;
 using MetroidDX.Player.Health;
-using MetroidDX.Player.Habilities;
 using UnityEngine;
 namespace MetroidDX.Player
 {
@@ -12,38 +12,53 @@ namespace MetroidDX.Player
         [SerializeField] PlayerHealth health;
         [SerializeField] float knockBackPowUp, knockBackPowHor;
         private float dir;
-        PlayerController player;
-        JumpController jumpController;
-        AudioSource audioSource;
+        private PlayerController player;
+        private AudioSource audioSource;
+        private PlayerPowerState powerState;
         #endregion
         #region Unity Methods
         private void Start()
         {
             audioSource = GetComponentInParent<AudioSource>();
             player = GetComponentInParent<PlayerController>();
-            jumpController = GetComponentInParent<JumpController>();
+            powerState = GetComponentInParent<PlayerPowerState>();
         }
         #endregion
         #region Private Methods
 
-        public void HitPlayer(int damage, float xPosition, bool fromProjectil = true)
+        public void TryHitPlayer(int damage, float xPosition, InvulnerableFields inv)
         {
-            if ((jumpController.screwAttack && !fromProjectil) || health.invulnerable)
+            bool onScrew = powerState.currentPower == PowerState.ScrewAttack;
+            bool onShinespark = powerState.currentPower == PowerState.Shinespark;
+            bool onSpeedBooster = powerState.currentPower == PowerState.SpeedBooster;
+
+            if (onScrew && !inv.screw)
+                return;
+            if (onShinespark && !inv.shinespark)
+                return;
+            if (onSpeedBooster && !inv.speedBooster)
                 return;
 
-            Hitted(transform.position.x, xPosition, damage);
+            HitPlayer(transform.position.x, xPosition, damage);
         }
-        /// <summary>
-        /// Set the direction of the player knock back depending of player position in X axis and
-        /// the collision position in X axis, at any animation state except balled.
-        /// </summary>
-        /// <param name="myXPosition">player X position</param>
-        /// <param name="collisionX">collision X position</param>
-        private void Hitted(float myXPosition, float collisionX, int damage)
+        public void TryHitPlayer(int damage, float xPosition)
+        {
+            bool onShinespark = powerState.currentPower == PowerState.Shinespark;
+            bool onSpeedBooster = powerState.currentPower == PowerState.SpeedBooster;
+
+            if (onShinespark)
+                return;
+            if (onSpeedBooster)
+                return;
+
+            HitPlayer(transform.position.x, xPosition, damage);
+        }
+        private void HitPlayer(float myXPosition, float collisionX, int damage)
         {
             audioSource.Stop();
             health.Take(damage);
-
+            if (!player.enabled)
+                player.enabled = true;
             if (collisionX >= myXPosition)
             {
                 dir = -1;

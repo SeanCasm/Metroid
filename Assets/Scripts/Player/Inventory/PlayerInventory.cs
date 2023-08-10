@@ -55,6 +55,7 @@ namespace MetroidDX.Player
             }
             buttonEssentials.SetButton(id, selected);
         }
+
         private void SpaceFirst()
         {
             if (playerItems.ContainsKey(11))
@@ -172,12 +173,7 @@ namespace MetroidDX.Player
                 buttonEssentials.SetButton(2, false);
             }
         }
-        /// <summary>
-        /// Checks if an item is selected.
-        /// 0: charge beam, 1: ice beam, 2: spazer beam, 3: gravity suit, 4: stickyball,
-        /// 5: screw attack, 6: bomb,7: high jump, 8: speed booster, 9: space jump, 10: plasma 
-        /// 11: dash, 12: alpha suit,13: varia suit</summary>
-        /// <param name="itemID">item iD to search</param>
+
         public bool ItemIsSelected(int itemID)
         {
             if (playerItems.ContainsKey(itemID))

@@ -35,13 +35,18 @@ namespace MetroidDX.Game.Scenes
            ).Completed += OnNewGame;
             void OnNewGame(AsyncOperationHandle<GameObject> obj)
             {
-                GameEvents.instance.RoomChange("s_0");
-                RuntimeData.instance.scenario = obj.Result;
-                base.EnablePlayer();
-                inputModule.enabled = true;
-                RuntimeData.instance.LoadInitialKit();
+                StartCoroutine(nameof(GameDelay), obj.Result);
             }
 
+        }
+        private IEnumerator GameDelay(GameObject obj)
+        {
+            yield return new WaitForSeconds(.5f);
+            GameEvents.instance.RoomChange("s_0");
+            RuntimeData.instance.scenario = obj;
+            base.EnablePlayer();
+            inputModule.enabled = true;
+            RuntimeData.instance.LoadInitialKit();
         }
     }
 }

@@ -97,7 +97,7 @@ namespace MetroidDX.Player
         private IEnumerator FixLand(float yGround)
         {
             float spinOffset
-            = jumpController.jumpType == JumpType.Spin
+            = jumpController.jumpType == JumpType.Moving
             && !playerController.onMorphball
             ? capsule.size.y / 2
             : 0;

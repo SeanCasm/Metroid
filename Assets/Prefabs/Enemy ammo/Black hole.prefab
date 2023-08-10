@@ -5009,13 +5009,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8eb681ac4acc2ee42be297820bf2de12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 66
+  damage: 50
   lifeTime: 6
   startSound: {fileID: 0}
   speed: 0.4
   pooleable: 0
-  collisionParticles: {fileID: 0}
   canDestroyBeams: 1
+  collisionParticles: {fileID: 0}
+  dropeable: 0
+  dropProbs:
+    missilePrb: 0
+    superPrb: 0
+    bombPrb: 0
+    stickyPrb: 0
+    healthPrb: 0
+    bigHealthPrb: 0
+    refull: 0
   circleCollider: {fileID: 6226027621456877537}
 --- !u!50 &3856681176035471631
 Rigidbody2D:

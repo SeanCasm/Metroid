@@ -31,9 +31,9 @@ namespace MetroidDX.Player
         public ShootMode fireType { get; set; } = ShootMode.None;
         public Action Fire { get; set; }
         private int pressCount = -1;
-
+        private int shoot = Animator.StringToHash("Shoot");
         //0: missiles, 1: super missiles, 2: super bombs, 3: bouncing bomb
-        public Dictionary<int, LimitedAmmo> limitedAmmo { get; set; } = new Dictionary<int, LimitedAmmo>();
+        public Dictionary<int, LimitedAmmo> limitedAmmo { get; set; } = new();
         void Start()
         {
             SetBeam();
@@ -47,6 +47,10 @@ namespace MetroidDX.Player
             pressCount = -1;
             DisableSelection();
             SetBeam();
+        }
+        public (int, bool) AnimStates()
+        {
+            return (shoot, fireType != ShootMode.None);
         }
         public bool CheckLimitedAmmo(int id) => limitedAmmo.ContainsKey(id);
         private void AmmoSelection()
@@ -89,7 +93,6 @@ namespace MetroidDX.Player
             DisableSelection();
         }
         public void TakeFromCrystalFlash(int id) => limitedAmmo[id].Take(1);
-        public bool HasAmmo(int id) => limitedAmmo[id].hasAmmo;
         public int AmmoRemaining(int id) => limitedAmmo[id].remainingToMax;
         public void UpdateMissiles(int amount) => limitedAmmo[0].Add(amount);
         public void UpdateSupers(int amount) => limitedAmmo[1].Add(amount);
@@ -119,9 +122,16 @@ namespace MetroidDX.Player
             }
         }
         void Charged() => fireType = ShootMode.Charged;
-
-        void CancelFire()
+        private IEnumerator CheckIfJumped()
         {
+            yield return new WaitUntil(() => jumpController.jumpType != JumpType.None);
+            if (fireType == ShootMode.Normal)
+                fireType = ShootMode.None;
+        }
+        private IEnumerator CancelFire()
+        {
+            StartCoroutine(nameof(CheckIfJumped));
+            yield return new WaitForSeconds(timeRunAiming);
             fireType = ShootMode.None;
         }
         private void ChargedShoot()
@@ -170,7 +180,7 @@ namespace MetroidDX.Player
                 pool.EnableNextBombPoolObject();
             }
         }
-        public void TryResetBeforePlayerHurt()
+        public void TryResetAfterPlayerHurt()
         {
             if (!OverHeatBar.overHeated)
                 HandCannonInput.instance.SetFire(true);
@@ -235,82 +245,52 @@ namespace MetroidDX.Player
                 item.Value.SetFullCapacity();
             }
         }
+        public void SetReserve(ItemInfo reserveInfo)
+        {
+            StartCoroutine(nameof(FillReserves), reserveInfo);
+        }
+        public void CancelOnShinespark()
+        {
+            if (fireType == ShootMode.Charged)
+            {
+                SetChargedShoot();
+                Fire();
+                SetNormalShoot();
+            }
+            FireCanceled();
+        }
         public void SetNormalShoot() => Fire = NormalShoot;
         public void SetChargedShoot() => Fire = ChargedShoot;
         public void SetLimitedShoot() => Fire = LimitedShoot;
-
         public void OnFireStart(InputAction.CallbackContext context)
         {
-            if (context.started)
-            {
-                if (context.interaction is PressInteraction)
-                    FireStarted();
-            }
-            else if (context.performed)
-            {
-                if (context.interaction is HoldInteraction)
-                    FirePerformed();
-            }
-            else if (context.canceled)
-            {
-                if (context.interaction is PressInteraction)
-                    FireCanceled();
-                if (context.interaction is HoldInteraction)
-                    FireHoldCanceled();
-            }
-
+            if (context.interaction is PressInteraction)
+                FireStarted();
 
             void FireStarted()
             {
                 fireType = ShootMode.Normal;
-                if (pCont.isMoving)
-                    CancelInvoke(nameof(CancelFire));
-                Invoke(nameof(CancelFire), timeRunAiming);
-
-                jumpController.TryShootOnAir();
-
                 if (pCont.groundState != GroundState.Morphball)
                     Fire();
                 else
                     SetBomb();
             }
-            void FirePerformed()
-            {
-                if (inventory.ItemIsSelected(0) && canShootBeams)
-                {
-                    fireType = ShootMode.Charging;
-                    Charge(true);
-                    Invoke(nameof(Charged), 1.5f);
-                }
-            }
-            void FireHoldCanceled()
-            {
-                if (fireType == ShootMode.Charged)
-                {
-                    SetChargedShoot();
-                    Fire();
-                    SetNormalShoot();
-                    Invoke(nameof(CancelFire), timeRunAiming);
-                }
-                FireCanceled();
-            }
-            void FireCanceled()
-            {
-                if (!pCont.isMoving)
-                    CancelFire();
-                CancelInvoke(nameof(Charged));
-                Charge(false);
-            }
         }
+        void FireCanceled()
+        {
+            StopCoroutine(nameof(CancelFire));
+            StartCoroutine(nameof(CancelFire));
+            CancelInvoke(nameof(Charged));
+            Charge(false);
+        }
+
         public void OnFireCancel(InputAction.CallbackContext context)
         {
-            if (context.canceled)
-            {
-                if (context.interaction is PressInteraction)
-                    FireCanceled();
-                if (context.interaction is HoldInteraction)
-                    FireHoldCanceled();
-            }
+            if (context.interaction is PressInteraction)
+                FireCanceled();
+            if (context.interaction is HoldInteraction)
+                FireHoldCanceled();
+
             void FireHoldCanceled()
             {
                 if (fireType == ShootMode.Charged)
@@ -318,30 +298,21 @@ namespace MetroidDX.Player
                     SetChargedShoot();
                     Fire();
                     SetNormalShoot();
-                    Invoke(nameof(CancelFire), timeRunAiming);
                 }
                 FireCanceled();
-            }
-            void FireCanceled()
-            {
-                if (!pCont.isMoving)
-                    CancelFire();
-                CancelInvoke(nameof(Charged));
-                Charge(false);
             }
         }
         public void OnFirePerform(InputAction.CallbackContext context)
         {
-            if (context.performed)
-            {
-                if (context.interaction is HoldInteraction)
-                    FirePerformed();
-            }
+
+            if (context.interaction is HoldInteraction)
+                FirePerformed();
 
             void FirePerformed()
             {
                 if (inventory.ItemIsSelected(0) && canShootBeams)
                 {
+                    StopCoroutine(nameof(CancelFire));
                     fireType = ShootMode.Charging;
                     Charge(true);
                     Invoke(nameof(Charged), 1.5f);
@@ -350,13 +321,22 @@ namespace MetroidDX.Player
         }
         public void OnTabStart(InputAction.CallbackContext context)
         {
-            if (context.started && context.interaction is PressInteraction)
+            if (context.interaction is PressInteraction)
                 AmmoSelection();
         }
         public void OnTabPerform(InputAction.CallbackContext context)
         {
-            if (context.performed && context.interaction is HoldInteraction)
+            if (context.interaction is HoldInteraction)
                 DisableSelection(true);
+        }
+        private IEnumerator FillReserves(ItemInfo reserveInfo)
+        {
+            var ammo = limitedAmmo[reserveInfo.itemRef.id];
+            while (!ammo.isFullCapacity)
+            {
+                ammo.AddReserve(1);
+                yield return new WaitForSeconds(.05f);
+            }
         }
 
     }

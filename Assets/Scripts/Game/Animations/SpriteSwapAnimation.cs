@@ -2,9 +2,6 @@ using System.Collections;
 using UnityEngine;
 namespace MetroidDX.Game.Animations
 {
-    /// <summary>
-    /// Swaps between 2 sprites, used in items and reserves
-    /// </summary>
     public class SpriteSwapAnimation : MonoBehaviour
     {
         [SerializeField] float timeAnimation;
