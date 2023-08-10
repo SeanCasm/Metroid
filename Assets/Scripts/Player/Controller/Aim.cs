@@ -37,6 +37,11 @@ namespace MetroidDX.Player
             if (aimUpDown < 0)
                 aimUpDown = 0;
         }
+        public void StopAimUp()
+        {
+            if (aimUpDown > 0)
+                aimUpDown = 0;
+        }
         public void HorizontalCanceled()
         {
             if (angleAim > 0) AngleAimUp();

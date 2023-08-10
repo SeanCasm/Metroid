@@ -7,7 +7,6 @@ namespace MetroidDX.Player.Weapon
     public class Pool : MonoBehaviour
     {
         [Header("General configuration")]
-        [SerializeField] Beams beams;
         [Tooltip("A transform array where the prefab is shooted.")]
         [SerializeField] Transform shootPoint;
         [SerializeField] int poolSize, chargedPoolSize, bombPoolSize;

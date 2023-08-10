@@ -22,7 +22,7 @@ namespace MetroidDX.Player
         [SerializeField, Range(.01f, 1f)] float frontDownwardsCheck = .1f;
         private Rigidbody2D rigid;
         private bool firstGround, firstAir, firstSlope;
-        float curGroundDis;
+        private float curGroundDis;
         private Vector2 slopePerp;
         public bool onSlope { get; private set; }
         private float dir = 1;

@@ -40,15 +40,15 @@ namespace MetroidDX.Player
         private Animator anim;
         private PlayerPowerState powerState;
         public float xInput { get; set; }
-        private bool onSpin => jumpType == JumpType.Moving;
+        private bool isOnSpinJump => jumpType == JumpType.Moving;
         private bool firstAir;
         public bool onAirShoot { get; set; }
         public bool sticky { get; private set; }
         public bool isFalling { get; set; }
         public bool firstSpaceJump { get; set; }
         private bool screwEnable, spaceEnable, isJumping, dashEnable;
-        private bool spaceJump => onSpin && spaceEnable && !screwEnable;
-        private bool screwAttack => onSpin && screwEnable;
+        private bool spaceJump => isOnSpinJump && spaceEnable && !screwEnable;
+        private bool screwAttack => isOnSpinJump && screwEnable;
         public JumpType jumpType { get; private set; } = JumpType.None;
         private DashState dashState = DashState.Waiting;
         public void SetSpaceJump() => OnJump = OnSpaceJump;
@@ -183,7 +183,7 @@ namespace MetroidDX.Player
         }
         public void AnimStates(Animator anim)
         {
-            anim.SetBool(spin, onSpin && !spaceEnable);
+            anim.SetBool(spin, isOnSpinJump && !spaceEnable);
             anim.SetBool(idleJump, jumpType == JumpType.Default);
             anim.SetBool(space, spaceJump);
             anim.SetBool(screw, screwAttack && !onAirShoot && !playerController.isAiming && !playerController.onMorphball);
@@ -348,7 +348,7 @@ namespace MetroidDX.Player
             bool onMorph = playerController.onMorphball;
             bool canStickyToWall = playerController.canStickyToWall;
 
-            if (onSpin && !spaceJump && !onMorph && dashEnable && dashState == DashState.Waiting && !wallBehind.canWalljump)
+            if (isOnSpinJump && !spaceJump && !onMorph && dashEnable && dashState == DashState.Waiting && !wallBehind.canWalljump)
                 SetJump(JumpType.Dash);
 
             if (canStickyToWall)
@@ -358,7 +358,7 @@ namespace MetroidDX.Player
 
             OnJump?.Invoke();
 
-            if (onSpin && wallBehind.canWalljump && !onMorph && groundChecker.canCheckGround)
+            if (isOnSpinJump && wallBehind.canWalljump && !onMorph && groundChecker.canCheckGround)
                 StartCoroutine(nameof(WaitWallJumpSecuence));
         }
         void StopWallJump() => SetJump(JumpType.Moving);
@@ -395,7 +395,7 @@ namespace MetroidDX.Player
         IEnumerator WaitWallJumpSecuence()
         {
             bool behind = false;
-            while (onSpin)
+            while (isOnSpinJump)
             {
                 if (wallBehind.canWalljump && wallBehind.direction.x != xInput && xInput != 0)
                     behind = true;

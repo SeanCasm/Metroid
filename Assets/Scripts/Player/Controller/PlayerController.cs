@@ -61,7 +61,6 @@ namespace MetroidDX.Player
         private int crouch = Animator.StringToHash("Crouch");
         private int idle = Animator.StringToHash("Idle");
         private int grounded = Animator.StringToHash("IsGrounded");
-        private int attack = Animator.StringToHash("Attack");
         private int save = Animator.StringToHash("Save");
         private int moonWalk = Animator.StringToHash("MoonWalk");
         private int stand = Animator.StringToHash("Stand");
@@ -205,16 +204,18 @@ namespace MetroidDX.Player
         }
         internal void FirstOnGround()
         {
-            // if (!onMorphball && !isMoving && aim.isAiming)
-            //     groundState = GroundState.Stand;
-
             aim.StopAimDown();
+            aim.StopAimUp();
+            xInput = xInput * 0.85f;
+            if (xInput != 0)
+                StartCoroutine(nameof(IncreaseSpeed));
 
             if (jumpController.jumpType == JumpType.Default)
                 return;
 
             if (jumpController.jumpType == JumpType.None || !groundOverHead)
                 return;
+
 
             handCannon.OnStand?.Invoke();
         }
@@ -229,9 +230,9 @@ namespace MetroidDX.Player
             anim.SetBool(crouch, isCrouched);
             anim.SetBool(idle, isIdle); //idle
             anim.SetBool(grounded, isGrounded);
-            anim.SetBool(save, groundState == GroundState.Event); // save or gravity picked up
+            anim.SetBool(save, groundState == GroundState.Event);
             anim.SetBool(moonWalk, onMoonWalk);
-            anim.SetBool(stand, onStand && isIdle); // stand
+            anim.SetBool(stand, onStand && isIdle);
 
             (int id, bool condition) = handCannon.AnimStates();
             anim.SetBool(id, condition || jumpController.onAirShoot);
@@ -309,6 +310,11 @@ namespace MetroidDX.Player
             anim.SetFloat("AnimSpeed", slow);
         }
         public void SetTransformCenter(Vector3 vector) => transform.position = vector;
+        public void MoveOnCrouchAnimation()
+        {
+            if (isCrouched)
+                StartedHorizontal();
+        }
         public void RestoreValuesAfterHit()
         {
             status = Status.Normal;
@@ -378,7 +384,6 @@ namespace MetroidDX.Player
             {
                 StopRun();
             }
-
             if (runningState != RunningState.Running)
                 currentSpeed = speed;
             else
@@ -539,7 +544,7 @@ namespace MetroidDX.Player
         public void OnHorizontalStart(InputAction.CallbackContext context)
         {
             xInput = (int)context.ReadValue<float>();
-            if (context.started && groundState != GroundState.MoonWalk)
+            if (groundState != GroundState.MoonWalk)
             {
                 if (Time.timeScale > 0) StartedHorizontal();
                 else PlayerControllerInput.instance.AddToUnscaledActions(2, StartedHorizontal);
@@ -548,7 +553,7 @@ namespace MetroidDX.Player
         public void OnHorizontalCancel(InputAction.CallbackContext context)
         {
             xInput = (int)context.ReadValue<float>();
-            if (context.canceled && groundState != GroundState.MoonWalk)
+            if (groundState != GroundState.MoonWalk)
             {
                 if (Time.timeScale > 0) CancelHorizontalDelayed();
                 else PlayerControllerInput.instance.AddToUnscaledActions(0, CancelHorizontalDelayed);
@@ -566,7 +571,7 @@ namespace MetroidDX.Player
         {
             float timeElapsed = 0f;
             float dir = xInput;
-            while (timeElapsed < maxDelay)
+            while (timeElapsed < maxDelay && xInput > -1 && xInput < 1)
             {
                 float t = timeElapsed / maxDelay;
                 xInput = Mathf.Lerp(0, dir, t);
@@ -723,6 +728,6 @@ namespace MetroidDX.Player
     }
     public enum GroundState
     {
-        Crouched, Morphball, Stand, Land, Event, Unmorph, MoonWalk, Run
+        Crouched, Morphball, Stand, Land, Event, Unmorph, MoonWalk, Transition
     }
 }

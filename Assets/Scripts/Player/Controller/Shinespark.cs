@@ -32,6 +32,7 @@ namespace MetroidDX.Player
         public bool isInvoking { get; protected set; }
         private Vector2 hyperJumpDir;
         private bool collision;
+        private CollisionType collisionType = CollisionType.None;
         private SparkSate sparkSate = SparkSate.None;
         public SparkSate SparkState
         {
@@ -133,6 +134,8 @@ namespace MetroidDX.Player
         }
         void OnTriggerEnter2D(Collider2D other)
         {
+            if (sparkSate != SparkSate.Spark) return;
+
             if (other.CompareTag("Enemy"))
             {
                 EnemyHealth enemy = other.GetComponent<EnemyHealth>();
@@ -140,17 +143,31 @@ namespace MetroidDX.Player
                     enemy.Take(damage);
                 else
                     DisableAfterEnemy();
+                collisionType = CollisionType.Enemy;
             }
+
         }
-        private void OnCollisionEnter2D(Collision2D col)
+        private void OnCollisionEnter2D(Collision2D other)
         {
             if (sparkSate != SparkSate.Spark) return;
-            SpeedBlock speedBlock;
-            col.gameObject.TryGetComponent<SpeedBlock>(out speedBlock);
+            if (other.gameObject.CompareTag("Crumble"))
+            {
+                SpeedBlock speedBlock;
+                other.gameObject.TryGetComponent<SpeedBlock>(out speedBlock);
 
-            if (speedBlock != null)
-                speedBlock.DestroyAfterCollision();
+                if (speedBlock != null)
+                {
+                    collisionType = CollisionType.Speed;
+                    speedBlock.DestroyAfterCollision();
+                }
+
+            }
+            else if (other.gameObject.CompareTag("Suelo"))
+            {
+                collisionType = CollisionType.Ground;
+            }
         }
+
         private void DisableAfterEnemy()
         {
             DisableGhost();
@@ -182,6 +199,7 @@ namespace MetroidDX.Player
             shinesparkGhost[1].SetActive(true);
             shinesparkGhost[1].GetComponent<SpriteRenderer>().sprite = spriteRenderer.sprite;
             StartCoroutine(MovePowerGhost(perp));
+            collisionType = CollisionType.None;
             enabled = false;
         }
         private void ResetShine()
@@ -286,23 +304,27 @@ namespace MetroidDX.Player
             while (!collision)
             {
                 bool wallInFront = groundChecker.CheckWallInFront(hyperJumpDir.x);
-                groundChecker.CheckGround(hyperJumpDir.x, 1);
                 bool groundOverHead = groundChecker.groundOverHead;
                 if (wallInFront || groundOverHead)
                 {
+                    yield return new WaitUntil(() => collisionType == CollisionType.Ground);
                     OnCollision();
                     Invoke("DisableShinespark", 1.1f);
                     health.Take(impactDamage);
                 }
                 else
-                if (groundChecker.onSlope)
                 {
-                    ResetShine();
-                    DisableShinespark();
-                    playerController.RecoverSpeedBooster();
-                    SparkState = SparkSate.Charged;
-                    StartTail();
-                    StartFade();
+                    groundChecker.CheckGround(hyperJumpDir.x, 1);
+
+                    if (groundChecker.onSlope)
+                    {
+                        ResetShine();
+                        DisableShinespark();
+                        playerController.RecoverSpeedBooster();
+                        SparkState = SparkSate.Charged;
+                        StartTail();
+                        StartFade();
+                    }
                 }
                 timer += Time.deltaTime;
                 if (timer >= damageRate)
@@ -322,6 +344,10 @@ namespace MetroidDX.Player
                 rb.velocity = hyperJumpDir * shinesParkVel * Time.deltaTime;
                 yield return new WaitForFixedUpdate();
             }
+        }
+        private enum CollisionType
+        {
+            Ground, Speed, Enemy, None
         }
     }
     public enum SparkSate

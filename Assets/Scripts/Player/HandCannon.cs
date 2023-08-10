@@ -23,7 +23,6 @@ namespace MetroidDX.Player
         [SerializeField] JumpController jumpController;
         [SerializeField] PlayerInventory inventory;
         [SerializeField] float timeRunAiming;
-        public bool canShootBeams { get; set; } = true;
         public Action OnStand;
         private LimitedAmmo ammo;
         private int countableID;
@@ -32,6 +31,9 @@ namespace MetroidDX.Player
         public Action Fire { get; set; }
         private int pressCount = -1;
         private int shoot = Animator.StringToHash("Shoot");
+        private bool preparedToShoot;
+        private bool canShootBeams = true;
+        public bool shootPointBlocked { get; set; }
         //0: missiles, 1: super missiles, 2: super bombs, 3: bouncing bomb
         public Dictionary<int, LimitedAmmo> limitedAmmo { get; set; } = new();
         void Start()
@@ -50,7 +52,7 @@ namespace MetroidDX.Player
         }
         public (int, bool) AnimStates()
         {
-            return (shoot, fireType != ShootMode.None);
+            return (shoot, preparedToShoot);
         }
         public bool CheckLimitedAmmo(int id) => limitedAmmo.ContainsKey(id);
         private void AmmoSelection()
@@ -125,20 +127,18 @@ namespace MetroidDX.Player
         private IEnumerator CheckIfJumped()
         {
             yield return new WaitUntil(() => jumpController.jumpType != JumpType.None);
-            if (fireType == ShootMode.Normal)
-                fireType = ShootMode.None;
+            preparedToShoot = false;
         }
         private IEnumerator CancelFire()
         {
             StartCoroutine(nameof(CheckIfJumped));
             yield return new WaitForSeconds(timeRunAiming);
-            fireType = ShootMode.None;
+            preparedToShoot = false;
         }
         private void ChargedShoot()
         {
             pool.ActiveNextChargedPoolObject();
             int id = beamToShoot.GetComponent<MetroidDX.Player.Weapon.Weapon>().ID;
-            beamToShoot = beams.GetAmmoPrefab(id * -1);
             //back to normal beam
             beamToShoot = beams.GetAmmoPrefab(id);
         }
@@ -251,24 +251,24 @@ namespace MetroidDX.Player
         }
         public void CancelOnShinespark()
         {
-            if (fireType == ShootMode.Charged)
-            {
-                SetChargedShoot();
-                Fire();
-                SetNormalShoot();
-            }
-            FireCanceled();
+            fireType = ShootMode.None;
+            CancelInvoke(nameof(Charged));
+            Charge(false);
+            preparedToShoot = false;
         }
         public void SetNormalShoot() => Fire = NormalShoot;
         public void SetChargedShoot() => Fire = ChargedShoot;
         public void SetLimitedShoot() => Fire = LimitedShoot;
         public void OnFireStart(InputAction.CallbackContext context)
         {
+            if (shootPointBlocked && !pCont.onMorphball)
+                return;
             if (context.interaction is PressInteraction)
                 FireStarted();
 
             void FireStarted()
             {
+                preparedToShoot = true;
                 fireType = ShootMode.Normal;
                 if (pCont.groundState != GroundState.Morphball)
                     Fire();
@@ -278,6 +278,7 @@ namespace MetroidDX.Player
         }
         void FireCanceled()
         {
+            fireType = ShootMode.None;
             StopCoroutine(nameof(CancelFire));
             StartCoroutine(nameof(CancelFire));
             CancelInvoke(nameof(Charged));
@@ -304,12 +305,14 @@ namespace MetroidDX.Player
         }
         public void OnFirePerform(InputAction.CallbackContext context)
         {
-
+            if (shootPointBlocked && !pCont.onMorphball)
+                return;
             if (context.interaction is HoldInteraction)
                 FirePerformed();
 
             void FirePerformed()
             {
+                preparedToShoot = true;
                 if (inventory.ItemIsSelected(0) && canShootBeams)
                 {
                     StopCoroutine(nameof(CancelFire));

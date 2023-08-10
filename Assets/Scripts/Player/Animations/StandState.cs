@@ -15,5 +15,6 @@ public class StandState : StateMachineBehaviour
     override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
         playerController.groundState = newGroundState;
+        playerController.MoveOnCrouchAnimation();
     }
 }
