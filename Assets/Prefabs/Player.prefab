@@ -11017,10 +11017,10 @@ MonoBehaviour:
   skinSwapper: {fileID: 5876600726841306740}
   shinespark: {fileID: 5992512962085593907}
   handCannon: {fileID: 1086071670}
-  capsule: {fileID: 1086071663}
   edge: {fileID: 4824138708365256273}
   headCollider: {fileID: 3420884590425336422}
   spriteRenderer: {fileID: 4423377101258200405}
+  capsule: {fileID: 1086071663}
 --- !u!82 &8898891342960035912
 AudioSource:
   m_ObjectHideFlags: 0
@@ -11153,9 +11153,9 @@ MonoBehaviour:
   suit: {fileID: 0}
   power: {fileID: 11400000, guid: 402d6c0dd14b6334e95b4579216593ee, type: 2}
   gravity: {fileID: 11400000, guid: 353563f996c6afa44952ee87b053e45f, type: 2}
-  alpha: {fileID: 0}
-  varia: {fileID: 0}
-  healthPassive: {fileID: 2967193978571871167}
+  alpha: {fileID: 11400000, guid: 58a5b4adccf5b344a8f24a0cacc43e47, type: 2}
+  varia: {fileID: 11400000, guid: f2a1644c135915340ae45a9ed2e98f60, type: 2}
+  alphaSuit: {fileID: 2967193978571871167}
 --- !u!114 &210899527
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11283,6 +11283,12 @@ MonoBehaviour:
   jumpController: {fileID: 1086071677}
   inventory: {fileID: 210899527}
   timeRunAiming: 2
+  missileSupplyTextChange:
+    m_PersistentCalls:
+      m_Calls: []
+  superSupplyTextChange:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &1086071677
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11298,7 +11304,7 @@ MonoBehaviour:
   checkRadius: 0.08
   timeInWall: 0.12
   jumpTime: 0.45
-  bounceTime: 0.35
+  bounceTime: 0.3
   jumpForce: 15
   dashForce: 7666
   dashingTime: 0.2
@@ -11310,7 +11316,7 @@ MonoBehaviour:
     m_Bits: 8
   groundChecker: {fileID: 210899528}
   bouncesAmount: 3
-  ySpeedToBounce: -0.65
+  ySpeedToBounce: -0.2
   onScrew:
     m_PersistentCalls:
       m_Calls:
@@ -11365,11 +11371,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 8898891342960035920}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 03d76d3b38e13e84e90b859c6e63b320, type: 3}
+  m_Script: {fileID: 11500000, guid: 84e04e5e5f401de4ba082adfa691f3da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  amount: 1
-  rate: 2
+  spikeDamage: 7.5
 --- !u!114 &4699348671982735275
 MonoBehaviour:
   m_ObjectHideFlags: 0

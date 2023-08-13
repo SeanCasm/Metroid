@@ -312,6 +312,7 @@ GameObject:
   - component: {fileID: 36190888}
   - component: {fileID: 36190887}
   - component: {fileID: 36190886}
+  - component: {fileID: 36190893}
   m_Layer: 5
   m_Name: Item (2)
   m_TagString: Untagged
@@ -469,13 +470,13 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2078158348}
         m_TargetAssemblyTypeName: MetroidDX.Player.HandCannon, Assembly-CSharp
-        m_MethodName: SetReserve
-        m_Mode: 2
+        m_MethodName: FillSupers
+        m_Mode: 1
         m_Arguments:
-          m_ObjectArgument: {fileID: 11400000, guid: 90a89907ca760b445bcadb1e54f61d37, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ReserveInfo, Assembly-CSharp
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -519,6 +520,102 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 36190884}
   m_CullTransparentMesh: 0
+--- !u!82 &36190893
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 36190884}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 24300002, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
+  m_audioClip: {fileID: 8300000, guid: 97f6888cab4aadf419e441a7f266553f, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &41605575
 GameObject:
   m_ObjectHideFlags: 0
@@ -2710,18 +2807,6 @@ MonoBehaviour:
       - m_Target: {fileID: 827539493}
         m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
         m_MethodName: Play
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 136748311}
-        m_TargetAssemblyTypeName: ButtonItem, Assembly-CSharp
-        m_MethodName: SetStatus
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -7360,7 +7445,6 @@ MonoBehaviour:
   - {fileID: 1103277886}
   - {fileID: 337250196}
   - {fileID: 2080154207}
-  - {fileID: 136748311}
   - {fileID: 2032706767}
   - {fileID: 984622617}
   - {fileID: 48479620}
@@ -7371,6 +7455,7 @@ MonoBehaviour:
   - {fileID: 1088522989}
   - {fileID: 1549550866}
   - {fileID: 1144712876}
+  - {fileID: 136748311}
   - {fileID: 2004866397}
   - {fileID: 36190889}
   selected: {r: 0.3254902, g: 0.3254902, b: 0.7058824, a: 1}
@@ -9227,14 +9312,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1728978587}
     - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: limitX
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: limitY
-      value: 12
-      objectReference: {fileID: 0}
-    - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
       propertyPath: mapVCAM
       value: 
       objectReference: {fileID: 698017216}
@@ -9242,10 +9319,6 @@ PrefabInstance:
       propertyPath: upArrow
       value: 
       objectReference: {fileID: 1198131367}
-    - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: gameMenu
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
       propertyPath: downArrow
       value: 
@@ -9262,14 +9335,6 @@ PrefabInstance:
       propertyPath: rightArrow
       value: 
       objectReference: {fileID: 41605575}
-    - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: mainTilemap
-      value: 
-      objectReference: {fileID: 684591090}
-    - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: newOrthoSize
-      value: 25
-      objectReference: {fileID: 0}
     - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
       propertyPath: fullscreenMap
       value: 
@@ -9310,106 +9375,6 @@ PrefabInstance:
       propertyPath: enable.m_PersistentCalls.m_Calls.Array.data[3].m_Target
       value: 
       objectReference: {fileID: 1761558082}
-    - target: {fileID: 2103256796, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: m_Materials.Array.data[0]
-      value: 
-      objectReference: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
-    - target: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: itemTilemap
-      value: 
-      objectReference: {fileID: 684591088}
-    - target: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: rooms.Array.size
-      value: 22
-      objectReference: {fileID: 0}
-    - target: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: rooms.Array.data[0]
-      value: 
-      objectReference: {fileID: 3155356245516906988, guid: d0d74d9af31af844ba81279becb374fb, type: 3}
-    - target: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: rooms.Array.data[1]
-      value: 
-      objectReference: {fileID: 812670401058135432, guid: 65e6444899279224397c7a47707430c7, type: 3}
-    - target: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: rooms.Array.data[2]
-      value: 
-      objectReference: {fileID: 1779726077462006116, guid: b3939f377d87f1d448b7af6e6c9b7414, type: 3}
-    - target: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: rooms.Array.data[3]
-      value: 
-      objectReference: {fileID: 3528804170375027385, guid: 7f8802b4d11c3254f908a87e796875af, type: 3}
-    - target: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: rooms.Array.data[4]
-      value: 
-      objectReference: {fileID: 6252094298261356416, guid: 784f0d1948601bf459a2748314b5d4c0, type: 3}
-    - target: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: rooms.Array.data[5]
-      value: 
-      objectReference: {fileID: 5475911006536251893, guid: 746c261a184117945b0a8a542aa408dc, type: 3}
-    - target: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: rooms.Array.data[6]
-      value: 
-      objectReference: {fileID: 2376543243906293861, guid: 38f266ea4cce881459c67de487906b74, type: 3}
-    - target: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: rooms.Array.data[7]
-      value: 
-      objectReference: {fileID: 4919689935207890824, guid: f993c6c3e1e348e4b897533e7b60d3c2, type: 3}
-    - target: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: rooms.Array.data[8]
-      value: 
-      objectReference: {fileID: 4087575457884273831, guid: 789d449a2300c87488a929f3df1ea493, type: 3}
-    - target: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: rooms.Array.data[9]
-      value: 
-      objectReference: {fileID: 6719295776065530034, guid: 5804656971fcd7c43897ffbdd8aed598, type: 3}
-    - target: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: rooms.Array.data[10]
-      value: 
-      objectReference: {fileID: 535454994141478320, guid: d738fe9de29f8544fb8e5a6ab26b9c6a, type: 3}
-    - target: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: rooms.Array.data[11]
-      value: 
-      objectReference: {fileID: 6768820201958573926, guid: d6d3125863fd5ef4694f2cd0358b79d8, type: 3}
-    - target: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: rooms.Array.data[12]
-      value: 
-      objectReference: {fileID: 3355296879268220090, guid: 6bc44aeaa2a2f6348b99bd2191d7d17a, type: 3}
-    - target: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: rooms.Array.data[13]
-      value: 
-      objectReference: {fileID: 1105307253420233529, guid: 641133737b06c104d9e4bb90012b0b93, type: 3}
-    - target: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: rooms.Array.data[14]
-      value: 
-      objectReference: {fileID: 6357831773363782802, guid: 414c432b5ce22e94cb0c9a80a3dccbe5, type: 3}
-    - target: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: rooms.Array.data[15]
-      value: 
-      objectReference: {fileID: 8522300303193121874, guid: ff31435c05d879e42bb5207f7e04e554, type: 3}
-    - target: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: rooms.Array.data[16]
-      value: 
-      objectReference: {fileID: 6408891718738480744, guid: a95d288cfbd2a0c49ab932047ffcba52, type: 3}
-    - target: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: rooms.Array.data[17]
-      value: 
-      objectReference: {fileID: 8470826365963584871, guid: 858b852dd89645542a6ca336b4d68466, type: 3}
-    - target: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: rooms.Array.data[18]
-      value: 
-      objectReference: {fileID: 9162071596278810580, guid: 94a646d4ef2cf34449a1784a22c826d0, type: 3}
-    - target: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: rooms.Array.data[19]
-      value: 
-      objectReference: {fileID: 3263162076910793806, guid: 45969518639f21e47a485b9f952c1a08, type: 3}
-    - target: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: rooms.Array.data[20]
-      value: 
-      objectReference: {fileID: 4502976238503897846, guid: 4f494aadca583b6429db73feecbeb598, type: 3}
-    - target: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: rooms.Array.data[21]
-      value: 
-      objectReference: {fileID: 1967283634595599603, guid: be1bb81f7593a0444b4d1ed6e4e0b47a, type: 3}
     - target: {fileID: 3896840322745034202, guid: 347762ab402225348919782621c565d3, type: 3}
       propertyPath: m_RootOrder
       value: 12
@@ -9458,10 +9423,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Map
       objectReference: {fileID: 0}
-    - target: {fileID: 8662886975845139099, guid: 347762ab402225348919782621c565d3, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_AddedGameObjects: []
   m_SourcePrefab: {fileID: 100100000, guid: 347762ab402225348919782621c565d3, type: 3}
@@ -9481,11 +9442,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1255841038, guid: 347762ab402225348919782621c565d3, type: 3}
   m_PrefabInstance: {fileID: 684591085}
   m_PrefabAsset: {fileID: 0}
---- !u!1839735485 &684591088 stripped
-Tilemap:
-  m_CorrespondingSourceObject: {fileID: 2103256797, guid: 347762ab402225348919782621c565d3, type: 3}
-  m_PrefabInstance: {fileID: 684591085}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &684591089 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
@@ -9497,11 +9453,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8da214c203f2064fb5186f7ec551230, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1839735485 &684591090 stripped
-Tilemap:
-  m_CorrespondingSourceObject: {fileID: 7289438451513172898, guid: 347762ab402225348919782621c565d3, type: 3}
-  m_PrefabInstance: {fileID: 684591085}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &693996256
 GameObject:
   m_ObjectHideFlags: 0
@@ -14277,18 +14228,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1088522989}
-        m_TargetAssemblyTypeName: ButtonItem, Assembly-CSharp
-        m_MethodName: SetStatus
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &1088522991
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14411,7 +14350,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 5/5
+  m_text: 10/10
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e0bc7316b831895409af05f5b6d1fe8a, type: 2}
   m_sharedMaterial: {fileID: -2505632746982689885, guid: e0bc7316b831895409af05f5b6d1fe8a, type: 2}
@@ -15381,6 +15320,7 @@ GameObject:
   - component: {fileID: 1144712874}
   - component: {fileID: 1144712873}
   - component: {fileID: 1144712872}
+  - component: {fileID: 1144712880}
   m_Layer: 5
   m_Name: Item
   m_TagString: Untagged
@@ -15605,6 +15545,102 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1144712870}
   m_CullTransparentMesh: 0
+--- !u!82 &1144712880
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1144712870}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 24300002, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
+  m_audioClip: {fileID: 8300000, guid: 0b678a875ea4f8f4abd4c2daca321006, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1174049472
 GameObject:
   m_ObjectHideFlags: 0
@@ -18963,7 +18999,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 10/10
+  m_text: 5/5
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e0bc7316b831895409af05f5b6d1fe8a, type: 2}
   m_sharedMaterial: {fileID: -2505632746982689885, guid: e0bc7316b831895409af05f5b6d1fe8a, type: 2}
@@ -20101,18 +20137,6 @@ MonoBehaviour:
       - m_Target: {fileID: 827539493}
         m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
         m_MethodName: Play
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1549550866}
-        m_TargetAssemblyTypeName: ButtonItem, Assembly-CSharp
-        m_MethodName: SetStatus
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -25995,6 +26019,7 @@ GameObject:
   - component: {fileID: 2004866396}
   - component: {fileID: 2004866395}
   - component: {fileID: 2004866394}
+  - component: {fileID: 2004866401}
   m_Layer: 5
   m_Name: Item (1)
   m_TagString: Untagged
@@ -26152,9 +26177,9 @@ MonoBehaviour:
           m_StringArgument: Gravity Suit
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
-        m_MethodName: Play
+      - m_Target: {fileID: 2078158348}
+        m_TargetAssemblyTypeName: MetroidDX.Player.HandCannon, Assembly-CSharp
+        m_MethodName: FillMissiles
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -26202,6 +26227,102 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2004866392}
   m_CullTransparentMesh: 0
+--- !u!82 &2004866401
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2004866392}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 24300002, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
+  m_audioClip: {fileID: 8300000, guid: 97f6888cab4aadf419e441a7f266553f, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &2032706760
 GameObject:
   m_ObjectHideFlags: 0
@@ -27714,6 +27835,74 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
       propertyPath: supplyTextChange.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 1086071670, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: supplyTextChange.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1086071670, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: superSupplyTextChange.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1086071670, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: missileSupplyTextChange.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1086071670, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: supplyTextChange.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1086071670, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: superSupplyTextChange.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1086071670, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: supplyTextChange.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1086071670, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: missileSupplyTextChange.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1086071670, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: superSupplyTextChange.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 36190886}
+    - target: {fileID: 1086071670, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: missileSupplyTextChange.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2004866394}
+    - target: {fileID: 1086071670, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: superSupplyTextChange.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1086071670, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: superSupplyTextChange.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: UpdateText
+      objectReference: {fileID: 0}
+    - target: {fileID: 1086071670, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: missileSupplyTextChange.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1086071670, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: missileSupplyTextChange.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: UpdateText
+      objectReference: {fileID: 0}
+    - target: {fileID: 1086071670, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: superSupplyTextChange.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MetroidDX.Game.UI.Supply, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1086071670, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: missileSupplyTextChange.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MetroidDX.Game.UI.Supply, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1086071670, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: superSupplyTextChange.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 1086071670, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: missileSupplyTextChange.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 1560052695, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}

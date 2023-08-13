@@ -4,6 +4,7 @@ using UnityEngine;
 using MetroidDX.Player.Weapon;
 using System;
 using UnityEngine.InputSystem;
+using UnityEngine.Events;
 using UnityEngine.InputSystem.Interactions;
 using MetroidDX.Data;
 using MetroidDX.GameInput;
@@ -23,6 +24,8 @@ namespace MetroidDX.Player
         [SerializeField] JumpController jumpController;
         [SerializeField] PlayerInventory inventory;
         [SerializeField] float timeRunAiming;
+        [SerializeField] UnityEvent<int, int> missileSupplyTextChange;
+        [SerializeField] UnityEvent<int, int> superSupplyTextChange;
         public Action OnStand;
         private LimitedAmmo ammo;
         private int countableID;
@@ -34,6 +37,7 @@ namespace MetroidDX.Player
         private bool preparedToShoot;
         private bool canShootBeams = true;
         public bool shootPointBlocked { get; set; }
+        private Coroutine fillingCoroutine;
         //0: missiles, 1: super missiles, 2: super bombs, 3: bouncing bomb
         public Dictionary<int, LimitedAmmo> limitedAmmo { get; set; } = new();
         void Start()
@@ -192,7 +196,7 @@ namespace MetroidDX.Player
         public void LoadData(PersistentData data)
         {
             limitedAmmo.Clear();
-            foreach (KeyValuePair<int, (int, int)> item in data.ammoMunition)
+            foreach (KeyValuePair<int, (int, int)> item in data.ammunition)
             {
                 limitedAmmo.Add(
                     item.Key,
@@ -245,10 +249,6 @@ namespace MetroidDX.Player
                 item.Value.SetFullCapacity();
             }
         }
-        public void SetReserve(ItemInfo reserveInfo)
-        {
-            StartCoroutine(nameof(FillReserves), reserveInfo);
-        }
         public void CancelOnShinespark()
         {
             fireType = ShootMode.None;
@@ -261,7 +261,7 @@ namespace MetroidDX.Player
         public void SetLimitedShoot() => Fire = LimitedShoot;
         public void OnFireStart(InputAction.CallbackContext context)
         {
-            if (shootPointBlocked && !pCont.onMorphball)
+            if (shootPointBlocked && !pCont.isOnMorphball)
                 return;
             if (context.interaction is PressInteraction)
                 FireStarted();
@@ -305,7 +305,7 @@ namespace MetroidDX.Player
         }
         public void OnFirePerform(InputAction.CallbackContext context)
         {
-            if (shootPointBlocked && !pCont.onMorphball)
+            if (shootPointBlocked && !pCont.isOnMorphball)
                 return;
             if (context.interaction is HoldInteraction)
                 FirePerformed();
@@ -332,14 +332,52 @@ namespace MetroidDX.Player
             if (context.interaction is HoldInteraction)
                 DisableSelection(true);
         }
-        private IEnumerator FillReserves(ItemInfo reserveInfo)
+        public void AddReserve(int id, int amount)
         {
-            var ammo = limitedAmmo[reserveInfo.itemRef.id];
-            while (!ammo.isFullCapacity)
+            if (limitedAmmo.ContainsKey(id))
             {
-                ammo.AddReserve(1);
-                yield return new WaitForSeconds(.05f);
+                limitedAmmo[id].AddReserveCapacity(amount);
+                UnityEvent<int, int> supplyUpdate = id == 0 ? missileSupplyTextChange : superSupplyTextChange;
+                supplyUpdate?.Invoke(amount, amount);
             }
+        }
+        /// <summary>
+        /// Fiils the missiles ammo count from UI
+        /// </summary>
+        public void FillMissiles()
+        {
+            if (fillingCoroutine == null && !limitedAmmo[0].isFullCapacity)
+                fillingCoroutine = StartCoroutine(nameof(StartFillingReserves), limitedAmmo[0]);
+            else if (fillingCoroutine != null)
+            {
+                StopCoroutine(fillingCoroutine);
+                fillingCoroutine = null;
+            }
+        }
+        /// <summary>
+        /// Fills the super missiles ammo count from UI
+        /// </summary>
+        public void FillSupers()
+        {
+            if (fillingCoroutine == null && !limitedAmmo[1].isFullCapacity)
+                fillingCoroutine = StartCoroutine(nameof(StartFillingReserves), limitedAmmo[1]);
+            else if (fillingCoroutine != null)
+            {
+                StopCoroutine(fillingCoroutine);
+                fillingCoroutine = null;
+            }
+        }
+        private IEnumerator StartFillingReserves(LimitedAmmo ammo)
+        {
+            UnityEvent<int, int> supplyUpdate = ammo.iD == 0 ? missileSupplyTextChange : superSupplyTextChange;
+            while (!ammo.isFullCapacity && ammo.actualReserve > 0)
+            {
+                ammo.Add(1);
+                ammo.actualReserve--;
+                supplyUpdate?.Invoke(ammo.actualReserve, ammo.maxReserve);
+                yield return new WaitForSecondsRealtime(.05f);
+            }
+            fillingCoroutine = null;
         }
 
     }

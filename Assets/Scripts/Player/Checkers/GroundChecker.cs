@@ -98,20 +98,24 @@ namespace MetroidDX.Player
         {
             float spinOffset
             = jumpController.jumpType == JumpType.Moving
-            && !playerController.onMorphball
+            && !playerController.isOnMorphball
             ? capsule.size.y / 2
             : 0;
             yield return new WaitForEndOfFrame();
-            rigid.MovePosition(new Vector2(rigid.position.x, yGround + spinOffset));
-            RaycastHit2D midHit = Physics2D.Raycast(
-                    transform.position
-                    , -transform.up
-                    , curGroundDis
-                    , groundLayer
-                );
-            if (midHit)
-                transform.position = midHit.point;
+            if (jumpController.jumpType == JumpType.Moving && !playerController.isOnMorphball)
+            {
+                rigid.MovePosition(new Vector2(rigid.position.x, yGround + spinOffset));
+                RaycastHit2D midHit = Physics2D.Raycast(
+                        transform.position
+                        , -transform.up
+                        , curGroundDis
+                        , groundLayer
+                    );
+                if (midHit)
+                    transform.position = midHit.point;
+            }
             isGrounded = true;
+            yield return new WaitForEndOfFrame();
             jumpController.FirstOnGround();
 
         }

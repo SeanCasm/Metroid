@@ -26,6 +26,7 @@ namespace MetroidDX.Player.Health
         public int eTanks { get; set; }
         public int eReserves { get; private set; }
         public int eMaxReserves { get; private set; }
+        public bool hasHealth => curHealth > 0;
         private PlayerController player;
         private AudioSource audioPlayer;
         private PersistentData data;
@@ -146,8 +147,8 @@ namespace MetroidDX.Player.Health
                 SetDamage(amount);
             }
         }
-        public void ConstantDamage(int damageAmount) => SetDamage(damageAmount);
-        public void ShinesparkDamage(int damageAmount) => Damage(damageAmount);
+        public void TakeConstantly(int damageAmount) => SetDamage(damageAmount);
+        public void TakeByBurn(int damageAmount) => Damage(damageAmount, false);
         /// <summary>
         /// Adds health points to player health count
         /// </summary>
@@ -234,10 +235,12 @@ namespace MetroidDX.Player.Health
                 audioPlayer.Play();
             }
         }
-        private void Damage(int amount)
+        private void Damage(int amount, bool burnDamage = true)
         {
-            if (skinSwapper.isUsingGravity)
-                amount *= (3 / 4);
+            if (skinSwapper.isUsingGravity && burnDamage)
+                amount = (int)(amount * 0.75f);
+            if (skinSwapper.isUsingVaria && !burnDamage)
+                return;
             health -= amount;
 
             if (curHealth <= 0)

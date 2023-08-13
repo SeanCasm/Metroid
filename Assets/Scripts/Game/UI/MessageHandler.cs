@@ -21,6 +21,7 @@ namespace MetroidDX.Game.UI
         private Animator animator;
         public bool infoAvailable { get; private set; }
         public string itemName { get; private set; }
+        private Coroutine currentMessage;
         private void OnEnable()
         {
             PlayerEvents.current.onPlayerDeathStart += HideMessage;
@@ -44,8 +45,10 @@ namespace MetroidDX.Game.UI
             grabImage.SetActive(showInfoInput);
             infoMsg.SetActive(showInfoInput);
             HideMessage();
-            StopAllCoroutines();
-            StartCoroutine(ShowMessage(msg, hideIn, sprite));
+            animator.Rebind();
+            if (currentMessage != null)
+                StopCoroutine(currentMessage);
+            currentMessage = StartCoroutine(ShowMessage(msg, hideIn, sprite));
         }
         IEnumerator ShowMessage(string msg, float hideIn, Sprite sprite)
         {
@@ -56,13 +59,12 @@ namespace MetroidDX.Game.UI
                 for (int i = 0; i < msg.Length; i++)
                 {
                     panelText.text = panelText.text + msg[i];
-                    yield return new WaitForSeconds(charSpeed);
+                    yield return new WaitForSecondsRealtime(charSpeed);
                 }
             }
-            yield return new WaitForSeconds(hideIn);
+            yield return new WaitForSecondsRealtime(hideIn);
             animator.SetTrigger("End");
             infoAvailable = false;
-            itemName = "";
         }
         public void HideMessage()
         {

@@ -6,7 +6,6 @@ namespace MetroidDX.Events
     {
         public static PlayerEvents current;
         public event Action onPlayerDeathStart, onResetController, onDashStart, onDashCompleteLoad, onVulnerable;
-        public event Action<bool> onGravity;
         public event Func<bool> onDownflash;
         public event Action onCrystalFlash;
         public event Func<bool> onHealthFlash;
@@ -50,11 +49,6 @@ namespace MetroidDX.Events
         {
             if (onPlayerDeathStart != null)
                 onPlayerDeathStart();
-        }
-        public void Gravity(bool applySlow)
-        {
-            if (onGravity != null)
-                onGravity(applySlow);
         }
         public void ResetController()
         {

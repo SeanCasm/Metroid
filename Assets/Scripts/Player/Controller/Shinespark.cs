@@ -330,7 +330,7 @@ namespace MetroidDX.Player
                 if (timer >= damageRate)
                 {
                     timer = 0;
-                    health.ShinesparkDamage(1);
+                    health.TakeByBurn(1);
                 }
                 playerController.CapsulePosition();
                 yield return new WaitForEndOfFrame();

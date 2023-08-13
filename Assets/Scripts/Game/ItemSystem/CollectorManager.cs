@@ -75,14 +75,15 @@ namespace MetroidDX.Game.Scenario.Items
                     SetAmmo(reserve, 3);
                     break;
                 case ReserveType.Special:
-                    SetSpecialReserve(reserve);
                     break;
                 case ReserveType.ReserveTank:
-                    SetReserve(reserve);
+                    SetEnergyReserve(reserve);
                     break;
                 case ReserveType.ReserveMissile:
+                    SetAmmoReserve(0, reserve);
                     break;
                 case ReserveType.ReserveSuper:
+                    SetAmmoReserve(1, reserve);
                     break;
             }
             playerInventory.AddReserve(reserve.id);
@@ -90,14 +91,18 @@ namespace MetroidDX.Game.Scenario.Items
             audioPlayer.Play();
             Destroy(reserve.gameObject);
         }
-        private void SetSpecialReserve(ReserveAcquired reserve)
+        private void SetAmmoReserve(int limitedAmmoId, ReserveAcquired reserve)
         {
-        }
-        private void SetReserve(ReserveAcquired reserve)
-        {
-            playerHealth.AddEnergyReserve(reserve.Amount);
+            gun.AddReserve(limitedAmmoId, reserve.Amount);
             buttonEssentials.SetButton(reserve.itemInfo.id);
             notesMenu.AddItem(reserve.itemInfo.id);
+        }
+        private void SetEnergyReserve(ReserveAcquired reserve)
+        {
+            int id = reserve.itemInfo.id;
+            playerHealth.AddEnergyReserve(reserve.Amount);
+            buttonEssentials.SetButton(id);
+            notesMenu.AddItem(id);
         }
         private void SetAmmo(ReserveAcquired reserve, int id)
         {
@@ -139,6 +144,7 @@ namespace MetroidDX.Game.Scenario.Items
         public void HandlePickupReserve(ReserveAcquired reserveItem)
         {
             SetPickupMessage($"{reserveItem.itemInfo.itemName}", reserveItem.itemInfo.icon);
+            notesMenu.AddItem(reserveItem.itemInfo);
             ReserveAcquired(reserveItem);
         }
         private void SetPickupMessage(string msg, Sprite itemSprite)

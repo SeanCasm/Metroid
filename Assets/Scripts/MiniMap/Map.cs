@@ -25,9 +25,11 @@ public class Map : MonoBehaviour
     private RenderTexture mainCamRenderTex, expandedTexture;
     private Vector2 initialPosition;
     private Transform trParent => mapVCAM.transform.parent;
-    InputActionMap am;
+    private AudioSource audioSource;
+    private InputActionMap am;
     private void Start()
     {
+        audioSource = GetComponent<AudioSource>();
         expandedTexture = new RenderTexture(Screen.width, Screen.height, 24);
         fullscreenMap.texture = expandedTexture;
     }
@@ -54,7 +56,6 @@ public class Map : MonoBehaviour
     }
     public void Button_Enable()
     {
-        MessageHandler.instance.HideMessage();
         enable?.Invoke();
         mainCamRenderTex = mapMainCam.targetTexture;
         mapMainCam.targetTexture = expandedTexture;
@@ -90,26 +91,26 @@ public class Map : MonoBehaviour
     {
         float dir = context.ReadValue<float>();
         if (context.started)
-            StartCoroutine("MoveWS", dir);
+            StartCoroutine(nameof(MoveWS), dir);
     }
     public void OnWSCanceled(InputAction.CallbackContext context)
     {
         float dir = context.ReadValue<float>();
         if (context.canceled)
-            StopCoroutine("MoveWS");
+            StopCoroutine(nameof(MoveWS));
     }
 
     public void OnADStarted(InputAction.CallbackContext context)
     {
         float dir = context.ReadValue<float>();
         if (context.started)
-            StartCoroutine("MoveAD", dir);
+            StartCoroutine(nameof(MoveAD), dir);
     }
     public void OnADCanceled(InputAction.CallbackContext context)
     {
         float dir = context.ReadValue<float>();
         if (context.canceled)
-            StopCoroutine("MoveAD");
+            StopCoroutine(nameof(MoveAD));
     }
 
     public void OnSubmit(InputAction.CallbackContext context)
@@ -126,10 +127,16 @@ public class Map : MonoBehaviour
         if (context.started)
             Button_Disable();
     }
+    private void PlayClip()
+    {
+        if (!audioSource.isPlaying)
+            audioSource.Play();
+    }
     IEnumerator MoveAD(float x)
     {
         while (x != 0)
         {
+            PlayClip();
             trParent.position = new Vector3(
                 Mathf.Clamp(trParent.position.x + (movementSpeed * x), pointer.position.x - limitX, pointer.position.x + limitX),
                 trParent.position.y,
@@ -140,13 +147,14 @@ public class Map : MonoBehaviour
 
             if (trParent.position.x <= pointer.position.x - limitX) leftArrow.SetActive(false);
             else leftArrow.SetActive(true);
-            yield return new WaitForSecondsRealtime(.1f);
+            yield return new WaitForEndOfFrame();
         }
     }
     IEnumerator MoveWS(float y)
     {
         while (y != 0)
         {
+            PlayClip();
             trParent.position = new Vector3(
                 trParent.position.x,
                 Mathf.Clamp(trParent.position.y + (movementSpeed * y), pointer.position.y - limitY, pointer.position.y + limitY),
@@ -157,7 +165,7 @@ public class Map : MonoBehaviour
 
             if (trParent.position.y <= pointer.position.y - limitY) downArrow.SetActive(false);
             else downArrow.SetActive(true);
-            yield return new WaitForSecondsRealtime(.1f);
+            yield return new WaitForEndOfFrame();
         }
     }
 }

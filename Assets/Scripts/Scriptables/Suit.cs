@@ -1,9 +1,10 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 [CreateAssetMenu(fileName = "new Suit", menuName = "ScriptableObjects/Player/Suit")]
 public class Suit : ScriptableObject
 {
+    public string suitName = "";
+    public bool equipped;
     public Sprite portait;
-    public Sprite[] suitLeft,suitRight;
+    public Sprite[] suitLeft, suitRight;
+    public int priority;
 }

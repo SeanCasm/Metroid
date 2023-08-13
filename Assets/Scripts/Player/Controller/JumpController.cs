@@ -83,7 +83,7 @@ namespace MetroidDX.Player
                     break;
                 case JumpType.Default:
                     JumpState();
-                    if (playerController.onMorphball)
+                    if (playerController.isOnMorphball)
                         controllerAudio.PlayMorphJump();
 
                     break;
@@ -142,7 +142,7 @@ namespace MetroidDX.Player
 
             JumpState();
 
-            if (playerController.onMorphball)
+            if (playerController.isOnMorphball)
                 controllerAudio.PlayMorphJump();
         }
 
@@ -186,14 +186,15 @@ namespace MetroidDX.Player
             anim.SetBool(spin, isOnSpinJump && !spaceEnable);
             anim.SetBool(idleJump, jumpType == JumpType.Default);
             anim.SetBool(space, spaceJump);
-            anim.SetBool(screw, screwAttack && !onAirShoot && !playerController.isAiming && !playerController.onMorphball);
+            anim.SetBool(screw, screwAttack && !onAirShoot && !playerController.isAiming && !playerController.isOnMorphball);
             anim.SetBool(fall, isFalling);
         }
         public bool FirstOnGround()
         {
             onAirShoot = firstSpaceJump = isFalling = isJumping = firstAir = false;
-            if (playerController.onMorphball && rb.velocity.y <= ySpeedToBounce)
+            if (playerController.isOnMorphball)
             {
+                groundChecker.canCheckGround = false;
                 SetJump(JumpType.Bounce);
                 return true;
             }
@@ -219,7 +220,7 @@ namespace MetroidDX.Player
                 if (groundState != GroundState.Crouched)
                     Jump(currentJumpForce);
 
-                if (playerController.onMoonWalk)
+                if (playerController.isOnMoonWalk)
                 {
                     playerController.groundState = GroundState.Stand;
                     playerController.StartedHorizontal();
@@ -269,7 +270,7 @@ namespace MetroidDX.Player
             void OnMoving()
             {
                 //fix morphball space jump
-                if (playerController.onMorphball && !groundChecker.isGrounded)
+                if (playerController.isOnMorphball && !groundChecker.isGrounded)
                     playerController.groundState = GroundState.Stand;
 
                 if (groundChecker.isGrounded && !firstSpaceJump)
@@ -345,7 +346,7 @@ namespace MetroidDX.Player
         public void Jump(float jumpForce)
         {
             currentJumpForce = jumpForce;
-            bool onMorph = playerController.onMorphball;
+            bool onMorph = playerController.isOnMorphball;
             bool canStickyToWall = playerController.canStickyToWall;
 
             if (isOnSpinJump && !spaceJump && !onMorph && dashEnable && dashState == DashState.Waiting && !wallBehind.canWalljump)
@@ -446,7 +447,7 @@ namespace MetroidDX.Player
         }
         public void JumpByBomb()
         {
-            if (playerController.onMorphball)
+            if (playerController.isOnMorphball)
                 SetJump(JumpType.Bomb);
         }
 
@@ -470,7 +471,7 @@ namespace MetroidDX.Player
             //     jumpTimeCounter = 0;
             // }
 
-            if (jumpType == JumpType.None && !playerController.onMorphball)
+            if (jumpType == JumpType.None && !playerController.isOnMorphball)
                 isFalling = groundChecker.canCheckGround = true;
         }
 

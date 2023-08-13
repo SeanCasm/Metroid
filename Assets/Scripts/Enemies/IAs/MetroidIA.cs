@@ -80,7 +80,7 @@ namespace MetroidDX.Enemies.IA
         }
         void Damage()
         {
-            pHealth.ConstantDamage(enemyHealth.collideDamage);
+            pHealth.TakeConstantly(enemyHealth.collideDamage);
         }
     }
 }

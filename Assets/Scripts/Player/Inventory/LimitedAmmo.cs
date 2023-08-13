@@ -31,11 +31,7 @@ namespace MetroidDX.Player
         public void AddReserveCapacity(int amount)
         {
             this.maxReserve += amount;
-        }
-        public void AddReserve(int amount)
-        {
-            if (this.actualAmmo + amount <= this.maxReserve)
-                this.actualAmmo += amount;
+            this.actualReserve += amount;
         }
         public void AddCapacity(int amount)
         {

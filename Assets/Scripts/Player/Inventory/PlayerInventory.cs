@@ -200,14 +200,12 @@ namespace MetroidDX.Player
             {
                 skin.SetGravitySuit(true);
                 playerController.RecoverSpeed();
-                PlayerEvents.current.Gravity(true);
                 buttonEssentials.SetButton(3, true);
             }
             else
             {
                 skin.SetGravitySuit(false);
                 buttonEssentials.SetButton(3, false);
-                PlayerEvents.current.Gravity(false);
             }
         }
         public void SetAlphaSuit()

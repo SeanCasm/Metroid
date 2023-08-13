@@ -8,7 +8,6 @@ using System.Linq;
 namespace MetroidDX.Data
 {
     [System.Serializable]
-    ///TODO:Add more data to save
     public class PersistentData
     {
         public int totalETanks, currentETanks, health;
@@ -19,21 +18,21 @@ namespace MetroidDX.Data
         public string actualRoom;
         public List<int> reserve = new();
         public List<int> tasks = new();
-        public Dictionary<int, (int, int)> ammoMunition = new();//id and (max,actual) munition
+        public Dictionary<int, (int max, int actual)> ammunition = new();
         public List<(int id, bool selected)> items = new();
-        public List<int> allBosses = new();
-        public List<int> allGadora = new();
+        public List<int> bossesList = new();
+        public List<int> gadorasList = new();
         public List<int> mapTerminals = new();
         public List<int> cinematics = new();
         public List<(string, int, bool, bool, int, int, string[])> tileInfo = new();
         public List<int> doorsUnlocked = new();
         public string timeString;
         public float time;
-        public PersistentData(PlayerInventory inventory, PlayerHealth energy, GameMapData map, HandCannon gun)
+        public PersistentData(PlayerInventory inventory, PlayerHealth health, GameMapData map, HandCannon gun)
         {
             actualRoom = RuntimeData.instance.sectorName;
 
-            ammoMunition = gun.limitedAmmo.ToDictionary(
+            ammunition = gun.limitedAmmo.ToDictionary(
                 p => p.Key,
                 p => (p.Value.maxAmmo, p.Value.actualAmmo)
             );
@@ -47,14 +46,19 @@ namespace MetroidDX.Data
 
             reserve = new List<int>(inventory.reserveIdentifiers);
             SelectItemsData(inventory);
-            totalETanks = energy.eTanks;
-            currentETanks = energy.currentETanks;
-            health = energy.MyHealth;
-            eReserves = energy.eReserves;
-            eMaxReserves = energy.eMaxReserves;
+            totalETanks = health.eTanks;
+            currentETanks = health.currentETanks;
+            this.health = health.MyHealth;
+            eReserves = health.eReserves;
+            eMaxReserves = health.eMaxReserves;
 
-            allGadora = new List<int>(RuntimeData.instance.gadora);
-            allBosses = new List<int>(RuntimeData.instance.bosess);
+            mReserves = gun.limitedAmmo[0].actualReserve;
+            mMaxReserves = gun.limitedAmmo[0].maxReserve;
+            sReserves = gun.limitedAmmo[1].actualReserve;
+            sMaxReserves = gun.limitedAmmo[1].maxReserve;
+
+            gadorasList = new List<int>(RuntimeData.instance.gadora);
+            bossesList = new List<int>(RuntimeData.instance.bosess);
             doorsUnlocked = new List<int>(RuntimeData.instance.doors);
 
             position = RuntimeData.instance.position;

@@ -53,8 +53,8 @@ namespace MetroidDX.Data
         }
         private void LoadToGameSession()
         {
-            InitBossList(gameData.allBosses);
-            InitGadoraList(gameData.allGadora);
+            InitBossList(gameData.bossesList);
+            InitGadoraList(gameData.gadorasList);
             InitMapTerminalsList(gameData.mapTerminals);
             InitDoorsList(gameData.doorsUnlocked);
         }

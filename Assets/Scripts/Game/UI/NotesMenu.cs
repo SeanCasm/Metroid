@@ -27,6 +27,7 @@ namespace MetroidDX.Game.UI
         [SerializeField] int pages = 2;
         private List<List<ItemUI>> itemPages = new List<List<ItemUI>>();
         private InputActionMap notesActions;
+        private GameObject currentItem;
         private int currentPage = 0;
         private void OnEnable()
         {
@@ -34,12 +35,14 @@ namespace MetroidDX.Game.UI
             notesActions.FindAction("Navigation").started += OnNavigation;
 
             notesActions.Enable();
-            FirstSelect();
+            if (!currentItem)
+                FirstSelect();
         }
         private void OnDisable()
         {
             notesActions.FindAction("Navigation").started -= OnNavigation;
             notesActions.Disable();
+            currentItem = null;
         }
 
         public Dictionary<int, ItemUI> InitDefaultPanel(List<ItemInfo> items, Dictionary<int, ItemUI> itemsMap)
@@ -141,24 +144,21 @@ namespace MetroidDX.Game.UI
             ItemUI itemUI = itemPages[currentPage].FirstOrDefault(i => i.button.interactable);
             return itemUI;
         }
-        private void FirstSelect(GameObject selected = null)
+        private void FirstSelect()
         {
             ItemUI item = GetFirstInteractable();
             GameObject first = item.refObject;
-            if (!selected)
-            {
-                EventSystem.current.SetSelectedGameObject(first);
-                itemName.text = item.itemInfo.itemName;
-                itemDescriptionPanel.text = item.itemInfo.description;
-            }
-            else
-            {
-                EventSystem.current.SetSelectedGameObject(selected);
-                itemName.text = item.itemInfo.itemName;
-                itemDescriptionPanel.text = item.itemInfo.description;
-            }
+            EventSystem.current.SetSelectedGameObject(first);
+            itemName.text = item.itemInfo.itemName;
+            itemDescriptionPanel.text = item.itemInfo.description;
         }
+        private void FirstSelect(ItemUI selected)
+        {
+            EventSystem.current.SetSelectedGameObject(selected.refObject);
+            itemName.text = selected.itemInfo.itemName;
+            itemDescriptionPanel.text = selected.itemInfo.description;
 
+        }
 
         public void AddItem(ItemInfo item)
         {
@@ -170,7 +170,9 @@ namespace MetroidDX.Game.UI
             panelItem.button.interactable = true;
             panelItem.ShowIcon();
             panelItem.panelItemName.text = item.itemName;
-            FirstSelect();
+
+            currentItem = panelItem.refObject;
+            FirstSelect(panelItem);
         }
         public void AddItem(int id)
         {

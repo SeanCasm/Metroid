@@ -41,29 +41,29 @@ namespace MetroidDX.Game.UI
             int totalTanks = data.totalETanks;
             for (int i = 0; i < 4; i++)
             {
-                if (!data.ammoMunition.ContainsKey(i))
+                if (!data.ammunition.ContainsKey(i))
                     continue;
 
             }
-            if (data.ammoMunition.ContainsKey(0))
+            if (data.ammunition.ContainsKey(0))
             {
                 missileSlots[slotIndex].SetActive(true);
-                missileSlots[slotIndex].GetComponentInChildren<TextMeshProUGUI>().text = data.ammoMunition[0].Item1.ToString();
+                missileSlots[slotIndex].GetComponentInChildren<TextMeshProUGUI>().text = data.ammunition[0].Item1.ToString();
             }
-            if (data.ammoMunition.ContainsKey(1))
+            if (data.ammunition.ContainsKey(1))
             {
                 superMissileSlots[slotIndex].SetActive(true);
-                superMissileSlots[slotIndex].GetComponentInChildren<TextMeshProUGUI>().text = data.ammoMunition[1].Item1.ToString();
+                superMissileSlots[slotIndex].GetComponentInChildren<TextMeshProUGUI>().text = data.ammunition[1].Item1.ToString();
             }
-            if (data.ammoMunition.ContainsKey(2))
+            if (data.ammunition.ContainsKey(2))
             {
                 superBombSlots[slotIndex].SetActive(true);
-                superBombSlots[slotIndex].GetComponentInChildren<TextMeshProUGUI>().text = data.ammoMunition[2].Item1.ToString();
+                superBombSlots[slotIndex].GetComponentInChildren<TextMeshProUGUI>().text = data.ammunition[2].Item1.ToString();
             }
-            if (data.ammoMunition.ContainsKey(3))
+            if (data.ammunition.ContainsKey(3))
             {
                 stickySlots[slotIndex].SetActive(true);
-                stickySlots[slotIndex].GetComponentInChildren<TextMeshProUGUI>().text = data.ammoMunition[3].Item1.ToString();
+                stickySlots[slotIndex].GetComponentInChildren<TextMeshProUGUI>().text = data.ammunition[3].Item1.ToString();
             }
 
             times[slotIndex].text = data.timeString;

@@ -5,13 +5,15 @@ using UnityEngine;
 namespace MetroidDX.Game.UI
 {
     /// <summary>
-    /// Attached to menu items buttons for supply panel UI
+    /// Attached in menu items buttons for supply panel UI
     /// </summary>
     public class Supply : MonoBehaviour
     {
         private TextMeshProUGUI supplyText;
+        private AudioSource audioSource;
         private void Start()
         {
+            audioSource = GetComponent<AudioSource>();
             supplyText = GetComponentInChildren<TextMeshProUGUI>();
         }
         /// <summary>
@@ -23,6 +25,9 @@ namespace MetroidDX.Game.UI
         {
             if (!supplyText)
                 supplyText = GetComponentInChildren<TextMeshProUGUI>();
+
+            if (audioSource != null && !audioSource.isPlaying)
+                audioSource.Play();
             supplyText.text = $"{amount}/{max}";
         }
     }
