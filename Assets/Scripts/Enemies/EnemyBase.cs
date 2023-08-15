@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 namespace MetroidDX.Enemies
 {
+    [RequireComponent(typeof(AudioSource))]
     public class EnemyBase : MonoBehaviour, ISlowable
     {
         [Header("Enemy behaviour")]
@@ -10,6 +11,8 @@ namespace MetroidDX.Enemies
         [SerializeField] protected bool detectPlayer;
         [Header("Enemy settings")]
         [SerializeField] protected float speed;
+        [Header("Sound effects")]
+        [SerializeField] protected AudioClip attack;
         public Animator anim { get; set; }
         public Rigidbody2D rigid { get; set; }
         protected EnemyHealth enemyHealth;
@@ -17,9 +20,11 @@ namespace MetroidDX.Enemies
         protected bool isVisible;
         protected float currentSpeed { get; set; }
         protected float slow = 1;
+        private AudioSource audioSource;
         protected void Awake()
         {
             if (detectPlayer) pDetect = GetComponentInChildren<PlayerDetector>();
+            audioSource = GetComponent<AudioSource>();
             anim = GetComponent<Animator>();
             enemyHealth = GetComponentInChildren<EnemyHealth>();
             rigid = GetComponent<Rigidbody2D>();
@@ -46,7 +51,13 @@ namespace MetroidDX.Enemies
                 slow = newSlow;
             }
         }
-
+        protected void PlayAttackClip()
+        {
+            if (audioSource.clip == null && attack != null)
+                audioSource.clip = attack;
+            else if (audioSource.clip != null)
+                audioSource.Play();
+        }
         public void RevokeSlow()
         {
             if (waterSlowAffected)

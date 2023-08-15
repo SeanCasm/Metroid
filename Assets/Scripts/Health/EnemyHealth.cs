@@ -35,10 +35,12 @@ namespace MetroidDX.Enemies
         private Dictionary<string, bool> defaultInv = new Dictionary<string, bool>();
         private bool isInside;
         private Collider2D playerBox;
+        private AudioSource audioSource;
 
         #region Unity methods
         protected void Start()
         {
+            audioSource = GetComponent<AudioSource>();
             maxHealth = health;
             AddDefaultInv2Dictionary();
             OnDeath = DestroyOnDeath;
@@ -160,6 +162,8 @@ namespace MetroidDX.Enemies
         {
             health -= amount;
             OnDamage?.Invoke();
+            if (audioSource.clip != null && !audioSource.isPlaying)
+                audioSource.Play();
             if (health <= 0)
             {
                 hurtbox.enabled = false;

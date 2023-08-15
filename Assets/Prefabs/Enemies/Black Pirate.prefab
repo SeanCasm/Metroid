@@ -202,7 +202,7 @@ AudioSource:
   m_GameObject: {fileID: 2439020459736602653}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 24300002, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -325,6 +325,7 @@ MonoBehaviour:
   waterSlowAffected: 1
   detectPlayer: 1
   speed: 22
+  attack: {fileID: 8300000, guid: 7d0cce7cee7d8034780baedba880c36a, type: 3}
   wallDistance: 0.05
   wallEdgeOffset: 0.016
   groundLayer:
@@ -590,6 +591,10 @@ PrefabInstance:
       propertyPath: inv.bombs
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: damageClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 87001d7a3e9b061448867f3b7055460a, type: 3}
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: freezedCol
       value: 

@@ -64,6 +64,8 @@ namespace MetroidDX.Enemies.IA
         }
         public void Shoot()
         {
+            base.PlayAttackClip();
+
             for (int i = 0; i < 5; i++)
             {
                 bulletArray[i] = Instantiate(bulletPrefab, shootPoint.position, Quaternion.identity) as GameObject;

@@ -15,7 +15,6 @@ namespace MetroidDX.Game.UI
         [SerializeField] Image itemIcon;
         [SerializeField] Sprite defaultIcon;
         [SerializeField] GameObject infoMsg, grabImage;
-        [SerializeField] Pause pause;
         [Tooltip("Amount of speed for characters to be printed in UI message")]
         [SerializeField] float charSpeed;
         private Animator animator;

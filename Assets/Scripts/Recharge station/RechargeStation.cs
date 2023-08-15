@@ -10,6 +10,7 @@ namespace MetroidDX.Game.Scenario
     public class RechargeStation : Station
     {
         [SerializeField] RechargeType rechargeType;
+        [SerializeField] Sprite icon;
         private PlayerHealth playerHealth;
         private HandCannon handCannon;
         delegate void rechargeMethod(int amount);
@@ -58,14 +59,14 @@ namespace MetroidDX.Game.Scenario
             for (int i = 0; i <= amount; i++)
             {
                 r(1);
-                yield return new WaitForSeconds(.05f);
+                yield return new WaitForSeconds(.025f);
             }
             yield return new WaitForSeconds(.25f);
             RechargeCompleted(rechargeType == RechargeType.Health ? "Health" : "Missiles");
         }
         private void RechargeCompleted(string msg)
         {
-            MessageHandler.instance.SetMessage($"{msg} fully reloaded");
+            MessageHandler.instance.SetMessage($"{msg} fully reloaded", 5f, icon);
             base.EnableInputs();
             base.DisableArms();
             animator.SetBool("Activate", false);

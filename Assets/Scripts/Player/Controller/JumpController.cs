@@ -473,6 +473,8 @@ namespace MetroidDX.Player
 
             if (jumpType == JumpType.None && !playerController.isOnMorphball)
                 isFalling = groundChecker.canCheckGround = true;
+
+            if (onAirShoot) isFalling = false;
         }
 
     }

@@ -147,7 +147,7 @@ namespace MetroidDX.Player
                 ? MoonWalkVelocity(xInput, slow)
                 : RunningVelocity(xInput, slow);
 
-            if (status == Status.Hurt || groundState == GroundState.Event)
+            if (status == Status.Hurt || groundState == GroundState.FrontPose)
                 return;
 
             groundChecker.CheckGround(xInput, slow, FirstOnGround);
@@ -179,7 +179,7 @@ namespace MetroidDX.Player
         public void OnSave(Vector2 position, float time)
         {
             ResetState();
-            groundState = GroundState.Event;
+            groundState = GroundState.FrontPose;
             jumpController.ResetState();
             PlayerControllerInput.instance.Disable();
             SetTransformCenter(position);
@@ -208,7 +208,7 @@ namespace MetroidDX.Player
             aim.StopAimUp();
             if (xInput != 0 && !isOnMorphball)
             {
-                xInput = xInput * 0.85f;
+                xInput = xInput * 0.9f;
                 StartCoroutine(nameof(IncreaseSpeed));
             }
 
@@ -232,7 +232,7 @@ namespace MetroidDX.Player
             anim.SetBool(crouch, isCrouched);
             anim.SetBool(idle, isIdle); //idle
             anim.SetBool(grounded, isGrounded);
-            anim.SetBool(save, groundState == GroundState.Event);
+            anim.SetBool(save, groundState == GroundState.FrontPose);
             anim.SetBool(moonWalk, isOnMoonWalk);
             anim.SetBool(stand, isOnStand && isIdle);
 
@@ -720,6 +720,6 @@ namespace MetroidDX.Player
     }
     public enum GroundState
     {
-        Crouched, Morphball, Stand, Land, Event, Unmorph, MoonWalk, Transition
+        Crouched, Morphball, Stand, Land, FrontPose, Unmorph, MoonWalk
     }
 }

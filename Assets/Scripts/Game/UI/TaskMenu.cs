@@ -15,7 +15,7 @@ namespace MetroidDX.Game
         [SerializeField] List<Task> tasks = new();
         [Header("UI")]
         [SerializeField] List<GameObject> taskItems = new();
-        [SerializeField] TextMeshProUGUI missionName, description, difficulty;
+        [SerializeField] TextMeshProUGUI missionName, description;
         [SerializeField] TextMeshProUGUI type, reward;
         [Header("Player")]
         [SerializeField] PlayerInventory playerInventory;
@@ -30,7 +30,6 @@ namespace MetroidDX.Game
                 for (int i = 0; i < tasks.Count; i++)
                 {
                     int index = i;
-                    Color diffColor = tasks[index].difficulty.difficultColor;
 
                     var eventTrigger = taskItems[index].GetComponent<EventTrigger>();
 
@@ -41,48 +40,25 @@ namespace MetroidDX.Game
                         {
                             missionName.text = tasks[index].missionName;
                             description.text = tasks[index].description;
-                            difficulty.text = tasks[index].difficulty.difficultName;
-                            difficulty.color = diffColor;
-                            type.text = tasks[index].principal ? "Principal" : "Optional";
-                            reward.text = string.Concat(tasks[index].RewardText());
-
                         }
                     );
                     eventTrigger.triggers.Add(entry);
                     Button b = taskItems[index].GetComponent<Button>();
-                    bool interactable = (tasks[index].current && tasks[index].principal)
-                    || (!tasks[index].principal);
+                    bool interactable = tasks[index].current;
                     b.interactable = interactable;
                     taskItems[index].GetChild(0).GetComponent<Image>().sprite = tasks[index].icon;
                     var t = taskItems[index].GetChild(1).GetComponent<TextMeshProUGUI>();
                     t.text = tasks[index].missionName;
-                    t.color = diffColor;
-
-
                 }
             }
         }
         public void UpdateTask(Task task)
         {
             string name = task.missionName;
-            Reward[] rewards = task.reward;
             if (taskMap.ContainsKey(name))
             {
                 taskMap[name].completed = true;
-                for (int i = 0; i < rewards.Length; i++)
-                {
-                    switch (rewards[i])
-                    {
-                        case Reward.MaxMissiles:
-                            break;
-                        case Reward.MaxSupers:
-                            break;
-                        case Reward.MaxEnergyTank:
-                            break;
-                        case Reward.EnergyIncrement:
-                            break;
-                    }
-                }
+
             }
         }
     }

@@ -16,9 +16,9 @@ namespace MetroidDX.Enemies
         [SerializeField] bool dropeable;
         [SerializeField] DropProbs dropProbs;
         public Transform parent { get; set; }
-        protected new void OnEnable()
+        protected void OnEnable()
         {
-            base.OnEnable();
+            if (startSound != null) Instantiate(startSound);
             Invoke("BackToShootPoint", lifeTime);
         }
         protected void OnBecameInvisible()

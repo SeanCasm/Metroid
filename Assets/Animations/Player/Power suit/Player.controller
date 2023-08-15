@@ -5510,6 +5510,9 @@ AnimatorStateTransition:
   - m_ConditionMode: 1
     m_ConditionEvent: IdleJump
     m_EventTreshold: 0
+  - m_ConditionMode: 2
+    m_ConditionEvent: Fall
+    m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 3554412077458188780}
   m_Solo: 0
@@ -16358,11 +16361,11 @@ AnimatorStateTransition:
   m_PrefabAsset: {fileID: 0}
   m_Name: 
   m_Conditions:
-  - m_ConditionMode: 1
-    m_ConditionEvent: Spin
-    m_EventTreshold: 0
   - m_ConditionMode: 2
     m_ConditionEvent: IsGrounded
+    m_EventTreshold: 0
+  - m_ConditionMode: 2
+    m_ConditionEvent: Fall
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 3554412077458188780}
@@ -19185,7 +19188,7 @@ AnimatorStateMachine:
     m_Position: {x: -90, y: 30, z: 0}
   - serializedVersion: 1
     m_StateMachine: {fileID: -8482397557746232465}
-    m_Position: {x: 140, y: 360, z: 0}
+    m_Position: {x: 200, y: 370, z: 0}
   - serializedVersion: 1
     m_StateMachine: {fileID: -7915713105802403345}
     m_Position: {x: -90, y: 80, z: 0}
@@ -20653,9 +20656,6 @@ AnimatorStateTransition:
   - m_ConditionMode: 4
     m_ConditionEvent: VelY
     m_EventTreshold: 0
-  - m_ConditionMode: 2
-    m_ConditionEvent: Shoot
-    m_EventTreshold: 0
   - m_ConditionMode: 6
     m_ConditionEvent: UpDown
     m_EventTreshold: 0
@@ -20664,6 +20664,9 @@ AnimatorStateTransition:
     m_EventTreshold: 0
   - m_ConditionMode: 1
     m_ConditionEvent: Fall
+    m_EventTreshold: 0
+  - m_ConditionMode: 2
+    m_ConditionEvent: Shoot
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 2363763971117303970}
