@@ -30,7 +30,7 @@ namespace MetroidDX.Data
         public float time;
         public PersistentData(PlayerInventory inventory, PlayerHealth health, GameMapData map, HandCannon gun)
         {
-            actualRoom = RuntimeData.instance.sectorName;
+            actualRoom = RuntimeData.instance.scenario.prefabName;
 
             ammunition = gun.limitedAmmo.ToDictionary(
                 p => p.Key,

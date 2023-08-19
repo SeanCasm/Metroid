@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 [CreateAssetMenu(fileName = "new Task", menuName = "ScriptableObjects/Tasks/Task")]
 public class Task : ScriptableObject

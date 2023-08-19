@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Data;
 using MetroidDX.Events;
+using MetroidDX.Game.Map;
 using MetroidDX.Game.UI.Animations;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -63,7 +64,7 @@ namespace MetroidDX.Game.Scenes
             inputModule.enabled = true;
 
             Addressables.InstantiateAsync(
-                $"Assets/Prefabs/Scenarios/{RuntimeData.instance.sectorName}.prefab"
+                $"Assets/Prefabs/Scenarios/{RuntimeData.instance.scenario.zoneName}.prefab"
             )
             .Completed += OnLoadCompleteSaveGame;
         }
@@ -76,7 +77,8 @@ namespace MetroidDX.Game.Scenes
         }
         private void StartGame(AsyncOperationHandle<GameObject> obj)
         {
-            RuntimeData.instance.scenario = obj.Result;
+            string scnName = obj.Result.name.Split("(")[0];
+            RuntimeData.instance.scenario = new CurrentZone(obj.Result, scnName);
             base.EnablePlayer();
             inputModule.enabled = true;
             if (RuntimeData.newGame)

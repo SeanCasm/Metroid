@@ -16,7 +16,7 @@ namespace MetroidDX.Game
             inputModule = EventSystem.current.GetComponent<InputSystemUIInputModule>();
             inputModule.enabled = true;
         }
-        public void DestroyScenario() => Destroy(RuntimeData.instance.scenario);
+        public void DestroyScenario() => Destroy(RuntimeData.instance.scenario.scenarioRef);
         protected void EnablePlayer()
         {
             GameEvents.instance.GameStart();

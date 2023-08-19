@@ -14921,7 +14921,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12be76b2d84867c499f6e59706650e03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  slow: 0
+  slow: 0.9
+  waves: 1
+  distance: 0.08
+  waveSpeed: 0.05
 --- !u!1 &3334951042822051295
 GameObject:
   m_ObjectHideFlags: 0
@@ -20587,6 +20590,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4036628395185827188}
   - component: {fileID: 4036628395185827187}
+  - component: {fileID: 8019402456629330930}
   m_Layer: 0
   m_Name: c_1
   m_TagString: Untagged
@@ -20636,6 +20640,19 @@ MonoBehaviour:
   track: {fileID: 8300000, guid: 0c4b0fe22ea1c69448ef40aca05c886f, type: 3}
   bossTrack: {fileID: 0}
   bossId: -1
+--- !u!114 &8019402456629330930
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4036628395185827189}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d9c6b9a7dbbfbb48bc262747d9f85dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zoneName: Depth caves
 --- !u!1 &5790412201824385348
 GameObject:
   m_ObjectHideFlags: 0

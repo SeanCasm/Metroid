@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4301359517391308749}
   - component: {fileID: 4301359517391308746}
+  - component: {fileID: -2940211782659417616}
   m_Layer: 0
   m_Name: plasma
   m_TagString: Untagged
@@ -51,6 +52,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   track: {fileID: 8300000, guid: 18c8194d3cdc79d4db02579d24e21a27, type: 3}
+  bossTrack: {fileID: 0}
+  bossId: -1
+--- !u!114 &-2940211782659417616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4301359517391308748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d9c6b9a7dbbfbb48bc262747d9f85dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zoneName: Depth caves
 --- !u!1 &4301359519256267007
 GameObject:
   m_ObjectHideFlags: 0
@@ -11380,6 +11396,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12be76b2d84867c499f6e59706650e03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  slow: 0.9
+  waves: 1
+  distance: 0.08
+  waveSpeed: 0.05
 --- !u!1001 &4301359517686574980
 PrefabInstance:
   m_ObjectHideFlags: 0

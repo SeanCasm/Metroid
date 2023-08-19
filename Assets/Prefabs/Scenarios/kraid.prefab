@@ -38976,6 +38976,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2496495270029702636}
   - component: {fileID: 8022260622581932200}
+  - component: {fileID: 4400220348958372560}
   m_Layer: 0
   m_Name: kraid
   m_TagString: Untagged
@@ -39001,6 +39002,7 @@ Transform:
   - {fileID: 6162184986232223511}
   - {fileID: 453717490152876878}
   - {fileID: 3233589060737495971}
+  - {fileID: 8786975104380813851}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -39019,6 +39021,19 @@ MonoBehaviour:
   track: {fileID: 8300000, guid: 1576fc66ab25de740ad04195af3faedf, type: 3}
   bossTrack: {fileID: 8300000, guid: e565b1c058a2d5147be89dcaf798f2f1, type: 3}
   bossId: 0
+--- !u!114 &4400220348958372560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2496495270029702637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d9c6b9a7dbbfbb48bc262747d9f85dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zoneName: Depth caves
 --- !u!1001 &309417382129839212
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -40556,7 +40571,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4997659246464826734, guid: af91fbf0561f6134096732762364a41a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -10.57056
+      value: -11.028
       objectReference: {fileID: 0}
     - target: {fileID: 4997659246464826734, guid: af91fbf0561f6134096732762364a41a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -40601,6 +40616,70 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 4997659246464826734, guid: af91fbf0561f6134096732762364a41a, type: 3}
   m_PrefabInstance: {fileID: 4832552874872067616}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5036324960262972448
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 2
+    m_TransformParent: {fileID: 2496495270029702636}
+    m_Modifications:
+    - target: {fileID: 4329372747705198139, guid: fedd1fddd7e857947ba728bb75fe987f, type: 3}
+      propertyPath: m_RootOrder
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4329372747705198139, guid: fedd1fddd7e857947ba728bb75fe987f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 18.957903
+      objectReference: {fileID: 0}
+    - target: {fileID: 4329372747705198139, guid: fedd1fddd7e857947ba728bb75fe987f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -14.1958275
+      objectReference: {fileID: 0}
+    - target: {fileID: 4329372747705198139, guid: fedd1fddd7e857947ba728bb75fe987f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4329372747705198139, guid: fedd1fddd7e857947ba728bb75fe987f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4329372747705198139, guid: fedd1fddd7e857947ba728bb75fe987f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4329372747705198139, guid: fedd1fddd7e857947ba728bb75fe987f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4329372747705198139, guid: fedd1fddd7e857947ba728bb75fe987f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4329372747705198139, guid: fedd1fddd7e857947ba728bb75fe987f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4329372747705198139, guid: fedd1fddd7e857947ba728bb75fe987f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4329372747705198139, guid: fedd1fddd7e857947ba728bb75fe987f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7308278558578410751, guid: fedd1fddd7e857947ba728bb75fe987f, type: 3}
+      propertyPath: m_Name
+      value: Dessgeega
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_AddedGameObjects: []
+  m_SourcePrefab: {fileID: 100100000, guid: fedd1fddd7e857947ba728bb75fe987f, type: 3}
+--- !u!4 &8786975104380813851 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4329372747705198139, guid: fedd1fddd7e857947ba728bb75fe987f, type: 3}
+  m_PrefabInstance: {fileID: 5036324960262972448}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5685966830280297941
 PrefabInstance:

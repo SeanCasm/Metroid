@@ -53,10 +53,8 @@ namespace MetroidDX.Enemies
         }
         protected void PlayAttackClip()
         {
-            if (audioSource.clip == null && attack != null)
-                audioSource.clip = attack;
-            else if (audioSource.clip != null)
-                audioSource.Play();
+            audioSource.clip = attack;
+            audioSource.Play();
         }
         public void RevokeSlow()
         {

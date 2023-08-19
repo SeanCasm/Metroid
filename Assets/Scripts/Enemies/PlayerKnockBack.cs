@@ -46,9 +46,9 @@ namespace MetroidDX.Player
             bool onShinespark = powerState.currentPower == PowerState.Shinespark;
             bool onSpeedBooster = powerState.currentPower == PowerState.SpeedBooster;
 
-            if (onShinespark)
+            if (onShinespark || onSpeedBooster)
                 return;
-            if (onSpeedBooster)
+            if (health.invulnerable)
                 return;
 
             HitPlayer(transform.position.x, xPosition, damage);

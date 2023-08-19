@@ -246,14 +246,12 @@ namespace MetroidDX.Player
             else
                 return new Vector2(currentSpeed, 0f);
         }
-        internal void FirstAir()
+        public void FirstAir()
         {
             if (!firstAir)
             {
                 edgeCollider.enabled = true;
-                rigid.bodyType = RigidbodyType2D.Dynamic;
                 slopePerp = Vector2.zero;
-                rigid.velocity = new Vector2(rigid.velocity.x, 0);
                 firstAir = true;
 
                 OnAir();

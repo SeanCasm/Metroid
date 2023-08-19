@@ -39,7 +39,6 @@ namespace MetroidDX.Game.Interactable
             HandCannonInput.instance.Disable();
             MessageHandler.instance.SetMessage("Game has been saved", showInfoInput: false);
             RuntimeData.instance.position = new float[] { spawn.position.x, spawn.position.y, spawn.position.z };
-            RuntimeData.instance.sectorName = sectorName;
             SaveSystem.SavePlayerSlot(
                 GameEssentials.current.playerInventory,
                 GameEssentials.current.playerHealth,

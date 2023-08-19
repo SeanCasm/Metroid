@@ -121,15 +121,10 @@ namespace MetroidDX.Player
         {
             float y = spriteRenderer.bounds.size.y;
             spriteCenter = y / 2;
-            capsule.size = new Vector2(.075f, y - 0.026f);
-            if (jumpController.jumpType == JumpType.Moving && !isOnMorphball && !isAiming)
+            capsule.transform.localPosition = new Vector3(0, spriteCenter + .026f);
+            if (jumpController.jumpType != JumpType.Moving)
             {
-                capsule.size = new Vector2(.075f, .25f);
-                capsule.transform.localPosition = Vector3.zero;
-            }
-            else
-            {
-                capsule.transform.localPosition = new Vector3(0, spriteCenter + .026f);
+                capsule.size = new Vector2(.075f, y - 0.026f);
             }
             headCollider.transform.position = new Vector3(
                 capsule.bounds.center.x,
@@ -242,7 +237,7 @@ namespace MetroidDX.Player
             anim.SetFloat(animSpeed, slow);
             anim.SetFloat(velY, rb.velocity.y);
 
-            jumpController.AnimStates(anim);
+            jumpController.AnimStates(anim, isAiming, isOnMorphball);
             aim.AnimStates(anim, angleAim, upDown);
         }
         #region Public methods

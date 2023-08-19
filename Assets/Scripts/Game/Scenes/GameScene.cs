@@ -11,6 +11,7 @@ namespace MetroidDX.Game.Scenes
 {
     public class GameScene : SceneHandler
     {
+        private const string initialRoom = "s_0";
         private new void Awake()
         {
             base.Awake();
@@ -31,7 +32,7 @@ namespace MetroidDX.Game.Scenes
         {
 
             Addressables.InstantiateAsync(
-               $"Assets/Prefabs/Scenarios/s_0.prefab"
+               $"Assets/Prefabs/Scenarios/{initialRoom}.prefab"
            ).Completed += OnNewGame;
             void OnNewGame(AsyncOperationHandle<GameObject> obj)
             {
@@ -42,8 +43,8 @@ namespace MetroidDX.Game.Scenes
         private IEnumerator GameDelay(GameObject obj)
         {
             yield return new WaitForSeconds(.5f);
-            GameEvents.instance.RoomChange("s_0");
-            RuntimeData.instance.scenario = obj;
+            GameEvents.instance.RoomChange(initialRoom);
+            RuntimeData.instance.scenario = new CurrentZone(obj, initialRoom);
             base.EnablePlayer();
             inputModule.enabled = true;
             RuntimeData.instance.LoadInitialKit();

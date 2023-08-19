@@ -10,11 +10,10 @@ namespace MetroidDX.Data
     {
         public static RuntimeData instance;
         public BaseData choosedData { get; set; }
-        public string sectorName { get; set; }
         public static bool newGame;
         public int currentSlot { get; set; }
         public PersistentData gameData { get; set; }
-        public GameObject scenario { get; set; }
+        public CurrentZone scenario { get; set; }
         public float[] position { get; set; } = new float[3];
         public List<int> tasks = new();
         public NavigationMenu navigationMenu { get; set; } = NavigationMenu.None;
@@ -76,5 +75,15 @@ namespace MetroidDX.Data
     {
         None, Main, Pause, Options, Audio, Video, KeyBinding, SlotsPanel, InSlot, ChooseDifficult
     }
-
+    public struct CurrentZone
+    {
+        public string zoneName, prefabName;
+        public GameObject scenarioRef;
+        public CurrentZone(GameObject scenarioRef, string prefabName)
+        {
+            this.zoneName = scenarioRef.GetComponent<ZoneName>().zoneName;
+            this.prefabName = prefabName;
+            this.scenarioRef = scenarioRef;
+        }
+    }
 }

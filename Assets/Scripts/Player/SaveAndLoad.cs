@@ -26,8 +26,7 @@ namespace MetroidDX.Data
         /// <param name="data">reference to GameData script to load the game data</param>
         private void dataLoader()
         {
-            RuntimeData.instance.sectorName = data.actualRoom;
-            Vector3 position = new Vector3();
+            Vector3 position;
             position.x = data.position[0];
             position.y = data.position[1];
             position.z = 0;

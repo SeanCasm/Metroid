@@ -5221,7 +5221,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5362,6 +5362,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   morphJump: {fileID: 8300000, guid: 0889d090adc72434c90658a442ba5b4b, type: 3}
+  stepClip: {fileID: 8300000, guid: 3a3f6114c6c9c0447b8b9715749d81ae, type: 3}
+  landClip: {fileID: 8300000, guid: bb19706c52861374fbd5b0e255cb0460, type: 3}
 --- !u!1 &1456499546016573391
 GameObject:
   m_ObjectHideFlags: 0
@@ -5733,7 +5735,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.075, y: 0.05}
+  m_Size: {x: 0.07, y: 0.05}
   m_EdgeRadius: 0
 --- !u!1 &6436884087972911931
 GameObject:
@@ -11230,7 +11232,7 @@ Rigidbody2D:
   m_LinearDrag: 1.1
   m_AngularDrag: 0
   m_GravityScale: 1
-  m_Material: {fileID: 6200000, guid: 3e1dfec5313c9a446884704017d6c992, type: 2}
+  m_Material: {fileID: 6200000, guid: 20354cc6802af75449902f521ac6c864, type: 2}
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 1
@@ -11287,7 +11289,6 @@ MonoBehaviour:
   poolSize: 10
   chargedPoolSize: 7
   bombPoolSize: 10
-  cannonAudioSource: {fileID: 2259055733872770862}
 --- !u!114 &210899530
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11402,7 +11403,7 @@ MonoBehaviour:
   checkRadius: 0.08
   timeInWall: 0.12
   jumpTime: 0.45
-  bounceTime: 0.3
+  bounceTime: 0.15
   jumpForce: 15
   dashForce: 7666
   dashingTime: 0.2
@@ -11413,8 +11414,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   groundChecker: {fileID: 210899528}
-  bouncesAmount: 3
-  ySpeedToBounce: -0.2
   onScrew:
     m_PersistentCalls:
       m_Calls:

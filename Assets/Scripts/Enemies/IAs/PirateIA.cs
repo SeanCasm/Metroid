@@ -87,6 +87,8 @@ namespace MetroidDX.Enemies.IA
 
         public void ShootEvent()
         {
+            base.PlayAttackClip();
+
             foreach (Transform element in bulletsPool.ShootPoint)
                 bulletsPool.ActiveNextPoolObject();
         }

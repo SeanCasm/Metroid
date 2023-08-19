@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using MetroidDX.Data;
 using MetroidDX.Events;
+using MetroidDX.Game.Map;
 using MetroidDX.Game.UI;
 using MetroidDX.Game.UI.Animations;
 using MetroidDX.Player;
@@ -17,14 +18,8 @@ namespace MetroidDX.Game.Interactable
         [SerializeField] AssetReference nextzone;
         [SerializeField] AudioMixerGroup sounds;
         [SerializeField] Transform exit, camSlide;
-        private GameObject currentZone;
         private PlayerController playerController;
         private float vol;
-        void Start()
-        {
-            currentZone = RuntimeData.instance.scenario;
-        }
-
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.CompareTag("Player"))
@@ -41,8 +36,8 @@ namespace MetroidDX.Game.Interactable
                     () =>
                     {
                         transform.parent.SetParent(null);
-                        currentZone.SetActive(false);
-                        Destroy(currentZone);
+                        RuntimeData.instance.scenario.scenarioRef.SetActive(false);
+                        Destroy(RuntimeData.instance.scenario.scenarioRef);
                         if (transform.eulerAngles.z == 0)
                             playerController.SetTransformCenter(new Vector3(exit.position.x, playerController.transform.position.y, 0));
                         else
@@ -70,9 +65,10 @@ namespace MetroidDX.Game.Interactable
         }
         private void SetCurrentScenario(AsyncOperationHandle<GameObject> g)
         {
-            Addressables.Release<GameObject>(RuntimeData.instance.scenario);
-            RuntimeData.instance.scenario = g.Result;
-            GameEvents.instance.RoomChange(g.Result.name.Split("(")[0]);
+            Addressables.Release<GameObject>(RuntimeData.instance.scenario.scenarioRef);
+            string scenarioPrefabName = g.Result.name.Split("(")[0];
+            RuntimeData.instance.scenario = new CurrentZone(g.Result, scenarioPrefabName);
+            GameEvents.instance.RoomChange(scenarioPrefabName);
             GameEvents.instance?.OnFluidRendered(false);
         }
     }

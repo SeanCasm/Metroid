@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using MetroidDX.Enemies;
 using MetroidDX.Player;
 using MetroidDX.Player.Health;
 using UnityEngine;

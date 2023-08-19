@@ -7,6 +7,9 @@ using MetroidDX.Game.UI;
 using MetroidDX.Events;
 using UnityEngine.UI;
 using MetroidDX.GameInput;
+using TMPro;
+using Unity.Services.Analytics.Platform;
+using MetroidDX.Data;
 
 public class Map : MonoBehaviour
 {
@@ -16,6 +19,7 @@ public class Map : MonoBehaviour
     [SerializeField] float movementSpeed, newOrthoSize = 29;
     [SerializeField] UnityEvent back, enable;
     [SerializeField] GameObject upArrow, rightArrow, downArrow, leftArrow;
+    [SerializeField] TextMeshProUGUI zoneNameField;
     [Header("Cameras")]
     [SerializeField] CinemachineVirtualCamera mapVCAM;
     [SerializeField] Camera mapMainCam;
@@ -57,6 +61,7 @@ public class Map : MonoBehaviour
     public void Button_Enable()
     {
         enable?.Invoke();
+        zoneNameField.text = RuntimeData.instance.scenario.zoneName;
         mainCamRenderTex = mapMainCam.targetTexture;
         mapMainCam.targetTexture = expandedTexture;
         defaultOrthoSize = mapVCAM.m_Lens.OrthographicSize;
