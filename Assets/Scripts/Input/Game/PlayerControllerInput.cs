@@ -12,14 +12,12 @@ namespace MetroidDX.GameInput
         JumpController jumpController;
         InputActionMap playerActions;
         PlayerController playerController;
-        LookAroundController lookController;
         private Dictionary<byte, Action> canceledUnscaledActions = new();
         private void Awake()
         {
             instance = this;
             playerController = GameEssentials.current.playerController;
             jumpController = GameEssentials.current.playerController.GetComponent<JumpController>();
-            lookController = playerController.GetComponent<LookAroundController>();
             playerActions = BaseGameInput.current.GetActionMap("Player");
         }
         private void OnEnable()
@@ -39,10 +37,6 @@ namespace MetroidDX.GameInput
             playerActions.FindAction("AngleAimDown").canceled += playerController.OnAngleAimDownCancel;
             playerActions.FindAction("MoonWalk").started += playerController.OnMoonWalkStart;
             playerActions.FindAction("MoonWalk").canceled += playerController.OnMoonWalkCancel;
-            playerActions.FindAction("StartLook").performed += lookController.OnStartLookPerformed;
-            playerActions.FindAction("StartLook").canceled += lookController.OnStartLookCanceled;
-            playerActions.FindAction("LookAround").started += lookController.OnLookAroundStarted;
-            playerActions.FindAction("LookAround").canceled += lookController.OnLookAroundCanceled;
             playerActions.Enable();
         }
         private void OnDisable()
@@ -62,10 +56,6 @@ namespace MetroidDX.GameInput
             playerActions.FindAction("AngleAimDown").canceled -= playerController.OnAngleAimDownCancel;
             playerActions.FindAction("MoonWalk").started -= playerController.OnMoonWalkStart;
             playerActions.FindAction("MoonWalk").canceled -= playerController.OnMoonWalkCancel;
-            playerActions.FindAction("StartLook").performed -= lookController.OnStartLookPerformed;
-            playerActions.FindAction("StartLook").canceled -= lookController.OnLookAroundCanceled;
-            playerActions.FindAction("LookAround").started += lookController.OnLookAroundStarted;
-            playerActions.FindAction("LookAround").canceled += lookController.OnLookAroundCanceled;
         }
         public void AddToUnscaledActions(byte id, Action action)
         {

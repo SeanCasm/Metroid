@@ -314,7 +314,7 @@ namespace MetroidDX.Player
                 }
                 else
                 {
-                    groundChecker.CheckGround(hyperJumpDir.x, 1);
+                    groundChecker.CheckGround(hyperJumpDir.x);
 
                     if (groundChecker.onSlope)
                     {

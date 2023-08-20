@@ -115,7 +115,6 @@ namespace MetroidDX.Player
                     transform.position = midHit.point;
             }
             isGrounded = true;
-            yield return new WaitForEndOfFrame();
             jumpController.FirstOnGround();
 
         }
@@ -126,16 +125,14 @@ namespace MetroidDX.Player
                 , capsule.bounds.center.y
             );
 
-            RaycastHit2D wallHit = Physics2D.BoxCast(
+            RaycastHit2D[] wallHit = Physics2D.BoxCastAll(
                 boxCastOrigin,
                 new Vector2(wallDistance, capsule.bounds.size.y - wallEdgeOffset),
                 0f,
-                new Vector2(dir, 0),
-                0,
+                Vector2.right * dir,
+                wallDistance,
                 groundLayer
             );
-
-            float wallAngle = Vector2.Angle(wallHit.normal, Vector2.up);
 #if UNITY_EDITOR
 
             Vector2 topLeft = boxCastOrigin + new Vector2(0, (capsule.bounds.size.y - wallEdgeOffset) * 0.5f);
@@ -148,21 +145,25 @@ namespace MetroidDX.Player
             Debug.DrawRay(bottomRight, bottomLeft - bottomRight, Color.red);
             Debug.DrawRay(bottomLeft, topLeft - bottomLeft, Color.red);
 #endif
-            wallInFront = wallHit && Mathf.Round(Vector2.Angle(wallHit.normal, Vector2.up)) == 90;
-            return wallInFront;
+            if (wallHit.Length > 0 && wallHit[0].collider != null)
+            {
+                if (wallHit[0].normal == Vector2.left || wallHit[0].normal == Vector2.right)
+                    return wallInFront = true;
+            }
+            return wallInFront = false;
         }
         public void OnAir()
         {
             // curGroundDis = aircheckDistance;
             canCheckGround = isGrounded = firstGround = wallInFront = onSlope = false;
         }
-        public void CheckGround(float xInput, float slow, Action firstOnGroundCallback = null)
+        public void CheckGround(float xInput, Action firstOnGroundCallback = null)
         {
             SetDirection(xInput);
             if (!canCheckGround)
                 return;
             float centerX = capsule.bounds.center.x;
-            float minY = capsule.bounds.min.y;
+            float minY = capsule.bounds.min.y + .026f;
             Vector2 hurtboxMid = new Vector2(centerX, minY);
             Vector2 frontRay = new Vector2(centerX + capsule.bounds.extents.x * dir, minY);
             RaycastHit2D frontHit = Physics2D.Raycast(frontRay, -transform.up, frontDownwardsCheck, groundLayer);
@@ -202,13 +203,7 @@ namespace MetroidDX.Player
 
                 int maxSlopeAngle = 45;
                 midGroundAngle = Mathf.RoundToInt(midGroundAngle);
-#if UNITY_EDITOR
-                // print($"dir: {dir} - slopePerp: {slopePerp} - midGroundAngle: {midGroundAngle} - maxSlopeAngle: {maxSlopeAngle} ");
-#endif
                 onSlope = Mathf.Approximately(Mathf.Abs(midGroundAngle), maxSlopeAngle);
-                if (onSlope && xInput == 0)
-                    rigid.velocity = Vector2.zero;
-                // transform.position = new Vector3(transform.position.x, middleHit.point.y);
             }
             if (!firstSlope && onSlope)
             {
@@ -226,10 +221,8 @@ namespace MetroidDX.Player
             {
                 if (!firstGround)
                 {
-                    if (firstOnGroundCallback != null)
-                        firstOnGroundCallback();
+                    firstOnGroundCallback?.Invoke();
                     curGroundDis = checkDistance;
-                    edgeCollider.enabled = false;
                     StartCoroutine(nameof(FixLand), raycastHit2D.point.y);
                     firstGround = true;
                 }
@@ -238,10 +231,9 @@ namespace MetroidDX.Player
         }
         public Vector2 OnGroundMovement(float currentSpeed)
         {
-            if (onSlope && Mathf.Approximately(0, currentSpeed))
-                return new Vector2(currentSpeed, 0);
-
-            if (onSlope)
+            if (Mathf.Approximately(0, currentSpeed))
+                return Vector2.zero;
+            else if (onSlope)
                 return new Vector2(-currentSpeed * slopePerp.x, -currentSpeed * slopePerp.y);
             else
                 return new Vector2(currentSpeed, 0f);
@@ -250,7 +242,6 @@ namespace MetroidDX.Player
         {
             if (!firstAir)
             {
-                edgeCollider.enabled = true;
                 slopePerp = Vector2.zero;
                 firstAir = true;
 

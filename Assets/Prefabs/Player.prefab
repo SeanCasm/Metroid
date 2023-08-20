@@ -5176,7 +5176,6 @@ Transform:
   m_Children:
   - {fileID: 3254551527695857123}
   - {fileID: 8898891342875543825}
-  - {fileID: 206373310217818065}
   - {fileID: 1793965553802634339}
   m_Father: {fileID: 8898891342960035921}
   m_RootOrder: 0
@@ -5695,7 +5694,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1793965553802634339
 Transform:
   m_ObjectHideFlags: 0
@@ -10735,6 +10734,7 @@ Transform:
   m_Children:
   - {fileID: 1381847777}
   - {fileID: 7858890105839113223}
+  - {fileID: 206373310217818065}
   m_Father: {fileID: 3926644864004323400}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -10827,7 +10827,7 @@ GameObject:
   - component: {fileID: 206373310217818065}
   - component: {fileID: 4824138708365256273}
   m_Layer: 8
-  m_Name: Edge collider
+  m_Name: Ledge collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10841,12 +10841,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8386294590609936280}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.035, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3926644864004323400}
-  m_RootOrder: 2
+  m_Father: {fileID: 3254551527695857123}
+  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &4824138708365256273
 BoxCollider2D:
@@ -10855,7 +10855,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8386294590609936280}
-  m_Enabled: 0
+  m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
   m_IsTrigger: 0
@@ -10872,7 +10872,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.075, y: 0.005}
+  m_Size: {x: 0.075, y: 0.1}
   m_EdgeRadius: 0
 --- !u!1 &8898891342875543824
 GameObject:
@@ -11064,7 +11064,6 @@ GameObject:
   - component: {fileID: 1086071670}
   - component: {fileID: 1086071677}
   - component: {fileID: 2967193978571871167}
-  - component: {fileID: 4699348671982735275}
   - component: {fileID: 8824198060313677728}
   m_Layer: 8
   m_Name: Player
@@ -11117,7 +11116,6 @@ MonoBehaviour:
   shinespark: {fileID: 5992512962085593907}
   handCannon: {fileID: 1086071670}
   edge: {fileID: 4824138708365256273}
-  headCollider: {fileID: 3420884590425336422}
   spriteRenderer: {fileID: 4423377101258200405}
   capsule: {fileID: 1086071663}
 --- !u!82 &8898891342960035912
@@ -11357,11 +11355,11 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   overHeadCheck: 0.015
-  checkDistance: 0.125
-  wallDistance: 0.05
-  wallEdgeOffset: 0.016
+  checkDistance: 0.13
+  wallDistance: 0.02
+  wallEdgeOffset: 0.1
   sideMargin: 0.016
-  frontDownwardsCheck: 0.1
+  frontDownwardsCheck: 0.13
 --- !u!114 &1086071670
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11472,22 +11470,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   spikeDamage: 7.5
---- !u!114 &4699348671982735275
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8898891342960035920}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7346a0d28390e8f4987abf085ff199de, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  virtualCam: {fileID: 0}
-  MaxTrackedOffsetTarget: {x: 0.6, y: 0.4}
-  MinTrackedOffsetTarget: {x: -0.6, y: -0.4}
-  speed: 5
 --- !u!114 &8824198060313677728
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -29,7 +29,7 @@ namespace MetroidDX.Player
         [SerializeField] SkinSwapper skinSwapper;
         [SerializeField] Shinespark shinespark;
         [SerializeField] HandCannon handCannon;
-        [SerializeField] BoxCollider2D edge, headCollider;
+        [SerializeField] BoxCollider2D edge;
         [SerializeField] SpriteRenderer spriteRenderer;
         public CapsuleCollider2D capsule;
         private float currentSpeed;
@@ -121,19 +121,12 @@ namespace MetroidDX.Player
         {
             float y = spriteRenderer.bounds.size.y;
             spriteCenter = y / 2;
-            capsule.transform.localPosition = new Vector3(0, spriteCenter + .026f);
+            capsule.transform.localPosition = new(0, spriteCenter + .026f);
             if (jumpController.jumpType != JumpType.Moving)
             {
                 capsule.size = new Vector2(.075f, y - 0.026f);
             }
-            headCollider.transform.position = new Vector3(
-                capsule.bounds.center.x,
-                capsule.bounds.max.y - headCollider.size.y / 2
-            );
-            edge.transform.position = new Vector3(
-                capsule.bounds.center.x,
-                capsule.bounds.min.y + edge.size.y
-            );
+            edge.transform.position = new(capsule.bounds.center.x, capsule.bounds.min.y + edge.size.y / 2);
         }
         private void FrameActions()
         {
@@ -145,7 +138,7 @@ namespace MetroidDX.Player
             if (status == Status.Hurt || groundState == GroundState.FrontPose)
                 return;
 
-            groundChecker.CheckGround(xInput, slow, FirstOnGround);
+            groundChecker.CheckGround(xInput, FirstOnGround);
             isGrounded = groundChecker.isGrounded;
 
             if (groundState == GroundState.MoonWalk)
@@ -157,7 +150,7 @@ namespace MetroidDX.Player
             if (shinespark.SparkState != SparkSate.Spark)
             {
                 if (isGrounded) OnGround();
-                else jumpController.OnAir(isMoving, groundState);
+                else jumpController.OnAir();
 
                 jumpController.xInput = xInput;
             }
@@ -167,9 +160,8 @@ namespace MetroidDX.Player
         {
             if (isGrounded && !isLandingOnGround)
                 rb.velocity = groundChecker.OnGroundMovement(xVelocity);
-            else
-            if (!isGrounded && !isLandingOnGround)
-                rb.velocity = jumpController.AirMovement(xVelocity * .80f, slow);
+            else if (!isGrounded && !isLandingOnGround)
+                rb.velocity = jumpController.AirMovement(xVelocity * .85f, slow);
         }
         public void OnSave(Vector2 position, float time)
         {
