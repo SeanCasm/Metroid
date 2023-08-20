@@ -107,10 +107,11 @@ namespace MetroidDX.Player
         }
         void LateUpdate()
         {
+            CapsulePosition();
+
             if (Time.timeScale > 0)
             {
                 AnimStates();
-                CapsulePosition();
             }
         }
 
@@ -162,6 +163,11 @@ namespace MetroidDX.Player
                 rb.velocity = groundChecker.OnGroundMovement(xVelocity);
             else if (!isGrounded && !isLandingOnGround)
                 rb.velocity = jumpController.AirMovement(xVelocity * .85f, slow);
+
+            if (isGrounded)
+                rb.gravityScale = xVelocity == 0 ? 0 : 1;
+            else
+                rb.gravityScale = 1;
         }
         public void OnSave(Vector2 position, float time)
         {
@@ -599,16 +605,9 @@ namespace MetroidDX.Player
             shinespark.TrySetDirection(xInput, anim);
 
             StartCoroutine(nameof(IncreaseSpeed));
-            //fix a bug
-            if (groundState == GroundState.Unmorph)
-            {
-                PlayerControllerInput.instance.SetActiveJump(true);
-                groundState = GroundState.Stand;
-            }
-
             if (isOnStand && isMoving && shinespark.SparkState == SparkSate.None)
                 StopRun();
-
+            //fix a bug
             if (isCrouched)
             {
                 anim.SetTrigger("DoStand");

@@ -31,7 +31,3 @@ public interface ISlowable
     void ApplySlow(float newSlow);
     void RevokeSlow();
 }
-public interface ITaskEvent
-{
-    void OnEventRaised(Task taskRelated);
-}

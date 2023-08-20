@@ -16,6 +16,6 @@ public class ItemInfo : ScriptableObject
 
     public enum Group
     {
-        Suit, Beam, Weapon, Hability, Reserve
+        Suit, Beam, Weapon, Hability, Reserve, Card
     }
 }

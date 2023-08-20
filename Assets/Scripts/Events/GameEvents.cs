@@ -40,33 +40,32 @@ namespace MetroidDX.Events
         public event Action<bool> fluidRender;
         public void OnFluidRendered(bool s)
         {
-            if (fluidRender != null)
-                fluidRender(s);
+
+            fluidRender?.Invoke(s);
         }
         public void DashPickedUp()
         {
-            if (onDashPickedUp != null)
-                onDashPickedUp();
+
+            onDashPickedUp?.Invoke();
         }
         public void DoorEnter(Vector3 target, Action callback)
         {
-            if (onDoorEnter != null)
-                onDoorEnter(target, callback);
+
+            onDoorEnter?.Invoke(target, callback);
         }
         public void ItemPickUp(Vector3 pos)
         {
-            if (onItemPickUp != null)
-                onItemPickUp(pos);
+
+            onItemPickUp?.Invoke(pos);
         }
         public void SuitPickUp(string suitName)
         {
-            if (onSuitPickUp != null)
-                onSuitPickUp(suitName);
+
+            onSuitPickUp?.Invoke(suitName);
         }
         public void DoorOpened(Vector3 pos, string tileSide)
         {
-            if (onDoorOpened != null)
-                onDoorOpened(pos, tileSide);
+            onDoorOpened?.Invoke(pos, tileSide);
         }
         public void MapTerminal(List<string> rooms)
         {
@@ -78,10 +77,7 @@ namespace MetroidDX.Events
         }
         public void RoomChange(string roomName)
         {
-            if (onRoomChange != null)
-            {
-                onRoomChange(roomName);
-            }
+            onRoomChange?.Invoke(roomName);
         }
 
         public bool CheckExistence(int id, bool isReserve)
@@ -94,45 +90,31 @@ namespace MetroidDX.Events
         }
         public void AmmoItemAcquired(int id)
         {
-            if (onAmmoItemAcquired != null)
-            {
-                onAmmoItemAcquired(id);
-            }
+
+            onAmmoItemAcquired?.Invoke(id);
+
         }
         public void MapUpdate(MiniMap miniMap)
         {
-            if (onMapUpdate != null)
-            {
-                onMapUpdate(miniMap);
-            }
+            onMapUpdate?.Invoke(miniMap);
         }
         public void UpdateAmmoSelection(int id, bool select)
         {
-            if (onUpdateAmmoSelection != null)
-            {
-                onUpdateAmmoSelection(id, select);
-            }
+            onUpdateAmmoSelection?.Invoke(id, select);
         }
         public void UpdateAmmo(int id, int amount, int maxAmmo)
         {
-            if (onUpdateAmmo != null)
-            {
-                onUpdateAmmo(id, amount, maxAmmo);
-            }
+            onUpdateAmmo?.Invoke(id, amount, maxAmmo);
         }
         public void UpdateHealth(int health, int rounds, int healthRound)
         {
-            if (onUpdateHealth != null)
-            {
-                onUpdateHealth(health, rounds, healthRound);
-            }
+            onUpdateHealth?.Invoke(health, rounds, healthRound);
         }
         public void GameStart()
         {
-            if (onGameStart != null)
-            {
-                onGameStart();
-            }
+
+            onGameStart?.Invoke();
+
         }
     }
 }

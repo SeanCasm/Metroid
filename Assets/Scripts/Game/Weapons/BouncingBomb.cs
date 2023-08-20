@@ -32,12 +32,21 @@ public class BouncingBomb : Bomb, IPooleable
     }
     void FixedUpdate()
     {
-        rigid.velocity = direction.normalized * currentSpeed;
+        rigid.velocity = direction.normalized * currentSpeed * Time.deltaTime;
     }
     new void OnTriggerEnter2D(Collider2D collision)
     {
         if (isExploding) base.OnTriggerEnter2D(collision);
         if (collision.CompareTag("Suelo") || collision.CompareTag("Crumble"))
+        {
+            Stop();
+        }
+        else if (collision.CompareTag("Enemy"))
+        {
+            Stop();
+            transform.parent = collision.transform;
+        }
+        void Stop()
         {
             bombCollider.enabled = false;
             currentSpeed = 0;

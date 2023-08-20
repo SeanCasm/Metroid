@@ -18,7 +18,14 @@ public class Unmorph : StateMachineBehaviour
     {
         if (stateInfo.normalizedTime >= .9f)
         {
-            playerController.groundState = GroundState.Crouched;
+            if (playerController.isMoving)
+            {
+                PlayerControllerInput.instance.SetActiveJump(true);
+                playerController.groundState = GroundState.Stand;
+                animator.SetTrigger("DoStand");
+            }
+            else
+                playerController.groundState = GroundState.Crouched;
             PlayerControllerInput.instance.SetActiveJump(true);
         }
 

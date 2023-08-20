@@ -94,30 +94,7 @@ namespace MetroidDX.Player
                 yield return new WaitForEndOfFrame();
             }
         }
-        private IEnumerator FixLand(float yGround)
-        {
-            float spinOffset
-            = jumpController.jumpType == JumpType.Moving
-            && !playerController.isOnMorphball
-            ? capsule.size.y / 2
-            : 0;
-            yield return new WaitForEndOfFrame();
-            if (jumpController.jumpType == JumpType.Moving && !playerController.isOnMorphball)
-            {
-                rigid.MovePosition(new Vector2(rigid.position.x, yGround + spinOffset));
-                RaycastHit2D midHit = Physics2D.Raycast(
-                        transform.position
-                        , -transform.up
-                        , curGroundDis
-                        , groundLayer
-                    );
-                if (midHit)
-                    transform.position = midHit.point;
-            }
-            isGrounded = true;
-            jumpController.FirstOnGround();
 
-        }
         public bool CheckWallInFront(float dir)
         {
             Vector2 boxCastOrigin = new Vector2(
@@ -154,7 +131,6 @@ namespace MetroidDX.Player
         }
         public void OnAir()
         {
-            // curGroundDis = aircheckDistance;
             canCheckGround = isGrounded = firstGround = wallInFront = onSlope = false;
         }
         public void CheckGround(float xInput, Action firstOnGroundCallback = null)
@@ -221,10 +197,10 @@ namespace MetroidDX.Player
             {
                 if (!firstGround)
                 {
+                    jumpController.GroundLanding();
                     firstOnGroundCallback?.Invoke();
                     curGroundDis = checkDistance;
-                    StartCoroutine(nameof(FixLand), raycastHit2D.point.y);
-                    firstGround = true;
+                    firstGround = isGrounded = true;
                 }
                 firstAir = false;
             }
@@ -243,6 +219,7 @@ namespace MetroidDX.Player
             if (!firstAir)
             {
                 slopePerp = Vector2.zero;
+                rigid.velocity = Vector2.zero;
                 firstAir = true;
 
                 OnAir();

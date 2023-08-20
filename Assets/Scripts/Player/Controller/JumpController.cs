@@ -14,8 +14,7 @@ namespace MetroidDX.Player
         [Header("Sticky bomb settings")]
         [SerializeField] float checkRadius;
         [Header("Jump settings")]
-        [Tooltip("Time in wall when is player in wall jumping")]
-        [SerializeField] float timeInWall = .1f;
+        [Tooltip("Time on wall when player is wall jumping")]
         [SerializeField, Range(.01f, 1f)] float jumpTime = 0.35f;
         [SerializeField, Range(.01f, 1f)] float bounceTime = 0.35f;
         [SerializeField] float jumpForce = 45, dashForce = 10, dashingTime = .25f;
@@ -120,8 +119,8 @@ namespace MetroidDX.Player
         private void OnWallJump()
         {
             anim.SetTrigger("WallJump");
-            Invoke("StopWallJump", timeInWall);
             rb.velocity = Vector2.zero;
+            StartCoroutine(nameof(StopWallJump));
             JumpState();
         }
         private void OnSpin()
@@ -181,7 +180,12 @@ namespace MetroidDX.Player
             anim.SetBool(screw, screwAttack && !onAirShoot && !isAiming && !onMorphball);
             anim.SetBool(fall, isFalling);
         }
-        public void FirstOnGround()
+        public void GroundLanding()
+        {
+            SetGround();
+            controllerAudio.PlayLand();
+        }
+        private void SetGround()
         {
             onAirShoot = firstSpaceJump = isFalling = isJumping = firstAir = false;
             SetJump(JumpType.None);
@@ -189,7 +193,7 @@ namespace MetroidDX.Player
 
         public void ResetState()
         {
-            FirstOnGround();
+            SetGround();
             CancelStickyMorph();
         }
         public void EnableDash() => dashEnable = true;
@@ -334,7 +338,11 @@ namespace MetroidDX.Player
             if (isOnSpinJump && wallBehind.canWalljump && !onMorph && groundChecker.canCheckGround)
                 StartCoroutine(nameof(WaitWallJumpSecuence));
         }
-        void StopWallJump() => SetJump(JumpType.Moving);
+        private IEnumerator StopWallJump()
+        {
+            yield return new WaitForSeconds(.1f);
+            SetJump(JumpType.Moving);
+        }
         private void CheckForWallsToStick()
         {
             if (sticky)
@@ -348,7 +356,7 @@ namespace MetroidDX.Player
             );
             if (raycastHit2D && !sticky)
             {
-                FirstOnGround();
+                GroundLanding();
                 rb.velocity = Vector2.zero;
                 rb.constraints |= RigidbodyConstraints2D.FreezePositionY;
                 sticky = true;

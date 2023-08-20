@@ -184,7 +184,7 @@ namespace MetroidDX.Enemies
             float fade = 1;
             _renderer.material = dissolve;
             if (dropeable)
-                DropManager.instance.TryToDrop(transform.position, dropProbs);
+                DropManager.instance.TryToDrop(hurtbox.bounds.center, dropProbs);
             foreach (var item in componentsToDisable)
             {
                 item.enabled = false;

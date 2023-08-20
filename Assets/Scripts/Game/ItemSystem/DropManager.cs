@@ -12,56 +12,64 @@ namespace MetroidDX.Game
         public static DropManager instance;
         [SerializeField] List<Drop> drops;
         public GameObject reloadAll;
-        private Dictionary<string, GameObject> dropsMap = new Dictionary<string, GameObject>();
+        private Dictionary<string, GameObject> dropsMap = new();
+        private PlayerHealth health;
+        private HandCannon handCannon;
         private void Awake()
         {
             instance = this;
             dropsMap = drops.ToDictionary(key => key.itemName.ToLower(), val => val.item);
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            health = player.GetComponentInParent<PlayerHealth>();
+            handCannon = player.GetComponentInParent<HandCannon>();
         }
         public void TryToDrop(Vector2 position, DropProbs dropProbs)
         {
-
-            GameObject player = GameObject.FindGameObjectWithTag("Player");
-            PlayerHealth health = player.GetComponentInParent<PlayerHealth>();
-            HandCannon inventory = player.GetComponentInParent<HandCannon>();
-            List<KeyValuePair<string, float>> probs = CreateProbs(dropProbs, inventory, health);
+            List<KeyValuePair<string, float>> probs = CreateProbs(dropProbs);
             if (probs.Count == 0)
                 return;
+            StartCoroutine(Drop(position, probs));
+        }
+        private IEnumerator Drop(Vector2 position, List<KeyValuePair<string, float>> probs)
+        {
+            yield return new WaitForSeconds(.1f);
+            float probTotal = 0;
+            probs.ForEach(p => probTotal += p.Value);
 
-            float randomValue = Random.Range(0f, 1f);
-            if (randomValue <= probs[0].Value)
-                Instantiate(dropsMap[probs[0].Key], position, Quaternion.identity);
-            else
+            float randomValue = Random.Range(0f, probTotal);
+
+            probTotal = 0;
+            for (int i = 0; i < probs.Count; i++)
             {
-                for (int i = 1; i < probs.Count; i++)
+                probTotal += probs[i].Value;
+                if (randomValue <= probTotal)
                 {
-                    if (randomValue > probs[i - 1].Value && randomValue <= probs[i].Value)
-                    {
-                        Instantiate(dropsMap[probs[i].Key], position, Quaternion.identity);
-                    }
+                    Instantiate(dropsMap[probs[i].Key], position, Quaternion.identity);
+                    break;
                 }
             }
         }
-        private List<KeyValuePair<string, float>> CreateProbs(DropProbs dropProbs, HandCannon handCannon, PlayerHealth health)
+        private List<KeyValuePair<string, float>> CreateProbs(DropProbs dropProbs)
         {
-            List<KeyValuePair<string, float>> probs = new List<KeyValuePair<string, float>>();
+            List<KeyValuePair<string, float>> probs = new();
+            var ammo = handCannon.limitedAmmo;
 
-            if (handCannon.limitedAmmo.ContainsKey(0) && !handCannon.limitedAmmo[0].isFullCapacity && dropProbs.missilePrb > 0)
+            if (ammo.ContainsKey(0) && !ammo[0].isFullCapacity && dropProbs.missilePrb > 0)
                 probs.Add(new KeyValuePair<string, float>("missile", dropProbs.missilePrb));
-            if (handCannon.limitedAmmo.ContainsKey(1) && !handCannon.limitedAmmo[1].isFullCapacity && dropProbs.superPrb > 0)
+            if (ammo.ContainsKey(1) && !ammo[1].isFullCapacity && dropProbs.superPrb > 0)
                 probs.Add(new KeyValuePair<string, float>("super", dropProbs.superPrb));
-            if (handCannon.limitedAmmo.ContainsKey(2) && !handCannon.limitedAmmo[2].isFullCapacity && dropProbs.bombPrb > 0)
+            if (ammo.ContainsKey(2) && !ammo[2].isFullCapacity && dropProbs.bombPrb > 0)
                 probs.Add(new KeyValuePair<string, float>("bomb", dropProbs.bombPrb));
-            if (handCannon.limitedAmmo.ContainsKey(3) && !handCannon.limitedAmmo[3].isFullCapacity && dropProbs.stickyPrb > 0)
+            if (ammo.ContainsKey(3) && !ammo[3].isFullCapacity && dropProbs.stickyPrb > 0)
                 probs.Add(new KeyValuePair<string, float>("sticky", dropProbs.stickyPrb));
 
 
             if (!health.isFullHealth)
+            {
                 probs.Add(new KeyValuePair<string, float>("health", dropProbs.healthPrb));
-            if (!health.isFullHealth)
                 probs.Add(new KeyValuePair<string, float>("bighealth", dropProbs.bigHealthPrb));
-            if (!health.isFullHealth)
                 probs.Add(new KeyValuePair<string, float>("refull", dropProbs.refull));
+            }
 
 
             probs = probs.OrderBy(x => x.Value).ToList();

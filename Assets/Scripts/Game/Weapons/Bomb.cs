@@ -17,14 +17,15 @@ namespace MetroidDX.Player.Weapon
         #region Unity methods
         protected new void OnEnable()
         {
-            base.OnEnable();
             OverHeatBar.onFire.Invoke(hotPoints);
             Invoke("Explode", timeToExplode);
             transform.SetParent(null);
+            audioPlayer = GetComponent<AudioSource>();
+
+            audioPlayer.Play();
         }
         protected new void Start()
         {
-            audioPlayer = GetComponent<AudioSource>();
             animator = GetComponent<Animator>();
         }
         protected void OnTriggerEnter2D(Collider2D col)

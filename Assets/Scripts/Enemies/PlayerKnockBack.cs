@@ -38,6 +38,8 @@ namespace MetroidDX.Player
                 return;
             if (onSpeedBooster && !inv.speedBooster)
                 return;
+            if (health.invulnerable)
+                return;
 
             HitPlayer(transform.position.x, xPosition, damage);
         }

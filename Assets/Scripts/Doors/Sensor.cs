@@ -11,15 +11,15 @@ namespace MetroidDX.Game.Interactable
     {
         public bool bossDoor;
         [SerializeField] UnityEvent openEvent, closeEvent;
-        [SerializeField] WeaponHint weaponHint;
-        [SerializeField] int weaponTierToUnlock;
+        [SerializeField] protected WeaponHint weaponHint;
+        [SerializeField] protected int weaponTierToUnlock;
         [SerializeField] Color blueDoorColor, lockColor;
         AudioSource audioSource;
         SpriteRenderer sRen;
-        private Animator _animator;
+        protected Animator _animator;
         public AudioClip clip;
         public AudioClip clip2;
-        private bool isOpenedFirstTime;
+        protected bool isOpenedFirstTime, lockedByGadora;
         private int id => transform.position.GetHashCode();
         private Color originalColor;
         private string tileSide
@@ -38,8 +38,9 @@ namespace MetroidDX.Game.Interactable
             }
         }
         #region Unity Methods
-        private void Start()
+        protected void Start()
         {
+            lockedByGadora = transform.Find("Gadora") != null;
             sRen = GetComponent<SpriteRenderer>();
             _animator = GetComponent<Animator>();
             audioSource = GetComponent<AudioSource>();
@@ -58,24 +59,33 @@ namespace MetroidDX.Game.Interactable
         }
         void OnTriggerEnter2D(Collider2D collision)
         {
-            if (!bossDoor)
-            {
+            if (bossDoor)
+                return;
 
-                IPlayerWeapon pWeapon = collision?.GetComponent<IPlayerWeapon>();
-                if (pWeapon != null && pWeapon.weaponTier == weaponTierToUnlock)
-                {
-                    _animator.SetTrigger("Detect");
-                    SetNewDoor();
-                    GameEvents.instance.DoorOpened(transform.position, tileSide);
-                    isOpenedFirstTime = true;
-                }
-                else if (pWeapon != null && pWeapon.weaponTier != weaponTierToUnlock && weaponHint != null && !isOpenedFirstTime)
-                {
-                    weaponHint.ShowHintCanvas();
-                }
+            IPlayerWeapon pWeapon = collision?.GetComponent<IPlayerWeapon>();
+            float distance = Vector2.Distance(collision.ClosestPoint(transform.position), transform.position);
+            if (distance <= .1f && pWeapon != null)
+            {
+                if (pWeapon.weaponTier == weaponTierToUnlock)
+                    Open();
+                else if (pWeapon.weaponTier != weaponTierToUnlock && weaponHint != null && !isOpenedFirstTime)
+                    ShowHint();
             }
+            else if (collision.CompareTag("Player") && isOpenedFirstTime)
+                Open();
         }
         #endregion
+        protected void OpenDoor()
+        {
+            _animator.SetTrigger("Detect");
+            SetNewDoor();
+            GameEvents.instance.DoorOpened(transform.position, tileSide);
+            isOpenedFirstTime = true;
+        }
+        protected void ShowHint()
+        {
+            weaponHint.ShowHintCanvas();
+        }
         private void SetNewDoor()
         {
             if (!RuntimeData.instance.DoorExist(id))

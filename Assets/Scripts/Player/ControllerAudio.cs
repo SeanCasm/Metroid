@@ -25,8 +25,13 @@ namespace MetroidDX.Player.Audio
             audioSource.clip = stepClip;
             audioSource.Play();
         }
-        private void PlayLand()
+        public void PlayLand()
         {
+            StartCoroutine(nameof(PlayLandingClipDelayed));
+        }
+        private IEnumerator PlayLandingClipDelayed()
+        {
+            yield return new WaitForSeconds(.1f);
             audioSource.loop = false;
             audioSource.clip = landClip;
             audioSource.Play();

@@ -496,6 +496,7 @@ AnimatorState:
   m_Transitions:
   - {fileID: -6059706833070688324}
   - {fileID: 2802887139507589463}
+  - {fileID: -120200677745461996}
   m_StateMachineBehaviours: []
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
@@ -3960,7 +3961,10 @@ AnimatorStateTransition:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: 
-  m_Conditions: []
+  m_Conditions:
+  - m_ConditionMode: 1
+    m_ConditionEvent: Idle
+    m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 5573725718187080092}
   m_Solo: 0
@@ -6042,7 +6046,7 @@ AnimatorStateMachine:
     m_Position: {x: 580, y: 170, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -8496799219402938892}
-    m_Position: {x: 1090, y: -210, z: 0}
+    m_Position: {x: 1190, y: -210, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -6099773867198651112}
     m_Position: {x: 290, y: -140, z: 0}
@@ -6051,7 +6055,7 @@ AnimatorStateMachine:
     m_Position: {x: 290, y: 120, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 1012277012882885173}
-    m_Position: {x: 1090, y: -160, z: 0}
+    m_Position: {x: 1070, y: -170, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 4444710958477793976}
     m_Position: {x: 770, y: 100, z: 0}
@@ -6060,7 +6064,7 @@ AnimatorStateMachine:
     m_Position: {x: 870, y: 220, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 1652643305186268149}
-    m_Position: {x: 1090, y: -110, z: 0}
+    m_Position: {x: 970, y: -130, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions: []
   m_EntryTransitions: []
@@ -6069,7 +6073,7 @@ AnimatorStateMachine:
   m_AnyStatePosition: {x: -30, y: -60, z: 0}
   m_EntryPosition: {x: -40, y: 120, z: 0}
   m_ExitPosition: {x: 1210, y: 130, z: 0}
-  m_ParentStateMachinePosition: {x: 1080, y: 10, z: 0}
+  m_ParentStateMachinePosition: {x: 990, y: 10, z: 0}
   m_DefaultState: {fileID: -1823023029678504222}
 --- !u!1101 &-4068334538676972122
 AnimatorStateTransition:
@@ -7637,7 +7641,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   audioStart: {fileID: 8300000, guid: c8e486d4819c686488fb03bc205fd1c4, type: 3}
   audioLoop: {fileID: 8300000, guid: 55e5e84634f20724d9ed0a5be6338c1e, type: 3}
-  spinSlowered: {fileID: 8300000, guid: 55e5e84634f20724d9ed0a5be6338c1e, type: 3}
 --- !u!1101 &-2634447524233102570
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -7814,9 +7817,6 @@ AnimatorStateTransition:
   m_Conditions:
   - m_ConditionMode: 1
     m_ConditionEvent: IsGrounded
-    m_EventTreshold: 0
-  - m_ConditionMode: 1
-    m_ConditionEvent: Idle
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -8794777264104205549}
@@ -10722,6 +10722,31 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
+--- !u!1101 &-120200677745461996
+AnimatorStateTransition:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_Conditions:
+  - m_ConditionMode: 1
+    m_ConditionEvent: Run
+    m_EventTreshold: 0
+  m_DstStateMachine: {fileID: 0}
+  m_DstState: {fileID: 5370639785910976486}
+  m_Solo: 0
+  m_Mute: 0
+  m_IsExit: 0
+  serializedVersion: 3
+  m_TransitionDuration: 0
+  m_TransitionOffset: 0
+  m_ExitTime: 1
+  m_HasExitTime: 1
+  m_HasFixedDuration: 1
+  m_InterruptionSource: 0
+  m_OrderedInterruption: 1
+  m_CanTransitionToSelf: 1
 --- !u!1101 &-78631250419335934
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -11121,31 +11146,6 @@ AnimatorStateTransition:
   m_TransitionOffset: 0
   m_ExitTime: 1
   m_HasExitTime: 1
-  m_HasFixedDuration: 0
-  m_InterruptionSource: 0
-  m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 1
---- !u!1101 &111643667866862960
-AnimatorStateTransition:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_Conditions:
-  - m_ConditionMode: 1
-    m_ConditionEvent: Run
-    m_EventTreshold: 0
-  m_DstStateMachine: {fileID: 0}
-  m_DstState: {fileID: 5370639785910976486}
-  m_Solo: 0
-  m_Mute: 0
-  m_IsExit: 0
-  serializedVersion: 3
-  m_TransitionDuration: 0
-  m_TransitionOffset: 0
-  m_ExitTime: 0
-  m_HasExitTime: 0
   m_HasFixedDuration: 0
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
@@ -14065,9 +14065,6 @@ AnimatorStateTransition:
   - m_ConditionMode: 1
     m_ConditionEvent: IsGrounded
     m_EventTreshold: 0
-  - m_ConditionMode: 1
-    m_ConditionEvent: Idle
-    m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -8794777264104205549}
   m_Solo: 0
@@ -14244,7 +14241,6 @@ AnimatorState:
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 8869242655029078517}
-  - {fileID: 111643667866862960}
   - {fileID: -8853252732742869167}
   m_StateMachineBehaviours: []
   m_Position: {x: 50, y: 50, z: 0}
@@ -16337,9 +16333,6 @@ AnimatorStateTransition:
   - m_ConditionMode: 1
     m_ConditionEvent: IsGrounded
     m_EventTreshold: 0
-  - m_ConditionMode: 1
-    m_ConditionEvent: Idle
-    m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -8794777264104205549}
   m_Solo: 0
@@ -16846,7 +16839,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   audioStart: {fileID: 8300000, guid: c8e486d4819c686488fb03bc205fd1c4, type: 3}
   audioLoop: {fileID: 8300000, guid: 55e5e84634f20724d9ed0a5be6338c1e, type: 3}
-  spinSlowered: {fileID: 8300000, guid: 1bd7635625ac2fd469d7a094baa0cf4a, type: 3}
 --- !u!1101 &4268102143317769539
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -18079,6 +18071,7 @@ AnimatorState:
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 2962088849565500800}
+  - {fileID: 8419380294108934738}
   m_StateMachineBehaviours:
   - {fileID: 6219908358213675419}
   m_Position: {x: 50, y: 50, z: 0}
@@ -19088,7 +19081,7 @@ AnimatorStateMachine:
     m_Position: {x: 230, y: 40, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -8794777264104205549}
-    m_Position: {x: 200, y: 110, z: 0}
+    m_Position: {x: 200, y: 120, z: 0}
   m_ChildStateMachines:
   - serializedVersion: 1
     m_StateMachine: {fileID: 8182187267155229988}
@@ -21863,6 +21856,34 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
+--- !u!1101 &8419380294108934738
+AnimatorStateTransition:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_Conditions:
+  - m_ConditionMode: 1
+    m_ConditionEvent: Run
+    m_EventTreshold: 0
+  - m_ConditionMode: 1
+    m_ConditionEvent: DoStand
+    m_EventTreshold: 0
+  m_DstStateMachine: {fileID: 0}
+  m_DstState: {fileID: 1652643305186268149}
+  m_Solo: 0
+  m_Mute: 0
+  m_IsExit: 0
+  serializedVersion: 3
+  m_TransitionDuration: 0
+  m_TransitionOffset: 0
+  m_ExitTime: 1
+  m_HasExitTime: 1
+  m_HasFixedDuration: 0
+  m_InterruptionSource: 0
+  m_OrderedInterruption: 1
+  m_CanTransitionToSelf: 1
 --- !u!1102 &8442637682403525163
 AnimatorState:
   serializedVersion: 6
@@ -22435,9 +22456,6 @@ AnimatorStateTransition:
   - m_ConditionMode: 1
     m_ConditionEvent: IsGrounded
     m_EventTreshold: 0
-  - m_ConditionMode: 6
-    m_ConditionEvent: UpDown
-    m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -8794777264104205549}
   m_Solo: 0
@@ -22488,8 +22506,8 @@ AnimatorStateTransition:
   - m_ConditionMode: 1
     m_ConditionEvent: IsGrounded
     m_EventTreshold: 0
-  - m_ConditionMode: 1
-    m_ConditionEvent: Idle
+  - m_ConditionMode: 6
+    m_ConditionEvent: AngleAim
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -8794777264104205549}
