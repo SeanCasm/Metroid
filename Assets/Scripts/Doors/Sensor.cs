@@ -14,7 +14,7 @@ namespace MetroidDX.Game.Interactable
         [SerializeField] protected WeaponHint weaponHint;
         [SerializeField] protected int weaponTierToUnlock;
         [SerializeField] Color blueDoorColor, lockColor;
-        AudioSource audioSource;
+        [SerializeField] AudioSource audioSource;
         SpriteRenderer sRen;
         protected Animator _animator;
         public AudioClip clip;
@@ -22,6 +22,7 @@ namespace MetroidDX.Game.Interactable
         protected bool isOpenedFirstTime, lockedByGadora;
         private int id => transform.position.GetHashCode();
         private Color originalColor;
+        private bool isClosing;
         private string tileSide
         {
             get
@@ -43,8 +44,10 @@ namespace MetroidDX.Game.Interactable
             lockedByGadora = transform.Find("Gadora") != null;
             sRen = GetComponent<SpriteRenderer>();
             _animator = GetComponent<Animator>();
-            audioSource = GetComponent<AudioSource>();
+
             originalColor = sRen.color;
+            CloseAtRoomChange();
+
             if (RuntimeData.instance.DoorExist(id))
             {
                 weaponTierToUnlock = 0;
@@ -67,14 +70,21 @@ namespace MetroidDX.Game.Interactable
             if (distance <= .1f && pWeapon != null)
             {
                 if (pWeapon.weaponTier == weaponTierToUnlock)
-                    Open();
+                    OpenDoor();
                 else if (pWeapon.weaponTier != weaponTierToUnlock && weaponHint != null && !isOpenedFirstTime)
                     ShowHint();
             }
-            else if (collision.CompareTag("Player") && isOpenedFirstTime)
-                Open();
+            else if (collision.CompareTag("Player") && isOpenedFirstTime && !isClosing)
+                OpenDoor();
         }
         #endregion
+        protected void CloseAtRoomChange()
+        {
+            Vector2 playerPos = GameEssentials.current.playerController.transformCenter;
+            float playerDis = Vector2.Distance(playerPos, transform.position);
+            if (playerDis < 1)
+                Close();
+        }
         protected void OpenDoor()
         {
             _animator.SetTrigger("Detect");
@@ -113,13 +123,23 @@ namespace MetroidDX.Game.Interactable
         public void Open()
         {
             openEvent.Invoke();
-            audioSource.PlayOneShot(clip, PlayerPrefs.GetFloat("SE volume"));
+            audioSource.PlayOneShot(clip);
         }
-        public void Close()
+        private void Close()
         {
+            isClosing = true;
             closeEvent.Invoke();
             _animator.SetTrigger("Close");
-            audioSource.PlayOneShot(clip2, PlayerPrefs.GetFloat("SE volume"));
+            Invoke(nameof(PlayClosingAudioDelayed), .1f);
+            Invoke(nameof(Closed), .5f);
+        }
+        void PlayClosingAudioDelayed()
+        {
+            audioSource.PlayOneShot(clip2);
+        }
+        void Closed()
+        {
+            isClosing = false;
         }
     }
 }

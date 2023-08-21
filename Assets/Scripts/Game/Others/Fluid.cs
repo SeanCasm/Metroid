@@ -8,7 +8,7 @@ namespace MetroidDX.Game.Scenario
 {
     public class Fluid : MonoBehaviour
     {
-        [SerializeField, Range(0, 1)] float slow;
+        [SerializeField, Range(0, 1)] float slow = 0.8f;
         [SerializeField] bool waves;
         [SerializeField, Range(0, 10)] float distance = .02f;
         [SerializeField] float waveSpeed = .012f;

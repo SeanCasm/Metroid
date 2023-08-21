@@ -26,6 +26,10 @@ namespace MetroidDX.Game.Scenes
                 operation.completed += OnComplete;
             });
         }
-        private void OnComplete(AsyncOperation asyncOperation) => SceneManager.UnloadSceneAsync(3);
+        private void OnComplete(AsyncOperation asyncOperation)
+        {
+            SceneManager.UnloadSceneAsync(3);
+
+        }
     }
 }

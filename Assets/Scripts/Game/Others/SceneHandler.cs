@@ -21,7 +21,6 @@ namespace MetroidDX.Game
         {
             GameEvents.instance.GameStart();
             GameEssentials.current.playerController.gameObject.SetActive(true);
-            Time.timeScale = 1f;
         }
     }
 }

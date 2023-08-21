@@ -42,12 +42,14 @@ namespace MetroidDX.Game.Scenes
         }
         private IEnumerator GameDelay(GameObject obj)
         {
-            yield return new WaitForSeconds(.5f);
+            yield return new WaitUntil(() => GameEssentials.current != null);
+            RuntimeData.instance.LoadInitialKit();
+            base.EnablePlayer();
             GameEvents.instance.RoomChange(initialRoom);
             RuntimeData.instance.scenario = new CurrentZone(obj, initialRoom);
-            base.EnablePlayer();
+            yield return new WaitForSeconds(.5f);
             inputModule.enabled = true;
-            RuntimeData.instance.LoadInitialKit();
+            Time.timeScale = 1f;
         }
     }
 }
