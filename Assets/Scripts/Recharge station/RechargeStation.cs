@@ -24,7 +24,7 @@ namespace MetroidDX.Game.Scenario
                 if (pCont == null)
                     pCont = other.GetComponentInParent<PlayerController>();
 
-                if (groundChecker.isGrounded && pCont.groundState == GroundState.Stand)
+                if (groundChecker.isGrounded && pCont.GroundState == GroundState.Stand)
                 {
                     if (rechargeType == RechargeType.Health)
                         playerHealth = other.GetComponentInParent<PlayerHealth>();

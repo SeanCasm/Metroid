@@ -16,11 +16,11 @@ namespace MetroidDX.Game
             inputModule = EventSystem.current.GetComponent<InputSystemUIInputModule>();
             inputModule.enabled = true;
         }
-        public void DestroyScenario() => Destroy(RuntimeData.instance.scenario.scenarioRef);
+        public void DestroyScenario() => Destroy(RuntimeData.instance.Scenario.scenarioRef);
         protected void EnablePlayer()
         {
             GameEvents.instance.GameStart();
-            GameEssentials.current.playerController.gameObject.SetActive(true);
+            GameEssentials.current.playerController.EnableAfterMainScene();
         }
     }
 }

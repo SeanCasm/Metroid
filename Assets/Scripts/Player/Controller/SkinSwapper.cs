@@ -90,7 +90,7 @@ namespace MetroidDX.Player
             if (suitRight.Count > 0)
             {
                 int index = int.Parse(spriteRenderer.sprite.name);
-                spriteRenderer.sprite = pCont.leftLook ? suitLeft[index] : suitRight[index];
+                spriteRenderer.sprite = pCont.LeftLook ? suitLeft[index] : suitRight[index];
             }
         }
 

@@ -12,6 +12,7 @@ namespace MetroidDX.Game.Scenes
     {
         [SerializeField] PlayerInput playerInput;
         [SerializeField] GameObject eventSystem;
+
         public void LoadGameScene()
         {
             if (!playerInput.enabled)

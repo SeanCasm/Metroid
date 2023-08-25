@@ -33,10 +33,9 @@ namespace MetroidDX.Enemies.IA
             if (curState != CurrentState.Charging)
             {
                 base.OnFixedUpdate();
-                rigid.velocity = velocity;
             }
             else
-                rigid.velocity = new Vector2(0f, 0f);
+                base.SetVelocity(Vector2.zero);
 
         }
         private void LateUpdate()

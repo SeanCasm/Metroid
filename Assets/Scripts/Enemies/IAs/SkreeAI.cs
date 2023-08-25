@@ -36,7 +36,7 @@ namespace MetroidDX.Enemies.IA
         {
             if (collision.CompareTag("Suelo") && currentState == State.Attack)
             {
-                speed = 0f;
+                currentSpeed = 0f;
                 currentState = State.Hide;
                 Invoke("Hide", 1.5f);
             }
@@ -44,9 +44,12 @@ namespace MetroidDX.Enemies.IA
         private void FixedUpdate()
         {
             if (currentState == State.Attack)
-                transform.position = Vector2.MoveTowards(transform.position, targetPos, speed * Time.deltaTime);
+            {
+                Vector2 movement = Vector2.MoveTowards(transform.position, targetPos, currentSpeed);
+                base.SetVelocity(movement);
+            }
             else if (currentState == State.Hide)
-                rigid.velocity = new Vector2(0, -.1f);
+                base.SetVelocity(new Vector2(0, -.1f));
         }
         private void Hide()
         {

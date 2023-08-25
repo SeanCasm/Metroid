@@ -41,8 +41,10 @@ namespace MetroidDX.Enemies.IA
         }
         private void FixedUpdate()
         {
-            base.OnFixedUpdate();
-            rigid.velocity = !hiding ? velocity : Vector2.zero;
+            if (!hiding)
+                base.OnFixedUpdate();
+            else
+                base.SetVelocity(Vector2.zero);
         }
         private void OnTriggerEnter2D(Collider2D other)
         {
@@ -55,7 +57,7 @@ namespace MetroidDX.Enemies.IA
         {
             float vel = spriteHeight / hidingVel;
             hiding = true;
-            rigid.velocity = Vector2.zero;
+            base.SetVelocity(Vector2.zero);
             yield return new WaitForSeconds(hideTime);
             coll.isTrigger = true;
             hideAmount = 0;

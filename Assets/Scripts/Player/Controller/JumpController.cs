@@ -34,17 +34,17 @@ namespace MetroidDX.Player
         private Rigidbody2D rb;
         private Animator anim;
         private PlayerPowerState powerState;
-        public float xInput { get; set; }
-        private bool isOnSpinJump => jumpType == JumpType.Moving;
+        public float XInput { get; set; }
+        private bool IsSpinJumping => JumpType == JumpType.Moving;
         private bool firstAir;
-        public bool onAirShoot { get; set; }
-        public bool sticky { get; private set; }
-        public bool isFalling { get; set; }
-        public bool firstSpaceJump { get; set; }
+        public bool InAirShooting { get; set; }
+        public bool Sticky { get; private set; }
+        public bool IsFalling { get; set; }
+        public bool FirstSpaceJump { get; set; }
         private bool screwEnable, spaceEnable, isJumping, dashEnable;
-        private bool spaceJump => isOnSpinJump && spaceEnable && !screwEnable;
-        private bool screwAttack => isOnSpinJump && screwEnable;
-        public JumpType jumpType { get; private set; } = JumpType.None;
+        private bool SpaceJump => IsSpinJumping && spaceEnable && !screwEnable;
+        private bool ScrewAttack => IsSpinJumping && screwEnable;
+        public JumpType JumpType { get; private set; } = JumpType.None;
         private DashState dashState = DashState.Waiting;
         public void SetSpaceJump() => OnJump = OnSpaceJump;
         public void SetNormalJump() => OnJump = OnNormalJump;
@@ -55,21 +55,22 @@ namespace MetroidDX.Player
         private int fall = Animator.StringToHash("Fall");
         private int space = Animator.StringToHash("SpaceJump");
         private int screw = Animator.StringToHash("Screw");
-        private (bool canWalljump, Vector2 direction) wallBehind
+
+        private (bool canWalljump, Vector2 direction) HaveWallBehind
         {
             get
             {
                 RaycastHit2D wallHit = Physics2D.BoxCast(
-                    new Vector2(capsule.bounds.center.x + (capsule.size.x / 2) * -xInput, capsule.bounds.center.y),
-                    new Vector2(wallDistance, capsule.bounds.size.y - wallEdgeOffset), 0f, new Vector2(-xInput, 0), wallDistance, groundLayer
+                    new Vector2(capsule.bounds.center.x + (capsule.size.x / 2) * -XInput, capsule.bounds.center.y),
+                    new Vector2(wallDistance, capsule.bounds.size.y - wallEdgeOffset), 0f, new Vector2(-XInput, 0), wallDistance, groundLayer
                 );
 
-                return (wallHit && Mathf.Round(Vector2.Angle(wallHit.normal, Vector2.up)) == 90, Vector2.right * -xInput);
+                return (wallHit && Mathf.Round(Vector2.Angle(wallHit.normal, Vector2.up)) == 90, Vector2.right * -XInput);
             }
         }
         public void SetJump(JumpType jumpType)
         {
-            this.jumpType = jumpType;
+            this.JumpType = jumpType;
             StopCoroutine(nameof(StartJump));
             switch (jumpType)
             {
@@ -78,7 +79,7 @@ namespace MetroidDX.Player
                     break;
                 case JumpType.Default:
                     JumpState();
-                    if (playerController.isOnMorphball)
+                    if (playerController.IsMorphballed)
                         controllerAudio.PlayMorphJump();
 
                     break;
@@ -133,7 +134,7 @@ namespace MetroidDX.Player
 
             JumpState();
 
-            if (playerController.isOnMorphball)
+            if (playerController.IsMorphballed)
                 controllerAudio.PlayMorphJump();
         }
 
@@ -161,7 +162,7 @@ namespace MetroidDX.Player
         public void SetSpaceFromAnimatorState(bool enable)
         {
             if (spaceEnable)
-                firstSpaceJump = enable;
+                FirstSpaceJump = enable;
         }
         public void EnableScrew()
         {
@@ -174,20 +175,20 @@ namespace MetroidDX.Player
         }
         public void AnimStates(Animator anim, bool isAiming, bool onMorphball)
         {
-            anim.SetBool(spin, isOnSpinJump && !spaceEnable);
-            anim.SetBool(idleJump, jumpType == JumpType.Default);
-            anim.SetBool(space, spaceJump);
-            anim.SetBool(screw, screwAttack && !onAirShoot && !isAiming && !onMorphball);
-            anim.SetBool(fall, isFalling);
+            anim.SetBool(spin, IsSpinJumping && !spaceEnable);
+            anim.SetBool(idleJump, JumpType == JumpType.Default);
+            anim.SetBool(space, SpaceJump);
+            anim.SetBool(screw, ScrewAttack && !InAirShooting && !isAiming && !onMorphball);
+            anim.SetBool(fall, IsFalling);
         }
-        public void GroundLanding()
+        public void LandOnGround()
         {
             SetGround();
             controllerAudio.PlayLand();
         }
         private void SetGround()
         {
-            onAirShoot = firstSpaceJump = isFalling = isJumping = firstAir = false;
+            InAirShooting = FirstSpaceJump = IsFalling = isJumping = firstAir = false;
             SetJump(JumpType.None);
         }
 
@@ -202,26 +203,25 @@ namespace MetroidDX.Player
         {
             if (context.started)
             {
-                GroundState groundState = playerController.groundState;
-                if (groundState != GroundState.Crouched)
+                if (playerController.IsStanded || playerController.IsMorphballed)
                     Jump(currentJumpForce);
 
-                if (playerController.isOnMoonWalk)
+                if (playerController.IsMoonwalking)
                 {
-                    playerController.groundState = GroundState.Stand;
+                    playerController.GroundState = GroundState.Stand;
                     playerController.StartedHorizontal();
                 }
             }
         }
         public void OnJumpCancel(InputAction.CallbackContext context)
         {
-            if (context.canceled && playerController.groundState != GroundState.Crouched)
+            if (context.canceled && playerController.GroundState != GroundState.Crouched)
                 StartCoroutine(nameof(CancelJumpDelay));
         }
         public Vector2 AirMovement(float xVelocity, float jumpSlow)
         {
             if (isJumping)
-                rb.AddForce(Vector2.up * currentJumpForce * jumpSlow * Time.deltaTime, ForceMode2D.Impulse);
+                rb.AddForce(Vector2.up * currentJumpForce * jumpSlow, ForceMode2D.Impulse);
 
             return new Vector2(xVelocity * dashFactor, rb.velocity.y);
         }
@@ -245,16 +245,16 @@ namespace MetroidDX.Player
             }
             void OnMoving()
             {
-                //fix morphball space jump
-                if (playerController.isOnMorphball && !groundChecker.isGrounded)
-                    playerController.groundState = GroundState.Stand;
+                //fixs morphball space jump
+                if (playerController.IsMorphballed && !groundChecker.isGrounded)
+                    playerController.GroundState = GroundState.Stand;
 
-                if (groundChecker.isGrounded && !firstSpaceJump)
+                if (groundChecker.isGrounded && !FirstSpaceJump)
                 {
                     rb.velocity = Vector2.zero;
                     SetJump(JumpType.Moving);
                 }
-                else if (firstSpaceJump)
+                else if (FirstSpaceJump)
                 {
                     rb.velocity = Vector2.zero;
                     SetJump(JumpType.Moving);
@@ -292,7 +292,7 @@ namespace MetroidDX.Player
             float time = dashingTime;
             while (time > 0)
             {
-                rb.AddForce(transform.right.normalized * dashForce * Time.deltaTime, ForceMode2D.Force);
+                rb.AddForce(transform.right.normalized * dashForce, ForceMode2D.Force);
                 rb.velocity = new Vector2(rb.velocity.x, 0);
                 time -= Time.deltaTime;
                 yield return null;
@@ -302,14 +302,14 @@ namespace MetroidDX.Player
             rb.velocity = Vector2.zero;
             SetJump(JumpType.None);
             groundChecker.canCheckGround = true;
-            isFalling = true;
+            IsFalling = true;
         }
         private void JumpHandler(Action idleJump, Action moveJump)
         {
-            if (xInput == 0)
+            if (XInput == 0)
             {
                 if (shineSpark.SparkState == SparkSate.Charged
-                    && playerController.groundState == GroundState.Stand)
+                    && playerController.GroundState == GroundState.Stand)
                 {
                     idleJump.Invoke();
                     shineSpark.SparkState = SparkSate.Prepared;
@@ -322,10 +322,10 @@ namespace MetroidDX.Player
         public void Jump(float jumpForce)
         {
             currentJumpForce = jumpForce;
-            bool onMorph = playerController.isOnMorphball;
-            bool canStickyToWall = playerController.canStickyToWall;
+            bool onMorph = playerController.IsMorphballed;
+            bool canStickyToWall = playerController.CanStickToWall;
 
-            if (isOnSpinJump && !spaceJump && !onMorph && dashEnable && dashState == DashState.Waiting && !wallBehind.canWalljump)
+            if (IsSpinJumping && !SpaceJump && !onMorph && dashEnable && dashState == DashState.Waiting && !HaveWallBehind.canWalljump)
                 SetJump(JumpType.Dash);
 
             if (canStickyToWall)
@@ -335,7 +335,7 @@ namespace MetroidDX.Player
 
             OnJump?.Invoke();
 
-            if (isOnSpinJump && wallBehind.canWalljump && !onMorph && groundChecker.canCheckGround)
+            if (IsSpinJumping && HaveWallBehind.canWalljump && !onMorph && groundChecker.canCheckGround)
                 StartCoroutine(nameof(WaitWallJumpSecuence));
         }
         private IEnumerator StopWallJump()
@@ -345,28 +345,28 @@ namespace MetroidDX.Player
         }
         private void CheckForWallsToStick()
         {
-            if (sticky)
+            if (Sticky)
             {
                 CancelStickyMorph();
                 return;
             }
 
             RaycastHit2D raycastHit2D = Physics2D.CircleCast(
-                playerController.transformCenter, checkRadius, Vector2.zero, 0, groundLayer
+                playerController.TransformCenter, checkRadius, Vector2.zero, 0, groundLayer
             );
-            if (raycastHit2D && !sticky)
+            if (raycastHit2D && !Sticky)
             {
-                GroundLanding();
+                LandOnGround();
                 rb.velocity = Vector2.zero;
                 rb.constraints |= RigidbodyConstraints2D.FreezePositionY;
-                sticky = true;
+                Sticky = true;
                 playerController.OnStickyToWall(false);
                 onSticky.Invoke(true);
             }
         }
         private void CancelStickyMorph()
         {
-            sticky = false;
+            Sticky = false;
             playerController.OnStickyToWall(true);
             rb.constraints &= ~RigidbodyConstraints2D.FreezePositionY;
             rb.velocity = new Vector2(rb.velocity.x, -.01f);
@@ -376,9 +376,9 @@ namespace MetroidDX.Player
         IEnumerator WaitWallJumpSecuence()
         {
             bool behind = false;
-            while (isOnSpinJump)
+            while (IsSpinJumping)
             {
-                if (wallBehind.canWalljump && wallBehind.direction.x != xInput && xInput != 0)
+                if (HaveWallBehind.canWalljump && HaveWallBehind.direction.x != XInput && XInput != 0)
                     behind = true;
                 if (behind)
                     SetJump(JumpType.WallJump);
@@ -413,7 +413,7 @@ namespace MetroidDX.Player
         }
         public void JumpByBomb()
         {
-            if (playerController.isOnMorphball)
+            if (playerController.IsMorphballed)
                 SetJump(JumpType.Bomb);
         }
 
@@ -427,17 +427,17 @@ namespace MetroidDX.Player
         {
             // groundChecker.FirstAir();
 
-            if (groundChecker.groundOverHead && !isFalling)
+            if (groundChecker.groundOverHead && !IsFalling)
             {
                 StopJump();
                 StopAllCoroutines();
                 groundChecker.canCheckGround = true;
             }
 
-            if (jumpType == JumpType.None && !playerController.isOnMorphball)
-                isFalling = groundChecker.canCheckGround = true;
+            if (JumpType == JumpType.None && !playerController.IsMorphballed)
+                IsFalling = groundChecker.canCheckGround = true;
 
-            if (onAirShoot) isFalling = false;
+            if (InAirShooting) IsFalling = false;
         }
 
     }

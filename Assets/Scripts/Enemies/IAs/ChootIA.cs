@@ -44,12 +44,12 @@ namespace MetroidDX.Enemies.IA
         {
             while (currentJumpTime > 0 && !groundOverHead)
             {
-                rigid.velocity = new Vector2(0, speed);
+                base.SetVelocity(new Vector2(0, speed));
                 currentJumpTime -= 0.2f;
                 yield return new WaitForSeconds(0.1f);
                 yield return new WaitWhile(() => enemyHealth.freezed);
             }
-            rigid.velocity = Vector2.zero;
+            base.SetVelocity(Vector2.zero);
             currentJumpTime = jumpTime;
             StartCoroutine(nameof(Attack));
         }
@@ -73,7 +73,7 @@ namespace MetroidDX.Enemies.IA
         {
             while (!groundUnder)
             {
-                rigid.velocity = new Vector2(0, -speed / 2);
+                base.SetVelocity(new Vector2(0, -speed / 2));
                 yield return new WaitForSeconds(0.1f);
                 yield return new WaitWhile(() => enemyHealth.freezed);
             }

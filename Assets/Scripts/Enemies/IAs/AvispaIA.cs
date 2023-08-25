@@ -21,7 +21,8 @@ namespace MetroidDX.Enemies.IA
         }
         void FixedUpdate()
         {
-            rigid.velocity = (transform.position.y <= y) ? new Vector2(0, speed * Time.deltaTime) : new Vector2(speed * Time.deltaTime * direction, 0);
+            Vector2 v = (transform.position.y <= y) ? new Vector2(0, speed) : new Vector2(speed * direction, 0);
+            base.SetVelocity(v);
         }
         new void OnBecameInvisible()
         {

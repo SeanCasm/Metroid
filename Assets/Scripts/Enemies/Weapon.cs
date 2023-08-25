@@ -90,7 +90,7 @@ namespace MetroidDX.Enemies
         }
         protected virtual void FixedUpdate()
         {
-            rigid.MovePosition(transform.position + direction * Time.deltaTime * speed);
+            rigid.velocity = direction * speed;
         }
     }
 }

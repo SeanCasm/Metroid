@@ -21,7 +21,6 @@ namespace MetroidDX.Enemies
         public bool isGrounded { get; private set; }
         protected int upsideDown = 1;
         private float dir;
-        protected Vector2 velocity { get; private set; }
         private Vector2 slopePerp;
 
         protected new void Awake()
@@ -78,7 +77,7 @@ namespace MetroidDX.Enemies
         }
         protected void Flip()
         {
-            velocity = rigid.velocity = Vector2.zero;
+            base.SetVelocity(Vector2.zero);
             dir *= -1;
             if (canFlip) transform.RotateAround(transform.position, transform.up, 180);
             wallInFront = false;
@@ -142,11 +141,9 @@ namespace MetroidDX.Enemies
         protected void OnFixedUpdate()
         {
             if (onSlope)
-                velocity = new Vector2(-currentSpeed * slopePerp.x * dir, -currentSpeed * slopePerp.y) * slow * Time.deltaTime;
+                base.SetVelocity(new Vector2(-currentSpeed * slopePerp.x * dir, -currentSpeed * slopePerp.y) * slow);
             else
-                velocity = new Vector2(currentSpeed * dir, 0f) * slow * Time.deltaTime;
-
-
+                base.SetVelocity(new Vector2(currentSpeed * dir, 0f) * slow);
         }
     }
 }

@@ -13,7 +13,7 @@ namespace MetroidDX.Game.Scenario
             if (col.CompareTag("Player") && col.transform.position.y >= transform.position.y)
             {
                 splashSystem.SetActive(true);
-                var pos = col.GetComponentInParent<PlayerController>().transformCenter;
+                var pos = col.GetComponentInParent<PlayerController>().TransformCenter;
                 splashSystem.transform.position = pos;
                 Invoke("DisableParticles", time);
             }

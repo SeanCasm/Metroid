@@ -14,35 +14,38 @@ namespace MetroidDX.Data
         public static void SavePlayerSlot(PlayerInventory inventory, PlayerHealth health,
             GameMapData map, HandCannon gun)
         {
-            string slotPath = GetSlotPath(RuntimeData.instance.currentSlot);
+            string slotPath = GetSlotPath(RuntimeData.instance.CurrentSlot);
             BinaryFormatter formatter = new BinaryFormatter();
-            string path = documentPath + slotPath;
-            FileStream stream = new FileStream(path, FileMode.Create);
+            if (!Directory.Exists(metroidFolder))
+            {
+                Directory.CreateDirectory(metroidFolder);
+                Debug.Log(metroidFolder);
+            }
+            string savePath = Path.Combine(metroidFolder, slotPath);
+            Debug.Log(savePath);
+            FileStream stream = new FileStream(savePath, FileMode.Create);
             PersistentData data = new PersistentData(inventory, health, map, gun);
             formatter.Serialize(stream, data);
             stream.Close();
         }
         private static string documentPath => Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-        private static string GetSlotPath(int slotIndex) => $"/player.xd{slotIndex}";
+        private static string metroidFolder => Path.Combine(documentPath, Application.companyName, Application.productName);
+        private static string GetSlotPath(int slotIndex) => $"save.mdx{slotIndex}";
         public static bool FileExists(int slotIndex)
         {
-            string path = documentPath + GetSlotPath(slotIndex);
-            return File.Exists(path) ? true : false;
+            string path = Path.Combine(metroidFolder, GetSlotPath(slotIndex));
+            return File.Exists(path);
         }
         public static PersistentData LoadPlayerSlot(int slotIndex)
         {
-            string path = Path.Combine(documentPath, GetSlotPath(slotIndex));
-
-            if (File.Exists(path))
+            string slotPath = Path.Combine(metroidFolder, GetSlotPath(slotIndex));
+            if (File.Exists(slotPath))
             {
                 BinaryFormatter formatter = new BinaryFormatter();
-                if (!Directory.Exists(path))
-                {
-                    Directory.CreateDirectory(path);
-                }
-                FileStream stream = new FileStream(path, FileMode.Open);
+                FileStream stream = new FileStream(slotPath, FileMode.Open);
                 PersistentData data = formatter.Deserialize(stream) as PersistentData;
                 stream.Close();
+                Debug.Log(slotPath);
                 return data;
             }
             else
@@ -52,7 +55,7 @@ namespace MetroidDX.Data
         }
         public static void ErasePlayerSlot(int slotIndex)
         {
-            System.IO.File.Delete(documentPath + GetSlotPath(slotIndex));
+            System.IO.File.Delete(Path.Combine(metroidFolder, GetSlotPath(slotIndex)));
         }
     }
 }

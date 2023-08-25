@@ -70,7 +70,6 @@ namespace MetroidDX.Enemies.IA
         protected void FixedUpdate()
         {
             base.OnFixedUpdate();
-            rigid.velocity = velocity;
         }
 
         #endregion

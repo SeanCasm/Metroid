@@ -37,7 +37,6 @@ namespace MetroidDX.Enemies.IA
         private void FixedUpdate()
         {
             base.OnFixedUpdate();
-            rigid.velocity = velocity;
         }
         private void Move()
         {
@@ -55,7 +54,7 @@ namespace MetroidDX.Enemies.IA
         {
             if (canAttack)
             {
-                rigid.velocity = Vector2.zero;
+                base.SetVelocity(Vector2.zero);
                 currentSpeed = 0;
                 anim.SetTrigger("Attack");
                 Invoke(nameof(Cooldown), cooldownTime);

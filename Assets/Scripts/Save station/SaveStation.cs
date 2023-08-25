@@ -11,40 +11,44 @@ namespace MetroidDX.Game.Interactable
     public class SaveStation : MonoBehaviour
     {
         [SerializeField] Transform spawn;
-        public static bool loaded;
         private string sectorName;
+        private bool isAvailable = true;
         private void Start()
         {
+            if (RuntimeData.recentlyLoadedGame)
+                isAvailable = false;
+
             sectorName = transform.parent.name;
             if (sectorName.EndsWith("(Clone)"))
                 sectorName = sectorName.Split("(")[0];
         }
-        private void OnDisable()
-        {
-            loaded = false;
-        }
+
         void OnTriggerEnter2D(Collider2D col)
         {
-            if (col.CompareTag("Player") && !loaded
-            && GameEssentials.current.playerController.groundState != GroundState.Morphball)
+            if (col.CompareTag("Player") && isAvailable)
             {
-                loaded = true;
-                GameEssentials.current.playerController.OnSave(spawn.position, 2f);
-                OnSaveStation();
+                PlayerController p = col.GetComponentInParent<PlayerController>();
+                if (!p.IsMorphballed)
+                {
+                    p.OnSave(spawn.position, 2f);
+                    StartCoroutine(OnSaveStation(p));
+                }
             }
         }
-        private void OnSaveStation()
+        private IEnumerator OnSaveStation(PlayerController p)
         {
+            yield return new WaitUntil(() => !p.IsFrontPosing);
             Pause.current.Disable();
             HandCannonInput.instance.Disable();
             MessageHandler.instance.SetMessage("Game has been saved", showInfoInput: false);
-            RuntimeData.instance.position = new float[] { spawn.position.x, spawn.position.y, spawn.position.z };
+            RuntimeData.instance.Position = (Vector2)spawn.position;
             SaveSystem.SavePlayerSlot(
                 GameEssentials.current.playerInventory,
                 GameEssentials.current.playerHealth,
                 GameEssentials.current.gameMapData,
                 GameEssentials.current.handCannon
             );
+            isAvailable = false;
         }
         #region Private methods
 

@@ -1,8 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Game.Map;
+using MetroidDX.Game.Scenes;
 using UnityEngine;
-using UnityEngine.AddressableAssets;
 
 namespace MetroidDX.Data
 {
@@ -10,66 +10,75 @@ namespace MetroidDX.Data
     {
         public static RuntimeData instance;
         public BaseData choosedData { get; set; }
-        public static bool newGame;
-        public int currentSlot { get; set; }
-        public PersistentData gameData { get; set; }
-        public CurrentZone scenario { get; set; }
-        public float[] position { get; set; } = new float[3];
+        public static bool newGame, recentlyLoadedGame;
+        public int CurrentSlot { get; set; }
+        public PersistentData GameData { get; set; }
+        public CurrentZone Scenario { get; set; }
+        public Vector2 Position { get; set; }
         public List<int> tasks = new();
-        public NavigationMenu navigationMenu { get; set; } = NavigationMenu.None;
-        public List<int> bosess { get; private set; } = new();
-        public List<int> mapTerminals { get; private set; } = new();
-        public List<int> doors { get; private set; } = new();
-        public List<int> gadora { get; private set; } = new();
-        public bool HasBoss(int id) => bosess.Exists(item => item == id);
-        public void AddGadora(int id) => gadora.Add(id);
-        public void AddBoss(int id) => bosess.Add(id);
-        public void AddDoor(int id) => doors.Add(id);
-        public bool MapTerminalIsUsed(int id) => mapTerminals.Contains(id);
-        public bool GadoraExist(int id) => gadora.Contains(id);
-        public bool DoorExist(int id) => doors.Contains(id);
-        public bool CheckBossExistence(int id) => bosess.Contains(id);
-        public void InitDoorsList(List<int> newList) => doors = newList;
-        public void InitGadoraList(List<int> newList) => gadora = newList;
-        public void InitBossList(List<int> newList) => bosess = newList;
-        public void InitMapTerminalsList(List<int> newList) => mapTerminals = newList;
-        public void AddMapTerminal(int id) => mapTerminals.Add(id);
+        public NavigationMenu NavigationMenu { get; set; } = NavigationMenu.None;
+        public List<int> DefeatedBosess { get; private set; } = new();
+        public List<int> MapStations { get; private set; } = new();
+        public List<int> OpenedDoors { get; private set; } = new();
+        public List<int> Gadoras { get; private set; } = new();
+        public bool HasBoss(int id) => DefeatedBosess.Exists(item => item == id);
+        public void AddGadora(int id) => Gadoras.Add(id);
+        public void AddBoss(int id) => DefeatedBosess.Add(id);
+        public void AddDoor(int id) => OpenedDoors.Add(id);
+        public bool MapTerminalIsUsed(int id) => MapStations.Contains(id);
+        public bool GadoraExist(int id) => Gadoras.Contains(id);
+        public bool DoorExist(int id) => OpenedDoors.Contains(id);
+        public bool CheckBossExistence(int id) => DefeatedBosess.Contains(id);
+        public void InitDoorsList(List<int> newList) => OpenedDoors = newList;
+        public void InitGadoraList(List<int> newList) => Gadoras = newList;
+        public void InitBossList(List<int> newList) => DefeatedBosess = newList;
+        public void InitMapTerminalsList(List<int> newList) => MapStations = newList;
+        public void AddMapTerminal(int id) => MapStations.Add(id);
+        public Vector2 FloatArrayToVector2() => new(GameData.position[0], GameData.position[1]);
         private void Awake()
         {
             instance = this;
         }
         private void LoadToPlayer()
         {
-            GameEssentials.current.handCannon.LoadData(gameData);
-            GameEssentials.current.playerHealth.LoadHealth(gameData);
-            GameEssentials.current.playerInventory.LoadInventory(gameData);
-            GameEssentials.current.playerController.transform.position = new Vector3(gameData.position[0], gameData.position[1], 0);
+            GameEssentials.current.handCannon.LoadData(GameData);
+            GameEssentials.current.playerHealth.LoadHealth(GameData);
+            GameEssentials.current.playerInventory.LoadInventory(GameData);
+            GameEssentials.current.playerController.transform.position = new Vector3(GameData.position[0], GameData.position[1], 0);
         }
         private void LoadToMap()
         {
             GameMapData gameMapData = GameObject.FindObjectOfType<GameMapData>();
-            gameMapData.LoadMap(gameData);
+            gameMapData.LoadMap(GameData);
         }
         private void LoadToGameSession()
         {
-            InitBossList(gameData.bossesList);
-            InitGadoraList(gameData.gadorasList);
-            InitMapTerminalsList(gameData.mapTerminals);
-            InitDoorsList(gameData.doorsUnlocked);
+            InitBossList(GameData.bossesList);
+            InitGadoraList(GameData.gadorasList);
+            InitMapTerminalsList(GameData.mapTerminals);
+            InitDoorsList(GameData.doorsUnlocked);
         }
-        public void LoadInitialKit()
+        public void LoadData()
         {
-            GameEssentials.current.handCannon.LoadDefaultData(choosedData);
-            GameEssentials.current.playerInventory.LoadDefaultData(choosedData);
-            GameEssentials.current.playerHealth.LoadDefaultData(choosedData);
+            if (newGame)
+            {
+                recentlyLoadedGame = false;
+
+                GameEssentials.current.handCannon.LoadDefaultData(choosedData);
+                GameEssentials.current.playerInventory.LoadDefaultData(choosedData);
+                GameEssentials.current.playerHealth.LoadDefaultData(choosedData);
+            }
+            else
+            {
+                recentlyLoadedGame = true;
+
+                LoadToPlayer();
+                LoadToMap();
+                LoadToGameSession();
+                TimeCounter.instance.time = GameData.time;
+            }
         }
-        public void LoadAll()
-        {
-            LoadToPlayer();
-            LoadToMap();
-            LoadToGameSession();
-            TimeCounter.instance.time = gameData.time;
-        }
+        public Vector2 GetSpawnPosition() => newGame ? GameScene.spawn : FloatArrayToVector2();
     }
     public enum NavigationMenu
     {

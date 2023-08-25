@@ -28,7 +28,7 @@ namespace MetroidDX.Game.Interactable
                 sounds.audioMixer.SetFloat("SE volume", -80);
                 playerController = other.GetComponentInParent<PlayerController>();
                 playerController.enabled = false;
-                playerController.rb.velocity = Vector2.zero;
+                playerController.Rigid.velocity = Vector2.zero;
                 playerController.RevokeSlow();
                 Pause.current.Disable();
                 Time.timeScale = 0;
@@ -36,8 +36,8 @@ namespace MetroidDX.Game.Interactable
                     () =>
                     {
                         transform.parent.SetParent(null);
-                        RuntimeData.instance.scenario.scenarioRef.SetActive(false);
-                        Destroy(RuntimeData.instance.scenario.scenarioRef);
+                        RuntimeData.instance.Scenario.scenarioRef.SetActive(false);
+                        Destroy(RuntimeData.instance.Scenario.scenarioRef);
                         if (transform.eulerAngles.z == 0)
                             playerController.SetTransformCenter(new Vector3(exit.position.x, playerController.transform.position.y, 0));
                         else
@@ -65,9 +65,9 @@ namespace MetroidDX.Game.Interactable
         }
         private void SetCurrentScenario(AsyncOperationHandle<GameObject> g)
         {
-            Addressables.Release<GameObject>(RuntimeData.instance.scenario.scenarioRef);
+            Addressables.Release<GameObject>(RuntimeData.instance.Scenario.scenarioRef);
             string scenarioPrefabName = g.Result.name.Split("(")[0];
-            RuntimeData.instance.scenario = new CurrentZone(g.Result, scenarioPrefabName);
+            RuntimeData.instance.Scenario = new CurrentZone(g.Result, scenarioPrefabName);
             GameEvents.instance.RoomChange(scenarioPrefabName);
             GameEvents.instance?.OnFluidRendered(false);
         }

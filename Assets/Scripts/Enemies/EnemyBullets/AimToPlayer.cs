@@ -10,7 +10,7 @@ namespace MetroidDX.Enemies
         protected new void OnEnable()
         {
             base.OnEnable();
-            playerPosition = GameEssentials.current.playerController.transformCenter;
+            playerPosition = GameEssentials.current.playerController.TransformCenter;
             SetDirection();
             float rotationZ = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             transform.rotation = Quaternion.Euler(0, 0, rotationZ);

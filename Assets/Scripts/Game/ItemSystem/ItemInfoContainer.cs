@@ -12,17 +12,15 @@ namespace MetroidDX.Game
     public class ItemInfoContainer : MonoBehaviour
     {
         [SerializeField] NotesMenu notesMenu;
-        private List<ItemInfo> items;
+        [SerializeField] List<ItemInfo> items;
         public Dictionary<int, ItemUI> itemsMap { get; private set; } = new();
-
 
         private void Awake()
         {
-            Addressables.LoadAssetsAsync<ItemInfo>("ItemInfo", null).Completed += ItemInfoLoadComplete;
+            ItemInfoLoadComplete();
         }
-        private void ItemInfoLoadComplete(AsyncOperationHandle<IList<ItemInfo>> obj)
+        private void ItemInfoLoadComplete()
         {
-            items = obj.Result.ToList();
             itemsMap = notesMenu.InitDefaultPanel(items, itemsMap);
             notesMenu.UpdatePanel(0);
         }

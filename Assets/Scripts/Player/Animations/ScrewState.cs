@@ -14,8 +14,7 @@ public class ScrewState : StateMachineBehaviour
             powerState = animator.GetComponentInParent<PlayerPowerState>();
         powerState.currentPower = PowerState.ScrewAttack;
 
-        if (onScrew == null)
-            onScrew = animator.GetComponentInParent<JumpController>().onScrew;
+        onScrew ??= animator.GetComponentInParent<JumpController>().onScrew;
         onScrew?.Invoke(true);
     }
     override public void OnStateExit(Animator animator, AnimatorStateInfo animatorStateInfo, int layerIndex)

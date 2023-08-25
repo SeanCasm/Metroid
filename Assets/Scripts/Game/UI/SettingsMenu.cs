@@ -37,14 +37,14 @@ namespace MetroidDX.Game.UI
         public void Enable()
         {
             optionsMenu.SetActive(true);
-            RuntimeData.instance.navigationMenu = NavigationMenu.Options;
+            RuntimeData.instance.NavigationMenu = NavigationMenu.Options;
         }
         #region UI
-        public void SetAudioCurrentMenu() => RuntimeData.instance.navigationMenu = NavigationMenu.Audio;
-        public void SetVideoCurrentMenu() => RuntimeData.instance.navigationMenu = NavigationMenu.Video;
-        public void SetOptionsCurrentMenu() => RuntimeData.instance.navigationMenu = NavigationMenu.Options;
-        public void SetKeyBindingCurrentMenu() => RuntimeData.instance.navigationMenu = NavigationMenu.KeyBinding;
-        public void SetMainCurrentMenu() => RuntimeData.instance.navigationMenu = NavigationMenu.Pause;
+        public void SetAudioCurrentMenu() => RuntimeData.instance.NavigationMenu = NavigationMenu.Audio;
+        public void SetVideoCurrentMenu() => RuntimeData.instance.NavigationMenu = NavigationMenu.Video;
+        public void SetOptionsCurrentMenu() => RuntimeData.instance.NavigationMenu = NavigationMenu.Options;
+        public void SetKeyBindingCurrentMenu() => RuntimeData.instance.NavigationMenu = NavigationMenu.KeyBinding;
+        public void SetMainCurrentMenu() => RuntimeData.instance.NavigationMenu = NavigationMenu.Pause;
         #endregion
         public void Back()
         {

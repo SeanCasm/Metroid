@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Data;
 using MetroidDX.Events;
-using MetroidDX.Game.Map;
 using MetroidDX.Game.UI.Animations;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -16,7 +15,7 @@ namespace MetroidDX.Game.Scenes
         public void LoadFromRetryScreen()
         {
             inputModule.enabled = false;
-            if (Data.RuntimeData.instance.gameData != null)
+            if (Data.RuntimeData.instance.GameData != null)
                 LoadFromSaveGame();
             else
                 LoadFromNewGame();
@@ -36,7 +35,6 @@ namespace MetroidDX.Game.Scenes
             inputModule.enabled = false;
             FadeAnimationCanvas.instance.StartFadeIn(() =>
             {
-                MetroidDX.Game.Interactable.SaveStation.loaded = true;
                 AsyncOperation operation = SceneManager.LoadSceneAsync(1, LoadSceneMode.Single);
                 StartCoroutine(WaitForSceneLoadedGame(operation));
             });
@@ -64,7 +62,7 @@ namespace MetroidDX.Game.Scenes
             inputModule.enabled = true;
 
             Addressables.InstantiateAsync(
-                $"Assets/Prefabs/Scenarios/{RuntimeData.instance.scenario.zoneName}.prefab"
+                $"Assets/Prefabs/Scenarios/{RuntimeData.instance.Scenario.zoneName}.prefab"
             )
             .Completed += OnLoadCompleteSaveGame;
         }
@@ -78,13 +76,10 @@ namespace MetroidDX.Game.Scenes
         private void StartGame(AsyncOperationHandle<GameObject> obj)
         {
             string scnName = obj.Result.name.Split("(")[0];
-            RuntimeData.instance.scenario = new CurrentZone(obj.Result, scnName);
+            RuntimeData.instance.Scenario = new CurrentZone(obj.Result, scnName);
             base.EnablePlayer();
             inputModule.enabled = true;
-            if (RuntimeData.newGame)
-                RuntimeData.instance.LoadInitialKit();
-            else
-                RuntimeData.instance.LoadAll();
+            RuntimeData.instance.LoadData();
         }
     }
 }

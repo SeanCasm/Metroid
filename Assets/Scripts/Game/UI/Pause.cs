@@ -72,9 +72,9 @@ namespace MetroidDX.Game.UI
         {
             if (context.started)
             {
-                if (Time.timeScale == 0 && RuntimeData.instance.navigationMenu == NavigationMenu.Pause)
+                if (Time.timeScale == 0 && RuntimeData.instance.NavigationMenu == NavigationMenu.Pause)
                     Resume();
-                else if (RuntimeData.instance.navigationMenu == NavigationMenu.None && currentMenu == CurrentMenu.None)
+                else if (RuntimeData.instance.NavigationMenu == NavigationMenu.None && currentMenu == CurrentMenu.None)
                     SetPause();
             }
         }
@@ -97,7 +97,7 @@ namespace MetroidDX.Game.UI
         {
             Time.timeScale = 0;
             pauseType = PauseType.Main;
-            Data.RuntimeData.instance.navigationMenu = NavigationMenu.Pause;
+            Data.RuntimeData.instance.NavigationMenu = NavigationMenu.Pause;
             onPause.Invoke(true);
             AudioListener.pause = true;
             GlobalMusic.current.HalfVolume();
@@ -107,7 +107,7 @@ namespace MetroidDX.Game.UI
         public void BackToMainMenu()
         {
             Time.timeScale = 1;
-            Data.RuntimeData.instance.navigationMenu = NavigationMenu.None;
+            Data.RuntimeData.instance.NavigationMenu = NavigationMenu.None;
             pauseType = PauseType.None;
             AudioListener.pause = false;
             PlayerControllerInput.instance.Disable();
@@ -125,7 +125,7 @@ namespace MetroidDX.Game.UI
         public void Resume()
         {
             Time.timeScale = 1;
-            Data.RuntimeData.instance.navigationMenu = NavigationMenu.None;
+            Data.RuntimeData.instance.NavigationMenu = NavigationMenu.None;
             pauseType = PauseType.None;
             AudioListener.pause = false;
             onPause.Invoke(false);
@@ -146,7 +146,7 @@ namespace MetroidDX.Game.UI
 
         private void MainPauseNavigation()
         {
-            switch (Data.RuntimeData.instance.navigationMenu)
+            switch (Data.RuntimeData.instance.NavigationMenu)
             {
                 case NavigationMenu.Pause:
                     Resume();
@@ -154,7 +154,7 @@ namespace MetroidDX.Game.UI
                 case NavigationMenu.Options:
                     backToMain.Invoke();
                     SettingsMenu.instance.DisableOptions();
-                    Data.RuntimeData.instance.navigationMenu = NavigationMenu.Pause;
+                    Data.RuntimeData.instance.NavigationMenu = NavigationMenu.Pause;
                     SetActivePause(true);
                     break;
                 case NavigationMenu.Audio:

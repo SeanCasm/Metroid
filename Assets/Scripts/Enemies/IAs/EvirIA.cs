@@ -40,7 +40,7 @@ namespace MetroidDX.Enemies.IA
                 dir *= -1;
             }
         }
-        void FixedUpdate() => rigid.velocity = new Vector2(0f, currentSpeed * dir) * Time.deltaTime;
+        void FixedUpdate() => base.SetVelocity(new Vector2(0f, currentSpeed * dir));
         private void Attack()
         {
             anim.SetBool("Attack", true);

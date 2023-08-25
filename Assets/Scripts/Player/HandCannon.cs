@@ -87,7 +87,7 @@ namespace MetroidDX.Player
                         pool.SetBeamToPool(limitedAmmo[i].ammoPrefab);
                     }
 
-                    if (pCont.groundState != GroundState.Morphball)
+                    if (!pCont.IsMorphballed)
                     {
                         OnStand = BombSelectionOnStand;
                         OnStand.Invoke();
@@ -130,7 +130,7 @@ namespace MetroidDX.Player
         void Charged() => fireType = ShootMode.Charged;
         private IEnumerator CheckIfJumped()
         {
-            yield return new WaitUntil(() => jumpController.jumpType != JumpType.None);
+            yield return new WaitUntil(() => jumpController.JumpType != JumpType.None);
             preparedToShoot = false;
         }
         private IEnumerator CancelFire()
@@ -261,7 +261,7 @@ namespace MetroidDX.Player
         public void SetLimitedShoot() => Fire = LimitedShoot;
         public void OnFireStart(InputAction.CallbackContext context)
         {
-            if (shootPointBlocked && !pCont.isOnMorphball)
+            if (shootPointBlocked && !pCont.IsMorphballed)
                 return;
             if (context.interaction is PressInteraction)
                 FireStarted();
@@ -270,7 +270,7 @@ namespace MetroidDX.Player
             {
                 preparedToShoot = true;
                 fireType = ShootMode.Normal;
-                if (pCont.groundState != GroundState.Morphball)
+                if (!pCont.IsMorphballed)
                     Fire();
                 else
                     SetBomb();
@@ -305,7 +305,7 @@ namespace MetroidDX.Player
         }
         public void OnFirePerform(InputAction.CallbackContext context)
         {
-            if (shootPointBlocked && !pCont.isOnMorphball)
+            if (shootPointBlocked && !pCont.IsMorphballed)
                 return;
             if (context.interaction is HoldInteraction)
                 FirePerformed();

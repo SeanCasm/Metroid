@@ -74,11 +74,6 @@ namespace MetroidDX.GameInput
         {
             playerActions.Enable();
         }
-        public void SetActiveJump(bool enabled)
-        {
-            if (enabled) playerActions.FindAction("Jump").Enable();
-            else playerActions.FindAction("Jump").Disable();
-        }
         public void SetActiveHorizontal(bool enabled)
         {
             if (enabled) playerActions.FindAction("Horizontal").Enable();

@@ -74,6 +74,7 @@ namespace MetroidDX.Enemies.IA
         private void Attack()
         {
             curVerticalSpeed = currentSpeed = 0;
+            base.SetVelocity(Vector2.zero);
             rigid.velocity = Vector2.zero;
             StartCoroutine(nameof(Shoot));
         }
@@ -97,7 +98,7 @@ namespace MetroidDX.Enemies.IA
         private void AwakeCheck() => sleep = false;
         private void FixedUpdate()
         {
-            rigid.velocity = (direction * currentSpeed) + (Vector2.up * curVerticalSpeed) * Time.deltaTime;
+            base.SetVelocity((direction * currentSpeed) + (Vector2.up * curVerticalSpeed));
         }
         private void ChangeDirection()
         {

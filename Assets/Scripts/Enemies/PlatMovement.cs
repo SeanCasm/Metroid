@@ -57,8 +57,7 @@ namespace MetroidDX.Enemies
                 {
                     horizontalVelocity = horizontalVelocity * -1f;
                 }
-
-                rigid.velocity = new Vector2(horizontalVelocity, rigid.velocity.y);
+                base.SetVelocity(new Vector2(horizontalVelocity, rigid.velocity.y));
             }
 
         }

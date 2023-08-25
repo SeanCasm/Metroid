@@ -40,8 +40,8 @@ public class PoolSpawner : MonoBehaviour
         if (!enemies[0].activeSelf)
         {
             AvispaIA enemy = enemies[i].GetComponent<AvispaIA>();
-            enemy.gameObject.transform.localScale = transform.position.x > playerController.transformCenter.x ? new Vector2(-1, 1) : new Vector2(1, 1);
-            enemy.y = playerController.transformCenter.y;
+            enemy.gameObject.transform.localScale = transform.position.x > playerController.TransformCenter.x ? new Vector2(-1, 1) : new Vector2(1, 1);
+            enemy.y = playerController.TransformCenter.y;
             enemy.gameObject.SetActive(true);
             i++;
         }

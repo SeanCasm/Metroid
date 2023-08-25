@@ -49,7 +49,7 @@ namespace MetroidDX.Game.UI.Animations
                 {
                     // set color with i as alpha
                     blackScreen.color = new Color(0, 0, 0, i);
-                    yield return null;
+                    yield return new WaitForFixedUpdate();
                 }
             }
             // fade from transparent to opaque
@@ -60,7 +60,7 @@ namespace MetroidDX.Game.UI.Animations
                 {
                     // set color with i as alpha
                     blackScreen.color = new Color(0, 0, 0, i);
-                    yield return null;
+                    yield return new WaitForFixedUpdate();
                 }
             }
         }
@@ -74,7 +74,7 @@ namespace MetroidDX.Game.UI.Animations
                 {
                     // set color with i as alpha
                     blackScreen.color = new Color(0, 0, 0, i);
-                    yield return null;
+                    yield return new WaitForFixedUpdate();
                 }
             }
             // fade from transparent to opaque
@@ -85,7 +85,7 @@ namespace MetroidDX.Game.UI.Animations
                 {
                     // set color with i as alpha
                     blackScreen.color = new Color(0, 0, 0, i);
-                    yield return null;
+                    yield return new WaitForFixedUpdate();
                 }
             }
             callback();

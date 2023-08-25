@@ -25,7 +25,7 @@ namespace MetroidDX.Game.Scenario.Items
         private AudioSource audioPlayer;
         #endregion
         #region Public Methods
-        private bool CheckRegisterItems(int id, bool isReserve)
+        public bool CheckRegisterItems(int id, bool isReserve)
         {
             if (isReserve)
                 return playerInventory.ContainsReserve(id);
@@ -44,14 +44,7 @@ namespace MetroidDX.Game.Scenario.Items
             instance = this;
             audioPlayer = GetComponent<AudioSource>();
         }
-        private void OnEnable()
-        {
-            GameEvents.instance.onCheckExistence += CheckRegisterItems;
-        }
-        private void OnDisable()
-        {
-            GameEvents.instance.onCheckExistence -= CheckRegisterItems;
-        }
+
         #endregion
         #region Private Methods
 

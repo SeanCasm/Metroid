@@ -29,10 +29,9 @@ namespace MetroidDX.Enemies.IA
             if (!isAttacking)
             {
                 base.OnFixedUpdate();
-                rigid.velocity = velocity;
             }
             else
-                rigid.velocity = Vector2.zero;
+                base.SetVelocity(Vector2.zero);
         }
         private void LateUpdate()
         {

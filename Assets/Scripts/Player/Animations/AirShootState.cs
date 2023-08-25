@@ -8,6 +8,6 @@ public class AirShootState : StateMachineBehaviour
         base.OnStateEnter(animator, stateInfo, layerIndex);
         if (!jumpController)
             jumpController = animator.GetComponentInParent<JumpController>();
-        jumpController.onAirShoot = true;
+        jumpController.InAirShooting = true;
     }
 }

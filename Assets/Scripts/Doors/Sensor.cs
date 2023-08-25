@@ -80,7 +80,7 @@ namespace MetroidDX.Game.Interactable
         #endregion
         protected void CloseAtRoomChange()
         {
-            Vector2 playerPos = GameEssentials.current.playerController.transformCenter;
+            Vector2 playerPos = GameEssentials.current.playerController.TransformCenter;
             float playerDis = Vector2.Distance(playerPos, transform.position);
             if (playerDis < 1)
                 Close();

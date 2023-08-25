@@ -39,7 +39,7 @@ namespace MetroidDX.Game.Scenario
 
                 base.OnTriggerEnter2D(other);
 
-                if (groundChecker.isGrounded && pCont.groundState == GroundState.Stand)
+                if (groundChecker.isGrounded && pCont.GroundState == GroundState.Stand)
                     UpdateMap();
             }
         }

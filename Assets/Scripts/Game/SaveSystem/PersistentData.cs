@@ -16,21 +16,20 @@ namespace MetroidDX.Data
         public int sReserves, sMaxReserves;
         public float[] position = new float[2];
         public string actualRoom;
-        public List<int> reserve = new();
+        public List<int> reserves = new();
         public List<int> tasks = new();
         public Dictionary<int, (int max, int actual)> ammunition = new();
-        public List<(int id, bool selected)> items = new();
+        public Dictionary<int, bool> items = new();
         public List<int> bossesList = new();
         public List<int> gadorasList = new();
         public List<int> mapTerminals = new();
-        public List<int> cinematics = new();
         public List<(string, int, bool, bool, int, int, string[])> tileInfo = new();
         public List<int> doorsUnlocked = new();
         public string timeString;
         public float time;
         public PersistentData(PlayerInventory inventory, PlayerHealth health, GameMapData map, HandCannon gun)
         {
-            actualRoom = RuntimeData.instance.scenario.prefabName;
+            actualRoom = RuntimeData.instance.Scenario.prefabName;
 
             ammunition = gun.limitedAmmo.ToDictionary(
                 p => p.Key,
@@ -44,8 +43,8 @@ namespace MetroidDX.Data
             timeString = TimeCounter.instance.TimeArrayIntToString();
             time = TimeCounter.instance.time;
 
-            reserve = new List<int>(inventory.reserveIdentifiers);
-            SelectItemsData(inventory);
+            reserves = new List<int>(inventory.reserveIdentifiers);
+            items = inventory.playerItems;
             totalETanks = health.eTanks;
             currentETanks = health.currentETanks;
             this.health = health.MyHealth;
@@ -57,20 +56,14 @@ namespace MetroidDX.Data
             sReserves = gun.limitedAmmo[1].actualReserve;
             sMaxReserves = gun.limitedAmmo[1].maxReserve;
 
-            gadorasList = new List<int>(RuntimeData.instance.gadora);
-            bossesList = new List<int>(RuntimeData.instance.bosess);
-            doorsUnlocked = new List<int>(RuntimeData.instance.doors);
+            gadorasList = new List<int>(RuntimeData.instance.Gadoras);
+            bossesList = new List<int>(RuntimeData.instance.DefeatedBosess);
+            doorsUnlocked = new List<int>(RuntimeData.instance.OpenedDoors);
 
-            position = RuntimeData.instance.position;
+            position[0] = RuntimeData.instance.Position.x;
+            position[1] = RuntimeData.instance.Position.y;
 
-            mapTerminals = new List<int>(RuntimeData.instance.mapTerminals);
-        }
-        void SelectItemsData(PlayerInventory inventory)
-        {
-            foreach (var element in inventory.playerItems)
-            {
-                this.items.Add((element.Key, element.Value));
-            }
+            mapTerminals = new List<int>(RuntimeData.instance.MapStations);
         }
     }
 }

@@ -89,8 +89,8 @@ namespace MetroidDX.Enemies.IA
 
         private void FixedUpdate()
         {
-            if (flip) rigid.velocity = new Vector2(0f, rigid.velocity.y);
-            else rigid.velocity = new Vector2(velocity, 0f);
+            if (flip) base.SetVelocity(new Vector2(0f, rigid.velocity.y));
+            else base.SetVelocity(new Vector2(velocity, 0f));
         }
         private void LateUpdate()
         {

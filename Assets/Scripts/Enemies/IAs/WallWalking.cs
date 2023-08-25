@@ -51,7 +51,7 @@ namespace MetroidDX.Enemies.IA
                 //Debug.DrawRay(transform.position, -transform.up * floorAware, Color.blue);
                 if (!Physics2D.Raycast(floorCorner.position, -transform.up, floorAware, groundLayer) && isWalking)
                 {
-                    rigid.velocity = Vector2.zero;
+                    base.SetVelocity(Vector2.zero);
                     walkBehaviour = WalkBehaviour.OnRotation;
                     RaycastHit2D hit2D = Physics2D.Raycast(floorCorner.position, -floorCorner.right, floorAware, groundLayer);
                     prevAngle = Vector2.Angle(hit2D.normal, Vector2.up);
@@ -73,7 +73,7 @@ namespace MetroidDX.Enemies.IA
                 transform.eulerAngles = new Vector3(0, 0, 270);
                 if (hit)
                 {
-                    rigid.velocity = Vector2.zero;
+                    base.SetVelocity(Vector2.zero);
                     fall = false;
                     transform.position = hit.point;
                     transform.eulerAngles = new Vector3(0, 0, 0);
@@ -83,7 +83,7 @@ namespace MetroidDX.Enemies.IA
         }
         protected void FixedUpdate()
         {
-            rigid.velocity = curSpeed * Time.deltaTime * movementDir;
+            base.SetVelocity(curSpeed * movementDir);
         }
         #endregion
         #region Private Methods 
@@ -129,7 +129,7 @@ namespace MetroidDX.Enemies.IA
 
             if (wallInFront)
             {
-                rigid.velocity = Vector2.zero;
+                base.SetVelocity(Vector2.zero);
 
                 transform.Rotate(new Vector3(0, 0, 90), Space.Self);
                 transform.position = wallHit.point;

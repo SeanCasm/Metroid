@@ -64,12 +64,12 @@ namespace MetroidDX.Player
             if (collisionX >= myXPosition)
             {
                 dir = -1;
-                player.leftLook = false;
+                player.LeftLook = false;
                 player.OnLeft(false);
             }
             else
             {
-                player.leftLook = true;
+                player.LeftLook = true;
                 player.OnLeft(true);
                 dir = 1;
             }

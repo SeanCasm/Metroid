@@ -45,7 +45,7 @@ namespace MetroidDX.Player.Weapon
         }
         protected void FixedUpdate()
         {
-            if (!rejected) rigid.velocity = direction.normalized * speed * Time.deltaTime;
+            if (!rejected) rigid.velocity = direction.normalized * speed;
         }
         protected void OnTriggerEnter2D(Collider2D collision)
         {

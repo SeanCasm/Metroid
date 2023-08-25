@@ -31,7 +31,6 @@ namespace MetroidDX.Events
         public event Action<int, int, int> onUpdateHealth;
         public event Action<int, bool> onUpdateAmmoSelection;
         public event Action<MiniMap> onMapUpdate;
-        public event Func<int, bool, bool> onCheckExistence;
         public event Action<string> onRoomChange;
         public event Action<List<string>> onMapTerminalStarted;
         public event Action onMapTerminalCompleted;
@@ -80,19 +79,10 @@ namespace MetroidDX.Events
             onRoomChange?.Invoke(roomName);
         }
 
-        public bool CheckExistence(int id, bool isReserve)
-        {
-            if (onCheckExistence != null)
-            {
-                return onCheckExistence(id, isReserve);
-            }
-            return false;
-        }
         public void AmmoItemAcquired(int id)
         {
 
             onAmmoItemAcquired?.Invoke(id);
-
         }
         public void MapUpdate(MiniMap miniMap)
         {

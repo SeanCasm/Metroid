@@ -15,15 +15,14 @@ namespace MetroidDX.Enemies.IA
         void FixedUpdate()
         {
             lastVelocity = rigid.velocity;
-            rigid.velocity = direction.normalized * currentSpeed;
+            base.SetVelocity(direction.normalized * currentSpeed);
         }
         void OnCollisionEnter2D(Collision2D col)
         {
             if (col.gameObject.tag == "Suelo")
             {
-                var speed = lastVelocity.magnitude;
                 direction = Vector2.Reflect(lastVelocity.normalized, col.contacts[0].normal);
-                rigid.SetVelocity(direction * Mathf.Max(currentSpeed, 0f));
+                base.SetVelocity(direction * Mathf.Max(currentSpeed, 0f));
             }
         }
     }

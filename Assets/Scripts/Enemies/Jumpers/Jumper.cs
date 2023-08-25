@@ -93,12 +93,12 @@ namespace MetroidDX.Enemies.IA
         {
             if (jumpState == JumpState.Jumping)
             {
-                rigid.SetVelocity(currentSpeed * dir * slow * Time.deltaTime, jumpForce * slow * Time.deltaTime);
+                base.SetVelocity(new Vector2(currentSpeed * dir * slow, jumpForce * slow));
                 rigid.gravityScale = 1;
             }
             else if (isGrounded && jumpState == JumpState.None)
             {
-                rigid.velocity = Vector2.zero;
+                base.SetVelocity(Vector2.zero);
                 rigid.gravityScale = 0;
             }
         }

@@ -12,8 +12,8 @@ namespace MetroidDX.Game.UI
         [SerializeField] GameObject[] energySlots, missileSlots, superMissileSlots, superBombSlots, stickySlots;
         [SerializeField] RectTransform[] energyTanksStack1, energyTanksStack2;
         [SerializeField] RectTransform[] healthShadowsStack1, healthShadowsStack2;
-        [SerializeField] SaveAndLoad saveLoad;
         [SerializeField] UnityEvent<int> onChooseDifficult;
+        [SerializeField] MetroidDX.Game.Scenes.MainScene mainScene;
         [Tooltip("Array of play time in order: slot-1,slot-2,slot-3")]
         [SerializeField] TextMeshProUGUI[] times;
         private PersistentData[] data;
@@ -96,12 +96,15 @@ namespace MetroidDX.Game.UI
 
         public void Play()
         {
+            RuntimeData.instance.NavigationMenu = NavigationMenu.None;
+
             if (SaveSystem.FileExists(slotIndex))
             {
                 //load game data
                 RuntimeData.newGame = false;
-                saveLoad.LoadPlayerSlot(slotIndex);
-                RuntimeData.instance.gameData = data[slotIndex];
+                RuntimeData.instance.GameData = data[slotIndex];
+                RuntimeData.instance.CurrentSlot = slotIndex;
+                mainScene.LoadFromSaveGame();
             }
             else
             {

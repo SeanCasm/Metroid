@@ -35,7 +35,7 @@ namespace MetroidDX.Player
             StartCoroutine(nameof(FrameAnimation));
             GlobalMusic.current.DeathMusic();
             gameObject.GetChild(0).SetActive(true);
-            Vector3 parentPos = GameEssentials.current.playerController.transformCenter;
+            Vector3 parentPos = GameEssentials.current.playerController.TransformCenter;
             transform.SetParent(null);
             FadeAnimationWorld.instance.StartFadeDeath();
             transform.position = parentPos;

@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.PlayerLoop;
+
 namespace MetroidDX.Enemies.IA
 {
     public class AtomicIA : EnemyBase
@@ -30,7 +32,10 @@ namespace MetroidDX.Enemies.IA
                 curMove.dir *= -1;
                 movingAway = true;
             }
-            rigid.MovePosition(transform.position + curMove.dir * speed * Time.deltaTime);
+        }
+        void FixedUpdate()
+        {
+            rigid.MovePosition(transform.position + curMove.dir * speed);
         }
         private void StopMovingAway()
         {

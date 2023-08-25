@@ -51,6 +51,10 @@ namespace MetroidDX.Enemies
                 slow = newSlow;
             }
         }
+        protected void SetVelocity(Vector2 newSpeed)
+        {
+            rigid.velocity = newSpeed;
+        }
         protected void PlayAttackClip()
         {
             audioSource.clip = attack;

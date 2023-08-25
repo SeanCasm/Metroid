@@ -18,7 +18,12 @@ namespace MetroidDX.Game.Scenario.Items
         #region Unity Methods
         private void OnEnable()
         {
-            bool registered = GameEvents.instance.CheckExistence(id, true);
+            StartCoroutine(nameof(CheckDelayed));
+        }
+        private IEnumerator CheckDelayed()
+        {
+            yield return new WaitUntil(() => Time.timeScale == 1);
+            bool registered = CollectorManager.instance.CheckRegisterItems(id, true);
             if (registered)
             {
                 if (GetComponentInParent<ItemHider>() != null)

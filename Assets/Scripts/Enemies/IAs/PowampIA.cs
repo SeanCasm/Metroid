@@ -41,13 +41,9 @@ namespace MetroidDX.Enemies.IA
         private void FixedUpdate()
         {
             if (facingUp)
-            {
-                rigid.velocity = new Vector2(0f, swimVelocity);
-            }
+                base.SetVelocity(new Vector2(0f, swimVelocity));
             else
-            {
-                rigid.velocity = new Vector2(0f, swimVelocity * -1f);
-            }
+                base.SetVelocity(new Vector2(0f, swimVelocity * -1f));
         }
         void StopIgnore()
         {

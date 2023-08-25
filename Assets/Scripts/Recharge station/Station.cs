@@ -24,19 +24,19 @@ namespace MetroidDX.Game.Scenario
             if (other.CompareTag("Player"))
             {
                 pCont = other.GetComponentInParent<PlayerController>();
-                if (!groundChecker.isGrounded || pCont.groundState != GroundState.Stand)
+                if (!groundChecker.isGrounded || !pCont.IsStanded)
                     return;
 
                 DisableInputs();
                 bool playerOnRight = other.transform.position.x > transform.position.x;
                 bool playerOnLeft = other.transform.position.x < transform.position.x;
                 float playerYPosition = pCont.transform.position.y;
-                if (playerOnRight && pCont.leftLook)
+                if (playerOnRight && pCont.LeftLook)
                 {
                     armRight.SetActive(true);
                     pCont.SetTransformCenter(new Vector3(groundPivotR.position.x, playerYPosition));
                 }
-                else if (playerOnLeft && !pCont.leftLook)
+                else if (playerOnLeft && !pCont.LeftLook)
                 {
                     armLeft.SetActive(true);
                     pCont.SetTransformCenter(new Vector3(groundPivotL.position.x, playerYPosition));

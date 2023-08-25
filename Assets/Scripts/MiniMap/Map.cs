@@ -61,7 +61,7 @@ public class Map : MonoBehaviour
     public void Button_Enable()
     {
         enable?.Invoke();
-        zoneNameField.text = RuntimeData.instance.scenario.zoneName;
+        zoneNameField.text = RuntimeData.instance.Scenario.zoneName;
         mainCamRenderTex = mapMainCam.targetTexture;
         mapMainCam.targetTexture = expandedTexture;
         defaultOrthoSize = mapVCAM.m_Lens.OrthographicSize;

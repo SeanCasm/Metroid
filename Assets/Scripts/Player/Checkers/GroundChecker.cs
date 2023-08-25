@@ -197,7 +197,8 @@ namespace MetroidDX.Player
             {
                 if (!firstGround)
                 {
-                    jumpController.GroundLanding();
+
+                    jumpController.LandOnGround();
                     firstOnGroundCallback?.Invoke();
                     curGroundDis = checkDistance;
                     firstGround = isGrounded = true;

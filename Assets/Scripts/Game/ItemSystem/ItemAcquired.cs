@@ -14,7 +14,7 @@ namespace MetroidDX.Game.Scenario.Items
         #region Unity Methods
         private void OnEnable()
         {
-            bool registered = GameEvents.instance.CheckExistence(itemInfo.id, false);
+            bool registered = CollectorManager.instance.CheckRegisterItems(itemInfo.id, false);
             if (registered)
             {
                 GameEvents.instance.ItemPickUp(transform.position);

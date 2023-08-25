@@ -16,7 +16,6 @@ namespace MetroidDX.Player
         [SerializeField] PlayerController playerController;
         [SerializeField] NotesMenu notesMenu;
         public ButtonUtilities buttonEssentials;
-        private PersistentData data;
         private JumpController jumpController;
         public Dictionary<int, bool> playerItems { get; set; } = new Dictionary<int, bool>();
         public List<int> reserveIdentifiers { get; set; } = new List<int>();
@@ -144,7 +143,7 @@ namespace MetroidDX.Player
         public void SetStickyBall()
         {
             playerItems[4] = !playerItems[4];
-            playerController.canStick = !playerController.canStick;
+            playerController.CanStick = !playerController.CanStick;
         }
         /// <summary>
         /// Disable plasma beam from ice or spazer beam selection UI.
@@ -186,11 +185,10 @@ namespace MetroidDX.Player
 
         public void LoadInventory(PersistentData data)
         {
-            this.data = data;
-            reserveIdentifiers = new List<int>(data.reserve);
-            foreach ((int id, bool selected) element in data.items)
+            reserveIdentifiers = new List<int>(data.reserves);
+            foreach (var element in data.items)
             {
-                AddItem(element.id, element.selected);
+                AddItem(element.Key, element.Value);
             }
         }
         public void SetGravitySuit()
