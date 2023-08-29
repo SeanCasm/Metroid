@@ -59,7 +59,7 @@ namespace MetroidDX.Game.Scenario
         }
         private IEnumerator StartDamage()
         {
-            while (!skinSwapper.isUsingVaria)
+            while (!skinSwapper.IsUsingVaria)
             {
                 playerH.TakeByBurn(damage);
                 if (!audioPlayer.isPlaying)

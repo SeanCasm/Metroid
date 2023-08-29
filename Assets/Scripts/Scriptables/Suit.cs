@@ -6,5 +6,6 @@ public class Suit : ScriptableObject
     public bool equipped;
     public Sprite portait;
     public Sprite[] suitLeft, suitRight;
+    public Sprite[] deathSprites;
     public int priority;
 }

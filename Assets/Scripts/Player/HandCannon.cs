@@ -34,9 +34,9 @@ namespace MetroidDX.Player
         public Action Fire { get; set; }
         private int pressCount = -1;
         private int shoot = Animator.StringToHash("Shoot");
-        private bool preparedToShoot;
+        public bool PreparedToShoot { get; private set; }
         private bool canShootBeams = true;
-        public bool shootPointBlocked { get; set; }
+        public bool BlockedShootpoint { get; set; }
         private Coroutine fillingCoroutine;
         //0: missiles, 1: super missiles, 2: super bombs, 3: bouncing bomb
         public Dictionary<int, LimitedAmmo> limitedAmmo { get; set; } = new();
@@ -56,7 +56,7 @@ namespace MetroidDX.Player
         }
         public (int, bool) AnimStates()
         {
-            return (shoot, preparedToShoot);
+            return (shoot, PreparedToShoot);
         }
         public bool CheckLimitedAmmo(int id) => limitedAmmo.ContainsKey(id);
         private void AmmoSelection()
@@ -131,13 +131,13 @@ namespace MetroidDX.Player
         private IEnumerator CheckIfJumped()
         {
             yield return new WaitUntil(() => jumpController.JumpType != JumpType.None);
-            preparedToShoot = false;
+            PreparedToShoot = false;
         }
         private IEnumerator CancelFire()
         {
             StartCoroutine(nameof(CheckIfJumped));
             yield return new WaitForSeconds(timeRunAiming);
-            preparedToShoot = false;
+            PreparedToShoot = false;
         }
         private void ChargedShoot()
         {
@@ -254,21 +254,21 @@ namespace MetroidDX.Player
             fireType = ShootMode.None;
             CancelInvoke(nameof(Charged));
             Charge(false);
-            preparedToShoot = false;
+            PreparedToShoot = false;
         }
         public void SetNormalShoot() => Fire = NormalShoot;
         public void SetChargedShoot() => Fire = ChargedShoot;
         public void SetLimitedShoot() => Fire = LimitedShoot;
         public void OnFireStart(InputAction.CallbackContext context)
         {
-            if (shootPointBlocked && !pCont.IsMorphballed)
+            if (BlockedShootpoint && !pCont.IsMorphballed)
                 return;
             if (context.interaction is PressInteraction)
                 FireStarted();
 
             void FireStarted()
             {
-                preparedToShoot = true;
+                PreparedToShoot = true;
                 fireType = ShootMode.Normal;
                 if (!pCont.IsMorphballed)
                     Fire();
@@ -305,14 +305,14 @@ namespace MetroidDX.Player
         }
         public void OnFirePerform(InputAction.CallbackContext context)
         {
-            if (shootPointBlocked && !pCont.IsMorphballed)
+            if (BlockedShootpoint && !pCont.IsMorphballed)
                 return;
             if (context.interaction is HoldInteraction)
                 FirePerformed();
 
             void FirePerformed()
             {
-                preparedToShoot = true;
+                PreparedToShoot = true;
                 if (inventory.ItemIsSelected(0) && canShootBeams)
                 {
                     StopCoroutine(nameof(CancelFire));

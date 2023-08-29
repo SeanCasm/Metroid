@@ -3,6 +3,7 @@ using MetroidDX.Events;
 using UnityEngine;
 using MetroidDX.Player.Health;
 using MetroidDX.GameInput;
+using UnityEngine.Events;
 
 namespace MetroidDX.Player
 {
@@ -12,25 +13,20 @@ namespace MetroidDX.Player
         [SerializeField] PlayerHealth playerHealth;
         [SerializeField] GroundChecker groundChecker;
         [SerializeField] PlayerController playerController;
-        private Rigidbody2D rb;
-        private Vector2 curPosition;
-        private void Start()
-        {
-            rb = GetComponentInParent<Rigidbody2D>();
-        }
+        [SerializeField] Animator playerAnimator;
+        [SerializeField] UnityEvent crystalFlashStart;
+        [SerializeField] UnityEvent crystalFlashEnd;
+        private int crystal = Animator.StringToHash("Crystal");
         private void OnEnable()
         {
-            PlayerEvents.current.onCrystalFlash += StartFlashing;
+            PlayerEvents.current.onCrystalFlash += TryStartCrystalFlash;
         }
         private void OnDisable()
         {
-            PlayerEvents.current.onCrystalFlash -= StartFlashing;
+            PlayerEvents.current.onCrystalFlash -= TryStartCrystalFlash;
         }
-        private void StartFlashing()
+        private void TryStartCrystalFlash()
         {
-            if (groundChecker.groundOverHead)
-                curPosition = transform.parent.position;
-
             bool criticalHealth = PlayerEvents.current.HealthFlash();
             // print(criticalHealth);
             if (!criticalHealth)
@@ -53,25 +49,30 @@ namespace MetroidDX.Player
                 time -= Time.deltaTime;
             }
             if (downPressed)
-                StartCoroutine(nameof(Flash));
+                StartCrystalFlash();
+
+        }
+        private void StartCrystalFlash()
+        {
+            PlayerControllerInput.instance.Disable();
+            HandCannonInput.instance.Disable();
+            playerController.Status = Status.CrystalFlash;
+            playerHealth.invulnerable = true;
+            crystalFlashStart?.Invoke();
+            playerAnimator.SetBool(crystal, true);
+        }
+        private void Animation_StartCrystalFlashLoop()
+        {
+            StartCoroutine(nameof(Flash));
         }
         private IEnumerator Flash()
         {
-            rb.bodyType = RigidbodyType2D.Kinematic;
-            PlayerControllerInput.instance.Disable();
-            HandCannonInput.instance.Disable();
-
-            transform.GetChild(0).gameObject.SetActive(true);
-            Vector2 pos = transform.parent.position;
-            transform.parent.position = new Vector3(pos.x, pos.y + .48f);
-            playerHealth.invulnerable = true;
-            yield return new WaitForSeconds(1f);
             while (playerHealth.healthDiff != 0)
             {
                 playerHealth.Add(1);
                 yield return new WaitForSeconds(.01f);
             }
-            float m = 15, sm = 10, sb = 3;
+            float m = 1, sm = 1, sb = 1;
             while (m > 0)
             {
                 handCannon.TakeFromCrystalFlash(0);
@@ -92,17 +93,12 @@ namespace MetroidDX.Player
             }
             yield return new WaitForSeconds(1f);
 
-            if (curPosition != Vector2.zero)
-                playerController.SetTransformCenter(curPosition);
-            else
-                playerController.AfterCrystalFlash();
-
-            curPosition = Vector2.zero;
+            playerController.AfterCrystalFlash();
             PlayerControllerInput.instance.Enable();
             HandCannonInput.instance.Enable();
-            rb.bodyType = RigidbodyType2D.Dynamic;
+            crystalFlashEnd?.Invoke();
             playerHealth.invulnerable = false;
-            transform.GetChild(0).gameObject.SetActive(false);
+            playerAnimator.SetBool(crystal, false);
         }
     }
 }

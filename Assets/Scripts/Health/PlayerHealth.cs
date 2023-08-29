@@ -5,8 +5,6 @@ using UnityEngine.Events;
 using MetroidDX.Game.Health;
 using MetroidDX.Data;
 using MetroidDX.Events;
-using MetroidDX.GameInput;
-using MetroidDX.Game.UI;
 using MetroidDX.Enemies;
 
 namespace MetroidDX.Player.Health
@@ -17,16 +15,15 @@ namespace MetroidDX.Player.Health
         [SerializeField] SkinSwapper skinSwapper;
         [SerializeField] Material freeze, defaultMaterial;
         [SerializeField] float invTime;
-        [SerializeField] UnityEvent death;
         [SerializeField] UnityEvent<int, int> supplyTextChange;
         public int healthRound { get => eTanks + 1; }
         public int currentETanks { get; private set; }
-        private int curHealth => (currentETanks + 1) * maxHealth - (maxHealth - health);
-        public int healthDiff => healthRound * maxHealth - curHealth;
+        private int CurrentHealth => (currentETanks + 1) * maxHealth - (maxHealth - health);
+        public int healthDiff => healthRound * maxHealth - CurrentHealth;
         public int eTanks { get; set; }
         public int eReserves { get; private set; }
         public int eMaxReserves { get; private set; }
-        public bool hasHealth => curHealth > 0;
+        public bool HasHealth => CurrentHealth > 0;
         private PlayerController player;
         private AudioSource audioPlayer;
         private PersistentData data;
@@ -42,7 +39,6 @@ namespace MetroidDX.Player.Health
         private void Start()
         {
             anim = GetComponentInChildren<Animator>();
-            _renderer = GetComponentInChildren<SpriteRenderer>();
             rb2d = GetComponent<Rigidbody2D>();
             audioPlayer = GetComponent<AudioSource>();
             player = GetComponent<PlayerController>();
@@ -168,20 +164,11 @@ namespace MetroidDX.Player.Health
 
         #endregion
         #region Private Methods
-        private bool CrystalFlashHealth() => curHealth <= 50;
+        private bool CrystalFlashHealth() => CurrentHealth <= 50;
         private IEnumerator InvulnerableFeedback()
         {
-            float time = 0;
-            while (time < invTime)
-            {
-                _renderer.color = Color.red;
-                yield return new WaitForSeconds(.1f);
-                _renderer.color = Color.white;
-                yield return new WaitForSeconds(.1f);
-                time += .2f;
-            }
+            yield return new WaitForSeconds(invTime);
             invulnerable = false;
-            _renderer.color = Color.white;
             PlayerEvents.current.Vulnerable();
         }
         private void CanBeFreeze() => freezeInvulnerablility = false;
@@ -237,20 +224,20 @@ namespace MetroidDX.Player.Health
         }
         private void Damage(int amount, bool burnDamage = true)
         {
-            if (skinSwapper.isUsingGravity && burnDamage)
+            if (skinSwapper.IsUsingGravity && burnDamage)
                 amount = (int)(amount * 0.75f);
-            if (skinSwapper.isUsingVaria && !burnDamage)
+            if (skinSwapper.IsUsingVaria && !burnDamage)
                 return;
             health -= amount;
 
-            if (curHealth <= 0)
+            if (CurrentHealth <= 0)
             {
                 health = 0;
-                death.Invoke();
+                GameEvents.instance.UpdateHealth(0, 0, 0);
                 OnDeath();
                 return;
             }
-            else if (health + amount < amount && curHealth > 0)
+            else if (health + amount < amount && HasHealth)
             {
                 currentETanks--;
                 health = maxHealth - Mathf.Abs(health);
@@ -259,15 +246,9 @@ namespace MetroidDX.Player.Health
         }
         private void OnDeath()
         {
-            PlayerEvents.current.PlayerDeathStart();
-            PlayerControllerInput.instance.Disable();
-            Pause.current.Disable();
-            HandCannonInput.instance.Disable();
             CancelInvoke();
-
             StopAllCoroutines();
-            Time.timeScale = 0f;
-            gameObject.SetActive(false);
+            PlayerEvents.current.PlayerDeathStart();
         }
         public void SetFullCapacity()
         {

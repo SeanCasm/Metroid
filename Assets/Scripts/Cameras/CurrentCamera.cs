@@ -14,24 +14,11 @@ public class CurrentCamera : MonoBehaviour
     float aux;
     CinemachineFramingTransposer framingTransposer;
     private Collider2D scenarioConfiner, hideConfiner;
-    private Transform playerFollow;
-    private void OnEnable()
-    {
-        PlayerEvents.current.onPlayerDeathStart += PlayerDeathCamera;
-    }
-    private void OnDisable()
-    {
-        PlayerEvents.current.onPlayerDeathStart -= PlayerDeathCamera;
-    }
+
     private void Awake()
     {
         cinemachineBrain = GetComponent<CinemachineBrain>();
         current = this;
-    }
-    private void PlayerDeathCamera()
-    {
-        // CamScenarioConfiner(null);
-        virtualCam.Follow = null;
     }
     public void SetPosition2CenterOfPlayer()
     {

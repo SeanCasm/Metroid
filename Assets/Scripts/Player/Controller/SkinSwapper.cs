@@ -14,15 +14,15 @@ namespace MetroidDX.Player
         [SerializeField] AlphaSuit alphaSuit;
         private SpriteRenderer spriteRenderer;
         private PlayerController pCont;
-        private List<Sprite> suitLeft = new List<Sprite>();
-        private List<Sprite> suitRight = new List<Sprite>();
+        private List<Sprite> suitLeft = new();
+        private List<Sprite> suitRight = new();
         private List<Suit> suitsSelected = new();
-        private Suit currentSuit;
+        public Suit CurrentSuit { get; private set; }
         public event Action<bool> OnVariaSelected;
         public event Action<bool, Collider2D> OnGravitySelected;
-        public bool isUsingVaria => UsingSomeSuit("Varia");
-        public bool isUsingGravity => UsingSomeSuit("Gravity");
-        public bool isUsingAlpha => UsingSomeSuit("Alpha");
+        public bool IsUsingVaria => UsingSomeSuit("Varia");
+        public bool IsUsingGravity => UsingSomeSuit("Gravity");
+        public bool IsUsingAlpha => UsingSomeSuit("Alpha");
         void Start()
         {
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
@@ -63,12 +63,12 @@ namespace MetroidDX.Player
         }
         private void SetCurrentSuit(Suit newSuit)
         {
-            if (this.currentSuit == null)
+            if (this.CurrentSuit == null)
             {
                 SelectSkin();
             }
             else
-            if (this.currentSuit.priority > newSuit.priority)
+            if (this.CurrentSuit.priority > newSuit.priority)
             {
                 SelectSkin();
             }
@@ -79,7 +79,7 @@ namespace MetroidDX.Player
             }
             void SelectSkin()
             {
-                this.currentSuit = newSuit;
+                this.CurrentSuit = newSuit;
                 suit.sprite = newSuit.portait;
                 suitLeft = new List<Sprite>(newSuit.suitLeft);
                 suitRight = new List<Sprite>(newSuit.suitRight);

@@ -9,12 +9,12 @@ namespace MetroidDX.Player
         void OnTriggerEnter2D(Collider2D other)
         {
             if (other.CompareTag("Suelo") || other.CompareTag("Crumble"))
-                handCannon.shootPointBlocked = true;
+                handCannon.BlockedShootpoint = true;
         }
         void OnTriggerExit2D(Collider2D other)
         {
             if (other.CompareTag("Suelo") || other.CompareTag("Crumble"))
-                handCannon.shootPointBlocked = false;
+                handCannon.BlockedShootpoint = false;
         }
     }
 }

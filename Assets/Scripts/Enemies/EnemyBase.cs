@@ -19,6 +19,7 @@ namespace MetroidDX.Enemies
         protected PlayerDetector pDetect;
         protected bool isVisible;
         protected float currentSpeed { get; set; }
+
         protected float slow = 1;
         private AudioSource audioSource;
         protected void Awake()
@@ -37,10 +38,12 @@ namespace MetroidDX.Enemies
         protected void OnBecameVisible()
         {
             isVisible = true;
+            anim.speed = slow;
         }
         protected void OnBecameInvisible()
         {
             isVisible = false;
+            anim.speed = 0;
         }
 
         public void ApplySlow(float newSlow)

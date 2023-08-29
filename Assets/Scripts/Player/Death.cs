@@ -1,25 +1,31 @@
 using System.Collections;
 using System.Collections.Generic;
-using MetroidDX.Audio;
 using MetroidDX.Events;
+using MetroidDX.Game.UI;
 using MetroidDX.Game.UI.Animations;
+using MetroidDX.GameInput;
 using UnityEngine;
+using UnityEngine.Events;
 namespace MetroidDX.Player
 {
     public class Death : MonoBehaviour
     {
         public static Death current;
-        [SerializeField] SkinSwapper skinSwapper;
-        [SerializeField] Animator deathCanvas;
+        [SerializeField] float startAnimationTime = 2f;
+        [SerializeField] SkinSwapper skinSwappper;
         [SerializeField] MetroidDX.Game.Scenes.GameScene gameScene;
-        [SerializeField] Sprite[] varia, gravity, alpha;
-        private Animator animator;
+        [SerializeField] UnityEvent deathStart, deathEnd;
+        private int deathS = Animator.StringToHash("Death_start");
+        private int deathE = Animator.StringToHash("Death_end");
+        private Animator anim;
+        private Suit currentSuitClone;
         private SpriteRenderer spriteRenderer;
+
         private void Start()
         {
             current = this;
             spriteRenderer = GetComponent<SpriteRenderer>();
-            animator = GetComponent<Animator>();
+            anim = GetComponent<Animator>();
         }
         private void OnEnable()
         {
@@ -29,40 +35,50 @@ namespace MetroidDX.Player
         {
             PlayerEvents.current.onPlayerDeathStart -= StartAnimation;
         }
-        private void StartAnimation()
+        void LateUpdate()
         {
-
-            StartCoroutine(nameof(FrameAnimation));
-            GlobalMusic.current.DeathMusic();
-            gameObject.GetChild(0).SetActive(true);
-            Vector3 parentPos = GameEssentials.current.playerController.TransformCenter;
-            transform.SetParent(null);
-            FadeAnimationWorld.instance.StartFadeDeath();
-            transform.position = parentPos;
-            animator.SetTrigger("Start");
-            deathCanvas.SetTrigger("Start");
-        }
-        private IEnumerator FrameAnimation()
-        {
-            Sprite[] sprite = null;
-            if (skinSwapper.isUsingVaria)
-                sprite = varia;
-            if (skinSwapper.isUsingGravity)
-                sprite = gravity;
-            if (skinSwapper.isUsingAlpha)
-                sprite = alpha;
-
-            if (sprite != null)
+            if (currentSuitClone != null)
             {
-                while (true)
-                {
-                    int index = int.Parse(spriteRenderer.sprite.name);
-                    spriteRenderer.sprite = sprite[index];
-                    yield return new WaitForEndOfFrame();
-                }
+                int index = int.Parse(spriteRenderer.sprite.name);
+                spriteRenderer.sprite = currentSuitClone.deathSprites[index];
             }
         }
+        private void StartAnimation()
+        {
+            currentSuitClone = Instantiate(skinSwappper.CurrentSuit);
+            PlayerControllerInput.instance.Disable();
+            Pause.current.Disable();
+            HandCannonInput.instance.Disable();
 
-        private void AnimationFinished() => gameScene.LoadRetryScene();
+            GameObject parent = transform.parent.gameObject;
+            Vector3 newPos = parent.transform.position;
+            transform.SetParent(null);
+            transform.localPosition = newPos;
+            Destroy(parent);
+
+
+            deathStart?.Invoke();
+            FadeAnimationWorld.instance.StartFadeIn();
+            anim.Rebind();
+            anim.speed = 1;
+            anim.updateMode = AnimatorUpdateMode.UnscaledTime;
+            anim.Play(deathS, 0, 0);
+            Invoke(nameof(StartDeathEndAnimation), startAnimationTime);
+        }
+        private void StartDeathEndAnimation()
+        {
+            anim.Play(deathE);
+        }
+        private void Animation_Finished()
+        {
+            StartCoroutine(nameof(WaitForClipToStop));
+        }
+        private IEnumerator WaitForClipToStop()
+        {
+            var audio = GetComponent<AudioSource>();
+            yield return new WaitUntil(() => !audio.isPlaying);
+            deathEnd?.Invoke();
+            gameScene.LoadRetryScene();
+        }
     }
 }

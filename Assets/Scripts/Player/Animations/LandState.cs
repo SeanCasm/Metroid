@@ -14,7 +14,7 @@ public class LandState : StateMachineBehaviour
     }
     override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        if (stateInfo.normalizedTime >= .95f)
+        if (stateInfo.normalizedTime >= .9f)
         {
             playerController.GroundState = exitState;
         }

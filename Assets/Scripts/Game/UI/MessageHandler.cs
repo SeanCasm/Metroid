@@ -43,7 +43,8 @@ namespace MetroidDX.Game.UI
             itemName = msg;
             grabImage.SetActive(showInfoInput);
             infoMsg.SetActive(showInfoInput);
-            HideMessage();
+            itemIcon.sprite = null;
+            panelText.text = "";
             animator.Rebind();
             if (currentMessage != null)
                 StopCoroutine(currentMessage);
@@ -67,8 +68,7 @@ namespace MetroidDX.Game.UI
         }
         public void HideMessage()
         {
-            panelText.text = "";
-            itemIcon.sprite = null;
+            animator.SetTrigger("End");
         }
     }
 }
