@@ -80,11 +80,8 @@ namespace MetroidDX.Enemies
         {
             if (other.CompareTag("Player") && !freezed)
             {
-                if (other.GetComponentInParent<PlayerController>().Status != Status.Power)
-                {
-                    playerBox = null;
-                    isInside = false;
-                }
+                playerBox = null;
+                isInside = false;
             }
         }
         #endregion

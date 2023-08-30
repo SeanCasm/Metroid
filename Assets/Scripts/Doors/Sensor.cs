@@ -28,13 +28,13 @@ namespace MetroidDX.Game.Interactable
             get
             {
                 if (transform.parent.localScale.x == 1 && transform.parent.localRotation.z == 0)
-                    return "l";
+                    return "Left";
                 else if (transform.parent.localScale.x == -1 && transform.parent.localRotation.z == 0)
-                    return "r";
+                    return "Right";
                 else if (transform.parent.localRotation.z == -90)
-                    return "t";
+                    return "Top";
                 else if (transform.parent.localRotation.z == 90)
-                    return "b";
+                    return "Bottom";
                 return "";
             }
         }

@@ -37,7 +37,7 @@ namespace MetroidDX.Player
         public bool OnSpeedBooster => currentSpeed == speedBooster;
         public RunningState RunningState { get; set; } = RunningState.Default;
         public bool IsRunning => RunningState == RunningState.Running;
-        public bool IsAiming => aim.isAiming;
+        public bool IsAiming => aim.IsAiming;
         private float yInput = 0, spriteCenter, xInput = 0;
         private float slow = 1, xVelocity = 0;
         private bool isGrounded = true;

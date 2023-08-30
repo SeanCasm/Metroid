@@ -65,9 +65,9 @@ namespace MetroidDX.Game.Map
             }
             else
             {
-                if (!c.explored && !c.itemGathered)
+                if (!c.IsExplored && !c.HasItemGathered)
                     TileRegister(miniMap, false, true);
-                else if (c.explored && c.itemGathered)
+                else if (c.IsExplored && c.HasItemGathered)
                     UpdateTileRegistered(miniMap);
             }
         }
@@ -81,32 +81,26 @@ namespace MetroidDX.Game.Map
         private void UpdateTileRegistered(MiniMap miniMap)
         {
             TileGameMap prevTile = tiles.Find((TileGameMap item) => item.position == miniMap.cellPos);
-            prevTile.itemGathered = true;
+            prevTile.HasItemGathered = true;
         }
         private void TileRegister(MiniMap miniMap, bool fromTerminal = false, bool explored = false)
         {
-            // print($"Ref: {miniMap}");
-            // print($"Tile: {miniMap.tile}");
-            // print($"Cellpos: {miniMap.cellPos}");
-            // print($"Area: {miniMap.areaType}");
-            // print($"Item collected: {miniMap.itemCollected}");
-            // print($"Explored area: {miniMap.explored}");
             tiles.Add(new TileGameMap(
                 miniMap.tile.sprite.name,
                 (int)miniMap.areaType,
                 miniMap.itemCollected,
                 explored,
                 new Vector3Int(miniMap.cellPos.x, miniMap.cellPos.y),
-                miniMap.doorPositionAndType
+                miniMap.Doors
             ));
-            MapTileCreator mapTileCreator = new MapTileCreator(mainTilemap, miniMap.doorPositionAndType, miniMap.cellPos);
+            MapTileCreator mapTileCreator = new(mainTilemap, miniMap.Doors, miniMap.cellPos);
             if (miniMap.areaType == AreaType.Item)
                 mapTileCreator.CreateItem();
             else
             if (miniMap.areaType == AreaType.Save)
                 mapTileCreator.CreateSave();
 
-            if ((fromTerminal && miniMap.hasAnyDoor) || (!fromTerminal && !miniMap.explored && miniMap.hasAnyDoor))
+            if ((fromTerminal && miniMap.HasAnyDoor) || (!fromTerminal && !miniMap.explored && miniMap.HasAnyDoor))
                 mapTileCreator.CreateDoor();
 
 
@@ -130,10 +124,10 @@ namespace MetroidDX.Game.Map
             if (t != null)
             {
                 TileBase tile = mainTilemap.GetTile(m);
-                MapTileCreator mapTileCreator = new MapTileCreator(mainTilemap, t.doors, t.position);
+                MapTileCreator mapTileCreator = new MapTileCreator(mainTilemap, t.Doors, t.position);
                 mapTileCreator.CreateItem(true);
                 itemTilemap.SetTile(t.position, tile);
-                t.itemGathered = true;
+                t.HasItemGathered = true;
             }
         }
         private void UpdateDoor(Vector3 pos, string tileSide)
@@ -143,7 +137,7 @@ namespace MetroidDX.Game.Map
             if (t != null)
             {
                 TileBase tile = mainTilemap.GetTile(m);
-                MapTileCreator mapTileCreator = new MapTileCreator(mainTilemap, t.doors, t.position);
+                MapTileCreator mapTileCreator = new(mainTilemap, t.Doors, t.position);
                 mapTileCreator.UpdateDoor(tileSide);
                 mainTilemap.SetTile(t.position, tile);
             }
@@ -196,20 +190,20 @@ namespace MetroidDX.Game.Map
 
             foreach (TileGameMap item in tiles)
             {
-                string path = item.explored ? "Map blue" : "Map";
+                string path = item.IsExplored ? "Map blue" : "Map";
                 Addressables.LoadAssetAsync<Tile>(
-                    $"Assets/Tilemap/Tile Palettes/{path}/{item.tileName}.asset"
+                    $"Assets/Tilemap/Tile Palettes/{path}/{item.TileName}.asset"
                 ).Completed += (AsyncOperationHandle<Tile> obj) =>
                 {
                     mainTilemap.SetTile(item.position, obj.Result);
-                    if (item.areaType == 1)
+                    if (item.AreaType == 1)
                         LoadItemTile(item);
-                    else if (item.areaType == 2)
+                    else if (item.AreaType == 2)
                         LoadSaveTile(item);
-                    if (item.doors != null)
+                    if (item.Doors != null)
                     {
-                        MapTileCreator createDoor = new MapTileCreator(mainTilemap, item.doors, item.position);
-                        foreach (string s in item.doors)
+                        MapTileCreator createDoor = new MapTileCreator(mainTilemap, item.Doors, item.position);
+                        foreach (var s in item.Doors)
                             createDoor.CreateDoor();
                     }
 
@@ -230,7 +224,7 @@ namespace MetroidDX.Game.Map
         }
         private void LoadItemTile(TileGameMap item)
         {
-            string s = item.itemGathered ? "item_2" : "item_1";
+            string s = item.HasItemGathered ? "item_2" : "item_1";
             Addressables.LoadAssetAsync<Sprite>(
                 $"Assets/Sprites/Tiles/misc.png[{s}]"
             ).Completed += (AsyncOperationHandle<Sprite> obj) =>

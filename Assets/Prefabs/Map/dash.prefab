@@ -46,7 +46,7 @@ Tilemap:
   - first: {x: 15, y: 3, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 1
+      m_TileIndex: 5
       m_TileSpriteIndex: 5
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
@@ -57,16 +57,16 @@ Tilemap:
   m_TileAssetArray:
   - m_RefCount: 0
     m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 1
-    m_Data: {fileID: 11400000, guid: ce7fbfcecb0768e41b4214fdacb449cf, type: 2}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
+    m_Data: {fileID: 11400000, guid: 5eaf2f9da8941d84ba5280ef1a744739, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 0
     m_Data: {fileID: 0}
@@ -79,7 +79,7 @@ Tilemap:
   - m_RefCount: 0
     m_Data: {fileID: 0}
   - m_RefCount: 1
-    m_Data: {fileID: 1307903447, guid: 5ad6ba26b46d2e34cb1c1c5b83d028a4, type: 3}
+    m_Data: {fileID: 1481432017, guid: 5ad6ba26b46d2e34cb1c1c5b83d028a4, type: 3}
   m_TileMatrixArray:
   - m_RefCount: 1
     m_Data:
@@ -204,12 +204,28 @@ PrefabInstance:
       value: 0.24705882
       objectReference: {fileID: 0}
     - target: {fileID: 1189538206101774161, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
+      propertyPath: leftDoorConfig.doorType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1189538206101774161, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
+      propertyPath: rightDoorConfig.doorType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1189538206101774161, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
+      propertyPath: leftDoorConfig.orientedHere
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1189538206101774161, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
+      propertyPath: rightDoorConfig.orientedHere
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1189538206101774161, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
       propertyPath: doorPositionAndType.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1189538206101774161, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
       propertyPath: doorPositionAndType.Array.data[0]
-      value: r-#42ADFF
+      value: l-#42ADFF
       objectReference: {fileID: 0}
     - target: {fileID: 2617056941430662504, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
       propertyPath: m_Size.x

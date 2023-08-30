@@ -3,12 +3,12 @@ using UnityEngine;
 namespace MetroidDX.Player
 {
     /// <summary>
-    /// Handles with all player aim logic
+    /// Handles player aim logic
     /// </summary>
     public class Aim
     {
-        public AngleAim aimState { get; set; } = AngleAim.None;
-        public bool isAiming => aimState != AngleAim.None;
+        public AngleAim AngleAimState { get; set; } = AngleAim.None;
+        public bool IsAiming => AngleAimState != AngleAim.None && aimUpDown != 0;
         public int aimUpDown { get; private set; }
         public int angleAim { get; private set; }
         private Action CheckAimUp;
@@ -49,7 +49,7 @@ namespace MetroidDX.Player
         }
         public void CancelAim()
         {
-            if (aimState == AngleAim.None && aimUpDown > 0)
+            if (AngleAimState == AngleAim.None && aimUpDown > 0)
                 aimUpDown = 0;
         }
         public void AimUpWhenIdle(bool isMoving)
@@ -59,11 +59,11 @@ namespace MetroidDX.Player
         }
         private void AngleAimUp()
         {
-            if (aimState != AngleAim.Down)
+            if (AngleAimState != AngleAim.Down)
                 DoAngleAimUp();
             else
             {
-                aimState = AngleAim.Both;
+                AngleAimState = AngleAim.Both;
                 angleAim = 0;
                 DoAimUp();
                 CheckAimUp();
@@ -71,11 +71,11 @@ namespace MetroidDX.Player
         }
         public void AngleAimDown()
         {
-            if (aimState != AngleAim.Up)
+            if (AngleAimState != AngleAim.Up)
                 DoAngleAimDown();
             else
             {
-                aimState = AngleAim.Both;
+                AngleAimState = AngleAim.Both;
                 angleAim = 0;
                 DoAimUp();
                 CheckAimUp();
@@ -83,28 +83,28 @@ namespace MetroidDX.Player
         }
         public void AngleAimDownCanceled()
         {
-            switch (aimState)
+            switch (AngleAimState)
             {
                 case AngleAim.Both:
-                    aimState = AngleAim.Up;
+                    AngleAimState = AngleAim.Up;
                     angleAim = 1;
                     break;
                 case AngleAim.Down:
-                    aimState = AngleAim.None;
+                    AngleAimState = AngleAim.None;
                     angleAim = 0;
                     break;
             }
         }
         public void AngleAimUpCanceled()
         {
-            switch (aimState)
+            switch (AngleAimState)
             {
                 case AngleAim.Both:
-                    aimState = AngleAim.Down;
+                    AngleAimState = AngleAim.Down;
                     angleAim = -1;
                     break;
                 case AngleAim.Up:
-                    aimState = AngleAim.None;
+                    AngleAimState = AngleAim.None;
                     angleAim = 0;
                     break;
             }
@@ -114,15 +114,15 @@ namespace MetroidDX.Player
         {
             aimUpDown = 0;
 
-            if (aimState == AngleAim.Up)
+            if (AngleAimState == AngleAim.Up)
             {
                 aimUpDown = 1;
                 angleAim = 0;
-                aimState = AngleAim.Both;
+                AngleAimState = AngleAim.Both;
             }
             else
             {
-                aimState = AngleAim.Down;
+                AngleAimState = AngleAim.Down;
                 angleAim = -1;
             }
         }
@@ -135,17 +135,17 @@ namespace MetroidDX.Player
         {
             aimUpDown = 0;
 
-            if (aimState == AngleAim.Down)
+            if (AngleAimState == AngleAim.Down)
             {
                 DoAimUp();
                 angleAim = 0;
-                aimState = AngleAim.Both;
+                AngleAimState = AngleAim.Both;
                 return false;
             }
             else
             {
                 angleAim = 1;
-                aimState = AngleAim.Up;
+                AngleAimState = AngleAim.Up;
                 return true;
             }
         }
