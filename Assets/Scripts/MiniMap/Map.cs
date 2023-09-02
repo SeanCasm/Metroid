@@ -8,7 +8,6 @@ using MetroidDX.Events;
 using UnityEngine.UI;
 using MetroidDX.GameInput;
 using TMPro;
-using Unity.Services.Analytics.Platform;
 using MetroidDX.Data;
 
 public class Map : MonoBehaviour
