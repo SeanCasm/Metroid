@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Enemies.IA;
-using MetroidDX.Game.Health;
+using MetroidDX.Game;
 using MetroidDX.Enemies;
 using UnityEngine;
 

@@ -19,11 +19,11 @@ namespace MetroidDX.Player
         private int crystal = Animator.StringToHash("Crystal");
         private void OnEnable()
         {
-            PlayerEvents.current.onCrystalFlash += TryStartCrystalFlash;
+            PlayerEvents.current.OnCrystalFlash += TryStartCrystalFlash;
         }
         private void OnDisable()
         {
-            PlayerEvents.current.onCrystalFlash -= TryStartCrystalFlash;
+            PlayerEvents.current.OnCrystalFlash -= TryStartCrystalFlash;
         }
         private void TryStartCrystalFlash()
         {

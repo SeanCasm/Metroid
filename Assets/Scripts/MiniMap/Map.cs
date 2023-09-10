@@ -38,7 +38,7 @@ public class Map : MonoBehaviour
     }
     private void OnEnable()
     {
-        GameEvents.instance.onMapTerminalCompleted += Button_Enable;
+        GameEvents.instance.OnMapTerminalCompleted += Button_Enable;
         am = BaseGameInput.current.GetActionMap("Map");
         am.FindAction("AD").started += OnADStarted;
         am.FindAction("AD").canceled += OnADCanceled;
@@ -49,7 +49,7 @@ public class Map : MonoBehaviour
     }
     private void OnDisable()
     {
-        GameEvents.instance.onMapTerminalCompleted -= Button_Enable;
+        GameEvents.instance.OnMapTerminalCompleted -= Button_Enable;
         am.FindAction("AD").started -= OnADStarted;
         am.FindAction("AD").canceled -= OnADCanceled;
         am.FindAction("WS").started -= OnWSStarted;

@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using MetroidDX.Player.Weapon;
-using MetroidDX.Game.Health;
 using MetroidDX.Enemies;
 
 public class SuperBomb : Bomb

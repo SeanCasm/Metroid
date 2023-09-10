@@ -1,7 +1,7 @@
 using System.Collections;
-using System.Collections.Generic;
 using MetroidDX.Data;
 using MetroidDX.Events;
+using MetroidDX.Game.Map;
 using MetroidDX.Game.UI.Animations;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -12,6 +12,7 @@ namespace MetroidDX.Game.Scenes
 {
     public class RetryScene : SceneHandler
     {
+        private const string initialRoomPath = "Assets/Prefabs/Scenarios/s_0.prefab";
         public void LoadFromRetryScreen()
         {
             inputModule.enabled = false;
@@ -42,16 +43,14 @@ namespace MetroidDX.Game.Scenes
         protected void OnNewGameCompleteLoad(AsyncOperationHandle<GameObject> obj)
         {
             StartGame(obj);
-            GameEvents.instance.RoomChange("s_0");
         }
         private IEnumerator WaitForSceneNewGame(AsyncOperation operation)
         {
             while (!operation.isDone)
                 yield return null;
 
-            Addressables.InstantiateAsync(
-               $"Assets/Prefabs/Scenarios/s_0.prefab"
-           ).Completed += OnNewGameCompleteLoad;
+            Addressables.InstantiateAsync(initialRoomPath)
+            .Completed += OnNewGameCompleteLoad;
         }
         IEnumerator WaitForSceneLoadedGame(AsyncOperation operation)
         {
@@ -69,14 +68,12 @@ namespace MetroidDX.Game.Scenes
 
         private void OnLoadCompleteSaveGame(AsyncOperationHandle<GameObject> obj)
         {
-            string scnName = obj.Result.name.Split("(")[0];
             StartGame(obj);
-            GameEvents.instance.RoomChange(scnName);
         }
         private void StartGame(AsyncOperationHandle<GameObject> obj)
         {
-            string scnName = obj.Result.name.Split("(")[0];
-            RuntimeData.instance.Scenario = new CurrentZone(obj.Result, scnName);
+            CurrentZone c = RuntimeData.instance.LoadScenarioToRuntimeData(obj);
+            GameEvents.instance.RoomChange(c);
             base.EnablePlayer();
             inputModule.enabled = true;
             RuntimeData.instance.LoadData();

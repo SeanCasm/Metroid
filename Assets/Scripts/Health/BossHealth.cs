@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Enemies;
 using UnityEngine;
-namespace MetroidDX.Game.Health
+namespace MetroidDX.Game
 {
     public class BossHealth : Health<float>
     {

@@ -3,9 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using System;
-using MetroidDX.Game.Health;
-using MetroidDX.Player;
 using MetroidDX.Game;
+using MetroidDX.Player;
 using MetroidDX.Events;
 
 namespace MetroidDX.Enemies
@@ -47,11 +46,11 @@ namespace MetroidDX.Enemies
         }
         private void OnEnable()
         {
-            PlayerEvents.current.onVulnerable += CheckIfCollided;
+            PlayerEvents.current.OnVulnerable += CheckIfCollided;
         }
         private void OnDisable()
         {
-            PlayerEvents.current.onVulnerable -= CheckIfCollided;
+            PlayerEvents.current.OnVulnerable -= CheckIfCollided;
         }
         private void Awake()
         {
@@ -166,7 +165,7 @@ namespace MetroidDX.Enemies
                 hurtbox.enabled = false;
                 rb2d.velocity = Vector2.zero;
                 StopAllCoroutines();
-                StartCoroutine(nameof(Dissolve));
+                DeathAction();
             }
             else StartCoroutine(VisualFeedBack());
         }
@@ -176,12 +175,16 @@ namespace MetroidDX.Enemies
             if (isInside)
                 OnTriggerEnter2D(playerBox);
         }
+        protected virtual void DeathAction()
+        {
+            StartCoroutine(nameof(Dissolve));
+        }
+
         IEnumerator Dissolve()
         {
             float fade = 1;
             _renderer.material = dissolve;
-            if (dropeable)
-                DropManager.instance.TryToDrop(hurtbox.bounds.center, dropProbs);
+            Drop();
             foreach (var item in componentsToDisable)
             {
                 item.enabled = false;
@@ -192,6 +195,11 @@ namespace MetroidDX.Enemies
                 yield return null;
             }
             OnDeath?.Invoke();
+        }
+        protected void Drop()
+        {
+            if (dropeable)
+                DropManager.instance.TryToDrop(hurtbox.bounds.center, dropProbs);
         }
         private void DestroyOnDeath()
         {

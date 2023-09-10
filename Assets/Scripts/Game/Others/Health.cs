@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-namespace MetroidDX.Game.Health
+namespace MetroidDX.Game
 {
     public abstract class Health<T> : MonoBehaviour
     {

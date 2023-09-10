@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using MetroidDX.Game.Map;
 using MetroidDX.Game.Scenes;
 using UnityEngine;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace MetroidDX.Data
 {
@@ -58,6 +59,14 @@ namespace MetroidDX.Data
             InitMapTerminalsList(GameData.mapTerminals);
             InitDoorsList(GameData.doorsUnlocked);
         }
+        public CurrentZone LoadScenarioToRuntimeData(AsyncOperationHandle<GameObject> obj)
+        {
+            ScenarioInfo scn = obj.Result.GetComponent<ScenarioInfo>();
+            string prefabPath = scn.PrefabPath;
+            print(prefabPath);
+            Scenario = new CurrentZone(prefabPath, scn.zoneName);
+            return Scenario;
+        }
         public void LoadData()
         {
             if (newGame)
@@ -86,13 +95,12 @@ namespace MetroidDX.Data
     }
     public struct CurrentZone
     {
-        public string zoneName, prefabName;
-        public GameObject scenarioRef;
-        public CurrentZone(GameObject scenarioRef, string prefabName)
+        public string zoneName, prefabPath, mapPath;
+        public CurrentZone(string prefabPath, string zoneName)
         {
-            this.zoneName = scenarioRef.GetComponent<ZoneName>().zoneName;
-            this.prefabName = prefabName;
-            this.scenarioRef = scenarioRef;
+            this.zoneName = zoneName;
+            this.prefabPath = prefabPath;
+            this.mapPath = prefabPath.Replace("Scenarios", "Map");
         }
     }
 }

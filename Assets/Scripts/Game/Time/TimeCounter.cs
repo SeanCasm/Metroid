@@ -14,11 +14,11 @@ public class TimeCounter : MonoBehaviour
     }
     private void OnEnable()
     {
-        GameEvents.instance.onGameStart += StartCounter;
+        GameEvents.instance.OnGameStart += StartCounter;
     }
     private void OnDisable()
     {
-        GameEvents.instance.onGameStart -= StartCounter;
+        GameEvents.instance.OnGameStart -= StartCounter;
         ResetTime();
     }
 

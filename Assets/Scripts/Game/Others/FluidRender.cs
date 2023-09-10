@@ -7,11 +7,11 @@ namespace MetroidDX.Game.Scenario
     {
         protected void OnEnable()
         {
-            GameEvents.instance.fluidRender += RoomInstantiationBegin;
+            GameEvents.instance.OnfluidRender += RoomInstantiationBegin;
         }
         protected void OnDisable()
         {
-            GameEvents.instance.fluidRender -= RoomInstantiationBegin;
+            GameEvents.instance.OnfluidRender -= RoomInstantiationBegin;
         }
         private void RoomInstantiationBegin(bool active)
         {

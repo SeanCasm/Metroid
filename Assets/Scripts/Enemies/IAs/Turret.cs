@@ -3,12 +3,19 @@ using System.Collections.Generic;
 using UnityEngine;
 namespace MetroidDX.Enemies.IA
 {
+    [RequireComponent(typeof(AudioSource))]
     public class Turret : MonoBehaviour
     {
-        [SerializeField] GameObject ammo;
-        [SerializeField] Transform shootPoint, shooter;
+        [SerializeField] Transform shooter;
         Transform player;
+        AudioSource audioSource;
         Vector2 direction;
+        Pool pool;
+        void Start()
+        {
+            pool = GetComponent<Pool>();
+            audioSource = GetComponent<AudioSource>();
+        }
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.CompareTag("Player"))
@@ -47,8 +54,8 @@ namespace MetroidDX.Enemies.IA
         }
         private void Shoot()
         {
-            GameObject bullet = Instantiate(ammo, shootPoint.position, shooter.rotation, null);
-            bullet.GetComponent<Weapon>().direction = direction;
+            audioSource.Play();
+            pool.ActiveNextPoolObject().GetComponent<Weapon>().direction = direction;
         }
     }
 }

@@ -5,55 +5,41 @@ namespace MetroidDX.Events
     public class PlayerEvents : MonoBehaviour
     {
         public static PlayerEvents current;
-        public event Action onPlayerDeathStart, onResetController, onDashStart, onDashCompleteLoad, onVulnerable;
-        public event Func<bool> onDownflash;
-        public event Action onCrystalFlash;
-        public event Func<bool> onHealthFlash;
+        public event Action OnPlayerDeathStart, OnResetController, OnVulnerable;
+        public event Func<bool> OnDownflash;
+        public event Action OnCrystalFlash;
+        public event Func<bool> OnHealthFlash;
         private void Start()
         {
             current = this;
         }
         public void Vulnerable()
         {
-            if (onVulnerable != null)
-                onVulnerable();
+            OnVulnerable?.Invoke();
         }
         public bool Downflash()
         {
-            if (onDownflash != null)
-                return onDownflash();
+            if (OnDownflash != null)
+                return OnDownflash();
             return false;
         }
         public bool HealthFlash()
         {
-            if (onHealthFlash != null)
-                return onHealthFlash();
+            if (OnHealthFlash != null)
+                return OnHealthFlash();
             return false;
         }
         public void CrystalFlash()
         {
-            if (onCrystalFlash != null)
-                onCrystalFlash();
-        }
-        public void DashStart()
-        {
-            if (onDashStart != null)
-                onDashStart();
-        }
-        public void DashCompletedLoad()
-        {
-            if (onDashCompleteLoad != null)
-                onDashCompleteLoad();
+            OnCrystalFlash?.Invoke();
         }
         public void PlayerDeathStart()
         {
-            if (onPlayerDeathStart != null)
-                onPlayerDeathStart();
+            OnPlayerDeathStart?.Invoke();
         }
         public void ResetController()
         {
-            if (onResetController != null)
-                onResetController();
+            OnResetController?.Invoke();
         }
     }
 }

@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using MetroidDX.Data;
+﻿using MetroidDX.Data;
 using MetroidDX.Events;
 using MetroidDX.Game.Map;
 using MetroidDX.Game.UI;
@@ -36,8 +34,8 @@ namespace MetroidDX.Game.Interactable
                     () =>
                     {
                         transform.parent.SetParent(null);
-                        RuntimeData.instance.Scenario.scenarioRef.SetActive(false);
-                        Destroy(RuntimeData.instance.Scenario.scenarioRef);
+                        transform.parent.root.gameObject.SetActive(false);
+                        Destroy(transform.parent.root.gameObject);
                         if (transform.eulerAngles.z == 0)
                             playerController.SetTransformCenter(new Vector3(exit.position.x, playerController.transform.position.y, 0));
                         else
@@ -65,10 +63,8 @@ namespace MetroidDX.Game.Interactable
         }
         private void SetCurrentScenario(AsyncOperationHandle<GameObject> g)
         {
-            Addressables.Release<GameObject>(RuntimeData.instance.Scenario.scenarioRef);
-            string scenarioPrefabName = g.Result.name.Split("(")[0];
-            RuntimeData.instance.Scenario = new CurrentZone(g.Result, scenarioPrefabName);
-            GameEvents.instance.RoomChange(scenarioPrefabName);
+            CurrentZone c = RuntimeData.instance.LoadScenarioToRuntimeData(g);
+            GameEvents.instance.RoomChange(c);
             GameEvents.instance?.OnFluidRendered(false);
         }
     }

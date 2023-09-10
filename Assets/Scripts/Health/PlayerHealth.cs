@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
-using MetroidDX.Game.Health;
+using MetroidDX.Game;
 using MetroidDX.Data;
 using MetroidDX.Events;
 using MetroidDX.Enemies;
@@ -45,11 +45,11 @@ namespace MetroidDX.Player.Health
         }
         private void OnEnable()
         {
-            PlayerEvents.current.onHealthFlash += CrystalFlashHealth;
+            PlayerEvents.current.OnHealthFlash += CrystalFlashHealth;
         }
         private void OnDisable()
         {
-            PlayerEvents.current.onHealthFlash -= CrystalFlashHealth;
+            PlayerEvents.current.OnHealthFlash -= CrystalFlashHealth;
         }
         #endregion
         #region Public Methods

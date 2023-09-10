@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Enemies;
-using MetroidDX.Game.Health;
 using UnityEngine;
 namespace MetroidDX.Player.Weapon
 {

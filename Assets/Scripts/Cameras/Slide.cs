@@ -12,11 +12,11 @@ namespace MetroidDX.Game.Animations
         private Action callback;
         private void OnEnable()
         {
-            GameEvents.instance.onDoorEnter += OnDoorEnter;
+            GameEvents.instance.OnDoorEnter += OnDoorEnter;
         }
         private void OnDisable()
         {
-            GameEvents.instance.onDoorEnter -= OnDoorEnter;
+            GameEvents.instance.OnDoorEnter -= OnDoorEnter;
             callback = null;
         }
         private void OnDoorEnter(Vector3 target, Action callback)

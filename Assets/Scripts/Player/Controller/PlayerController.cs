@@ -5,7 +5,6 @@ using MetroidDX.GameInput;
 using MetroidDX.Events;
 using UnityEngine.InputSystem.Interactions;
 using MetroidDX.Game.UI;
-using System.Collections.Generic;
 using MetroidDX.Data;
 
 namespace MetroidDX.Player
@@ -50,7 +49,6 @@ namespace MetroidDX.Player
         public bool IsMorphballed => GroundState == GroundState.Morphball;
         public bool IsFrontPosing => GroundState == GroundState.FrontPose;
         public bool IsStanded => GroundState == GroundState.Stand;
-        public bool IsCrystalFlashing => Status == Status.CrystalFlash;
         public bool IsLanding => GroundState == GroundState.Land;
         public bool IsMoonwalking => GroundState == GroundState.MoonWalk && IsMoving;
         public bool CanStickToWall => IsMorphballed && CanStick && !isGrounded;
@@ -90,15 +88,15 @@ namespace MetroidDX.Player
         }
         private void OnEnable()
         {
-            PlayerEvents.current.onResetController += ResetState;
-            PlayerEvents.current.onDownflash += CheckDownKey;
-            PlayerEvents.current.onResetController += StopRun;
+            PlayerEvents.current.OnResetController += ResetState;
+            PlayerEvents.current.OnDownflash += CheckDownKey;
+            PlayerEvents.current.OnResetController += StopRun;
         }
         private void OnDisable()
         {
-            PlayerEvents.current.onResetController -= ResetState;
-            PlayerEvents.current.onDownflash -= CheckDownKey;
-            PlayerEvents.current.onResetController -= StopRun;
+            PlayerEvents.current.OnResetController -= ResetState;
+            PlayerEvents.current.OnDownflash -= CheckDownKey;
+            PlayerEvents.current.OnResetController -= StopRun;
         }
         void Update()
         {

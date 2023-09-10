@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using MetroidDX.Enemies.IA;
+﻿using MetroidDX.Enemies.IA;
 using UnityEngine;
 namespace MetroidDX.Game
 {
@@ -10,8 +8,7 @@ namespace MetroidDX.Game
         {
             if (collision.CompareTag("Enemy"))
             {
-                FishIA fish;
-                collision.TryGetComponent<FishIA>(out fish);
+                collision.TryGetComponent<FishIA>(out FishIA fish);
                 fish?.BackToSpawn();
             }
         }

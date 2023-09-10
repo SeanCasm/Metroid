@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using PathCreation.Examples;
-using MetroidDX.Game.Health;
+using MetroidDX.Game;
 using MetroidDX.Player;
 
 namespace MetroidDX.Enemies.IA

@@ -11,10 +11,12 @@ namespace MetroidDX.Game.Interactable
     public class SaveStation : MonoBehaviour
     {
         [SerializeField] Transform spawn;
+        private Animator anim;
         private string sectorName;
         private bool isAvailable = true;
         private void Start()
         {
+            anim = GetComponent<Animator>();
             if (RuntimeData.recentlyLoadedGame)
                 isAvailable = false;
 
@@ -37,6 +39,7 @@ namespace MetroidDX.Game.Interactable
         }
         private IEnumerator OnSaveStation(PlayerController p)
         {
+            anim.SetTrigger("Start");
             yield return new WaitUntil(() => !p.IsFrontPosing);
             Pause.current.Disable();
             HandCannonInput.instance.Disable();
@@ -48,7 +51,9 @@ namespace MetroidDX.Game.Interactable
                 GameEssentials.current.gameMapData,
                 GameEssentials.current.handCannon
             );
+            yield return new WaitForSeconds(2f);
             isAvailable = false;
+            anim.SetTrigger("End");
         }
         #region Private methods
 

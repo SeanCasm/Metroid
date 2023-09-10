@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using MetroidDX.Game.Map;
+using MetroidDX.Data;
 
 namespace MetroidDX.Events
 {
@@ -21,89 +22,88 @@ namespace MetroidDX.Events
                 Destroy(this);
             }
         }
-        public event Action<Vector3, Action> onDoorEnter;
-        public event Action onGameStart, onDashPickedUp;
-        public event Action<string> onSuitPickUp;
-        public event Action<int> onAmmoItemAcquired;
-        public event Action<Vector3, string> onDoorOpened;
-        public event Action<Vector3> onItemPickUp;
-        public event Action<int, int, int> onUpdateAmmo;
-        public event Action<int, int, int> onUpdateHealth;
-        public event Action<int, bool> onUpdateAmmoSelection;
-        public event Action<MiniMap> onMapUpdate;
-        public event Action<string> onRoomChange;
-        public event Action<List<string>> onMapTerminalStarted;
-        public event Action onMapTerminalCompleted;
+        public event Action<Vector3, Action> OnDoorEnter;
+        public event Action OnGameStart, OnDashPickedUp;
+        public event Action<string> OnSuitPickUp;
+        public event Action<int> OnAmmoItemAcquired;
+        public event Action<Vector3, string> OnDoorOpened;
+        public event Action<Vector3> OnItemPickUp;
+        public event Action<int, int, int> OnUpdateAmmo;
+        public event Action<int, int, int> OnUpdateHealth;
+        public event Action<int, bool> OnUpdateAmmoSelection;
+        public event Action<MiniMap> OnMapUpdate;
+        public event Action<CurrentZone> OnRoomChange;
+        public event Action<List<string>> OnMapTerminalStarted;
+        public event Action OnMapTerminalCompleted;
         public Action<Vector2> OnMissileImpact;
         public Action<Vector2> OnCrumble;
-        public event Action<bool> fluidRender;
+        public event Action<bool> OnfluidRender;
         public void OnFluidRendered(bool s)
         {
-
-            fluidRender?.Invoke(s);
+            OnfluidRender?.Invoke(s);
         }
         public void DashPickedUp()
         {
 
-            onDashPickedUp?.Invoke();
+            OnDashPickedUp?.Invoke();
         }
         public void DoorEnter(Vector3 target, Action callback)
         {
 
-            onDoorEnter?.Invoke(target, callback);
+            OnDoorEnter?.Invoke(target, callback);
         }
         public void ItemPickUp(Vector3 pos)
         {
 
-            onItemPickUp?.Invoke(pos);
+            OnItemPickUp?.Invoke(pos);
         }
         public void SuitPickUp(string suitName)
         {
 
-            onSuitPickUp?.Invoke(suitName);
+            OnSuitPickUp?.Invoke(suitName);
         }
         public void DoorOpened(Vector3 pos, string tileSide)
         {
-            onDoorOpened?.Invoke(pos, tileSide);
+            OnDoorOpened?.Invoke(pos, tileSide);
         }
         public void MapTerminal(List<string> rooms)
         {
-            if (onMapTerminalStarted != null)
+            if (OnMapTerminalStarted != null)
             {
-                onMapTerminalStarted(rooms);
-                onMapTerminalCompleted();
+                OnMapTerminalStarted(rooms);
+                OnMapTerminalCompleted();
             }
         }
-        public void RoomChange(string roomName)
+        public void RoomChange(CurrentZone room)
         {
-            onRoomChange?.Invoke(roomName);
+            OnRoomChange?.Invoke(room);
         }
 
         public void AmmoItemAcquired(int id)
         {
 
-            onAmmoItemAcquired?.Invoke(id);
+            OnAmmoItemAcquired?.Invoke(id);
         }
         public void MapUpdate(MiniMap miniMap)
         {
-            onMapUpdate?.Invoke(miniMap);
+            OnMapUpdate?.Invoke(miniMap);
         }
         public void UpdateAmmoSelection(int id, bool select)
         {
-            onUpdateAmmoSelection?.Invoke(id, select);
+            OnUpdateAmmoSelection?.Invoke(id, select);
         }
         public void UpdateAmmo(int id, int amount, int maxAmmo)
         {
-            onUpdateAmmo?.Invoke(id, amount, maxAmmo);
+            OnUpdateAmmo?.Invoke(id, amount, maxAmmo);
         }
         public void UpdateHealth(int health, int rounds, int healthRound)
         {
-            onUpdateHealth?.Invoke(health, rounds, healthRound);
+            OnUpdateHealth?.Invoke(health, rounds, healthRound);
         }
         public void GameStart()
         {
 
-            onGameStart?.Invoke();
+            OnGameStart?.Invoke();
 
         }
     }

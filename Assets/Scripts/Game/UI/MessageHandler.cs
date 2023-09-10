@@ -23,11 +23,11 @@ namespace MetroidDX.Game.UI
         private Coroutine currentMessage;
         private void OnEnable()
         {
-            PlayerEvents.current.onPlayerDeathStart += HideMessage;
+            PlayerEvents.current.OnPlayerDeathStart += HideMessage;
         }
         private void OnDisable()
         {
-            PlayerEvents.current.onPlayerDeathStart -= HideMessage;
+            PlayerEvents.current.OnPlayerDeathStart -= HideMessage;
         }
         private void Start()
         {

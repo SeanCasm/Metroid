@@ -80,7 +80,7 @@ namespace MetroidDX.Game.Map
     }
     public enum AreaType
     {
-        Default = 0, Item = 1, Save = 2
+        Default = 0, Item = 1, Save = 2, MapStation, RechargeStation, Elevator
     }
     public enum DoorType
     {

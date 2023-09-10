@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6588414347389444973}
   - component: {fileID: 6588414347389444972}
   - component: {fileID: 6726891052083419065}
+  - component: {fileID: 5504231539122969062}
   m_Layer: 3
   m_Name: Platform
   m_TagString: Suelo
@@ -33,7 +34,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 18
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6588414347389444970
 MonoBehaviour:
@@ -44,14 +45,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 6588414347389444969}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 235ee14615b7d9e46b5d7fc8714e0adb, type: 3}
+  m_Script: {fileID: 11500000, guid: 8e2fc7b436ecdc54abc0b041ab344005, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isVerticalPlatform: 1
-  speed: 0.75
-  groundMask:
-    serializedVersion: 2
-    m_Bits: 2056
+  speed: 0.65
 --- !u!212 &6588414347389444973
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -151,3 +148,19 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.16, y: 0.16}
   m_EdgeRadius: 0
+--- !u!114 &5504231539122969062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6588414347389444969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79b9490a01b6bdf40a253163e1981066, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isVerticalPlatform: 0
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 8

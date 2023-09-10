@@ -25,26 +25,25 @@ namespace MetroidDX.Game.Map
 
         void OnEnable()
         {
-            GameEvents.instance.onMapUpdate += UpdateTile;
-            GameEvents.instance.onRoomChange += EnableCurrentRoomTilemap;
-            GameEvents.instance.onMapTerminalStarted += UpdateMapFromTerminal;
-            GameEvents.instance.onDoorOpened += UpdateDoor;
-            GameEvents.instance.onItemPickUp += UpdateItem;
+            GameEvents.instance.OnMapUpdate += UpdateTile;
+            GameEvents.instance.OnRoomChange += EnableCurrentRoomTilemap;
+            GameEvents.instance.OnMapTerminalStarted += UpdateMapFromTerminal;
+            GameEvents.instance.OnDoorOpened += UpdateDoor;
+            GameEvents.instance.OnItemPickUp += UpdateItem;
         }
         private void OnDisable()
         {
-            GameEvents.instance.onMapUpdate -= UpdateTile;
-            GameEvents.instance.onRoomChange -= EnableCurrentRoomTilemap;
-            GameEvents.instance.onMapTerminalStarted -= UpdateMapFromTerminal;
-            GameEvents.instance.onDoorOpened -= UpdateDoor;
-            GameEvents.instance.onItemPickUp -= UpdateItem;
+            GameEvents.instance.OnMapUpdate -= UpdateTile;
+            GameEvents.instance.OnRoomChange -= EnableCurrentRoomTilemap;
+            GameEvents.instance.OnMapTerminalStarted -= UpdateMapFromTerminal;
+            GameEvents.instance.OnDoorOpened -= UpdateDoor;
+            GameEvents.instance.OnItemPickUp -= UpdateItem;
         }
         #endregion
-        public void EnableCurrentRoomTilemap(string roomName)
+        public void EnableCurrentRoomTilemap(CurrentZone room)
         {
-            Addressables.InstantiateAsync(
-                $"Assets/Prefabs/Map/{roomName}.prefab"
-            ).Completed += (AsyncOperationHandle<GameObject> obj) =>
+            Addressables.InstantiateAsync(room.mapPath)
+            .Completed += (AsyncOperationHandle<GameObject> obj) =>
             {
                 Destroy(currentArea);
                 currentArea = obj.Result;

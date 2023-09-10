@@ -29,11 +29,11 @@ namespace MetroidDX.Player
         }
         private void OnEnable()
         {
-            PlayerEvents.current.onPlayerDeathStart += StartAnimation;
+            PlayerEvents.current.OnPlayerDeathStart += StartAnimation;
         }
         private void OnDisable()
         {
-            PlayerEvents.current.onPlayerDeathStart -= StartAnimation;
+            PlayerEvents.current.OnPlayerDeathStart -= StartAnimation;
         }
         void LateUpdate()
         {

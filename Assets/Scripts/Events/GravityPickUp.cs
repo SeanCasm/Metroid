@@ -16,11 +16,11 @@ namespace MetroidDX.Events
         private SpriteRenderer spriteRenderer;
         private void OnEnable()
         {
-            GameEvents.instance.onSuitPickUp += OnPlayerEnter;
+            GameEvents.instance.OnSuitPickUp += OnPlayerEnter;
         }
         private void OnDisable()
         {
-            GameEvents.instance.onSuitPickUp -= OnPlayerEnter;
+            GameEvents.instance.OnSuitPickUp -= OnPlayerEnter;
         }
         private void Start()
         {

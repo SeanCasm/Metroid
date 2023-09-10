@@ -70,11 +70,11 @@ namespace MetroidDX.Player
         }
         private void OnEnable()
         {
-            PlayerEvents.current.onResetController += AbortHyperJump;
+            PlayerEvents.current.OnResetController += AbortHyperJump;
         }
         private void OnDisable()
         {
-            PlayerEvents.current.onResetController -= AbortHyperJump;
+            PlayerEvents.current.OnResetController -= AbortHyperJump;
             hyperJumpDir = Vector2.zero;
             isInvoking = false;
         }

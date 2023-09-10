@@ -64,12 +64,12 @@ namespace MetroidDX.Player
         }
         private void OnEnable()
         {
-            PlayerEvents.current.onResetController += OnAir;
+            PlayerEvents.current.OnResetController += OnAir;
             StartCoroutine(nameof(PutOnGround));
         }
         private void OnDisable()
         {
-            PlayerEvents.current.onResetController -= OnAir;
+            PlayerEvents.current.OnResetController -= OnAir;
             StopAllCoroutines();
         }
         private void OnShinesparkNone()

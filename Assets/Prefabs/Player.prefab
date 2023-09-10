@@ -10506,6 +10506,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 136614e22481aa541b87bb386ac3f703, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  updateRate: 3
+  jumpController: {fileID: 1086071677}
+  maxCount: 4
+  cooldownUpdate:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: MetroidDX.Game.UI.GameUI, Assembly-CSharp
+        m_MethodName: UpdateScrewAttackCooldown
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   powerState: {fileID: 8824198060313677728}
 --- !u!114 &5992512962085593907
 MonoBehaviour:
@@ -10790,6 +10808,7 @@ GameObject:
   - component: {fileID: 1086071677}
   - component: {fileID: 2967193978571871167}
   - component: {fileID: 8824198060313677728}
+  - component: {fileID: 5115496132058134741}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -10945,7 +10964,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8898891342960035920}
-  m_BodyType: 0
+  m_BodyType: 2
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -10993,6 +11012,36 @@ MonoBehaviour:
   skin: {fileID: 5876600726841306740}
   playerController: {fileID: 8898891342960035913}
   notesMenu: {fileID: 0}
+  onSpaceJumpPickedUp:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  onScrewAttackPickedUp:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   buttonEssentials: {fileID: 0}
 --- !u!114 &3881644217251450263
 MonoBehaviour:
@@ -11029,7 +11078,19 @@ MonoBehaviour:
   invTime: 2
   supplyTextChange:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: MetroidDX.Game.UI.Supply, Assembly-CSharp
+        m_MethodName: UpdateText
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   damageClip: {fileID: 8300000, guid: 4020ca1de7d0526409c85ac4c7f8c527, type: 3}
 --- !u!114 &210899528
 MonoBehaviour:
@@ -11078,10 +11139,34 @@ MonoBehaviour:
   timeRunAiming: 2
   missileSupplyTextChange:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: MetroidDX.Game.UI.Supply, Assembly-CSharp
+        m_MethodName: UpdateText
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   superSupplyTextChange:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: MetroidDX.Game.UI.Supply, Assembly-CSharp
+        m_MethodName: UpdateText
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1086071677
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11096,7 +11181,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   checkRadius: 0.08
   jumpTime: 0.45
-  bounceTime: 0.15
   jumpForce: 0.325
   dashForce: 250
   dashingTime: 0.1
@@ -11134,6 +11218,21 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  onDashStart:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: MetroidDX.Game.UI.GameUI, Assembly-CSharp
+        m_MethodName: StartCooldown
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onSticky:
     m_PersistentCalls:
       m_Calls:
@@ -11152,6 +11251,7 @@ MonoBehaviour:
   playerController: {fileID: 8898891342960035913}
   shineSpark: {fileID: 5992512962085593907}
   controllerAudio: {fileID: 2933695650017637350}
+  spaceJump: {fileID: 5115496132058134741}
 --- !u!114 &2967193978571871167
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11178,6 +11278,36 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentPower: 0
+--- !u!114 &5115496132058134741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8898891342960035920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d476723220f88140885dc79fc8ed1f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  updateRate: 1
+  jumpController: {fileID: 1086071677}
+  maxCount: 3
+  cooldownUpdate:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &135344131641413691
 PrefabInstance:
   m_ObjectHideFlags: 0

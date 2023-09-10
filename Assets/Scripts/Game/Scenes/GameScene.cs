@@ -1,9 +1,7 @@
 using System.Collections;
-using System.Collections.Generic;
 using MetroidDX.Data;
 using MetroidDX.Events;
 using MetroidDX.Game.UI.Animations;
-using Unity.Services.Analytics.Platform;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -13,13 +11,13 @@ namespace MetroidDX.Game.Scenes
 {
     public class GameScene : SceneHandler
     {
-        private string roomName = "s_0";
+        private string roomPath = "Assets/Prefabs/Scenarios/T1 rooms/s_0.prefab";
         public readonly static Vector2 spawn = new(19.05f, 6.685999f);
         private new void Awake()
         {
             base.Awake();
             if (RuntimeData.newGame)
-                LoadRoom(roomName);
+                LoadRoom(roomPath);
             else
                 LoadRoom(RuntimeData.instance.GameData.actualRoom);
         }
@@ -33,9 +31,9 @@ namespace MetroidDX.Game.Scenes
             inputModule.enabled = false;
             AsyncOperation operation = SceneManager.LoadSceneAsync(2, LoadSceneMode.Single);
         }
-        private void LoadRoom(string roomName)
+        private void LoadRoom(string roomPrefabPath)
         {
-            this.roomName = roomName;
+            this.roomPath = roomPrefabPath;
             StartCoroutine(nameof(LoadDataBeforeRoomLoads));
         }
         private IEnumerator LoadDataBeforeRoomLoads()
@@ -43,9 +41,7 @@ namespace MetroidDX.Game.Scenes
             yield return new WaitUntil(() => GameEssentials.current != null);
             RuntimeData.instance.LoadData();
 
-            Addressables.InstantiateAsync(
-               $"Assets/Prefabs/Scenarios/{roomName}.prefab"
-           ).Completed += OnNewGame;
+            Addressables.InstantiateAsync(roomPath).Completed += OnNewGame;
 
             void OnNewGame(AsyncOperationHandle<GameObject> obj)
             {
@@ -57,8 +53,8 @@ namespace MetroidDX.Game.Scenes
             yield return new WaitForSecondsRealtime(.5f);
             FadeAnimationCanvas.instance.StartFadeOut(() =>
             {
-                GameEvents.instance.RoomChange(roomName);
-                RuntimeData.instance.Scenario = new CurrentZone(obj.Result, roomName);
+                CurrentZone c = RuntimeData.instance.LoadScenarioToRuntimeData(obj);
+                GameEvents.instance.RoomChange(c);
             });
             yield return new WaitForSeconds(.5f);
             inputModule.enabled = true;

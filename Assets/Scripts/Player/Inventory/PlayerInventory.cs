@@ -3,6 +3,7 @@ using UnityEngine;
 using MetroidDX.Data;
 using MetroidDX.Events;
 using MetroidDX.Game.UI;
+using UnityEngine.Events;
 
 namespace MetroidDX.Player
 {
@@ -15,6 +16,8 @@ namespace MetroidDX.Player
         [SerializeField] SkinSwapper skin;
         [SerializeField] PlayerController playerController;
         [SerializeField] NotesMenu notesMenu;
+        [SerializeField] UnityEvent onSpaceJumpPickedUp;
+        [SerializeField] UnityEvent onScrewAttackPickedUp;
         public ButtonUtilities buttonEssentials;
         private JumpController jumpController;
         public Dictionary<int, bool> playerItems { get; set; } = new Dictionary<int, bool>();
@@ -236,6 +239,7 @@ namespace MetroidDX.Player
         }
         public void SetSpaceJump()
         {
+            onSpaceJumpPickedUp?.Invoke();
             playerItems[9] = !playerItems[9];
             if (ItemIsSelected(9))
             {
@@ -252,6 +256,7 @@ namespace MetroidDX.Player
         }
         public void SetScrewAttack()
         {
+            onScrewAttackPickedUp?.Invoke();
             playerItems[5] = !playerItems[5];
             if (ItemIsSelected(5))
                 jumpController.EnableScrew();

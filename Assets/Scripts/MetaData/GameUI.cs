@@ -1,10 +1,12 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using MetroidDX.Events;
 using UnityEngine.UI;
+using UnityEngine.Events;
+using System;
+using System.Linq;
 
 namespace MetroidDX.Game.UI
 {
@@ -15,13 +17,21 @@ namespace MetroidDX.Game.UI
         [SerializeField] TextMeshProUGUI health;
         [SerializeField] Image healthStack1, healthStack2;
         [SerializeField] Image healthShadowStack1, healthShadowStack2;
-        [SerializeField] Image dashProgress, dashIcon;
+        [SerializeField] List<Cooldowns> itemCooldowns = new();
+        [Serializable]
+        public struct Cooldowns
+        {
+            public string itemName;
+            public Image progressBar, itemImage;
+        }
         [SerializeField] List<GameObject> hudElements;
-        private Dictionary<int, GameObject> ammoElements = new Dictionary<int, GameObject>();
-        private Dictionary<int, (TextMeshProUGUI curr, TextMeshProUGUI max)> ammoText =
-        new Dictionary<int, (TextMeshProUGUI, TextMeshProUGUI)>();
+        [SerializeField] UnityEvent onDashCompleted;
+        private Dictionary<int, GameObject> ammoElements = new();
+        private Dictionary<int, (TextMeshProUGUI curr, TextMeshProUGUI max)> ammoText = new();
+        private Dictionary<string, Cooldowns> itemCooldownsMap = new();
         private void Start()
         {
+            itemCooldownsMap = itemCooldowns.ToDictionary(k => k.itemName, v => v);
             if (current == null)
                 current = this;
             for (int i = 0; i < hudElements.Count; i++)
@@ -37,33 +47,31 @@ namespace MetroidDX.Game.UI
         }
         private void OnEnable()
         {
-            GameEvents.instance.onUpdateAmmo += UpdateText;
-            GameEvents.instance.onUpdateAmmoSelection += UpdateSelection;
-            GameEvents.instance.onAmmoItemAcquired += SetEnable;
-            GameEvents.instance.onUpdateHealth += UpdateHealth;
-            GameEvents.instance.onDashPickedUp += EnableDash;
+            GameEvents.instance.OnUpdateAmmo += UpdateText;
+            GameEvents.instance.OnUpdateAmmoSelection += UpdateSelection;
+            GameEvents.instance.OnAmmoItemAcquired += SetEnable;
+            GameEvents.instance.OnUpdateHealth += UpdateHealth;
+            GameEvents.instance.OnDashPickedUp += EnableDash;
 
-            PlayerEvents.current.onDashStart += UpdateDashBar;
         }
         private void OnDisable()
         {
-            GameEvents.instance.onUpdateAmmo -= UpdateText;
-            GameEvents.instance.onUpdateAmmoSelection -= UpdateSelection;
-            GameEvents.instance.onAmmoItemAcquired -= SetEnable;
-            GameEvents.instance.onUpdateHealth -= UpdateHealth;
-            GameEvents.instance.onDashPickedUp -= EnableDash;
+            GameEvents.instance.OnUpdateAmmo -= UpdateText;
+            GameEvents.instance.OnUpdateAmmoSelection -= UpdateSelection;
+            GameEvents.instance.OnAmmoItemAcquired -= SetEnable;
+            GameEvents.instance.OnUpdateHealth -= UpdateHealth;
+            GameEvents.instance.OnDashPickedUp -= EnableDash;
 
-            PlayerEvents.current.onDashStart -= UpdateDashBar;
         }
         #endregion
         private void EnableDash()
         {
-            dashIcon.gameObject.SetActive(true);
+            itemCooldownsMap["Dash"].itemImage.gameObject.SetActive(true);
         }
-        private void UpdateDashBar()
+        public void StartCooldown()
         {
-            dashProgress.rectTransform.sizeDelta = new Vector2(0, 2);
-            dashIcon.color = new Color(.4f, .4f, .4f);
+            itemCooldownsMap["Dash"].progressBar.rectTransform.sizeDelta = new Vector2(0, 2);
+            itemCooldownsMap["Dash"].itemImage.color = new Color(.4f, .4f, .4f);
             StartCoroutine(nameof(LoadDash));
         }
         private void UpdateText(int id, int amount, int maxAmmo)
@@ -74,15 +82,15 @@ namespace MetroidDX.Game.UI
         }
         IEnumerator LoadDash()
         {
-            RectTransform rt = dashProgress.rectTransform;
+            RectTransform rt = itemCooldownsMap["Dash"].progressBar.rectTransform;
             while (rt.sizeDelta.x < 30)
             {
                 rt.sizeDelta = new Vector2(rt.sizeDelta.x + (30 / 2 * Time.deltaTime), 2);
                 yield return null;
             }
             rt.sizeDelta = new Vector2(30, 2);
-            dashIcon.color = new Color(1, 1, 1);
-            PlayerEvents.current.DashCompletedLoad();
+            itemCooldownsMap["Dash"].itemImage.color = new Color(1, 1, 1);
+            onDashCompleted?.Invoke();
         }
         private void UpdateSelection(int id, bool select)
         {
@@ -91,6 +99,20 @@ namespace MetroidDX.Game.UI
         public void SetEnable(int id)
         {
             ammoElements[id].SetActive(true);
+        }
+        public void UpdateScrewAttackCooldown(int count, int max)
+        {
+            RectTransform rt = itemCooldownsMap["Screw"].progressBar.rectTransform;
+            float batches = 30 / max;
+            rt.sizeDelta = new Vector2(count * batches, 2);
+            itemCooldownsMap["Screw"].itemImage.color = new Color(1, 1, 1);
+        }
+        public void UpdateSpaceJumpCooldown(int count, int max)
+        {
+            RectTransform rt = itemCooldownsMap["Space"].progressBar.rectTransform;
+            float batches = 30 / max;
+            rt.sizeDelta = new Vector2(count * batches, 2);
+            itemCooldownsMap["Space"].itemImage.color = new Color(1, 1, 1);
         }
         public void UpdateHealth(int amount, int tanks, int healthRound)
         {
