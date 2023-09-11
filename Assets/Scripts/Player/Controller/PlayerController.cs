@@ -431,12 +431,12 @@ namespace MetroidDX.Player
             {
                 StopRun();
             }
-            if (RunningState != RunningState.Running)
+            if (!IsRunning)
                 currentSpeed = speed;
             else
             if (IsRunning && slow == 1)
             {
-                currentSpeed += speedIncreaseOverTime;
+                currentSpeed += speedIncreaseOverTime * Time.deltaTime;
                 if (currentSpeed >= maxSpeed)
                     currentSpeed = maxSpeed;
 

@@ -112,7 +112,7 @@ namespace MetroidDX.Player
         {
             while (spriteRenderer.material != defaultMaterial)
             {
-                spriteRenderer.material.SetFloat("_Fade", .2f);
+                spriteRenderer.material.SetFloat("_Fade", .25f);
                 yield return new WaitForSeconds(fadeSpeed);
                 spriteRenderer.material.SetFloat("_Fade", 1f);
                 yield return new WaitForSeconds(fadeSpeed);
