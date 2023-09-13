@@ -1,24 +1,9 @@
-using System.Collections;
-using System.Collections.Generic;
 using MetroidDX.Enemies;
 using UnityEngine;
 namespace MetroidDX.Player.Weapon
 {
-    public class Plasma : Projectil
+    public class Plasma : Beam
     {
-        #region Unity methods
-        new private void Awake()
-        {
-            base.Awake();
-        }
-        new void OnEnable()
-        {
-            base.OnEnable();
-        }
-        new void FixedUpdate()
-        {
-            base.FixedUpdate();
-        }
         new void OnTriggerEnter2D(Collider2D collision)
         {
             if (collision.CompareTag("Enemy"))
@@ -33,10 +18,5 @@ namespace MetroidDX.Player.Weapon
             }
             //else if ((collision.IsTouching(floorCol) && collision.tag == "Suelo")) FloorCollision();
         }
-        new void OnBecameInvisible()
-        {
-            base.OnBecameInvisible();
-        }
-        #endregion 
     }
 }

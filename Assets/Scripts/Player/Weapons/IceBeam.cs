@@ -1,12 +1,9 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using MetroidDX.Player.Weapon;
 using MetroidDX.Enemies;
 
 public class IceBeam : Beam
 {
-    [SerializeField] AudioClip freezeClip;
     #region Unity Methods
     new void OnTriggerEnter2D(Collider2D other)
     {
@@ -16,7 +13,12 @@ public class IceBeam : Beam
             if (health != null)
             {
                 TryDoFreeze(health);
-                if (!rejected) { Instantiate(impactPrefab, transform.position, Quaternion.identity, null); base.BackToGun(); }
+                if (!rejected)
+                {
+                    Vector2 impactPoint = other.ClosestPoint(transform.position);
+                    base.InstantiateImpactAndConfig(impactPoint);
+                    base.BackToGun();
+                }
                 else Reject();
             }
             return;

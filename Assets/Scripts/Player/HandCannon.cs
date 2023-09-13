@@ -10,6 +10,7 @@ using MetroidDX.Data;
 using MetroidDX.GameInput;
 using MetroidDX.Events;
 using MetroidDX.Game.UI;
+using MetroidDX.Game;
 
 namespace MetroidDX.Player
 {
@@ -19,7 +20,7 @@ namespace MetroidDX.Player
         [SerializeField] Transform firePoint;
         [SerializeField] Beams beams;
         [SerializeField] Pool pool;
-        [SerializeField] GameObject charge;
+        [SerializeField] ChargePrefabConfig charge;
         [SerializeField] PlayerController pCont;
         [SerializeField] JumpController jumpController;
         [SerializeField] PlayerInventory inventory;
@@ -110,7 +111,12 @@ namespace MetroidDX.Player
         {
             limitedAmmo.Add(id, new LimitedAmmo(false, id, beams.limitedAmmo[id], ammo, ammo));
         }
-        public void Charge(bool value) => charge.SetActive(value);
+        public void Charge(bool value)
+        {
+            charge.gameObject.SetActive(value);
+            ChargeConfig c = beamToShoot.GetComponent<Beam>().ChargeConfig;
+            charge.Init(c);
+        }
 
         private void NormalShoot()
         {
@@ -142,7 +148,7 @@ namespace MetroidDX.Player
         private void ChargedShoot()
         {
             pool.ActiveNextChargedPoolObject();
-            int id = beamToShoot.GetComponent<MetroidDX.Player.Weapon.Weapon>().ID;
+            int id = beamToShoot.GetComponent<Weapon.Weapon>().ID;
             //back to normal beam
             beamToShoot = beams.GetAmmoPrefab(id);
         }

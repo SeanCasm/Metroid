@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 6516793536166622961}
   - component: {fileID: 3954072510289040696}
   - component: {fileID: 5049428115256470316}
-  - component: {fileID: 1527652175399917295}
   - component: {fileID: 3201339235060173905}
-  - component: {fileID: 8505836770372153245}
+  - component: {fileID: 8176882772400949630}
+  - component: {fileID: 5183491411081756129}
   m_Layer: 6
   m_Name: Charged Beam
   m_TagString: Beam
@@ -137,30 +137,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.26869112, y: 0.1}
   m_EdgeRadius: 0
---- !u!114 &1527652175399917295
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 972333102740077268}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7854421be1b8ee54bbc9a5e519d189b2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damage: 9
-  lifeTime: 5
-  startSound: {fileID: 5581565508754413713, guid: 79ea7e457b2098946a9490c650b23d59, type: 3}
-  hotPoints: 22
-  iD: -3
-  tier: 0
-  beamType: 2
-  reject: {fileID: 1269435714947100089, guid: 1526e6a0d59e4104091250b4d03d7a52, type: 3}
-  impactClip: {fileID: 7114939317887804706, guid: ccc0b4f8d17c2e649aebf987465226ad, type: 3}
-  speed: 3
-  impactPrefab: {fileID: 4592220869597079597, guid: e3315b239f61a1b4d9384c489df00d0c, type: 3}
-  pooleable: 1
 --- !u!114 &3201339235060173905
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -240,26 +216,49 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
---- !u!95 &8505836770372153245
-Animator:
-  serializedVersion: 4
+--- !u!114 &8176882772400949630
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 972333102740077268}
   m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 8ef1973655dd01348b322a9492d2a619, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: 8813226132166169265, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  - {fileID: -224264422132340645, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  - {fileID: -989199881, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  killObject: 0
+--- !u!114 &5183491411081756129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 972333102740077268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7854421be1b8ee54bbc9a5e519d189b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 9
+  lifeTime: 5
+  startSound: {fileID: 5581565508754413713, guid: 79ea7e457b2098946a9490c650b23d59, type: 3}
+  hotPoints: 22
+  iD: -3
+  tier: 0
+  beamType: 2
+  reject: {fileID: 1269435714947100089, guid: 1526e6a0d59e4104091250b4d03d7a52, type: 3}
+  speed: 3
+  impactPrefab: {fileID: 4592220869597079597, guid: e3315b239f61a1b4d9384c489df00d0c, type: 3}
+  pooleable: 1
+  impactConfig: {fileID: 11400000, guid: 0aebc724c97653847bf307a5d73994d1, type: 2}
+  chargeConfig: {fileID: 11400000, guid: d6fba5794da1c154a977decdafb491d1, type: 2}
 --- !u!1 &7196229644934841310
 GameObject:
   m_ObjectHideFlags: 0

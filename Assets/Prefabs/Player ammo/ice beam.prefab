@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 5862827867563724409}
   - component: {fileID: -7239575696142420760}
   - component: {fileID: 6416429550728054196}
-  - component: {fileID: 6821089646476615836}
+  - component: {fileID: 3761721405649640548}
   m_Layer: 6
   m_Name: ice beam
   m_TagString: Beam
@@ -79,7 +79,7 @@ SpriteRenderer:
   m_SortingLayerID: 2181901
   m_SortingLayer: 2
   m_SortingOrder: 0
-  m_Sprite: {fileID: -224264422132340645, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  m_Sprite: {fileID: 6221243194420154528, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -157,11 +157,11 @@ MonoBehaviour:
   tier: 0
   beamType: 3
   reject: {fileID: 1269435714947100089, guid: 1526e6a0d59e4104091250b4d03d7a52, type: 3}
-  impactClip: {fileID: 7114939317887804706, guid: ccc0b4f8d17c2e649aebf987465226ad, type: 3}
   speed: 2.65
-  impactPrefab: {fileID: 1767709753732197920, guid: 42ef9b281033cae4bba51ecc771b45d7, type: 3}
+  impactPrefab: {fileID: 4592220869597079597, guid: e3315b239f61a1b4d9384c489df00d0c, type: 3}
   pooleable: 1
-  freezeClip: {fileID: 8300000, guid: 5a08818f90db0d44e9f67b34f42dd6b7, type: 3}
+  impactConfig: {fileID: 11400000, guid: ae5405bf937fea842a9301a0b67569c6, type: 2}
+  chargeConfig: {fileID: 11400000, guid: 7c5285a05ea73504791a401c17a4153b, type: 2}
 --- !u!82 &-7239575696142420760
 AudioSource:
   m_ObjectHideFlags: 0
@@ -337,23 +337,21 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
---- !u!95 &6821089646476615836
-Animator:
-  serializedVersion: 4
+--- !u!114 &3761721405649640548
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4943558043069164451}
   m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 7952cd8052b248643bb498b421d07892, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: -1513116261127942503, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  - {fileID: -1065171029721156181, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  - {fileID: 6221243194420154528, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  killObject: 0

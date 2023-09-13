@@ -11132,7 +11132,7 @@ MonoBehaviour:
   firePoint: {fileID: 8898891342875543825}
   beams: {fileID: 11400000, guid: 88f1c8eabe8ff2a47a83a76cd83e5b3f, type: 2}
   pool: {fileID: 3881644217251450263}
-  charge: {fileID: 8577092141467555868}
+  charge: {fileID: 2111973663423332918}
   pCont: {fileID: 8898891342960035913}
   jumpController: {fileID: 1086071677}
   inventory: {fileID: 210899527}
@@ -11385,18 +11385,18 @@ PrefabInstance:
     serializedVersion: 2
     m_TransformParent: {fileID: 8898891342875543825}
     m_Modifications:
-    - target: {fileID: 3833076472179374530, guid: f334e4df56e0a9b4aa52b2b12cdabb91, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+    - target: {fileID: 470378066786371425, guid: f334e4df56e0a9b4aa52b2b12cdabb91, type: 3}
+      propertyPath: renderers.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 470378066786371425, guid: f334e4df56e0a9b4aa52b2b12cdabb91, type: 3}
+      propertyPath: renderers.Array.data[0]
       value: 
-      objectReference: {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
-    - target: {fileID: 3933128794512663056, guid: f334e4df56e0a9b4aa52b2b12cdabb91, type: 3}
-      propertyPath: m_Size.x
-      value: 0.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3933128794512663056, guid: f334e4df56e0a9b4aa52b2b12cdabb91, type: 3}
-      propertyPath: m_Size.y
-      value: 0.2
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 4810852116864217967}
+    - target: {fileID: 470378066786371425, guid: f334e4df56e0a9b4aa52b2b12cdabb91, type: 3}
+      propertyPath: renderers.Array.data[1]
+      value: 
+      objectReference: {fileID: 2697152185939070521}
     - target: {fileID: 4445136981969741609, guid: f334e4df56e0a9b4aa52b2b12cdabb91, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -11441,41 +11441,37 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5013722089727530397, guid: f334e4df56e0a9b4aa52b2b12cdabb91, type: 3}
-      propertyPath: childAnim
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5013722089727530397, guid: f334e4df56e0a9b4aa52b2b12cdabb91, type: 3}
-      propertyPath: chargedClip
-      value: 
-      objectReference: {fileID: 8300000, guid: f0b0b9758d0643e4fb3aa64265396ebd, type: 3}
-    - target: {fileID: 5013722089727530397, guid: f334e4df56e0a9b4aa52b2b12cdabb91, type: 3}
-      propertyPath: chargingClip
-      value: 
-      objectReference: {fileID: 8300000, guid: dcb50d17365723d46a738c8f0c22b8cb, type: 3}
-    - target: {fileID: 5078268298400928118, guid: f334e4df56e0a9b4aa52b2b12cdabb91, type: 3}
-      propertyPath: OutputAudioMixerGroup
-      value: 
-      objectReference: {fileID: 24300002, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
     - target: {fileID: 7840715671931198795, guid: f334e4df56e0a9b4aa52b2b12cdabb91, type: 3}
       propertyPath: m_Name
       value: Charged
       objectReference: {fileID: 0}
-    - target: {fileID: 7840715671931198795, guid: f334e4df56e0a9b4aa52b2b12cdabb91, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_AddedGameObjects: []
   m_SourcePrefab: {fileID: 100100000, guid: f334e4df56e0a9b4aa52b2b12cdabb91, type: 3}
+--- !u!114 &2111973663423332918 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 470378066786371425, guid: f334e4df56e0a9b4aa52b2b12cdabb91, type: 3}
+  m_PrefabInstance: {fileID: 2001887999255364951}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 830cffc4d3ab3d54baf9777336e7641b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!212 &2697152185939070521 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 4514321068863441774, guid: f334e4df56e0a9b4aa52b2b12cdabb91, type: 3}
+  m_PrefabInstance: {fileID: 2001887999255364951}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2772086584705147518 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4445136981969741609, guid: f334e4df56e0a9b4aa52b2b12cdabb91, type: 3}
   m_PrefabInstance: {fileID: 2001887999255364951}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &8577092141467555868 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7840715671931198795, guid: f334e4df56e0a9b4aa52b2b12cdabb91, type: 3}
+--- !u!212 &4810852116864217967 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 6416422228977219128, guid: f334e4df56e0a9b4aa52b2b12cdabb91, type: 3}
   m_PrefabInstance: {fileID: 2001887999255364951}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3545955079823565207

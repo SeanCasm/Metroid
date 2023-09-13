@@ -10,10 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 7213506013207127732}
   - component: {fileID: 7213506013207127735}
-  - component: {fileID: 7213506013207127734}
   - component: {fileID: 4589757750855185780}
   - component: {fileID: 8761105172600813948}
   - component: {fileID: 7855581897568168300}
+  - component: {fileID: 3100995578931173426}
   m_Layer: 10
   m_Name: Life orb
   m_TagString: Untagged
@@ -88,26 +88,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!95 &7213506013207127734
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7213506013207127729}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: e28f79d7c193d4749a477eeb5c9c20e0, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!114 &4589757750855185780
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -160,3 +140,20 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &3100995578931173426
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7213506013207127729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: 8033092973025764044, guid: 4e93bdd9d3d8641428b8e192415ebdfd, type: 3}
+  - {fileID: 1801263428120863714, guid: 4e93bdd9d3d8641428b8e192415ebdfd, type: 3}
+  killObject: 0

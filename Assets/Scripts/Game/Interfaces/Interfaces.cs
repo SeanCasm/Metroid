@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using MetroidDX.Data;
 using UnityEngine;
 public interface IDataLoader

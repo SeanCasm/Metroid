@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,19 +8,15 @@ namespace MetroidDX.Player.Weapon
         [Header("General configuration")]
         [Tooltip("A transform array where the prefab is shooted.")]
         [SerializeField] Transform shootPoint;
-        [SerializeField] int poolSize, chargedPoolSize, bombPoolSize;
-        public int actual { get; set; } = 0;
-        public int actualCP { get; set; } = 0;
-        public int actualBP { get; set; } = 0;
+        [SerializeField] int bombPoolSize;
+        private int actual = 0;
+        private int actualCP = 0;
+        private int actualBP = 0;
+        private int poolSize = 12;
         public static System.Action OnPoolChanged;
-
-        public List<GameObject> pool { get; private set; } = new List<GameObject>();
-        public List<GameObject> bombPool { get; set; } = new List<GameObject>();
-        public List<GameObject> chargedPool { get; set; } = new List<GameObject>();
-        /// <summary>
-        /// Sets the actual beam selected from player inventory to the pool. The pool is cleared at beginning.
-        /// </summary>
-        /// <param name="beamPrefab"></param>
+        public List<GameObject> pool { get; private set; } = new();
+        public List<GameObject> bombPool { get; set; } = new();
+        public List<GameObject> chargedPool { get; set; } = new();
         public void SetBeamToPool(GameObject beamPrefab)
         {
             OnPoolChanged?.Invoke();
@@ -34,7 +29,6 @@ namespace MetroidDX.Player.Weapon
             {
                 var gObj = Instantiate(beamPrefab, shootPoint.position, Quaternion.identity, shootPoint);
                 gObj.GetComponent<IPooleable>().parent = shootPoint;
-                var component = gObj.GetComponent<Projectil>();
 
                 pool.Add(gObj);
                 gObj.SetActive(false);
@@ -58,7 +52,7 @@ namespace MetroidDX.Player.Weapon
                 if (!item.activeSelf) Destroy(item);
             });
             chargedPool.Clear();
-            for (int i = 0; i < chargedPoolSize; i++)
+            for (int i = 0; i < poolSize; i++)
             {
                 var gObj = Instantiate(beamPrefab, shootPoint.position, Quaternion.identity, shootPoint);
                 gObj.GetComponent<IPooleable>().parent = shootPoint;
@@ -75,7 +69,7 @@ namespace MetroidDX.Player.Weapon
         }
         public void ActiveNextChargedPoolObject()
         {
-            if (actualCP == chargedPoolSize) actualCP = 0;
+            if (actualCP == poolSize) actualCP = 0;
             chargedPool[actualCP].SetActive(true);
             chargedPool[actualCP].transform.SetParent(null);
             actualCP++;

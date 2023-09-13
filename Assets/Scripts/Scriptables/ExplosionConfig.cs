@@ -1,5 +1,5 @@
 using UnityEngine;
-[CreateAssetMenu(fileName = "new Explosion config", menuName = "ScriptableObjects/Effects")]
+[CreateAssetMenu(fileName = "new Explosion config", menuName = "ScriptableObjects/Effects/BeamExplosion")]
 public class ExplosionConfig : ScriptableObject
 {
     public int scale = 1;

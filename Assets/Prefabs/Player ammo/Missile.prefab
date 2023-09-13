@@ -130,8 +130,8 @@ GameObject:
   - component: {fileID: 214334721228101722}
   - component: {fileID: -5163445564074679926}
   - component: {fileID: -1844601815530174820}
-  - component: {fileID: 874773458401594461}
   - component: {fileID: 5507844977502476305}
+  - component: {fileID: 4329145036168096189}
   m_Layer: 6
   m_Name: Missile
   m_TagString: Missile
@@ -197,7 +197,7 @@ SpriteRenderer:
   m_SortingLayerID: 2181901
   m_SortingLayer: 2
   m_SortingOrder: 0
-  m_Sprite: {fileID: -3532125607399209406, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  m_Sprite: {fileID: -4223754384032259362, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -255,26 +255,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.13103406, y: 0.02}
   m_EdgeRadius: 0
---- !u!95 &874773458401594461
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4774927664216399705}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: ca5dd14f1cca7904f874fb9d378cccf3, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!114 &5507844977502476305
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -299,6 +279,23 @@ MonoBehaviour:
   speed: 2.85
   impactPrefab: {fileID: 1348372828345004991, guid: 7b487cc353ca4ae45b0e8763f25a8967, type: 3}
   pooleable: 1
+--- !u!114 &4329145036168096189
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4774927664216399705}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  timeAnimation: 0.1
+  sprites:
+  - {fileID: -4223754384032259362, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  - {fileID: 550197025238284939, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  - {fileID: 3117329161928284718, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
 --- !u!1 &8937471201552759580
 GameObject:
   m_ObjectHideFlags: 0

@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 3720900225580075898}
   - component: {fileID: 4483522929926000219}
   - component: {fileID: 1270553173580402753}
-  - component: {fileID: 7421228041264983426}
   - component: {fileID: 7995079969118721875}
+  - component: {fileID: 8520985822929926276}
   m_Layer: 6
   m_Name: SuperMissiles
   m_TagString: SuperMissile
@@ -79,7 +79,7 @@ SpriteRenderer:
   m_SortingLayerID: 2181901
   m_SortingLayer: 2
   m_SortingOrder: 0
-  m_Sprite: {fileID: 1340418249766201452, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  m_Sprite: {fileID: -5481649109184314681, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -137,26 +137,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!95 &7421228041264983426
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3256416437917347827}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 8203292a9fd431d47a36ee27c16a0428, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!114 &7995079969118721875
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -177,10 +157,28 @@ MonoBehaviour:
   tier: 2
   beamType: 1
   reject: {fileID: 1269435714947100089, guid: 1526e6a0d59e4104091250b4d03d7a52, type: 3}
-  impactClip: {fileID: 4461508904645531800, guid: b60ed1da80de53742b8d9c37b597d0f0, type: 3}
   speed: 3
   impactPrefab: {fileID: 1402059906027353583, guid: 89025be6ef7841e4b9ae9e4551a0de8d, type: 3}
   pooleable: 1
+  impactConfig: {fileID: 0}
+--- !u!114 &8520985822929926276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3256416437917347827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: -5481649109184314681, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  - {fileID: -7550472941382305865, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  - {fileID: -4389689700790840645, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  killObject: 0
 --- !u!1 &3383141579255074182
 GameObject:
   m_ObjectHideFlags: 0

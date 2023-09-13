@@ -12,8 +12,9 @@ GameObject:
   - component: {fileID: 3231831641287952798}
   - component: {fileID: 2132167569011542129}
   - component: {fileID: 3531693101141793513}
-  - component: {fileID: 5273636625391984036}
   - component: {fileID: -3478064391997393042}
+  - component: {fileID: 8393649239753734353}
+  - component: {fileID: 6969396378732779124}
   m_Layer: 6
   m_Name: Charged ice
   m_TagString: Beam
@@ -77,7 +78,7 @@ SpriteRenderer:
   m_SortingLayerID: 2181901
   m_SortingLayer: 2
   m_SortingOrder: 0
-  m_Sprite: {fileID: -342841500392956471, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  m_Sprite: {fileID: -357460804, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -119,14 +120,14 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0.0000000037252903, y: 0.00046256185}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.16, y: 0.16}
+    oldSize: {x: 0.26, y: 0.16}
     newSize: {x: 0.16, y: 0.16}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -135,31 +136,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.16, y: 0.1}
   m_EdgeRadius: 0
---- !u!114 &5273636625391984036
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8962746881424450070}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41cedd3dfe90cd448b1ca26c32115c13, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damage: 6
-  lifeTime: 5
-  startSound: {fileID: 5581565508754413713, guid: 79ea7e457b2098946a9490c650b23d59, type: 3}
-  hotPoints: 22
-  iD: -4
-  tier: 0
-  beamType: 3
-  reject: {fileID: 1269435714947100089, guid: 1526e6a0d59e4104091250b4d03d7a52, type: 3}
-  impactClip: {fileID: 7114939317887804706, guid: ccc0b4f8d17c2e649aebf987465226ad, type: 3}
-  speed: 3
-  impactPrefab: {fileID: 1767709753732197920, guid: 42ef9b281033cae4bba51ecc771b45d7, type: 3}
-  pooleable: 1
-  freezeClip: {fileID: 8300000, guid: 5a08818f90db0d44e9f67b34f42dd6b7, type: 3}
 --- !u!82 &-3478064391997393042
 AudioSource:
   m_ObjectHideFlags: 0
@@ -256,3 +232,46 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &8393649239753734353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8962746881424450070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: -342841500392956471, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  - {fileID: 3221046606929183262, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  - {fileID: -357460804, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  killObject: 0
+--- !u!114 &6969396378732779124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8962746881424450070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea5a3c052f7beff488bf46fe4a8b5818, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 6
+  lifeTime: 5
+  startSound: {fileID: 5581565508754413713, guid: 79ea7e457b2098946a9490c650b23d59, type: 3}
+  hotPoints: 22
+  iD: -4
+  tier: 0
+  beamType: 3
+  reject: {fileID: 1269435714947100089, guid: 1526e6a0d59e4104091250b4d03d7a52, type: 3}
+  speed: 3
+  impactPrefab: {fileID: 4592220869597079597, guid: e3315b239f61a1b4d9384c489df00d0c, type: 3}
+  pooleable: 1
+  impactConfig: {fileID: 11400000, guid: be576f24fe2aa5441b021f9ee83c08ad, type: 2}
+  chargeConfig: {fileID: 11400000, guid: 7c5285a05ea73504791a401c17a4153b, type: 2}

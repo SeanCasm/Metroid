@@ -10,11 +10,11 @@ GameObject:
   m_Component:
   - component: {fileID: 7732796515086214951}
   - component: {fileID: 7732796515086214944}
-  - component: {fileID: 7732796515086214946}
   - component: {fileID: 5315201622987498651}
   - component: {fileID: 3591577372322195583}
   - component: {fileID: 1437093721664702972}
   - component: {fileID: 3933424088625567333}
+  - component: {fileID: 9041157745814058823}
   m_Layer: 6
   m_Name: Plasma beam
   m_TagString: Beam
@@ -89,26 +89,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!95 &7732796515086214946
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7732796515086214950}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: afee9d54c93e7594cb73f83481ba6be4, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!50 &5315201622987498651
 Rigidbody2D:
   serializedVersion: 4
@@ -176,10 +156,11 @@ MonoBehaviour:
   tier: 0
   beamType: 4
   reject: {fileID: 1269435714947100089, guid: 1526e6a0d59e4104091250b4d03d7a52, type: 3}
-  impactClip: {fileID: 0}
   speed: 2.65
-  impactPrefab: {fileID: 3572002787624661053, guid: f8e379169839f5142a998b8dc2ea53b7, type: 3}
+  impactPrefab: {fileID: 4592220869597079597, guid: e3315b239f61a1b4d9384c489df00d0c, type: 3}
   pooleable: 1
+  impactConfig: {fileID: 11400000, guid: 80c1dfdd5738d8b44a6ad998aab14d0e, type: 2}
+  chargeConfig: {fileID: 11400000, guid: ccec5509dce1c8f40b2a4488be746b04, type: 2}
 --- !u!114 &3933424088625567333
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -259,3 +240,21 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
+--- !u!114 &9041157745814058823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7732796515086214950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: 1555915593380633493, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  - {fileID: -3708074645100094667, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  - {fileID: -4187057815155954561, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  killObject: 0

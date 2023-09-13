@@ -1,35 +1,31 @@
 ﻿using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class ChargedBeamFX : MonoBehaviour
 {
-    [SerializeField] Animator childAnim;
-    public AudioClip chargingClip, chargedClip;
-    private AudioSource audioPlayer;
-    private Animator anim;
-    void Awake()
+    [SerializeField] AudioClip clip, loopClip;
+    [SerializeField] AudioSource audioSource;
+    [SerializeField] GameObject start, loop;
+    private void OnEnable()
     {
-        audioPlayer = GetComponent<AudioSource>();
-        anim = GetComponent<Animator>();
+        audioSource.clip = clip;
+        audioSource.Play();
+        StartCoroutine(nameof(WaitForClip));
     }
-    public void PlayChargingClip()
+    private void OnDisable()
     {
-        audioPlayer.clip = chargingClip;
-        audioPlayer.loop = false;
-        audioPlayer.Play();
+        audioSource.Stop();
+        audioSource.loop = false;
+        loop.SetActive(false);
+        start.SetActive(true);
     }
-    public void StopChargingClip()
+    private IEnumerator WaitForClip()
     {
-        audioPlayer.Stop();
-        anim.SetTrigger("Charged");
-        //childAnim.SetTrigger("Charged");
-    }
-
-    public void PlayChargedClip()
-    {
-        audioPlayer.clip = chargedClip;
-        audioPlayer.loop = true;
-        audioPlayer.Play();
+        yield return new WaitUntil(() => !audioSource.isPlaying);
+        start.SetActive(false);
+        audioSource.loop = true;
+        audioSource.clip = loopClip;
+        audioSource.Play();
+        loop.SetActive(true);
     }
 }

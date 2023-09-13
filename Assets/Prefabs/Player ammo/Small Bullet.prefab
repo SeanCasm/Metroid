@@ -4826,9 +4826,9 @@ GameObject:
   - component: {fileID: 9138191430410896779}
   - component: {fileID: 6243007467005885141}
   - component: {fileID: 7536509450709779019}
-  - component: {fileID: 6347252731160607300}
   - component: {fileID: 1967216509780373861}
-  - component: {fileID: 5187243038595421076}
+  - component: {fileID: 831705471916070218}
+  - component: {fileID: 6598221918698260037}
   m_Layer: 6
   m_Name: Small Bullet
   m_TagString: Beam
@@ -4893,7 +4893,7 @@ SpriteRenderer:
   m_SortingLayerID: 2181901
   m_SortingLayer: 2
   m_SortingOrder: 0
-  m_Sprite: {fileID: -1513116261127942503, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  m_Sprite: {fileID: 7197149788720406248, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -4942,7 +4942,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.15, y: 0.09}
+    oldSize: {x: 0.15, y: 0.1}
     newSize: {x: 0.15, y: 0.09}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -4951,30 +4951,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.15, y: 0.03}
   m_EdgeRadius: 0
---- !u!114 &6347252731160607300
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9138191430410896773}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 227d868bbac6bab4cb6fffd48d107a2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damage: 4
-  lifeTime: 5
-  startSound: {fileID: 1897502723465890230, guid: 942609e8d3a45a247b79839dae17ca0d, type: 3}
-  hotPoints: 9
-  iD: 3
-  tier: 0
-  beamType: 2
-  reject: {fileID: 1269435714947100089, guid: 1526e6a0d59e4104091250b4d03d7a52, type: 3}
-  impactClip: {fileID: 7114939317887804706, guid: ccc0b4f8d17c2e649aebf987465226ad, type: 3}
-  speed: 2.65
-  impactPrefab: {fileID: 4592220869597079597, guid: e3315b239f61a1b4d9384c489df00d0c, type: 3}
-  pooleable: 1
 --- !u!114 &1967216509780373861
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5054,23 +5030,46 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
---- !u!95 &5187243038595421076
-Animator:
-  serializedVersion: 4
+--- !u!114 &831705471916070218
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9138191430410896773}
   m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: b4f687b9f5be4d94592ac614cbda901f, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: 4172045527919470226, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  - {fileID: 7197149788720406248, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  - {fileID: 6657893770769798689, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  killObject: 0
+--- !u!114 &6598221918698260037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9138191430410896773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7854421be1b8ee54bbc9a5e519d189b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 4
+  lifeTime: 5
+  startSound: {fileID: 1897502723465890230, guid: 942609e8d3a45a247b79839dae17ca0d, type: 3}
+  hotPoints: 9
+  iD: 3
+  tier: 0
+  beamType: 2
+  reject: {fileID: 1269435714947100089, guid: 1526e6a0d59e4104091250b4d03d7a52, type: 3}
+  speed: 2.65
+  impactPrefab: {fileID: 4592220869597079597, guid: e3315b239f61a1b4d9384c489df00d0c, type: 3}
+  pooleable: 1
+  impactConfig: {fileID: 11400000, guid: 53df656281d665c4ba6a69fa957d7030, type: 2}
+  chargeConfig: {fileID: 11400000, guid: d6fba5794da1c154a977decdafb491d1, type: 2}

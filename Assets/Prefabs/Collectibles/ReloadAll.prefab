@@ -10,9 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 8263877636044354763}
   - component: {fileID: 8263877636044354762}
-  - component: {fileID: 8263877636044354757}
   - component: {fileID: 2691736313019410228}
   - component: {fileID: 8470301529499905807}
+  - component: {fileID: 8043476317613563646}
   m_Layer: 10
   m_Name: ReloadAll
   m_TagString: Untagged
@@ -30,6 +30,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -86,25 +87,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!95 &8263877636044354757
-Animator:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8263877636044354756}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 3bb95120c62a1d04f990d3403c07c6d4, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!58 &2691736313019410228
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -136,3 +118,26 @@ MonoBehaviour:
   collectibleSound: {fileID: 7939352876709887328, guid: ba920352bef274648ab24ab5e4dbe706, type: 3}
   collectibleType: 5
   pointsRestoration: 0
+--- !u!114 &8043476317613563646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8263877636044354756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 48
+  sprites:
+  - {fileID: -6219686852084726144, guid: 8d9b1a2b30de9c845a84a77e9ad3ee79, type: 3}
+  - {fileID: -8167907451645614179, guid: 8d9b1a2b30de9c845a84a77e9ad3ee79, type: 3}
+  - {fileID: -5517277206022670895, guid: 8d9b1a2b30de9c845a84a77e9ad3ee79, type: 3}
+  - {fileID: 165497517322928736, guid: 8d9b1a2b30de9c845a84a77e9ad3ee79, type: 3}
+  - {fileID: 3640390852980726448, guid: 8d9b1a2b30de9c845a84a77e9ad3ee79, type: 3}
+  - {fileID: -4140087559554159065, guid: 8d9b1a2b30de9c845a84a77e9ad3ee79, type: 3}
+  - {fileID: 742776596548644370, guid: 8d9b1a2b30de9c845a84a77e9ad3ee79, type: 3}
+  - {fileID: 1833367392090073811, guid: 8d9b1a2b30de9c845a84a77e9ad3ee79, type: 3}
+  killObject: 0

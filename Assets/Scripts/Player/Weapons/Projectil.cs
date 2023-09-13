@@ -1,6 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using MetroidDX.Enemies;
+using MetroidDX.Game;
 using MetroidDX.Game.Scenario;
 using MetroidDX.Game.UI;
 using UnityEngine;
@@ -8,11 +7,12 @@ namespace MetroidDX.Player.Weapon
 {
     public class Projectil : Weapon, IRejectable, IPooleable, IPlayerWeapon
     {
-        [SerializeField] protected GameObject reject, impactClip;
+        [SerializeField] protected GameObject reject;
         [SerializeField] protected float speed;
         [Tooltip("When beam collides generates this impact.")]
         [SerializeField] protected GameObject impactPrefab;
-        [SerializeField] bool pooleable;
+        [SerializeField] protected bool pooleable;
+        [SerializeField] ImpactConfig impactConfig;
         public System.Action onCollision;
         private bool poolRemoved;
         protected bool collided;
@@ -60,21 +60,21 @@ namespace MetroidDX.Player.Weapon
                     base.TryAvoidBodyShield(beamType, bs.inv);
                     if (!collided && rejected)
                     {
-                        Instantiate(impactPrefab, impactPoint, Quaternion.identity, null);
+                        InstantiateImpactAndConfig(impactPoint);
                         Reject();
                         BackToGun();
                     }
                 }
                 else if (health == null)
                 {
-                    Instantiate(impactPrefab, impactPoint, Quaternion.identity, null);
+                    InstantiateImpactAndConfig(impactPoint);
                     Reject();
                     BackToGun();
                 }
                 else if (health != null)
                 {
                     TryDoDamage(damage, health, beamType);
-                    if (!collided) Instantiate(impactPrefab, impactPoint, Quaternion.identity, null);
+                    if (!collided) InstantiateImpactAndConfig(impactPoint);
                     if (rejected) Reject();
                     BackToGun();
                 }
@@ -108,9 +108,15 @@ namespace MetroidDX.Player.Weapon
         }
         public void FloorCollision(Vector2 impactPoint)
         {
-            if (impactClip) Instantiate(impactClip);
-            if (!collided) Instantiate(impactPrefab, impactPoint, Quaternion.identity, null);
+            if (!collided) InstantiateImpactAndConfig(impactPoint);
             BackToGun();
+        }
+        protected void InstantiateImpactAndConfig(Vector2 impactPoint)
+        {
+            var impact = Instantiate(impactPrefab, impactPoint, Quaternion.identity, null);
+            var config = impact.GetComponent<ImpactPrefabConfig>();
+            if (impactConfig)
+                config.Init(impactConfig);
         }
         protected void OnBecameInvisible()
         {
