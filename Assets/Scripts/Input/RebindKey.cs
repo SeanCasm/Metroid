@@ -72,8 +72,7 @@ namespace MetroidDX.Game.UI
             else
             {
                 rebindingOperation = actionReference.action.PerformInteractiveRebinding(compositeIndex).
-                WithControlsExcluding("Mouse").
-                WithControlsExcluding("Keyboard").
+                WithControlsExcluding("Keyboard&Mouse").
                 OnMatchWaitForAnother(.1f).
                 OnCancel(op => RebindCancel()).
                 OnComplete(operation => RebindComplete(operation)).

@@ -2,6 +2,8 @@
 using MetroidDX.Events;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using MetroidDX.Game.UI.Animations;
 
 namespace MetroidDX.Game
 {
@@ -10,13 +12,22 @@ namespace MetroidDX.Game
         protected InputSystemUIInputModule inputModule;
         protected void Awake()
         {
-            inputModule = EventSystem.current.GetComponent<InputSystemUIInputModule>();
-            inputModule.enabled = true;
+            EventSystem.current.TryGetComponent(out inputModule);
+            if (inputModule)
+                inputModule.enabled = true;
         }
         protected void EnablePlayer()
         {
             GameEvents.instance.GameStart();
             GameEssentials.current.playerController.EnableAfterMainScene();
+        }
+        public void LoadSceneDirectly(int index)
+        {
+            FadeAnimationCanvas.instance.StartFadeIn(() =>
+           {
+               SceneManager.LoadSceneAsync(index, LoadSceneMode.Single);
+           });
+
         }
     }
 }

@@ -63,7 +63,7 @@ namespace MetroidDX.Data
         {
             ScenarioInfo scn = obj.Result.GetComponent<ScenarioInfo>();
             string prefabPath = scn.PrefabPath;
-            Scenario = new CurrentZone(prefabPath, scn.zoneName);
+            Scenario = new CurrentZone(prefabPath, scn.scenarioName);
             return Scenario;
         }
         public void LoadData()

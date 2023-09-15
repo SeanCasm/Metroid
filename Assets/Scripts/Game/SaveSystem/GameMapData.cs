@@ -93,15 +93,24 @@ namespace MetroidDX.Game.Map
                 miniMap.Doors
             ));
             MapTileCreator mapTileCreator = new(mainTilemap, miniMap.Doors, miniMap.cellPos);
-            if (miniMap.areaType == AreaType.Item)
-                mapTileCreator.CreateItem();
-            else
-            if (miniMap.areaType == AreaType.Save)
-                mapTileCreator.CreateSave();
+            switch (miniMap.areaType)
+            {
+                case AreaType.Item:
+                    mapTileCreator.CreateItem();
+                    break;
+                case AreaType.Save:
+                    mapTileCreator.CreateSave();
+                    break;
+                case AreaType.RechargeStation:
+                    mapTileCreator.CreateRecharge();
+                    break;
+                case AreaType.MapStation:
+                    mapTileCreator.CreateMapStation();
+                    break;
+            }
 
             if ((fromTerminal && miniMap.HasAnyDoor) || (!fromTerminal && !miniMap.explored && miniMap.HasAnyDoor))
                 mapTileCreator.CreateDoor();
-
 
             string path = fromTerminal ? "Map" : "Map blue";
             Addressables.LoadAssetAsync<Tile>(

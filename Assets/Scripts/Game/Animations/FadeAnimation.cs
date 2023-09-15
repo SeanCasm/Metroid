@@ -51,6 +51,7 @@ namespace MetroidDX.Game.UI.Animations
                     blackScreen.color = new Color(0, 0, 0, i);
                     yield return null;
                 }
+                blackScreen.color = new Color(0, 0, 0, 0);
             }
             // fade from transparent to opaque
             else
@@ -62,6 +63,7 @@ namespace MetroidDX.Game.UI.Animations
                     blackScreen.color = new Color(0, 0, 0, i);
                     yield return null;
                 }
+                blackScreen.color = new Color(0, 0, 0, 0);
             }
         }
         protected IEnumerator FadeImage(bool fadeAway, Action callback)
@@ -76,6 +78,7 @@ namespace MetroidDX.Game.UI.Animations
                     blackScreen.color = new Color(0, 0, 0, i);
                     yield return null;
                 }
+                blackScreen.color = new Color(0, 0, 0, 0);
             }
             // fade from transparent to opaque
             else
@@ -87,6 +90,7 @@ namespace MetroidDX.Game.UI.Animations
                     blackScreen.color = new Color(0, 0, 0, i);
                     yield return null;
                 }
+                blackScreen.color = new Color(0, 0, 0, 1);
             }
             callback();
         }

@@ -74,8 +74,6 @@ namespace MetroidDX.Game.Interactable
                 else if (pWeapon.weaponTier != weaponTierToUnlock && weaponHint != null && !isOpenedFirstTime)
                     ShowHint();
             }
-            else if (collision.CompareTag("Player") && isOpenedFirstTime && !isClosing)
-                OpenDoor();
         }
         #endregion
         protected void CloseAtRoomChange()

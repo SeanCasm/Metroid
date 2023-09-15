@@ -23,13 +23,13 @@ namespace MetroidDX.Game.Scenes
             Destroy(eventSystem);
             FadeAnimationCanvas.instance.StartFadeIn(() =>
             {
-                AsyncOperation operation = SceneManager.LoadSceneAsync(1, LoadSceneMode.Additive);
+                AsyncOperation operation = SceneManager.LoadSceneAsync(3, LoadSceneMode.Additive);
                 operation.completed += OnComplete;
             });
         }
         private void OnComplete(AsyncOperation asyncOperation)
         {
-            SceneManager.UnloadSceneAsync(3);
+            SceneManager.UnloadSceneAsync(2);
 
         }
     }

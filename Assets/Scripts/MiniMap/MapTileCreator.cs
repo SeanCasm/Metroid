@@ -130,25 +130,28 @@ namespace MetroidDX.Game.Map
         }
         public void CreateItem(bool pickedup = false)
         {
-            Tilemap itemTilemap = mainTilemap.transform.parent.gameObject.GetChild(1).GetComponent<Tilemap>();
-            Tile areaTile = ScriptableObject.CreateInstance<Tile>();
             string s = pickedup ? "item_2" : "item_1";
-            Addressables.LoadAssetAsync<Sprite>(
-                $"Assets/Sprites/Tiles/misc.png[{s}]"
-            ).Completed += (AsyncOperationHandle<Sprite> obj) =>
-            {
-                areaTile.sprite = obj.Result;
-                itemTilemap.SetTile(cellPos, areaTile);
+            CreateRoomIndicator(s);
+        }
 
-                Addressables.Release<Sprite>(obj.Result);
-            };
+        public void CreateMapStation()
+        {
+            CreateRoomIndicator("map");
+        }
+        public void CreateRecharge()
+        {
+            CreateRoomIndicator("recharge");
         }
         public void CreateSave()
+        {
+            CreateRoomIndicator("save");
+        }
+        private void CreateRoomIndicator(string tileType = "save")
         {
             Tilemap itemTilemap = mainTilemap.transform.parent.gameObject.GetChild(1).GetComponent<Tilemap>();
             Tile areaTile = ScriptableObject.CreateInstance<Tile>();
             Addressables.LoadAssetAsync<Sprite>(
-                "Assets/Sprites/Tiles/misc.png[save]"
+                $"Assets/Sprites/Tiles/misc.png[{tileType}]"
             ).Completed += (AsyncOperationHandle<Sprite> obj) =>
             {
                 areaTile.sprite = obj.Result;
