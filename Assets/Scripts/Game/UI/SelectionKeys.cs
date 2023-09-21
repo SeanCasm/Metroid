@@ -1,4 +1,3 @@
-using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -9,6 +8,13 @@ namespace MetroidDX.Game.UI
     {
         [SerializeField] TextMeshProUGUI backTextComponent, selectTextComponent;
         [SerializeField] InputActionReference select, back;
+        [SerializeField] string customInputMessage = "Select";
+        public void UpdateCustomMessageForSelect(string newMessage)
+        {
+            customInputMessage = newMessage;
+            string keyText = selectTextComponent.text.Split(" ")[0];
+            selectTextComponent.text = $"{keyText} {customInputMessage}";
+        }
         private void OnEnable()
         {
             InputSystem.onActionChange += OnActionChange;
@@ -28,11 +34,18 @@ namespace MetroidDX.Game.UI
         }
         private void ConfigKeys(int i = 0)
         {
-            string s = InputControlPath.ToHumanReadableString(select.action.bindings[i].effectivePath);
-            string b = InputControlPath.ToHumanReadableString(back.action.bindings[i].effectivePath);
-            s = GetKey(s);
-            b = GetKey(b);
-            SetInputKeys(b, s);
+            if (select != null)
+            {
+                string s = InputControlPath.ToHumanReadableString(select.action.bindings[i].effectivePath);
+                s = GetKey(s);
+                SetInputKeysSelect(s);
+            }
+            if (back != null)
+            {
+                string b = InputControlPath.ToHumanReadableString(back.action.bindings[i].effectivePath);
+                b = GetKey(b);
+                SetInputKeyBack(b);
+            }
         }
         private string GetKey(string s)
         {
@@ -45,17 +58,13 @@ namespace MetroidDX.Game.UI
         }
         public void SetInputKeysSelect(string inputText)
         {
-            selectTextComponent.text = $"[{inputText}] Select";
+            selectTextComponent.text = $"[{inputText}] {customInputMessage}";
         }
         public void SetInputKeys(string back, string select)
         {
             backTextComponent.text = $"[{back}] Back";
-            selectTextComponent.text = $"[{select}] Select";
-        }
-        private void SetInputKeys(char back, char select)
-        {
-            backTextComponent.text = $"[{back}] Back";
-            selectTextComponent.text = $"[{select}] Select";
+
+            selectTextComponent.text = $"[{select}] {customInputMessage}";
         }
     }
 }

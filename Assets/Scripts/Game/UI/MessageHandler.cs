@@ -39,7 +39,7 @@ namespace MetroidDX.Game.UI
         {
             if (!sprite)
                 sprite = defaultIcon;
-            infoAvailable = true;
+            infoAvailable = showInfoInput;
             itemName = msg;
             grabImage.SetActive(showInfoInput);
             infoMsg.SetActive(showInfoInput);
@@ -58,7 +58,7 @@ namespace MetroidDX.Game.UI
             {
                 for (int i = 0; i < msg.Length; i++)
                 {
-                    panelText.text = panelText.text + msg[i];
+                    panelText.text += msg[i];
                     yield return new WaitForSecondsRealtime(charSpeed);
                 }
             }

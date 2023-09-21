@@ -4,6 +4,7 @@ using MetroidDX.Events;
 using MetroidDX.Game.UI.Animations;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.Events;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.SceneManagement;
 
@@ -13,6 +14,7 @@ namespace MetroidDX.Game.Scenes
     {
         private string roomPath = "Assets/Prefabs/Scenarios/T1 rooms/s_0.prefab";
         public readonly static Vector2 spawn = new(19.05f, 6.685999f);
+        [SerializeField] UnityEvent onSceneEnabled;
         private new void Awake()
         {
             base.Awake();
@@ -57,6 +59,7 @@ namespace MetroidDX.Game.Scenes
                 GameEvents.instance.RoomChange(c);
             });
             yield return new WaitForSeconds(.5f);
+            onSceneEnabled?.Invoke();
             inputModule.enabled = true;
             base.EnablePlayer();
             Time.timeScale = 1f;

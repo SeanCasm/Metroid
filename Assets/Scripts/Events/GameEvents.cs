@@ -23,7 +23,7 @@ namespace MetroidDX.Events
             }
         }
         public event Action<Vector3, Action> OnDoorEnter;
-        public event Action OnGameStart, OnDashPickedUp;
+        public event Action OnDashPickedUp;
         public event Action<string> OnSuitPickUp;
         public event Action<int> OnAmmoItemAcquired;
         public event Action<Vector3, string> OnDoorOpened;
@@ -99,12 +99,6 @@ namespace MetroidDX.Events
         public void UpdateHealth(int health, int rounds, int healthRound)
         {
             OnUpdateHealth?.Invoke(health, rounds, healthRound);
-        }
-        public void GameStart()
-        {
-
-            OnGameStart?.Invoke();
-
         }
     }
 }

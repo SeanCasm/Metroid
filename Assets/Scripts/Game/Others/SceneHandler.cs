@@ -18,7 +18,6 @@ namespace MetroidDX.Game
         }
         protected void EnablePlayer()
         {
-            GameEvents.instance.GameStart();
             GameEssentials.current.playerController.EnableAfterMainScene();
         }
         public void LoadSceneDirectly(int index)

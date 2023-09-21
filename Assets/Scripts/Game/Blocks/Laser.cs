@@ -11,50 +11,32 @@ namespace MetroidDX.Game.Scenario
         [SerializeField] bool permaActive;
         [Tooltip("Loopable pattern list")]
         [SerializeField] List<Position> pattern = new();
-        [SerializeField] Transform target;
         [SerializeField] BoxCollider2D box;
+        [SerializeField] LayerMask groundLayer = 4;
         Position laserPosition;
         Color color;
         SpriteRenderer spriteRenderer;
         AudioSource audioSource;
-        private int initialRotation;
         private Queue<Position> patternQueue = new();
         private float SizeY => spriteRenderer.size.y;
         float width = .16f;
         const float height = .08f;
+        Transform parent => transform.parent;
         private void Start()
         {
-            initialRotation = Mathf.CeilToInt(transform.eulerAngles.z);
             audioSource = GetComponent<AudioSource>();
             spriteRenderer = GetComponent<SpriteRenderer>();
             spriteRenderer.material.SetColor("_Color", color);
-            float distance = Vector2.Distance(transform.position, target.position);
-            width *= distance / width;
-            spriteRenderer.size = new Vector2(width, height);
-            box.size = new Vector2(width, height / 2);
-            box.transform.localPosition = new Vector3(width / 2, 0);
             pattern.ForEach(item => patternQueue.Enqueue(item));
             laserPosition = pattern[0];
+
             if (!permaActive)
                 StartCoroutine(nameof(SwapPosition));
-            StartCoroutine(nameof(SpriteBlinding));
         }
-        private IEnumerator SpriteBlinding()
-        {
-            while (true)
-            {
-                if (SizeY > 0)
-                {
-                    spriteRenderer.color = new Color(1, 1, 1, 1);
-                    yield return new WaitForSeconds(blindSpeed);
-                    spriteRenderer.color = new Color(1, 1, 1, .2f);
-                }
-                yield return new WaitForSeconds(blindSpeed);
-            }
-        }
+
         private IEnumerator SwapPosition()
         {
-            float speed = SizeY / resizeTime;
+            float speed = height / resizeTime;
             float dissolveSpeed = 1 / resizeTime;
             float rateOverTime = particleSystem.emission.rateOverTime.constant;
             float particles = rateOverTime / resizeTime;
@@ -75,6 +57,7 @@ namespace MetroidDX.Game.Scenario
                 }
 
                 spriteRenderer.size = new Vector2(width, 0);
+                box.enabled = false;
                 ClampParticlesEmission(0);
                 yield return new WaitForSeconds(idleTime);
                 UpdateQueue();
@@ -87,10 +70,23 @@ namespace MetroidDX.Game.Scenario
                     UpdateParticlesEmission(particles);
                     yield return new WaitForEndOfFrame();
                 }
-                ClampParticlesEmission(rateOverTime);
                 spriteRenderer.size = new Vector2(width, height);
+                box.enabled = true;
+                ClampParticlesEmission(rateOverTime);
                 yield return new WaitForSeconds(idleTime);
             }
+        }
+        private void CalculateLaserDistance()
+        {
+            var hit = Physics2D.Raycast(transform.position + .01f * transform.right.normalized, transform.right.normalized, 3f, groundLayer);
+            float distance = Vector2.Distance(transform.position, hit.point);
+#if UNITY_EDITOR
+            Debug.DrawRay(transform.position, transform.right * distance, Color.green, 3f);
+#endif
+            width = distance;
+            spriteRenderer.size = new Vector2(width, SizeY);
+            box.size = new Vector2(width, height / 2);
+            box.transform.localPosition = new Vector3(width / 2, 0);
         }
         private void UpdateParticlesEmission(float particles)
         {
@@ -107,6 +103,7 @@ namespace MetroidDX.Game.Scenario
         {
             laserPosition = patternQueue.Dequeue();
             SetPosition();
+            CalculateLaserDistance();
             patternQueue.Enqueue(laserPosition);
         }
         private void SetPosition()
@@ -114,20 +111,16 @@ namespace MetroidDX.Game.Scenario
             switch (laserPosition)
             {
                 case Position.Top:
-                    transform.eulerAngles = new Vector3(0, 0, 90);
-                    target.localPosition = Vector2.up * spriteRenderer.size.x;
+                    parent.eulerAngles = new Vector3(0, 0, 90);
                     break;
                 case Position.Right:
-                    transform.eulerAngles = Vector3.zero;
-                    target.localPosition = Vector2.right * spriteRenderer.size.x;
+                    parent.eulerAngles = Vector3.zero;
                     break;
                 case Position.Down:
-                    transform.eulerAngles = new Vector3(0, 0, -90);
-                    target.localPosition = Vector2.down * spriteRenderer.size.x;
+                    parent.eulerAngles = new Vector3(0, 0, -90);
                     break;
                 case Position.Left:
-                    transform.eulerAngles = new Vector3(0, 0, 180);
-                    target.localPosition = Vector2.left * spriteRenderer.size.x;
+                    parent.eulerAngles = new Vector3(0, 0, 180);
                     break;
             }
         }

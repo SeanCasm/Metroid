@@ -1,5 +1,7 @@
 
 using System.Collections;
+using System.Drawing.Text;
+using MetroidDX.Game.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -17,23 +19,34 @@ namespace MetroidDX.Game.Animations
         [SerializeField] float writingRate = .05f;
         [SerializeField] bool writeOnStart = true;
         [SerializeField] bool scaledTime;
-        [SerializeField] TextMeshProUGUI nextTextMessage;
+        [SerializeField] SelectionKeys nextTextMessage;
         [SerializeField] UnityEvent onWritingCompleted;
         private AudioSource audioSource;
-        private bool selectPressed;
+        private TextState textState = TextState.Writing;
         private const float underscoreTime = .01f;
         private void Start()
         {
             textComponent = GetComponent<TextMeshProUGUI>();
             audioSource = GetComponent<AudioSource>();
+            nextTextMessage.UpdateCustomMessageForSelect("Skip");
             if (writeOnStart)
                 if (!scaledTime)
                     StartCoroutine(nameof(Writer));
         }
         public void Continue()
         {
-            selectPressed = true;
-            nextTextMessage.gameObject.SetActive(false);
+            if (textState == TextState.Writing)
+                SkipTextWriter();
+            else if (textState == TextState.Stopped)
+                NextText();
+        }
+        private void SkipTextWriter()
+        {
+            textState = TextState.Stopped;
+        }
+        private void NextText()
+        {
+            textState = TextState.Writing;
         }
         IEnumerator Writer()
         {
@@ -41,7 +54,6 @@ namespace MetroidDX.Game.Animations
             int count = 0;
             while (count < orderedText.Length)
             {
-                selectPressed = false;
                 textComponent.text += "_";
                 yield return new WaitForSecondsRealtime(underscoreTime);
                 textComponent.text = textComponent.text.Remove(textComponent.text.Length - 1);
@@ -50,16 +62,40 @@ namespace MetroidDX.Game.Animations
                     audioSource.Play();
                 yield return new WaitForSecondsRealtime(writingRate - underscoreTime);
                 index++;
-                if (index == orderedText[count].Length)
+                switch (textState)
+                {
+                    case TextState.Stopped:
+                        textComponent.text = orderedText[count];
+                        BeforeNextText();
+                        yield return new WaitUntil(() => textState == TextState.Writing);
+                        AfterNextText();
+                        break;
+                    case TextState.Writing:
+                        if (index == orderedText[count].Length)
+                        {
+                            BeforeNextText();
+                            yield return new WaitUntil(() => textState == TextState.Writing);
+                            AfterNextText();
+                        }
+                        break;
+                }
+                void BeforeNextText()
                 {
                     index = 0;
-                    nextTextMessage.gameObject.SetActive(true);
-                    yield return new WaitUntil(() => selectPressed);
+                    textState = TextState.Stopped;
+                }
+                void AfterNextText()
+                {
+                    textState = TextState.Writing;
                     textComponent.text = "";
                     count++;
                 }
             }
             onWritingCompleted?.Invoke();
+        }
+        private enum TextState
+        {
+            Writing, Stopped
         }
     }
 }

@@ -21,6 +21,7 @@ namespace MetroidDX.Enemies
         [SerializeField] UnityEvent<bool> onFreeze;
         [SerializeField] Material freeze;
         [SerializeField] Collider2D rigidCol;
+        [SerializeField] UnityEvent onDeathRegister;
         protected List<Behaviour> componentsToDisable = new List<Behaviour>();
         protected Action OnDeath;
         public Action OnDamage;
@@ -182,6 +183,7 @@ namespace MetroidDX.Enemies
 
         IEnumerator Dissolve()
         {
+            onDeathRegister?.Invoke();
             float fade = 1;
             _renderer.material = dissolve;
             Drop();

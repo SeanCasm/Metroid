@@ -16,18 +16,18 @@ namespace MetroidDX.Data
         public PersistentData GameData { get; set; }
         public CurrentZone Scenario { get; set; }
         public Vector2 Position { get; set; }
-        public List<int> tasks = new();
+        public List<int> tasks { get; private set; } = new();
         public NavigationMenu NavigationMenu { get; set; } = NavigationMenu.None;
         public List<int> DefeatedBosess { get; private set; } = new();
         public List<int> MapStations { get; private set; } = new();
         public List<int> OpenedDoors { get; private set; } = new();
         public List<int> Gadoras { get; private set; } = new();
         public bool HasBoss(int id) => DefeatedBosess.Exists(item => item == id);
-        public void AddGadora(int id) => Gadoras.Add(id);
+        public void AddEnemy(int id) => Gadoras.Add(id);
         public void AddBoss(int id) => DefeatedBosess.Add(id);
         public void AddDoor(int id) => OpenedDoors.Add(id);
         public bool MapTerminalIsUsed(int id) => MapStations.Contains(id);
-        public bool GadoraExist(int id) => Gadoras.Contains(id);
+        public bool HasEnemy(int id) => Gadoras.Contains(id);
         public bool DoorExist(int id) => OpenedDoors.Contains(id);
         public bool CheckBossExistence(int id) => DefeatedBosess.Contains(id);
         public void InitDoorsList(List<int> newList) => OpenedDoors = newList;
@@ -55,7 +55,7 @@ namespace MetroidDX.Data
         private void LoadToGameSession()
         {
             InitBossList(GameData.bossesList);
-            InitGadoraList(GameData.gadorasList);
+            InitGadoraList(GameData.enemiesList);
             InitMapTerminalsList(GameData.mapTerminals);
             InitDoorsList(GameData.doorsUnlocked);
         }

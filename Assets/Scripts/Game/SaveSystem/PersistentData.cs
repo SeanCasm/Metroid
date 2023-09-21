@@ -21,7 +21,7 @@ namespace MetroidDX.Data
         public Dictionary<int, (int max, int actual)> ammunition = new();
         public Dictionary<int, bool> items = new();
         public List<int> bossesList = new();
-        public List<int> gadorasList = new();
+        public List<int> enemiesList = new();
         public List<int> mapTerminals = new();
         public List<(string, int, bool, bool, int, int, List<(string side, DoorType doorType)> doors)> tileInfo = new();
         public List<int> doorsUnlocked = new();
@@ -55,7 +55,7 @@ namespace MetroidDX.Data
             sReserves = gun.limitedAmmo[1].actualReserve;
             sMaxReserves = gun.limitedAmmo[1].maxReserve;
 
-            gadorasList = new List<int>(RuntimeData.instance.Gadoras);
+            enemiesList = new List<int>(RuntimeData.instance.Gadoras);
             bossesList = new List<int>(RuntimeData.instance.DefeatedBosess);
             doorsUnlocked = new List<int>(RuntimeData.instance.OpenedDoors);
 

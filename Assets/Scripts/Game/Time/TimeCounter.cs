@@ -12,30 +12,21 @@ public class TimeCounter : MonoBehaviour
     {
         instance = this;
     }
-    private void OnEnable()
-    {
-        GameEvents.instance.OnGameStart += StartCounter;
-    }
-    private void OnDisable()
-    {
-        GameEvents.instance.OnGameStart -= StartCounter;
-        ResetTime();
-    }
-
     private void ResetTime()
     {
         time = 0;
     }
-    public void StartCounter()
+    public void UpdateCounter(bool pause)
     {
-        textMesh.gameObject.SetActive(false);
-        StartCoroutine(nameof(Counter));
-    }
-    public void PauseTimer()
-    {
-        StopCoroutine(nameof(Counter));
-        textMesh.gameObject.SetActive(true);
-        textMesh.text = TimeArrayIntToString();
+        if (pause)
+        {
+            StopCoroutine(nameof(Counter));
+            textMesh.text = TimeArrayIntToString();
+        }
+        else
+        {
+            StartCoroutine(nameof(Counter));
+        }
     }
     IEnumerator Counter()
     {
@@ -58,5 +49,4 @@ public class TimeCounter : MonoBehaviour
         min = (int)(opt % 60);
         dec = int.Parse(time.ToString().Split(',')[1].Substring(0, 2));
     }
-
 }

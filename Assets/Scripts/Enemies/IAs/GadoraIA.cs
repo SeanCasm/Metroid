@@ -21,7 +21,7 @@ namespace MetroidDX.Enemies.IA
         }
         private new void OnEnable()
         {
-            if (RuntimeData.instance.GadoraExist(id))
+            if (RuntimeData.instance.HasEnemy(id))
             {
                 doorCollider.enabled = true;
                 Destroy(gameObject);
@@ -42,7 +42,7 @@ namespace MetroidDX.Enemies.IA
             if (enemyHealth.MyHealth <= 0)
             {
                 doorCollider.enabled = true;
-                RuntimeData.instance.AddGadora(id);
+                RuntimeData.instance.AddEnemy(id);
             }
 
             hurtbox.enabled = false;

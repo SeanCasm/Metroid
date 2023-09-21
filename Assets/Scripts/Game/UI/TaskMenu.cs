@@ -1,11 +1,9 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
 using TMPro;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
-using MetroidDX.Player;
 
 namespace MetroidDX.Game
 {
@@ -16,9 +14,6 @@ namespace MetroidDX.Game
         [Header("UI")]
         [SerializeField] List<GameObject> taskItems = new();
         [SerializeField] TextMeshProUGUI missionName, description;
-        [SerializeField] TextMeshProUGUI type, reward;
-        [Header("Player")]
-        [SerializeField] PlayerInventory playerInventory;
         private Dictionary<string, Task> taskMap = new();
         private void Start()
         {
