@@ -177,9 +177,8 @@ namespace MetroidDX.Player
                 if (slopePerp.y * dir < 0)
                     midGroundAngle *= -1;
 
-                int maxSlopeAngle = 45;
                 midGroundAngle = Mathf.RoundToInt(midGroundAngle);
-                onSlope = Mathf.Approximately(Mathf.Abs(midGroundAngle), maxSlopeAngle);
+                onSlope = midGroundAngle > 0;
             }
             if (!firstSlope && onSlope)
             {

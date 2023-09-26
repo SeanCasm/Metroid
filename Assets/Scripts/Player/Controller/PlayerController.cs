@@ -6,6 +6,7 @@ using MetroidDX.Events;
 using UnityEngine.InputSystem.Interactions;
 using MetroidDX.Game.UI;
 using MetroidDX.Data;
+using System;
 
 namespace MetroidDX.Player
 {
@@ -56,6 +57,7 @@ namespace MetroidDX.Player
         public bool CanStick { get; set; } = false;
         public bool LeftLook { get; set; }
         public Rigidbody2D Rigid { get; private set; }
+        public Action interactions { get; set; }
         private Aim aim;
         private int morph = Animator.StringToHash("Morph");
         private int run = Animator.StringToHash("Run");
@@ -713,6 +715,10 @@ namespace MetroidDX.Player
             {
                 GroundState = GroundState.MoonWalk;
             }
+        }
+        public void OnInteract(InputAction.CallbackContext context)
+        {
+            interactions?.Invoke();
         }
         public void OnMoonWalkCancel(InputAction.CallbackContext context)
         {

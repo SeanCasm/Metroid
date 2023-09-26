@@ -107,6 +107,9 @@ namespace MetroidDX.Game.Map
                 case AreaType.MapStation:
                     mapTileCreator.CreateMapStation();
                     break;
+                case AreaType.Elevator:
+                    mapTileCreator.CreateElevator();
+                    break;
             }
 
             if ((fromTerminal && miniMap.HasAnyDoor) || (!fromTerminal && !miniMap.explored && miniMap.HasAnyDoor))

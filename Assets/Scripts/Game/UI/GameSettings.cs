@@ -32,7 +32,6 @@ public class GameSettings : MonoBehaviour
 
         soundSource.ignoreListenerPause = true;
         musicSource.ignoreListenerPause = true;
-        GetComponent<AudioSource>().ignoreListenerPause = true;
         if (PlayerPrefs.HasKey(soundVolume))
         {
             volumeLevel = PlayerPrefs.GetFloat(soundVolume);

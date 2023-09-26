@@ -138,6 +138,10 @@ namespace MetroidDX.Game.Map
         {
             CreateRoomIndicator("map");
         }
+        public void CreateElevator()
+        {
+            CreateRoomIndicator("elevator");
+        }
         public void CreateRecharge()
         {
             CreateRoomIndicator("recharge");

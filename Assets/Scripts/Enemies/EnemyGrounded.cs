@@ -113,6 +113,7 @@ namespace MetroidDX.Enemies
             if (!frontHit.collider)
             {
                 Flip();
+                print("XD");
                 transform.position = middleHit.point;
             }
 
@@ -124,6 +125,8 @@ namespace MetroidDX.Enemies
                     midGroundAngle *= -1;
                 midGroundAngle = Mathf.RoundToInt(midGroundAngle);
                 onSlope = Mathf.Approximately(Mathf.Abs(midGroundAngle), 45)
+                || Mathf.Approximately(Mathf.Abs(midGroundAngle), 30)
+                || Mathf.Approximately(Mathf.Abs(midGroundAngle), 90)
                 || Mathf.Approximately(Mathf.Abs(midGroundAngle), 135);
                 transform.position = new Vector3(transform.position.x, middleHit.point.y);
             }

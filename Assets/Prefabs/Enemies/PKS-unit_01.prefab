@@ -4858,11 +4858,11 @@ GameObject:
   - component: {fileID: 8013423558243089308}
   - component: {fileID: 8013423558243089311}
   - component: {fileID: 5482438688106447384}
-  - component: {fileID: 2761737091516046389}
   - component: {fileID: 2544243578712560091}
   - component: {fileID: 6862201916230906614}
   - component: {fileID: 5905817271301797387}
   - component: {fileID: 2190760526686966655}
+  - component: {fileID: 4138040869425814615}
   m_Layer: 0
   m_Name: PKS-unit_01
   m_TagString: Untagged
@@ -5057,27 +5057,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &2761737091516046389
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8013423558243089310}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec624250fd76ac94388389b4aed5925c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  waterSlowAffected: 1
-  detectPlayer: 1
-  speed: 0.75
-  attack: {fileID: 8300000, guid: bf5b814fc61b68c45aa3d6c12f575ff4, type: 3}
-  distanceToAttack: 1.2
-  beamAvoidance: 0.92
-  playerBeamLayer:
-    serializedVersion: 2
-    m_Bits: 64
 --- !u!114 &2544243578712560091
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5152,6 +5131,27 @@ MonoBehaviour:
   groundMask:
     serializedVersion: 2
     m_Bits: 8
+--- !u!114 &4138040869425814615
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8013423558243089310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a816637c312b3db44befaf061a0b1cf5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  waterSlowAffected: 1
+  detectPlayer: 1
+  speed: 0.75
+  attack: {fileID: 8300000, guid: bf5b814fc61b68c45aa3d6c12f575ff4, type: 3}
+  distanceToAttack: 1.2
+  beamAvoidance: 0.92
+  playerBeamLayer:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!1 &8096471775146818299
 GameObject:
   m_ObjectHideFlags: 0
@@ -5534,6 +5534,9 @@ MonoBehaviour:
       m_Calls: []
   freeze: {fileID: 2100000, guid: 273f9c36d37770e4a8ef653f1436c123, type: 2}
   rigidCol: {fileID: 0}
+  onDeathRegister:
+    m_PersistentCalls:
+      m_Calls: []
   collideDamage: 15
   explosion: {fileID: 338955410158009082, guid: ed52c26abe576934ab72d20f58cd6283, type: 3}
   explosionConfig: {fileID: 11400000, guid: f9f26d3ea9270c04f98d6ce71568fe53, type: 2}

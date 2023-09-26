@@ -26,7 +26,8 @@ namespace MetroidDX.GameInput
         {
             if (context.started)
             {
-                switch (RuntimeData.instance.NavigationMenu)
+                MenuHandler.current.PlayBackAudio();
+                switch (MenuHandler.current.NavigationMenu)
                 {
                     case NavigationMenu.InSlot:
                         if (!mainMenu.isConfirmingDeletion)
@@ -37,7 +38,7 @@ namespace MetroidDX.GameInput
                     case NavigationMenu.Options:
                         SettingsMenu.instance.DisableOptions();
                         mainMenu.Enable();
-                        RuntimeData.instance.NavigationMenu = NavigationMenu.Main;
+                        MenuHandler.current.NavigationMenu = NavigationMenu.Main;
                         break;
                     case NavigationMenu.Audio:
                         SettingsMenu.instance.DisableAudioMenu();
@@ -49,7 +50,7 @@ namespace MetroidDX.GameInput
                         SettingsMenu.instance.DisableKeyBindingMenu();
                         break;
                     case NavigationMenu.ChooseDifficult:
-                        RuntimeData.instance.NavigationMenu = NavigationMenu.InSlot;
+                        MenuHandler.current.NavigationMenu = NavigationMenu.InSlot;
                         onDifficultBack?.Invoke();
                         break;
                 }

@@ -96,7 +96,7 @@ namespace MetroidDX.Game.UI
 
         public void Play()
         {
-            RuntimeData.instance.NavigationMenu = NavigationMenu.None;
+            MenuHandler.current.NavigationMenu = NavigationMenu.None;
 
             if (SaveSystem.FileExists(slotIndex))
             {

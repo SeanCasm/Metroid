@@ -32,6 +32,8 @@ namespace MetroidDX.Game.Scenario
 
             if (!permaActive)
                 StartCoroutine(nameof(SwapPosition));
+            else
+                CalculateLaserDistance();
         }
 
         private IEnumerator SwapPosition()

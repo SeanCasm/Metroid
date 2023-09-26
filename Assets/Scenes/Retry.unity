@@ -408,10 +408,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: MetroidDX.Game.UI.Retry, Assembly-CSharp
-        m_MethodName: Back2MainMenu
-        m_Mode: 1
+      - m_Target: {fileID: 600732643}
+        m_TargetAssemblyTypeName: MetroidDX.Game.SceneHandler, Assembly-CSharp
+        m_MethodName: LoadSceneDirectly
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -1026,9 +1026,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: MetroidDX.Game.UI.Retry, Assembly-CSharp
-        m_MethodName: ReloadScene
+      - m_Target: {fileID: 600732643}
+        m_TargetAssemblyTypeName: MetroidDX.Game.Scenes.RetryScene, Assembly-CSharp
+        m_MethodName: LoadFromRetryScreen
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2051,7 +2051,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 24300002, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
-  m_audioClip: {fileID: 8300000, guid: fceffe73474adee4f9dbd9a89b270a12, type: 3}
+  m_audioClip: {fileID: 8300000, guid: 42b7b244897a85a44b91c3f752b83909, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1

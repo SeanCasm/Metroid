@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using MetroidDX.Game.Map;
 using MetroidDX.Game.Scenes;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace MetroidDX.Data
@@ -14,14 +15,22 @@ namespace MetroidDX.Data
         public static bool newGame, recentlyLoadedGame;
         public int CurrentSlot { get; set; }
         public PersistentData GameData { get; set; }
+        public GameObject currentScenario { get; set; }
         public CurrentZone Scenario { get; set; }
         public Vector2 Position { get; set; }
         public List<int> tasks { get; private set; } = new();
-        public NavigationMenu NavigationMenu { get; set; } = NavigationMenu.None;
+        public Dictionary<int, bool> InteractableObjects { get; private set; } = new();
         public List<int> DefeatedBosess { get; private set; } = new();
         public List<int> MapStations { get; private set; } = new();
         public List<int> OpenedDoors { get; private set; } = new();
         public List<int> Gadoras { get; private set; } = new();
+        public void UpdateInteractableObject(int id, bool activated)
+        {
+            if (InteractableObjects.ContainsKey(id))
+                InteractableObjects[id] = activated;
+            else
+                InteractableObjects.Add(id, activated);
+        }
         public bool HasBoss(int id) => DefeatedBosess.Exists(item => item == id);
         public void AddEnemy(int id) => Gadoras.Add(id);
         public void AddBoss(int id) => DefeatedBosess.Add(id);
@@ -59,9 +68,14 @@ namespace MetroidDX.Data
             InitMapTerminalsList(GameData.mapTerminals);
             InitDoorsList(GameData.doorsUnlocked);
         }
+        public void UnloadScenario()
+        {
+            Destroy(currentScenario);
+        }
         public CurrentZone LoadScenarioToRuntimeData(AsyncOperationHandle<GameObject> obj)
         {
-            ScenarioInfo scn = obj.Result.GetComponent<ScenarioInfo>();
+            currentScenario = obj.Result;
+            ScenarioInfo scn = currentScenario.GetComponent<ScenarioInfo>();
             string prefabPath = scn.PrefabPath;
             Scenario = new CurrentZone(prefabPath, scn.scenarioName);
             return Scenario;
@@ -88,10 +102,7 @@ namespace MetroidDX.Data
         }
         public Vector2 GetSpawnPosition() => newGame ? GameScene.spawn : FloatArrayToVector2();
     }
-    public enum NavigationMenu
-    {
-        None, Main, Pause, Options, Audio, Video, KeyBinding, SlotsPanel, InSlot, ChooseDifficult
-    }
+
     public struct CurrentZone
     {
         public string zoneName, prefabPath, mapPath;
@@ -101,5 +112,6 @@ namespace MetroidDX.Data
             this.prefabPath = prefabPath;
             this.mapPath = prefabPath.Replace("Scenarios", "Map");
         }
+
     }
 }

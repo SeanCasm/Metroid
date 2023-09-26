@@ -9,16 +9,14 @@ namespace MetroidDX.Enemies
     public class PKSUnitAI : EnemyBase
     {
         [SerializeField] protected float distanceToAttack;
-        [SerializeField] protected float beamAvoidance = .32f;
-        [SerializeField] LayerMask playerBeamLayer;
         protected Vector3 direction, initialPoint;
         protected State currentState = State.Patrol;
-        protected State prevState;
         protected Vector2 PlayerDirection =>
             pDetect.GetPlayerTransformCenter() - transform.position;
         protected float PlayerDistance =>
             Vector2.Distance(transform.position, pDetect.GetPlayerTransformCenter());
         private PlatformComplement platform;
+        private bool isAttacking;
         protected void Awake()
         {
             base.Awake();
@@ -36,41 +34,31 @@ namespace MetroidDX.Enemies
         }
         protected void Update()
         {
-            EvadeAttacksFromPlayer();
-
-            if (currentState != State.Evade && pDetect.detected)
-                OnPlayerDetected();
-            else if (currentState == State.Restart)
+            switch (currentState)
             {
-                if (Vector2.Distance(transform.position, initialPoint) <= 0.01f)
-                {
-                    transform.position = initialPoint;
-                    currentState = State.Patrol;
-                }
+                case State.Patrol:
+                    platform.CheckUpdate();
+                    break;
+                case State.Follow:
+                    if (PlayerDistance <= distanceToAttack)
+                        currentState = State.Attack;
+                    break;
+                case State.Attack:
+                    if (PlayerDistance > distanceToAttack && !isAttacking)
+                        currentState = State.Follow;
+                    break;
             }
-            else if (currentState == State.Patrol)
-                platform.CheckUpdate();
         }
-        protected virtual void EvadeAttacksFromPlayer()
-        {
-            Collider2D coll = Physics2D.OverlapCircle(transform.position, beamAvoidance, playerBeamLayer, 0, 1);
 
-            if (coll == null) return;
-            if (currentState == State.Evade) return;
-            // Vector3 rotatedDirection = Quaternion.Euler(0, 0, 90) * coll.GetComponent<Weapon>().direction;
-            // direction = rotatedDirection.normalized;
-            // prevState = currentState;
-            // currentState = State.Evade;
-            // Invoke(nameof(StopEvasion), 2.3f);
-        }
-        private void StopEvasion()
-        {
-            currentState = prevState;
-        }
         private void OnDrawGizmos()
         {
             Gizmos.color = Color.black;
-            Gizmos.DrawWireSphere(transform.position, beamAvoidance);
+            Gizmos.DrawWireSphere(transform.position, distanceToAttack);
+        }
+        private void StartFollow()
+        {
+            currentState = State.Follow;
+            OnPlayerDetected();
         }
         protected virtual void OnPlayerDetected()
         {
@@ -89,17 +77,8 @@ namespace MetroidDX.Enemies
                     base.SetVelocity(Vector2.zero);
                     break;
                 case State.Follow:
-                    currentSpeed = speed;
+                    currentSpeed = speed * 1.3f;
                     base.SetVelocity(currentSpeed * PlayerDirection);
-                    break;
-                case State.Evade:
-                    currentSpeed = speed * 1.85f;
-                    base.SetVelocity(currentSpeed * direction);
-                    break;
-                case State.Restart:
-                    currentSpeed = speed * 1.35f;
-                    direction = (transform.position - initialPoint).normalized;
-                    base.SetVelocity(currentSpeed * direction);
                     break;
             }
         }
@@ -107,25 +86,18 @@ namespace MetroidDX.Enemies
         {
             anim.SetBool("Attack", currentState == State.Attack);
         }
-
-        private void StartFollow()
-        {
-            // currentState = State.Follow;
-        }
         protected virtual void Animation_Attack()
         {
-
+            isAttacking = false;
         }
-
-        protected void BackToPatrol()
+        protected virtual void Animation_StartAttack()
         {
-            currentState = State.Restart;
-            direction = platform.direction;
+            isAttacking = true;
         }
 
         protected enum State
         {
-            Patrol, Attack, Follow, Evade, Restart
+            Patrol, Attack, Follow
         }
     }
 }

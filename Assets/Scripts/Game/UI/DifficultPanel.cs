@@ -11,20 +11,20 @@ namespace MetroidDX.Game.UI
         public int slotIndex { get; set; }
         private void OnEnable()
         {
-            RuntimeData.instance.NavigationMenu = NavigationMenu.ChooseDifficult;
+            MenuHandler.current.NavigationMenu = NavigationMenu.ChooseDifficult;
         }
         public void ChooseDefault()
         {
             RuntimeData.instance.CurrentSlot = slotIndex;
             mainScene.LoadIntroNewGame();
-            RuntimeData.instance.NavigationMenu = NavigationMenu.None;
+            MenuHandler.current.NavigationMenu = NavigationMenu.None;
             RuntimeData.instance.choosedData = defaultKit;
         }
         public void ChooseExpert()
         {
             RuntimeData.instance.CurrentSlot = slotIndex;
             mainScene.LoadIntroNewGame();
-            RuntimeData.instance.NavigationMenu = NavigationMenu.None;
+            MenuHandler.current.NavigationMenu = NavigationMenu.None;
             RuntimeData.instance.choosedData = expertKit;
         }
     }

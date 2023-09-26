@@ -4930,7 +4930,7 @@ SpriteRenderer:
   m_SortingLayer: 2
   m_SortingOrder: 1
   m_Sprite: {fileID: 575079888, guid: 7690294b63212534cb5fa7c2d7699f16, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0.5137255, b: 0.8886579, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -5110,13 +5110,9 @@ MonoBehaviour:
   speed: 0.35
   attack: {fileID: 0}
   distanceToAttack: 1.8
-  beamAvoidance: 0.32
-  playerBeamLayer:
-    serializedVersion: 2
-    m_Bits: 0
   spriteRenderer: {fileID: 8013423558243089308}
   fadeSpeed: 0.08
-  explosionMaterial: {fileID: -876546973899608171, guid: 7bed5e3d44514384bbc54845e34ca39b, type: 3}
+  explosionMaterial: {fileID: 2100000, guid: d98ee5717d605db4fabba644f8a7bea8, type: 2}
 --- !u!114 &2190760526686966655
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5130,6 +5126,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isVerticalPlatform: 0
+  idleTime: 3
   groundMask:
     serializedVersion: 2
     m_Bits: 8
@@ -5505,6 +5502,9 @@ MonoBehaviour:
       m_Calls: []
   freeze: {fileID: 2100000, guid: 273f9c36d37770e4a8ef653f1436c123, type: 2}
   rigidCol: {fileID: 0}
+  onDeathRegister:
+    m_PersistentCalls:
+      m_Calls: []
   collideDamage: 15
   explosion: {fileID: 338955410158009082, guid: ed52c26abe576934ab72d20f58cd6283, type: 3}
   explosionConfig: {fileID: 11400000, guid: f9f26d3ea9270c04f98d6ce71568fe53, type: 2}

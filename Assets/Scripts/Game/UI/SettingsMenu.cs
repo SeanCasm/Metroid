@@ -37,25 +37,27 @@ namespace MetroidDX.Game.UI
         public void Enable()
         {
             optionsMenu.SetActive(true);
-            RuntimeData.instance.NavigationMenu = NavigationMenu.Options;
+            MenuHandler.current.NavigationMenu = NavigationMenu.Options;
         }
         #region UI
-        public void SetAudioCurrentMenu() => RuntimeData.instance.NavigationMenu = NavigationMenu.Audio;
-        public void SetVideoCurrentMenu() => RuntimeData.instance.NavigationMenu = NavigationMenu.Video;
-        public void SetOptionsCurrentMenu() => RuntimeData.instance.NavigationMenu = NavigationMenu.Options;
-        public void SetKeyBindingCurrentMenu() => RuntimeData.instance.NavigationMenu = NavigationMenu.KeyBinding;
-        public void SetMainCurrentMenu() => RuntimeData.instance.NavigationMenu = NavigationMenu.Pause;
+        public void SetAudioCurrentMenu() => MenuHandler.current.NavigationMenu = NavigationMenu.Audio;
+        public void SetVideoCurrentMenu() => MenuHandler.current.NavigationMenu = NavigationMenu.Video;
+        public void SetOptionsCurrentMenu() => MenuHandler.current.NavigationMenu = NavigationMenu.Options;
+        public void SetKeyBindingCurrentMenu() => MenuHandler.current.NavigationMenu = NavigationMenu.KeyBinding;
+        public void SetPauseMenu() => MenuHandler.current.NavigationMenu = NavigationMenu.Pause;
+        public void SetMainMenu() => MenuHandler.current.NavigationMenu = NavigationMenu.Main;
         #endregion
         public void Back()
         {
-            SetMainCurrentMenu();
             if (SceneManager.GetActiveScene().buildIndex == 0)
             {
+                SetMainMenu();
                 gameObject.GetChild(0).SetActive(false);
                 MainMenu.current.Enable();
             }
             else
             {
+                SetPauseMenu();
                 if (pauseRef == null)
                     pauseRef = GameObject.FindObjectOfType<Pause>();
                 pauseRef.gameObject.GetChild(0).SetActive(true);

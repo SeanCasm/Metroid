@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 namespace MetroidDX.Enemies
 {
@@ -8,13 +7,19 @@ namespace MetroidDX.Enemies
         private Pool pool;
         private Animator anim;
         private PlayerDetector pDetect;
+        [SerializeField] bool permaActive;
         void Awake()
         {
             pDetect = GetComponentInChildren<PlayerDetector>();
             anim = GetComponent<Animator>();
             pool = GetComponent<Pool>();
-            pDetect.OnDetection += Open;
-            pDetect.OnOut += Close;
+            if (permaActive)
+                Open();
+            else
+            {
+                pDetect.OnDetection += Open;
+                pDetect.OnOut += Close;
+            }
         }
         private void OnDisable()
         {

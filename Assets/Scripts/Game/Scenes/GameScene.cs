@@ -12,8 +12,8 @@ namespace MetroidDX.Game.Scenes
 {
     public class GameScene : SceneHandler
     {
-        private string roomPath = "Assets/Prefabs/Scenarios/T1 rooms/s_0.prefab";
-        public readonly static Vector2 spawn = new(19.05f, 6.685999f);
+        private string roomPath = "Assets/Prefabs/Scenarios/T5 rooms/mountain_1.prefab";
+        public readonly static Vector2 spawn = new(-16.24f, 11.84f);
         [SerializeField] UnityEvent onSceneEnabled;
         private new void Awake()
         {

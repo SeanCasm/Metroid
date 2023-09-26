@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 2682710369138724661}
   - component: {fileID: 2682710369138724662}
   - component: {fileID: 2682710369138724663}
-  - component: {fileID: 2682710369138724667}
   - component: {fileID: 575679847332343652}
+  - component: {fileID: 637891032955053789}
   m_Layer: 6
   m_Name: Spore
   m_TagString: EnemyBeam
@@ -135,26 +135,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.04, y: 0.01706459}
   m_EdgeRadius: 0
---- !u!95 &2682710369138724667
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2682710369138724656}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: db4b33b51ce81b6438e8bb3cab6d1143, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!114 &575679847332343652
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -182,4 +162,24 @@ MonoBehaviour:
     stickyPrb: 0.25
     healthPrb: 0.12
     bigHealthPrb: 0.08
+    refull: 0
   horizontalTime: 1.4
+--- !u!114 &637891032955053789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2682710369138724656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 6
+  sprites:
+  - {fileID: 1112462340, guid: 8c046dfb736f9434285da482fe6eb537, type: 3}
+  - {fileID: -1974411699, guid: 8c046dfb736f9434285da482fe6eb537, type: 3}
+  - {fileID: -1399044028, guid: 8c046dfb736f9434285da482fe6eb537, type: 3}
+  killObject: 0
+  scaledTime: 1

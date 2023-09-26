@@ -1,6 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
-using MetroidDX.Events;
 using UnityEngine;
 public class TimeCounter : MonoBehaviour
 {
@@ -21,7 +19,7 @@ public class TimeCounter : MonoBehaviour
         if (pause)
         {
             StopCoroutine(nameof(Counter));
-            textMesh.text = TimeArrayIntToString();
+            textMesh.text = "Time: " + TimeArrayIntToString();
         }
         else
         {
@@ -39,14 +37,15 @@ public class TimeCounter : MonoBehaviour
     public string TimeArrayIntToString()
     {
         SetTimeValues();
-        return $"{hr.ToString("00")}:{min.ToString("00")}:{ss.ToString("00")}.{dec.ToString("00")}";
+        return $"{hr:00}:{min:00}:{ss:00}.{dec:00}";
     }
     private void SetTimeValues()
     {
         int opt = (int)(time / 60);
-        ss = (int)(time % 60);
         hr = (int)(opt / 60);
         min = (int)(opt % 60);
-        dec = int.Parse(time.ToString().Split(',')[1].Substring(0, 2));
+        ss = (int)(time % 60);
+        if (ss >= 1)
+            dec = int.Parse(time.ToString().Split(',')[1][..2]);
     }
 }

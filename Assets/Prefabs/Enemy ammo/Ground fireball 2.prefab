@@ -10,9 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 6060282497494816600}
   - component: {fileID: 5361755101920212489}
-  - component: {fileID: 5304904331137207710}
   - component: {fileID: 4367682286954663435}
   - component: {fileID: 3318934089225809694}
+  - component: {fileID: 9026834006470885296}
   m_Layer: 6
   m_Name: Ground fireball 2
   m_TagString: EnemyBeam
@@ -87,26 +87,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!95 &5304904331137207710
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4126431908860608458}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 10a88c8aaa248f848b810ddd31c6d6fb, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!61 &4367682286954663435
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -149,3 +129,24 @@ MonoBehaviour:
   lifeTime: 3
   startSound: {fileID: 0}
   pooleable: 1
+--- !u!114 &9026834006470885296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4126431908860608458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: 6425725020969217633, guid: 73b98196b9ef68d4d870c47f54ba0ea3, type: 3}
+  - {fileID: -3778399759605996281, guid: 73b98196b9ef68d4d870c47f54ba0ea3, type: 3}
+  - {fileID: 2448207645271140334, guid: 73b98196b9ef68d4d870c47f54ba0ea3, type: 3}
+  - {fileID: 1305120661621808963, guid: 73b98196b9ef68d4d870c47f54ba0ea3, type: 3}
+  - {fileID: -8171845727768560374, guid: 73b98196b9ef68d4d870c47f54ba0ea3, type: 3}
+  killObject: 0
+  scaledTime: 1

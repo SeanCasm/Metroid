@@ -20,6 +20,7 @@ namespace MetroidDX.Data
         public List<int> tasks = new();
         public Dictionary<int, (int max, int actual)> ammunition = new();
         public Dictionary<int, bool> items = new();
+        public Dictionary<int, bool> interactableObjects = new();
         public List<int> bossesList = new();
         public List<int> enemiesList = new();
         public List<int> mapTerminals = new();
@@ -42,7 +43,7 @@ namespace MetroidDX.Data
             timeString = TimeCounter.instance.TimeArrayIntToString();
             time = TimeCounter.instance.time;
 
-            reserves = new List<int>(inventory.reserveIdentifiers);
+            reserves = new(inventory.reserveIdentifiers);
             items = inventory.playerItems;
             totalETanks = health.eTanks;
             currentETanks = health.currentETanks;
@@ -55,14 +56,15 @@ namespace MetroidDX.Data
             sReserves = gun.limitedAmmo[1].actualReserve;
             sMaxReserves = gun.limitedAmmo[1].maxReserve;
 
-            enemiesList = new List<int>(RuntimeData.instance.Gadoras);
-            bossesList = new List<int>(RuntimeData.instance.DefeatedBosess);
-            doorsUnlocked = new List<int>(RuntimeData.instance.OpenedDoors);
+            interactableObjects = new(RuntimeData.instance.InteractableObjects);
+            enemiesList = new(RuntimeData.instance.Gadoras);
+            bossesList = new(RuntimeData.instance.DefeatedBosess);
+            doorsUnlocked = new(RuntimeData.instance.OpenedDoors);
 
             position[0] = RuntimeData.instance.Position.x;
             position[1] = RuntimeData.instance.Position.y;
 
-            mapTerminals = new List<int>(RuntimeData.instance.MapStations);
+            mapTerminals = new(RuntimeData.instance.MapStations);
         }
     }
 }

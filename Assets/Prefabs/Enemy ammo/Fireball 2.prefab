@@ -10,10 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 7611946225119006595}
   - component: {fileID: 4141991360127064425}
-  - component: {fileID: 1317435665077602588}
   - component: {fileID: 2726654384240712432}
   - component: {fileID: 9172573217515924917}
   - component: {fileID: 1580789749538741161}
+  - component: {fileID: 8248473772122911160}
   m_Layer: 6
   m_Name: Fireball 2
   m_TagString: EnemyBeam
@@ -88,26 +88,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!95 &1317435665077602588
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 713739263067028680}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: b13e33b0a1c8cfe4cbef52b57f04d75f, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 1
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!58 &2726654384240712432
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -141,8 +121,17 @@ MonoBehaviour:
   startSound: {fileID: 0}
   speed: 2
   pooleable: 0
-  collisionParticles: {fileID: 1445918874815795454, guid: e3371070540864848b55dba04588d5ad, type: 3}
   canDestroyBeams: 0
+  collisionParticles: {fileID: 1445918874815795454, guid: e3371070540864848b55dba04588d5ad, type: 3}
+  dropeable: 0
+  dropProbs:
+    missilePrb: 0
+    superPrb: 0
+    bombPrb: 0
+    stickyPrb: 0
+    healthPrb: 0
+    bigHealthPrb: 0
+    refull: 0
   groundFireBall: {fileID: 4126431908860608458, guid: c876da530d3a8784787c5d5aba6900d2, type: 3}
   groundFireBallTime: 2.54
 --- !u!50 &1580789749538741161
@@ -166,3 +155,23 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &8248473772122911160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 713739263067028680}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 24
+  sprites:
+  - {fileID: 356228123677484564, guid: 73b98196b9ef68d4d870c47f54ba0ea3, type: 3}
+  - {fileID: 7441549690438472641, guid: 73b98196b9ef68d4d870c47f54ba0ea3, type: 3}
+  - {fileID: -707089214640091281, guid: 73b98196b9ef68d4d870c47f54ba0ea3, type: 3}
+  - {fileID: -4415017190718701079, guid: 73b98196b9ef68d4d870c47f54ba0ea3, type: 3}
+  killObject: 0
+  scaledTime: 1

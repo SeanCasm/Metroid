@@ -16,9 +16,7 @@ namespace MetroidDX.Game.UI
         [SerializeField] Button eraseButton, continueButton;
         [SerializeField] TMPro.TextMeshProUGUI continueTextComponent;
         private int slotToDelete;
-        private Transform originalParent;
-        Vector3 originalPosition;
-        private Transform slotToEraseRef;
+        private GameObject slotToEraseRef, copy;
         public bool isConfirmingDeletion { get; private set; }
         private void Start()
         {
@@ -27,7 +25,7 @@ namespace MetroidDX.Game.UI
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
             Application.targetFrameRate = 60;
-            RuntimeData.instance.NavigationMenu = NavigationMenu.Main;
+            MenuHandler.current.NavigationMenu = NavigationMenu.Main;
             FadeAnimationCanvas.instance.StartFadeOut();
         }
         public void Enable()
@@ -38,16 +36,21 @@ namespace MetroidDX.Game.UI
         {
             SettingsMenu.instance.Enable();
         }
-        public void Button_CopySlot(RectTransform slotToErase)
+        public void Button_CopySlot(GameObject slotToErase)
         {
-            slotToErase.GetComponent<Button>().enabled = false;
             if (slotToErase.name.Contains("1"))
                 slotToErase.GetComponent<FirstSelect>().enabled = false;
-            originalParent = slotToErase.parent;
+            GameObject copy = Instantiate(slotToErase);
+            Destroy(copy.GetComponent<Button>());
             slotToEraseRef = slotToErase;
-            originalPosition = slotToErase.position;
-            slotToErase.SetParent(slotShow.GetComponent<RectTransform>());
-            slotToErase.transform.position = slotToErase.parent.position;
+            slotToErase.SetActive(false);
+            var t = copy.GetComponent<RectTransform>();
+            copy.transform.SetParent(slotShow.GetComponent<RectTransform>());
+            t.anchorMax = Vector2.one * .5f;
+            t.anchorMin = Vector2.one * .5f;
+            copy.transform.localPosition = Vector3.zero;
+            copy.GetComponent<Button>().interactable = false;
+            this.copy = copy;
         }
         public void Button_EnableSlotOptionsPanel(int slotIndex)
         {
@@ -58,21 +61,19 @@ namespace MetroidDX.Game.UI
             slotToDelete = slotIndex;
             slotsPanel.SetActive(false);
             slotOptionsPanel.SetActive(true);
-            Data.RuntimeData.instance.NavigationMenu = NavigationMenu.InSlot;
+            MenuHandler.current.NavigationMenu = NavigationMenu.InSlot;
         }
         public void Button_BackFromSlotOptionPanel()
         {
-            slotToEraseRef.SetParent(originalParent);
-            slotToEraseRef.position = originalPosition;
-            slotToEraseRef.GetComponent<Button>().enabled = true;
+            Destroy(copy);
             if (slotToEraseRef.name.Contains("1"))
                 slotToEraseRef.GetComponent<FirstSelect>().enabled = true;
-
+            slotToEraseRef.SetActive(true);
             eraseConfirmText.SetActive(false);
             isConfirmingDeletion = false;
             slotsPanel.SetActive(true);
             slotOptionsPanel.SetActive(false);
-            Data.RuntimeData.instance.NavigationMenu = NavigationMenu.SlotsPanel;
+            MenuHandler.current.NavigationMenu = NavigationMenu.SlotsPanel;
         }
         public void Button_Erase()
         {

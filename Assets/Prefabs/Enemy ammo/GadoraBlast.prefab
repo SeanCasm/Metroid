@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 1843530356404385016}
   - component: {fileID: 4267722059153958739}
   - component: {fileID: 3376542242289765736}
-  - component: {fileID: 8033597505253475368}
   - component: {fileID: 5995173687546414912}
+  - component: {fileID: 5788146015911756084}
   m_Layer: 6
   m_Name: GadoraBlast
   m_TagString: EnemyBeam
@@ -135,26 +135,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.09036168, y: 0.41470984}
   m_EdgeRadius: 0
---- !u!95 &8033597505253475368
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1843530356404384999}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: c63ad61c1e85b5741ba4b569c65ca9d1, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 1
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!114 &5995173687546414912
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -183,3 +163,23 @@ MonoBehaviour:
     healthPrb: 0
     bigHealthPrb: 0
     refull: 0
+--- !u!114 &5788146015911756084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1843530356404384999}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: 7455384035757656381, guid: 1b54b27d134b8494ca798f96bda73f62, type: 3}
+  - {fileID: -7656317365198251544, guid: 1b54b27d134b8494ca798f96bda73f62, type: 3}
+  - {fileID: 2109002994007051555, guid: 1b54b27d134b8494ca798f96bda73f62, type: 3}
+  - {fileID: -1129508263233022521, guid: 1b54b27d134b8494ca798f96bda73f62, type: 3}
+  killObject: 0
+  scaledTime: 1

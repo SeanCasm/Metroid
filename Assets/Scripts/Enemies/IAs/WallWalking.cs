@@ -100,7 +100,7 @@ namespace MetroidDX.Enemies.IA
         {
             fall = true;
             movementDir = Vector2.down;
-            curSpeed *= 2;
+            curSpeed *= 4.5f;
         }
         private void CheckAlign()
         {

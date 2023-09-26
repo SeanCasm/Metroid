@@ -37,6 +37,7 @@ namespace MetroidDX.GameInput
             playerActions.FindAction("AngleAimDown").canceled += playerController.OnAngleAimDownCancel;
             playerActions.FindAction("MoonWalk").started += playerController.OnMoonWalkStart;
             playerActions.FindAction("MoonWalk").canceled += playerController.OnMoonWalkCancel;
+            playerActions.FindAction("Interact").started += playerController.OnInteract;
             playerActions.Enable();
         }
         private void OnDisable()
@@ -56,6 +57,7 @@ namespace MetroidDX.GameInput
             playerActions.FindAction("AngleAimDown").canceled -= playerController.OnAngleAimDownCancel;
             playerActions.FindAction("MoonWalk").started -= playerController.OnMoonWalkStart;
             playerActions.FindAction("MoonWalk").canceled -= playerController.OnMoonWalkCancel;
+            playerActions.FindAction("Interact").started -= playerController.OnInteract;
         }
         public void AddToUnscaledActions(byte id, Action action)
         {

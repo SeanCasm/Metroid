@@ -14,12 +14,10 @@ namespace MetroidDX.Enemies
         private new void OnEnable()
         {
             base.OnEnable();
-            pDetect.OnOut += BackToPatrol;
         }
         private new void OnDisable()
         {
             base.OnDisable();
-            pDetect.OnOut -= BackToPatrol;
         }
         protected override void Animation_Attack()
         {
@@ -35,6 +33,7 @@ namespace MetroidDX.Enemies
                 yield return new WaitForSeconds(.2f);
                 i--;
             }
+            base.Animation_Attack();
         }
     }
 }
