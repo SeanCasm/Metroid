@@ -113,7 +113,6 @@ namespace MetroidDX.Enemies
             if (!frontHit.collider)
             {
                 Flip();
-                print("XD");
                 transform.position = middleHit.point;
             }
 

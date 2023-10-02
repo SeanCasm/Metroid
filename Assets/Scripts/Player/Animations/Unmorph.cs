@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using MetroidDX.Player;
 using UnityEngine;
 
@@ -16,13 +14,7 @@ public class Unmorph : StateMachineBehaviour
     {
         if (stateInfo.normalizedTime >= .9f)
         {
-            if (playerController.IsMoving)
-            {
-                playerController.GroundState = GroundState.Stand;
-                animator.SetTrigger("DoStand");
-            }
-            else
-                playerController.GroundState = GroundState.Crouched;
+            playerController.SetNextGroundState();
         }
 
     }

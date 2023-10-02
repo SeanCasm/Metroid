@@ -1,6 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
-using MetroidDX.Data;
 using MetroidDX.Game.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;

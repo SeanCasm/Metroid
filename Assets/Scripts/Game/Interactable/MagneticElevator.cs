@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Data;
 using Unity.Burst;
+using Unity.Services.Analytics.Platform;
 using UnityEngine;
 namespace MetroidDX.Game.Interactable
 {
@@ -8,39 +10,44 @@ namespace MetroidDX.Game.Interactable
     [RequireComponent(typeof(AudioSource))]
     public class MagneticElevator : MonoBehaviour
     {
-        [SerializeField] bool upwards = true;
+        [Tooltip("Positive means upwards and Negative means downwards")]
         [SerializeField] float speed = 1f;
         [SerializeField] Rigidbody2D rigidbody2D;
         [SerializeField] AudioSource audioSource;
-        [SerializeField] Transform target;
-
-        private Vector2 direction;
-        private GameObject child;
+        private bool activated, isMoving;
         private void Start()
         {
-            direction = upwards ? Vector2.up : Vector2.down;
             audioSource.loop = true;
-            child = gameObject.GetChild(0);
-            child.transform.SetParent(null);
         }
         public void StartTravel()
         {
+            activated = !activated;
+            isMoving = true;
             StartCoroutine(nameof(Travel));
         }
-        private void OnDestroy()
+        private void OnCollisionEnter2D(Collision2D other)
         {
-            Destroy(child);
+            if (other.collider.CompareTag("Suelo"))
+            {
+                isMoving = false;
+                var player = GameEssentials.current.playerController;
+                player.ResetState();
+                player.transform.SetParent(null);
+                player.ElevatorExit();
+                rigidbody2D.velocity = Vector2.zero;
+            }
         }
         IEnumerator Travel()
         {
-            float time = 0;
-            Vector2 targetPos = target.position;
             audioSource.Play();
-            while (true)
+            RuntimeData.instance.UpdateInteractableObject(transform.position.GetHashCode(), activated);
+            rigidbody2D.bodyType = RigidbodyType2D.Dynamic;
+            var player = GameEssentials.current.playerController;
+            player.OnElevator(transform.position + Vector3.up * .08f);
+            player.transform.SetParent(transform);
+            while (isMoving)
             {
-                Vector2 pos = Vector2.MoveTowards(rigidbody2D.position, targetPos, speed * Time.deltaTime);
-                rigidbody2D.position = pos;
-                time += Time.deltaTime;
+                rigidbody2D.velocity = new(0, speed * Time.deltaTime);
                 yield return null;
             }
         }

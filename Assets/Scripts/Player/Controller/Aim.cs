@@ -8,7 +8,7 @@ namespace MetroidDX.Player
     public class Aim
     {
         public AngleAim AngleAimState { get; set; } = AngleAim.None;
-        public bool IsAiming => AngleAimState != AngleAim.None && aimUpDown != 0;
+        public bool IsAiming => AngleAimState != AngleAim.None || aimUpDown != 0;
         public int aimUpDown { get; private set; }
         public int angleAim { get; private set; }
         private Action CheckAimUp;

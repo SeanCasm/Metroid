@@ -27,7 +27,7 @@ namespace MetroidDX.Player
         [SerializeField] float timeRunAiming;
         [SerializeField] UnityEvent<int, int> missileSupplyTextChange;
         [SerializeField] UnityEvent<int, int> superSupplyTextChange;
-        public Action OnStand;
+        private Action OnStand;
         private LimitedAmmo ammo;
         private int countableID;
         public GameObject beamToShoot { get; set; }
@@ -99,6 +99,7 @@ namespace MetroidDX.Player
             pressCount = -1;
             DisableSelection();
         }
+        public void InvokeOnStand() => OnStand?.Invoke();
         public void TakeFromCrystalFlash(int id) => limitedAmmo[id].Take(1);
         public int AmmoRemaining(int id) => limitedAmmo[id].remainingToMax;
         public void UpdateMissiles(int amount) => limitedAmmo[0].Add(amount);
@@ -172,7 +173,7 @@ namespace MetroidDX.Player
             {
                 if (ammo.hasAmmo && ammo.selected)
                 {
-                    GameObject mb = Instantiate(ammo.ammoPrefab, firePoint.position, Quaternion.identity) as GameObject;
+                    Instantiate(ammo.ammoPrefab, firePoint.position, Quaternion.identity);
                     limitedAmmo.TryGetValue(0, out LimitedAmmo lAmmo);
                     limitedAmmo.TryGetValue(0, out LimitedAmmo lAmmoSuperM);
                     limitedAmmo.TryGetValue(0, out LimitedAmmo lAmmoSuperB);
