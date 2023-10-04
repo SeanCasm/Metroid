@@ -43,6 +43,7 @@ namespace MetroidDX.Player
         public bool FirstSpaceJump { get; set; }
         public bool IsScrewLocked { get; set; }
         public bool IsSpaceLocked { get; set; }
+        public bool CanJump { get; set; } = true;
         private bool screwEnable, spaceEnable, isJumping, dashEnable;
         private bool SpaceJump => IsSpinJumping && spaceEnable && !screwEnable && !IsSpaceLocked;
         private bool ScrewAttack => IsSpinJumping && screwEnable && !IsScrewLocked;
@@ -201,6 +202,9 @@ namespace MetroidDX.Player
         public void DisableDash() => dashEnable = false;
         public void OnJumpStart(InputAction.CallbackContext context)
         {
+            if (!CanJump)
+                return;
+
             if (context.started)
             {
                 if (playerController.IsStanded || playerController.IsMorphballed)
@@ -215,6 +219,9 @@ namespace MetroidDX.Player
         }
         public void OnJumpCancel(InputAction.CallbackContext context)
         {
+            if (!CanJump)
+                return;
+
             if (context.canceled && playerController.GroundState != GroundState.Crouched)
                 StartCoroutine(nameof(CancelJumpDelay));
         }

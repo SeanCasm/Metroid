@@ -162,7 +162,7 @@ Transform:
   - {fileID: 4021750828485395963}
   - {fileID: 2014258364}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2729301100830917852
 SpriteRenderer:
@@ -248,6 +248,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3527a80539ef11d48a1328a956cd3963, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  permaActive: 0
 --- !u!114 &6008646322838609603
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -292,6 +293,7 @@ GameObject:
   - component: {fileID: 4021750828485395963}
   - component: {fileID: 8672127652089555706}
   - component: {fileID: 2579861019327866610}
+  - component: {fileID: 2885217081092014691}
   m_Layer: 7
   m_Name: damage
   m_TagString: Untagged
@@ -353,3 +355,24 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.12, y: 0.12}
   m_EdgeRadius: 0
+--- !u!50 &2885217081092014691
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5991213349762917538}
+  m_BodyType: 2
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
