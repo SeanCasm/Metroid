@@ -202,7 +202,7 @@ Transform:
   - {fileID: 7278545551737814706}
   - {fileID: 6600482516268216738}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &4006037521312536419
 SpriteRenderer:
@@ -268,7 +268,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f05e5ec1fb2b9a4cab55d546eb95c63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  waterSlowAffected: 1
+  waterSlowAffected: 0
   detectPlayer: 1
   speed: 0
   attack: {fileID: 0}
@@ -525,6 +525,9 @@ MonoBehaviour:
       m_Calls: []
   freeze: {fileID: 0}
   rigidCol: {fileID: 0}
+  onDeathRegister:
+    m_PersistentCalls:
+      m_Calls: []
   collideDamage: 33
 --- !u!82 &8982663333402679165
 AudioSource:

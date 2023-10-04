@@ -556,16 +556,23 @@ namespace MetroidDX.Player
 
         private void DoAngleAim(int v)
         {
+            if (v == 0)
+                return;
             if (IsMorphballed)
             {
                 if (!groundOverHead)
                 {
-                    NextGroundState = GroundState.Crouched;
+                    if (isGrounded)
+                    {
+                        CancelHorizontalDelayed();
+                        NextGroundState = GroundState.Crouched;
+                    }
+                    else
+                        NextGroundState = GroundState.Stand;
+
                     StartUnmorphAnim();
                     handCannon.InvokeOnStand();
                 }
-                if (isGrounded)
-                    CancelHorizontalDelayed();
 
                 if (v == 1) aim.DoAngleAimUp();
                 else aim.DoAngleAimDown();
@@ -660,7 +667,6 @@ namespace MetroidDX.Player
             }
             currentSpeed = speed;
         }
-        //TODO:
         private void HandleCrouchAnim(bool up)
         {
             switch (GroundState)

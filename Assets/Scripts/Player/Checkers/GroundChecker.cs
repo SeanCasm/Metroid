@@ -178,7 +178,7 @@ namespace MetroidDX.Player
                     midGroundAngle *= -1;
 
                 midGroundAngle = Mathf.RoundToInt(midGroundAngle);
-                onSlope = midGroundAngle > 0;
+                onSlope = midGroundAngle != 0;
             }
             if (!firstSlope && onSlope)
             {

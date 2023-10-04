@@ -118,15 +118,12 @@ namespace MetroidDX.Enemies
 
             if (middleHit)
             {
-                float midGroundAngle = Vector2.SignedAngle(middleHit.normal * upsideDown, transform.up);
+                float midGroundAngle = Vector2.SignedAngle(middleHit.normal * upsideDown, transform.up * upsideDown);
                 slopePerp = Vector2.Perpendicular(middleHit.normal).normalized * upsideDown;
                 if (slopePerp.y * dir < 0)
                     midGroundAngle *= -1;
                 midGroundAngle = Mathf.RoundToInt(midGroundAngle);
-                onSlope = Mathf.Approximately(Mathf.Abs(midGroundAngle), 45)
-                || Mathf.Approximately(Mathf.Abs(midGroundAngle), 30)
-                || Mathf.Approximately(Mathf.Abs(midGroundAngle), 90)
-                || Mathf.Approximately(Mathf.Abs(midGroundAngle), 135);
+                onSlope = midGroundAngle != 0;
                 transform.position = new Vector3(transform.position.x, middleHit.point.y);
             }
             if (!positionFix && onSlope)
