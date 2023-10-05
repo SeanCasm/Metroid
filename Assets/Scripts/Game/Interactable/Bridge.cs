@@ -1,19 +1,18 @@
 using System.Collections;
-using System.Collections.Generic;
 using MetroidDX.Data;
 using UnityEngine;
 namespace MetroidDX.Game.Interactable
 {
     [RequireComponent(typeof(AudioSource))]
     [RequireComponent(typeof(Rigidbody2D))]
-    public class Bridge : MonoBehaviour
+    public class Bridge : MonoBehaviour, IInteractable
     {
         [SerializeField] AudioSource audioSource;
         [SerializeField] Rigidbody2D rigidbody2D;
         [SerializeField] Transform startPoint, endPoint;
         [SerializeField] float time;
         private bool activated, isMoving;
-        public void Move()
+        public void UpdateStatus()
         {
             if (!isMoving)
             {
@@ -26,6 +25,7 @@ namespace MetroidDX.Game.Interactable
                 isMoving = true;
             }
         }
+
         IEnumerator MoveBridge()
         {
             float t = 0;

@@ -18,8 +18,7 @@ namespace MetroidDX.Enemies
         }
         private void OnTriggerEnter2D(Collider2D other)
         {
-            Bomb bomb;
-            bool isBomb = other.TryGetComponent<Bomb>(out bomb);
+            bool isBomb = other.TryGetComponent(out Bomb bomb);
             if (isBomb)
             {
                 metroidIA.canCheck = false;

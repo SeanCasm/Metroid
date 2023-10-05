@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 namespace MetroidDX.Game.Scenario
 {
-    public class Laser : MonoBehaviour
+    public class Laser : MonoBehaviour, IInteractable
     {
         [SerializeField] float resizeTime;
         [SerializeField] float idleTime = 3, blindSpeed = .025f;
@@ -18,14 +18,15 @@ namespace MetroidDX.Game.Scenario
         SpriteRenderer spriteRenderer;
         AudioSource audioSource;
         private Queue<Position> patternQueue = new();
+        private bool isEnabled = true;
         private float SizeY => spriteRenderer.size.y;
         float width = .16f;
         const float height = .08f;
         Transform parent => transform.parent;
         private void Start()
         {
-            audioSource = GetComponent<AudioSource>();
-            spriteRenderer = GetComponent<SpriteRenderer>();
+            audioSource ??= GetComponent<AudioSource>();
+            spriteRenderer ??= GetComponent<SpriteRenderer>();
             spriteRenderer.material.SetColor("_Color", color);
             pattern.ForEach(item => patternQueue.Enqueue(item));
             laserPosition = pattern[0];
@@ -44,7 +45,7 @@ namespace MetroidDX.Game.Scenario
             float particles = rateOverTime / resizeTime;
             UpdateQueue();
             yield return new WaitForSeconds(idleTime);
-            while (true)
+            while (isEnabled)
             {
 
                 float currentFade = spriteRenderer.material.GetFloat("_Fade");
@@ -126,7 +127,12 @@ namespace MetroidDX.Game.Scenario
                     break;
             }
         }
-
+        public void UpdateStatus()
+        {
+            isEnabled = !isEnabled;
+            if (isEnabled)
+                Start();
+        }
         public enum Position
         {
             Top, Right, Down, Left

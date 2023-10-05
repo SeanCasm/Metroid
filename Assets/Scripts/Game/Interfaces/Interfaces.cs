@@ -8,6 +8,10 @@ public interface IPooleable
 {
     Transform parent { get; set; }
 }
+public interface IInteractable
+{
+    void UpdateStatus();
+}
 public interface IFullable
 {
     void SetFullCapacity();

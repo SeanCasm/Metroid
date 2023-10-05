@@ -143,8 +143,8 @@ namespace MetroidDX.Player.Health
                 SetDamage(amount);
             }
         }
-        public void TakeConstantly(int damageAmount) => SetDamage(damageAmount);
-        public void TakeByBurn(int damageAmount) => Damage(damageAmount, false);
+        public void TakeByBurn(int damageAmount) => Damage(damageAmount, true);
+        public void TakeByDrain(int damageAmount) => Damage(damageAmount, false);
         /// <summary>
         /// Adds health points to player health count
         /// </summary>
@@ -192,27 +192,10 @@ namespace MetroidDX.Player.Health
                 }
             }
         }
-        public void ConstantDamage(RepeatedDamage r)
-        {
-            StartCoroutine(nameof(StartConstantDamage), r);
-        }
-        public void CancelDamage()
-        {
-            StopCoroutine(nameof(StartConstantDamage));
-        }
-        private IEnumerator StartConstantDamage(RepeatedDamage r)
-        {
-            int counter = 0;
-            while (counter < r.rounds)
-            {
-                yield return new WaitForSeconds(r.rate);
-                SetDamage(r.amount);
-                counter++;
-            }
-        }
+
         private void SetDamage(int amount)
         {
-            Damage(amount);
+            Damage(amount, false);
             StartCoroutine("InvulnerableFeedback");
 
             if (!audioPlayer.isPlaying)
@@ -224,10 +207,11 @@ namespace MetroidDX.Player.Health
         }
         private void Damage(int amount, bool burnDamage = true)
         {
-            if (skinSwapper.IsUsingGravity && burnDamage)
-                amount = (int)(amount * 0.75f);
-            if (skinSwapper.IsUsingVaria && !burnDamage)
+            if (skinSwapper.IsUsingVaria && burnDamage)
                 return;
+            if (skinSwapper.IsUsingGravity)
+                amount = (int)(amount * 0.75f);
+
             health -= amount;
 
             if (CurrentHealth <= 0)
@@ -261,17 +245,5 @@ namespace MetroidDX.Player.Health
         {
         }
         #endregion
-    }
-    public class RepeatedDamage
-    {
-        public RepeatedDamage(int amount, int rounds, float rate)
-        {
-            this.amount = amount;
-            this.rounds = rounds;
-            this.rate = rate;
-        }
-        public int amount { get; private set; }
-        public int rounds { get; private set; }
-        public float rate { get; private set; }
     }
 }

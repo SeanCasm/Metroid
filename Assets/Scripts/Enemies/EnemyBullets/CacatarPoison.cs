@@ -1,23 +1,33 @@
 using System.Collections;
-using System.Collections.Generic;
 using MetroidDX.Player.Health;
 using UnityEngine;
 namespace MetroidDX.Enemies
 {
-    public class CacatarPoison : Weapon
+    [RequireComponent(typeof(AudioSource))]
+    public class CacatarPoison : MonoBehaviour
     {
         [Header("Damage settings")]
         [SerializeField] float rate = 1.25f;
         [SerializeField] int poison = 2, rounds = 4;
-
-        private new void OnTriggerEnter2D(Collider2D other)
+        [SerializeField] AudioSource audioSource;
+        public void OnPlayerCollision(Collider2D coll)
         {
-            base.OnTriggerEnter2D(other);
-            if (other.CompareTag("Player"))
+            transform.SetParent(null);
+            PlayerHealth playerHealth = coll.GetComponentInParent<PlayerHealth>();
+            StartCoroutine(nameof(StartConstantDamage), playerHealth);
+        }
+        private IEnumerator StartConstantDamage(PlayerHealth playerHealth)
+        {
+            int counter = 0;
+            while (counter < rounds)
             {
-                PlayerHealth playerHealth = other.GetComponentInParent<PlayerHealth>();
-                playerHealth.ConstantDamage(new RepeatedDamage(poison, rounds, rate));
+                yield return new WaitForSeconds(rate);
+                if (!audioSource.isPlaying)
+                    audioSource.Play();
+                playerHealth.TakeByDrain(poison);
+                counter++;
             }
+            Destroy(gameObject);
         }
 
     }

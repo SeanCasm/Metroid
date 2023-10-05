@@ -9,6 +9,7 @@ namespace MetroidDX.Enemies.IA
         [Header("Configuration")]
         [SerializeField] float damageDelay;
         [SerializeField] float sideRotation, catchRadius;
+        [SerializeField] int drainAmount = 1;
         [SerializeField] Transform catchPlayer;
         [SerializeField] LayerMask playerLayer;
         [SerializeField] Collider2D hurtbox;
@@ -35,14 +36,16 @@ namespace MetroidDX.Enemies.IA
             if (canCheck && Time.timeScale > 0)
             {
                 var hit = Physics2D.OverlapCircle(catchPlayer.position, catchRadius, playerLayer);
-                onPlayer = hit != null ? true : false;
+                onPlayer = hit != null;
                 if (onPlayer && !IsInvoking(nameof(Damage)))
                 {
+                    hurtbox.isTrigger = true;
                     InvokeRepeating(nameof(Damage), damageDelay, damageDelay);
                     anim.SetFloat("Anim speed", 2f);
                 }
                 else if (!onPlayer)
                 {
+                    hurtbox.isTrigger = false;
                     CancelInvoke(nameof(Damage));
                     anim.SetFloat("Anim speed", 1f);
                 }
@@ -80,7 +83,8 @@ namespace MetroidDX.Enemies.IA
         }
         void Damage()
         {
-            pHealth.TakeConstantly(enemyHealth.collideDamage);
+            enemyHealth.Take(-drainAmount / 2);
+            pHealth.TakeByDrain(drainAmount);
         }
     }
 }

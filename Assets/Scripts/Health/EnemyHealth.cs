@@ -70,8 +70,11 @@ namespace MetroidDX.Enemies
         {
             if (other.CompareTag("Player") && !freezed)
             {
-                PlayerKnockBack playerKnockBack = other.GetComponent<PlayerKnockBack>();
-                playerKnockBack.TryHitPlayer(collideDamage, transform.position.x, inv);
+                if (collideDamage > 0)
+                {
+                    PlayerKnockBack playerKnockBack = other.GetComponent<PlayerKnockBack>();
+                    playerKnockBack.TryHitPlayer(collideDamage, transform.position.x, inv);
+                }
                 playerBox = other;
                 isInside = true;
             }

@@ -4,6 +4,8 @@ using MetroidDX.Game;
 using MetroidDX.Game.Weapon;
 using MetroidDX.Player;
 using UnityEngine;
+using UnityEngine.Events;
+
 namespace MetroidDX.Enemies
 {
     public class Weapon : WeaponBase<int>, IPooleable
@@ -12,6 +14,7 @@ namespace MetroidDX.Enemies
         [SerializeField] bool pooleable;
         [SerializeField] bool canDestroyBeams;
         [SerializeField] GameObject collisionParticles;
+        [SerializeField] UnityEvent<Collider2D> onPlayerCollision;
         [Header("Drop settings")]
         [SerializeField] bool dropeable;
         [SerializeField] DropProbs dropProbs;
@@ -42,8 +45,7 @@ namespace MetroidDX.Enemies
 
         protected void OnTriggerEnter2D(Collider2D collision)
         {
-            Player.Weapon.Projectil weapon;
-            bool isPlayerWeapon = collision.TryGetComponent<Player.Weapon.Projectil>(out weapon);
+            bool isPlayerWeapon = collision.TryGetComponent(out Player.Weapon.Projectil weapon);
             Vector2 impactPoint = collision.ClosestPoint(transform.position);
             if (canDestroyBeams && isPlayerWeapon)
             {
@@ -64,6 +66,7 @@ namespace MetroidDX.Enemies
             switch (collision.tag)
             {
                 case "Player":
+                    onPlayerCollision?.Invoke(collision);
                     InstantiateParticles();
                     SetCollisionDamage(collision);
                     break;
