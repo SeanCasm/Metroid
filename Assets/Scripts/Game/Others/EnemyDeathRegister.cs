@@ -16,8 +16,11 @@ namespace MetroidDX.Enemies
         public void OnDeathDestroyed()
         {
             RuntimeData.instance.AddEnemy(Id);
-            var hit = Physics2D.Raycast(transform.position, Vector2.down, 1f, groundLayer);
-            Instantiate(item, hit.point, Quaternion.identity, null);
+            if (item != null)
+            {
+                var hit = Physics2D.Raycast(transform.position, Vector2.down, 1f, groundLayer);
+                Instantiate(item, hit.point, Quaternion.identity, null);
+            }
         }
     }
 }

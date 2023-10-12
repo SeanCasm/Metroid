@@ -3,12 +3,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using MetroidDX.Player.Weapon;
 using MetroidDX.Enemies;
+using MetroidDX.Player.Health;
 
 public class SuperBomb : Bomb
 {
     #region Unity methods
     private Collider2D coll2D;
-    private Queue<EnemyHealth> enemies = new Queue<EnemyHealth>();
+    private List<EnemyHealth> enemies = new();
+    private PlayerHealth playerHealth;
     new void Start()
     {
         base.Start();
@@ -17,7 +19,7 @@ public class SuperBomb : Bomb
     new private void OnEnable()
     {
         base.OnEnable();
-        InvokeRepeating("RepeatingDamage", .25f, .25f);
+        InvokeRepeating(nameof(RepeatingDamage), .25f, .25f);
     }
     new void OnTriggerEnter2D(Collider2D col)
     {
@@ -25,16 +27,10 @@ public class SuperBomb : Bomb
         {
             EnemyHealth health = col.GetComponent<EnemyHealth>();
             if (health != null)
-                enemies.Enqueue(health);
+                enemies.Add(health);
         }
-    }
-    private void OnTriggerExit2D(Collider2D col)
-    {
-        if (col.CompareTag("Enemy") && enemies.Count > 0)
-        {
-            var enemy = enemies.Dequeue();
-            TryDoDamage(damage, enemy, beamType);
-        }
+        if (col.CompareTag("Player"))
+            playerHealth = col.GetComponentInParent<PlayerHealth>();
     }
     #endregion
     private void Explode()
@@ -53,6 +49,11 @@ public class SuperBomb : Bomb
     #endregion
     private void RepeatingDamage()
     {
-        coll2D.enabled = !coll2D.enabled;
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            var enemy = enemies[i];
+            TryDoDamage(damage, enemy, beamType);
+        }
+        playerHealth?.TakeByBurn(3);
     }
 }

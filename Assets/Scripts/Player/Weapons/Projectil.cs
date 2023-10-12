@@ -51,9 +51,8 @@ namespace MetroidDX.Player.Weapon
         {
             if (collision.CompareTag("Enemy"))
             {
-                BodyShield bs;
                 EnemyHealth health = collision.GetComponent<EnemyHealth>();
-                bool hasShield = collision.TryGetComponent<BodyShield>(out bs);
+                bool hasShield = collision.TryGetComponent(out BodyShield bs);
                 Vector2 impactPoint = collision.ClosestPoint(transform.position);
                 if (hasShield)
                 {

@@ -18,14 +18,14 @@ namespace MetroidDX.Game.UI
             RuntimeData.instance.CurrentSlot = slotIndex;
             mainScene.LoadIntroNewGame();
             MenuHandler.current.NavigationMenu = NavigationMenu.None;
-            RuntimeData.instance.choosedData = defaultKit;
+            RuntimeData.instance.SelectedData = defaultKit;
         }
         public void ChooseExpert()
         {
             RuntimeData.instance.CurrentSlot = slotIndex;
             mainScene.LoadIntroNewGame();
             MenuHandler.current.NavigationMenu = NavigationMenu.None;
-            RuntimeData.instance.choosedData = expertKit;
+            RuntimeData.instance.SelectedData = expertKit;
         }
     }
 }

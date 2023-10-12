@@ -49,7 +49,7 @@ namespace MetroidDX.Game.Scenario
         {
             while (true)
             {
-                playerH.TakeByBurn(damage);
+                playerH.TakeByDrain(damage);
                 audioSource.Play();
                 yield return new WaitForSeconds(rate);
             }

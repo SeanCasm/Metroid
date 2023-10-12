@@ -1,9 +1,7 @@
-using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Game.Map;
 using MetroidDX.Game.Scenes;
 using UnityEngine;
-using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace MetroidDX.Data
@@ -11,19 +9,20 @@ namespace MetroidDX.Data
     public class RuntimeData : MonoBehaviour
     {
         public static RuntimeData instance;
-        public BaseData choosedData { get; set; }
+        public BaseData SelectedData { get; set; }
         public static bool newGame, recentlyLoadedGame;
         public int CurrentSlot { get; set; }
         public PersistentData GameData { get; set; }
-        public GameObject currentScenario { get; set; }
+        public GameObject CurrentScenario { get; set; }
         public CurrentZone Scenario { get; set; }
         public Vector2 Position { get; set; }
-        public List<int> tasks { get; private set; } = new();
+        public List<int> Tasks { get; private set; } = new();
         public Dictionary<int, bool> InteractableObjects { get; private set; } = new();
         public List<int> DefeatedBosess { get; private set; } = new();
         public List<int> MapStations { get; private set; } = new();
         public List<int> OpenedDoors { get; private set; } = new();
         public List<int> Gadoras { get; private set; } = new();
+        public bool IsFinalMission { get; set; }
         public void UpdateInteractableObject(int id, bool activated)
         {
             if (InteractableObjects.ContainsKey(id))
@@ -70,12 +69,12 @@ namespace MetroidDX.Data
         }
         public void UnloadScenario()
         {
-            Destroy(currentScenario);
+            Destroy(CurrentScenario);
         }
         public CurrentZone LoadScenarioToRuntimeData(AsyncOperationHandle<GameObject> obj)
         {
-            currentScenario = obj.Result;
-            ScenarioInfo scn = currentScenario.GetComponent<ScenarioInfo>();
+            CurrentScenario = obj.Result;
+            ScenarioInfo scn = CurrentScenario.GetComponent<ScenarioInfo>();
             string prefabPath = scn.PrefabPath;
             Scenario = new CurrentZone(prefabPath, scn.scenarioName);
             return Scenario;
@@ -86,9 +85,9 @@ namespace MetroidDX.Data
             {
                 recentlyLoadedGame = false;
 
-                GameEssentials.current.handCannon.LoadDefaultData(choosedData);
-                GameEssentials.current.playerInventory.LoadDefaultData(choosedData);
-                GameEssentials.current.playerHealth.LoadDefaultData(choosedData);
+                GameEssentials.current.handCannon.LoadDefaultData(SelectedData);
+                GameEssentials.current.playerInventory.LoadDefaultData(SelectedData);
+                GameEssentials.current.playerHealth.LoadDefaultData(SelectedData);
             }
             else
             {

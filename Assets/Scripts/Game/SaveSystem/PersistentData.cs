@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using MetroidDX.Game.Map;
 using MetroidDX.Player.Health;
 using MetroidDX.Player;
@@ -28,8 +27,11 @@ namespace MetroidDX.Data
         public List<int> doorsUnlocked = new();
         public string timeString;
         public float time;
+        public bool IsFinalMission;
         public PersistentData(PlayerInventory inventory, PlayerHealth health, GameMapData map, HandCannon gun)
         {
+            IsFinalMission = RuntimeData.instance.IsFinalMission;
+
             actualRoom = RuntimeData.instance.Scenario.prefabPath;
 
             ammunition = gun.limitedAmmo.ToDictionary(

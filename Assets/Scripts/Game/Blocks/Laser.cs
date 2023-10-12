@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Enemies;
 using UnityEngine;
+using UnityEngine.Rendering;
 namespace MetroidDX.Game.Scenario
 {
     public class Laser : MonoBehaviour, IInteractable
@@ -8,11 +10,11 @@ namespace MetroidDX.Game.Scenario
         [SerializeField] float resizeTime;
         [SerializeField] float idleTime = 3, blindSpeed = .025f;
         [SerializeField] ParticleSystem particleSystem;
-        [SerializeField] bool permaActive;
+        [SerializeField] bool permaActive, permaChecking;
         [Tooltip("Loopable pattern list")]
         [SerializeField] List<Position> pattern = new();
         [SerializeField] BoxCollider2D box;
-        [SerializeField] LayerMask groundLayer = 4;
+        [SerializeField] LayerMask groundLayer;
         Position laserPosition;
         Color color;
         SpriteRenderer spriteRenderer;
@@ -22,7 +24,8 @@ namespace MetroidDX.Game.Scenario
         private float SizeY => spriteRenderer.size.y;
         float width = .16f;
         const float height = .08f;
-        Transform parent => transform.parent;
+        Transform Parent => transform.parent;
+        public Vector3 CurrentPos => transform.position;
         private void Start()
         {
             audioSource ??= GetComponent<AudioSource>();
@@ -35,8 +38,18 @@ namespace MetroidDX.Game.Scenario
                 StartCoroutine(nameof(SwapPosition));
             else
                 CalculateLaserDistance();
-        }
 
+            if (permaChecking)
+                StartCoroutine(nameof(ConstantLaserCheck));
+        }
+        private IEnumerator ConstantLaserCheck()
+        {
+            while (true)
+            {
+                CalculateLaserDistance();
+                yield return null;
+            }
+        }
         private IEnumerator SwapPosition()
         {
             float speed = height / resizeTime;
@@ -79,17 +92,26 @@ namespace MetroidDX.Game.Scenario
                 yield return new WaitForSeconds(idleTime);
             }
         }
-        private void CalculateLaserDistance()
+        private void DrawLaser(Vector2 point)
         {
-            var hit = Physics2D.Raycast(transform.position + .01f * transform.right.normalized, transform.right.normalized, 3f, groundLayer);
-            float distance = Vector2.Distance(transform.position, hit.point);
+            float distance = Vector2.Distance(CurrentPos, point);
 #if UNITY_EDITOR
-            Debug.DrawRay(transform.position, transform.right * distance, Color.green, 3f);
+            Debug.DrawRay(CurrentPos, transform.right * distance, Color.green, 1f);
 #endif
             width = distance;
             spriteRenderer.size = new Vector2(width, SizeY);
             box.size = new Vector2(width, height / 2);
             box.transform.localPosition = new Vector3(width / 2, 0);
+        }
+        public void CalculateLaserDistance()
+        {
+            var hit = Physics2D.Raycast(CurrentPos + .01f * transform.right.normalized, transform.right.normalized, 3f, groundLayer);
+            if (hit.collider != null)
+                DrawLaser(hit.point);
+        }
+        public void RecalculateLaserDistance(Vector2 hit)
+        {
+            DrawLaser(hit);
         }
         private void UpdateParticlesEmission(float particles)
         {
@@ -114,16 +136,16 @@ namespace MetroidDX.Game.Scenario
             switch (laserPosition)
             {
                 case Position.Top:
-                    parent.eulerAngles = new Vector3(0, 0, 90);
+                    Parent.eulerAngles = new Vector3(0, 0, 90);
                     break;
                 case Position.Right:
-                    parent.eulerAngles = Vector3.zero;
+                    Parent.eulerAngles = Vector3.zero;
                     break;
                 case Position.Down:
-                    parent.eulerAngles = new Vector3(0, 0, -90);
+                    Parent.eulerAngles = new Vector3(0, 0, -90);
                     break;
                 case Position.Left:
-                    parent.eulerAngles = new Vector3(0, 0, 180);
+                    Parent.eulerAngles = new Vector3(0, 0, 180);
                     break;
             }
         }

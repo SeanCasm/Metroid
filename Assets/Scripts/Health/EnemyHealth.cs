@@ -160,6 +160,8 @@ namespace MetroidDX.Enemies
         }
         public override void Take(float amount)
         {
+            if (health <= 0)
+                return;
             health -= amount;
             OnDamage?.Invoke();
             if (audioSource.clip != null && !audioSource.isPlaying)
