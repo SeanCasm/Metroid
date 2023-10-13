@@ -314,20 +314,23 @@ namespace MetroidDX.Player
 
             groundChecker.canCheckGround = true;
         }
-        public void SetDamageState(Vector2 knockBackForce)
+        public void SetDamageState(Vector2 knockBackForce, bool stunned = false)
         {
             PlayerControllerInput.instance.Disable();
             HandCannonInput.instance.SetFire(false);
             Status = Status.Hurt;
             Rigid.velocity = Vector2.zero;
             groundChecker.canCheckGround = false;
-            if (!IsMorphballed)
+            if (!IsMorphballed || stunned)
                 anim.SetTrigger("Hitted");
 
             if (!groundOverHead)
                 Rigid.AddForce(knockBackForce);
 
-            Invoke(nameof(RestoreValuesAfterHit), 0.33f);
+            if (!stunned)
+                Invoke(nameof(RestoreValuesAfterHit), 0.33f);
+            else
+                Stun();
         }
         public void SetDeathState()
         {
@@ -387,6 +390,19 @@ namespace MetroidDX.Player
             handCannon.TryResetAfterPlayerHurt();
             groundChecker.canCheckGround = enabled = true;
         }
+        private IEnumerator WaitForLandOnGroundAfterHurt()
+        {
+            yield return new WaitForSeconds(.33f);
+            Rigid.velocity = Vector2.zero;
+            anim.Play("Stun", 0, 0);
+            yield return new WaitForSeconds(2);
+            if (groundChecker.groundOverHead)
+                anim.Play(crouch);
+            else
+                anim.Play("Stun_recover", 0, 0);
+
+            RestoreValuesAfterHit();
+        }
         public void Freeze(bool freeze)
         {
             gameObject.GetChild(0).GetComponent<AudioSource>().mute = freeze;
@@ -426,6 +442,8 @@ namespace MetroidDX.Player
             shinespark.CancelCharge();
             powerState.currentPower = PowerState.None;
         }
+        private void Stun() => StartCoroutine(nameof(WaitForLandOnGroundAfterHurt));
+
         public float RunningVelocity(float xInput, float slow) => xInput * (currentSpeed * slow);
         public float MoonWalkVelocity(float xInput, float slow) => xInput * (currentSpeed / 3 * slow);
         public void SetSpeedToDefault() => maxSpeed = runningSpeed;

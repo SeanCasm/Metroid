@@ -8,4 +8,6 @@ public class Suit : ScriptableObject
     public Sprite[] suitLeft, suitRight;
     public Sprite[] deathSprites;
     public int priority;
+    [Range(0, 1)]
+    public float stuntProb = 1;
 }

@@ -16,7 +16,7 @@ namespace MetroidDX.Player
         private PlayerController pCont;
         private List<Sprite> suitLeft = new();
         private List<Sprite> suitRight = new();
-        private List<Suit> suitsSelected = new();
+        public List<Suit> suitsSelected = new();
         public Suit CurrentSuit { get; private set; }
         public event Action<bool> OnVariaSelected;
         public event Action<bool, Collider2D> OnGravitySelected;

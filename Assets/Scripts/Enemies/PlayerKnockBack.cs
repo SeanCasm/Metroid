@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using MetroidDX.Enemies;
 using MetroidDX.Events;
 using MetroidDX.Player.Health;
@@ -10,6 +11,7 @@ namespace MetroidDX.Player
     {
         #region Properties
         [SerializeField] PlayerHealth health;
+        [SerializeField] SkinSwapper skinSwapper;
         [SerializeField] float knockBackPowUp, knockBackPowHor;
         private float dir;
         private PlayerController player;
@@ -41,8 +43,11 @@ namespace MetroidDX.Player
             if (health.invulnerable)
                 return;
 
-            HitPlayer(transform.position.x, xPosition, damage);
+            float prob = Random.Range(0, 1);
+            bool stunned = prob < skinSwapper.CurrentSuit.stuntProb;
+            HitPlayer(transform.position.x, xPosition, damage, stunned);
         }
+
         public void TryHitPlayer(int damage, float xPosition)
         {
             bool onShinespark = powerState.currentPower == PowerState.Shinespark;
@@ -55,7 +60,7 @@ namespace MetroidDX.Player
 
             HitPlayer(transform.position.x, xPosition, damage);
         }
-        private void HitPlayer(float myXPosition, float collisionX, int damage)
+        private void HitPlayer(float myXPosition, float collisionX, int damage, bool stunned = false)
         {
             audioSource.Stop();
             health.Take(damage);
@@ -77,7 +82,7 @@ namespace MetroidDX.Player
             if (health.HasHealth)
             {
                 PlayerEvents.current.ResetController();
-                player.SetDamageState(new Vector2(dir * knockBackPowHor, knockBackPowUp));
+                player.SetDamageState(new Vector2(dir * knockBackPowHor, knockBackPowUp), stunned);
             }
             else
             {
