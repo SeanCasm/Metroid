@@ -85,7 +85,8 @@ namespace MetroidDX.Game.Scenario
         }
         protected void OnDisable()
         {
-            skinSwapper.OnGravitySelected -= PlayerUsingGravity;
+            if (skinSwapper)
+                skinSwapper.OnGravitySelected -= PlayerUsingGravity;
         }
         private void PlayerUsingGravity(bool isUsing, Collider2D coll)
         {

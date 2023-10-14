@@ -63,10 +63,12 @@ namespace MetroidDX.Player
             anim.speed = 1;
             anim.updateMode = AnimatorUpdateMode.UnscaledTime;
             anim.Play(deathS, 0, 0);
-            Invoke(nameof(StartDeathEndAnimation), startAnimationTime);
+            Time.timeScale = 0;
+            StartCoroutine(nameof(StartDeathEndAnimation));
         }
-        private void StartDeathEndAnimation()
+        IEnumerator StartDeathEndAnimation()
         {
+            yield return new WaitForSecondsRealtime(startAnimationTime);
             anim.Play(deathE);
         }
         private void Animation_Finished()

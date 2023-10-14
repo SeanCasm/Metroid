@@ -31,7 +31,7 @@ namespace MetroidDX.Game.Scenes
         public void LoadRetryScene()
         {
             inputModule.enabled = false;
-            AsyncOperation operation = SceneManager.LoadSceneAsync(2, LoadSceneMode.Single);
+            AsyncOperation operation = SceneManager.LoadSceneAsync(4, LoadSceneMode.Single);
         }
         private void LoadRoom(string roomPrefabPath)
         {
@@ -52,13 +52,10 @@ namespace MetroidDX.Game.Scenes
         }
         private IEnumerator GameDelay(AsyncOperationHandle<GameObject> obj)
         {
-            yield return new WaitForSecondsRealtime(.5f);
-            FadeAnimationCanvas.instance.StartFadeOut(() =>
-            {
-                CurrentZone c = RuntimeData.instance.LoadScenarioToRuntimeData(obj);
-                GameEvents.instance.RoomChange(c);
-            });
-            yield return new WaitForSeconds(.5f);
+            yield return new WaitForSecondsRealtime(1f);
+            CurrentZone c = RuntimeData.instance.LoadScenarioToRuntimeData(obj);
+            GameEvents.instance.RoomChange(c);
+            yield return new WaitUntil(() => FadeAnimationCanvas.instance.IsFadeOutCompleted);
             onSceneEnabled?.Invoke();
             inputModule.enabled = true;
             base.EnablePlayer();

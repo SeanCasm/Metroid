@@ -48,7 +48,7 @@ namespace MetroidDX.Enemies.IA
         {
             while (player != null)
             {
-                yield return new WaitForSeconds(3.5f);
+                yield return new WaitForSeconds(2);
                 Shoot();
             }
         }

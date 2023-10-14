@@ -8,6 +8,7 @@ namespace MetroidDX.Game.UI.Animations
     public class FadeAnimation : MonoBehaviour
     {
         protected Image blackScreen;
+        public bool IsFadeOutCompleted { get; set; }
         protected void Awake()
         {
             blackScreen = GetComponent<Image>();
@@ -41,6 +42,7 @@ namespace MetroidDX.Game.UI.Animations
         }
         protected IEnumerator FadeImage(bool fadeAway, float sc = 1f)
         {
+            IsFadeOutCompleted = false;
             // fade from opaque to transparent
             if (fadeAway)
             {
@@ -52,6 +54,8 @@ namespace MetroidDX.Game.UI.Animations
                     yield return null;
                 }
                 blackScreen.color = new Color(0, 0, 0, 0);
+                IsFadeOutCompleted = true;
+
             }
             // fade from transparent to opaque
             else
@@ -63,11 +67,12 @@ namespace MetroidDX.Game.UI.Animations
                     blackScreen.color = new Color(0, 0, 0, i);
                     yield return null;
                 }
-                blackScreen.color = new Color(0, 0, 0, 0);
+                blackScreen.color = new Color(0, 0, 0, 1);
             }
         }
         protected IEnumerator FadeImage(bool fadeAway, Action callback)
         {
+            IsFadeOutCompleted = false;
             // fade from opaque to transparent
             if (fadeAway)
             {
@@ -79,6 +84,7 @@ namespace MetroidDX.Game.UI.Animations
                     yield return null;
                 }
                 blackScreen.color = new Color(0, 0, 0, 0);
+                IsFadeOutCompleted = true;
             }
             // fade from transparent to opaque
             else

@@ -73,9 +73,9 @@ GameObject:
   - component: {fileID: 631231909578185010}
   - component: {fileID: 7634747292525298483}
   - component: {fileID: 4127814979773581403}
-  - component: {fileID: 6952247353795153082}
   - component: {fileID: 7323647548464003231}
   - component: {fileID: 6686887025984079657}
+  - component: {fileID: 6750544958571140107}
   m_Layer: 9
   m_Name: Krab feo
   m_TagString: Untagged
@@ -140,6 +140,7 @@ MonoBehaviour:
   detectPlayer: 0
   speed: 0.17
   attack: {fileID: 0}
+  useAnimator: 1
   direction: 1
   floorAware: 0.12
   wallAware: 0.09
@@ -147,26 +148,6 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 16392
---- !u!95 &6952247353795153082
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4446105887802695193}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 22100000, guid: e7877df2e396bf84ca8148220ea6a381, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!212 &7323647548464003231
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -315,6 +296,27 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &6750544958571140107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4446105887802695193}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: -3805761491334265852, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
+  - {fileID: 3943126929903725498, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
+  - {fileID: -36312903156229084, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
+  - {fileID: -2918721899305242553, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
+  - {fileID: 568524178139554620, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
+  killObject: 0
+  scaledTime: 1
 --- !u!1 &4873239217523688787
 GameObject:
   m_ObjectHideFlags: 0

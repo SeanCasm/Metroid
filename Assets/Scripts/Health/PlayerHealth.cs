@@ -212,7 +212,6 @@ namespace MetroidDX.Player.Health
                 amount = (int)(amount * 0.75f);
 
             health -= amount;
-
             if (CurrentHealth <= 0)
             {
                 health = 0;
@@ -229,6 +228,7 @@ namespace MetroidDX.Player.Health
         }
         private void OnDeath()
         {
+            player.SetDeathState();
             CancelInvoke();
             StopAllCoroutines();
             PlayerEvents.current.PlayerDeathStart();

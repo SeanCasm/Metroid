@@ -1,54 +1,94 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.PlayerLoop;
 
 namespace MetroidDX.Enemies.IA
 {
     public class AtomicIA : EnemyBase
     {
-        [SerializeField] LayerMask ground;
-        private bool movingAway;
-        private (Vector3 dir, float time) curMove;
-        private (Vector3 dir, float time)[] movement = new (Vector3 dir, float time)[10];
+        [SerializeField] float fadeSpeed;
+        [SerializeField] float distanceToExplode;
+        [SerializeField] float movementArea = 2f;
+        [SerializeField] Material explosionMaterial;
+        private SpriteRenderer spriteRenderer;
+        private Vector2 currentDirection;
+        private List<PatrolMovement> movement = new();
+        private Vector3 initialPos;
+        private int movementIndex;
+        private struct PatrolMovement
+        {
+            public Vector3 Dir { get; private set; }
+            public float Time { get; private set; }
+            public PatrolMovement(Vector3 dir, float time)
+            {
+                Dir = dir;
+                Time = time;
+            }
+        }
         private new void Awake()
         {
             base.Awake();
-            for (int i = 0; i < movement.Length; i++)
+            initialPos = transform.position;
+            spriteRenderer = GetComponent<SpriteRenderer>();
+            for (int i = 0; i < 10; i++)
             {
-                movement[i].dir = new Vector3(Random.Range(-1f, 1f), Random.Range(-1f, 1f));
-                movement[i].time = Random.Range(2, 4);
+                Vector3 pos = Random.insideUnitCircle;
+                var dir = (initialPos + pos - transform.position).normalized;
+                float time = Random.Range(2, 3);
+                PatrolMovement p = new(dir, time);
+                movement.Add(p);
             }
-            curMove = movement[Random.Range(0, movement.Length - 1)];
-            InvokeRepeating(nameof(NewPatrolMove), curMove.time, curMove.time);
+            currentDirection = movement[0].Dir;
+            InvokeRepeating(nameof(NewPatrolMove), movement[0].Time, movement[0].Time);
         }
-
         private void Update()
         {
-            RaycastHit2D raycastHit2D = Physics2D.CircleCast(transform.position, .2f, Vector2.zero, 0, ground);
-            if (raycastHit2D && !movingAway)
+            if (pDetect.detected)
             {
-                Invoke(nameof(StopMovingAway), .25f);
-                curMove.dir *= -1;
-                movingAway = true;
+                float distance = Vector2.Distance(pDetect.GetPlayerTransformCenter(), transform.position);
+                currentDirection = (pDetect.GetPlayerTransformCenter() - transform.position).normalized;
+                if (distance <= distanceToExplode && currentSpeed == speed)
+                {
+                    StartCoroutine(nameof(Explode));
+                    currentSpeed /= 2;
+                }
+            }
+            else
+            {
+                float distance = Vector2.Distance(transform.position, initialPos);
+                if (distance >= movementArea)
+                    currentDirection = (initialPos - transform.position).normalized;
+
             }
         }
         void FixedUpdate()
         {
-            rigid.MovePosition(transform.position + curMove.dir * speed);
+            base.SetVelocity(currentDirection * speed);
         }
-        private void StopMovingAway()
+        private IEnumerator Explode()
         {
-            movingAway = false;
+            float i = 3;
+            float d = fadeSpeed * 1.5f;
+            spriteRenderer.material = explosionMaterial;
+            while (i > 0)
+            {
+                spriteRenderer.material.SetFloat("_Fade", .2f);
+                yield return new WaitForSeconds(fadeSpeed);
+                spriteRenderer.material.SetFloat("_Fade", 1f);
+                yield return new WaitForSeconds(fadeSpeed);
+                if (i <= 1)
+                    fadeSpeed = d;
+                i -= Time.deltaTime + fadeSpeed * 2;
+            }
+            base.SetVelocity(Vector2.zero);
+            enemyHealth.Take(999);
         }
-        /*private void OnDrawGizmos()
-        {
-            Gizmos.DrawWireSphere(transform.position, distance);
-            Gizmos.DrawWireSphere(transform.position, .2f);
-        }*/
         void NewPatrolMove()
         {
-            curMove = movement[Random.Range(0, movement.Length - 1)];
+            currentDirection = movement[movementIndex].Dir;
+            movementIndex++;
+            if (movementIndex == movement.Count - 1)
+                movementIndex = 0;
         }
     }
 }

@@ -68,11 +68,11 @@ GameObject:
   m_Component:
   - component: {fileID: 4198735328432074724}
   - component: {fileID: 4198735328432074725}
-  - component: {fileID: 4198735328432074726}
   - component: {fileID: 8249570357399884341}
   - component: {fileID: 4688461662764444235}
   - component: {fileID: 4450190281756469186}
   - component: {fileID: 3783723004940602728}
+  - component: {fileID: 1406524441554888381}
   m_Layer: 9
   m_Name: Boyon
   m_TagString: Untagged
@@ -150,26 +150,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!95 &4198735328432074726
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4198735328432074727}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: ad064b8ebbaa7b24481632dfc868db60, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!114 &8249570357399884341
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -186,6 +166,7 @@ MonoBehaviour:
   detectPlayer: 0
   speed: 1.5
   attack: {fileID: 0}
+  useAnimator: 1
   idleTime: 2
   target: {fileID: 3391217243929241629}
 --- !u!50 &4688461662764444235
@@ -321,6 +302,27 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1406524441554888381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4198735328432074727}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: -1610985397125883843, guid: 9ce6d137f4166574abe0e24fd023bef0, type: 3}
+  - {fileID: 9079741425232094108, guid: 9ce6d137f4166574abe0e24fd023bef0, type: 3}
+  - {fileID: -7226684198594996501, guid: 9ce6d137f4166574abe0e24fd023bef0, type: 3}
+  - {fileID: 8528322031812462975, guid: 9ce6d137f4166574abe0e24fd023bef0, type: 3}
+  - {fileID: 4258306833664281502, guid: 9ce6d137f4166574abe0e24fd023bef0, type: 3}
+  killObject: 0
+  scaledTime: 1
 --- !u!1 &6731541626603986594
 GameObject:
   m_ObjectHideFlags: 0

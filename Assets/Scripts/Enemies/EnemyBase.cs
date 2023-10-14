@@ -13,6 +13,7 @@ namespace MetroidDX.Enemies
         [SerializeField] protected float speed;
         [Header("Sound effects")]
         [SerializeField] protected AudioClip attack;
+        [SerializeField] bool useAnimator = true;
         public Animator anim { get; set; }
         public Rigidbody2D rigid { get; set; }
         protected EnemyHealth enemyHealth;
@@ -26,7 +27,8 @@ namespace MetroidDX.Enemies
         {
             if (detectPlayer) pDetect = GetComponentInChildren<PlayerDetector>();
             audioSource = GetComponent<AudioSource>();
-            anim = GetComponent<Animator>();
+            if (useAnimator)
+                anim = GetComponent<Animator>();
             enemyHealth = GetComponentInChildren<EnemyHealth>();
             rigid = GetComponent<Rigidbody2D>();
             currentSpeed = speed;
@@ -38,12 +40,14 @@ namespace MetroidDX.Enemies
         protected void OnBecameVisible()
         {
             isVisible = true;
-            anim.speed = slow;
+            if (anim)
+                anim.speed = slow;
         }
         protected void OnBecameInvisible()
         {
             isVisible = false;
-            anim.speed = 0;
+            if (anim)
+                anim.speed = 0;
         }
 
         public void ApplySlow(float newSlow)

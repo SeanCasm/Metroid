@@ -68,11 +68,11 @@ GameObject:
   m_Component:
   - component: {fileID: 3067192571556272880}
   - component: {fileID: 3067192571556272881}
-  - component: {fileID: 8274341881894856468}
   - component: {fileID: 2428920244013112089}
   - component: {fileID: 8564206100837043521}
   - component: {fileID: 4245313958306902804}
   - component: {fileID: 4980040605490014061}
+  - component: {fileID: 642831423414194893}
   m_Layer: 9
   m_Name: Ly
   m_TagString: Untagged
@@ -149,26 +149,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!95 &8274341881894856468
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3067192571556272886}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 8c622542a435790439d8bed5780a885a, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!50 &2428920244013112089
 Rigidbody2D:
   serializedVersion: 4
@@ -203,7 +183,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.0007181391, y: -0.0011919625}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -214,7 +194,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.10111208, y: 0.097291864}
+  m_Size: {x: 0.1, y: 0.1}
   m_EdgeRadius: 0
 --- !u!114 &4245313958306902804
 MonoBehaviour:
@@ -232,16 +212,14 @@ MonoBehaviour:
   detectPlayer: 0
   speed: 0.9
   attack: {fileID: 0}
+  useAnimator: 1
   projectil: {fileID: 0}
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
-  verticalSpeed: 0.45
-  verticalTime: 1
-  groundDistance: 0.1
-  groundInFrontDistance: 0.16
+  groundDistance: 0.15
   attackingTime: 0
-  pDetector: {fileID: 0}
+  direction: {x: -1, y: 1}
 --- !u!82 &4980040605490014061
 AudioSource:
   m_ObjectHideFlags: 0
@@ -338,6 +316,28 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &642831423414194893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3067192571556272886}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: -4862944090281560420, guid: 04eae3ff68dfa004587569f7c74380c1, type: 3}
+  - {fileID: 3234168432409375628, guid: 04eae3ff68dfa004587569f7c74380c1, type: 3}
+  - {fileID: -136752839054356028, guid: 04eae3ff68dfa004587569f7c74380c1, type: 3}
+  - {fileID: -5442541470048297206, guid: 04eae3ff68dfa004587569f7c74380c1, type: 3}
+  - {fileID: 8292184227028635649, guid: 04eae3ff68dfa004587569f7c74380c1, type: 3}
+  - {fileID: 4330674092343549377, guid: 04eae3ff68dfa004587569f7c74380c1, type: 3}
+  killObject: 0
+  scaledTime: 1
 --- !u!1001 &2206141667989526965
 PrefabInstance:
   m_ObjectHideFlags: 0

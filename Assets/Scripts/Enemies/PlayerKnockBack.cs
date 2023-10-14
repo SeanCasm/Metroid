@@ -64,8 +64,12 @@ namespace MetroidDX.Player
         {
             audioSource.Stop();
             health.Take(damage);
+            if (health.HasHealth)
+                return;
+
             if (!player.enabled)
                 player.enabled = true;
+
             if (collisionX >= myXPosition)
             {
                 dir = -1;
@@ -79,15 +83,8 @@ namespace MetroidDX.Player
                 dir = 1;
             }
 
-            if (health.HasHealth)
-            {
-                PlayerEvents.current.ResetController();
-                player.SetDamageState(new Vector2(dir * knockBackPowHor, knockBackPowUp), stunned);
-            }
-            else
-            {
-                player.SetDeathState();
-            }
+            PlayerEvents.current.ResetController();
+            player.SetDamageState(new Vector2(dir * knockBackPowHor, knockBackPowUp), stunned);
         }
         #endregion
     }

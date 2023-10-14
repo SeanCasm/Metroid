@@ -74,8 +74,8 @@ GameObject:
   - component: {fileID: 2407954665611401534}
   - component: {fileID: 2407954665611401535}
   - component: {fileID: 2407954665611401533}
-  - component: {fileID: 5286252242009494626}
   - component: {fileID: 8563985983245750793}
+  - component: {fileID: 2880704567868068686}
   m_Layer: 9
   m_Name: Metal Geemer
   m_TagString: Untagged
@@ -192,6 +192,7 @@ MonoBehaviour:
   detectPlayer: 0
   speed: 0.17
   attack: {fileID: 0}
+  useAnimator: 1
   direction: 1
   floorAware: 0.15
   wallAware: 0.09
@@ -199,26 +200,6 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 16392
---- !u!95 &5286252242009494626
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2407954665611401522}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 22100000, guid: 543ea59ee5c9b1944a8e7f732d4ee6f6, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!82 &8563985983245750793
 AudioSource:
   m_ObjectHideFlags: 0
@@ -315,6 +296,28 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &2880704567868068686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2407954665611401522}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: 4941777440949705983, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
+  - {fileID: -7169683721640549308, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
+  - {fileID: -8055268113411709427, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
+  - {fileID: -8726270157508454535, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
+  - {fileID: -2015220836672944452, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
+  - {fileID: 6764869381529294906, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
+  killObject: 0
+  scaledTime: 1
 --- !u!1 &3007187267851813454
 GameObject:
   m_ObjectHideFlags: 0

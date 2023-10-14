@@ -12,7 +12,11 @@ namespace MetroidDX.Game.Scenes
 {
     public class RetryScene : SceneHandler
     {
-        private const string initialRoomPath = "Assets/Prefabs/Scenarios/s_0.prefab";
+        private const string initialRoomPath = "Assets/Prefabs/Scenarios/mountain_1.prefab";
+        private void OnEnable()
+        {
+            Time.timeScale = 1;
+        }
         public void LoadFromRetryScreen()
         {
             inputModule.enabled = false;

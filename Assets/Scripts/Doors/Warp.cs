@@ -15,6 +15,7 @@ namespace MetroidDX.Game.Interactable
         [SerializeField] AssetReference nextzone;
         [SerializeField] AudioMixerGroup sounds;
         [SerializeField] Transform exit, camSlide;
+        [SerializeField] float upsideDownYOffset = .1f, upwardsYOffset = 0;
         private PlayerController playerController;
         private float vol;
         private void OnTriggerEnter2D(Collider2D other)
@@ -32,11 +33,20 @@ namespace MetroidDX.Game.Interactable
                 FadeAnimationWorld.instance.StartFadeIn(
                     () =>
                     {
-                        if (transform.eulerAngles.z == 0)
-                            playerController.SetTransformCenter(new Vector3(exit.position.x, playerController.transform.position.y, 0));
-                        else
-                            playerController.SetTransformCenter(new Vector3(playerController.transform.position.x, exit.position.y, 0));
-
+                        Vector2 posUpside = new(playerController.transform.position.x, exit.position.y - upsideDownYOffset);
+                        Vector2 posUpwards = new(playerController.transform.position.x, exit.position.y - upwardsYOffset);
+                        switch (transform.eulerAngles.z)
+                        {
+                            case 0:
+                                playerController.SetTransformCenter(new Vector3(exit.position.x, playerController.transform.position.y, 0));
+                                break;
+                            case 90:
+                                playerController.SetTransformCenter(posUpside);
+                                break;
+                            case 270:
+                                playerController.SetTransformCenter(posUpwards);
+                                break;
+                        }
                         nextzone.InstantiateAsync().Completed += (AsyncOperationHandle<GameObject> g) => { SetCurrentScenario(g); };
                         GameEvents.instance.DoorEnter(camSlide.position, FadeOut);
                     }
@@ -52,7 +62,6 @@ namespace MetroidDX.Game.Interactable
                     sounds.audioMixer.SetFloat("SE volume", vol);
                     Pause.current.Enable();
                     playerController.enabled = true;
-                    GameEvents.instance?.OnFluidRendered(true);
                 }
             );
         }
@@ -61,7 +70,6 @@ namespace MetroidDX.Game.Interactable
             RuntimeData.instance.UnloadScenario();
             CurrentZone c = RuntimeData.instance.LoadScenarioToRuntimeData(g);
             GameEvents.instance.RoomChange(c);
-            GameEvents.instance?.OnFluidRendered(false);
         }
     }
 }

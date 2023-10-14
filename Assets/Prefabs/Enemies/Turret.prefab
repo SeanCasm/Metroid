@@ -126,11 +126,11 @@ GameObject:
   m_Component:
   - component: {fileID: 8914442687022812716}
   - component: {fileID: 386258874252180449}
-  - component: {fileID: 4167829202259250319}
   - component: {fileID: 2961779133120172790}
   - component: {fileID: 8611108137982487552}
   - component: {fileID: 4209806923641319465}
   - component: {fileID: 336130169928530509}
+  - component: {fileID: 1065274733728690170}
   m_Layer: 0
   m_Name: Turret
   m_TagString: Untagged
@@ -206,26 +206,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!95 &4167829202259250319
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6451419867732539504}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: a917ea26cdea4e149a121b0072a52e99, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!114 &2961779133120172790
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -371,3 +351,23 @@ MonoBehaviour:
   shootPoint:
   - {fileID: 6066088759883389138}
   poolSize: 5
+--- !u!114 &1065274733728690170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6451419867732539504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 4
+  sprites:
+  - {fileID: 110505363, guid: 386b1d0083c2c33459327f05442a5fe0, type: 3}
+  - {fileID: 1406186552, guid: 386b1d0083c2c33459327f05442a5fe0, type: 3}
+  - {fileID: 131319820, guid: 386b1d0083c2c33459327f05442a5fe0, type: 3}
+  - {fileID: -1342438642, guid: 386b1d0083c2c33459327f05442a5fe0, type: 3}
+  killObject: 0
+  scaledTime: 1

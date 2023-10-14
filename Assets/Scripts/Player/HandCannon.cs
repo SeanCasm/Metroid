@@ -37,7 +37,6 @@ namespace MetroidDX.Player
         private int shoot = Animator.StringToHash("Shoot");
         public bool PreparedToShoot { get; private set; }
         private bool canShootBeams = true;
-        public bool BlockedShootpoint { get; set; }
         private Coroutine fillingCoroutine;
         //0: missiles, 1: super missiles, 2: super bombs, 3: bouncing bomb
         public Dictionary<int, LimitedAmmo> limitedAmmo { get; set; } = new();
@@ -268,8 +267,6 @@ namespace MetroidDX.Player
         public void SetLimitedShoot() => Fire = LimitedShoot;
         public void OnFireStart(InputAction.CallbackContext context)
         {
-            if (BlockedShootpoint && !pCont.IsMorphballed)
-                return;
             if (context.interaction is PressInteraction)
                 FireStarted();
 
@@ -312,8 +309,6 @@ namespace MetroidDX.Player
         }
         public void OnFirePerform(InputAction.CallbackContext context)
         {
-            if (BlockedShootpoint && !pCont.IsMorphballed)
-                return;
             if (context.interaction is HoldInteraction)
                 FirePerformed();
 

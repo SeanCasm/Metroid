@@ -1,6 +1,4 @@
-using System.Collections;
 using MetroidDX.Game;
-using MetroidDX.Game.Utils;
 using UnityEngine;
 
 namespace MetroidDX.Enemies

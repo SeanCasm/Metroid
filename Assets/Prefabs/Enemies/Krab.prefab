@@ -162,9 +162,9 @@ GameObject:
   - component: {fileID: 3625472524895184152}
   - component: {fileID: 943831508247972140}
   - component: {fileID: 2319713430577815080}
-  - component: {fileID: 793438203801068401}
   - component: {fileID: 1520740309624435182}
   - component: {fileID: 5002284409747490587}
+  - component: {fileID: 3455224258604994951}
   m_Layer: 9
   m_Name: Krab
   m_TagString: Untagged
@@ -265,26 +265,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!95 &793438203801068401
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9164523900641580170}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: b66c986bff97f7947bd8616a4afb9af6, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!114 &1520740309624435182
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -301,6 +281,7 @@ MonoBehaviour:
   detectPlayer: 0
   speed: 0.17
   attack: {fileID: 0}
+  useAnimator: 0
   direction: 1
   floorAware: 0.17
   wallAware: 0.15
@@ -404,6 +385,26 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &3455224258604994951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9164523900641580170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: 2196944598518313411, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
+  - {fileID: 7616301222335004382, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
+  - {fileID: -8353183414766643031, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
+  - {fileID: -4575229753160328760, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
+  killObject: 0
+  scaledTime: 1
 --- !u!1001 &280358753850976335
 PrefabInstance:
   m_ObjectHideFlags: 0

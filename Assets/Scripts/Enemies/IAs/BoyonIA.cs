@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 namespace MetroidDX.Enemies.IA
 {
@@ -7,7 +5,6 @@ namespace MetroidDX.Enemies.IA
     {
         [SerializeField] float idleTime;
         [SerializeField] Transform target;
-        private Animator animator;
         private Vector2 spawn, curTarget;
         private float curIdleTime;
         private void Start()
@@ -17,7 +14,6 @@ namespace MetroidDX.Enemies.IA
             curTarget = target.position;
             curIdleTime = idleTime;
             spawn = transform.position;
-            animator = GetComponent<Animator>();
         }
         private void Update()
         {

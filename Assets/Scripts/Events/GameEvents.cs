@@ -37,11 +37,6 @@ namespace MetroidDX.Events
         public event Action OnMapTerminalCompleted;
         public Action<Vector2> OnMissileImpact;
         public Action<Vector2> OnCrumble;
-        public event Action<bool> OnfluidRender;
-        public void OnFluidRendered(bool s)
-        {
-            OnfluidRender?.Invoke(s);
-        }
         public void DashPickedUp()
         {
 

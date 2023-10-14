@@ -10,10 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 407641767222165040}
   - component: {fileID: 1935275639019389975}
-  - component: {fileID: 5959646004462147353}
   - component: {fileID: 2937925504953673626}
   - component: {fileID: 4543910461388653139}
   - component: {fileID: 3295026253387779037}
+  - component: {fileID: 8013192161548802272}
   m_Layer: 9
   m_Name: Zebbo
   m_TagString: Untagged
@@ -90,26 +90,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!95 &5959646004462147353
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 793589495977094489}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 63152f21c0d8aea4abeef4750ab14aac, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!114 &2937925504953673626
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -126,6 +106,7 @@ MonoBehaviour:
   detectPlayer: 0
   speed: 0.2
   attack: {fileID: 0}
+  useAnimator: 1
 --- !u!50 &4543910461388653139
 Rigidbody2D:
   serializedVersion: 4
@@ -243,6 +224,28 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &8013192161548802272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 793589495977094489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: -3588872921766071588, guid: f7a49c419be602a4e9042f8ef19e65df, type: 3}
+  - {fileID: -7298804196764937974, guid: f7a49c419be602a4e9042f8ef19e65df, type: 3}
+  - {fileID: 757417241488398468, guid: f7a49c419be602a4e9042f8ef19e65df, type: 3}
+  - {fileID: -5345881637636509221, guid: f7a49c419be602a4e9042f8ef19e65df, type: 3}
+  - {fileID: 8551570694306168608, guid: f7a49c419be602a4e9042f8ef19e65df, type: 3}
+  - {fileID: 1503439538930450014, guid: f7a49c419be602a4e9042f8ef19e65df, type: 3}
+  killObject: 0
+  scaledTime: 1
 --- !u!1 &5301704394361407519
 GameObject:
   m_ObjectHideFlags: 0
@@ -329,6 +332,7 @@ MonoBehaviour:
     screw: 0
     shinespark: 0
     speedBooster: 0
+    laser: 0
   invOnFreeze:
     missiles: 0
     supers: 0
@@ -342,6 +346,7 @@ MonoBehaviour:
     screw: 0
     shinespark: 0
     speedBooster: 0
+    laser: 0
   dropeable: 1
   dropProbs:
     missilePrb: 0.2
@@ -368,6 +373,9 @@ MonoBehaviour:
         m_CallState: 2
   freeze: {fileID: 2100000, guid: 273f9c36d37770e4a8ef653f1436c123, type: 2}
   rigidCol: {fileID: 0}
+  onDeathRegister:
+    m_PersistentCalls:
+      m_Calls: []
   collideDamage: 7
 --- !u!82 &8122255926516212637
 AudioSource:

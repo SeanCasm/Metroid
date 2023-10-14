@@ -175,11 +175,11 @@ GameObject:
   m_Component:
   - component: {fileID: 5168370952184819330}
   - component: {fileID: 4132445960252883196}
-  - component: {fileID: 3496253943804544490}
   - component: {fileID: 8049890171054284043}
   - component: {fileID: 5727164233334548356}
   - component: {fileID: 1015932485454883957}
   - component: {fileID: 230598000476796950}
+  - component: {fileID: 5243012246999311872}
   m_Layer: 9
   m_Name: Sova
   m_TagString: Untagged
@@ -259,26 +259,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!95 &3496253943804544490
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8806341856281114612}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 7eccd3cd97f1ffc4f933697c0a7b1f8d, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!50 &8049890171054284043
 Rigidbody2D:
   serializedVersion: 4
@@ -316,6 +296,7 @@ MonoBehaviour:
   detectPlayer: 1
   speed: 0.17
   attack: {fileID: 0}
+  useAnimator: 1
   direction: 1
   floorAware: 0.15
   wallAware: 0.15
@@ -440,6 +421,28 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &5243012246999311872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8806341856281114612}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: -8701298929851558795, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
+  - {fileID: 4985479550049596397, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
+  - {fileID: 3320322034389033452, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
+  - {fileID: 3781280312360235134, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
+  - {fileID: 1458259583798659846, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
+  - {fileID: 5609610591707834638, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
+  killObject: 0
+  scaledTime: 1
 --- !u!1001 &3488312106895537739
 PrefabInstance:
   m_ObjectHideFlags: 0

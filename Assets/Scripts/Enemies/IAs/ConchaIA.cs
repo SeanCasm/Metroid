@@ -7,73 +7,41 @@ namespace MetroidDX.Enemies.IA
     {
         [SerializeField] GameObject projectil;
         [SerializeField] LayerMask groundLayer;
-        [SerializeField] float verticalSpeed = 23, verticalTime = 1.2f;
-        [SerializeField] float groundDistance, groundInFrontDistance, attackingTime;
-        [SerializeField] PlayerDetector pDetector;
+        [SerializeField] float groundDistance = .08f, attackingTime;
+        [SerializeField] Vector2 direction = Vector2.one;
         private SpriteRenderer spriteRenderer;
-        private Vector2 direction;
-        private bool sleep;
-        private float curVerticalTime, curVerticalSpeed;
-        private bool groundOverHead => Physics2D.Raycast(spriteRenderer.bounds.max, Vector2.up, groundDistance, groundLayer);
-        private bool groundUnder => Physics2D.Raycast(spriteRenderer.bounds.min, Vector2.down, groundDistance, groundLayer);
         new void Awake()
         {
             base.Awake();
             spriteRenderer = GetComponent<SpriteRenderer>();
-            direction = Random.Range(0, 2) == 1 ? Vector2.left : Vector2.right;
-            ChangeDirection();
             currentSpeed = speed;
-            curVerticalTime = verticalTime;
-            curVerticalSpeed = verticalSpeed;
         }
         private new void OnEnable()
         {
             base.OnEnable();
             if (detectPlayer)
-                pDetector.OnDetection += Attack;
+                pDetect.OnDetection += Attack;
         }
         private void OnDisable()
         {
             if (detectPlayer)
-                pDetector.OnDetection -= Attack;
+                pDetect.OnDetection -= Attack;
         }
         private void Update()
         {
-            curVerticalTime -= Time.deltaTime;
-            RaycastHit2D r = Physics2D.BoxCast(
-                new Vector2(transform.position.x + spriteRenderer.bounds.extents.x * direction.x,
-                transform.position.y),
-                new Vector2(groundInFrontDistance, spriteRenderer.bounds.extents.y),
+            RaycastHit2D r = Physics2D.BoxCast(transform.position,
+                Vector2.one * groundDistance,
                 0,
                 transform.right,
                 0,
                 groundLayer
             );
-            if (r && !sleep)
-            {
-                ChangeDirection();
-                sleep = true;
-                Invoke(nameof(AwakeCheck), .5f);
-            }
-            if (curVerticalTime <= 0)
-            {
-                verticalSpeed = -verticalSpeed;
-                curVerticalTime = verticalTime;
-            }
-            if (groundOverHead)
-            {
-                verticalSpeed = -verticalSpeed;
-                curVerticalTime = verticalTime;
-            }
-            if (groundUnder)
-            {
-                verticalSpeed = Mathf.Abs(verticalSpeed);
-                curVerticalTime = verticalTime;
-            }
+            if (r.collider != null && currentSpeed != 0)
+                ChangeDirection(r.normal);
         }
         private void Attack()
         {
-            curVerticalSpeed = currentSpeed = 0;
+            currentSpeed = 0;
             base.SetVelocity(Vector2.zero);
             rigid.velocity = Vector2.zero;
             StartCoroutine(nameof(Shoot));
@@ -93,17 +61,17 @@ namespace MetroidDX.Enemies.IA
                 time -= attackingTime / 8;
             }
             currentSpeed = speed;
-            curVerticalSpeed = verticalSpeed;
         }
-        private void AwakeCheck() => sleep = false;
         private void FixedUpdate()
         {
-            base.SetVelocity((direction * currentSpeed) + (Vector2.up * curVerticalSpeed));
+            base.SetVelocity(direction * currentSpeed);
         }
-        private void ChangeDirection()
+        private void ChangeDirection(Vector2 normal)
         {
-            direction = -direction;
-            transform.eulerAngles = (direction.x < 0) ? new Vector3(0, 180, 0) : new Vector3(0, 0, 0);
+            currentSpeed = 0;
+            direction = Vector2.Reflect(direction, normal);
+            spriteRenderer.flipX = rigid.velocity.x < 0;
+            currentSpeed = speed;
         }
     }
 }
