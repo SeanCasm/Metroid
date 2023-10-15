@@ -24,7 +24,6 @@ namespace MetroidDX.Player.Health
         public int eMaxReserves { get; private set; }
         public bool HasHealth => CurrentHealth > 0;
         private PlayerController player;
-        private AudioSource audioPlayer;
         private PersistentData data;
         public AudioClip damageClip;
         public bool invulnerable { get; set; }
@@ -39,7 +38,7 @@ namespace MetroidDX.Player.Health
         {
             anim = GetComponentInChildren<Animator>();
             rb2d = GetComponent<Rigidbody2D>();
-            audioPlayer = GetComponent<AudioSource>();
+            audioSource = GetComponent<AudioSource>();
             player = GetComponent<PlayerController>();
         }
         private void OnEnable()
@@ -160,7 +159,12 @@ namespace MetroidDX.Player.Health
             }
             GameEvents.instance.UpdateHealth(health, currentETanks, healthRound);
         }
-
+        public void One()
+        {
+            health = 1;
+            currentETanks = 0;
+            GameEvents.instance.UpdateHealth(health, currentETanks, healthRound);
+        }
         #endregion
         #region Private Methods
         private bool CrystalFlashHealth() => CurrentHealth <= 50;
@@ -197,11 +201,11 @@ namespace MetroidDX.Player.Health
             Damage(amount, false);
             StartCoroutine("InvulnerableFeedback");
 
-            if (!audioPlayer.isPlaying)
+            if (!audioSource.isPlaying)
             {
-                audioPlayer.loop = false;
-                audioPlayer.clip = damageClip;
-                audioPlayer.Play();
+                audioSource.loop = false;
+                audioSource.clip = damageClip;
+                audioSource.Play();
             }
         }
         private void Damage(int amount, bool burnDamage = true)

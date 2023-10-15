@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 namespace MetroidDX.Game
 {
@@ -11,6 +10,7 @@ namespace MetroidDX.Game
         protected SpriteRenderer _renderer;
         protected Rigidbody2D rb2d;
         protected Animator anim;
+        protected AudioSource audioSource;
         public abstract void Take(T damage);
         public abstract void SetDide(float side);
     }

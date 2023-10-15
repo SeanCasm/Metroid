@@ -324,7 +324,7 @@ namespace MetroidDX.Player
             if (!IsMorphballed || stunned)
                 anim.SetTrigger("Hitted");
 
-            if (!groundOverHead)
+            if (!groundOverHead && knockBackForce != Vector2.zero)
                 Rigid.AddForce(knockBackForce);
 
             if (!stunned)

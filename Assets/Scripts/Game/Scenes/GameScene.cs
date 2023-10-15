@@ -38,6 +38,13 @@ namespace MetroidDX.Game.Scenes
             this.roomPath = roomPrefabPath;
             StartCoroutine(nameof(LoadDataBeforeRoomLoads));
         }
+        public void LoadFinalCinematic()
+        {
+            FadeAnimationCanvas.instance.StartFadeIn(() =>
+            {
+                AsyncOperation operation = SceneManager.LoadSceneAsync(5, LoadSceneMode.Single);
+            });
+        }
         private IEnumerator LoadDataBeforeRoomLoads()
         {
             yield return new WaitUntil(() => GameEssentials.current != null);

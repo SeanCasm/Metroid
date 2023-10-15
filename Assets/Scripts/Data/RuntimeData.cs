@@ -22,7 +22,9 @@ namespace MetroidDX.Data
         public List<int> MapStations { get; private set; } = new();
         public List<int> OpenedDoors { get; private set; } = new();
         public List<int> Gadoras { get; private set; } = new();
-        public bool IsFinalMission { get; set; }
+        public bool IsFinalMissionCompleted { get; set; }
+        public int TotalItemsCollected { get; set; } = 0;
+        public string GameTime { get; set; } = "23:59.99";
         public void UpdateInteractableObject(int id, bool activated)
         {
             if (InteractableObjects.ContainsKey(id))

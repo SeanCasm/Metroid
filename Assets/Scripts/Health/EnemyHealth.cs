@@ -9,10 +9,8 @@ using MetroidDX.Events;
 
 namespace MetroidDX.Enemies
 {
-    public class EnemyHealth : Health<float>, IFreezeable
+    public class EnemyHealth : EnemyDestroyableHealth, IFreezeable
     {
-        [Header("Default invulnerabilities")]
-        public InvulnerableFields inv;
         [SerializeField] InvulnerableFields invOnFreeze;
         [Header("Drop settings")]
         [SerializeField] bool dropeable = true;
@@ -21,7 +19,6 @@ namespace MetroidDX.Enemies
         [SerializeField] UnityEvent<bool> onFreeze;
         [SerializeField] Material freeze;
         [SerializeField] Collider2D rigidCol;
-        [SerializeField] UnityEvent onDeathRegister;
         protected List<Behaviour> componentsToDisable = new List<Behaviour>();
         protected Action OnDeath;
         public Action OnDamage;
@@ -35,7 +32,6 @@ namespace MetroidDX.Enemies
         private Dictionary<string, bool> defaultInv = new Dictionary<string, bool>();
         private bool isInside;
         private Collider2D playerBox;
-        private AudioSource audioSource;
 
         #region Unity methods
         protected void Start()

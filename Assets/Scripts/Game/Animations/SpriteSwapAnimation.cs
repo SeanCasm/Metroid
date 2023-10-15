@@ -29,6 +29,10 @@ namespace MetroidDX.Game.Animations
             }
 
         }
+        public void CancelAnimation()
+        {
+            StopAllCoroutines();
+        }
         IEnumerator StartAnimation()
         {
             int index = 0;

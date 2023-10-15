@@ -9,8 +9,9 @@ public class SuperBomb : Bomb
 {
     #region Unity methods
     private Collider2D coll2D;
-    private List<EnemyHealth> enemies = new();
+    private List<EnemyDestroyableHealth> enemies = new();
     private PlayerHealth playerHealth;
+    public void MultiplyCurrentDamage(float multiplier) => damage *= multiplier;
     new void Start()
     {
         base.Start();
@@ -25,7 +26,7 @@ public class SuperBomb : Bomb
     {
         if (col.CompareTag("Enemy"))
         {
-            EnemyHealth health = col.GetComponent<EnemyHealth>();
+            EnemyDestroyableHealth health = col.GetComponent<EnemyDestroyableHealth>();
             if (health != null)
                 enemies.Add(health);
         }

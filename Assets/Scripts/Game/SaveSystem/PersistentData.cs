@@ -30,7 +30,7 @@ namespace MetroidDX.Data
         public bool IsFinalMission;
         public PersistentData(PlayerInventory inventory, PlayerHealth health, GameMapData map, HandCannon gun)
         {
-            IsFinalMission = RuntimeData.instance.IsFinalMission;
+            IsFinalMission = RuntimeData.instance.IsFinalMissionCompleted;
 
             actualRoom = RuntimeData.instance.Scenario.prefabPath;
 

@@ -17,7 +17,7 @@ namespace MetroidDX.Player.Weapon
 
         public int weaponTier => tier;
 
-        public void TryDoDamage(float damage, EnemyHealth health, WeaponType beamType)
+        public void TryDoDamage(float damage, EnemyDestroyableHealth health, WeaponType beamType)
         {
             switch (beamType)
             {

@@ -27,6 +27,13 @@ namespace MetroidDX.Game.Scenes
                 operation.completed += OnComplete;
             });
         }
+        public void LoadCreditsAndStats()
+        {
+            FadeAnimationCanvas.instance.StartFadeIn(() =>
+            {
+                AsyncOperation operation = SceneManager.LoadSceneAsync(6, LoadSceneMode.Single);
+            });
+        }
         private void OnComplete(AsyncOperation asyncOperation)
         {
             SceneManager.UnloadSceneAsync(2);

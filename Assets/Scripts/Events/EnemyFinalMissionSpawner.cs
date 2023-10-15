@@ -7,7 +7,7 @@ namespace MetroidDX.Events
         private void OnEnable()
         {
             GameObject enemy = gameObject.GetChild(0);
-            if (RuntimeData.instance.IsFinalMission)
+            if (RuntimeData.instance.IsFinalMissionCompleted)
             {
                 enemy.transform.SetParent(null);
                 enemy.SetActive(true);
