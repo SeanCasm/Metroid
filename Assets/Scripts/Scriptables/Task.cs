@@ -1,9 +1,8 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 [CreateAssetMenu(fileName = "new Task", menuName = "ScriptableObjects/Tasks/Task")]
 public class Task : ScriptableObject
 {
+    public int id;
     public Task dependsOf;
     public Sprite icon;
     public bool current;

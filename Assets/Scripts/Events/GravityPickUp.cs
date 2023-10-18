@@ -1,7 +1,6 @@
 using System.Collections;
 using MetroidDX.Game.UI;
 using MetroidDX.GameInput;
-using MetroidDX.Player;
 using UnityEngine;
 
 namespace MetroidDX.Events

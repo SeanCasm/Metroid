@@ -65,9 +65,9 @@ namespace MetroidDX.Player
         private int crouch = Animator.StringToHash("Crouch");
         private int idle = Animator.StringToHash("Idle");
         private int grounded = Animator.StringToHash("IsGrounded");
-        private int save = Animator.StringToHash("Save");
         private int moonWalk = Animator.StringToHash("MoonWalk");
         private int stand = Animator.StringToHash("Stand");
+        private int save = Animator.StringToHash("Save");
         private int angleAim = Animator.StringToHash("AngleAim");
         private int animSpeed = Animator.StringToHash("AnimSpeed");
         private int upDown = Animator.StringToHash("UpDown");
@@ -195,14 +195,22 @@ namespace MetroidDX.Player
         public void OnElevator(Vector2 position)
         {
             FrontIdle(position);
+            anim.Play("Saved", 0, 0);
             GroundState = GroundState.Save;
             anim.speed = 0;
         }
         public void OnSave(Vector2 position, float time = 3)
         {
             FrontIdle(position);
+            anim.Play("Save", 0, 0);
             GroundState = GroundState.Save;
             Invoke("StopAnimation", time);
+        }
+        public void OnWarp()
+        {
+            Rigid.velocity = Vector2.zero;
+            RevokeSlow();
+            enabled = false;
         }
         private void FrontIdle(Vector2 position)
         {
@@ -215,11 +223,12 @@ namespace MetroidDX.Player
             Rigid.velocity = Vector2.zero;
         }
         /// <summary>
-        /// Called in animation event when saving or picking up gravity jump item.
+        /// Animation event.
         /// </summary>
         public void StopAnimation()
         {
             GroundState = GroundState.Stand;
+            anim.Play("Saved", 0, 0);
             Pause.current.Enable();
             PlayerControllerInput.instance.Enable();
             HandCannonInput.instance.Enable();
@@ -283,9 +292,9 @@ namespace MetroidDX.Player
             anim.SetBool(crouch, IsCrouched);
             anim.SetBool(idle, isIdle); //idle
             anim.SetBool(grounded, isGrounded);
-            anim.SetBool(save, GroundState == GroundState.Save);
             anim.SetBool(moonWalk, IsMoonwalking);
             anim.SetBool(stand, IsStanded && isIdle);
+            anim.SetBool(save, GroundState == GroundState.Save);
 
             (int id, bool condition) = handCannon.AnimStates();
             anim.SetBool(id, condition || jumpController.InAirShooting);
@@ -321,8 +330,13 @@ namespace MetroidDX.Player
             Status = Status.Hurt;
             Rigid.velocity = Vector2.zero;
             groundChecker.canCheckGround = false;
-            if (!IsMorphballed || stunned)
+            if (!IsMorphballed && !stunned)
+            {
+                GroundState = GroundState.Stand;
                 anim.SetTrigger("Hitted");
+            }
+            if (IsMorphballed)
+                GroundState = GroundState.Morphball;
 
             if (!groundOverHead && knockBackForce != Vector2.zero)
                 Rigid.AddForce(knockBackForce);
@@ -393,9 +407,13 @@ namespace MetroidDX.Player
         private IEnumerator WaitForLandOnGroundAfterHurt()
         {
             yield return new WaitForSeconds(.33f);
+            yield return new WaitUntil(() => groundChecker.isGrounded);
             Rigid.velocity = Vector2.zero;
+            Rigid.bodyType = RigidbodyType2D.Static;
+            // Physics2D.Raycast(TransformCenter, Vector2.down, .2f,)
             anim.Play("Stun", 0, 0);
             yield return new WaitForSeconds(2);
+            Rigid.bodyType = RigidbodyType2D.Dynamic;
             if (groundChecker.groundOverHead)
                 anim.Play(crouch);
             else

@@ -32,6 +32,15 @@ namespace MetroidDX.Data
             else
                 InteractableObjects.Add(id, activated);
         }
+        public bool IsInteractableObjectUsed(int id)
+        {
+            bool exist = InteractableObjects.TryGetValue(id, out bool obj);
+            if (exist)
+                return obj;
+
+            return false;
+        }
+        public void AddTask(int taskId) => Tasks.Add(taskId);
         public bool HasBoss(int id) => DefeatedBosess.Exists(item => item == id);
         public void AddEnemy(int id) => Gadoras.Add(id);
         public void AddBoss(int id) => DefeatedBosess.Add(id);
@@ -59,7 +68,7 @@ namespace MetroidDX.Data
         }
         private void LoadToMap()
         {
-            GameMapData gameMapData = GameObject.FindObjectOfType<GameMapData>();
+            GameMapData gameMapData = FindObjectOfType<GameMapData>();
             gameMapData.LoadMap(GameData);
         }
         private void LoadToGameSession()
@@ -68,6 +77,8 @@ namespace MetroidDX.Data
             InitGadoraList(GameData.enemiesList);
             InitMapTerminalsList(GameData.mapTerminals);
             InitDoorsList(GameData.doorsUnlocked);
+            InteractableObjects = GameData.interactableObjects;
+            Tasks = GameData.tasks;
         }
         public void UnloadScenario()
         {

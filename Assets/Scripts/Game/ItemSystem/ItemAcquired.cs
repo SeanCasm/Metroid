@@ -1,12 +1,12 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 using MetroidDX.Events;
+using UnityEngine.Events;
 namespace MetroidDX.Game.Scenario.Items
 {
     public class ItemAcquired : MonoBehaviour, ICollectable
     {
         #region Properties
+        [SerializeField] UnityEvent ActivateEvent;
         public ItemInfo itemInfo;
         public ItemType itemType;
 
@@ -31,6 +31,7 @@ namespace MetroidDX.Game.Scenario.Items
             {
                 GameEvents.instance.ItemPickUp(transform.position);
                 CollectorManager.instance.HandlePickupItem(this);
+                ActivateEvent?.Invoke();
             }
         }
         #endregion

@@ -1,43 +1,29 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using MetroidDX.Data;
+using UnityEngine.Events;
 namespace MetroidDX.Game.UI
 {
     public class SettingsMenu : MonoBehaviour
     {
-        public static SettingsMenu instance;
-        [SerializeField] GameObject[] keyBindingMenus;
-        [SerializeField] GameObject audioMenu, videoMenu, optionsMenu;
-        private Pause pauseRef;
-        private void Awake()
+        [SerializeField] UnityEvent OnBackButtonPressed;
+        [SerializeField] GameObject optionsMenu, audioPanel;
+        public void BackToDefaultMenu()
         {
-            instance = this;
-        }
-        public void DisableAudioMenu()
-        {
-            audioMenu.SetActive(false);
-            Enable();
+            OnBackButtonPressed?.Invoke();
+            EnableDefaultMenu();
         }
         public void DisableOptions()
         {
             optionsMenu.SetActive(false);
         }
-        public void DisableVideoMenu()
+        public void DisableAll()
         {
-            videoMenu.SetActive(false);
-            Enable();
+            OnBackButtonPressed?.Invoke();
         }
-        public void DisableKeyBindingMenu()
-        {
-            foreach (GameObject menu in keyBindingMenus)
-                menu.SetActive(false);
-
-            Enable();
-        }
-        public void Enable()
+        public void EnableDefaultMenu()
         {
             optionsMenu.SetActive(true);
-            MenuHandler.current.NavigationMenu = NavigationMenu.Options;
+            audioPanel.SetActive(true);
+            SetOptionsCurrentMenu();
         }
         #region UI
         public void SetAudioCurrentMenu() => MenuHandler.current.NavigationMenu = NavigationMenu.Audio;
@@ -47,24 +33,16 @@ namespace MetroidDX.Game.UI
         public void SetPauseMenu() => MenuHandler.current.NavigationMenu = NavigationMenu.Pause;
         public void SetMainMenu() => MenuHandler.current.NavigationMenu = NavigationMenu.Main;
         #endregion
-        public void Back()
+        public void BackToMainMenu()
         {
-            if (SceneManager.GetActiveScene().buildIndex == 0)
-            {
-                SetMainMenu();
-                gameObject.GetChild(0).SetActive(false);
-                MainMenu.current.Enable();
-            }
-            else
-            {
-                SetPauseMenu();
-                if (pauseRef == null)
-                    pauseRef = GameObject.FindObjectOfType<Pause>();
-                pauseRef.gameObject.GetChild(0).SetActive(true);
-                gameObject.GetChild(0).SetActive(false);
-                Pause.current.Enable();
-            }
+            SetMainMenu();
+            DisableOptions();
+            MainMenu.current.Enable();
+        }
+        public void BackToPauseMenu()
+        {
+            SetPauseMenu();
+            DisableOptions();
         }
     }
-
 }

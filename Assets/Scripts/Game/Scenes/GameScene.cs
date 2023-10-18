@@ -18,6 +18,7 @@ namespace MetroidDX.Game.Scenes
         private new void Awake()
         {
             base.Awake();
+            inputModule.enabled = false;
             if (RuntimeData.newGame)
                 LoadRoom(roomPath);
             else
@@ -64,9 +65,9 @@ namespace MetroidDX.Game.Scenes
             GameEvents.instance.RoomChange(c);
             yield return new WaitUntil(() => FadeAnimationCanvas.instance.IsFadeOutCompleted);
             onSceneEnabled?.Invoke();
-            inputModule.enabled = true;
             base.EnablePlayer();
             Time.timeScale = 1f;
+            inputModule.enabled = true;
         }
     }
 }

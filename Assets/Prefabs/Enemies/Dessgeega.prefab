@@ -217,6 +217,10 @@ MonoBehaviour:
     screw: 0
     shinespark: 0
     speedBooster: 0
+    laser: 0
+  onDeathRegister:
+    m_PersistentCalls:
+      m_Calls: []
   invOnFreeze:
     missiles: 0
     supers: 0
@@ -230,6 +234,7 @@ MonoBehaviour:
     screw: 0
     shinespark: 0
     speedBooster: 0
+    laser: 0
   dropeable: 1
   dropProbs:
     missilePrb: 0.22
@@ -554,6 +559,7 @@ MonoBehaviour:
   detectPlayer: 1
   speed: 1.2
   attack: {fileID: 0}
+  useAnimator: 1
   groundLayer:
     serializedVersion: 2
     m_Bits: 8

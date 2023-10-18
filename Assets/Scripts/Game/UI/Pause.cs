@@ -1,12 +1,10 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using MetroidDX.GameInput;
 using MetroidDX.Game.UI.Animations;
 using MetroidDX.Audio;
-using MetroidDX.Data;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
@@ -24,6 +22,7 @@ namespace MetroidDX.Game.UI
         [SerializeField] ButtonUtilities buttonEssentials;
         [SerializeField] MessageHandler messageHandler;
         [SerializeField] MetroidDX.Game.Scenes.GameScene gameScene;
+        [SerializeField] SettingsMenu settingsMenu;
         public CurrentMenu currentMenu { get; set; } = CurrentMenu.None;
         public PauseType pauseType { get; set; } = PauseType.None;
         InputActionMap pauseActions;
@@ -136,7 +135,7 @@ namespace MetroidDX.Game.UI
         }
         public void Options()
         {
-            SettingsMenu.instance.Enable();
+            settingsMenu.EnableDefaultMenu();
             SetActivePause(false);
         }
         public void QuitGame()
@@ -152,20 +151,27 @@ namespace MetroidDX.Game.UI
                     Resume();
                     break;
                 case NavigationMenu.Options:
-                    backToMain.Invoke();
-                    SettingsMenu.instance.DisableOptions();
-                    MenuHandler.current.NavigationMenu = NavigationMenu.Pause;
-                    SetActivePause(true);
+                    Back();
                     break;
                 case NavigationMenu.Audio:
-                    SettingsMenu.instance.DisableAudioMenu();
+                    settingsMenu.DisableAll();
+                    Back();
                     break;
                 case NavigationMenu.Video:
-                    SettingsMenu.instance.DisableVideoMenu();
+                    settingsMenu.DisableAll();
+                    Back();
                     break;
                 case NavigationMenu.KeyBinding:
-                    SettingsMenu.instance.DisableKeyBindingMenu();
+                    settingsMenu.DisableAll();
+                    Back();
                     break;
+            }
+            void Back()
+            {
+                backToMain.Invoke();
+                settingsMenu.DisableOptions();
+                MenuHandler.current.NavigationMenu = NavigationMenu.Pause;
+                SetActivePause(true);
             }
         }
         #endregion

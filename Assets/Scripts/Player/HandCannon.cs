@@ -27,6 +27,7 @@ namespace MetroidDX.Player
         [SerializeField] float timeRunAiming;
         [SerializeField] UnityEvent<int, int> missileSupplyTextChange;
         [SerializeField] UnityEvent<int, int> superSupplyTextChange;
+        [SerializeField] AudioSource audioSource;
         private Action OnStand;
         private LimitedAmmo ammo;
         private int countableID;
@@ -62,6 +63,7 @@ namespace MetroidDX.Player
         private void AmmoSelection()
         {
             DisableSelection();
+            audioSource.Play();
             pressCount++;
             if (pressCount >= limitedAmmo.Count)
             {
@@ -70,7 +72,6 @@ namespace MetroidDX.Player
                 return;
             }
 
-            // 4 = total kinds of ammo
             for (int i = pressCount; i < 4; i++)
             {
                 pressCount = i;

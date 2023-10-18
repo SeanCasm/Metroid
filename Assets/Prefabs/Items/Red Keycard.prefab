@@ -231,6 +231,7 @@ GameObject:
   - component: {fileID: 7749346690524742464}
   - component: {fileID: 428533680062387975}
   - component: {fileID: 6021348600693485583}
+  - component: {fileID: 8102833986641598455}
   m_Layer: 0
   m_Name: Red Keycard
   m_TagString: Untagged
@@ -344,6 +345,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2e7c9931a143df40927f205f64894d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ActivateEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8102833986641598455}
+        m_TargetAssemblyTypeName: MetroidDX.Events.RegularTaskCompleted, Assembly-CSharp
+        m_MethodName: UpdateTaskUI
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   itemInfo: {fileID: 11400000, guid: d00a8614796025e49b95eb6a23036f2c, type: 2}
   itemType: 0
 --- !u!114 &6021348600693485583
@@ -364,3 +380,16 @@ MonoBehaviour:
   - {fileID: -691039214, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
   killObject: 0
   scaledTime: 1
+--- !u!114 &8102833986641598455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7749346690524742467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62825e55366fee248be4953e40d687db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  relatedTask: {fileID: 11400000, guid: 7361c6d016a2331459891a64e6bb22d7, type: 2}

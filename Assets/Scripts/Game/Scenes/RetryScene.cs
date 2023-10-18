@@ -1,7 +1,6 @@
 using System.Collections;
 using MetroidDX.Data;
 using MetroidDX.Events;
-using MetroidDX.Game.Map;
 using MetroidDX.Game.UI.Animations;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -20,7 +19,7 @@ namespace MetroidDX.Game.Scenes
         public void LoadFromRetryScreen()
         {
             inputModule.enabled = false;
-            if (Data.RuntimeData.instance.GameData != null)
+            if (RuntimeData.instance.GameData != null)
                 LoadFromSaveGame();
             else
                 LoadFromNewGame();
@@ -40,7 +39,7 @@ namespace MetroidDX.Game.Scenes
             inputModule.enabled = false;
             FadeAnimationCanvas.instance.StartFadeIn(() =>
             {
-                AsyncOperation operation = SceneManager.LoadSceneAsync(1, LoadSceneMode.Single);
+                AsyncOperation operation = SceneManager.LoadSceneAsync(3, LoadSceneMode.Single);
                 StartCoroutine(WaitForSceneLoadedGame(operation));
             });
         }

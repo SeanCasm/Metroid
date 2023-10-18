@@ -12,13 +12,25 @@ namespace MetroidDX.Game.Interactable
         [SerializeField] Transform startPoint, endPoint;
         [SerializeField] float time;
         private bool activated, isMoving;
+        private int Id => transform.position.GetHashCode();
+        private float Distance => Vector2.Distance(startPoint.position, endPoint.position);
+        private Vector2 Target => activated ? new Vector2(transform.position.x - Distance, endPoint.position.y)
+                                        : new Vector2(transform.position.x + Distance, startPoint.position.y);
+        private void Start()
+        {
+            if (RuntimeData.instance.IsInteractableObjectUsed(Id))
+            {
+                activated = true;
+                transform.position = Target;
+            }
+        }
         public void UpdateStatus()
         {
             if (!isMoving)
             {
                 activated = !activated;
                 audioSource.Play();
-                RuntimeData.instance.UpdateInteractableObject(transform.position.GetHashCode(), activated);
+                RuntimeData.instance.UpdateInteractableObject(Id, activated);
 
                 StartCoroutine(nameof(MoveBridge));
 
@@ -29,13 +41,10 @@ namespace MetroidDX.Game.Interactable
         IEnumerator MoveBridge()
         {
             float t = 0;
-            float distance = Vector2.Distance(startPoint.position, endPoint.position);
-            float speed = distance / time;
-            Vector2 target = activated ? new Vector2(transform.position.x - distance, endPoint.position.y)
-                                        : new Vector2(transform.position.x + distance, startPoint.position.y);
+            float speed = Distance / time;
             while (t < time)
             {
-                Vector2 pos = Vector2.MoveTowards(transform.position, target, speed * Time.deltaTime);
+                Vector2 pos = Vector2.MoveTowards(transform.position, Target, speed * Time.deltaTime);
                 transform.position = pos;
                 t += Time.deltaTime;
                 yield return null;

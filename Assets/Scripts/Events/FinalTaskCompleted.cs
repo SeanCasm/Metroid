@@ -7,7 +7,7 @@ using MetroidDX.Player;
 
 namespace MetroidDX.Events
 {
-    public class FinalTaskCompleted : MonoBehaviour
+    public class FinalTaskCompleted : TaskCompleted
     {
         [SerializeField] Transform core;
         [SerializeField] GameObject powerBomb, explosion;
@@ -77,6 +77,7 @@ namespace MetroidDX.Events
                     Destroy(objectsToDestroy[i]);
                 yield return new WaitForSeconds(.1f);
             }
+            base.UpdateTaskUI();
         }
     }
 }

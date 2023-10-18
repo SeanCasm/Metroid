@@ -3,6 +3,7 @@ using MetroidDX.Game.Map;
 using MetroidDX.Player.Health;
 using MetroidDX.Player;
 using System.Linq;
+using UnityEngine;
 
 namespace MetroidDX.Data
 {
@@ -67,6 +68,9 @@ namespace MetroidDX.Data
             position[1] = RuntimeData.instance.Position.y;
 
             mapTerminals = new(RuntimeData.instance.MapStations);
+
+            tasks = RuntimeData.instance.Tasks;
         }
+
     }
 }

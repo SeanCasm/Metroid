@@ -17,12 +17,11 @@ namespace MetroidDX.Player.Health
         [SerializeField] UnityEvent<int, int> supplyTextChange;
         public int healthRound { get => eTanks + 1; }
         public int currentETanks { get; private set; }
-        private int CurrentHealth => (currentETanks + 1) * maxHealth - (maxHealth - health);
-        public int healthDiff => healthRound * maxHealth - CurrentHealth;
+        public bool HasMaxHealth => MyHealth * currentETanks == healthRound * maxHealth;
         public int eTanks { get; set; }
         public int eReserves { get; private set; }
         public int eMaxReserves { get; private set; }
-        public bool HasHealth => CurrentHealth > 0;
+        public bool HasHealth => MyHealth >= 0 && currentETanks > 0;
         private PlayerController player;
         private PersistentData data;
         public AudioClip damageClip;
@@ -30,7 +29,7 @@ namespace MetroidDX.Player.Health
         public bool freezed { get; set; }
         private bool freezeInvulnerablility;
         private Coroutine healingCoroutine;
-        public bool isFullHealth => healthRound * health == healthRound * maxHealth;
+        public bool isFullHealth => healthRound * MyHealth == healthRound * maxHealth;
         public bool unFreezing { get; set; }
         #endregion
         #region Unity Methods
@@ -80,8 +79,8 @@ namespace MetroidDX.Player.Health
             this.data = data;
             eTanks = data.totalETanks;
             currentETanks = data.currentETanks;
-            health = data.health;
-            GameEvents.instance.UpdateHealth(health, currentETanks, healthRound);
+            MyHealth = data.health;
+            GameEvents.instance.UpdateHealth(MyHealth, currentETanks, healthRound);
         }
         public void AddEnergyReserve(int amount)
         {
@@ -91,7 +90,7 @@ namespace MetroidDX.Player.Health
         }
         public void ReserveHealing()
         {
-            if (healingCoroutine == null && healthDiff > 0)
+            if (healingCoroutine == null && !HasMaxHealth)
                 healingCoroutine = StartCoroutine(nameof(Fill));
             else if (healingCoroutine != null)
             {
@@ -110,11 +109,11 @@ namespace MetroidDX.Player.Health
         }
         private IEnumerator Fill()
         {
-            while (this.eReserves > 0 && healthDiff > 0)
+            while (eReserves > 0 && !HasMaxHealth)
             {
                 Add(1);
-                this.eReserves--;
-                supplyTextChange?.Invoke(this.eReserves, this.eMaxReserves);
+                eReserves--;
+                supplyTextChange?.Invoke(eReserves, eMaxReserves);
                 yield return new WaitForSecondsRealtime(.035f);
             }
             healingCoroutine = null;
@@ -125,9 +124,9 @@ namespace MetroidDX.Player.Health
         public void FillHealth(int eTanks = 1)
         {
             this.eTanks += eTanks;
-            this.health = maxHealth;
+            MyHealth = maxHealth;
             currentETanks = this.eTanks;
-            GameEvents.instance.UpdateHealth(health, currentETanks, healthRound);
+            GameEvents.instance.UpdateHealth(MyHealth, currentETanks, healthRound);
         }
         /// <summary>
         /// Sets damage to the player
@@ -149,25 +148,25 @@ namespace MetroidDX.Player.Health
         /// <param name="amount">amount of health earned</param>
         public void Add(int amount)
         {
-            health += amount;
-            health = Mathf.Clamp(health, 0, maxHealth);
-            if (health + amount > maxHealth && currentETanks < healthRound - 1)
+            MyHealth += amount;
+            MyHealth = Mathf.Clamp(MyHealth, 0, maxHealth);
+            if (MyHealth + amount > maxHealth && currentETanks < healthRound - 1)
             {
-                int healthNext = health + amount - maxHealth;
+                int healthNext = MyHealth + amount - maxHealth;
                 currentETanks++;
-                health = healthNext;
+                MyHealth = healthNext;
             }
-            GameEvents.instance.UpdateHealth(health, currentETanks, healthRound);
+            GameEvents.instance.UpdateHealth(MyHealth, currentETanks, healthRound);
         }
         public void One()
         {
-            health = 1;
+            MyHealth = 1;
             currentETanks = 0;
-            GameEvents.instance.UpdateHealth(health, currentETanks, healthRound);
+            GameEvents.instance.UpdateHealth(MyHealth, currentETanks, healthRound);
         }
         #endregion
         #region Private Methods
-        private bool CrystalFlashHealth() => CurrentHealth <= 50;
+        private bool CrystalFlashHealth() => MyHealth <= 50 && currentETanks == 0;
         private IEnumerator InvulnerableFeedback()
         {
             yield return new WaitForSeconds(invTime);
@@ -215,20 +214,20 @@ namespace MetroidDX.Player.Health
             if (skinSwapper.IsUsingGravity)
                 amount = (int)(amount * 0.75f);
 
-            health -= amount;
-            if (CurrentHealth <= 0)
+            MyHealth -= amount;
+            if (!HasHealth)
             {
-                health = 0;
+                MyHealth = 0;
                 GameEvents.instance.UpdateHealth(0, 0, 0);
                 OnDeath();
                 return;
             }
-            else if (health + amount < amount && HasHealth)
+            else if (MyHealth <= 0 && HasHealth)
             {
                 currentETanks--;
-                health = maxHealth - Mathf.Abs(health);
+                MyHealth = maxHealth - Mathf.Abs(MyHealth);
             }
-            GameEvents.instance.UpdateHealth(health, currentETanks, healthRound);
+            GameEvents.instance.UpdateHealth(MyHealth, currentETanks, healthRound);
         }
         private void OnDeath()
         {
@@ -239,9 +238,9 @@ namespace MetroidDX.Player.Health
         }
         public void SetFullCapacity()
         {
-            this.health = maxHealth;
+            MyHealth = maxHealth;
             currentETanks = eTanks;
-            GameEvents.instance.UpdateHealth(health, currentETanks, healthRound);
+            GameEvents.instance.UpdateHealth(MyHealth, currentETanks, healthRound);
         }
 
         public override void SetDide(float side)

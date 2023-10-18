@@ -45,7 +45,6 @@ namespace MetroidDX.Data
                 FileStream stream = new FileStream(slotPath, FileMode.Open);
                 PersistentData data = formatter.Deserialize(stream) as PersistentData;
                 stream.Close();
-                Debug.Log(slotPath);
                 return data;
             }
             else

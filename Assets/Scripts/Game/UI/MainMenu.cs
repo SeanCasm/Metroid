@@ -1,10 +1,8 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using MetroidDX.Data;
 using UnityEngine.UI;
 using MetroidDX.Game.UI.Animations;
+using TMPro;
 
 namespace MetroidDX.Game.UI
 {
@@ -31,10 +29,6 @@ namespace MetroidDX.Game.UI
         public void Enable()
         {
             gameObject.SetActive(true);
-        }
-        public void Options()
-        {
-            SettingsMenu.instance.Enable();
         }
         public void Button_CopySlot(GameObject slotToErase)
         {
@@ -86,6 +80,7 @@ namespace MetroidDX.Game.UI
             }
 
             eraseConfirmText.SetActive(false);
+            HideButtonCopyContent();
             slotsReference.DeleteGameSlotData(slotToDelete);
             eraseButton.interactable = false;
             continueTextComponent.text = "New game";
@@ -95,6 +90,13 @@ namespace MetroidDX.Game.UI
         {
             eraseConfirmText.SetActive(false);
             isConfirmingDeletion = false;
+        }
+        private void HideButtonCopyContent()
+        {
+            copy.GetChild(0).SetActive(false);
+            copy.GetChild(1).GetComponent<TextMeshProUGUI>().text = "00:00:00.00";
+            copy.GetChild(3).SetActive(false);
+            copy.GetChild(4).SetActive(false);
         }
     }
 }

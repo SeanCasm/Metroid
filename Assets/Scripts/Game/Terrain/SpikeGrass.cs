@@ -28,7 +28,7 @@ namespace MetroidDX.Game.Scenario
             if (other.CompareTag("Player"))
             {
                 if (!playerH)
-                    playerH = other.GetComponent<PlayerHealth>();
+                    playerH = other.GetComponentInParent<PlayerHealth>();
                 if (!jumpController)
                     jumpController = other.GetComponentInParent<JumpController>();
                 jumpController.CanJump = false;

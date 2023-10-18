@@ -25,9 +25,7 @@ namespace MetroidDX.Game.Interactable
                 sounds.audioMixer.GetFloat("SE volume", out vol);
                 sounds.audioMixer.SetFloat("SE volume", -80);
                 playerController = other.GetComponentInParent<PlayerController>();
-                playerController.enabled = false;
-                playerController.Rigid.velocity = Vector2.zero;
-                playerController.RevokeSlow();
+                playerController.OnWarp();
                 Pause.current.Disable();
                 Time.timeScale = 0;
                 FadeAnimationWorld.instance.StartFadeIn(

@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace MetroidDX.Events
 {
-    public class FinalCinematicTrigger : MonoBehaviour
+    public class FinalCinematicTrigger : TaskCompleted
     {
         private void OnEnable()
         {
@@ -18,6 +18,7 @@ namespace MetroidDX.Events
         {
             if (other.CompareTag("Player"))
             {
+                base.UpdateTaskUI();
                 PlayerInventory i = GameEssentials.current.playerInventory;
                 int count = i.playerItems.Count + i.reserveIdentifiers.Count;
                 RuntimeData.instance.TotalItemsCollected = count;

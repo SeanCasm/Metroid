@@ -13,7 +13,6 @@ namespace MetroidDX.Game.Scenario
         [SerializeField] Sprite icon;
         private PlayerHealth playerHealth;
         private HandCannon handCannon;
-        delegate void rechargeMethod(int amount);
         new void OnTriggerEnter2D(Collider2D other)
         {
             if (other.CompareTag("Player"))
@@ -31,38 +30,47 @@ namespace MetroidDX.Game.Scenario
                     else
                         handCannon = other.GetComponentInParent<HandCannon>();
 
-                    if (playerHealth != null && playerHealth.healthDiff > 0)
+                    if (playerHealth != null && !playerHealth.HasMaxHealth)
                     {
                         base.OnTriggerEnter2D(other);
                         animator.SetBool("Activate", true);
-                        StartCoroutine(Recharge(playerHealth.healthDiff));
+                        StartCoroutine(RechargeHealth());
                     }
                     else
                     if (handCannon != null && !handCannon.limitedAmmo[0].isFullCapacity)
                     {
                         base.OnTriggerEnter2D(other);
                         animator.SetBool("Activate", true);
-                        StartCoroutine(Recharge(handCannon.AmmoRemaining(0)));
+                        StartCoroutine(Recharge());
                     }
                 }
             }
         }
-        IEnumerator Recharge(int amount)
+        IEnumerator RechargeHealth()
         {
-            rechargeMethod r = rechargeType == RechargeType.Health
-            ?
-            playerHealth.Add
-            :
-            handCannon.UpdateMissiles;
-
             yield return new WaitForSeconds(.25f);
-            for (int i = 0; i <= amount; i++)
+            while (true)
             {
-                r(1);
+                playerHealth.Add(1);
                 yield return new WaitForSeconds(.025f);
+                if (playerHealth.HasMaxHealth)
+                    break;
             }
             yield return new WaitForSeconds(.25f);
-            RechargeCompleted(rechargeType == RechargeType.Health ? "Health" : "Missiles");
+            RechargeCompleted("Health");
+        }
+        IEnumerator Recharge()
+        {
+            yield return new WaitForSeconds(.25f);
+            while (true)
+            {
+                handCannon.UpdateMissiles(1);
+                yield return new WaitForSeconds(.025f);
+                if (handCannon.AmmoRemaining(0) == 0)
+                    break;
+            }
+            yield return new WaitForSeconds(.25f);
+            RechargeCompleted("Missiles");
         }
         private void RechargeCompleted(string msg)
         {

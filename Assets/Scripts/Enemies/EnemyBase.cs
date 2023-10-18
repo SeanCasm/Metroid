@@ -40,13 +40,13 @@ namespace MetroidDX.Enemies
         protected void OnBecameVisible()
         {
             isVisible = true;
-            if (anim)
+            if (useAnimator)
                 anim.speed = slow;
         }
         protected void OnBecameInvisible()
         {
             isVisible = false;
-            if (anim)
+            if (useAnimator)
                 anim.speed = 0;
         }
 
@@ -54,7 +54,8 @@ namespace MetroidDX.Enemies
         {
             if (waterSlowAffected)
             {
-                anim.speed = newSlow;
+                if (useAnimator)
+                    anim.speed = newSlow;
                 slow = newSlow;
             }
         }
@@ -71,7 +72,8 @@ namespace MetroidDX.Enemies
         {
             if (waterSlowAffected)
             {
-                anim.speed = 1;
+                if (useAnimator)
+                    anim.speed = 1;
                 slow = 1;
             }
         }
