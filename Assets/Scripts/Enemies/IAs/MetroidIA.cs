@@ -50,7 +50,7 @@ namespace MetroidDX.Enemies.IA
                     anim.SetFloat("Anim speed", 1f);
                 }
 
-                if ((pDetect.detected || followPlayer) && !onPlayer)
+                if ((pDetect.Detected || followPlayer) && !onPlayer)
                 {
                     followPlayer = true;
                     if (transform.position.x < pDetect.GetPlayerTransformCenter().x)

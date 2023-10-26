@@ -13,21 +13,21 @@ namespace MetroidDX.Game.Interactable
         private void OnDisable()
         {
             if (playerController != null)
-                playerController.interactions -= WaitForInteraction;
+                playerController.Interactions -= WaitForInteraction;
         }
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.CompareTag("Player"))
             {
                 playerController = other.GetComponentInParent<PlayerController>();
-                playerController.interactions += WaitForInteraction;
+                playerController.Interactions += WaitForInteraction;
             }
         }
         private void OnTriggerExit2D(Collider2D other)
         {
             if (other.CompareTag("Player"))
             {
-                playerController.interactions -= WaitForInteraction;
+                playerController.Interactions -= WaitForInteraction;
             }
         }
 

@@ -14,15 +14,15 @@ namespace MetroidDX.Enemies.IA
         {
             if (!waitAfterFreeze)
                 base.Update();
-            if (Time.timeScale > 0 && pDetect.playerHealth != null)
+            if (Time.timeScale > 0 && pDetect.Health != null)
             {
-                if (pDetect.playerHealth.freezed && !waitAfterFreeze)
+                if (pDetect.Health.freezed && !waitAfterFreeze)
                 {
                     currentSpeed = 0;
                     waitAfterFreeze = true;
                     UpdateCheck();
                 }
-                else if (!pDetect.playerHealth.freezed && waitAfterFreeze)
+                else if (!pDetect.Health.freezed && waitAfterFreeze)
                 {
                     currentSpeed = speed;
                     waitAfterFreeze = false;

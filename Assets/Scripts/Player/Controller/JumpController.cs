@@ -110,14 +110,6 @@ namespace MetroidDX.Player
             rb = GetComponent<Rigidbody2D>();
             anim = GetComponentInChildren<Animator>();
         }
-        private void OnEnable()
-        {
-            PlayerEvents.current.OnResetController += ResetState;
-        }
-        private void OnDisable()
-        {
-            PlayerEvents.current.OnResetController -= ResetState;
-        }
         private void OnWallJump()
         {
             anim.SetTrigger("WallJump");
@@ -127,12 +119,6 @@ namespace MetroidDX.Player
         }
         private void OnSpin()
         {
-            if (!firstAir)
-            {
-                rb.position = new Vector2(transform.position.x, transform.position.y + capsule.size.y / 2);
-                firstAir = true;
-            }
-
             JumpState();
 
             if (playerController.IsMorphballed)
@@ -142,6 +128,13 @@ namespace MetroidDX.Player
         public void LoadDash() => dashState = DashState.Waiting;
         private void JumpState(string jumpCoroutineName = "StartJump")
         {
+            if (!firstAir)
+            {
+                float y = capsule.size.y;
+                float yOffset = IsSpinJumping ? y / 2 : y / 4;
+                rb.position = new Vector2(transform.position.x, transform.position.y + yOffset);
+                firstAir = true;
+            }
             groundChecker.FirstAir();
             StartCoroutine(jumpCoroutineName);
             isJumping = true;
@@ -235,7 +228,7 @@ namespace MetroidDX.Player
         private IEnumerator CancelJumpDelay()
         {
             yield return new WaitForSeconds(.1f);
-            groundChecker.canCheckGround = true;
+            // groundChecker.canCheckGround = true;
             StopJump();
         }
         private void OnSpaceJump()
@@ -292,7 +285,7 @@ namespace MetroidDX.Player
             dashFactor = 0;
             onDashStart?.Invoke();
             anim.SetTrigger("HyperJump LR");
-            groundChecker.canCheckGround = false;
+            // groundChecker.canCheckGround = false;
             rb.velocity = Vector2.zero;
             StartCoroutine(nameof(Dashing));
         }
@@ -310,7 +303,7 @@ namespace MetroidDX.Player
             dashFactor = 1;
             rb.velocity = Vector2.zero;
             SetJump(JumpType.None);
-            groundChecker.canCheckGround = true;
+            // groundChecker.canCheckGround = true;
             IsFalling = true;
         }
         private void JumpHandler(Action idleJump, Action moveJump)
@@ -344,7 +337,7 @@ namespace MetroidDX.Player
 
             OnJump?.Invoke();
 
-            if (IsSpinJumping && HaveWallBehind.canWalljump && !onMorph && groundChecker.canCheckGround)
+            if (IsSpinJumping && HaveWallBehind.canWalljump && !onMorph)
                 StartCoroutine(nameof(WaitWallJumpSecuence));
         }
         private IEnumerator StopWallJump()
@@ -404,7 +397,7 @@ namespace MetroidDX.Player
                 jumpTimeCounter -= Time.deltaTime;
                 yield return null;
             }
-            groundChecker.canCheckGround = true;
+            // groundChecker.canCheckGround = true;
             StopJump();
         }
         IEnumerator BombJump()
@@ -417,7 +410,7 @@ namespace MetroidDX.Player
                 yield return null;
             }
             SetJump(JumpType.None);
-            groundChecker.canCheckGround = true;
+            // groundChecker.canCheckGround = true;
             StopJump();
         }
         public void JumpByBomb()
@@ -438,11 +431,11 @@ namespace MetroidDX.Player
             {
                 StopJump();
                 StopAllCoroutines();
-                groundChecker.canCheckGround = true;
+                // groundChecker.canCheckGround = true;
             }
 
             if (JumpType == JumpType.None && !playerController.IsMorphballed)
-                IsFalling = groundChecker.canCheckGround = true;
+                IsFalling = true;
 
             if (InAirShooting) IsFalling = false;
         }

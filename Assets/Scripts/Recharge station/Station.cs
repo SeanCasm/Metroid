@@ -1,19 +1,22 @@
 using MetroidDX.GameInput;
 using MetroidDX.Player;
 using UnityEngine;
-using MetroidDX.Events;
 using MetroidDX.Game.UI;
+using System.Collections;
 
 namespace MetroidDX.Game.Scenario
 {
     public class Station : MonoBehaviour
     {
+        [SerializeField] AudioSource audioSource;
+        [SerializeField] Sprite icon;
+        [SerializeField] AudioClip refillStart, refillLoop, refillEnd;
         [SerializeField] protected GameObject armRight, armLeft;
         [SerializeField] protected Transform groundPivotR, groundPivotL;
         protected Player.GroundChecker groundChecker;
         protected PlayerController pCont;
         protected Animator animator;
-
+        protected float StartAudioLenght => refillStart.length;
         protected void Awake()
         {
             animator = GetComponent<Animator>();
@@ -44,6 +47,48 @@ namespace MetroidDX.Game.Scenario
 
                 pCont.ResetState();
             }
+        }
+        protected void Completed(string msg)
+        {
+            MessageHandler.instance.SetMessage($"{msg}", 2f, icon);
+            StartCoroutine(nameof(WaitForRefillEndCompleted));
+        }
+        protected void EnableAnimation()
+        {
+            animator.SetBool("Activate", true);
+            StartCoroutine(nameof(WaitForRefillStartCompleted));
+        }
+        IEnumerator WaitForRefillStartCompleted()
+        {
+            PlayRefillStart();
+            yield return new WaitUntil(() => !audioSource.isPlaying);
+            PlayRefillLoop();
+        }
+        IEnumerator WaitForRefillEndCompleted()
+        {
+            PlayRefillEnd();
+            yield return new WaitUntil(() => !audioSource.isPlaying);
+            animator.SetBool("Activate", false);
+            EnableInputs();
+            DisableArms();
+        }
+        private void PlayRefillLoop()
+        {
+            audioSource.loop = true;
+            audioSource.clip = refillLoop;
+            audioSource.Play();
+        }
+        private void PlayRefillStart()
+        {
+            audioSource.loop = false;
+            audioSource.clip = refillStart;
+            audioSource.Play();
+        }
+        private void PlayRefillEnd()
+        {
+            audioSource.loop = false;
+            audioSource.clip = refillEnd;
+            audioSource.Play();
         }
         private void DisableInputs()
         {

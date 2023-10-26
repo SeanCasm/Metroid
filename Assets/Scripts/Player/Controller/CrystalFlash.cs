@@ -57,7 +57,7 @@ namespace MetroidDX.Player
             PlayerControllerInput.instance.Disable();
             HandCannonInput.instance.Disable();
             playerController.Status = Status.CrystalFlash;
-            playerHealth.invulnerable = true;
+            playerHealth.Invulnerable = true;
             crystalFlashStart?.Invoke();
             playerAnimator.SetBool(crystal, true);
         }
@@ -97,7 +97,7 @@ namespace MetroidDX.Player
             PlayerControllerInput.instance.Enable();
             HandCannonInput.instance.Enable();
             crystalFlashEnd?.Invoke();
-            playerHealth.invulnerable = false;
+            playerHealth.Invulnerable = false;
             playerAnimator.SetBool(crystal, false);
         }
     }

@@ -6,16 +6,13 @@ namespace MetroidDX.Enemies.IA
 {
     public class SporeAI : Boss
     {
-        [Header("References")]
-        [SerializeField] Transform tail;
         [Header("Animation settings")]
-        [SerializeField] float speed = 2f;
         [SerializeField] float minOpenTime, maxOpenTime;
         [SerializeField] float openedTime;
-        [SerializeField] float amplitude = 2f;
         [SerializeField] UnityEvent<bool> onBehaviourChange;
+        [SerializeField] SpriteRenderer[] tails;
         private float closedTime;
-        private float currentTime = 0f, deltaSpeed;
+        private float currentTime = 0f;
         private int actualTime;
         private Animator anim;
         private AudioSource audioSource;
@@ -30,7 +27,6 @@ namespace MetroidDX.Enemies.IA
             CreateBehaviour();
 
             spriteRenderer = GetComponent<SpriteRenderer>();
-            tail.SetParent(null);
             rigid = GetComponent<Rigidbody2D>();
             anim = GetComponent<Animator>();
             audioSource = GetComponent<AudioSource>();
@@ -40,8 +36,6 @@ namespace MetroidDX.Enemies.IA
         {
             if (currentTime >= closedTime && animState == AnimState.Closed)
             {
-                rigid.bodyType = RigidbodyType2D.Static;
-
                 onBehaviourChange?.Invoke(true);
                 anim.SetTrigger("Open");
                 animState = AnimState.Opened;
@@ -50,11 +44,6 @@ namespace MetroidDX.Enemies.IA
             }
             else if (currentTime != closedTime && animState == AnimState.Closed)
             {
-                deltaSpeed += Time.deltaTime * speed;
-                currentTime += Time.deltaTime;
-                float x = Mathf.Sin(deltaSpeed) * amplitude;
-                float y = Mathf.Sin(deltaSpeed * 2f) * amplitude * 0.5f;
-                rigid.position = initialPosition + new Vector3(x, y, 0f);
             }
         }
         private void CreateBehaviour()

@@ -30,7 +30,6 @@ namespace MetroidDX.Enemies
         }
         protected void BackToShootPoint()
         {
-            // CancelInvoke(nameof(BackToShootPoint));
             if (!pooleable)
             {
                 Destroy(gameObject);

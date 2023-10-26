@@ -62,7 +62,7 @@ namespace MetroidDX.Game.UI
             Time.timeScale = 0;
             PlayerControllerInput.instance.Disable();
             HandCannonInput.instance.Disable();
-            GlobalMusic.current.HalfVolume();
+            GameplayMusic.current.HalfVolume();
             currentMenu = CurrentMenu.Notes;
             notesPress?.Invoke();
         }
@@ -98,8 +98,8 @@ namespace MetroidDX.Game.UI
             pauseType = PauseType.Main;
             MenuHandler.current.NavigationMenu = NavigationMenu.Pause;
             onPause.Invoke(true);
-            AudioListener.pause = true;
-            GlobalMusic.current.HalfVolume();
+            GameplayMusic.current.HalfVolume();
+            GlobalSounds.current.Mute();
             HandCannonInput.instance.Disable();
         }
 
@@ -108,13 +108,12 @@ namespace MetroidDX.Game.UI
             Time.timeScale = 1;
             MenuHandler.current.NavigationMenu = NavigationMenu.None;
             pauseType = PauseType.None;
-            AudioListener.pause = false;
             PlayerControllerInput.instance.Disable();
             HandCannonInput.instance.Disable();
             Disable();
             FadeAnimationCanvas.instance.StartFadeIn(() =>
             {
-                GlobalMusic.current.Stop();
+                GameplayMusic.current.Stop();
                 gameScene.BackToMainMenu();
             });
         }
@@ -129,7 +128,8 @@ namespace MetroidDX.Game.UI
             AudioListener.pause = false;
             onPause.Invoke(false);
             PlayerControllerInput.instance.InvokeUnscaledActions();
-            GlobalMusic.current.RestoreVolume();
+            GameplayMusic.current.RestoreVolume();
+            GlobalSounds.current.Unmute();
             HandCannonInput.instance.Enable();
             pauseType = PauseType.None;
         }
@@ -245,7 +245,7 @@ namespace MetroidDX.Game.UI
             Time.timeScale = 0;
             PlayerControllerInput.instance.Disable();
             HandCannonInput.instance.Disable();
-            GlobalMusic.current.HalfVolume();
+            GameplayMusic.current.HalfVolume();
         }
         private void ResumeFromMenu()
         {
@@ -253,7 +253,7 @@ namespace MetroidDX.Game.UI
             Time.timeScale = 1;
             PlayerControllerInput.instance.Enable();
             HandCannonInput.instance.Enable();
-            GlobalMusic.current.RestoreVolume();
+            GameplayMusic.current.RestoreVolume();
             currentMenu = CurrentMenu.None;
             pauseType = PauseType.None;
         }

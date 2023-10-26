@@ -107,7 +107,7 @@ namespace MetroidDX.Enemies.IA
             yield return new WaitForSeconds(idleAfterJump);
             while (true)
             {
-                if (isGrounded && !pDetect.detected && base.isVisible)
+                if (isGrounded && !pDetect.Detected && base.isVisible)
                 {
                     jumpState = JumpState.Prepared;
                     isGrounded = false;

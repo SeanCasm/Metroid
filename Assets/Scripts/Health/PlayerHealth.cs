@@ -15,21 +15,20 @@ namespace MetroidDX.Player.Health
         [SerializeField] Material freeze, defaultMaterial;
         [SerializeField] float invTime;
         [SerializeField] UnityEvent<int, int> supplyTextChange;
-        public int healthRound { get => eTanks + 1; }
-        public int currentETanks { get; private set; }
-        public bool HasMaxHealth => MyHealth * currentETanks == healthRound * maxHealth;
-        public int eTanks { get; set; }
-        public int eReserves { get; private set; }
-        public int eMaxReserves { get; private set; }
-        public bool HasHealth => MyHealth >= 0 && currentETanks > 0;
+        public int HealthRounds { get => ETanks + 1; }
+        public int CurrentETanks { get; private set; }
+        public bool HasMaxHealth => MyHealth * (CurrentETanks + 1) == HealthRounds * maxHealth;
+        public int ETanks { get; set; }
+        public int EReserves { get; private set; }
+        public int EMaxReserves { get; private set; }
+        public bool HasHealth => CurrentETanks > 0 || (MyHealth > 0 && CurrentETanks == 0);
         private PlayerController player;
-        private PersistentData data;
         public AudioClip damageClip;
-        public bool invulnerable { get; set; }
+        public bool Invulnerable { get; set; }
         public bool freezed { get; set; }
         private bool freezeInvulnerablility;
         private Coroutine healingCoroutine;
-        public bool isFullHealth => healthRound * MyHealth == healthRound * maxHealth;
+        public bool IsFullHealth => HealthRounds * MyHealth == HealthRounds * maxHealth;
         public bool unFreezing { get; set; }
         #endregion
         #region Unity Methods
@@ -76,17 +75,17 @@ namespace MetroidDX.Player.Health
         }
         public void LoadHealth(PersistentData data)
         {
-            this.data = data;
-            eTanks = data.totalETanks;
-            currentETanks = data.currentETanks;
+            ETanks = data.totalETanks;
+            CurrentETanks = data.currentETanks;
             MyHealth = data.health;
-            GameEvents.instance.UpdateHealth(MyHealth, currentETanks, healthRound);
+            maxHealth = data.maxHealth;
+            GameEvents.instance.UpdateHealth(MyHealth, CurrentETanks, HealthRounds);
         }
         public void AddEnergyReserve(int amount)
         {
-            this.eReserves += amount;
-            this.eMaxReserves += amount;
-            supplyTextChange?.Invoke(this.eReserves, this.eMaxReserves);
+            EReserves += amount;
+            EMaxReserves += amount;
+            supplyTextChange?.Invoke(this.EReserves, this.EMaxReserves);
         }
         public void ReserveHealing()
         {
@@ -109,11 +108,11 @@ namespace MetroidDX.Player.Health
         }
         private IEnumerator Fill()
         {
-            while (eReserves > 0 && !HasMaxHealth)
+            while (EReserves > 0 && !HasMaxHealth)
             {
                 Add(1);
-                eReserves--;
-                supplyTextChange?.Invoke(eReserves, eMaxReserves);
+                EReserves--;
+                supplyTextChange?.Invoke(EReserves, EMaxReserves);
                 yield return new WaitForSecondsRealtime(.035f);
             }
             healingCoroutine = null;
@@ -123,10 +122,10 @@ namespace MetroidDX.Player.Health
         /// </summary>
         public void FillHealth(int eTanks = 1)
         {
-            this.eTanks += eTanks;
+            this.ETanks += eTanks;
             MyHealth = maxHealth;
-            currentETanks = this.eTanks;
-            GameEvents.instance.UpdateHealth(MyHealth, currentETanks, healthRound);
+            CurrentETanks = this.ETanks;
+            GameEvents.instance.UpdateHealth(MyHealth, CurrentETanks, HealthRounds);
         }
         /// <summary>
         /// Sets damage to the player
@@ -134,9 +133,9 @@ namespace MetroidDX.Player.Health
         /// <param name="amount">amount of damage received</param>
         public override void Take(int amount)
         {
-            if (!invulnerable)
+            if (!Invulnerable)
             {
-                invulnerable = true;
+                Invulnerable = true;
                 SetDamage(amount);
             }
         }
@@ -149,28 +148,29 @@ namespace MetroidDX.Player.Health
         public void Add(int amount)
         {
             MyHealth += amount;
-            MyHealth = Mathf.Clamp(MyHealth, 0, maxHealth);
-            if (MyHealth + amount > maxHealth && currentETanks < healthRound - 1)
+            if (MyHealth >= maxHealth)
+                MyHealth = 100;
+            if (MyHealth + amount > maxHealth && CurrentETanks < HealthRounds - 1)
             {
                 int healthNext = MyHealth + amount - maxHealth;
-                currentETanks++;
+                CurrentETanks++;
                 MyHealth = healthNext;
             }
-            GameEvents.instance.UpdateHealth(MyHealth, currentETanks, healthRound);
+            GameEvents.instance.UpdateHealth(MyHealth, CurrentETanks, HealthRounds);
         }
         public void One()
         {
             MyHealth = 1;
-            currentETanks = 0;
-            GameEvents.instance.UpdateHealth(MyHealth, currentETanks, healthRound);
+            CurrentETanks = 0;
+            GameEvents.instance.UpdateHealth(MyHealth, CurrentETanks, HealthRounds);
         }
         #endregion
         #region Private Methods
-        private bool CrystalFlashHealth() => MyHealth <= 50 && currentETanks == 0;
+        private bool CrystalFlashHealth() => MyHealth <= 50 && CurrentETanks == 0;
         private IEnumerator InvulnerableFeedback()
         {
             yield return new WaitForSeconds(invTime);
-            invulnerable = false;
+            Invulnerable = false;
             PlayerEvents.current.Vulnerable();
         }
         private void CanBeFreeze() => freezeInvulnerablility = false;
@@ -211,8 +211,8 @@ namespace MetroidDX.Player.Health
         {
             if (skinSwapper.IsUsingVaria && burnDamage)
                 return;
-            if (skinSwapper.IsUsingGravity)
-                amount = (int)(amount * 0.75f);
+
+            amount = (int)(amount - (float)amount * skinSwapper.CurrentSuit.defense);
 
             MyHealth -= amount;
             if (!HasHealth)
@@ -222,12 +222,15 @@ namespace MetroidDX.Player.Health
                 OnDeath();
                 return;
             }
-            else if (MyHealth <= 0 && HasHealth)
+            else
             {
-                currentETanks--;
-                MyHealth = maxHealth - Mathf.Abs(MyHealth);
+                if (MyHealth <= 0)
+                {
+                    MyHealth = maxHealth - Mathf.Abs(MyHealth);
+                    CurrentETanks--;
+                }
             }
-            GameEvents.instance.UpdateHealth(MyHealth, currentETanks, healthRound);
+            GameEvents.instance.UpdateHealth(MyHealth, CurrentETanks, HealthRounds);
         }
         private void OnDeath()
         {
@@ -239,8 +242,8 @@ namespace MetroidDX.Player.Health
         public void SetFullCapacity()
         {
             MyHealth = maxHealth;
-            currentETanks = eTanks;
-            GameEvents.instance.UpdateHealth(MyHealth, currentETanks, healthRound);
+            CurrentETanks = ETanks;
+            GameEvents.instance.UpdateHealth(MyHealth, CurrentETanks, HealthRounds);
         }
 
         public override void SetDide(float side)

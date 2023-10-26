@@ -10,18 +10,18 @@ namespace MetroidDX.Enemies.IA
         {
             if (jumpState == JumpState.Falling)
                 base.CheckGround();
-            if (pDetect.detected && base.isGrounded)
+            if (pDetect.Detected && base.isGrounded)
             {
-                if (pDetect.player.transform.position.x < transform.position.x && facingRight)
+                if (pDetect.Player.transform.position.x < transform.position.x && facingRight)
                     base.Flip();
-                else if (pDetect.player.transform.position.x > transform.position.x && !facingRight)
+                else if (pDetect.Player.transform.position.x > transform.position.x && !facingRight)
                     base.Flip();
             }
 
             if (base.isGrounded)
                 jumpState = JumpState.None;
 
-            if (!pDetect.detected && base.isGrounded)
+            if (!pDetect.Detected && base.isGrounded)
                 base.CheckWall();
         }
         void LateUpdate()

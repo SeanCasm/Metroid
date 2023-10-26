@@ -43,7 +43,7 @@ namespace MetroidDX.Enemies.IA
         }
         private void Update()
         {
-            if (pDetect.detected)
+            if (pDetect.Detected)
             {
                 float distance = Vector2.Distance(pDetect.GetPlayerTransformCenter(), transform.position);
                 currentDirection = (pDetect.GetPlayerTransformCenter() - transform.position).normalized;

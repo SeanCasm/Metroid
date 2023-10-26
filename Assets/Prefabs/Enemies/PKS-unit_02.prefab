@@ -4969,7 +4969,7 @@ AudioSource:
   m_GameObject: {fileID: 8013423558243089310}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 24300002, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
+  OutputAudioMixerGroup: {fileID: -2255450904627122113, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -5109,6 +5109,7 @@ MonoBehaviour:
   detectPlayer: 1
   speed: 0.35
   attack: {fileID: 0}
+  useAnimator: 1
   distanceToAttack: 1.8
   spriteRenderer: {fileID: 8013423558243089308}
   fadeSpeed: 0.08
@@ -5476,6 +5477,9 @@ MonoBehaviour:
     shinespark: 1
     speedBooster: 1
     laser: 1
+  onDeathRegister:
+    m_PersistentCalls:
+      m_Calls: []
   invOnFreeze:
     missiles: 0
     supers: 0
@@ -5504,9 +5508,6 @@ MonoBehaviour:
       m_Calls: []
   freeze: {fileID: 2100000, guid: 273f9c36d37770e4a8ef653f1436c123, type: 2}
   rigidCol: {fileID: 0}
-  onDeathRegister:
-    m_PersistentCalls:
-      m_Calls: []
   collideDamage: 15
   explosion: {fileID: 338955410158009082, guid: ed52c26abe576934ab72d20f58cd6283, type: 3}
   explosionConfig: {fileID: 11400000, guid: f9f26d3ea9270c04f98d6ce71568fe53, type: 2}

@@ -15,7 +15,7 @@ namespace MetroidDX.Enemies.IA
         private new void Update()
         {
             base.Update();
-            if (pDetect.detected)
+            if (pDetect.Detected)
             {
                 if (pDetect.GetPlayerTransformCenter().x < transform.position.x
                 && transform.eulerAngles.y != 180)

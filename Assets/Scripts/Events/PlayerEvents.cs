@@ -5,7 +5,7 @@ namespace MetroidDX.Events
     public class PlayerEvents : MonoBehaviour
     {
         public static PlayerEvents current;
-        public event Action OnPlayerDeathStart, OnResetController, OnVulnerable;
+        public event Action OnPlayerDeathStart, OnVulnerable;
         public event Func<bool> OnDownflash;
         public event Action OnCrystalFlash;
         public event Func<bool> OnHealthFlash;
@@ -36,10 +36,6 @@ namespace MetroidDX.Events
         public void PlayerDeathStart()
         {
             OnPlayerDeathStart?.Invoke();
-        }
-        public void ResetController()
-        {
-            OnResetController?.Invoke();
         }
     }
 }

@@ -19,7 +19,6 @@ namespace MetroidDX.Enemies
         [SerializeField] UnityEvent<bool> onFreeze;
         [SerializeField] Material freeze;
         [SerializeField] Collider2D rigidCol;
-        protected List<Behaviour> componentsToDisable = new List<Behaviour>();
         protected Action OnDeath;
         public Action OnDamage;
         public Action<float> OnSideDamage;
@@ -37,6 +36,7 @@ namespace MetroidDX.Enemies
         protected void Start()
         {
             audioSource = GetComponent<AudioSource>();
+            components = transform.parent.gameObject.GetComponents<Behaviour>();
             maxHealth = health;
             AddDefaultInv2Dictionary();
             OnDeath = DestroyOnDeath;
@@ -51,11 +51,6 @@ namespace MetroidDX.Enemies
         }
         private void Awake()
         {
-            anim = GetComponentInParent<Animator>();
-            componentsToDisable = new List<Behaviour>(){
-                anim,
-                GetComponentInParent<Enemies.EnemyBase>()
-            };
             _renderer = GetComponentInParent<SpriteRenderer>();
             dissolve = _renderer.material;
             rb2d = GetComponentInParent<Rigidbody2D>();
@@ -134,7 +129,6 @@ namespace MetroidDX.Enemies
             unFreezing = false;
             _renderer.material = freeze;
             rb2d.constraints = RigidbodyConstraints2D.FreezeAll;
-            components = transform.parent.gameObject.GetComponents<Behaviour>();
             Utilities.SetBehaviours(components, false);
             Physics2D.IgnoreLayerCollision(8, 9, false);
             StartCoroutine(nameof(FreezeVisualFeedBack));
@@ -188,10 +182,7 @@ namespace MetroidDX.Enemies
             float fade = 1;
             _renderer.material = dissolve;
             Drop();
-            foreach (var item in componentsToDisable)
-            {
-                item.enabled = false;
-            }
+            Utilities.SetBehaviours(components, false);
             while (fade > 0)
             {
                 dissolve.SetFloat("_Fade", fade -= Time.deltaTime);

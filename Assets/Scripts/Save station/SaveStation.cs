@@ -41,6 +41,10 @@ namespace MetroidDX.Game.Interactable
                 }
             }
         }
+        private void OnDestroy()
+        {
+            RuntimeData.recentlyLoadedGame = false;
+        }
         private IEnumerator OnSaveStation(PlayerController p)
         {
             anim.SetTrigger("Start");

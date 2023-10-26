@@ -27,7 +27,7 @@ namespace MetroidDX.Enemies.IA
         }
         void Update()
         {
-            if (pDetect.detected && !canJump && !resting && !enemyHealth.freezed)
+            if (pDetect.Detected && !canJump && !resting && !enemyHealth.freezed)
             {
                 StartCoroutine(Jump());
                 canJump = true;
@@ -37,7 +37,7 @@ namespace MetroidDX.Enemies.IA
         {
             pDetect.detector.enabled = false;
             pDetect.detector.enabled = true;
-            pDetect.detected = false;
+            pDetect.Detected = false;
             resting = false;
         }
         IEnumerator Jump()

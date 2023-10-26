@@ -10,7 +10,7 @@ namespace MetroidDX.Data
     [System.Serializable]
     public class PersistentData
     {
-        public int totalETanks, currentETanks, health;
+        public int totalETanks, currentETanks, health, maxHealth;
         public int eReserves, eMaxReserves;
         public int mReserves, mMaxReserves;
         public int sReserves, sMaxReserves;
@@ -48,11 +48,12 @@ namespace MetroidDX.Data
 
             reserves = new(inventory.reserveIdentifiers);
             items = inventory.playerItems;
-            totalETanks = health.eTanks;
-            currentETanks = health.currentETanks;
+            totalETanks = health.ETanks;
+            currentETanks = health.CurrentETanks;
             this.health = health.MyHealth;
-            eReserves = health.eReserves;
-            eMaxReserves = health.eMaxReserves;
+            eReserves = health.EReserves;
+            eMaxReserves = health.EMaxReserves;
+            maxHealth = health.maxHealth;
 
             mReserves = gun.limitedAmmo[0].actualReserve;
             mMaxReserves = gun.limitedAmmo[0].maxReserve;

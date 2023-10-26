@@ -1,19 +1,19 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Events;
 namespace MetroidDX.Enemies.IA
 {
     public class SkreeAI : EnemyBase
     {
         [SerializeField] UnityEvent<bool> onAttack;
-        [SerializeField] GameObject target;
-        private Vector3 targetPos;
+        [SerializeField] Transform target;
+        [SerializeField] float hideSpeed = -.25f;
         private State currentState = State.Idle;
+        private Vector2 direction;
         // Start is called before the first frame update
         new void Awake()
         {
-            targetPos = target.transform.position;
+            direction = transform.position - target.position;
+            target.SetParent(null);
             currentSpeed = speed;
             base.Awake();
         }
@@ -25,6 +25,7 @@ namespace MetroidDX.Enemies.IA
         private void OnDisable()
         {
             pDetect.OnDetection -= PlayerDetected;
+            Destroy(target.gameObject);
         }
         private void PlayerDetected()
         {
@@ -32,24 +33,31 @@ namespace MetroidDX.Enemies.IA
             currentState = State.Attack;
             enemyHealth.collideDamage *= 2;
         }
-        private void OnTriggerEnter2D(Collider2D collision)
+        private void Update()
         {
-            if (collision.CompareTag("Suelo") && currentState == State.Attack)
-            {
-                currentSpeed = 0f;
-                currentState = State.Hide;
-                Invoke("Hide", 1.5f);
-            }
+            if (currentState == State.Attack)
+                if (Vector2.Distance(transform.position, target.position) <= .04f)
+                {
+                    currentSpeed = 0f;
+                    currentState = State.Hide;
+                    Invoke("Hide", 1.5f);
+                }
         }
         private void FixedUpdate()
         {
-            if (currentState == State.Attack)
+            switch (currentState)
             {
-                Vector2 movement = Vector2.MoveTowards(transform.position, targetPos, currentSpeed);
-                base.SetVelocity(movement);
+                case State.Idle:
+                    base.SetVelocity(Vector2.zero);
+                    break;
+                case State.Attack:
+                    Vector2 movement = Vector2.MoveTowards(transform.position, target.position, currentSpeed * Time.deltaTime);
+                    transform.position = movement;
+                    break;
+                case State.Hide:
+                    base.SetVelocity(direction * hideSpeed);
+                    break;
             }
-            else if (currentState == State.Hide)
-                base.SetVelocity(new Vector2(0, -.1f));
         }
         private void Hide()
         {

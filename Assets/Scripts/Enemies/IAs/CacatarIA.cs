@@ -40,7 +40,7 @@ namespace MetroidDX.Enemies.IA
         }
         private void Move()
         {
-            if (pDetect.detected)
+            if (pDetect.Detected)
             {
                 canAttack = true;
                 PlayerDetected();

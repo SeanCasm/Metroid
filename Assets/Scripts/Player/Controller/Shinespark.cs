@@ -68,13 +68,8 @@ namespace MetroidDX.Player
                 gg.GetComponent<Ghost>().Init(lifeTime, tail, playerController.transform);
             }
         }
-        private void OnEnable()
-        {
-            PlayerEvents.current.OnResetController += AbortHyperJump;
-        }
         private void OnDisable()
         {
-            PlayerEvents.current.OnResetController -= AbortHyperJump;
             hyperJumpDir = Vector2.zero;
             isInvoking = false;
         }
@@ -257,7 +252,7 @@ namespace MetroidDX.Player
         /// <summary>
         /// Disable shinespark when time to do it is over.
         /// </summary>
-        private void AbortHyperJump()
+        public void AbortHyperJump()
         {
             if (SparkState == SparkSate.Charged || SparkState == SparkSate.Prepared)
             {
@@ -332,7 +327,6 @@ namespace MetroidDX.Player
                     timer = 0;
                     health.TakeByBurn(1);
                 }
-                playerController.CapsulePosition();
                 yield return new WaitForEndOfFrame();
             }
         }

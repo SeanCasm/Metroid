@@ -54,7 +54,7 @@ namespace MetroidDX.Enemies.IA
         }
         private void StopAttack()
         {
-            isAttacking = pDetect.detected;
+            isAttacking = pDetect.Detected;
         }
     }
 }

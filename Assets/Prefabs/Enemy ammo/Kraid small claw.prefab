@@ -144,13 +144,18 @@ MonoBehaviour:
   pooleable: 0
   canDestroyBeams: 0
   collisionParticles: {fileID: 1445918874815795454, guid: e3371070540864848b55dba04588d5ad, type: 3}
+  onPlayerCollision:
+    m_PersistentCalls:
+      m_Calls: []
   dropeable: 1
-  missilePrb: 0
-  superPrb: 0
-  bombPrb: 0
-  stickyPrb: 0
-  healthPrb: 0
-  bigHealthPrb: 0
+  dropProbs:
+    missilePrb: 0
+    superPrb: 0
+    bombPrb: 0
+    stickyPrb: 0
+    healthPrb: 0
+    bigHealthPrb: 0
+    refull: 0
 --- !u!82 &5877729169082455744
 AudioSource:
   m_ObjectHideFlags: 0
@@ -160,7 +165,7 @@ AudioSource:
   m_GameObject: {fileID: 5138500866198495872}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 7203777364430379052, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
+  OutputAudioMixerGroup: {fileID: -2255450904627122113, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1

@@ -135,6 +135,7 @@ MonoBehaviour:
     screw: 0
     shinespark: 0
     speedBooster: 0
+    laser: 0
 --- !u!61 &5391667587614105460
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -313,6 +314,7 @@ MonoBehaviour:
   detectPlayer: 1
   speed: 3
   attack: {fileID: 0}
+  useAnimator: 1
   onAttack:
     m_PersistentCalls:
       m_Calls:
@@ -376,7 +378,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  target: {fileID: 5901855035723281513}
+  target: {fileID: 4884197386192403565}
+  hideSpeed: -0.25
 --- !u!82 &1573068240858561586
 AudioSource:
   m_ObjectHideFlags: 0
@@ -386,7 +389,7 @@ AudioSource:
   m_GameObject: {fileID: 4160540817514644578}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 24300002, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
+  OutputAudioMixerGroup: {fileID: -2255450904627122113, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -531,6 +534,7 @@ MonoBehaviour:
     screw: 0
     shinespark: 0
     speedBooster: 0
+    laser: 0
 --- !u!61 &6858771929435849733
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -646,6 +650,7 @@ MonoBehaviour:
     screw: 0
     shinespark: 0
     speedBooster: 0
+    laser: 0
 --- !u!61 &1182360276384264515
 BoxCollider2D:
   m_ObjectHideFlags: 0

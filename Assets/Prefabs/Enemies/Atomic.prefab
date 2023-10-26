@@ -121,7 +121,7 @@ AudioSource:
   m_GameObject: {fileID: 6586686696230442110}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 24300002, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
+  OutputAudioMixerGroup: {fileID: -2255450904627122113, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -704,6 +704,9 @@ MonoBehaviour:
     shinespark: 0
     speedBooster: 0
     laser: 1
+  onDeathRegister:
+    m_PersistentCalls:
+      m_Calls: []
   invOnFreeze:
     missiles: 0
     supers: 0
@@ -744,9 +747,6 @@ MonoBehaviour:
         m_CallState: 2
   freeze: {fileID: 2100000, guid: d98ee5717d605db4fabba644f8a7bea8, type: 2}
   rigidCol: {fileID: 0}
-  onDeathRegister:
-    m_PersistentCalls:
-      m_Calls: []
   collideDamage: 12
   explosion: {fileID: 338955410158009082, guid: ed52c26abe576934ab72d20f58cd6283, type: 3}
   explosionConfig: {fileID: 11400000, guid: 7eb32f809b229e343b759d8c22b47763, type: 2}

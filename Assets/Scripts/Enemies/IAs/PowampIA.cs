@@ -51,7 +51,7 @@ namespace MetroidDX.Enemies.IA
         }
         private void LateUpdate()
         {
-            anim.SetBool("detected", pD.detected && !ignoring);
+            anim.SetBool("detected", pD.Detected && !ignoring);
         }
         public void Shoot()
         {

@@ -64,7 +64,7 @@ namespace MetroidDX.Game
                 probs.Add(new KeyValuePair<string, float>("sticky", dropProbs.stickyPrb));
 
 
-            if (!health.isFullHealth)
+            if (!health.IsFullHealth)
             {
                 probs.Add(new KeyValuePair<string, float>("health", dropProbs.healthPrb));
                 probs.Add(new KeyValuePair<string, float>("bighealth", dropProbs.bigHealthPrb));

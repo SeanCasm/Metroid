@@ -16,10 +16,6 @@ namespace MetroidDX.Enemies
             dissolve.SetFloat("_Fade", 1);
             _renderer.color = Color.white;
             hurtbox.enabled = true;
-            foreach (var item in componentsToDisable)
-            {
-                item.enabled = true;
-            }
             gameObject.GetParent().SetActive(false);
         }
     }

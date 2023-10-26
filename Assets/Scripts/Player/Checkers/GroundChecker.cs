@@ -28,7 +28,6 @@ namespace MetroidDX.Player
         private float dir = 1;
         public bool isGrounded { get; private set; } = true;
         public bool wallInFront { get; private set; }
-        public bool canCheckGround { get; set; } = true;
         public bool groundOverHead
         {
             get
@@ -64,17 +63,14 @@ namespace MetroidDX.Player
         }
         private void OnEnable()
         {
-            PlayerEvents.current.OnResetController += OnAir;
             StartCoroutine(nameof(PutOnGround));
         }
         private void OnDisable()
         {
-            PlayerEvents.current.OnResetController -= OnAir;
             StopAllCoroutines();
         }
         private void OnShinesparkNone()
         {
-            canCheckGround = true;
         }
         private IEnumerator PutOnGround()
         {
@@ -129,15 +125,17 @@ namespace MetroidDX.Player
             }
             return wallInFront = false;
         }
+        public void OnPlayerHurt()
+        {
+            // isGrounded = firstGround = wallInFront = onSlope = false;
+        }
         public void OnAir()
         {
-            canCheckGround = isGrounded = firstGround = wallInFront = onSlope = false;
+            isGrounded = firstGround = wallInFront = onSlope = false;
         }
         public void CheckGround(float xInput, Action firstOnGroundCallback = null)
         {
             SetDirection(xInput);
-            if (!canCheckGround)
-                return;
             float centerX = capsule.bounds.center.x;
             float minY = capsule.bounds.min.y + .026f;
             Vector2 hurtboxMid = new Vector2(centerX, minY);
@@ -165,10 +163,15 @@ namespace MetroidDX.Player
 #endif
 
             isGrounded = groundHit.collider != null;
-
-            edgeCollider.enabled = !frontHit && isGrounded;
-            if (isGrounded)
+            if (!isGrounded)
+            {
+                edgeCollider.enabled = true;
+            }
+            else if (isGrounded)
+            {
+                edgeCollider.enabled = !frontHit;
                 CheckWallInFront(dir);
+            }
 
             if (middleHit)
             {

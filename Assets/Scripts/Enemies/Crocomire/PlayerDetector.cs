@@ -8,26 +8,26 @@ namespace MetroidDX.Enemies
     public class PlayerDetector : MonoBehaviour
     {
         public Collider2D detector;
-        public bool detected { get; set; }
-        public GameObject player { get; set; }
-        public PlayerHealth playerHealth { get; private set; }
-        private PlayerController playerController;
+        public bool Detected { get; set; }
+        public GameObject Player { get; set; }
+        public PlayerHealth Health { get; private set; }
+        public PlayerController Controller { get; private set; }
         public Vector3 GetPlayerTransformCenter()
         {
-            return playerController.TransformCenter;
+            return Controller.TransformCenter;
         }
         public event System.Action OnDetection, OnOut;
         void OnTriggerEnter2D(Collider2D col)
         {
             if (col.CompareTag("Player"))
             {
-                detected = true;
-                if (!playerHealth)
-                    playerHealth = col.GetComponentInParent<PlayerHealth>();
-                if (!player)
-                    player = col.GetComponentInParent<PlayerController>().gameObject;
-                if (!playerController)
-                    playerController = col.GetComponentInParent<PlayerController>();
+                Detected = true;
+                if (!Health)
+                    Health = col.GetComponentInParent<PlayerHealth>();
+                if (!Player)
+                    Player = col.GetComponentInParent<PlayerController>().gameObject;
+                if (!Controller)
+                    Controller = col.GetComponentInParent<PlayerController>();
                 OnDetection?.Invoke();
             }
         }
@@ -36,7 +36,7 @@ namespace MetroidDX.Enemies
             if (collision.CompareTag("Player"))
             {
                 OnOut?.Invoke();
-                detected = false;
+                Detected = false;
             }
         }
     }

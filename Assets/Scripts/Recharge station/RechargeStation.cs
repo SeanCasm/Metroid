@@ -1,6 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
-using MetroidDX.Game.UI;
 using MetroidDX.Player;
 using MetroidDX.Player.Health;
 using UnityEngine;
@@ -10,7 +8,6 @@ namespace MetroidDX.Game.Scenario
     public class RechargeStation : Station
     {
         [SerializeField] RechargeType rechargeType;
-        [SerializeField] Sprite icon;
         private PlayerHealth playerHealth;
         private HandCannon handCannon;
         new void OnTriggerEnter2D(Collider2D other)
@@ -33,31 +30,33 @@ namespace MetroidDX.Game.Scenario
                     if (playerHealth != null && !playerHealth.HasMaxHealth)
                     {
                         base.OnTriggerEnter2D(other);
-                        animator.SetBool("Activate", true);
+                        base.EnableAnimation();
                         StartCoroutine(RechargeHealth());
                     }
                     else
                     if (handCannon != null && !handCannon.limitedAmmo[0].isFullCapacity)
                     {
                         base.OnTriggerEnter2D(other);
-                        animator.SetBool("Activate", true);
+                        base.EnableAnimation();
                         StartCoroutine(Recharge());
                     }
                 }
             }
         }
+
         IEnumerator RechargeHealth()
         {
-            yield return new WaitForSeconds(.25f);
+            yield return new WaitForSeconds(StartAudioLenght);
             while (true)
             {
                 playerHealth.Add(1);
                 yield return new WaitForSeconds(.025f);
+                // print($"Current Health: {playerHealth.MyHealth * (playerHealth.CurrentETanks + 1)} / Max health: {playerHealth.HealthRounds * playerHealth.maxHealth}");
                 if (playerHealth.HasMaxHealth)
                     break;
             }
             yield return new WaitForSeconds(.25f);
-            RechargeCompleted("Health");
+            base.Completed("Health fully reloaded");
         }
         IEnumerator Recharge()
         {
@@ -70,15 +69,9 @@ namespace MetroidDX.Game.Scenario
                     break;
             }
             yield return new WaitForSeconds(.25f);
-            RechargeCompleted("Missiles");
+            base.Completed("Missiles fully reloaded");
         }
-        private void RechargeCompleted(string msg)
-        {
-            MessageHandler.instance.SetMessage($"{msg} fully reloaded", 5f, icon);
-            base.EnableInputs();
-            base.DisableArms();
-            animator.SetBool("Activate", false);
-        }
+
     }
     public enum RechargeType
     {

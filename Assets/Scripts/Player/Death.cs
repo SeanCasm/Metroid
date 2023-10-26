@@ -11,7 +11,7 @@ namespace MetroidDX.Player
     public class Death : MonoBehaviour
     {
         public static Death current;
-        [SerializeField] float startAnimationTime = 2f;
+        [SerializeField] float startAnimationTime = 3f;
         [SerializeField] SkinSwapper skinSwappper;
         [SerializeField] MetroidDX.Game.Scenes.GameScene gameScene;
         [SerializeField] UnityEvent deathStart, deathEnd;

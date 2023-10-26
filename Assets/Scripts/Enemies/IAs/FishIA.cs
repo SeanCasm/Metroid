@@ -47,20 +47,20 @@ namespace MetroidDX.Enemies.IA
                 flip = true;
             }
 
-            if (pDetect.detected && !ignorePlayer && !limitReached)
+            if (pDetect.Detected && !ignorePlayer && !limitReached)
             {
                 transform.position = Vector3.MoveTowards(transform.position, pDetect.GetPlayerTransformCenter(), swimToPlayer * Time.deltaTime);
-                if (facingRight && pDetect.player.transform.position.x < transform.position.x)
+                if (facingRight && pDetect.Player.transform.position.x < transform.position.x)
                 {
                     flip = true;
                 }
-                else if (!facingRight && pDetect.player.transform.position.x > transform.position.x)
+                else if (!facingRight && pDetect.Player.transform.position.x > transform.position.x)
                 {
                     flip = true;
                 }
 
             }
-            if (pDetect.player != null)
+            if (pDetect.Player != null)
             {
                 if (transform.position == pDetect.GetPlayerTransformCenter())
                 {

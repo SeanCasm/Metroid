@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 namespace MetroidDX.Audio
 {
     public class PlayTrack : MonoBehaviour
@@ -10,13 +8,13 @@ namespace MetroidDX.Audio
         private void Start()
         {
             if (bossId == -1 || Data.RuntimeData.instance.HasBoss(bossId))
-                GlobalMusic.current.Play(track);
+                GameplayMusic.current.Play(track);
             else
-                GlobalMusic.current.Play(bossTrack);
+                GameplayMusic.current.Play(bossTrack);
         }
         public void PlayNormalTrack()
         {
-            GlobalMusic.current.Play(track);
+            GameplayMusic.current.Play(track);
         }
     }
 }

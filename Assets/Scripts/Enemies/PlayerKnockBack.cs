@@ -1,10 +1,8 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using MetroidDX.Enemies;
+﻿using MetroidDX.Enemies;
 using MetroidDX.Events;
 using MetroidDX.Player.Health;
 using UnityEngine;
+using UnityEngine.Events;
 namespace MetroidDX.Player
 {
     public class PlayerKnockBack : MonoBehaviour
@@ -13,6 +11,7 @@ namespace MetroidDX.Player
         [SerializeField] PlayerHealth health;
         [SerializeField] SkinSwapper skinSwapper;
         [SerializeField] float knockBackPowUp, knockBackPowHor;
+        [SerializeField] UnityEvent OnPlayerHurt;
         private float dir;
         private PlayerController player;
         private AudioSource audioSource;
@@ -40,11 +39,12 @@ namespace MetroidDX.Player
                 return;
             if (onSpeedBooster && !inv.speedBooster)
                 return;
-            if (health.invulnerable)
+            if (health.Invulnerable)
                 return;
 
-            float prob = Random.Range(0, 1);
-            bool stunned = prob < skinSwapper.CurrentSuit.stuntProb;
+            float prob = Random.Range(0f, 1f);
+            bool stunned = prob <= skinSwapper.CurrentSuit.stuntProb;
+            print("Stun prob:" + stunned);
             HitPlayer(transform.position.x, xPosition, damage, stunned);
         }
 
@@ -55,7 +55,7 @@ namespace MetroidDX.Player
 
             if (onShinespark || onSpeedBooster)
                 return;
-            if (health.invulnerable)
+            if (health.Invulnerable)
                 return;
 
             HitPlayer(transform.position.x, xPosition, damage);
@@ -83,7 +83,7 @@ namespace MetroidDX.Player
                 dir = 1;
             }
 
-            PlayerEvents.current.ResetController();
+            OnPlayerHurt?.Invoke();
             player.SetDamageState(new Vector2(dir * knockBackPowHor, knockBackPowUp), stunned);
         }
         #endregion

@@ -32,7 +32,7 @@ namespace MetroidDX.Enemies
         }
         private IEnumerator OpenRepeatly()
         {
-            while (pDetect.detected)
+            while (pDetect.Detected)
             {
                 anim.SetTrigger("Open");
                 yield return new WaitForSeconds(3.5f);

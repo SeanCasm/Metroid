@@ -1,14 +1,12 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using Cinemachine;
-using UnityEngine.UI;
-using MetroidDX.Events;
 
 public class CurrentCamera : MonoBehaviour
 {
     public static CurrentCamera current;
     [SerializeField] CinemachineConfiner2D CMConfiner;
+    [SerializeField] Transform player;
     public CinemachineVirtualCamera virtualCam;
     private CinemachineBrain cinemachineBrain;
     float aux;
@@ -63,4 +61,6 @@ public class CurrentCamera : MonoBehaviour
         CMConfiner.m_BoundingShape2D = scenarioConfiner;
         hideConfiner = null;
     }
+    public void SetCinemachineTarget(Transform target) => virtualCam.Follow = target;
+    public void SetCinemachineDefaultTarget() => virtualCam.Follow = player;
 }

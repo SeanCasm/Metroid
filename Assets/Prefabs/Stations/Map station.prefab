@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3273611934862811109}
   - component: {fileID: 6389030610474989274}
-  - component: {fileID: 2977140755088041568}
   m_Layer: 0
   m_Name: light
   m_TagString: Untagged
@@ -25,13 +24,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 914561209313807217}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.003, y: 0.455, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.0030000508, y: 0.17000005, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7275386958802869545}
-  m_RootOrder: 0
+  m_Father: {fileID: 7053925870639311014}
+  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6389030610474989274
 MonoBehaviour:
@@ -98,10 +97,10 @@ MonoBehaviour:
   m_LocalBounds:
     m_Center: {x: 0, y: -0.00000011920929, z: 0}
     m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
-  m_PointLightInnerAngle: 109.4388
-  m_PointLightOuterAngle: 168.75
-  m_PointLightInnerRadius: 0.07503891
-  m_PointLightOuterRadius: 0.6763177
+  m_PointLightInnerAngle: 159.37207
+  m_PointLightOuterAngle: 190.45526
+  m_PointLightInnerRadius: 0.02
+  m_PointLightOuterRadius: 0.47
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -112,26 +111,6 @@ MonoBehaviour:
   - {x: 0.0924879, y: 0.31655383, z: 0}
   - {x: 0.18423584, y: 0.5336345, z: 0}
   - {x: -0.24506885, y: 0.5683413, z: 0}
---- !u!95 &2977140755088041568
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 914561209313807217}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 64642673147f546499d3495d385e303a, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!1 &1225647874607453754
 GameObject:
   m_ObjectHideFlags: 0
@@ -339,14 +318,11 @@ Transform:
   m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3273611934862811109}
-  - {fileID: 7950074368791192824}
-  - {fileID: 390030606229199815}
   - {fileID: 7053925870639311014}
   - {fileID: 6803909823607895110}
   - {fileID: 2239244496707414715}
   m_Father: {fileID: 0}
-  m_RootOrder: -1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2366598062686200408
 SpriteRenderer:
@@ -424,13 +400,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7345347303073241733}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.25423527, y: 0.29, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.25423527, y: 0.004999995, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7275386958802869545}
-  m_RootOrder: 1
+  m_Father: {fileID: 7053925870639311014}
+  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8906535606465784565
 SpriteRenderer:
@@ -472,7 +448,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 2181901
   m_SortingLayer: 2
-  m_SortingOrder: 1
+  m_SortingOrder: 0
   m_Sprite: {fileID: -534296504, guid: dcb8d4e1dbc1d714084148d4bc2d2eb9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -497,6 +473,7 @@ GameObject:
   - component: {fileID: 8598388826110938911}
   - component: {fileID: 5787419613780220963}
   - component: {fileID: 2378511404939398481}
+  - component: {fileID: 852677624362345054}
   m_Layer: 0
   m_Name: interactable
   m_TagString: Untagged
@@ -518,6 +495,9 @@ Transform:
   m_Children:
   - {fileID: 2655734679046241328}
   - {fileID: 4462711376137616225}
+  - {fileID: 3273611934862811109}
+  - {fileID: 7950074368791192824}
+  - {fileID: 390030606229199815}
   m_Father: {fileID: 7275386958802869545}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -533,11 +513,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c503073095f84249860c00603072de6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  audioSource: {fileID: 852677624362345054}
+  icon: {fileID: -1369408805, guid: 9789a98ed5b694b4298a6fb5cebc192a, type: 3}
+  refillStart: {fileID: 8300000, guid: fb725b894339aba4c91eb8305412fc66, type: 3}
+  refillLoop: {fileID: 8300000, guid: 638ff414166b11c4ead36fbb2680534d, type: 3}
+  refillEnd: {fileID: 8300000, guid: fb725b894339aba4c91eb8305412fc66, type: 3}
   armRight: {fileID: 7345347303073241733}
   armLeft: {fileID: 8594241718941849067}
   groundPivotR: {fileID: 6803909823607895110}
   groundPivotL: {fileID: 2239244496707414715}
-  light: {fileID: 2977140755088041568}
   keys: []
 --- !u!50 &8598388826110938911
 Rigidbody2D:
@@ -570,7 +554,7 @@ Animator:
   m_GameObject: {fileID: 7479125583383096609}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 066499035e4df0e4783e27ae00379872, type: 2}
+  m_Controller: {fileID: 22100000, guid: df0915ca66cb83e46ad1dfc687b8effb, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -632,6 +616,102 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!82 &852677624362345054
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7479125583383096609}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: -2255450904627122113, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &8594241718941849067
 GameObject:
   m_ObjectHideFlags: 0
@@ -657,12 +737,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8594241718941849067}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.2542353, y: 0.29, z: 0}
+  m_LocalPosition: {x: -0.25423527, y: 0.004999995, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7275386958802869545}
-  m_RootOrder: 2
+  m_Father: {fileID: 7053925870639311014}
+  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &5137638415367875492
 SpriteRenderer:
@@ -704,7 +784,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 2181901
   m_SortingLayer: 2
-  m_SortingOrder: 1
+  m_SortingOrder: 0
   m_Sprite: {fileID: -534296504, guid: dcb8d4e1dbc1d714084148d4bc2d2eb9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 1

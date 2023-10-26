@@ -23,19 +23,14 @@ namespace MetroidDX.Game.Animations
         {
             this.callback = callback;
             CurrentCamera.current.CamSlideStarted();
+
             StartCoroutine(nameof(HorizontalSlide), target);
         }
         IEnumerator HorizontalSlide(Vector3 target)
         {
-            //determines if target is upper or lower than current camera position
-            if (target.y - .5f < transform.position.y)
-                target = new Vector3(target.x, transform.position.y, -10);
-            else
-                target = new Vector3(transform.position.x, target.y, -10);
-
             float speed = slideAmount / time;
             float curTime = 0;
-
+            target = new(target.x, target.y, -10);
             while (curTime < time)
             {
                 transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.unscaledDeltaTime);

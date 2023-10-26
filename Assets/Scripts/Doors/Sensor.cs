@@ -66,8 +66,7 @@ namespace MetroidDX.Game.Interactable
                 return;
 
             IPlayerWeapon pWeapon = collision?.GetComponent<IPlayerWeapon>();
-            float distance = Vector2.Distance(collision.ClosestPoint(transform.position), transform.position);
-            if (distance <= .1f && pWeapon != null)
+            if (pWeapon != null)
             {
                 if (pWeapon.weaponTier == weaponTierToUnlock)
                     OpenDoor();

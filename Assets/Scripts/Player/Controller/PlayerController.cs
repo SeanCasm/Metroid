@@ -58,7 +58,7 @@ namespace MetroidDX.Player
         public bool CanStick { get; set; } = false;
         public bool LeftLook { get; set; }
         public Rigidbody2D Rigid { get; private set; }
-        public Action interactions { get; set; }
+        public Action Interactions { get; set; }
         private Aim aim;
         private int morph = Animator.StringToHash("Morph");
         private int run = Animator.StringToHash("Run");
@@ -95,15 +95,11 @@ namespace MetroidDX.Player
         }
         private void OnEnable()
         {
-            PlayerEvents.current.OnResetController += ResetState;
             PlayerEvents.current.OnDownflash += CheckDownKey;
-            PlayerEvents.current.OnResetController += StopRun;
         }
         private void OnDisable()
         {
-            PlayerEvents.current.OnResetController -= ResetState;
             PlayerEvents.current.OnDownflash -= CheckDownKey;
-            PlayerEvents.current.OnResetController -= StopRun;
         }
         void Update()
         {
@@ -118,7 +114,8 @@ namespace MetroidDX.Player
         }
         void LateUpdate()
         {
-            CapsulePosition();
+            if (powerState.currentPower != PowerState.Shinespark)
+                CapsulePosition();
 
             if (Time.timeScale > 0)
             {
@@ -137,7 +134,7 @@ namespace MetroidDX.Player
         private void StartMorphAnim() => anim.Play(toMorph, 0, 0);
         private void StartUnmorphAnim() => anim.Play(unMorph, 0, 0);
 
-        public void CapsulePosition()
+        private void CapsulePosition()
         {
             float y = spriteRenderer.bounds.size.y;
             spriteCenter = y / 2;
@@ -152,11 +149,11 @@ namespace MetroidDX.Player
                 ? MoonWalkVelocity(xInput, slow)
                 : RunningVelocity(xInput, slow);
 
-            if (Status == Status.Hurt || GroundState == GroundState.Save)
-                return;
-
             groundChecker.CheckGround(xInput, OnGroundLand);
             isGrounded = groundChecker.isGrounded;
+
+            if (Status == Status.Hurt || GroundState == GroundState.Save)
+                return;
 
             if (GroundState == GroundState.MoonWalk)
             {
@@ -277,6 +274,7 @@ namespace MetroidDX.Player
 
             void Land()
             {
+                anim.Rebind();
                 GroundState = GroundState.Land;
                 anim.Play(land, 0, 0);
             }
@@ -321,7 +319,6 @@ namespace MetroidDX.Player
             if (Status != Status.Hurt)
                 Status = Status.Normal;
 
-            groundChecker.canCheckGround = true;
         }
         public void SetDamageState(Vector2 knockBackForce, bool stunned = false)
         {
@@ -329,8 +326,12 @@ namespace MetroidDX.Player
             HandCannonInput.instance.SetFire(false);
             Status = Status.Hurt;
             Rigid.velocity = Vector2.zero;
-            groundChecker.canCheckGround = false;
-            if (!IsMorphballed && !stunned)
+            StopRun();
+
+            if (!groundOverHead && knockBackForce != Vector2.zero)
+                Rigid.AddForce(knockBackForce);
+
+            if (!IsMorphballed)
             {
                 GroundState = GroundState.Stand;
                 anim.SetTrigger("Hitted");
@@ -338,13 +339,10 @@ namespace MetroidDX.Player
             if (IsMorphballed)
                 GroundState = GroundState.Morphball;
 
-            if (!groundOverHead && knockBackForce != Vector2.zero)
-                Rigid.AddForce(knockBackForce);
-
-            if (!stunned)
-                Invoke(nameof(RestoreValuesAfterHit), 0.33f);
-            else
+            if (stunned)
                 Stun();
+            else
+                Invoke(nameof(RestoreValuesAfterHit), 0.33f);
         }
         public void SetDeathState()
         {
@@ -352,7 +350,6 @@ namespace MetroidDX.Player
             HandCannonInput.instance.SetFire(false);
             Status = Status.Hurt;
             Rigid.velocity = Vector2.zero;
-            groundChecker.canCheckGround = false;
         }
         public void OnStickyToWall(bool enabled)
         {
@@ -402,23 +399,28 @@ namespace MetroidDX.Player
 
             PlayerControllerInput.instance.Enable();
             handCannon.TryResetAfterPlayerHurt();
-            groundChecker.canCheckGround = enabled = true;
+            enabled = true;
         }
         private IEnumerator WaitForLandOnGroundAfterHurt()
         {
-            yield return new WaitForSeconds(.33f);
-            yield return new WaitUntil(() => groundChecker.isGrounded);
+            yield return new WaitForSeconds(.25f);
+            Status = Status.Stun;
+            yield return new WaitUntil(() => isGrounded);
             Rigid.velocity = Vector2.zero;
-            Rigid.bodyType = RigidbodyType2D.Static;
-            // Physics2D.Raycast(TransformCenter, Vector2.down, .2f,)
             anim.Play("Stun", 0, 0);
             yield return new WaitForSeconds(2);
-            Rigid.bodyType = RigidbodyType2D.Dynamic;
             if (groundChecker.groundOverHead)
+            {
                 anim.Play(crouch);
+                GroundState = GroundState.Crouched;
+            }
             else
+            {
                 anim.Play("Stun_recover", 0, 0);
-
+                GroundState = GroundState.Stand;
+            }
+            yield return new WaitForEndOfFrame();
+            yield return new WaitForEndOfFrame();
             RestoreValuesAfterHit();
         }
         public void Freeze(bool freeze)
@@ -630,6 +632,7 @@ namespace MetroidDX.Player
         private void CrouchOnSpeedBooster()
         {
             shinespark.SparkState = SparkSate.Charged;
+            HandleCrouchAnim(false);
             CancelHorizontalDelayed();
             handCannon.InvokeOnStand();
         }
@@ -815,7 +818,7 @@ namespace MetroidDX.Player
         }
         public void OnInteract(InputAction.CallbackContext context)
         {
-            interactions?.Invoke();
+            Interactions?.Invoke();
         }
         public void OnMoonWalkCancel(InputAction.CallbackContext context)
         {
@@ -842,7 +845,7 @@ namespace MetroidDX.Player
     }
     public enum Status
     {
-        Normal = 0, Power = 1, Hurt = 2, CrystalFlash
+        Normal = 0, Power = 1, Hurt = 2, CrystalFlash, Stun
     }
     public enum GroundState
     {

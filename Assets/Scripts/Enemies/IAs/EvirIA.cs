@@ -24,13 +24,13 @@ namespace MetroidDX.Enemies.IA
         void Start() => currentSpeed = speed;
         void Update()
         {
-            if (pDetect.detected)
+            if (pDetect.Detected)
             {
-                if (pDetect.player.transform.position.x < transform.position.x && transform.localScale.x > 0)
+                if (pDetect.Player.transform.position.x < transform.position.x && transform.localScale.x > 0)
                 {
                     transform.localScale = new Vector2(-1f, 1f);
                 }
-                else if (pDetect.player.transform.position.x > transform.position.x && transform.localScale.x < 0)
+                else if (pDetect.Player.transform.position.x > transform.position.x && transform.localScale.x < 0)
                 {
                     transform.localScale = new Vector3(1f, 1f);
                 }

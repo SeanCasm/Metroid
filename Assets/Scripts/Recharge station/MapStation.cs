@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using MetroidDX.Player;
@@ -15,7 +14,6 @@ namespace MetroidDX.Game.Scenario
     /// </summary>
     public class MapStation : Station
     {
-        [SerializeField] Animator light;
         [SerializeField] List<string> keys = new List<string>() { };
         private int id => transform.position.GetHashCode();
         private bool active = true;
@@ -40,22 +38,17 @@ namespace MetroidDX.Game.Scenario
                 base.OnTriggerEnter2D(other);
 
                 if (groundChecker.isGrounded && pCont.GroundState == GroundState.Stand)
-                    UpdateMap();
+                {
+                    base.EnableAnimation();
+                    Invoke(nameof(Completed), 2.5f);
+                }
             }
         }
-        private void UpdateMap()
-        {
-            animator.SetTrigger("Detected");
-            light.SetTrigger("Activated");
-        }
-        /// <summary>
-        /// Called in animation event.
-        /// </summary>
         public void Completed()
         {
-            MessageHandler.instance.SetMessage("Map update completed", 1f);
+            base.Completed("Map update completed");
             RuntimeData.instance.AddMapTerminal(id);
-            Invoke("TransitionToMinimap", 1f);
+            Invoke(nameof(TransitionToMinimap), 1.5f);
         }
 
         private void TransitionToMinimap()
@@ -77,7 +70,6 @@ namespace MetroidDX.Game.Scenario
         private void TurnOff()
         {
             base.DisableArms();
-            light.gameObject.SetActive(false);
             animator.enabled = false;
             active = false;
         }
