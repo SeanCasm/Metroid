@@ -1,7 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using MetroidDX.Game;
-using UnityEngine;
+﻿using UnityEngine;
 namespace MetroidDX.Enemies.IA
 {
     public class KraidIA : Boss
@@ -22,13 +19,9 @@ namespace MetroidDX.Enemies.IA
         {
             base.Start();
         }
-        private void Update()
+        public void OnDamage()
         {
-            if (health.Damaged)
-            {
-                if (!onRoar) OnHit();
-                health.Damaged = false;
-            }
+            if (!onRoar) OnHit();
         }
         void OnHit()
         {

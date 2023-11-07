@@ -274,7 +274,6 @@ namespace MetroidDX.Player
 
             void Land()
             {
-                anim.Rebind();
                 GroundState = GroundState.Land;
                 anim.Play(land, 0, 0);
             }
@@ -423,23 +422,49 @@ namespace MetroidDX.Player
             yield return new WaitForEndOfFrame();
             RestoreValuesAfterHit();
         }
+        private void EnableMovement()
+        {
+            this.enabled = true;
+            PlayerControllerInput.instance.Enable();
+            HandCannonInput.instance.Enable();
+            Rigid.bodyType = RigidbodyType2D.Dynamic;
+        }
+        private void StopMovement()
+        {
+            xInput = yInput = 0;
+            PlayerControllerInput.instance.Disable();
+            HandCannonInput.instance.Disable();
+            Rigid.bodyType = RigidbodyType2D.Static;
+            this.enabled = false;
+        }
+        public void CatchByEnemy(bool c, Transform enemy = null)
+        {
+            anim.Rebind();
+            gameObject.GetChild(0).GetComponent<AudioSource>().mute = c;
+            if (c)
+            {
+                transform.SetParent(enemy, true);
+                StopMovement();
+                anim.Play("Fall", 0, 0);
+            }
+            else
+            {
+                EnableMovement();
+                transform.SetParent(null);
+            }
+        }
         public void Freeze(bool freeze)
         {
             gameObject.GetChild(0).GetComponent<AudioSource>().mute = freeze;
             if (freeze)
             {
-                xInput = yInput = 0;
-                PlayerControllerInput.instance.Disable();
-                HandCannonInput.instance.Disable();
-                Rigid.bodyType = RigidbodyType2D.Static;
-                anim.enabled = this.enabled = false;
+                StopMovement();
+                anim.enabled = false;
             }
             else
             {
-                anim.enabled = this.enabled = true;
-                PlayerControllerInput.instance.Enable();
-                HandCannonInput.instance.Enable();
-                Rigid.bodyType = RigidbodyType2D.Dynamic;
+                EnableMovement();
+                anim.enabled = true;
             }
         }
 

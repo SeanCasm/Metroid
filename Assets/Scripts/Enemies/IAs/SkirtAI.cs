@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -11,14 +10,16 @@ namespace MetroidDX.Enemies.IA
         [SerializeField] List<GameObject> tail = new();
         private State state = State.Idle;
         private bool playerCatched;
-        private int count = 1;
+        private int count = 0;
+        float dis = 0;
         Vector2 initialPosition, target;
+        Vector3 eulers;
         private void Start()
         {
             body.SetParent(null);
+            eulers = transform.eulerAngles;
             pDetect.transform.SetParent(null);
-            tail[0].transform.SetParent(null);
-            for (int i = 1; i < tail.Count; i++)
+            for (int i = 0; i < tail.Count; i++)
             {
                 tail[i].transform.SetParent(null);
                 tail[i].SetActive(false);
@@ -37,9 +38,11 @@ namespace MetroidDX.Enemies.IA
         {
             if (state != State.Idle)
                 return;
+
             state = State.Moving;
             target = pDetect.GetPlayerTransformCenter();
-            StartCoroutine(nameof(Update));
+            transform.rotation = Utilities.LookAtDirection(target, transform.position);
+            StartCoroutine(nameof(UpdateCoroutine));
         }
         private void CheckTarget()
         {
@@ -53,52 +56,46 @@ namespace MetroidDX.Enemies.IA
                 target = initialPosition;
             }
         }
-        private IEnumerator Update()
+        private IEnumerator UpdateCoroutine()
         {
-            StartCoroutine(nameof(DrawTail));
             while (state != State.Idle)
             {
-                transform.position = Vector2.MoveTowards(transform.position, target, speed * Time.deltaTime);
+                float s = speed * Time.deltaTime;
+                transform.position = Vector2.MoveTowards(transform.position, target, s);
+                dis += s;
+                if (dis >= checkDistance && state == State.Moving)
+                {
+                    DrawTail();
+                    dis = 0;
+                }
+                else
+                if (dis >= checkDistance && state == State.Backwards)
+                {
+                    EraseTail();
+                    dis = 0;
+                }
                 CatchPlayer();
                 CheckTarget();
                 CheckInitialTarget();
                 yield return null;
             }
         }
-        private IEnumerator DrawTail()
+        private void DrawTail()
         {
-            while (state != State.Idle)
-            {
-                if (state == State.Moving)
-                {
-                    Transform tailPos = tail[count].transform;
-                    float distance = transform.position.x - tailPos.position.x;
-                    distance = Mathf.Abs(distance);
-                    if (distance <= checkDistance / 3 && count < tail.Count)
-                    {
-                        tail[count].SetActive(true);
-                        tailPos.position = new(tailPos.position.x, transform.position.y);
-                        count++;
-                        if (count == tail.Count)
-                            count--;
-                    }
-                }
-                else
-                {
-                    Transform tailPos = tail[count].transform;
-                    float distance = Vector2.Distance(transform.position, tailPos.position);
-                    if (distance <= checkDistance && count >= 1)
-                    {
-                        tail[count].SetActive(false);
-                        count--;
-                        if (count == 0)
-                            count = 1;
-                    }
-                }
-                yield return null;
-            }
+            Transform tailPos = tail[count].transform;
+            tail[count].SetActive(true);
+            tailPos.position = new(transform.position.x, transform.position.y);
+            count++;
+            if (count == tail.Count)
+                count = tail.Count - 1;
         }
-
+        private void EraseTail()
+        {
+            tail[count].SetActive(false);
+            count--;
+            if (count <= 0)
+                count = 0;
+        }
         private void LateUpdate()
         {
             anim.SetBool("Attack", state != State.Idle);
@@ -110,6 +107,10 @@ namespace MetroidDX.Enemies.IA
             float distance = Vector2.Distance(transform.position, initialPosition);
             if (distance <= .01f)
             {
+                if (playerCatched)
+                    StartCoroutine(nameof(HurtPlayer));
+
+                transform.eulerAngles = eulers;
                 playerCatched = false;
                 state = State.Idle;
                 target = transform.position;
@@ -120,11 +121,38 @@ namespace MetroidDX.Enemies.IA
             float playerDistance = Vector2.Distance(transform.position, pDetect.GetPlayerTransformCenter());
             if (playerDistance <= checkDistance && !playerCatched)
             {
-                pDetect.Controller.Freeze(true);
+                pDetect.Controller.CatchByEnemy(true, transform);
                 playerCatched = true;
             }
         }
-
+        private void DropPlayer()
+        {
+            pDetect.Controller.CatchByEnemy(false);
+            pDetect.detector.enabled = false;
+            Invoke(nameof(Enable), 3);
+        }
+        private void Enable()
+        {
+            pDetect.detector.enabled = true;
+        }
+        IEnumerator HurtPlayer()
+        {
+            float time = 2;
+            while (time > 0)
+            {
+                pDetect.Health.TakeByDrain(1);
+                for (int i = 0; i < 4; i++)
+                {
+                    yield return new WaitForEndOfFrame();
+                    time -= Time.deltaTime;
+                }
+            }
+            DropPlayer();
+        }
+        private void OnDestroy()
+        {
+            tail.ForEach(item => Destroy(item));
+        }
         private enum State
         {
             Moving, Idle, Backwards

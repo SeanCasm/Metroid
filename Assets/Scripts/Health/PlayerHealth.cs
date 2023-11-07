@@ -6,7 +6,7 @@ using MetroidDX.Data;
 using MetroidDX.Events;
 using MetroidDX.Enemies;
 
-namespace MetroidDX.Player.Health
+namespace MetroidDX.Player
 {
     public class PlayerHealth : Health<int>, IFreezeable, IDataLoader
     {

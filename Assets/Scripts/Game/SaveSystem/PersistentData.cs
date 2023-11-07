@@ -1,9 +1,7 @@
 ﻿using System.Collections.Generic;
 using MetroidDX.Game.Map;
-using MetroidDX.Player.Health;
 using MetroidDX.Player;
 using System.Linq;
-using UnityEngine;
 
 namespace MetroidDX.Data
 {

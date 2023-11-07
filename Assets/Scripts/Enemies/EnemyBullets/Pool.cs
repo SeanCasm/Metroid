@@ -16,6 +16,7 @@ namespace MetroidDX.Enemies
         public int actual { get; set; } = 0;
         public int prev { get; set; }
         private int poolSizeKraid;
+        public int PoolSize => poolSize;
         public List<GameObject> pool { get; private set; } = new List<GameObject>();
         private System.Action OnShoot = delegate { };
         private void Awake()

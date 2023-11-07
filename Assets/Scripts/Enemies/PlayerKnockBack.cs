@@ -1,6 +1,4 @@
 ﻿using MetroidDX.Enemies;
-using MetroidDX.Events;
-using MetroidDX.Player.Health;
 using UnityEngine;
 using UnityEngine.Events;
 namespace MetroidDX.Player

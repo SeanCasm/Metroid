@@ -1,5 +1,5 @@
 using System.Collections;
-using MetroidDX.Player.Health;
+using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Enemies
 {

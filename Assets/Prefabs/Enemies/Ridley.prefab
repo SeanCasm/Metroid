@@ -409,6 +409,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   health: 350
+  OnDeath:
+    m_PersistentCalls:
+      m_Calls: []
   inv:
     missiles: 0
     supers: 0
@@ -422,6 +425,7 @@ MonoBehaviour:
     screw: 1
     shinespark: 1
     speedBooster: 1
+    laser: 0
   sprites:
   - {fileID: 9112067698808045326}
   - {fileID: 9112067698757155641}
@@ -444,10 +448,25 @@ MonoBehaviour:
   - {fileID: 568986003450178208}
   - {fileID: 9038461432034261652}
   healthConfig:
-    quarterHealth: {r: 0.8413064, g: 0.8679245, b: 0, a: 1}
-    halfHealth: {r: 0.8235294, g: 0.38918576, b: 0, a: 1}
-    lowHealth: {r: 0.7924528, g: 0, b: 0, a: 1}
+    mediumHigh: {r: 0, g: 0, b: 0, a: 0}
+    medium: {r: 0, g: 0, b: 0, a: 0}
+    low: {r: 0, g: 0, b: 0, a: 0}
   boss: {fileID: 4259222686010609200}
+  OnDamage:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4259222686010609200}
+        m_TargetAssemblyTypeName: MetroidDX.Enemies.IA.RidleyIA, Assembly-CSharp
+        m_MethodName: OnDamage
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &8695142215604625808
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -702,7 +721,7 @@ MonoBehaviour:
   roomDoors: []
   id: 1
   defaultMaterial: {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
-  gold: {fileID: 2100000, guid: 997871260a304074f95706dd2d5c717f, type: 2}
+  gold: {fileID: 2100000, guid: 36a33e9a0d9d878438b5dd655885bf25, type: 2}
   speed: 0.9
   beginNeutralTime: 3.1
   projectilRepeatRate: 0.55

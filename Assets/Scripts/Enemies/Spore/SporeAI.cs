@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Game;
+using PathCreation.Examples;
 using UnityEngine;
 using UnityEngine.Events;
 namespace MetroidDX.Enemies.IA
@@ -7,51 +9,74 @@ namespace MetroidDX.Enemies.IA
     public class SporeAI : Boss
     {
         [Header("Animation settings")]
-        [SerializeField] float minOpenTime, maxOpenTime;
-        [SerializeField] float openedTime;
         [SerializeField] UnityEvent<bool> onBehaviourChange;
-        [SerializeField] SpriteRenderer[] tails;
+        [SerializeField] PathFollower pathFollower;
+        [SerializeField] BossHealth health;
+        [SerializeField] Pool bulletPool;
         private float closedTime;
-        private float currentTime = 0f;
-        private int actualTime;
+        private float elapsedTime = 0f;
+        private int actualTime, attackCount;
         private Animator anim;
         private AudioSource audioSource;
-        private SpriteRenderer spriteRenderer;
         private AnimState animState = AnimState.Closed;
         private Vector3 initialPosition;
-        private Rigidbody2D rigid;
-        private List<float> times = new List<float>();
+        private List<float> times = new();
         private new void Start()
         {
             base.Start();
             CreateBehaviour();
-
-            spriteRenderer = GetComponent<SpriteRenderer>();
-            rigid = GetComponent<Rigidbody2D>();
             anim = GetComponent<Animator>();
             audioSource = GetComponent<AudioSource>();
             initialPosition = transform.position;
         }
         void Update()
         {
-            if (currentTime >= closedTime && animState == AnimState.Closed)
+            elapsedTime += Time.deltaTime;
+            if (elapsedTime >= closedTime && animState == AnimState.Closed)
+                Open();
+        }
+        public void StartAttack()
+        {
+            anim.SetTrigger("Attack");
+            animState = AnimState.Attack;
+            CancelInvoke();
+        }
+        private void Animation_Attack()
+        {
+            int poolSize = bulletPool.PoolSize;
+            float angle = 360 / poolSize * 2;
+            for (int i = 1; i <= poolSize / 2; i++)
             {
-                onBehaviourChange?.Invoke(true);
-                anim.SetTrigger("Open");
-                animState = AnimState.Opened;
-                audioSource?.Play();
-                Invoke(nameof(Close), openedTime);
+                GameObject bullet = bulletPool.ActiveNextPoolObject();
+                var weapon = bullet.GetComponent<Weapon>();
+                weapon.direction = Quaternion.Euler(0, 0, angle * i) * Vector2.right;
+                weapon.transform.eulerAngles = new Vector3(0, 0, angle * i);
             }
-            else if (currentTime != closedTime && animState == AnimState.Closed)
+            attackCount++;
+        }
+        private void Animation_CheckAttack()
+        {
+            if (attackCount >= 2)
             {
+                attackCount = 0;
+                Close();
             }
         }
         private void CreateBehaviour()
         {
             for (int i = 0; i < 5; i++)
-                times.Add(Random.Range(minOpenTime, maxOpenTime));
+                times.Add(Random.Range(2, 3 + 1));
 
             closedTime = times[0];
+        }
+        private void Open()
+        {
+            onBehaviourChange?.Invoke(true);
+            anim.SetTrigger("Open");
+            animState = AnimState.Opened;
+            audioSource?.Play();
+            pathFollower.speed = .5f;
+            Invoke(nameof(Close), 3);
         }
         private void Close()
         {
@@ -61,16 +86,13 @@ namespace MetroidDX.Enemies.IA
             if (actualTime >= times.Count)
                 actualTime = 0;
             closedTime = times[actualTime];
-        }
-        private void Move()
-        {
-            rigid.bodyType = RigidbodyType2D.Dynamic;
-            currentTime = 0;
+            elapsedTime = 0;
+            pathFollower.speed = 1;
             animState = AnimState.Closed;
         }
         private enum AnimState
         {
-            Closed, Opened
+            Closed, Opened, Attack
         }
     }
 }

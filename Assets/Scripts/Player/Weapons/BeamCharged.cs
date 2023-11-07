@@ -1,7 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
 using MetroidDX.Game.UI;
-using MetroidDX.Player.Weapon;
 using UnityEngine;
 namespace MetroidDX.Player.Weapon
 {

@@ -38,6 +38,10 @@ namespace MetroidDX.Enemies
                 yield return new WaitForSeconds(3.5f);
             }
         }
+        public void Accelerate(bool accelerate)
+        {
+            anim.speed = accelerate ? 2 : 1;
+        }
         private void Close() => StopAllCoroutines();
         private void Attack() => pool.ActiveNextPoolObject();
     }

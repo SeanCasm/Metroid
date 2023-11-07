@@ -8,7 +8,6 @@ namespace MetroidDX.Enemies.IA
     /// </summary>
     public class AvispaIA : EnemyBase
     {
-        public PoolSpawner ePool { get; set; }
         private float direction;
         public float y { get; set; } = 0;
         new void Awake()

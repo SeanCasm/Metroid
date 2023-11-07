@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using PathCreation.Examples;
-using MetroidDX.Game;
 using MetroidDX.Player;
 
 namespace MetroidDX.Enemies.IA
@@ -26,12 +25,8 @@ namespace MetroidDX.Enemies.IA
             path = GetComponent<PathCreation.Examples.PathFollower>();
             health = GetComponentInChildren<BossHealth>();
             player = FindObjectOfType<PlayerController>().gameObject;
-            health.OnDamage += OnDamage;
         }
-        private void OnDisable()
-        {
-            health.OnDamage -= OnDamage;
-        }
+
         new void Start()
         {
             base.Start();
@@ -52,7 +47,7 @@ namespace MetroidDX.Enemies.IA
             animHead.SetBool("attacking", attacking);
             animNeck.SetBool("attacking", attacking);
         }
-        private void OnDamage()
+        public void OnDamage()
         {
             if (health.MyHealth < health.maxHealth / 2.25f && !newPatterns)
             {
@@ -73,7 +68,7 @@ namespace MetroidDX.Enemies.IA
             for (int i = 0; i < attackPattern.Length; i++)
             {
                 attackPattern[i].time = Random.Range(3.23f, 5.4f);
-                attackPattern[i].ultimate = Random.Range(1, 3) == 2 ? true : false;
+                attackPattern[i].ultimate = Random.Range(1, 3) == 2;
             }
             StartCoroutine("Attack");
         }

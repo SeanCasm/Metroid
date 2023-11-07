@@ -1,28 +1,25 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
-using MetroidDX.Enemies;
+using MetroidDX.Game;
 using UnityEngine;
-namespace MetroidDX.Game
+using UnityEngine.Events;
+namespace MetroidDX.Enemies
 {
     public class BossHealth : Health<float>
     {
-        public InvulnerableFields inv;
         [SerializeField] SpriteRenderer[] sprites;
         [SerializeField] HealthConfig healthConfig;
         [SerializeField] MetroidDX.Enemies.Boss boss;
+        [SerializeField] UnityEvent OnDamage;
 
         [System.Serializable]
         public struct HealthConfig
         {
-            public Color quarterHealth;
-            public Color halfHealth;
-            public Color lowHealth;
+            public Color mediumHigh;
+            public Color medium;
+            public Color low;
         }
         public Color currentHealthColor { get; private set; }
-        private HealthTier healthTier = HealthTier.Full;
-        public Action OnDamage;
-        public bool Damaged { get; set; }
         public bool onInvulnerable { get; set; }
 
         private void Awake()
@@ -36,27 +33,8 @@ namespace MetroidDX.Game
             if (!onInvulnerable)
             {
                 OnDamage?.Invoke();
-                StartCoroutine(VisualFeedBack());
                 health -= damage;
-                CheckHealthState();
-                Damaged = true;
-                if (healthTier == HealthTier.High)
-                {
-                    SetHealthColor(healthConfig.quarterHealth);
-                    currentHealthColor = healthConfig.quarterHealth;
-                }
-                else
-                if (healthTier == HealthTier.Half)
-                {
-                    SetHealthColor(healthConfig.halfHealth);
-                    currentHealthColor = healthConfig.halfHealth;
-                }
-                else
-                if (healthTier == HealthTier.Low)
-                {
-                    SetHealthColor(healthConfig.lowHealth);
-                    currentHealthColor = healthConfig.lowHealth;
-                }
+                StartCoroutine(VisualFeedBack());
                 if (health <= 0 && enabled)
                 {
                     StartCoroutine(nameof(Dissolve));
@@ -66,6 +44,8 @@ namespace MetroidDX.Game
         }
         private IEnumerator VisualFeedBack()
         {
+            CheckHealthState();
+
             foreach (SpriteRenderer element in sprites)
                 element.color = Color.red;
 
@@ -76,12 +56,12 @@ namespace MetroidDX.Game
         }
         private void CheckHealthState()
         {
-            if (health >= maxHealth * .75f && health <= maxHealth && healthTier == HealthTier.Full)
-                healthTier = HealthTier.High;
-            else if (health <= maxHealth * .5f && health > maxHealth * .25f && healthTier == HealthTier.High)
-                healthTier = HealthTier.Half;
-            else if (health <= maxHealth * .25f && health > 0 && healthTier == HealthTier.Half)
-                healthTier = HealthTier.Low;
+            if (health <= maxHealth * .25f && health > 0)
+                SetHealthColor(healthConfig.low);
+            else if (health <= maxHealth * .5f && health > maxHealth * .25f)
+                SetHealthColor(healthConfig.medium);
+            else if (health <= maxHealth * .75f && health > .5f)
+                SetHealthColor(healthConfig.mediumHigh);
         }
         private void OnDeath()
         {
@@ -93,6 +73,7 @@ namespace MetroidDX.Game
         {
             foreach (SpriteRenderer element in sprites)
                 element.color = color;
+            currentHealthColor = color;
         }
         IEnumerator Dissolve()
         {
@@ -110,11 +91,6 @@ namespace MetroidDX.Game
 
         public override void SetDide(float side)
         {
-            throw new NotImplementedException();
         }
     }
-}
-public enum HealthTier
-{
-    Full, High, Half, Low, Dead
 }

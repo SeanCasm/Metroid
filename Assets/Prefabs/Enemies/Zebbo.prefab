@@ -20,7 +20,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &407641767222165040
 Transform:
   m_ObjectHideFlags: 0
@@ -104,7 +104,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   waterSlowAffected: 1
   detectPlayer: 0
-  speed: 0.2
+  speed: 0.64
   attack: {fileID: 0}
   useAnimator: 0
 --- !u!50 &4543910461388653139
@@ -256,8 +256,8 @@ GameObject:
   m_Component:
   - component: {fileID: 3121007783968516360}
   - component: {fileID: 7128419840325159585}
-  - component: {fileID: 6247176706916503614}
   - component: {fileID: 8122255926516212637}
+  - component: {fileID: 5404742581702582272}
   m_Layer: 7
   m_Name: Hurtbox
   m_TagString: Enemy
@@ -306,77 +306,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.1139752, y: 0.08233136}
   m_EdgeRadius: 0
---- !u!114 &6247176706916503614
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5301704394361407519}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3a07db27b4104964baf115409b8a1de5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  health: 6
-  inv:
-    missiles: 0
-    supers: 0
-    beams: 0
-    bombs: 0
-    powerBombs: 0
-    freeze: 0
-    plasma: 0
-    charge: 0
-    spazer: 0
-    screw: 0
-    shinespark: 0
-    speedBooster: 0
-    laser: 0
-  onDeathRegister:
-    m_PersistentCalls:
-      m_Calls: []
-  invOnFreeze:
-    missiles: 0
-    supers: 0
-    beams: 0
-    bombs: 0
-    powerBombs: 0
-    freeze: 0
-    plasma: 0
-    charge: 0
-    spazer: 0
-    screw: 0
-    shinespark: 0
-    speedBooster: 0
-    laser: 0
-  dropeable: 1
-  dropProbs:
-    missilePrb: 0.2
-    superPrb: 0.16
-    bombPrb: 0.13
-    stickyPrb: 0.15
-    healthPrb: 0.15
-    bigHealthPrb: 0.18
-    refull: 0.03
-  onFreeze:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 8002042709845723290}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  freeze: {fileID: 2100000, guid: 273f9c36d37770e4a8ef653f1436c123, type: 2}
-  rigidCol: {fileID: 0}
-  collideDamage: 7
 --- !u!82 &8122255926516212637
 AudioSource:
   m_ObjectHideFlags: 0
@@ -473,6 +402,77 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &5404742581702582272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5301704394361407519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0efbd828323091b4a8f0eae89aa660d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 6
+  OnDeath:
+    m_PersistentCalls:
+      m_Calls: []
+  inv:
+    missiles: 0
+    supers: 0
+    beams: 0
+    bombs: 0
+    powerBombs: 0
+    freeze: 0
+    plasma: 0
+    charge: 0
+    spazer: 0
+    screw: 0
+    shinespark: 0
+    speedBooster: 0
+    laser: 0
+  invOnFreeze:
+    missiles: 0
+    supers: 0
+    beams: 0
+    bombs: 0
+    powerBombs: 0
+    freeze: 0
+    plasma: 0
+    charge: 0
+    spazer: 0
+    screw: 0
+    shinespark: 0
+    speedBooster: 0
+    laser: 0
+  dropeable: 1
+  dropProbs:
+    missilePrb: 0.2
+    superPrb: 0.16
+    bombPrb: 0.13
+    stickyPrb: 0.15
+    healthPrb: 0.15
+    bigHealthPrb: 0.18
+    refull: 0.03
+  onFreeze:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8002042709845723290}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  freeze: {fileID: -876546973899608171, guid: 974c1d059f554b340840f4722531ce88, type: 3}
+  rigidCol: {fileID: 0}
+  collideDamage: 5
 --- !u!1 &8002042709845723290
 GameObject:
   m_ObjectHideFlags: 0

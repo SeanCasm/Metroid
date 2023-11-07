@@ -5285,6 +5285,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   newConfiner: {fileID: 1194059297954547203}
+  lockCameraType: 2
 --- !u!114 &3921544491725515600
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19296,6 +19297,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   newConfiner: {fileID: 1194059297954547203}
+  lockCameraType: 2
 --- !u!1 &3229214766539943999
 GameObject:
   m_ObjectHideFlags: 0
@@ -19495,7 +19497,7 @@ MonoBehaviour:
       - 0
       globalNormalsAngle: 0
       flipNormals: 0
-    vertexPathUpToDate: 1
+    vertexPathUpToDate: 0
     vertexPathMaxAngleError: 0.3
     vertexPathMinVertexSpacing: 0.01
     showTransformTool: 1
@@ -19933,6 +19935,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Atomic
       objectReference: {fileID: 0}
+    - target: {fileID: 6586686696230442110, guid: 5099836414f99424a88f33565ab42b51, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9220365887298927320, guid: 5099836414f99424a88f33565ab42b51, type: 3}
       propertyPath: onDeathRegister.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -20045,6 +20051,10 @@ PrefabInstance:
     - target: {fileID: 6586686696230442110, guid: 5099836414f99424a88f33565ab42b51, type: 3}
       propertyPath: m_Name
       value: Atomic
+      objectReference: {fileID: 0}
+    - target: {fileID: 6586686696230442110, guid: 5099836414f99424a88f33565ab42b51, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9220365887298927320, guid: 5099836414f99424a88f33565ab42b51, type: 3}
       propertyPath: onDeathRegister.m_PersistentCalls.m_Calls.Array.size

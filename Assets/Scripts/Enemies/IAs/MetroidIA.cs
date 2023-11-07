@@ -1,6 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
-using MetroidDX.Player.Health;
+using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Enemies.IA
 {

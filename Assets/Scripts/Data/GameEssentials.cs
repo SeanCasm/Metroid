@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using MetroidDX.Player;
 
@@ -9,7 +7,7 @@ public class GameEssentials : MonoBehaviour
     public MetroidDX.Game.Map.GameMapData gameMapData;
     public PlayerInventory playerInventory;
     public PlayerController playerController;
-    public MetroidDX.Player.Health.PlayerHealth playerHealth;
+    public PlayerHealth playerHealth;
     public HandCannon handCannon;
     private void Awake()
     {

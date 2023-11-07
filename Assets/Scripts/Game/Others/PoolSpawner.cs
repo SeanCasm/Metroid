@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using MetroidDX.Player;
 using MetroidDX.Enemies.IA;
@@ -7,14 +6,15 @@ using MetroidDX.Enemies.IA;
 public class PoolSpawner : MonoBehaviour
 {
     [SerializeField] GameObject enemyPrefab;
-    private List<GameObject> enemies = new List<GameObject>();
-    private PlayerController playerController;
-    int i = 0;
+    private Queue<GameObject> pool = new();
+    PlayerController playerPos;
     private void Start()
     {
         for (int i = 0; i < 8; i++)
         {
-            enemies.Add(Instantiate(enemyPrefab, transform.position, Quaternion.identity, transform));
+            var e = Instantiate(enemyPrefab, transform.position, Quaternion.identity, transform);
+            pool.Enqueue(e);
+            e.SetActive(false);
         }
     }
 
@@ -22,28 +22,21 @@ public class PoolSpawner : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            playerController = other.GetComponentInParent<PlayerController>();
-            InvokeRepeating("EnablePool", 2.5f, 5.5f);
+            playerPos = other.GetComponentInParent<PlayerController>();
+            InvokeRepeating(nameof(Activate), 0, 3f);
         }
     }
     void OnTriggerExit2D(Collider2D col)
     {
         if (col.CompareTag("Player"))
-        {
-            playerController = null;
-            CancelInvoke("EnablePool");
-        }
+            CancelInvoke(nameof(Activate));
     }
-    void EnablePool()
+    void Activate()
     {
-        if (i > 7) i = 0;
-        if (!enemies[0].activeSelf)
-        {
-            AvispaIA enemy = enemies[i].GetComponent<AvispaIA>();
-            enemy.gameObject.transform.localScale = transform.position.x > playerController.TransformCenter.x ? new Vector2(-1, 1) : new Vector2(1, 1);
-            enemy.y = playerController.TransformCenter.y;
-            enemy.gameObject.SetActive(true);
-            i++;
-        }
+        AvispaIA enemy = pool.Dequeue().GetComponent<AvispaIA>();
+        Vector2 pos = playerPos.TransformCenter;
+        enemy.gameObject.transform.localScale = transform.position.x > pos.x ? new Vector2(-1, 1) : new Vector2(1, 1);
+        enemy.y = pos.y;
+        enemy.gameObject.SetActive(true);
     }
 }

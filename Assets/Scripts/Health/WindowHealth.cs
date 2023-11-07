@@ -1,11 +1,11 @@
-using MetroidDX.Enemies;
+using MetroidDX.Game;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace MetroidDX.Player.Health
+namespace MetroidDX.Enemies
 {
     [RequireComponent(typeof(AudioSource))]
-    public class WindowHealth : EnemyDestroyableHealth
+    public class WindowHealth : Health<float>
     {
         [SerializeField] Collider2D hitbox;
         [SerializeField] Sprite[] damageStatus;
@@ -30,7 +30,7 @@ namespace MetroidDX.Player.Health
             {
                 hitbox.enabled = false;
                 _renderer.enabled = false;
-                onDeathRegister?.Invoke();
+                OnDeath?.Invoke();
             }
 
             if (health <= maxHealth * 3 / 4 && health > maxHealth * 2 / 4)

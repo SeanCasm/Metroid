@@ -2,7 +2,6 @@
 using UnityEngine;
 using System.IO;
 using System.Runtime.Serialization.Formatters.Binary;
-using MetroidDX.Player.Health;
 using MetroidDX.Player;
 using MetroidDX.Game.Map;
 using System;

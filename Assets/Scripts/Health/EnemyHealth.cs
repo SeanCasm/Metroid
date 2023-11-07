@@ -9,7 +9,7 @@ using MetroidDX.Events;
 
 namespace MetroidDX.Enemies
 {
-    public class EnemyHealth : EnemyDestroyableHealth, IFreezeable
+    public class EnemyHealth : Health<float>, IFreezeable
     {
         [SerializeField] InvulnerableFields invOnFreeze;
         [Header("Drop settings")]
@@ -19,7 +19,6 @@ namespace MetroidDX.Enemies
         [SerializeField] UnityEvent<bool> onFreeze;
         [SerializeField] Material freeze;
         [SerializeField] Collider2D rigidCol;
-        protected Action OnDeath;
         public Action OnDamage;
         public Action<float> OnSideDamage;
         public int collideDamage;
@@ -39,7 +38,6 @@ namespace MetroidDX.Enemies
             components = transform.parent.gameObject.GetComponents<Behaviour>();
             maxHealth = health;
             AddDefaultInv2Dictionary();
-            OnDeath = DestroyOnDeath;
         }
         private void OnEnable()
         {
@@ -178,7 +176,6 @@ namespace MetroidDX.Enemies
 
         IEnumerator Dissolve()
         {
-            onDeathRegister?.Invoke();
             float fade = 1;
             _renderer.material = dissolve;
             Drop();
@@ -189,6 +186,7 @@ namespace MetroidDX.Enemies
                 yield return null;
             }
             OnDeath?.Invoke();
+            DestroyOnDeath();
         }
         protected void Drop()
         {

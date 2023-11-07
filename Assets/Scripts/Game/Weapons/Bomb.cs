@@ -32,7 +32,7 @@ namespace MetroidDX.Player.Weapon
         {
             if (col.CompareTag("Enemy"))
             {
-                EnemyDestroyableHealth health = col.GetComponent<EnemyDestroyableHealth>();
+                EnemyHealth health = col.GetComponent<EnemyHealth>();
                 if (health != null)
                     TryDoDamage(damage, health, beamType);
             }

@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using System;
 public static class Utilities
@@ -110,5 +108,11 @@ public static class Utilities
         {
             if (!(element is Collider2D)) element.enabled = value;
         }
+    }
+    public static Quaternion LookAtDirection(Vector2 target, Vector2 transform)
+    {
+        Vector2 direction = (target - transform).normalized;
+        float rotationZ = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        return Quaternion.Euler(0, 0, rotationZ);
     }
 }

@@ -1,7 +1,6 @@
 using System.Collections;
 using MetroidDX.Events;
 using UnityEngine;
-using MetroidDX.Player.Health;
 using MetroidDX.GameInput;
 using UnityEngine.Events;
 

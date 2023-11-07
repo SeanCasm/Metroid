@@ -2,7 +2,6 @@
 using System.Linq;
 using System.Collections.Generic;
 using MetroidDX.Enemies;
-using MetroidDX.Player.Health;
 using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Game

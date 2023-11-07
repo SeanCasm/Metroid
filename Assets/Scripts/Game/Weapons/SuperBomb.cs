@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using MetroidDX.Player.Weapon;
 using MetroidDX.Enemies;
-using MetroidDX.Player.Health;
+using MetroidDX.Player;
 
 public class SuperBomb : Bomb
 {
     #region Unity methods
     private Collider2D coll2D;
-    private List<EnemyDestroyableHealth> enemies = new();
+    private List<EnemyHealth> enemies = new();
     private PlayerHealth playerHealth;
     public void MultiplyCurrentDamage(float multiplier) => damage *= multiplier;
     new void Start()
@@ -26,7 +26,7 @@ public class SuperBomb : Bomb
     {
         if (col.CompareTag("Enemy"))
         {
-            EnemyDestroyableHealth health = col.GetComponent<EnemyDestroyableHealth>();
+            EnemyHealth health = col.GetComponent<EnemyHealth>();
             if (health != null)
                 enemies.Add(health);
         }
