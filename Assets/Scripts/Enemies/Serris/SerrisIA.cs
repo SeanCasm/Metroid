@@ -1,211 +1,162 @@
 using System.Collections;
-using MetroidDX.Game;
+using System.Collections.Generic;
 using MetroidDX.Player;
 using PathCreation;
 using PathCreation.Examples;
 using UnityEngine;
+using UnityEngine.PlayerLoop;
 namespace MetroidDX.Enemies.IA
 {
     public class SerrisIA : Boss
     {
         #region Properties
-        [SerializeField] State state = State.Meander;
-        [SerializeField] PathFollower pathFollower;
-        [SerializeField] PathCreator curvePath;
-        [SerializeField] PathFollower[] tailPath;
         [SerializeField] float speed = 2;
-        [SerializeField] Transform maxHeigh, minHeigh;
-        [SerializeField] Transform linePathPointLeft, linePathPointRight;
+        [SerializeField] PathCreator[] travelPaths, attackPaths;
+        [Header("Body parts references")]
+        [SerializeField] Transform head;
+        [SerializeField] PathFollower[] tailPath;
         PlayerController player;
-        private int count = 0;
-        GameObject disabler;
-        private State nextState = State.None;
-        Rigidbody2D rigid;
+        private PathFollower currentPathFollower;
+        private PathCreator pattern;
+        private int damageCount = 0, attackCount = 0;
+        private float currentSpeed;
+        private bool isAttacking;
         #endregion
         private void Start()
         {
-            rigid = GetComponent<Rigidbody2D>();
             player = FindObjectOfType<PlayerController>();
-            Init();
+            currentPathFollower = GetComponent<PathFollower>();
+            transform.SetParent(null);
+            currentSpeed = speed;
+            for (int i = 0; i < tailPath.Length; i++)
+                tailPath[i].transform.SetParent(null);
+            NextMove();
         }
-        private void FixedUpdate()
+        private void NextMove()
         {
-            if (state == State.Attack)
+            if (isAttacking)
             {
-                rigid.velocity = new(transform.localScale.x * speed * -1, 0);
-            }
-        }
-        void Init()
-        {
-            switch (state)
-            {
-                case State.Meander:
-                    pathFollower.pathCreator = curvePath;
-                    pathFollower.speed = speed;
-                    StartCoroutine(nameof(SetTailPosition), pathFollower.pathCreator);
-                    break;
-                case State.Attack:
-                    Attack();
-                    StartCoroutine(nameof(SetTailPosition), null);
-                    break;
-                case State.Rage:
-                    Rage();
-                    break;
-            }
-        }
-        private void MoveToLinePath()
-        {
-            int side = Random.Range(0, 2);
-            float altitude = player.TransformCenter.y;
-            if (side == 0)
-            {
-                Vector2 newPos = new(linePathPointLeft.position.x, altitude);
-                Vector2 scale = new(-1, 1);
-                transform.position = newPos;
-                transform.localScale = scale;
-                MoveTailToLinePath(newPos, scale);
+                pattern?.gameObject.GetChild(0).SetActive(false);
+                pattern = attackPaths[Random.Range(0, attackPaths.Length)];
+                MoveAttackPath();
             }
             else
             {
-                Vector2 newPos = new(linePathPointRight.position.x, altitude);
-                Vector2 scale = new(1, 1);
-                transform.position = newPos;
-                transform.localScale = scale;
-                MoveTailToLinePath(newPos, scale);
+                pattern?.gameObject.GetChild(0).SetActive(false);
+                pattern = travelPaths[Random.Range(0, travelPaths.Length)];
             }
 
+            currentPathFollower.pathCreator = pattern;
+            currentPathFollower.Continue();
+            StartCoroutine(SetTailPosition(pattern));
+            Invoke(nameof(EnableTrigger), 1.55f);
         }
-        private void MoveTailToLinePath(Vector2 position, Vector2 scale)
+
+        void MoveAttackPath()
         {
-            for (int i = 0; i < tailPath.Length; i++)
-            {
-                tailPath[i].transform.position = position;
-                tailPath[i].transform.localScale = scale;
-            }
+            Vector2 newPos = new(player.TransformCenter.x, player.TransformCenter.y);
+            pattern.transform.position = newPos;
         }
-        private void Attack()
+        void EnableTrigger()
         {
-            MoveToLinePath();
+            pattern.gameObject.GetChild(0).SetActive(true);
         }
         private void Rage()
         {
-            speed += .2f;
-            if (speed >= 4)
-                speed = 4;
-            pathFollower.speed = speed;
-            MoveToLinePath();
+            damageCount = 0;
+            currentSpeed += .25f;
+            if (currentSpeed >= 3.5f)
+                currentSpeed = 3.5f;
+            currentPathFollower.speed = currentSpeed;
         }
-
-        //TODO: Draw correctly Serri's tail
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (other.name != "Target")
+                return;
+            StopMovement();
+            if (isAttacking)
+            {
+                attackCount++;
+                if (attackCount >= 2)
+                {
+                    isAttacking = false;
+                    attackCount = -1;
+                    Invoke(nameof(NextMove), 2f);
+                }
+                else
+                {
+                    Invoke(nameof(EnableMovement), 1f);
+                    StartCoroutine(SetTailPosition());
+                }
+            }
+            else
+            {
+                isAttacking = true;
+                Invoke(nameof(NextMove), 2f);
+            }
+        }
+        IEnumerator SetTailPosition()
+        {
+            yield return new WaitForSeconds(1.05f);
+            for (int i = 0; i < tailPath.Length; i++)
+            {
+                tailPath[i].Stop();
+                tailPath[i].pathCreator = currentPathFollower.pathCreator;
+                if (i >= 1)
+                    while (tailPath[i - 1].DistanceTravelled <= .16)
+                    {
+                        yield return null;
+                    }
+                else
+                    while (currentPathFollower.DistanceTravelled <= .16)
+                    {
+                        yield return null;
+                    }
+                tailPath[i].speed = currentPathFollower.speed;
+                tailPath[i].Continue();
+            }
+        }
         IEnumerator SetTailPosition(PathCreator path)
         {
             for (int i = 0; i < tailPath.Length; i++)
             {
-                tailPath[i].transform.SetParent(null);
+                tailPath[i].Stop();
                 tailPath[i].pathCreator = path;
-            }
-
-            for (int i = 0; i < tailPath.Length; i++)
-            {
-                float time = .16f / speed;
-                yield return new WaitForSeconds(time);
-                tailPath[i].speed = pathFollower.speed;
-            }
-        }
-        private void SetAttackPath()
-        {
-            count = 0;
-            Attack();
-        }
-        private void SetRagePath()
-        {
-            count = 0;
-            Rage();
-        }
-        private void SetDefaultPath()
-        {
-            count = 0;
-            pathFollower.pathCreator = curvePath;
-            StartCoroutine(nameof(SetTailPosition), curvePath);
-            enabled = true;
-        }
-        private void OnTriggerEnter2D(Collider2D other)
-        {
-            if (other.name.Contains("disabler"))
-            {
-                disabler = other.gameObject;
-                disabler.SetActive(false);
-                Invoke(nameof(EnableDisabler), 1);
-                if (state == State.Meander && nextState == State.None)
-                {
-                    count++;
-                    if (count == 2)
+                if (i >= 1)
+                    while (tailPath[i - 1].DistanceTravelled <= .16)
                     {
-                        StopMovement();
-                        Invoke(nameof(SetAttackPath), 2f);
+                        yield return null;
                     }
-                }
-                else if (nextState == State.Attack)
-                {
-                    count = 0;
-                    StopMovement();
-                    Invoke(nameof(SetAttackPath), 2f);
-                }
-                else if (state == State.Attack)
-                {
-                    count++;
-                    if (count == 3)
+                else
+                    while (currentPathFollower.DistanceTravelled <= .16)
                     {
-                        StopMovement();
-                        Invoke(nameof(SetDefaultPath), 2f);
+                        yield return null;
                     }
-                }
-                else if (state == State.Rage)
-                {
-                    count++;
-                    if (count == 3)
-                    {
-                        StopMovement();
-                        Invoke(nameof(SetDefaultPath), 2f);
-                    }
-                }
+                tailPath[i].speed = currentPathFollower.speed;
+                tailPath[i].Continue();
             }
         }
         void StopMovement()
         {
-            for (int i = 0; i < tailPath.Length; i++)
-            {
-                tailPath[i].pathCreator = null;
-                pathFollower.pathCreator = null;
-            }
+            currentPathFollower.Stop();
         }
-        void EnableDisabler()
+        void EnableMovement()
         {
-            disabler.SetActive(true);
-        }
-        private void LateUpdate()
-        {
-            head.SetBool("Injured", state == State.Rage);
-            body.SetBool("Injured", state == State.Rage);
+            currentPathFollower.Continue();
         }
         public void OnDamage()
         {
-            count++;
-            if (count == 3 && state == State.Meander)
-                nextState = State.Attack;
-            else if (count == 3 && state == State.Attack)
-                state = State.Rage;
+            damageCount++;
+            if (damageCount == 5)
+                Rage();
         }
         new public void OnDeath()
         {
             StopMovement();
-            Instantiate(DropManager.instance.reloadAll, minHeigh.position, Quaternion.identity, null);
+            //TODO: update drop location
+            // Instantiate(DropManager.instance.reloadAll, minHeigh.position, Quaternion.identity, null);
             Destroy(gameObject);
             base.OnDeath();
-        }
-        private enum State
-        {
-            Attack, Meander, Rage, None
         }
     }
 }

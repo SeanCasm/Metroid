@@ -3459,8 +3459,8 @@ PolygonCollider2D:
     m_Paths:
     - - {x: 0, y: 1.28}
       - {x: -1.28, y: 1.28}
-      - {x: -1.28, y: -1.28}
-      - {x: 1.28, y: -1.28}
+      - {x: -1.28, y: -11.52}
+      - {x: 1.28, y: -11.52}
       - {x: 1.28, y: 1.28}
   m_UseDelaunayMesh: 0
 --- !u!1 &8677822482948639912
@@ -7193,6 +7193,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   newConfiner: {fileID: 8677822482309823682}
+  lockCameraType: 2
 --- !u!1001 &775040487394966309
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7282,6 +7283,10 @@ PrefabInstance:
       value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 2990223470296476070, guid: 4b492c88b659abb4981025a4cb0c2988, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2990223470296476070, guid: 4b492c88b659abb4981025a4cb0c2988, type: 3}
       propertyPath: m_LocalPosition.x
       value: 65.28
       objectReference: {fileID: 0}
@@ -7324,18 +7329,6 @@ PrefabInstance:
     - target: {fileID: 4050068084438579734, guid: 4b492c88b659abb4981025a4cb0c2988, type: 3}
       propertyPath: m_Name
       value: Elevator
-      objectReference: {fileID: 0}
-    - target: {fileID: 7659668911193455463, guid: 4b492c88b659abb4981025a4cb0c2988, type: 3}
-      propertyPath: elevatorTargetPosition.x
-      value: 65.28
-      objectReference: {fileID: 0}
-    - target: {fileID: 7659668911193455463, guid: 4b492c88b659abb4981025a4cb0c2988, type: 3}
-      propertyPath: elevatorTargetPosition.y
-      value: -19.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 8467704188616095148, guid: 4b492c88b659abb4981025a4cb0c2988, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_AddedGameObjects: []

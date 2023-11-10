@@ -13,10 +13,13 @@ namespace MetroidDX.Game.Interactable
         [Tooltip("Elevator target position from another room")]
         [SerializeField]
         Vector3 elevatorTargetPosition;
-        private PlayerController playerController;
-        private int Id => transform.position.GetHashCode();
+        PlayerController playerController;
+
         private void Start()
         {
+            playerController = FindObjectOfType<PlayerController>();
+            if (playerController.GroundState == GroundState.Save)
+                Destroy(transform.parent.gameObject);
             audioSource.loop = true;
         }
         public void StartTravel()
@@ -27,7 +30,6 @@ namespace MetroidDX.Game.Interactable
         {
             if (other.CompareTag("Player"))
             {
-                playerController = other.GetComponentInParent<PlayerController>();
                 if (playerController.GroundState != GroundState.Save)
                     StartTravel();
             }

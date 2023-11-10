@@ -130,9 +130,7 @@ namespace MetroidDX.Player
         {
             if (!firstAir)
             {
-                float y = capsule.size.y;
-                float yOffset = IsSpinJumping ? y / 2 : y / 4;
-                rb.position = new Vector2(transform.position.x, transform.position.y + yOffset);
+                rb.position = new Vector2(transform.position.x, transform.position.y + .08f);
                 firstAir = true;
             }
             groundChecker.FirstAir();

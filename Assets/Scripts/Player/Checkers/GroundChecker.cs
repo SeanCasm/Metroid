@@ -11,7 +11,6 @@ namespace MetroidDX.Player
         [SerializeField] CapsuleCollider2D capsule;
         [SerializeField] BoxCollider2D edgeCollider;
         [SerializeField] JumpController jumpController;
-        [SerializeField] PlayerController playerController;
         [Header("Floor config")]
         [SerializeField] LayerMask groundLayer;
         [SerializeField, Range(.01f, .4f)] float overHeadCheck = .01f;
@@ -21,7 +20,7 @@ namespace MetroidDX.Player
         [SerializeField, Range(.01f, .4f)] float sideMargin = .016f;
         [SerializeField, Range(.01f, 1f)] float frontDownwardsCheck = .1f;
         private Rigidbody2D rigid;
-        private bool firstGround, firstAir, firstSlope;
+        private bool firstGround = true, firstAir, firstSlope;
         private float curGroundDis;
         private Vector2 slopePerp;
         public bool onSlope { get; private set; }
@@ -199,7 +198,6 @@ namespace MetroidDX.Player
             {
                 if (!firstGround)
                 {
-
                     jumpController.LandOnGround();
                     firstOnGroundCallback?.Invoke();
                     curGroundDis = checkDistance;
