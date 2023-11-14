@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using MetroidDX.Game.Weapon;
 using MetroidDX.Enemies;
+using MetroidDX.Game;
 
 namespace MetroidDX.Player.Weapon
 {
@@ -17,7 +18,7 @@ namespace MetroidDX.Player.Weapon
 
         public int weaponTier => tier;
 
-        public void TryDoDamage(float damage, EnemyHealth health, WeaponType beamType)
+        public void TryDoDamage(float damage, Health<float> health, WeaponType beamType)
         {
             switch (beamType)
             {

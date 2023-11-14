@@ -24,8 +24,12 @@ namespace MetroidDX.Game.Animations
             }
             else
             {
-                imageRenderer = GetComponent<Image>();
-                StartCoroutine(nameof(StartAnimationUnscaled));
+                TryGetComponent(out imageRenderer);
+                TryGetComponent(out spriteRenderer);
+                if (imageRenderer != null)
+                    StartCoroutine(nameof(StartAnimationUnscaled));
+                else
+                    StartCoroutine(nameof(StartAnimation));
             }
 
         }

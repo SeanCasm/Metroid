@@ -19,7 +19,7 @@ namespace MetroidDX.Game.UI
         private void Start()
         {
             current = this;
-            Time.timeScale = 1;
+            Time.timeScale = 0;
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
             Application.targetFrameRate = 60;

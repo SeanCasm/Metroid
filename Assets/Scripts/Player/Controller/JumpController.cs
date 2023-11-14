@@ -37,7 +37,7 @@ namespace MetroidDX.Player
         public float XInput { get; set; }
         private bool IsSpinJumping => JumpType == JumpType.Moving;
         private bool firstAir;
-        public bool InAirShooting { get; set; }
+        public bool IsAirShooting { get; set; }
         public bool Sticky { get; private set; }
         public bool IsFalling { get; set; }
         public bool FirstSpaceJump { get; set; }
@@ -170,7 +170,7 @@ namespace MetroidDX.Player
             anim.SetBool(spin, IsSpinJumping && !spaceEnable);
             anim.SetBool(idleJump, JumpType == JumpType.Default);
             anim.SetBool(space, SpaceJump);
-            anim.SetBool(screw, ScrewAttack && !InAirShooting && !isAiming && !onMorphball);
+            anim.SetBool(screw, ScrewAttack && !IsAirShooting && !isAiming && !onMorphball);
             anim.SetBool(fall, IsFalling);
         }
         public void LandOnGround()
@@ -180,7 +180,7 @@ namespace MetroidDX.Player
         }
         private void SetGround()
         {
-            InAirShooting = FirstSpaceJump = IsFalling = isJumping = firstAir = false;
+            IsAirShooting = FirstSpaceJump = IsFalling = isJumping = firstAir = false;
             SetJump(JumpType.None);
         }
 
@@ -435,7 +435,7 @@ namespace MetroidDX.Player
             if (JumpType == JumpType.None && !playerController.IsMorphballed)
                 IsFalling = true;
 
-            if (InAirShooting) IsFalling = false;
+            if (IsAirShooting) IsFalling = false;
         }
 
     }

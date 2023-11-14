@@ -25,7 +25,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2120044914605932}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.409, y: 0.119, z: 0}
+  m_LocalPosition: {x: -0.41349998, y: 0.119, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -109,7 +109,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 486281630471684765}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.579, y: 0.11, z: 0}
+  m_LocalPosition: {x: -0.2435, y: 0.11, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -183,6 +183,7 @@ GameObject:
   - component: {fileID: 1363657674}
   - component: {fileID: 7007763935009308911}
   - component: {fileID: 1760738064}
+  - component: {fileID: 1138744214309107352}
   m_Layer: 0
   m_Name: tail
   m_TagString: Untagged
@@ -225,7 +226,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: c8393e4e2a5b8f84fb392a7cb2342565, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -345,6 +346,32 @@ MonoBehaviour:
   endOfPathInstruction: 1
   speed: 5
   rotateAroundPath: 1
+--- !u!114 &1138744214309107352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 529135052693730467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f574d9b504010264aa6173d6d9400def, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  inv:
+    missiles: 1
+    supers: 1
+    beams: 1
+    bombs: 1
+    powerBombs: 1
+    freeze: 1
+    plasma: 1
+    charge: 1
+    spazer: 1
+    screw: 1
+    shinespark: 1
+    speedBooster: 1
+    laser: 1
 --- !u!1 &655270297342622783
 GameObject:
   m_ObjectHideFlags: 0
@@ -360,6 +387,7 @@ GameObject:
   - component: {fileID: 1730064034}
   - component: {fileID: 1651819188581512300}
   - component: {fileID: 1246196229}
+  - component: {fileID: 5427034399334373685}
   m_Layer: 0
   m_Name: tail
   m_TagString: Untagged
@@ -402,7 +430,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: c8393e4e2a5b8f84fb392a7cb2342565, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -522,6 +550,32 @@ MonoBehaviour:
   endOfPathInstruction: 1
   speed: 5
   rotateAroundPath: 1
+--- !u!114 &5427034399334373685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 655270297342622783}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f574d9b504010264aa6173d6d9400def, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  inv:
+    missiles: 1
+    supers: 1
+    beams: 1
+    bombs: 1
+    powerBombs: 1
+    freeze: 1
+    plasma: 1
+    charge: 1
+    spazer: 1
+    screw: 1
+    shinespark: 1
+    speedBooster: 1
+    laser: 1
 --- !u!1 &976848766230298338
 GameObject:
   m_ObjectHideFlags: 0
@@ -532,6 +586,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6655309662435608732}
   - component: {fileID: 1546277742543675208}
+  - component: {fileID: 8884108064929330268}
   m_Layer: 0
   m_Name: Head
   m_TagString: Untagged
@@ -578,7 +633,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: c8393e4e2a5b8f84fb392a7cb2342565, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -610,6 +665,25 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &8884108064929330268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 976848766230298338}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: -855083984, guid: c561f04928848fd44989a0f052150f07, type: 3}
+  - {fileID: -1445321307, guid: c561f04928848fd44989a0f052150f07, type: 3}
+  - {fileID: -20511406, guid: c561f04928848fd44989a0f052150f07, type: 3}
+  killObject: 0
+  scaledTime: 1
 --- !u!1 &1122879273515910212
 GameObject:
   m_ObjectHideFlags: 0
@@ -625,6 +699,7 @@ GameObject:
   - component: {fileID: 2053323459}
   - component: {fileID: 8484623035559185157}
   - component: {fileID: 1008104763}
+  - component: {fileID: 8894386185648719551}
   m_Layer: 0
   m_Name: tail
   m_TagString: Untagged
@@ -667,7 +742,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: c8393e4e2a5b8f84fb392a7cb2342565, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -787,6 +862,32 @@ MonoBehaviour:
   endOfPathInstruction: 1
   speed: 5
   rotateAroundPath: 1
+--- !u!114 &8894386185648719551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1122879273515910212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f574d9b504010264aa6173d6d9400def, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  inv:
+    missiles: 1
+    supers: 1
+    beams: 1
+    bombs: 1
+    powerBombs: 1
+    freeze: 1
+    plasma: 1
+    charge: 1
+    spazer: 1
+    screw: 1
+    shinespark: 1
+    speedBooster: 1
+    laser: 1
 --- !u!1 &1367119138956224554
 GameObject:
   m_ObjectHideFlags: 0
@@ -857,7 +958,7 @@ MonoBehaviour:
     bombs: 1
     powerBombs: 1
     freeze: 1
-    plasma: 1
+    plasma: 0
     charge: 0
     spazer: 1
     screw: 1
@@ -865,19 +966,18 @@ MonoBehaviour:
     speedBooster: 1
     laser: 1
   sprites:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 5317922153725096363}
+  - {fileID: 5370175581909908651}
+  - {fileID: 6575593659411475984}
+  - {fileID: 7866703486163325126}
+  - {fileID: 5615613665018568411}
+  - {fileID: 2540027780343243986}
+  - {fileID: 5230478527471924576}
+  - {fileID: 3696723189471891114}
+  - {fileID: 100325244559995044}
+  - {fileID: 6860544449765871104}
+  - {fileID: 1546277742543675208}
+  - {fileID: 9109816522038906933}
   healthConfig:
     mediumHigh: {r: 0.9956431, g: 1, b: 0.4764151, a: 1}
     medium: {r: 1, g: 0.6339145, b: 0.3160377, a: 1}
@@ -885,7 +985,19 @@ MonoBehaviour:
   boss: {fileID: 1367119140286748052}
   OnDamage:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1367119140286748052}
+        m_TargetAssemblyTypeName: MetroidDX.Enemies.IA.SerrisIA, Assembly-CSharp
+        m_MethodName: OnDamage
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!61 &1747889512973187249
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -896,7 +1008,7 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
@@ -957,7 +1069,7 @@ Transform:
   - {fileID: 5832598436824103968}
   - {fileID: 3703171613997424046}
   m_Father: {fileID: 0}
-  m_RootOrder: -1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1367119140286748052
 MonoBehaviour:
@@ -973,7 +1085,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   roomDoors: []
   id: 2
-  speed: 3
+  speed: 2
   travelPaths:
   - {fileID: 0}
   - {fileID: 0}
@@ -982,7 +1094,6 @@ MonoBehaviour:
   attackPaths:
   - {fileID: 0}
   - {fileID: 0}
-  head: {fileID: 6655309662435608732}
   tailPath:
   - {fileID: 2135386567}
   - {fileID: 1303323613}
@@ -994,6 +1105,136 @@ MonoBehaviour:
   - {fileID: 840603409}
   - {fileID: 1760738064}
   - {fileID: 1027578051}
+  spykes:
+  - {fileID: 4036719923137200842}
+  - {fileID: 2120044914605932}
+  - {fileID: 486281630471684765}
+  headSprites:
+  - {fileID: 1546277742543675208}
+  - {fileID: 9109816522038906933}
+  OnRageState:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8091046401531594029}
+        m_TargetAssemblyTypeName: MetroidDX.Enemies.BodyPart, Assembly-CSharp
+        m_MethodName: StartRage
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1123632231966958198}
+        m_TargetAssemblyTypeName: MetroidDX.Enemies.BodyPart, Assembly-CSharp
+        m_MethodName: StartRage
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 8484623035559185157}
+        m_TargetAssemblyTypeName: MetroidDX.Enemies.BodyPart, Assembly-CSharp
+        m_MethodName: StartRage
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 4013140410949979938}
+        m_TargetAssemblyTypeName: MetroidDX.Enemies.BodyPart, Assembly-CSharp
+        m_MethodName: StartRage
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 8844063484777435792}
+        m_TargetAssemblyTypeName: MetroidDX.Enemies.BodyPart, Assembly-CSharp
+        m_MethodName: StartRage
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1651819188581512300}
+        m_TargetAssemblyTypeName: MetroidDX.Enemies.BodyPart, Assembly-CSharp
+        m_MethodName: StartRage
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 8741935456398944083}
+        m_TargetAssemblyTypeName: MetroidDX.Enemies.BodyPart, Assembly-CSharp
+        m_MethodName: StartRage
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 7895477063209658116}
+        m_TargetAssemblyTypeName: MetroidDX.Enemies.BodyPart, Assembly-CSharp
+        m_MethodName: StartRage
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 7007763935009308911}
+        m_TargetAssemblyTypeName: MetroidDX.Enemies.BodyPart, Assembly-CSharp
+        m_MethodName: StartRage
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 8007217960566498223}
+        m_TargetAssemblyTypeName: MetroidDX.Enemies.BodyPart, Assembly-CSharp
+        m_MethodName: StartRage
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!50 &1232358789
 Rigidbody2D:
   serializedVersion: 4
@@ -1066,6 +1307,7 @@ GameObject:
   - component: {fileID: 2055401169}
   - component: {fileID: 8741935456398944083}
   - component: {fileID: 201116289}
+  - component: {fileID: 7015391389136037634}
   m_Layer: 0
   m_Name: tail
   m_TagString: Untagged
@@ -1108,7 +1350,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: c8393e4e2a5b8f84fb392a7cb2342565, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1228,6 +1470,32 @@ MonoBehaviour:
   endOfPathInstruction: 1
   speed: 5
   rotateAroundPath: 1
+--- !u!114 &7015391389136037634
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1372574910080395416}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f574d9b504010264aa6173d6d9400def, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  inv:
+    missiles: 1
+    supers: 1
+    beams: 1
+    bombs: 1
+    powerBombs: 1
+    freeze: 1
+    plasma: 1
+    charge: 1
+    spazer: 1
+    screw: 1
+    shinespark: 1
+    speedBooster: 1
+    laser: 1
 --- !u!1 &1749278785549109213
 GameObject:
   m_ObjectHideFlags: 0
@@ -1243,6 +1511,7 @@ GameObject:
   - component: {fileID: 565675727}
   - component: {fileID: 8007217960566498223}
   - component: {fileID: 1027578051}
+  - component: {fileID: 8103743376066536362}
   m_Layer: 0
   m_Name: tail
   m_TagString: Untagged
@@ -1285,7 +1554,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: c8393e4e2a5b8f84fb392a7cb2342565, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1405,6 +1674,32 @@ MonoBehaviour:
   endOfPathInstruction: 1
   speed: 5
   rotateAroundPath: 1
+--- !u!114 &8103743376066536362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1749278785549109213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f574d9b504010264aa6173d6d9400def, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  inv:
+    missiles: 1
+    supers: 1
+    beams: 1
+    bombs: 1
+    powerBombs: 1
+    freeze: 1
+    plasma: 1
+    charge: 1
+    spazer: 1
+    screw: 1
+    shinespark: 1
+    speedBooster: 1
+    laser: 1
 --- !u!1 &3408361585944097872
 GameObject:
   m_ObjectHideFlags: 0
@@ -1457,7 +1752,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: c8393e4e2a5b8f84fb392a7cb2342565, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1514,7 +1809,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4036719923137200842}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.266, y: 0.133, z: 0}
+  m_LocalPosition: {x: -0.55649996, y: 0.133, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1588,6 +1883,7 @@ GameObject:
   - component: {fileID: 145234014}
   - component: {fileID: 8844063484777435792}
   - component: {fileID: 932227406}
+  - component: {fileID: 8122433290975711389}
   m_Layer: 0
   m_Name: tail
   m_TagString: Untagged
@@ -1630,7 +1926,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: c8393e4e2a5b8f84fb392a7cb2342565, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1750,6 +2046,32 @@ MonoBehaviour:
   endOfPathInstruction: 1
   speed: 5
   rotateAroundPath: 1
+--- !u!114 &8122433290975711389
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5062634635246925625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f574d9b504010264aa6173d6d9400def, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  inv:
+    missiles: 1
+    supers: 1
+    beams: 1
+    bombs: 1
+    powerBombs: 1
+    freeze: 1
+    plasma: 1
+    charge: 1
+    spazer: 1
+    screw: 1
+    shinespark: 1
+    speedBooster: 1
+    laser: 1
 --- !u!1 &5907232491831195616
 GameObject:
   m_ObjectHideFlags: 0
@@ -1765,6 +2087,7 @@ GameObject:
   - component: {fileID: 540655286}
   - component: {fileID: 8091046401531594029}
   - component: {fileID: 2135386567}
+  - component: {fileID: 4378891965482477855}
   m_Layer: 0
   m_Name: tail
   m_TagString: Untagged
@@ -1807,7 +2130,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: c8393e4e2a5b8f84fb392a7cb2342565, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1927,6 +2250,32 @@ MonoBehaviour:
   endOfPathInstruction: 1
   speed: 5
   rotateAroundPath: 1
+--- !u!114 &4378891965482477855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5907232491831195616}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f574d9b504010264aa6173d6d9400def, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  inv:
+    missiles: 1
+    supers: 1
+    beams: 1
+    bombs: 1
+    powerBombs: 1
+    freeze: 1
+    plasma: 1
+    charge: 1
+    spazer: 1
+    screw: 1
+    shinespark: 1
+    speedBooster: 1
+    laser: 1
 --- !u!1 &7385967773551777831
 GameObject:
   m_ObjectHideFlags: 0
@@ -1942,6 +2291,7 @@ GameObject:
   - component: {fileID: 402287173}
   - component: {fileID: 4013140410949979938}
   - component: {fileID: 1364509290}
+  - component: {fileID: 6108679223348408973}
   m_Layer: 0
   m_Name: tail
   m_TagString: Untagged
@@ -1984,7 +2334,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: c8393e4e2a5b8f84fb392a7cb2342565, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2104,6 +2454,32 @@ MonoBehaviour:
   endOfPathInstruction: 1
   speed: 5
   rotateAroundPath: 1
+--- !u!114 &6108679223348408973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7385967773551777831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f574d9b504010264aa6173d6d9400def, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  inv:
+    missiles: 1
+    supers: 1
+    beams: 1
+    bombs: 1
+    powerBombs: 1
+    freeze: 1
+    plasma: 1
+    charge: 1
+    spazer: 1
+    screw: 1
+    shinespark: 1
+    speedBooster: 1
+    laser: 1
 --- !u!1 &7528481565265068479
 GameObject:
   m_ObjectHideFlags: 0
@@ -2119,6 +2495,7 @@ GameObject:
   - component: {fileID: 1754988841}
   - component: {fileID: 1123632231966958198}
   - component: {fileID: 1303323613}
+  - component: {fileID: 1124551999550445216}
   m_Layer: 0
   m_Name: tail
   m_TagString: Untagged
@@ -2161,7 +2538,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: c8393e4e2a5b8f84fb392a7cb2342565, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2281,6 +2658,32 @@ MonoBehaviour:
   endOfPathInstruction: 1
   speed: 5
   rotateAroundPath: 1
+--- !u!114 &1124551999550445216
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7528481565265068479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f574d9b504010264aa6173d6d9400def, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  inv:
+    missiles: 1
+    supers: 1
+    beams: 1
+    bombs: 1
+    powerBombs: 1
+    freeze: 1
+    plasma: 1
+    charge: 1
+    spazer: 1
+    screw: 1
+    shinespark: 1
+    speedBooster: 1
+    laser: 1
 --- !u!1 &9082051575395526226
 GameObject:
   m_ObjectHideFlags: 0
@@ -2296,6 +2699,7 @@ GameObject:
   - component: {fileID: 1631571554}
   - component: {fileID: 7895477063209658116}
   - component: {fileID: 840603409}
+  - component: {fileID: 6003174336364563245}
   m_Layer: 0
   m_Name: tail
   m_TagString: Untagged
@@ -2338,7 +2742,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
+  - {fileID: 2100000, guid: c8393e4e2a5b8f84fb392a7cb2342565, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2458,3 +2862,29 @@ MonoBehaviour:
   endOfPathInstruction: 1
   speed: 5
   rotateAroundPath: 1
+--- !u!114 &6003174336364563245
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9082051575395526226}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f574d9b504010264aa6173d6d9400def, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  inv:
+    missiles: 1
+    supers: 1
+    beams: 1
+    bombs: 1
+    powerBombs: 1
+    freeze: 1
+    plasma: 1
+    charge: 1
+    spazer: 1
+    screw: 1
+    shinespark: 1
+    speedBooster: 1
+    laser: 1

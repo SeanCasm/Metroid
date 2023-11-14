@@ -1,6 +1,7 @@
 using System.Collections;
 using MetroidDX.Data;
 using MetroidDX.Events;
+using MetroidDX.Game.UI;
 using MetroidDX.Game.UI.Animations;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -20,9 +21,14 @@ namespace MetroidDX.Game.Scenes
             base.Awake();
             inputModule.enabled = false;
             if (RuntimeData.newGame)
-                LoadRoom(roomPath);
+            {
+                StartCoroutine(WaitFor());
+            }
             else
-                LoadRoom(RuntimeData.instance.GameData.actualRoom);
+            {
+                this.roomPath = RuntimeData.instance.GameData.actualRoom;
+                StartCoroutine(WaitFor());
+            }
         }
         public void BackToMainMenu()
         {
@@ -37,7 +43,7 @@ namespace MetroidDX.Game.Scenes
         private void LoadRoom(string roomPrefabPath)
         {
             this.roomPath = roomPrefabPath;
-            StartCoroutine(nameof(LoadDataBeforeRoomLoads));
+            StartCoroutine(nameof(WaitFor));
         }
         public void LoadFinalCinematic()
         {
@@ -46,28 +52,15 @@ namespace MetroidDX.Game.Scenes
                 AsyncOperation operation = SceneManager.LoadSceneAsync(5, LoadSceneMode.Single);
             });
         }
-        private IEnumerator LoadDataBeforeRoomLoads()
+        private IEnumerator WaitFor()
         {
             yield return new WaitUntil(() => GameEssentials.current != null);
-            RuntimeData.instance.LoadData();
-
-            Addressables.InstantiateAsync(roomPath).Completed += OnNewGame;
-
-            void OnNewGame(AsyncOperationHandle<GameObject> obj)
-            {
-                StartCoroutine(nameof(GameDelay), obj);
-            }
+            Addressables.InstantiateAsync(roomPath).Completed += OnLoadCompleted;
         }
-        private IEnumerator GameDelay(AsyncOperationHandle<GameObject> obj)
+        private void OnLoadCompleted(AsyncOperationHandle<GameObject> obj)
         {
-            yield return new WaitForSecondsRealtime(1f);
-            CurrentZone c = RuntimeData.instance.LoadScenarioToRuntimeData(obj);
-            GameEvents.instance.RoomChange(c);
-            yield return new WaitUntil(() => FadeAnimationCanvas.instance.IsFadeOutCompleted);
+            StartCoroutine(base.GameDelay(obj));
             onSceneEnabled?.Invoke();
-            base.EnablePlayer();
-            Time.timeScale = 1f;
-            inputModule.enabled = true;
         }
     }
 }

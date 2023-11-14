@@ -11097,6 +11097,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   health: 100
+  OnDeath:
+    m_PersistentCalls:
+      m_Calls: []
+  inv:
+    missiles: 0
+    supers: 0
+    beams: 0
+    bombs: 0
+    powerBombs: 0
+    freeze: 0
+    plasma: 0
+    charge: 0
+    spazer: 0
+    screw: 0
+    shinespark: 0
+    speedBooster: 0
+    laser: 0
   skinSwapper: {fileID: 5876600726841306740}
   freeze: {fileID: 2100000, guid: 273f9c36d37770e4a8ef653f1436c123, type: 2}
   defaultMaterial: {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
@@ -11132,7 +11149,6 @@ MonoBehaviour:
   capsule: {fileID: 1086071663}
   edgeCollider: {fileID: 4824138708365256273}
   jumpController: {fileID: 1086071677}
-  playerController: {fileID: 8898891342960035913}
   groundLayer:
     serializedVersion: 2
     m_Bits: 8

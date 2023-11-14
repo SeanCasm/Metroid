@@ -4,6 +4,7 @@ using MetroidDX.Player;
 using PathCreation;
 using PathCreation.Examples;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.PlayerLoop;
 namespace MetroidDX.Enemies.IA
 {
@@ -13,8 +14,10 @@ namespace MetroidDX.Enemies.IA
         [SerializeField] float speed = 2;
         [SerializeField] PathCreator[] travelPaths, attackPaths;
         [Header("Body parts references")]
-        [SerializeField] Transform head;
         [SerializeField] PathFollower[] tailPath;
+        [SerializeField] GameObject[] spykes;
+        [SerializeField] SpriteRenderer[] headSprites;
+        [SerializeField] UnityEvent OnRageState;
         PlayerController player;
         private PathFollower currentPathFollower;
         private PathCreator pattern;
@@ -34,6 +37,9 @@ namespace MetroidDX.Enemies.IA
         }
         private void NextMove()
         {
+            foreach (var i in spykes)
+                i.SetActive(false);
+
             if (isAttacking)
             {
                 pattern?.gameObject.GetChild(0).SetActive(false);
@@ -63,11 +69,35 @@ namespace MetroidDX.Enemies.IA
         }
         private void Rage()
         {
-            damageCount = 0;
+            foreach (var i in spykes)
+                i.SetActive(true);
             currentSpeed += .25f;
-            if (currentSpeed >= 3.5f)
+            if (currentSpeed >= 3.25f)
                 currentSpeed = 3.5f;
+            foreach (var item in tailPath)
+                item.speed = currentSpeed;
             currentPathFollower.speed = currentSpeed;
+            OnRageState?.Invoke();
+            StartCoroutine(nameof(RageFade));
+        }
+        IEnumerator RageFade()
+        {
+            float timeElapsed = 0;
+            float start = 0;
+            float end = .6f;
+            while (timeElapsed < 6)
+            {
+                float v = Mathf.Lerp(start, end, timeElapsed / .5f);
+                print(v);
+                foreach (var h in headSprites)
+                    h.material.SetFloat("_Fade", v);
+                timeElapsed += Time.deltaTime;
+                yield return null;
+                (start, end) = (end, start);
+            }
+            foreach (var h in headSprites)
+                h.material.SetFloat("_Fade", 0);
+            damageCount = 0;
         }
         private void OnTriggerEnter2D(Collider2D other)
         {
@@ -155,8 +185,10 @@ namespace MetroidDX.Enemies.IA
             StopMovement();
             //TODO: update drop location
             // Instantiate(DropManager.instance.reloadAll, minHeigh.position, Quaternion.identity, null);
-            Destroy(gameObject);
             base.OnDeath();
+            foreach (var item in tailPath)
+                Destroy(item);
+            Destroy(gameObject);
         }
     }
 }

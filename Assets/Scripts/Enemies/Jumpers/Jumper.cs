@@ -25,7 +25,11 @@ namespace MetroidDX.Enemies.IA
             hurtbox = transform.Find("HurtBox").GetComponent<Collider2D>();
             StartCoroutine(nameof(Jump));
         }
-        protected virtual void JumpAnimation() => jumpState = JumpState.Jumping;
+        protected virtual void JumpAnimation()
+        {
+            rigid.gravityScale = 1;
+            jumpState = JumpState.Jumping;
+        }
         protected virtual void StopJump() => jumpState = JumpState.Falling;
 
         protected void Flip()
@@ -52,8 +56,13 @@ namespace MetroidDX.Enemies.IA
             Debug.DrawRay(hurtboxMid - boxSize / 2f, Vector2.up * boxSize.y, Color.green);
             Debug.DrawRay(hurtboxMid + boxSize / 2f, Vector2.down * boxSize.y, Color.green);
 #endif
-            if (groundHit && groundHit.point.y < transform.position.y)
-                isGrounded = groundHit;
+            if (groundHit && groundHit.point.y <= transform.position.y)
+                isGrounded = groundHit.collider != null;
+            if (isGrounded)
+            {
+                rigid.velocity = Vector2.zero;
+                rigid.gravityScale = 0;
+            }
         }
         protected void CheckWall()
         {
@@ -92,15 +101,9 @@ namespace MetroidDX.Enemies.IA
         protected void FixedUpdate()
         {
             if (jumpState == JumpState.Jumping)
-            {
                 base.SetVelocity(new Vector2(currentSpeed * dir * slow, jumpForce * slow));
-                rigid.gravityScale = 1;
-            }
             else if (isGrounded && jumpState == JumpState.None)
-            {
                 base.SetVelocity(Vector2.zero);
-                rigid.gravityScale = 0;
-            }
         }
         protected virtual IEnumerator Jump()
         {

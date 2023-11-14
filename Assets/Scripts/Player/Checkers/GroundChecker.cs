@@ -20,7 +20,7 @@ namespace MetroidDX.Player
         [SerializeField, Range(.01f, .4f)] float sideMargin = .016f;
         [SerializeField, Range(.01f, 1f)] float frontDownwardsCheck = .1f;
         private Rigidbody2D rigid;
-        private bool firstGround = true, firstAir, firstSlope;
+        private bool firstGround = true, firstAir;
         private float curGroundDis;
         private Vector2 slopePerp;
         public bool onSlope { get; private set; }
@@ -165,11 +165,14 @@ namespace MetroidDX.Player
             if (!isGrounded)
             {
                 edgeCollider.enabled = true;
+                FirstAir();
             }
             else if (isGrounded)
             {
-                edgeCollider.enabled = !frontHit;
+                OnGround(groundHit);
                 CheckWallInFront(dir);
+
+                edgeCollider.enabled = !frontHit;
             }
 
             if (middleHit)
@@ -181,27 +184,20 @@ namespace MetroidDX.Player
 
                 midGroundAngle = Mathf.RoundToInt(midGroundAngle);
                 onSlope = midGroundAngle != 0;
-            }
-            if (!firstSlope && onSlope)
-            {
-                rigid.velocity = new Vector2(rigid.velocity.x, 0);
-                rigid.MovePosition(new Vector3(transform.position.x, middleHit.point.y));
-                firstSlope = true;
-            }
-            else if (!onSlope && firstSlope)
-                firstSlope = false;
+                if (xInput != 0 && !firstAir)
+                    transform.position = new Vector3(transform.position.x, middleHit.point.y - .026f);
 
-            if (isGrounded) OnGround(groundHit);
-            else FirstAir();
+            }
 
             void OnGround(RaycastHit2D raycastHit2D)
             {
                 if (!firstGround)
                 {
-                    jumpController.LandOnGround();
                     firstOnGroundCallback?.Invoke();
+                    jumpController.LandOnGround();
                     curGroundDis = checkDistance;
                     firstGround = isGrounded = true;
+                    rigid.velocity = Vector2.zero;
                 }
                 firstAir = false;
             }
@@ -217,7 +213,7 @@ namespace MetroidDX.Player
         }
         public void FirstAir()
         {
-            if (!firstAir)
+            if (!firstAir && enabled)
             {
                 slopePerp = Vector2.zero;
                 rigid.velocity = Vector2.zero;

@@ -19,6 +19,7 @@ namespace MetroidDX.GameInput
             playerController = GameEssentials.current.playerController;
             jumpController = GameEssentials.current.playerController.GetComponent<JumpController>();
             playerActions = BaseGameInput.current.GetActionMap("Player");
+            Disable();
         }
         private void OnEnable()
         {
@@ -38,7 +39,6 @@ namespace MetroidDX.GameInput
             playerActions.FindAction("MoonWalk").started += playerController.OnMoonWalkStart;
             playerActions.FindAction("MoonWalk").canceled += playerController.OnMoonWalkCancel;
             playerActions.FindAction("Interact").started += playerController.OnInteract;
-            playerActions.Enable();
         }
         private void OnDisable()
         {

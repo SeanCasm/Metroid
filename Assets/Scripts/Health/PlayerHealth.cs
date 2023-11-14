@@ -101,7 +101,7 @@ namespace MetroidDX.Player
         {
             if (other.CompareTag("Enemy"))
             {
-                EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>();
+                other.TryGetComponent(out EnemyHealth enemyHealth);
                 if (!enemyHealth.inv.speedBooster && player.OnSpeedBooster)
                     enemyHealth.Take(999);
             }

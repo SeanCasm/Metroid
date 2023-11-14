@@ -44,12 +44,11 @@ namespace MetroidDX.Player
         private PlayerPowerState powerState;
         private Animator anim;
         public GroundState GroundState { get; set; } = GroundState.Stand;
-        public GroundState NextGroundState { get; set; }
+        public GroundState NextGroundState { get; set; } = GroundState.None;
         public Status Status { get; set; } = Status.Normal;
         public bool IsMoving => xInput != 0;
         public bool IsCrouched => GroundState == GroundState.Crouched;
         public bool IsMorphballed => GroundState == GroundState.Morphball;
-        public bool IsFrontPosing => GroundState == GroundState.Save;
         public bool IsStanded => GroundState == GroundState.Stand;
         public bool IsLanding => GroundState == GroundState.Land;
         public bool IsMoonwalking => GroundState == GroundState.MoonWalk && IsMoving;
@@ -57,7 +56,8 @@ namespace MetroidDX.Player
         private bool groundOverHead;
         public bool CanStick { get; set; } = false;
         public bool LeftLook { get; set; }
-        public Rigidbody2D Rigid { get; private set; }
+        private bool IsTransitionating => NextGroundState != GroundState.None;
+        private Rigidbody2D rigid;
         public Action Interactions { get; set; }
         private Aim aim;
         private int morph = Animator.StringToHash("Morph");
@@ -72,7 +72,6 @@ namespace MetroidDX.Player
         private int animSpeed = Animator.StringToHash("AnimSpeed");
         private int upDown = Animator.StringToHash("UpDown");
         private int velY = Animator.StringToHash("VelY");
-        private int land = Animator.StringToHash("Land");
         private int toCrouch = Animator.StringToHash("ToCrouch");
         private int standAUCrouch = Animator.StringToHash("StandAUCrouch");
         private int standADCrouch = Animator.StringToHash("StandADCrouch");
@@ -86,7 +85,7 @@ namespace MetroidDX.Player
         #region Unity methods
         void Start()
         {
-            Rigid = GetComponent<Rigidbody2D>();
+            rigid = GetComponent<Rigidbody2D>();
             anim = GetComponentInChildren<Animator>();
             powerState = GetComponent<PlayerPowerState>();
             currentSpeed = speed;
@@ -126,7 +125,27 @@ namespace MetroidDX.Player
         #endregion
         private bool CheckDownKey() => yInput < 0;
         public void RecoverSpeed() => slow = 1;
-        public void SetNextGroundState() => GroundState = NextGroundState;
+        public void SetNextGroundState()
+        {
+            GroundState = NextGroundState;
+            switch (NextGroundState)
+            {
+                case GroundState.Crouched:
+                    anim.Play("Crouched", 0, 0);
+                    CancelHorizontalDelayed();
+                    break;
+                case GroundState.Stand:
+                    if (IsMoving) anim.Play("Walk", 0, 0);
+                    else anim.Play("Idle", 0, 0);
+                    CancelHorizontalDelayed();
+                    break;
+                case GroundState.Morphball:
+                    anim.Play("Morphball", 0, 0);
+                    break;
+            }
+            AnimStates();
+            NextGroundState = GroundState.None;
+        }
         private void StartCrouchAnim() => anim.Play(toCrouch, 0, 0);
         private void StartCrouchAUAnim() => anim.Play(standAUCrouch, 0, 0);
         private void StartCrouchADAnim() => anim.Play(standADCrouch, 0, 0);
@@ -173,14 +192,14 @@ namespace MetroidDX.Player
         private void CalculatePhysics()
         {
             if (isGrounded && !IsLanding)
-                Rigid.velocity = groundChecker.OnGroundMovement(xVelocity);
+                rigid.velocity = groundChecker.OnGroundMovement(xVelocity);
             else if (!isGrounded && !IsLanding)
-                Rigid.velocity = jumpController.AirMovement(xVelocity * .7f, slow);
+                rigid.velocity = jumpController.AirMovement(xVelocity * .7f, slow);
 
             if (isGrounded)
-                Rigid.gravityScale = xVelocity == 0 ? 0 : 1;
+                rigid.gravityScale = xVelocity == 0 ? 0 : 1;
             else
-                Rigid.gravityScale = 1;
+                rigid.gravityScale = 1;
         }
         public void ElevatorExit()
         {
@@ -205,7 +224,7 @@ namespace MetroidDX.Player
         }
         public void OnWarp()
         {
-            Rigid.velocity = Vector2.zero;
+            rigid.velocity = Vector2.zero;
             RevokeSlow();
             enabled = false;
         }
@@ -217,7 +236,7 @@ namespace MetroidDX.Player
             PlayerControllerInput.instance.Disable();
             HandCannonInput.instance.Disable();
             SetTransformCenter(position);
-            Rigid.velocity = Vector2.zero;
+            rigid.velocity = Vector2.zero;
         }
         /// <summary>
         /// Animation event.
@@ -275,7 +294,10 @@ namespace MetroidDX.Player
             void Land()
             {
                 GroundState = GroundState.Land;
-                anim.Play(land, 0, 0);
+                if (jumpController.IsAirShooting)
+                    anim.Play("LandShoot", 0, 0);
+                else
+                    anim.Play("Land", 0, 0);
             }
         }
         #endregion
@@ -294,11 +316,10 @@ namespace MetroidDX.Player
             anim.SetBool(save, GroundState == GroundState.Save);
 
             (int id, bool condition) = handCannon.AnimStates();
-            anim.SetBool(id, condition || jumpController.InAirShooting);
-            anim.SetBool(land, GroundState == GroundState.Land);
+            anim.SetBool(id, condition || jumpController.IsAirShooting);
 
             anim.SetFloat(animSpeed, slow);
-            anim.SetFloat(velY, Rigid.velocity.y);
+            anim.SetFloat(velY, rigid.velocity.y);
 
             jumpController.AnimStates(anim, IsAiming, IsMorphballed);
             aim.AnimStates(anim, angleAim, upDown);
@@ -307,7 +328,7 @@ namespace MetroidDX.Player
 
         private void OnShinesparkFull()
         {
-            Rigid.gravityScale = 0;
+            rigid.gravityScale = 0;
             Status = Status.Power;
             anim.Rebind();
             this.enabled = false;
@@ -324,11 +345,11 @@ namespace MetroidDX.Player
             PlayerControllerInput.instance.Disable();
             HandCannonInput.instance.SetFire(false);
             Status = Status.Hurt;
-            Rigid.velocity = Vector2.zero;
+            rigid.velocity = Vector2.zero;
             StopRun();
 
             if (!groundOverHead && knockBackForce != Vector2.zero)
-                Rigid.AddForce(knockBackForce);
+                rigid.AddForce(knockBackForce);
 
             if (!IsMorphballed)
             {
@@ -348,7 +369,7 @@ namespace MetroidDX.Player
             PlayerControllerInput.instance.Disable();
             HandCannonInput.instance.SetFire(false);
             Status = Status.Hurt;
-            Rigid.velocity = Vector2.zero;
+            rigid.velocity = Vector2.zero;
         }
         public void OnStickyToWall(bool enabled)
         {
@@ -372,7 +393,7 @@ namespace MetroidDX.Player
             StopAllCoroutines();
             xInput = yInput = 0;
             aim.ResetAim();
-            Rigid.velocity = Vector2.zero;
+            rigid.velocity = Vector2.zero;
             handCannon.fireType = ShootMode.None;
             if (!IsMorphballed)
             {
@@ -405,7 +426,7 @@ namespace MetroidDX.Player
             yield return new WaitForSeconds(.25f);
             Status = Status.Stun;
             yield return new WaitUntil(() => isGrounded);
-            Rigid.velocity = Vector2.zero;
+            rigid.velocity = Vector2.zero;
             anim.Play("Stun", 0, 0);
             yield return new WaitForSeconds(2);
             if (groundChecker.groundOverHead)
@@ -427,14 +448,14 @@ namespace MetroidDX.Player
             this.enabled = true;
             PlayerControllerInput.instance.Enable();
             HandCannonInput.instance.Enable();
-            Rigid.bodyType = RigidbodyType2D.Dynamic;
+            rigid.bodyType = RigidbodyType2D.Dynamic;
         }
         private void StopMovement()
         {
             xInput = yInput = 0;
             PlayerControllerInput.instance.Disable();
             HandCannonInput.instance.Disable();
-            Rigid.bodyType = RigidbodyType2D.Static;
+            rigid.bodyType = RigidbodyType2D.Static;
             this.enabled = false;
         }
         public void CatchByEnemy(bool c, Transform enemy = null)
@@ -470,15 +491,19 @@ namespace MetroidDX.Player
 
         private void DoMorph()
         {
-            NextGroundState = GroundState.Morphball;
-            StartMorphAnim();
-            aim.ResetAim();
+            if (!IsTransitionating)
+            {
+                NextGroundState = GroundState.Morphball;
+                StartMorphAnim();
+                aim.ResetAim();
+            }
         }
         public void EnableAfterMainScene()
         {
             SetTransformCenter(RuntimeData.instance.GetSpawnPosition());
-            Rigid.bodyType = RigidbodyType2D.Dynamic;
-            ResetState();
+            anim.Play("Idle", 0, 0);
+            rigid.bodyType = RigidbodyType2D.Dynamic;
+            PlayerControllerInput.instance.Enable();
         }
         public void StopRun()
         {
@@ -591,14 +616,14 @@ namespace MetroidDX.Player
                         aim.AimUpWhenIdle(IsMoving);
                         break;
                     case GroundState.Crouched:
-                        if (!groundOverHead)
+                        if (!groundOverHead && !IsTransitionating)
                         {
                             HandleCrouchAnim(true);
                             handCannon.InvokeOnStand();
                         }
                         break;
                     case GroundState.Morphball:
-                        if (!groundOverHead)
+                        if (!groundOverHead && !IsTransitionating)
                         {
                             aim.DoAimUp();
                             NextGroundState = GroundState.Crouched;
@@ -671,7 +696,7 @@ namespace MetroidDX.Player
         public void OnHorizontalStart(InputAction.CallbackContext context)
         {
             xInput = (int)context.ReadValue<float>();
-            if (!IsMoonwalking)
+            if (!IsMoonwalking && !IsTransitionating)
             {
                 if (Time.timeScale > 0) StartedHorizontal();
                 else PlayerControllerInput.instance.AddToUnscaledActions(2, StartedHorizontal);
@@ -733,6 +758,8 @@ namespace MetroidDX.Player
         }
         private void HandleCrouchAnim(bool up)
         {
+            if (IsTransitionating)
+                return;
             switch (GroundState)
             {
                 case GroundState.Morphball:
@@ -745,7 +772,8 @@ namespace MetroidDX.Player
                         NextGroundState = GroundState.Morphball;
                     break;
                 case GroundState.Stand:
-                    NextGroundState = GroundState.Crouched;
+                    if (!up)
+                        NextGroundState = GroundState.Crouched;
                     break;
             }
 
@@ -764,7 +792,7 @@ namespace MetroidDX.Player
             aim.StopAim();
             StopCoroutine(nameof(DecreaseSpeed));
             StopCoroutine(nameof(IncreaseSpeed));
-
+            print(xInput);
             if (xInput < 0 && !LeftLook) OnLeft(true);
             else if (xInput > 0 && LeftLook) OnLeft(false);
 
@@ -874,6 +902,6 @@ namespace MetroidDX.Player
     }
     public enum GroundState
     {
-        Crouched, Morphball, Stand, Land, Save, MoonWalk
+        Crouched, Morphball, Stand, Land, Save, MoonWalk, None
     }
 }

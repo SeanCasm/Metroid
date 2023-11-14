@@ -40,7 +40,6 @@ namespace MetroidDX.Game.UI
             pauseActions.FindAction("Navigation").started += OnNavigation;
             pauseActions.FindAction("Menu").started += OnMenu;
             pauseActions.FindAction("Submit").started += OnSubmit;
-            Enable();
         }
         private void OnDisable()
         {

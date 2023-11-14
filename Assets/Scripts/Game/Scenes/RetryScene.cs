@@ -43,17 +43,13 @@ namespace MetroidDX.Game.Scenes
                 StartCoroutine(WaitForSceneLoadedGame(operation));
             });
         }
-        protected void OnNewGameCompleteLoad(AsyncOperationHandle<GameObject> obj)
-        {
-            StartGame(obj);
-        }
         private IEnumerator WaitForSceneNewGame(AsyncOperation operation)
         {
             while (!operation.isDone)
                 yield return null;
 
             Addressables.InstantiateAsync(initialRoomPath)
-            .Completed += OnNewGameCompleteLoad;
+            .Completed += OnLoadCompleted;
         }
         IEnumerator WaitForSceneLoadedGame(AsyncOperation operation)
         {
@@ -66,20 +62,12 @@ namespace MetroidDX.Game.Scenes
             Addressables.InstantiateAsync(
                 $"Assets/Prefabs/Scenarios/{RuntimeData.instance.Scenario.zoneName}.prefab"
             )
-            .Completed += OnLoadCompleteSaveGame;
+            .Completed += OnLoadCompleted;
         }
 
-        private void OnLoadCompleteSaveGame(AsyncOperationHandle<GameObject> obj)
+        private void OnLoadCompleted(AsyncOperationHandle<GameObject> obj)
         {
-            StartGame(obj);
-        }
-        private void StartGame(AsyncOperationHandle<GameObject> obj)
-        {
-            CurrentZone c = RuntimeData.instance.LoadScenarioToRuntimeData(obj);
-            GameEvents.instance.RoomChange(c);
-            base.EnablePlayer();
-            inputModule.enabled = true;
-            RuntimeData.instance.LoadData();
+            StartCoroutine(base.GameDelay(obj));
         }
     }
 }

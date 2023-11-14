@@ -4,6 +4,10 @@ using UnityEngine.InputSystem.UI;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using MetroidDX.Game.UI.Animations;
+using System.Collections;
+using UnityEngine.ResourceManagement.AsyncOperations;
+using MetroidDX.Data;
+using MetroidDX.Game.UI;
 
 namespace MetroidDX.Game
 {
@@ -27,6 +31,18 @@ namespace MetroidDX.Game
                SceneManager.LoadSceneAsync(index, LoadSceneMode.Single);
            });
 
+        }
+        protected IEnumerator GameDelay(AsyncOperationHandle<GameObject> obj)
+        {
+            RuntimeData.instance.LoadData();
+            FadeAnimationCanvas.instance.StartFadeOut();
+            CurrentZone c = RuntimeData.instance.LoadScenarioToRuntimeData(obj);
+            GameEvents.instance.RoomChange(c);
+            yield return new WaitUntil(() => FadeAnimationCanvas.instance.IsFadeOutCompleted);
+            EnablePlayer();
+            Time.timeScale = 1f;
+            inputModule.enabled = true;
+            Pause.current.Enable();
         }
     }
 }

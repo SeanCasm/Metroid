@@ -68,8 +68,7 @@ namespace MetroidDX.Data
         }
         private void LoadToMap()
         {
-            GameMapData gameMapData = FindObjectOfType<GameMapData>();
-            gameMapData.LoadMap(GameData);
+            GameEssentials.current.gameMapData.LoadMap(GameData);
         }
         private void LoadToGameSession()
         {
@@ -104,12 +103,11 @@ namespace MetroidDX.Data
             }
             else
             {
-                recentlyLoadedGame = true;
-
                 LoadToPlayer();
-                LoadToMap();
                 LoadToGameSession();
+                LoadToMap();
                 TimeCounter.instance.time = GameData.time;
+                recentlyLoadedGame = true;
             }
         }
         public Vector2 GetSpawnPosition() => newGame ? GameScene.spawn : FloatArrayToVector2();

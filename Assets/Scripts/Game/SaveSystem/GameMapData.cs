@@ -187,20 +187,21 @@ namespace MetroidDX.Game.Map
         #endregion
         public void LoadMap(PersistentData data)
         {
-            foreach (var tile in data.tileInfo)
+            var tileInfo = data.tileInfo;
+            Vector2 spawn = new(data.position[0], data.position[1]);
+            Vector3Int m = mainTilemap.WorldToCell(spawn);
+            playerIcon.position = new Vector2(m.x + .5f, m.y + .5f) * 2.56f;
+            for (int i = 0; i < tileInfo.Count; i++)
             {
                 tiles.Add(new TileGameMap(
-                    tile.Item1,
-                    tile.Item2,
-                    tile.Item3,
-                    tile.Item4,
-                    new Vector3Int(tile.Item5, tile.Item6),
-                    tile.Item7
+                    tileInfo[i].Item1,
+                    tileInfo[i].Item2,
+                    tileInfo[i].Item3,
+                    tileInfo[i].Item4,
+                    new Vector3Int(tileInfo[i].Item5, tileInfo[i].Item6),
+                    tileInfo[i].Item7
                 ));
-            }
-
-            foreach (TileGameMap item in tiles)
-            {
+                TileGameMap item = tiles[i];
                 string path = item.IsExplored ? "Map blue" : "Map";
                 Addressables.LoadAssetAsync<Tile>(
                     $"Assets/Tilemap/Tile Palettes/{path}/{item.TileName}.asset"
@@ -213,7 +214,7 @@ namespace MetroidDX.Game.Map
                         LoadSaveTile(item);
                     if (item.Doors != null)
                     {
-                        MapTileCreator createDoor = new MapTileCreator(mainTilemap, item.Doors, item.position);
+                        MapTileCreator createDoor = new(mainTilemap, item.Doors, item.position);
                         foreach (var s in item.Doors)
                             createDoor.CreateDoor();
                     }
