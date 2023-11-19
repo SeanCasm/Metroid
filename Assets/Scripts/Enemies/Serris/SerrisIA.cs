@@ -1,11 +1,8 @@
 using System.Collections;
-using System.Collections.Generic;
 using MetroidDX.Player;
 using PathCreation;
 using PathCreation.Examples;
 using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.PlayerLoop;
 namespace MetroidDX.Enemies.IA
 {
     public class SerrisIA : Boss
@@ -16,8 +13,7 @@ namespace MetroidDX.Enemies.IA
         [Header("Body parts references")]
         [SerializeField] PathFollower[] tailPath;
         [SerializeField] GameObject[] spykes;
-        [SerializeField] SpriteRenderer[] headSprites;
-        [SerializeField] UnityEvent OnRageState;
+        [SerializeField] SpriteRenderer[] bodySprites;
         PlayerController player;
         private PathFollower currentPathFollower;
         private PathCreator pattern;
@@ -77,25 +73,28 @@ namespace MetroidDX.Enemies.IA
             foreach (var item in tailPath)
                 item.speed = currentSpeed;
             currentPathFollower.speed = currentSpeed;
-            OnRageState?.Invoke();
             StartCoroutine(nameof(RageFade));
         }
         IEnumerator RageFade()
         {
             float timeElapsed = 0;
-            float start = 0;
-            float end = .6f;
+            float iter = 0;
+            int r = 1;
             while (timeElapsed < 6)
             {
-                float v = Mathf.Lerp(start, end, timeElapsed / .5f);
-                print(v);
-                foreach (var h in headSprites)
-                    h.material.SetFloat("_Fade", v);
-                timeElapsed += Time.deltaTime;
-                yield return null;
-                (start, end) = (end, start);
+                for (int i = 0; i < 1; i++)
+                {
+                    yield return new WaitForEndOfFrame();
+                    timeElapsed += Time.deltaTime;
+                }
+                iter += r;
+                if (iter >= 6 || iter <= 0)
+                    r *= -1;
+                foreach (var h in bodySprites)
+                    h.material.SetFloat("_Fade", iter / 10);
+
             }
-            foreach (var h in headSprites)
+            foreach (var h in bodySprites)
                 h.material.SetFloat("_Fade", 0);
             damageCount = 0;
         }

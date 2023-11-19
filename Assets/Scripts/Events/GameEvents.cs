@@ -22,7 +22,7 @@ namespace MetroidDX.Events
                 Destroy(this);
             }
         }
-        public event Action<Vector3, Action> OnDoorEnter;
+        public event Action<Vector3, Action, bool> OnDoorEnter;
         public event Action OnDashPickedUp;
         public event Action<string> OnSuitPickUp;
         public event Action<int> OnAmmoItemAcquired;
@@ -42,10 +42,9 @@ namespace MetroidDX.Events
 
             OnDashPickedUp?.Invoke();
         }
-        public void DoorEnter(Vector3 target, Action callback)
+        public void DoorEnter(Vector3 target, Action callback, bool isHorizontal)
         {
-
-            OnDoorEnter?.Invoke(target, callback);
+            OnDoorEnter?.Invoke(target, callback, isHorizontal);
         }
         public void ItemPickUp(Vector3 pos)
         {

@@ -1,8 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using MetroidDX.Enemies;
 using UnityEngine;
-using UnityEngine.Rendering;
 namespace MetroidDX.Game.Scenario
 {
     public class Laser : MonoBehaviour, IInteractable
@@ -10,7 +8,7 @@ namespace MetroidDX.Game.Scenario
         [SerializeField] float resizeTime;
         [SerializeField] float idleTime = 3, blindSpeed = .025f;
         [SerializeField] ParticleSystem particleSystem;
-        [SerializeField] bool permaActive, permaChecking;
+        [SerializeField] bool permaActive;
         [Tooltip("Loopable pattern list")]
         [SerializeField] List<Position> pattern = new();
         [SerializeField] BoxCollider2D box;
@@ -36,11 +34,8 @@ namespace MetroidDX.Game.Scenario
 
             if (!permaActive)
                 StartCoroutine(nameof(SwapPosition));
-            else
-                CalculateLaserDistance();
 
-            if (permaChecking)
-                StartCoroutine(nameof(ConstantLaserCheck));
+            StartCoroutine(nameof(ConstantLaserCheck));
         }
         private IEnumerator ConstantLaserCheck()
         {
@@ -128,7 +123,6 @@ namespace MetroidDX.Game.Scenario
         {
             laserPosition = patternQueue.Dequeue();
             SetPosition();
-            CalculateLaserDistance();
             patternQueue.Enqueue(laserPosition);
         }
         private void SetPosition()

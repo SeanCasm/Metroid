@@ -15,6 +15,7 @@ namespace MetroidDX.Game.Interactable
         [SerializeField] protected int weaponTierToUnlock;
         [SerializeField] Color blueDoorColor, lockColor;
         [SerializeField] AudioSource audioSource;
+        [SerializeField] Warp doorWarp;
         SpriteRenderer sRen;
         protected Animator _animator;
         public AudioClip clip;
@@ -44,8 +45,8 @@ namespace MetroidDX.Game.Interactable
             lockedByGadora = transform.Find("Gadora") != null;
             sRen = GetComponent<SpriteRenderer>();
             _animator = GetComponent<Animator>();
-
             originalColor = sRen.color;
+            CheckIfIsHorizontal();
             CloseAtRoomChange();
 
             if (RuntimeData.instance.DoorExist(id))
@@ -75,6 +76,17 @@ namespace MetroidDX.Game.Interactable
             }
         }
         #endregion
+        private void CheckIfIsHorizontal()
+        {
+            if (transform.parent.localScale.x == 1 && transform.parent.localRotation.z == 0)
+                doorWarp.IsHorizontal = true;
+            else if (transform.parent.localScale.x == -1 && transform.parent.localRotation.z == 0)
+                doorWarp.IsHorizontal = true;
+            else if (transform.parent.localRotation.z == -90)
+                doorWarp.IsHorizontal = false;
+            else if (transform.parent.localRotation.z == 90)
+                doorWarp.IsHorizontal = false;
+        }
         protected void CloseAtRoomChange()
         {
             Vector2 playerPos = GameEssentials.current.playerController.TransformCenter;

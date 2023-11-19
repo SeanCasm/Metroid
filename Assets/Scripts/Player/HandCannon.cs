@@ -35,7 +35,6 @@ namespace MetroidDX.Player
         public ShootMode fireType { get; set; } = ShootMode.None;
         public Action Fire { get; set; }
         private int pressCount = -1;
-        private int shoot = Animator.StringToHash("Shoot");
         public bool PreparedToShoot { get; private set; }
         private bool canShootBeams = true;
         private Coroutine fillingCoroutine;
@@ -54,10 +53,6 @@ namespace MetroidDX.Player
             pressCount = -1;
             DisableSelection();
             SetBeam();
-        }
-        public (int, bool) AnimStates()
-        {
-            return (shoot, PreparedToShoot);
         }
         public bool CheckLimitedAmmo(int id) => limitedAmmo.ContainsKey(id);
         private void AmmoSelection()

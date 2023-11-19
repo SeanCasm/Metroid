@@ -25,7 +25,7 @@ namespace MetroidDX.Player
         #endregion
         #region Private Methods
 
-        public void TryHitPlayer(int damage, float xPosition, InvulnerableFields inv)
+        public void TryHitPlayer(int damage, float xPosition, InvulnerableFields inv, float stunProb = 0)
         {
             bool onScrew = powerState.currentPower == PowerState.ScrewAttack;
             bool onShinespark = powerState.currentPower == PowerState.Shinespark;
@@ -41,12 +41,11 @@ namespace MetroidDX.Player
                 return;
 
             float prob = Random.Range(0f, 1f);
-            bool stunned = prob <= skinSwapper.CurrentSuit.stuntProb;
-            print("Stun prob:" + stunned);
+            bool stunned = prob <= stunProb;
             HitPlayer(transform.position.x, xPosition, damage, stunned);
         }
 
-        public void TryHitPlayer(int damage, float xPosition)
+        public void TryHitPlayer(int damage, float xPosition, float stunProb = 0)
         {
             bool onShinespark = powerState.currentPower == PowerState.Shinespark;
             bool onSpeedBooster = powerState.currentPower == PowerState.SpeedBooster;
@@ -56,7 +55,9 @@ namespace MetroidDX.Player
             if (health.Invulnerable)
                 return;
 
-            HitPlayer(transform.position.x, xPosition, damage);
+            float prob = Random.Range(0f, 1f);
+            bool stunned = prob <= stunProb;
+            HitPlayer(transform.position.x, xPosition, damage, stunned);
         }
         private void HitPlayer(float myXPosition, float collisionX, int damage, bool stunned = false)
         {

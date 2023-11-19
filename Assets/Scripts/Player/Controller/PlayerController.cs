@@ -78,6 +78,8 @@ namespace MetroidDX.Player
         private int crouchUp = Animator.StringToHash("_CrouchUp");
         private int toMorph = Animator.StringToHash("ToMorph");
         private int unMorph = Animator.StringToHash("Unmorph");
+        private int shoot = Animator.StringToHash("Shoot");
+
         public Vector3 TransformCenter => jumpController.JumpType == JumpType.Moving
                 ? transform.position
                 : new Vector3(transform.position.x, transform.position.y + spriteCenter);
@@ -117,9 +119,7 @@ namespace MetroidDX.Player
                 CapsulePosition();
 
             if (Time.timeScale > 0)
-            {
                 AnimStates();
-            }
         }
 
         #endregion
@@ -168,7 +168,7 @@ namespace MetroidDX.Player
                 ? MoonWalkVelocity(xInput, slow)
                 : RunningVelocity(xInput, slow);
 
-            groundChecker.CheckGround(xInput, OnGroundLand);
+            groundChecker.CheckGround(xInput);
             isGrounded = groundChecker.isGrounded;
 
             if (Status == Status.Hurt || GroundState == GroundState.Save)
@@ -257,7 +257,7 @@ namespace MetroidDX.Player
         }
         private void StartIncreaseSpeed() => StartCoroutine(nameof(IncreaseSpeed));
 
-        internal void OnGroundLand()
+        public void OnGroundLand()
         {
             aim.StopAimDown();
 
@@ -267,29 +267,14 @@ namespace MetroidDX.Player
             if (IsMoving)
             {
                 xInput *= 0.9f;
-                if (!IsAiming)
-                {
-                    Land();
-                    return;
-                }
-                GroundState = GroundState.Stand;
-
                 if (aim.angleAim > 0)
                     anim.Play("WalkAU", 0, 0);
                 else if (aim.angleAim < 0)
                     anim.Play("WalkAD", 0, 0);
                 StartIncreaseSpeed();
             }
-            else
-            {
-                if (!IsAiming && !handCannon.PreparedToShoot)
-                {
-                    Land();
-                    return;
-                }
-            }
+            Land();
             handCannon.InvokeOnStand();
-
 
             void Land()
             {
@@ -309,14 +294,13 @@ namespace MetroidDX.Player
             anim.SetBool(morph, IsMorphballed);
             anim.SetBool(run, isRunning && GroundState == GroundState.Stand);
             anim.SetBool(crouch, IsCrouched);
-            anim.SetBool(idle, isIdle); //idle
+            anim.SetBool(idle, isIdle);
             anim.SetBool(grounded, isGrounded);
             anim.SetBool(moonWalk, IsMoonwalking);
             anim.SetBool(stand, IsStanded && isIdle);
             anim.SetBool(save, GroundState == GroundState.Save);
 
-            (int id, bool condition) = handCannon.AnimStates();
-            anim.SetBool(id, condition || jumpController.IsAirShooting);
+            anim.SetBool(shoot, handCannon.PreparedToShoot || jumpController.IsAirShooting);
 
             anim.SetFloat(animSpeed, slow);
             anim.SetFloat(velY, rigid.velocity.y);
@@ -690,7 +674,7 @@ namespace MetroidDX.Player
         public void OnLeft(bool value)
         {
             LeftLook = value;
-            transform.eulerAngles = value ? new Vector2(0, 180) : new Vector2(0, 0);
+            transform.eulerAngles = value ? transform.up * 180 : Vector2.zero;
         }
         #endregion
         public void OnHorizontalStart(InputAction.CallbackContext context)
@@ -725,13 +709,14 @@ namespace MetroidDX.Player
             float dir = xInput;
             while (timeElapsed < maxDelay && xInput > -1 && xInput < 1)
             {
+                if (groundChecker.wallInFront)
+                    break;
                 float t = timeElapsed / maxDelay;
                 xInput = Mathf.Lerp(0, dir, t);
                 timeElapsed += Time.deltaTime;
                 yield return null;
             }
             xInput = Mathf.Sign(xInput);
-
         }
         private IEnumerator DecreaseSpeed()
         {
@@ -792,7 +777,7 @@ namespace MetroidDX.Player
             aim.StopAim();
             StopCoroutine(nameof(DecreaseSpeed));
             StopCoroutine(nameof(IncreaseSpeed));
-            print(xInput);
+
             if (xInput < 0 && !LeftLook) OnLeft(true);
             else if (xInput > 0 && LeftLook) OnLeft(false);
 

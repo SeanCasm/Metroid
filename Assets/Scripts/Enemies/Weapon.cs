@@ -15,6 +15,7 @@ namespace MetroidDX.Enemies
         [SerializeField] bool canDestroyBeams;
         [SerializeField] GameObject collisionParticles;
         [SerializeField] UnityEvent<Collider2D> onPlayerCollision;
+
         [Header("Drop settings")]
         [SerializeField] bool dropeable;
         [SerializeField] DropProbs dropProbs;

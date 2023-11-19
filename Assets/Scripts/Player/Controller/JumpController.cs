@@ -219,7 +219,11 @@ namespace MetroidDX.Player
         public Vector2 AirMovement(float xVelocity, float jumpSlow)
         {
             if (isJumping)
+            {
                 rb.AddForce(Vector2.up * currentJumpForce * jumpSlow, ForceMode2D.Impulse);
+            }
+            if (groundChecker.wallInFront)
+                return Vector2.up * rb.velocity.y;
 
             return new Vector2(xVelocity * dashFactor, rb.velocity.y);
         }
@@ -285,9 +289,9 @@ namespace MetroidDX.Player
             anim.SetTrigger("HyperJump LR");
             // groundChecker.canCheckGround = false;
             rb.velocity = Vector2.zero;
-            StartCoroutine(nameof(Dashing));
+            StartCoroutine(nameof(DashUpdate));
         }
-        private IEnumerator Dashing()
+        private IEnumerator DashUpdate()
         {
             float time = dashingTime;
             while (time > 0)
@@ -301,7 +305,6 @@ namespace MetroidDX.Player
             dashFactor = 1;
             rb.velocity = Vector2.zero;
             SetJump(JumpType.None);
-            // groundChecker.canCheckGround = true;
             IsFalling = true;
         }
         private void JumpHandler(Action idleJump, Action moveJump)
@@ -340,7 +343,14 @@ namespace MetroidDX.Player
         }
         private IEnumerator StopWallJump()
         {
-            yield return new WaitForSeconds(.1f);
+            float time = .1f;
+            while (time >= 0)
+            {
+                if (rb.velocity.y < 0)
+                    rb.velocity = new(rb.velocity.x, 0);
+                yield return null;
+                time -= Time.deltaTime;
+            }
             SetJump(JumpType.Moving);
         }
         private void CheckForWallsToStick()

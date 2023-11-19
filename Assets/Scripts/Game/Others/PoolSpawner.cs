@@ -6,18 +6,7 @@ using MetroidDX.Enemies.IA;
 public class PoolSpawner : MonoBehaviour
 {
     [SerializeField] GameObject enemyPrefab;
-    private Queue<GameObject> pool = new();
     PlayerController playerPos;
-    private void Start()
-    {
-        for (int i = 0; i < 8; i++)
-        {
-            var e = Instantiate(enemyPrefab, transform.position, Quaternion.identity, transform);
-            pool.Enqueue(e);
-            e.SetActive(false);
-        }
-    }
-
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
@@ -33,10 +22,10 @@ public class PoolSpawner : MonoBehaviour
     }
     void Activate()
     {
-        AvispaIA enemy = pool.Dequeue().GetComponent<AvispaIA>();
+        var e = Instantiate(enemyPrefab, transform.position, Quaternion.identity, null);
+        AvispaIA enemy = e.GetComponent<AvispaIA>();
         Vector2 pos = playerPos.TransformCenter;
-        enemy.gameObject.transform.localScale = transform.position.x > pos.x ? new Vector2(-1, 1) : new Vector2(1, 1);
+        e.transform.eulerAngles = transform.position.x > pos.x ? transform.up * 180 : Vector2.zero;
         enemy.y = pos.y;
-        enemy.gameObject.SetActive(true);
     }
 }

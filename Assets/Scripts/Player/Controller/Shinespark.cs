@@ -296,7 +296,7 @@ namespace MetroidDX.Player
             float timer = 0;
             while (!collision)
             {
-                bool wallInFront = groundChecker.CheckWallInFront(hyperJumpDir.x);
+                bool wallInFront = groundChecker.CheckWallInFront();
                 bool groundOverHead = groundChecker.groundOverHead;
                 if (wallInFront || groundOverHead)
                 {

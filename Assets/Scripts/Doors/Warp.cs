@@ -18,6 +18,7 @@ namespace MetroidDX.Game.Interactable
         [SerializeField] float upsideDownYOffset = .1f, upwardsYOffset = 0;
         private PlayerController playerController;
         private float vol;
+        public bool IsHorizontal { get; set; }
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.CompareTag("Player"))
@@ -46,7 +47,7 @@ namespace MetroidDX.Game.Interactable
                                 break;
                         }
                         nextzone.InstantiateAsync().Completed += (AsyncOperationHandle<GameObject> g) => { SetCurrentScenario(g); };
-                        GameEvents.instance.DoorEnter(camSlide.position, FadeOut);
+                        GameEvents.instance.DoorEnter(camSlide.position, FadeOut, IsHorizontal);
                     }
                 );
             }

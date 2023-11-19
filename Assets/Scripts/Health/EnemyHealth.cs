@@ -19,6 +19,7 @@ namespace MetroidDX.Enemies
         [SerializeField] UnityEvent<bool> onFreeze;
         [SerializeField] Material freeze;
         [SerializeField] Collider2D rigidCol;
+        [SerializeField, Range(0f, 1f)] float stunProb;
         public Action OnDamage;
         public Action<float> OnSideDamage;
         public int collideDamage;

@@ -9,5 +9,5 @@ public class Suit : ScriptableObject
     public Sprite[] deathSprites;
     public int priority;
     [Range(0, 1)]
-    public float stuntProb = 1, defense = 0;
+    public float defense = 0;
 }
