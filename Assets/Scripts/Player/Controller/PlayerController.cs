@@ -132,12 +132,11 @@ namespace MetroidDX.Player
             {
                 case GroundState.Crouched:
                     anim.Play("Crouched", 0, 0);
-                    CancelHorizontalDelayed();
+                    CancelOnCrouchSpeed();
                     break;
                 case GroundState.Stand:
                     if (IsMoving) anim.Play("Walk", 0, 0);
                     else anim.Play("Idle", 0, 0);
-                    CancelHorizontalDelayed();
                     break;
                 case GroundState.Morphball:
                     anim.Play("Morphball", 0, 0);
@@ -152,7 +151,12 @@ namespace MetroidDX.Player
         private void StartCrouchUpAnim() => anim.Play(crouchUp, 0, 0);
         private void StartMorphAnim() => anim.Play(toMorph, 0, 0);
         private void StartUnmorphAnim() => anim.Play(unMorph, 0, 0);
-
+        private void CancelOnCrouchSpeed()
+        {
+            StopCoroutine(nameof(DecreaseSpeed));
+            StopCoroutine(nameof(IncreaseSpeed));
+            xInput = 0;
+        }
         private void CapsulePosition()
         {
             float y = spriteRenderer.bounds.size.y;

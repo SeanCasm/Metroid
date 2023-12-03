@@ -115,4 +115,8 @@ public static class Utilities
         float rotationZ = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         return Quaternion.Euler(0, 0, rotationZ);
     }
+    public static Vector3Int TiledPosition(Vector2 ob)
+    {
+        return Vector3Int.FloorToInt(new(ob.x / 3.2f, ob.y / 2.4f));
+    }
 }

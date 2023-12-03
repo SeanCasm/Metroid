@@ -34,16 +34,10 @@ namespace MetroidDX.Game.Scenario
 
             if (!permaActive)
                 StartCoroutine(nameof(SwapPosition));
-
-            StartCoroutine(nameof(ConstantLaserCheck));
         }
-        private IEnumerator ConstantLaserCheck()
+        void Update()
         {
-            while (true)
-            {
-                CalculateLaserDistance();
-                yield return null;
-            }
+            CalculateLaserDistance();
         }
         private IEnumerator SwapPosition()
         {

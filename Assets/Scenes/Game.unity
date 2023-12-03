@@ -104,7 +104,7 @@ NavMeshSettings:
   serializedVersion: 2
   m_ObjectHideFlags: 0
   m_BuildSettings:
-    serializedVersion: 2
+    serializedVersion: 3
     agentTypeID: 0
     agentRadius: 0.5
     agentHeight: 2
@@ -117,7 +117,7 @@ NavMeshSettings:
     cellSize: 0.16666667
     manualTileSize: 0
     tileSize: 256
-    accuratePlacement: 0
+    buildHeightMesh: 0
     maxJobWorkers: 0
     preserveTilesOutsideBounds: 0
     debug:
@@ -210,6 +210,7 @@ Canvas:
   m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -336,7 +337,7 @@ MonoBehaviour:
   m_ReverseArrangement: 0
 --- !u!95 &36190888
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -353,7 +354,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &36190889
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -640,7 +642,7 @@ RectTransform:
   m_Pivot: {x: 1, y: 0.5}
 --- !u!95 &41605577
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -657,7 +659,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &41605578
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -783,7 +786,7 @@ RectTransform:
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!95 &48479616
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -800,7 +803,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &48479617
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1380,7 +1384,7 @@ MonoBehaviour:
   m_ReverseArrangement: 0
 --- !u!95 &60465405
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1397,7 +1401,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &60465406
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1949,6 +1954,7 @@ Canvas:
   m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -2208,7 +2214,7 @@ MonoBehaviour:
           m_CallState: 2
 --- !u!95 &109014871
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -2225,7 +2231,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &109014872
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2510,7 +2517,7 @@ RectTransform:
   m_Pivot: {x: 0, y: 0.5}
 --- !u!95 &134948048
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -2527,7 +2534,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &134948049
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2650,6 +2658,7 @@ Canvas:
   m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -2710,7 +2719,7 @@ RectTransform:
   m_Pivot: {x: 0, y: 1}
 --- !u!95 &136748306
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -2727,7 +2736,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &136748308
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3184,6 +3194,7 @@ Canvas:
   m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -3487,6 +3498,7 @@ Canvas:
   m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -3679,7 +3691,7 @@ RectTransform:
   m_Pivot: {x: 0, y: 0.5}
 --- !u!95 &195491582
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -3696,7 +3708,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &195491583
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3889,6 +3902,7 @@ Canvas:
   m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -4439,6 +4453,7 @@ Canvas:
   m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -4614,7 +4629,7 @@ LightingSettings:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Settings.lighting
-  serializedVersion: 5
+  serializedVersion: 6
   m_GIWorkflowMode: 1
   m_EnableBakedLightmaps: 0
   m_EnableRealtimeLightmaps: 0
@@ -4623,7 +4638,7 @@ LightingSettings:
   m_AlbedoBoost: 1
   m_IndirectOutputScale: 1
   m_UsingShadowmask: 1
-  m_BakeBackend: 0
+  m_BakeBackend: 1
   m_LightmapMaxSize: 1024
   m_BakeResolution: 40
   m_Padding: 2
@@ -4653,7 +4668,7 @@ LightingSettings:
   m_PVREnvironmentReferencePointCount: 2048
   m_LightProbeSampleCountMultiplier: 4
   m_PVRBounces: 2
-  m_PVRMinBounces: 1
+  m_PVRMinBounces: 2
   m_PVREnvironmentImportanceSampling: 1
   m_PVRFilteringMode: 2
   m_PVRDenoiserTypeDirect: 0
@@ -4670,6 +4685,7 @@ LightingSettings:
   m_PVRFilteringAtrousPositionSigmaAO: 1
   m_PVRTiledBaking: 0
   m_NumRaysToShootPerTexel: -1
+  m_RespectSceneVisibilityWhenBakingGI: 0
 --- !u!1 &288475193
 GameObject:
   m_ObjectHideFlags: 0
@@ -5223,7 +5239,7 @@ RectTransform:
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!95 &337250191
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -5240,7 +5256,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &337250193
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6008,6 +6025,7 @@ Canvas:
   m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -6121,6 +6139,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01614664b831546d2ae94a42149d80ac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_SendPointerHoverToParent: 1
   m_MoveRepeatDelay: 0.2
   m_MoveRepeatRate: 0.1
   m_XRTrackingOrigin: {fileID: 0}
@@ -6589,6 +6608,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -6848,7 +6868,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
-    serializedVersion: 2
+    serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1154510906, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
@@ -7580,7 +7600,141 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 746316547568930699, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 475433537}
+    - targetCorrespondingSourceObject: {fileID: 508942565495320308, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 475433536}
+    - targetCorrespondingSourceObject: {fileID: 5409637900257556850, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 105927636}
+    - targetCorrespondingSourceObject: {fileID: 5409637900760537569, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 475433538}
+    - targetCorrespondingSourceObject: {fileID: 5409637899492724355, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1560710917}
+    - targetCorrespondingSourceObject: {fileID: 5409637899492724355, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 223384134}
+    - targetCorrespondingSourceObject: {fileID: 5409637900722027795, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 223384133}
+    - targetCorrespondingSourceObject: {fileID: 5409637900761731285, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 223384136}
+    - targetCorrespondingSourceObject: {fileID: 5409637900414623414, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 223384135}
+    - targetCorrespondingSourceObject: {fileID: 5409637900538466145, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 765116968}
+    - targetCorrespondingSourceObject: {fileID: 5409637900236171859, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 853595245}
+    - targetCorrespondingSourceObject: {fileID: 5409637899389175000, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 505811169}
+    - targetCorrespondingSourceObject: {fileID: 5409637900591457783, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 803265083}
+    - targetCorrespondingSourceObject: {fileID: 5409637899397109001, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1236830376}
+    - targetCorrespondingSourceObject: {fileID: 5409637900768009028, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 449427365}
+    - targetCorrespondingSourceObject: {fileID: 5409637899552159238, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 579922599}
+    - targetCorrespondingSourceObject: {fileID: 5409637899600040376, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1700141711}
+    - targetCorrespondingSourceObject: {fileID: 5409637899611171744, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 617809855}
+    - targetCorrespondingSourceObject: {fileID: 5409637899839926179, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1731672166}
+    - targetCorrespondingSourceObject: {fileID: 5409637899945230177, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 522511402}
+    - targetCorrespondingSourceObject: {fileID: 5409637900367827225, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 846589215}
+    - targetCorrespondingSourceObject: {fileID: 5409637899308288684, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 639346108}
+    - targetCorrespondingSourceObject: {fileID: 5409637899909720884, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2092565147}
+    - targetCorrespondingSourceObject: {fileID: 5409637901101586254, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 491078698}
+    - targetCorrespondingSourceObject: {fileID: 5409637899915153321, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 865147828}
+    - targetCorrespondingSourceObject: {fileID: 5409637901059823904, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 67555663}
+    - targetCorrespondingSourceObject: {fileID: 5409637899817447527, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 94609194}
+    - targetCorrespondingSourceObject: {fileID: 5409637900632550404, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 383123282}
+    - targetCorrespondingSourceObject: {fileID: 5409637900405901077, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1221456605}
+    - targetCorrespondingSourceObject: {fileID: 5409637899818953008, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1330377652}
+    - targetCorrespondingSourceObject: {fileID: 5409637900850925066, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1144378290}
+    - targetCorrespondingSourceObject: {fileID: 5409637901308789631, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 226968805}
+    - targetCorrespondingSourceObject: {fileID: 5409637900737559106, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1748479861}
+    - targetCorrespondingSourceObject: {fileID: 5409637899232795817, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1201430459}
+    - targetCorrespondingSourceObject: {fileID: 5409637901193610987, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1783935859}
+    - targetCorrespondingSourceObject: {fileID: 5409637900233862576, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1748864326}
+    - targetCorrespondingSourceObject: {fileID: 5409637901170905816, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1464448}
+    - targetCorrespondingSourceObject: {fileID: 5409637900207807181, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1225477577}
+    - targetCorrespondingSourceObject: {fileID: 5409637900478315014, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1306050185}
+    - targetCorrespondingSourceObject: {fileID: 5409637900974784089, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1641400573}
+    - targetCorrespondingSourceObject: {fileID: 5409637900494394189, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1535257215}
+    - targetCorrespondingSourceObject: {fileID: 5409637900336256294, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 223384132}
+    - targetCorrespondingSourceObject: {fileID: 5409637899338304861, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1380682321}
+    - targetCorrespondingSourceObject: {fileID: 6832756930951438295, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 555150149}
   m_SourcePrefab: {fileID: 100100000, guid: 37e1d5d6c21ef5541b83948852d333b6, type: 3}
 --- !u!114 &475433529 stripped
 MonoBehaviour:
@@ -7900,7 +8054,6 @@ GameObject:
   m_Component:
   - component: {fileID: 476825952}
   - component: {fileID: 476825951}
-  - component: {fileID: 476825950}
   - component: {fileID: 476825949}
   - component: {fileID: 476825948}
   m_Layer: 5
@@ -7944,41 +8097,12 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 1
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 1
   m_TargetDisplay: 0
---- !u!114 &476825950
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 476825947}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.6862745}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 1
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!222 &476825951
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -9113,6 +9237,7 @@ Canvas:
   m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -9218,7 +9343,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
 --- !u!95 &595391951
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -9235,7 +9360,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &595391952
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10200,18 +10326,26 @@ Camera:
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 1
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 3.1364198
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
   m_SensorSize: {x: 1.7777778, y: 1}
   m_LensShift: {x: 0, y: 0}
-  m_FocalLength: 3.1364198
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0
+    y: 0.010869565
     width: 1
-    height: 1
+    height: 0.9782609
   near clip plane: 0.1
   far clip plane: 5000
-  field of view: 9.75
+  field of view: 13.7
   orthographic: 0
   orthographic size: 1.1999999
   m_Depth: 1
@@ -10316,9 +10450,20 @@ MonoBehaviour:
   m_Dithering: 0
   m_ClearDepth: 1
   m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
   m_RequiresDepthTexture: 0
   m_RequiresColorTexture: 0
   m_Version: 2
+  m_TaaSettings:
+    quality: 3
+    frameInfluence: 0.1
+    jitterScale: 1
+    mipBias: 0
+    varianceClampScale: 0.9
+    contrastAdaptiveSharpening: 0
 --- !u!81 &655123963
 AudioListener:
   m_ObjectHideFlags: 0
@@ -10345,7 +10490,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -0.25}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -16.24, y: 12.020894}
+  m_AnchoredPosition: {x: -14.4, y: 12.53}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &655123966
@@ -10362,8 +10507,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_ComponentVersion: 1
   m_AssetsPPU: 100
-  m_RefResolutionX: 1080
-  m_RefResolutionY: 720
+  m_RefResolutionX: 1920
+  m_RefResolutionY: 1440
   m_CropFrame: 4
   m_GridSnapping: 1
   m_FilterMode: 0
@@ -10466,7 +10611,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
-    serializedVersion: 2
+    serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
@@ -10546,12 +10691,20 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3896840322745034202, guid: 347762ab402225348919782621c565d3, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3896840322745034202, guid: 347762ab402225348919782621c565d3, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3896840322745034202, guid: 347762ab402225348919782621c565d3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 6.4000006
       objectReference: {fileID: 0}
     - target: {fileID: 3896840322745034202, guid: 347762ab402225348919782621c565d3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.32
       objectReference: {fileID: 0}
     - target: {fileID: 3896840322745034202, guid: 347762ab402225348919782621c565d3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -10585,12 +10738,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4034242874328274281, guid: 347762ab402225348919782621c565d3, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.56
+      objectReference: {fileID: 0}
+    - target: {fileID: 4034242874328274281, guid: 347762ab402225348919782621c565d3, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.56
+      objectReference: {fileID: 0}
     - target: {fileID: 8662886975845139099, guid: 347762ab402225348919782621c565d3, type: 3}
       propertyPath: m_Name
       value: Map
       objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 347762ab402225348919782621c565d3, type: 3}
 --- !u!114 &684591086 stripped
 MonoBehaviour:
@@ -10779,7 +10942,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 698017214}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -20}
+  m_LocalPosition: {x: 6.4000006, y: 0.32, z: -20}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -10816,6 +10979,7 @@ MonoBehaviour:
     ModeOverride: 1
     LensShift: {x: 0, y: 0}
     GateFit: 2
+    FocusDistance: 10
     m_SensorSize: {x: 1, y: 1}
   m_Transitions:
     m_BlendHint: 0
@@ -11093,6 +11257,7 @@ Canvas:
   m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -11203,6 +11368,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -11485,6 +11651,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -11950,6 +12117,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -12084,6 +12252,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 2181901
@@ -12499,6 +12668,7 @@ Canvas:
   m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -13361,6 +13531,7 @@ Canvas:
   m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -13445,6 +13616,7 @@ Canvas:
   m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -13561,7 +13733,7 @@ RectTransform:
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!95 &957489304
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -13578,7 +13750,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &957489306
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13813,7 +13986,7 @@ RectTransform:
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!95 &984622613
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -13830,7 +14003,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &984622614
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14704,7 +14878,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.78039217}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.5882353}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -14776,7 +14950,7 @@ RectTransform:
   m_Pivot: {x: 0, y: 1}
 --- !u!95 &1088522988
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -14793,7 +14967,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &1088522989
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15151,7 +15326,7 @@ RectTransform:
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!95 &1103277882
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -15168,7 +15343,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &1103277883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15434,6 +15610,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -15875,7 +16052,7 @@ RectTransform:
   m_Pivot: {x: 0, y: 0.5}
 --- !u!95 &1134357627
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -15892,7 +16069,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &1134357628
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16174,7 +16352,7 @@ MonoBehaviour:
   m_ReverseArrangement: 0
 --- !u!95 &1144712875
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -16191,7 +16369,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &1144712876
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16703,7 +16882,7 @@ RectTransform:
   m_Pivot: {x: 0.5, y: 1}
 --- !u!95 &1198131369
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -16720,7 +16899,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &1198131370
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16973,7 +17153,7 @@ CanvasRenderer:
   m_CullTransparentMesh: 1
 --- !u!95 &1199122747
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -16990,7 +17170,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &1201430459
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17336,6 +17517,7 @@ Canvas:
   m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -17578,7 +17760,7 @@ CanvasRenderer:
   m_CullTransparentMesh: 1
 --- !u!95 &1277921181
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -17595,7 +17777,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1278973258
 GameObject:
   m_ObjectHideFlags: 0
@@ -18102,6 +18285,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -18424,6 +18608,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -19120,7 +19305,7 @@ MonoBehaviour:
   m_LookAt: {fileID: 0}
   m_Follow: {fileID: 2078158346}
   m_Lens:
-    FieldOfView: 9.75
+    FieldOfView: 13.7
     OrthographicSize: 1.16
     NearClipPlane: 0.1
     FarClipPlane: 5000
@@ -19128,6 +19313,7 @@ MonoBehaviour:
     ModeOverride: 2
     LensShift: {x: 0, y: 0}
     GateFit: 2
+    FocusDistance: 10
     m_SensorSize: {x: 1, y: 1}
   m_Transitions:
     m_BlendHint: 0
@@ -19145,7 +19331,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1375654535}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -16.24, y: 12.020894, z: -10}
+  m_LocalPosition: {x: -14.4, y: 12.53, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -19326,7 +19512,7 @@ RectTransform:
   m_Pivot: {x: 0.5, y: 0}
 --- !u!95 &1400902542
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -19343,7 +19529,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &1400902543
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20533,7 +20720,7 @@ MonoBehaviour:
   m_ReverseArrangement: 0
 --- !u!95 &1549550865
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -20550,7 +20737,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &1549550866
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20972,7 +21160,7 @@ CanvasRenderer:
   m_CullTransparentMesh: 0
 --- !u!95 &1560710917
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -20989,7 +21177,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1577417073
 GameObject:
   m_ObjectHideFlags: 0
@@ -22935,6 +23124,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -23138,7 +23328,7 @@ RectTransform:
   m_Pivot: {x: 0, y: 0.5}
 --- !u!95 &1737583446
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -23155,7 +23345,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &1737583447
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23225,6 +23416,7 @@ Canvas:
   m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -23456,6 +23648,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -23537,7 +23730,7 @@ RectTransform:
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!95 &1790220354
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -23554,7 +23747,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &1790220355
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23865,7 +24059,7 @@ RectTransform:
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!95 &1819844224
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -23882,7 +24076,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &1819844226
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24114,7 +24309,7 @@ RectTransform:
   m_Pivot: {x: 0, y: 0.5}
 --- !u!95 &1827538371
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -24131,7 +24326,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &1827538372
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24905,7 +25101,7 @@ MonoBehaviour:
   m_ReverseArrangement: 0
 --- !u!95 &1917935791
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -24922,7 +25118,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &1917935792
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25115,7 +25312,7 @@ MonoBehaviour:
   itemInfo: {fileID: 11400000, guid: 551d827ad68500340a8f7260b7a2b22b, type: 2}
 --- !u!95 &1944345079
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -25132,7 +25329,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &1944345080
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25619,7 +25817,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1982665460
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25728,6 +25926,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 2181901
@@ -26183,7 +26382,7 @@ MonoBehaviour:
   m_ReverseArrangement: 0
 --- !u!95 &2004866396
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -26200,7 +26399,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &2004866397
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26493,7 +26693,7 @@ RectTransform:
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!95 &2032706762
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -26510,7 +26710,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &2032706764
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27247,7 +27448,7 @@ RectTransform:
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!95 &2055012661
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -27264,7 +27465,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &2055012663
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27760,7 +27962,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2073544762}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -20}
+  m_LocalPosition: {x: 6.4000006, y: 0.32, z: -20}
   m_LocalScale: {x: 1.0000001, y: 1.0000001, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -27831,9 +28033,20 @@ MonoBehaviour:
   m_Dithering: 0
   m_ClearDepth: 1
   m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
   m_RequiresDepthTexture: 0
   m_RequiresColorTexture: 0
   m_Version: 2
+  m_TaaSettings:
+    quality: 3
+    frameInfluence: 0.1
+    jitterScale: 1
+    mipBias: 0
+    varianceClampScale: 0.9
+    contrastAdaptiveSharpening: 0
 --- !u!20 &2073544766
 Camera:
   m_ObjectHideFlags: 0
@@ -27848,9 +28061,17 @@ Camera:
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
   m_SensorSize: {x: 36, y: 24}
   m_LensShift: {x: 0, y: 0}
-  m_FocalLength: 50
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
@@ -27958,7 +28179,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
-    serializedVersion: 2
+    serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 210899527, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
@@ -28039,11 +28260,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8898891342960035921, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -16.24
+      value: -14.4
       objectReference: {fileID: 0}
     - target: {fileID: 8898891342960035921, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 11.810894
+      value: 12.32
       objectReference: {fileID: 0}
     - target: {fileID: 8898891342960035921, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
       propertyPath: m_LocalPosition.z
@@ -28082,7 +28303,9 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
 --- !u!114 &2078158343 stripped
 MonoBehaviour:
@@ -28180,7 +28403,7 @@ RectTransform:
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!95 &2080154203
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -28197,7 +28420,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &2080154204
 MonoBehaviour:
   m_ObjectHideFlags: 0

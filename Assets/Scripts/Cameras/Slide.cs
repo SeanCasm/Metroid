@@ -35,8 +35,8 @@ namespace MetroidDX.Game.Animations
             //Align in Y axis
             while (elapsedTime < .35f)
             {
-                yield return null;
                 transform.position = Vector3.Lerp(start, aligned, elapsedTime / .5f);
+                yield return null;
                 elapsedTime += Time.unscaledDeltaTime;
             }
             transform.position = aligned;
@@ -45,8 +45,8 @@ namespace MetroidDX.Game.Animations
             //Slide
             while (elapsedTime < time)
             {
-                yield return null;
                 transform.position = Vector3.Lerp(aligned, target, elapsedTime / time);
+                yield return null;
                 elapsedTime += Time.unscaledDeltaTime;
             }
             transform.position = target;

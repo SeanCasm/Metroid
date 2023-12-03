@@ -32,9 +32,8 @@ namespace MetroidDX.Game.UI
         }
         public void Button_CopySlot(GameObject slotToErase)
         {
-            if (slotToErase.name.Contains("1"))
-                slotToErase.GetComponent<FirstSelect>().enabled = false;
             GameObject copy = Instantiate(slotToErase);
+            Destroy(copy.GetComponent<FirstSelect>());
             Destroy(copy.GetComponent<Button>());
             slotToEraseRef = slotToErase;
             slotToErase.SetActive(false);
@@ -43,7 +42,7 @@ namespace MetroidDX.Game.UI
             t.anchorMax = Vector2.one * .5f;
             t.anchorMin = Vector2.one * .5f;
             copy.transform.localPosition = Vector3.zero;
-            copy.GetComponent<Button>().interactable = false;
+            copy.transform.localScale = Vector2.one;
             this.copy = copy;
         }
         public void Button_EnableSlotOptionsPanel(int slotIndex)

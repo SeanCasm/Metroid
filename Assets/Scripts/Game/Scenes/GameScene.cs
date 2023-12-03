@@ -1,7 +1,5 @@
 using System.Collections;
 using MetroidDX.Data;
-using MetroidDX.Events;
-using MetroidDX.Game.UI;
 using MetroidDX.Game.UI.Animations;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -14,7 +12,7 @@ namespace MetroidDX.Game.Scenes
     public class GameScene : SceneHandler
     {
         private string roomPath = "Assets/Prefabs/Scenarios/T5 rooms/mountain_1.prefab";
-        public readonly static Vector2 spawn = new(-16.24f, 11.84f);
+        public readonly static Vector2 spawn = new(-14.4f, 12.32f);
         [SerializeField] UnityEvent onSceneEnabled;
         private new void Awake()
         {

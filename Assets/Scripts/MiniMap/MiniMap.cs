@@ -11,6 +11,7 @@ namespace MetroidDX.Game.Map
     /// </summary>
     public class MiniMap : MonoBehaviour
     {
+        [SerializeField] Tilemap localTilemap;
         public DoorConfig topDoorConfig;
         public DoorConfig rightDoorConfig;
         public DoorConfig bottomDoorConfig;
@@ -29,10 +30,9 @@ namespace MetroidDX.Game.Map
         public Tile tile { get; set; }
         public Vector3Int cellPos { get; private set; }
         public List<(string side, DoorType doorType)> Doors { get; private set; } = new();
-        [SerializeField] Tilemap localTilemap;
         private void OnEnable()
         {
-            Vector3Int m = Vector3Int.FloorToInt(transform.position / 2.56f);
+            Vector3Int m = Utilities.TiledPosition(transform.position);
             tile = localTilemap.GetTile<Tile>(m);
             cellPos = localTilemap.WorldToCell(transform.position);
             ConfigDoorListToSave();
@@ -50,7 +50,7 @@ namespace MetroidDX.Game.Map
         }
         public void PrepareForMapStation()
         {
-            Vector3Int m = Vector3Int.FloorToInt(transform.position / 2.56f);
+            Vector3Int m = Utilities.TiledPosition(transform.position);
             tile = localTilemap.GetTile<Tile>(m);
             cellPos = localTilemap.WorldToCell(transform.position);
             Time.timeScale = 0;
@@ -59,7 +59,7 @@ namespace MetroidDX.Game.Map
         {
             if (col.CompareTag("Player"))
             {
-                Vector3Int m = Vector3Int.FloorToInt(transform.position / 2.56f);
+                Vector3Int m = Utilities.TiledPosition(transform.position);
                 tile = localTilemap.GetTile<Tile>(m);
                 cellPos = localTilemap.WorldToCell(transform.position);
                 GameEvents.instance.MapUpdate(this);

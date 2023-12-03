@@ -129,7 +129,7 @@ namespace MetroidDX.Game.Map
         }
         private void UpdateItem(Vector3 pos)
         {
-            Vector3Int m = Vector3Int.FloorToInt(pos / 2.56f);
+            Vector3Int m = Utilities.TiledPosition(pos);
             TileGameMap t = tiles.Find(item => item.position == m);
 
             if (t != null)
@@ -143,7 +143,7 @@ namespace MetroidDX.Game.Map
         }
         private void UpdateDoor(Vector3 pos, string tileSide)
         {
-            Vector3Int m = Vector3Int.FloorToInt(pos / 2.56f);
+            Vector3Int m = Utilities.TiledPosition(pos);
             TileGameMap t = tiles.Find(item => item.position == m);
             if (t != null)
             {
@@ -190,7 +190,7 @@ namespace MetroidDX.Game.Map
             var tileInfo = data.tileInfo;
             Vector2 spawn = new(data.position[0], data.position[1]);
             Vector3Int m = mainTilemap.WorldToCell(spawn);
-            playerIcon.position = new Vector2(m.x + .5f, m.y + .5f) * 2.56f;
+            playerIcon.position = new Vector2(m.x + .5f * 3.2f, m.y + .5f * 2.4f);
             for (int i = 0; i < tileInfo.Count; i++)
             {
                 tiles.Add(new TileGameMap(

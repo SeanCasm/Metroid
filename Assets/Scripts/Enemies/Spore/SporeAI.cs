@@ -65,7 +65,7 @@ namespace MetroidDX.Enemies.IA
         private void CreateBehaviour()
         {
             for (int i = 0; i < 5; i++)
-                times.Add(Random.Range(2, 3 + 1));
+                times.Add(Random.Range(3, 5));
 
             closedTime = times[0];
         }

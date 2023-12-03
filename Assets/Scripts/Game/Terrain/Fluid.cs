@@ -8,10 +8,12 @@ namespace MetroidDX.Game.Scenario
     {
         [SerializeField, Range(0, 1)] float slow = 0.8f;
         [SerializeField] bool waves;
-        [SerializeField, Range(0, 10)] float distance = .02f;
-        [SerializeField] float waveSpeed = .012f;
+        [SerializeField, Range(0, 10)] float distance = .08f;
+        [SerializeField, Range(0, 10)] float time = .5f;
+        [SerializeField] AnimationCurve curve;
         protected PlayerHealth playerH;
         protected SkinSwapper skinSwapper;
+        private bool targetReached;
         void Start()
         {
             if (waves)
@@ -19,43 +21,29 @@ namespace MetroidDX.Game.Scenario
         }
         private IEnumerator StartWaves()
         {
-            float initialY = transform.position.y;
-            float target = initialY - distance;
-            float currentSpeed = waveSpeed;
-            float minY = initialY - distance;
-            float maxY = initialY;
-
+            Vector2 initial = transform.position;
+            Vector2 target = transform.position + Vector3.down * distance;
+            float elapsedTime = 0;
             while (true)
             {
-                float x = transform.parent.position.x;
-                float currentY = Mathf.MoveTowards(transform.parent.position.y, target, currentSpeed * Time.deltaTime);
+                transform.position = Vector3.Lerp(initial, target, curve.Evaluate(elapsedTime / time));
 
-                transform.parent.position = new Vector2(x, currentY);
-
-                float distanceToTarget = Mathf.Abs(currentY - target);
-                float normalizedDistance = 1f - Mathf.Clamp01(distanceToTarget / distance);
-
-                // Ajustar la velocidad usando una función exponencial
-                float smoothFactor = 1f - Mathf.Pow(normalizedDistance, 2f);
-                currentSpeed = waveSpeed * smoothFactor;
-                float minSpeed = waveSpeed * 0.1f;
-                if (currentSpeed <= minSpeed)
-                    currentSpeed = minSpeed;
-
-                if (currentY <= minY || currentY >= maxY)
+                yield return new WaitForEndOfFrame();
+                elapsedTime += Time.deltaTime;
+                if (elapsedTime >= time)
                 {
-                    target = Mathf.Approximately(target, minY) ? maxY : minY;
-                    yield return new WaitForSeconds(0.25f);
-                    currentSpeed = waveSpeed;
+                    elapsedTime = 0;
+                    targetReached = !targetReached;
+                    yield return new WaitForSeconds(1);
+                    if (targetReached)
+                        target = transform.position + Vector3.up * distance;
+                    else
+                        target = transform.position + Vector3.down * distance;
+                    initial = transform.position;
+                    transform.position = target;
                 }
-
-                yield return new WaitForFixedUpdate();
             }
         }
-
-
-
-
         protected void OnTriggerEnter2D(Collider2D col)
         {
             if (col.CompareTag("Player"))

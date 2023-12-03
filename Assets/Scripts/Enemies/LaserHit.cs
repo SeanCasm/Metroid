@@ -1,5 +1,5 @@
+using System.Collections;
 using MetroidDX.Enemies;
-using MetroidDX.Game.Scenario;
 using MetroidDX.Player;
 using UnityEngine;
 
@@ -7,19 +7,29 @@ namespace MetroidDX.Game.Interactable
 {
     public class LaserHit : MonoBehaviour
     {
-        [SerializeField] int damage;
+        [SerializeField] float rateInSeconds;
+        bool playerInside;
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.CompareTag("Player"))
             {
-                PlayerKnockBack playerKnockBack = other.GetComponent<PlayerKnockBack>();
-                playerKnockBack.TryHitPlayer(damage, transform.position.x, 1);
+                var health = other.GetComponentInParent<PlayerHealth>();
+                StartCoroutine(Hit(health));
+                playerInside = true;
             }
-            else if (other.CompareTag("Enemy"))
+        }
+        private void OnTriggerExit2D(Collider2D other)
+        {
+            if (other.CompareTag("Player"))
+                playerInside = false;
+        }
+        IEnumerator Hit(PlayerHealth health)
+        {
+            while (playerInside)
             {
-                var health = other.GetComponent<EnemyHealth>();
                 if (!health.inv.laser)
-                    health.Take(damage);
+                    health.TakeByBurn(1);
+                yield return new WaitForSeconds(rateInSeconds);
             }
         }
     }
