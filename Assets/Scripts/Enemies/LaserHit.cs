@@ -1,5 +1,4 @@
 using System.Collections;
-using MetroidDX.Enemies;
 using MetroidDX.Player;
 using UnityEngine;
 
@@ -9,11 +8,14 @@ namespace MetroidDX.Game.Interactable
     {
         [SerializeField] float rateInSeconds;
         bool playerInside;
+        ISlowable playerController;
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.CompareTag("Player"))
             {
                 var health = other.GetComponentInParent<PlayerHealth>();
+                playerController = other.GetComponentInParent<ISlowable>();
+                playerController.ApplySlow(.7f);
                 StartCoroutine(Hit(health));
                 playerInside = true;
             }
@@ -21,7 +23,10 @@ namespace MetroidDX.Game.Interactable
         private void OnTriggerExit2D(Collider2D other)
         {
             if (other.CompareTag("Player"))
+            {
+                playerController.RevokeSlow();
                 playerInside = false;
+            }
         }
         IEnumerator Hit(PlayerHealth health)
         {

@@ -1,7 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using MetroidDX.Game;
-using PathCreation.Examples;
 using UnityEngine;
 using UnityEngine.Events;
 namespace MetroidDX.Enemies.IA
@@ -10,29 +8,21 @@ namespace MetroidDX.Enemies.IA
     {
         [Header("Animation settings")]
         [SerializeField] UnityEvent<bool> onBehaviourChange;
-        [SerializeField] PathFollower pathFollower;
         [SerializeField] BossHealth health;
-        [SerializeField] Pool bulletPool;
-        private float closedTime;
         private float elapsedTime = 0f;
-        private int actualTime, attackCount;
         private Animator anim;
         private AudioSource audioSource;
         private AnimState animState = AnimState.Closed;
-        private Vector3 initialPosition;
-        private List<float> times = new();
         private new void Start()
         {
             base.Start();
-            CreateBehaviour();
             anim = GetComponent<Animator>();
             audioSource = GetComponent<AudioSource>();
-            initialPosition = transform.position;
         }
         void Update()
         {
             elapsedTime += Time.deltaTime;
-            if (elapsedTime >= closedTime && animState == AnimState.Closed)
+            if (elapsedTime >= 3 && animState == AnimState.Closed)
                 Open();
         }
         public void StartAttack()
@@ -41,33 +31,13 @@ namespace MetroidDX.Enemies.IA
             animState = AnimState.Attack;
             CancelInvoke();
         }
-        private void Animation_Attack()
+        private void Animation_Opened()
         {
-            int poolSize = bulletPool.PoolSize;
-            float angle = 360 / poolSize * 2;
-            for (int i = 1; i <= poolSize / 2; i++)
-            {
-                GameObject bullet = bulletPool.ActiveNextPoolObject();
-                var weapon = bullet.GetComponent<Weapon>();
-                weapon.direction = Quaternion.Euler(0, 0, angle * i) * Vector2.right;
-                weapon.transform.eulerAngles = new Vector3(0, 0, angle * i);
-            }
-            attackCount++;
+            Invoke(nameof(Close), 4);
         }
-        private void Animation_CheckAttack()
+        private void Animation_Closed()
         {
-            if (attackCount >= 2)
-            {
-                attackCount = 0;
-                Close();
-            }
-        }
-        private void CreateBehaviour()
-        {
-            for (int i = 0; i < 5; i++)
-                times.Add(Random.Range(3, 5));
-
-            closedTime = times[0];
+            elapsedTime = 0;
         }
         private void Open()
         {
@@ -75,20 +45,13 @@ namespace MetroidDX.Enemies.IA
             anim.SetTrigger("Open");
             animState = AnimState.Opened;
             audioSource?.Play();
-            pathFollower.speed = .5f;
-            Invoke(nameof(Close), 3);
         }
         private void Close()
         {
             anim.SetTrigger("Close");
             onBehaviourChange?.Invoke(false);
-            actualTime++;
-            if (actualTime >= times.Count)
-                actualTime = 0;
-            closedTime = times[actualTime];
-            elapsedTime = 0;
-            pathFollower.speed = 1;
             animState = AnimState.Closed;
+            elapsedTime = 0;
         }
         private enum AnimState
         {

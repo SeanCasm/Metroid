@@ -47,15 +47,15 @@ namespace MetroidDX.Game.Map
             {
                 Destroy(currentArea);
                 currentArea = obj.Result;
-                currentArea.transform.SetParent(transform);
-                currentArea.transform.localScale = Vector3.one;
+                currentArea.transform.SetParent(transform, false);
+                currentArea.transform.localScale = new(.16f * Utilities.sectionWidth, .16f * Utilities.sectionHeight);
                 currentArea.name = currentArea.name.Split("(")[0];
                 currentArea.SetActive(true);
             };
         }
         public void UpdateTile(MiniMap miniMap)
         {
-            playerIcon.position = miniMap.transform.position;
+            playerIcon.position = mainTilemap.CellToWorld(miniMap.cellPos) + (Vector3.one * 1.5f);
 
             TileGameMap c = tiles.FirstOrDefault(item => item.ComparePosition(miniMap.cellPos));
             if (c == null)
@@ -124,6 +124,7 @@ namespace MetroidDX.Game.Map
             {
                 Tile tile = fromTerminal ? miniMap.tile : obj.Result;
                 mainTilemap.SetTile(miniMap.cellPos, tile);
+                playerIcon.position = mainTilemap.CellToWorld(miniMap.cellPos) + (Vector3.one * 1.5f);
                 Addressables.Release(obj);
             }
         }
@@ -190,7 +191,7 @@ namespace MetroidDX.Game.Map
             var tileInfo = data.tileInfo;
             Vector2 spawn = new(data.position[0], data.position[1]);
             Vector3Int m = mainTilemap.WorldToCell(spawn);
-            playerIcon.position = new Vector2(m.x + .5f * 3.2f, m.y + .5f * 2.4f);
+            // playerIcon.position = new Vector2(m.x + .5f * 3.2f, m.y + .5f * 2.4f);
             for (int i = 0; i < tileInfo.Count; i++)
             {
                 tiles.Add(new TileGameMap(

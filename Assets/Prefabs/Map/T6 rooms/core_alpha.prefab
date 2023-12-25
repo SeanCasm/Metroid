@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 1082171079188266513}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 17.5, y: -9.5, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.98, y: 0.98, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2514705102346093536}
@@ -45,6 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49b945fe4bc68284cb9cf29e5626b0e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  localTilemap: {fileID: 2514705102346093534}
   topDoorConfig:
     orientedHere: 0
     doorType: 0
@@ -58,7 +59,6 @@ MonoBehaviour:
     orientedHere: 1
     doorType: 2
   areaType: 0
-  localTilemap: {fileID: 2514705102346093534}
 --- !u!61 &1082171079188266515
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -69,6 +69,25 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
@@ -133,7 +152,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 10
-      m_TileSpriteIndex: 6
+      m_TileSpriteIndex: 11
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -143,7 +162,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 22
-      m_TileSpriteIndex: 7
+      m_TileSpriteIndex: 10
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -210,18 +229,18 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 0
     m_Data: {fileID: 0}
-  - m_RefCount: 1
-    m_Data: {fileID: -1661366567, guid: f6a3120d302f89c41a9e9acf9fe391a3, type: 3}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 1
     m_Data: {fileID: 1735972040, guid: f6a3120d302f89c41a9e9acf9fe391a3, type: 3}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
+  - m_RefCount: 1
+    m_Data: {fileID: -1661366567, guid: f6a3120d302f89c41a9e9acf9fe391a3, type: 3}
   m_TileMatrixArray:
   - m_RefCount: 2
     m_Data:
@@ -344,7 +363,7 @@ Transform:
   m_GameObject: {fileID: 9099531886873117014}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 18.5, y: -9.5, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.98, y: 0.98, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2514705102346093536}
@@ -362,6 +381,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49b945fe4bc68284cb9cf29e5626b0e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  localTilemap: {fileID: 2514705102346093534}
   topDoorConfig:
     orientedHere: 1
     doorType: 1
@@ -375,7 +395,6 @@ MonoBehaviour:
     orientedHere: 0
     doorType: 0
   areaType: 1
-  localTilemap: {fileID: 2514705102346093534}
 --- !u!61 &9099531886873117012
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -386,6 +405,25 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0

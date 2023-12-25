@@ -490,6 +490,7 @@ namespace MetroidDX.Player
         {
             SetTransformCenter(RuntimeData.instance.GetSpawnPosition());
             anim.Play("Idle", 0, 0);
+            capsule.enabled = true;
             rigid.bodyType = RigidbodyType2D.Dynamic;
             PlayerControllerInput.instance.Enable();
         }

@@ -8,6 +8,8 @@ namespace MetroidDX.Enemies.IA
         [SerializeField] Transform body;
         [SerializeField] float checkDistance = .08f;
         [SerializeField] List<GameObject> tail = new();
+        [SerializeField] bool repeatHide;
+        [SerializeField] float delay;
         private State state = State.Idle;
         private bool playerCatched;
         private int count = 0;
@@ -25,6 +27,8 @@ namespace MetroidDX.Enemies.IA
                 tail[i].SetActive(false);
             }
             initialPosition = transform.position;
+            if (repeatHide)
+                StartCoroutine("Move");
         }
         private new void OnEnable()
         {
@@ -78,6 +82,34 @@ namespace MetroidDX.Enemies.IA
                 CheckTarget();
                 CheckInitialTarget();
                 yield return null;
+            }
+        }
+        IEnumerator Move()
+        {
+            yield return new WaitForSeconds(delay);
+            float distance = .32f;
+            float t = 0;
+            bool startPos = true;
+            Vector2 currentStart = transform.position;
+            Vector2 currentEnd = new(transform.position.x, transform.position.y + distance);
+            while (true)
+            {
+                if (pDetect.Detected || playerCatched)
+                    continue;
+                Vector2 newStart = startPos ? currentStart : currentEnd;
+                Vector2 newEnd = !startPos ? currentStart : currentEnd;
+                Vector2 newPos = Vector2.Lerp(newStart, newEnd, t);
+                transform.position = newPos;
+                yield return null;
+                t += Time.deltaTime;
+                if (t >= 3)
+                {
+                    pDetect.detector.enabled = !pDetect.detector.enabled;
+                    startPos = !startPos;
+                    t = 0;
+                    yield return new WaitForSeconds(2);
+                }
+
             }
         }
         private void DrawTail()

@@ -47,6 +47,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   health: 25
+  OnDeath:
+    m_PersistentCalls:
+      m_Calls: []
   inv:
     missiles: 1
     supers: 1
@@ -61,9 +64,6 @@ MonoBehaviour:
     shinespark: 0
     speedBooster: 0
     laser: 0
-  onDeathRegister:
-    m_PersistentCalls:
-      m_Calls: []
   invOnFreeze:
     missiles: 0
     supers: 0
@@ -104,6 +104,7 @@ MonoBehaviour:
         m_CallState: 2
   freeze: {fileID: 2100000, guid: d98ee5717d605db4fabba644f8a7bea8, type: 2}
   rigidCol: {fileID: 0}
+  stunProb: 0
   collideDamage: 20
 --- !u!70 &9159481578032313437
 CapsuleCollider2D:
@@ -115,6 +116,25 @@ CapsuleCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0

@@ -6,9 +6,6 @@ using UnityEngine.Tilemaps;
 
 namespace MetroidDX.Game.Map
 {
-    /// <summary>
-    /// This class is attached over tiles on tilemap game map.
-    /// </summary>
     public class MiniMap : MonoBehaviour
     {
         [SerializeField] Tilemap localTilemap;
@@ -32,9 +29,8 @@ namespace MetroidDX.Game.Map
         public List<(string side, DoorType doorType)> Doors { get; private set; } = new();
         private void OnEnable()
         {
-            Vector3Int m = Utilities.TiledPosition(transform.position);
-            tile = localTilemap.GetTile<Tile>(m);
-            cellPos = localTilemap.WorldToCell(transform.position);
+            cellPos = Utilities.TiledPosition(transform.position);
+            tile = localTilemap.GetTile<Tile>(cellPos);
             ConfigDoorListToSave();
         }
         private void ConfigDoorListToSave()
@@ -53,15 +49,13 @@ namespace MetroidDX.Game.Map
             Vector3Int m = Utilities.TiledPosition(transform.position);
             tile = localTilemap.GetTile<Tile>(m);
             cellPos = localTilemap.WorldToCell(transform.position);
-            Time.timeScale = 0;
+            // Time.timeScale = 0;
         }
         void OnTriggerEnter2D(Collider2D col)
         {
             if (col.CompareTag("Player"))
             {
-                Vector3Int m = Utilities.TiledPosition(transform.position);
-                tile = localTilemap.GetTile<Tile>(m);
-                cellPos = localTilemap.WorldToCell(transform.position);
+                tile = localTilemap.GetTile<Tile>(cellPos);
                 GameEvents.instance.MapUpdate(this);
                 explored = true;
             }

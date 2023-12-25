@@ -2,6 +2,7 @@ using UnityEngine;
 using System;
 public static class Utilities
 {
+    public const int sectionHeight = 15, sectionWidth = 20;
     #region Color
     public static Color Default(this Color color)
     {

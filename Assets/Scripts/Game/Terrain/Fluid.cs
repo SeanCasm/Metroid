@@ -8,7 +8,7 @@ namespace MetroidDX.Game.Scenario
     {
         [SerializeField, Range(0, 1)] float slow = 0.8f;
         [SerializeField] bool waves;
-        [SerializeField, Range(0, 10)] float distance = .08f;
+        [SerializeField, Range(0, .16f)] float distance = .03f;
         [SerializeField, Range(0, 10)] float time = .5f;
         [SerializeField] AnimationCurve curve;
         protected PlayerHealth playerH;
@@ -34,7 +34,7 @@ namespace MetroidDX.Game.Scenario
                 {
                     elapsedTime = 0;
                     targetReached = !targetReached;
-                    yield return new WaitForSeconds(1);
+                    yield return new WaitForSeconds(.1f);
                     if (targetReached)
                         target = transform.position + Vector3.up * distance;
                     else
