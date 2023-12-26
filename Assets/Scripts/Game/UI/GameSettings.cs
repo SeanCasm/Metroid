@@ -7,28 +7,18 @@ public class GameSettings : MonoBehaviour
 {
     [SerializeField] AudioMixer audioMixer, musicMixer;
     [SerializeField] float initialVolumeLevel;
+    [SerializeField] ToggleOnOff toggleComponent;
     [SerializeField] Slider soundSlider, musicSlider, quality;
-    [SerializeField] Toggle fullScreen;
     [SerializeField] RenderPipelineAsset[] qualityLevels;
     [SerializeField] AudioSource soundSource, musicSource;
     private float volumeLevel, musicLevel;
     private const string soundVolume = "SE volume";
     private const string musicVolume = "MU volume";
+    private const string fullScreen = "fullScreen";
 
     private void Start()
     {
         LoadSettings();
-        if (PlayerPrefs.HasKey("fullscreen"))
-        {
-            bool fullScreen = PlayerPrefs.GetString("fullscreen") == "true";
-            SetFullScreen(fullScreen);
-            Screen.SetResolution(800, 600, fullScreen);
-        }
-        else
-        {
-            Screen.SetResolution(800, 600, false);
-            SetFullScreen(false);
-        }
 
         soundSource.ignoreListenerPause = true;
         musicSource.ignoreListenerPause = true;
@@ -97,14 +87,23 @@ public class GameSettings : MonoBehaviour
             quality.value = q;
         }
 
-        if (PlayerPrefs.HasKey("fullScreen"))
-            fullScreen.isOn = PlayerPrefs.GetString("fullScreen").Equals("true");
+        if (PlayerPrefs.HasKey(fullScreen))
+        {
+            toggleComponent.ToggleValue(PlayerPrefs.GetString(fullScreen).Equals("true"));
+            Screen.fullScreen = toggleComponent.isOn;
+        }
+        else
+        {
+            Screen.fullScreen = true;
+            toggleComponent.ToggleValue(true);
+        }
 
     }
-    public void SetFullScreen(bool value)
+    public void SetFullScreen()
     {
-        Screen.fullScreen = value;
-        PlayerPrefs.SetString("fullScreen", value.ToString().ToLower());
+        Screen.fullScreen = !Screen.fullScreen;
+        toggleComponent.ToggleValue(Screen.fullScreen);
+        PlayerPrefs.SetString(fullScreen, Screen.fullScreen.ToString().ToLower());
     }
     public void QuitGame()
     {
