@@ -63,7 +63,7 @@ namespace MetroidDX.Enemies
                 if (collideDamage > 0)
                 {
                     PlayerKnockBack playerKnockBack = other.GetComponent<PlayerKnockBack>();
-                    playerKnockBack.TryHitPlayer(collideDamage, transform.position.x, inv);
+                    playerKnockBack.TryHitPlayer(collideDamage, transform.position.x, inv, stunProb);
                 }
                 playerBox = other;
                 isInside = true;

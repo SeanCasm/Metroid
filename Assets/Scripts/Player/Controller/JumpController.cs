@@ -173,7 +173,7 @@ namespace MetroidDX.Player
             anim.SetBool(screw, ScrewAttack && !IsAirShooting && !isAiming && !onMorphball);
             anim.SetBool(fall, IsFalling);
         }
-        public void LandOnGround()
+        public void OnLandGround()
         {
             SetGround();
             controllerAudio.PlayLand();
@@ -366,7 +366,7 @@ namespace MetroidDX.Player
             );
             if (raycastHit2D && !Sticky)
             {
-                LandOnGround();
+                OnLandGround();
                 rb.velocity = Vector2.zero;
                 rb.constraints |= RigidbodyConstraints2D.FreezePositionY;
                 Sticky = true;
@@ -439,7 +439,6 @@ namespace MetroidDX.Player
             {
                 StopJump();
                 StopAllCoroutines();
-                // groundChecker.canCheckGround = true;
             }
 
             if (JumpType == JumpType.None && !playerController.IsMorphballed)

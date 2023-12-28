@@ -101,9 +101,10 @@ public class GameSettings : MonoBehaviour
     }
     public void SetFullScreen()
     {
-        Screen.fullScreen = !Screen.fullScreen;
-        toggleComponent.ToggleValue(Screen.fullScreen);
-        PlayerPrefs.SetString(fullScreen, Screen.fullScreen.ToString().ToLower());
+        bool toggleOn = !toggleComponent.isOn;
+        Screen.fullScreen = toggleOn;
+        toggleComponent.ToggleValue(toggleOn);
+        PlayerPrefs.SetString(fullScreen, toggleOn.ToString().ToLower());
     }
     public void QuitGame()
     {

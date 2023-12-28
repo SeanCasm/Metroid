@@ -202,7 +202,7 @@ namespace MetroidDX.Player
                     OnGroundLand?.Invoke();
                     curGroundDis = checkDistance;
                     firstGround = isGrounded = true;
-                    rigid.velocity = Vector2.zero;
+                    rigid.velocity /= 2;
                 }
                 firstAir = false;
             }

@@ -10,11 +10,13 @@ namespace MetroidDX.Enemies.IA
         [SerializeField] int direction;
         [SerializeField] protected float floorAware, wallAware, fallAware;
         [SerializeField] protected LayerMask groundLayer;
+        [SerializeField] bool leftDirection;
         private Transform floorCorner, groundUnder, fallCheck;
         private Vector2 slopePerp, movementDir;
         private WalkBehaviour walkBehaviour = WalkBehaviour.OnWalk;
-        private float wallAngle, slopeAngle, curSpeed, prevAngle;
+        private float wallAngle, slopeAngle, curSpeed;
         private bool wallInFront, fall;
+        private int side = 1;
         private bool isWalking => walkBehaviour == WalkBehaviour.OnWalk;
         #endregion
         #region Unity Methods
@@ -37,27 +39,31 @@ namespace MetroidDX.Enemies.IA
         protected new void Awake()
         {
             base.Awake();
-            movementDir = transform.right;
+            side = leftDirection ? -1 : 1;
+            movementDir = transform.right * side;
             curSpeed = speed;
             floorCorner = transform.GetChild(0);
+            floorCorner.localPosition = new(floorCorner.localPosition.x * side, floorCorner.localPosition.y);
             groundUnder = transform.GetChild(transform.childCount - 2);
             fallCheck = transform.GetChild(transform.childCount - 1);
+            fallCheck.localPosition = new(fallCheck.localPosition.x * side, fallCheck.localPosition.y);
         }
         protected void Update()
         {
             if (!fall)
             {
-                movementDir = transform.right;
-                //Debug.DrawRay(transform.position, -transform.up * floorAware, Color.blue);
+                movementDir = transform.right * side;
                 if (!Physics2D.Raycast(floorCorner.position, -transform.up, floorAware, groundLayer) && isWalking)
                 {
                     base.SetVelocity(Vector2.zero);
                     walkBehaviour = WalkBehaviour.OnRotation;
-                    RaycastHit2D hit2D = Physics2D.Raycast(floorCorner.position, -floorCorner.right, floorAware, groundLayer);
-                    prevAngle = Vector2.Angle(hit2D.normal, Vector2.up);
-                    transform.position = hit2D.point;
-                    transform.Rotate(new Vector3(0, 0, -90));
-                    walkBehaviour = WalkBehaviour.OnWalk;
+                    RaycastHit2D hit2D = Physics2D.Raycast(floorCorner.position, -floorCorner.right * side, floorAware, groundLayer);
+                    if (hit2D.collider)
+                    {
+                        transform.position = hit2D.point;
+                        transform.Rotate(new Vector3(0, 0, -90 * side));
+                        walkBehaviour = WalkBehaviour.OnWalk;
+                    }
                 }
                 else
                 if (Physics2D.Raycast(groundUnder.position, -transform.up, floorAware, groundLayer) && isWalking)
@@ -117,7 +123,7 @@ namespace MetroidDX.Enemies.IA
         }
         private void CheckWall()
         {
-            RaycastHit2D wallHit = Physics2D.Raycast(groundUnder.position, transform.right, wallAware, groundLayer);
+            RaycastHit2D wallHit = Physics2D.Raycast(groundUnder.position, transform.right * side, wallAware, groundLayer);
             if (wallHit && transform.eulerAngles.z % 90 == 0)
             {
                 wallAngle = Vector2.Angle(wallHit.normal, transform.right);
@@ -131,7 +137,7 @@ namespace MetroidDX.Enemies.IA
             {
                 base.SetVelocity(Vector2.zero);
 
-                transform.Rotate(new Vector3(0, 0, 90), Space.Self);
+                transform.Rotate(new Vector3(0, 0, 90 * side), Space.Self);
                 transform.position = wallHit.point;
                 wallInFront = false;
             }

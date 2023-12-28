@@ -25,7 +25,7 @@ TextureImporter:
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
-  ignoreMasterTextureLimit: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -77,6 +77,7 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
@@ -89,6 +90,7 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
@@ -101,6 +103,20 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
@@ -120,7 +136,7 @@ TextureImporter:
       outline: []
       physicsShape:
       - - {x: -8, y: -8}
-        - {x: 8, y: 1}
+        - {x: 8, y: 0}
         - {x: 8, y: -8}
       tessellationDetail: 0
       bones: []
@@ -144,8 +160,7 @@ TextureImporter:
       outline: []
       physicsShape:
       - - {x: -8, y: -8}
-        - {x: -8, y: 1}
-        - {x: 4, y: 8}
+        - {x: -8, y: 0}
         - {x: 8, y: 8}
         - {x: 8, y: -8}
       tessellationDetail: 0
@@ -645,7 +660,11 @@ TextureImporter:
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -8, y: -8}
+        - {x: -8, y: 8}
+        - {x: 8, y: 8}
+        - {x: 8, y: -8}
       tessellationDetail: 0
       bones: []
       spriteID: cc60103567416634baf31b6c2512b44b
@@ -666,7 +685,11 @@ TextureImporter:
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -8, y: -8}
+        - {x: -8, y: 8}
+        - {x: 8, y: 8}
+        - {x: 8, y: -8}
       tessellationDetail: 0
       bones: []
       spriteID: 2f8812b7269556849af52225e808ac94
@@ -855,7 +878,11 @@ TextureImporter:
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -8, y: -8}
+        - {x: -8, y: 8}
+        - {x: 8, y: 8}
+        - {x: 8, y: -8}
       tessellationDetail: 0
       bones: []
       spriteID: a598bde64b28eb345b904d541f84ee64
@@ -876,7 +903,11 @@ TextureImporter:
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -8, y: -8}
+        - {x: -8, y: 8}
+        - {x: 8, y: 8}
+        - {x: 8, y: -8}
       tessellationDetail: 0
       bones: []
       spriteID: 6bf5596be13afc74cae1aa0cdc66d95c
@@ -1681,80 +1712,80 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      Ground_2_7: -2023878926
-      Ground_2_61: 209922948
-      Ground_2_49: 2131839763
-      Ground_2_1: -971406142
       Ground_2_0: -7712665
-      Ground_2_59: -158580432
-      Ground_2_9: 1788932782
-      Ground_2_33: 1327998254
-      Ground_2_68: -255835177
-      Ground_2_37: 2036567843
-      Ground_2_48: -175345880
+      Ground_2_1: -971406142
+      Ground_2_10: -617660090
+      Ground_2_11: -355104777
+      Ground_2_12: -372756061
       Ground_2_13: -895155133
-      Ground_2_30: 1902750793
-      Ground_2_65: 1284675782
-      Ground_2_55: 23696068
+      Ground_2_14: 227357618
+      Ground_2_15: -1150579190
+      Ground_2_16: -2090829355
+      Ground_2_17: -2048468614
+      Ground_2_18: -1340874450
+      Ground_2_19: -538138557
+      Ground_2_2: 2101606461
+      Ground_2_20: -963880901
+      Ground_2_21: -1523671680
+      Ground_2_22: -2114971440
       Ground_2_23: 637203673
-      Ground_2_39: -575668301
+      Ground_2_24: -399848153
       Ground_2_25: -1020153821
+      Ground_2_26: -1914829661
+      Ground_2_27: 129870267
+      Ground_2_28: 2126143298
+      Ground_2_29: 227895585
+      Ground_2_3: -1402510936
+      Ground_2_30: 1902750793
       Ground_2_31: 2135085527
       Ground_2_32: 1049111631
-      Ground_2_16: -2090829355
-      Ground_2_14: 227357618
-      Ground_2_35: -1599041199
-      Ground_2_24: -399848153
-      Ground_2_28: 2126143298
-      Ground_2_54: -316184091
-      Ground_2_4: 937346572
-      Ground_2_27: 129870267
-      Ground_2_66: -1632538794
-      Ground_2_3: -1402510936
-      Ground_2_53: -1803309151
-      Ground_2_12: -372756061
-      Ground_2_40: 249521870
-      Ground_2_62: -761321257
-      Ground_2_5: 1517062882
-      Ground_2_15: -1150579190
-      Ground_2_6: -921604869
-      Ground_2_18: -1340874450
-      Ground_2_60: -953528687
-      Ground_2_57: 886779054
-      Ground_2_26: -1914829661
-      Ground_2_56: 94688331
-      Ground_2_42: -1828752562
-      Ground_2_38: 1015645593
-      Ground_2_36: 1869538290
-      Ground_2_17: -2048468614
-      Ground_2_22: -2114971440
-      Ground_2_20: -963880901
-      Ground_2_58: 1359789792
-      Ground_2_19: -538138557
-      Ground_2_46: -739230458
-      Ground_2_71: -1179245310
-      Ground_2_44: -1933665601
-      Ground_2_8: -568028765
-      Ground_2_45: -1903063634
-      Ground_2_72: 395112885
-      Ground_2_10: -617660090
-      Ground_2_2: 2101606461
-      Ground_2_21: -1523671680
+      Ground_2_33: 1327998254
       Ground_2_34: -1681649938
-      Ground_2_70: -492228848
+      Ground_2_35: -1599041199
+      Ground_2_36: 1869538290
+      Ground_2_37: 2036567843
+      Ground_2_38: 1015645593
+      Ground_2_39: -575668301
+      Ground_2_4: 937346572
+      Ground_2_40: 249521870
+      Ground_2_41: 891382401
+      Ground_2_42: -1828752562
       Ground_2_43: -684232414
+      Ground_2_44: -1933665601
+      Ground_2_45: -1903063634
+      Ground_2_46: -739230458
+      Ground_2_47: 233026497
+      Ground_2_48: -175345880
+      Ground_2_49: 2131839763
+      Ground_2_5: 1517062882
       Ground_2_50: -1341631750
       Ground_2_51: -330398039
-      Ground_2_47: 233026497
-      Ground_2_63: -1016271268
-      Ground_2_11: -355104777
-      Ground_2_67: 917882624
-      Ground_2_29: 227895585
-      Ground_2_64: 597651114
       Ground_2_52: 1624775385
-      Ground_2_41: 891382401
+      Ground_2_53: -1803309151
+      Ground_2_54: -316184091
+      Ground_2_55: 23696068
+      Ground_2_56: 94688331
+      Ground_2_57: 886779054
+      Ground_2_58: 1359789792
+      Ground_2_59: -158580432
+      Ground_2_6: -921604869
+      Ground_2_60: -953528687
+      Ground_2_61: 209922948
+      Ground_2_62: -761321257
+      Ground_2_63: -1016271268
+      Ground_2_64: 597651114
+      Ground_2_65: 1284675782
+      Ground_2_66: -1632538794
+      Ground_2_67: 917882624
+      Ground_2_68: -255835177
       Ground_2_69: 1992841527
-  spritePackingTag: 
+      Ground_2_7: -2023878926
+      Ground_2_70: -492228848
+      Ground_2_71: -1179245310
+      Ground_2_72: 395112885
+      Ground_2_8: -568028765
+      Ground_2_9: 1788932782
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
   assetBundleName: 
