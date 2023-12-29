@@ -17,7 +17,6 @@ public static class AnimatorHashes
     public static readonly int Anim_ToCrouch = -5748268;
     public static readonly int Anim_StandAUCrouch = 1631672779;
     public static readonly int Anim_StandADCrouch = -1595355471;
-    public static readonly int Anim_CrouchUp = -1492560275;
     public static readonly int Anim_ToMorph = 1263663194;
     public static readonly int Anim_UnMorph = -407171249;
     public static readonly int Anim_Land = 137525990;
@@ -25,4 +24,5 @@ public static class AnimatorHashes
     public static readonly int Anim_Crouched = 1280700803;
     public static readonly int Anim_Stun = 1397128752;
     public static readonly int Anim_StunRecover = 518566993;
+    public static readonly int Anim_Quiet = -1756062816;
 }

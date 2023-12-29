@@ -263,6 +263,7 @@ namespace MetroidDX.Player
         public void SetLimitedShoot() => Fire = LimitedShoot;
         public void OnFireStart(InputAction.CallbackContext context)
         {
+            print(context);
             if (context.interaction is PressInteraction)
                 FireStarted();
 

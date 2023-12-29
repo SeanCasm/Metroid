@@ -201,11 +201,7 @@ namespace MetroidDX.Player
                 if (playerController.IsStanded || playerController.IsMorphballed)
                     Jump(currentJumpForce);
 
-                if (playerController.IsMoonwalking)
-                {
-                    playerController.GroundState = GroundState.Stand;
-                    playerController.StartedHorizontal();
-                }
+                playerController.CancelMoonWalkingOnJump();
             }
         }
         public void OnJumpCancel(InputAction.CallbackContext context)

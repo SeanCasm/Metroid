@@ -12,7 +12,7 @@ public class AnimationExit : StateMachineBehaviour
     }
     override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        if (playerController && stateInfo.normalizedTime >= .85f && !stateExit)
+        if (playerController && stateInfo.normalizedTime >= .8f && !stateExit)
         {
             playerController.SetNextStateAfterTransition();
             stateExit = true;
