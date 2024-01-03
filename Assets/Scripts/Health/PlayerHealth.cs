@@ -38,6 +38,7 @@ namespace MetroidDX.Player
             rb2d = GetComponent<Rigidbody2D>();
             audioSource = GetComponent<AudioSource>();
             player = GetComponent<PlayerController>();
+            _renderer = GetComponentInChildren<SpriteRenderer>();
         }
         private void OnEnable()
         {
@@ -169,9 +170,28 @@ namespace MetroidDX.Player
         private bool CrystalFlashHealth() => MyHealth <= 50 && CurrentETanks == 0;
         private IEnumerator InvulnerableFeedback()
         {
+            StartCoroutine(InvulnerableFade());
             yield return new WaitForSeconds(invTime);
+            StopCoroutine(InvulnerableFade());
             Invulnerable = false;
+            _renderer.material.SetFloat("_Fade", 0);
             PlayerEvents.current.Vulnerable();
+        }
+        private IEnumerator InvulnerableFade()
+        {
+            while (Invulnerable)
+            {
+                _renderer.material.SetFloat("_Fade", .2f);
+                for (int i = 0; i < 12; i++)
+                    yield return new WaitForEndOfFrame();
+                _renderer.material.SetFloat("_Fade", .3f);
+                for (int i = 0; i < 12; i++)
+                    yield return new WaitForEndOfFrame();
+                _renderer.material.SetFloat("_Fade", .4f);
+                for (int i = 0; i < 12; i++)
+                    yield return new WaitForEndOfFrame();
+            }
+            _renderer.material.SetFloat("_Fade", 0);
         }
         private void CanBeFreeze() => freezeInvulnerablility = false;
         public IEnumerator FreezeVisualFeedBack()
@@ -198,7 +218,7 @@ namespace MetroidDX.Player
         private void SetDamage(int amount)
         {
             Damage(amount, false);
-            StartCoroutine("InvulnerableFeedback");
+            StartCoroutine(nameof(InvulnerableFeedback));
 
             if (!audioSource.isPlaying)
             {

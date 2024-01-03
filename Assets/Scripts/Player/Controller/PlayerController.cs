@@ -332,7 +332,17 @@ namespace MetroidDX.Player
                 Status = Status.Normal;
 
         }
-        public void SetDamageState(Vector2 knockBackForce, bool stunned = false)
+        private IEnumerator ApplyKnockBack(int dir)
+        {
+            float time = .5f;
+            while (time > 0)
+            {
+                rigid.AddForce(new Vector2(.15f * dir, .12f), ForceMode2D.Impulse);
+                time -= Time.fixedDeltaTime;
+                yield return new WaitForFixedUpdate();
+            }
+        }
+        public void SetDamageState(int knockBackDirection, bool stunned = false)
         {
             PlayerControllerInput.instance.Disable();
             HandCannonInput.instance.SetFire(false);
@@ -340,8 +350,8 @@ namespace MetroidDX.Player
             rigid.velocity = Vector2.zero;
             StopRun();
 
-            if (!groundOverHead && knockBackForce != Vector2.zero)
-                rigid.AddForce(knockBackForce);
+            if (!groundOverHead && knockBackDirection != 0)
+                StartCoroutine(ApplyKnockBack(knockBackDirection));
 
             if (!IsMorphballed)
             {
@@ -497,7 +507,8 @@ namespace MetroidDX.Player
         {
             StartCoroutine(nameof(DecreaseSpeedBoost));
             RunningState = RunningState.Default;
-            shinespark.CancelCharge();
+            if (shinespark.SparkState != SparkSate.None)
+                shinespark.CancelCharge();
             powerState.currentPower = PowerState.None;
         }
         private void Stun() => StartCoroutine(nameof(WaitForLandOnGroundAfterHurt));
@@ -803,7 +814,8 @@ namespace MetroidDX.Player
             }
 
             shinespark.TrySetDirection(xInput, anim);
-            StartIncreaseSpeed();
+            if (xInput == 0)
+                StartIncreaseSpeed();
 
             if (IsStanded && IsMoving && shinespark.SparkState == SparkSate.None)
                 StopRun();
@@ -811,7 +823,6 @@ namespace MetroidDX.Player
 
             if (shinespark.SparkState != SparkSate.Charged && IsCrouched && !groundOverHead)
                 handCannon.InvokeOnStand();
-
         }
         public void OnVerticalStart(InputAction.CallbackContext context)
         {
@@ -884,7 +895,6 @@ namespace MetroidDX.Player
         {
             moonWalkActivated = false;
             GroundState = GroundState.Stand;
-
         }
 
         public void ApplySlow(float newSlow)

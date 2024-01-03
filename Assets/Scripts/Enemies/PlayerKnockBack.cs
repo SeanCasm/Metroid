@@ -7,10 +7,8 @@ namespace MetroidDX.Player
     {
         #region Properties
         [SerializeField] PlayerHealth health;
-        [SerializeField] SkinSwapper skinSwapper;
-        [SerializeField] float knockBackPowUp, knockBackPowHor;
         [SerializeField] UnityEvent OnPlayerHurt;
-        private float dir;
+        private int dir;
         private PlayerController player;
         private AudioSource audioSource;
         private PlayerPowerState powerState;
@@ -83,7 +81,7 @@ namespace MetroidDX.Player
             }
 
             OnPlayerHurt?.Invoke();
-            player.SetDamageState(new Vector2(dir * knockBackPowHor, knockBackPowUp), stunned);
+            player.SetDamageState(dir, stunned);
         }
         #endregion
     }

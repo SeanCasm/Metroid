@@ -263,11 +263,7 @@ namespace MetroidDX.Player
         public void SetLimitedShoot() => Fire = LimitedShoot;
         public void OnFireStart(InputAction.CallbackContext context)
         {
-            print(context);
             if (context.interaction is PressInteraction)
-                FireStarted();
-
-            void FireStarted()
             {
                 PreparedToShoot = true;
                 fireType = ShootMode.Normal;
@@ -291,9 +287,6 @@ namespace MetroidDX.Player
             if (context.interaction is PressInteraction)
                 FireCanceled();
             if (context.interaction is HoldInteraction)
-                FireHoldCanceled();
-
-            void FireHoldCanceled()
             {
                 if (fireType == ShootMode.Charged)
                 {

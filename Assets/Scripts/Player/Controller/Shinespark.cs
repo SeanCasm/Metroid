@@ -252,13 +252,13 @@ namespace MetroidDX.Player
         /// </summary>
         public void AbortHyperJump()
         {
-            if (SparkState == SparkSate.Charged || SparkState == SparkSate.Prepared)
+            if (SparkState != SparkSate.None)
             {
                 StopAllCoroutines();
+                CancelFade();
+                CancelTail();
                 SparkState = SparkSate.None;
             }
-            CancelFade();
-            CancelTail();
         }
         public void TrySetDirection(float xInput, Animator animator)
         {

@@ -27,8 +27,11 @@ namespace MetroidDX.Game.Map
         public Tile tile { get; set; }
         public Vector3Int cellPos { get; private set; }
         public List<(string side, DoorType doorType)> Doors { get; private set; } = new();
+        private Collider2D box;
+        private bool playerInside;
         private void OnEnable()
         {
+            box = GetComponent<Collider2D>();
             cellPos = Utilities.TiledPosition(transform.position);
             tile = localTilemap.GetTile<Tile>(cellPos);
             ConfigDoorListToSave();
@@ -49,17 +52,31 @@ namespace MetroidDX.Game.Map
             Vector3Int m = Utilities.TiledPosition(transform.position);
             tile = localTilemap.GetTile<Tile>(m);
             cellPos = localTilemap.WorldToCell(transform.position);
-            // Time.timeScale = 0;
         }
-        void OnTriggerEnter2D(Collider2D col)
+        //TODO: rehacer deteccion del player en collider
+
+        private void OnTriggerStay2D(Collider2D other)
         {
-            if (col.CompareTag("Player"))
+            if (other.CompareTag("Player") && !playerInside)
+                if (other.bounds.min.x > box.bounds.min.x &&
+                    other.bounds.max.x < box.bounds.max.x &&
+                    other.bounds.min.y > box.bounds.min.y &&
+                    other.bounds.max.y < box.bounds.max.y)
+                {
+                    tile = localTilemap.GetTile<Tile>(cellPos);
+                    GameEvents.instance.MapUpdate(this);
+                    explored = true;
+                    playerInside = true;
+                }
+        }
+        private void OnTriggerExit2D(Collider2D other)
+        {
+            if (other.CompareTag("Player"))
             {
-                tile = localTilemap.GetTile<Tile>(cellPos);
-                GameEvents.instance.MapUpdate(this);
-                explored = true;
+                playerInside = false;
             }
         }
+
     }
     [System.Serializable]
     public struct DoorConfig

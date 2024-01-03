@@ -139,7 +139,7 @@ TextureImporter:
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
-  ignoreMasterTextureLimit: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -183,7 +183,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 256
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -191,18 +191,20 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 256
     resizeAlgorithm: 0
     textureFormat: 2
     textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
@@ -215,6 +217,7 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 1
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
@@ -227,6 +230,20 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
@@ -1041,45 +1058,45 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      Hornad_15: -3539924561993943958
-      Hornad_35: 4459834235666466508
-      Hornad_4: -826103959775347478
-      Hornad_9: 3729869921122391719
-      Hornad_13: -6616960325718922539
-      Hornad_29: -7316618485535636092
-      Hornad_28: 8365764100591857026
-      Hornad_14: -2776549886055109477
-      Hornad_6: -6593447785076872817
-      Hornad_1: 6377771591887944840
       Hornad_0: -8431610324023101731
-      Hornad_22: -607760950776434403
-      Hornad_36: 8807432171012179193
-      Hornad_3: 4596482149499103481
-      Hornad_34: 7677153359735424474
-      Hornad_7: -3606218401253291143
-      Hornad_2: -4413279383703658922
-      Hornad_16: 7581800625980014240
-      Hornad_33: 6135051822022637877
-      Hornad_37: -4705088488737842112
-      Hornad_20: 7793743326866861695
-      Hornad_17: -8451971340945265677
-      Hornad_5: 8568129056324819576
-      Hornad_18: -9059848172864483072
-      Hornad_23: -7734036700923278709
-      Hornad_27: 6540742789889279371
-      Hornad_19: -3667703003820283272
+      Hornad_1: 6377771591887944840
+      Hornad_10: 2965558852527578925
       Hornad_11: -2872773073817331519
       Hornad_12: -7665596147590321474
-      Hornad_30: 3877897669738335434
-      Hornad_25: 7315500180749424885
-      Hornad_10: 2965558852527578925
+      Hornad_13: -6616960325718922539
+      Hornad_14: -2776549886055109477
+      Hornad_15: -3539924561993943958
+      Hornad_16: 7581800625980014240
+      Hornad_17: -8451971340945265677
+      Hornad_18: -9059848172864483072
+      Hornad_19: -3667703003820283272
+      Hornad_2: -4413279383703658922
+      Hornad_20: 7793743326866861695
       Hornad_21: 794004645177772027
-      Hornad_26: 3701348292900258069
-      Hornad_8: -8258353318287276584
+      Hornad_22: -607760950776434403
+      Hornad_23: -7734036700923278709
       Hornad_24: 8078568713596754249
+      Hornad_25: 7315500180749424885
+      Hornad_26: 3701348292900258069
+      Hornad_27: 6540742789889279371
+      Hornad_28: 8365764100591857026
+      Hornad_29: -7316618485535636092
+      Hornad_3: 4596482149499103481
+      Hornad_30: 3877897669738335434
       Hornad_31: -1889291759602461502
       Hornad_32: -8997863948473069991
-  spritePackingTag: 
+      Hornad_33: 6135051822022637877
+      Hornad_34: 7677153359735424474
+      Hornad_35: 4459834235666466508
+      Hornad_36: 8807432171012179193
+      Hornad_37: -4705088488737842112
+      Hornad_4: -826103959775347478
+      Hornad_5: 8568129056324819576
+      Hornad_6: -6593447785076872817
+      Hornad_7: -3606218401253291143
+      Hornad_8: -8258353318287276584
+      Hornad_9: 3729869921122391719
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
   assetBundleName: 

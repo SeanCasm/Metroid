@@ -62,7 +62,7 @@ namespace MetroidDX.Events
             playerHitbox = p.gameObject.GetChild(0).GetChild(0).GetComponent<Collider2D>();
             playerHitbox.enabled = false;
             p.enabled = false;
-            p.SetDamageState(Vector2.zero, true);
+            p.SetDamageState(0, true);
             Invoke(nameof(EnablePlayerHitbox), 2f);
         }
         private void EnablePlayerHitbox() => playerHitbox.enabled = true;

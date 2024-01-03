@@ -27,6 +27,7 @@ namespace MetroidDX.GameInput
         public void EnableAndSetCallbacks(HandCannon handCannon)
         {
             this.handCannon = handCannon;
+
             am.FindAction("Tab").started += handCannon.OnTabStart;
             am.FindAction("Tab").performed += handCannon.OnTabPerform;
             am.FindAction("Fire").started += handCannon.OnFireStart;

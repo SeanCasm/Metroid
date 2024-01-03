@@ -1,140 +1,132 @@
 ﻿using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using PathCreation.Examples;
 using MetroidDX.Player;
 
 namespace MetroidDX.Enemies.IA
 {
     public class RidleyIA : Boss
     {
-        [SerializeField] Material defaultMaterial, gold;
-        [SerializeField] float speed, beginNeutralTime, projectilRepeatRate;
-        [SerializeField] int totalAttackSize;
-        [SerializeField] Animator animHead, animNeck;
-        [SerializeField] List<SpriteRenderer> ridleyAllRenderers;
+        [SerializeField] Animator animHead, animNeck, animTail, animMain;
         [SerializeField] GameObject fireBall, firePoint, blackHole;
+        [SerializeField] float speed, beginNeutralTime, movementRange = .08f;
+        [SerializeField] int fireBallAmount;
+        [SerializeField] AnimationCurve upwardsCurve;
         GameObject player;
-        private (float time, bool ultimate)[] attackPattern;
-        private PathFollower path;
-        float currentSpeed, pathSpeed;
+        State state = State.Idle;
+        float currentSpeed, timeElapsed;
         BossHealth health;
-        bool attacking, onUltimate, newPatterns;
-        void Awake()
-        {
-            path = GetComponent<PathCreation.Examples.PathFollower>();
-            health = GetComponentInChildren<BossHealth>();
-            player = FindObjectOfType<PlayerController>().gameObject;
-        }
+        bool IsAttacking => state == State.Attack;
+        bool IsUpwards => state == State.Upwards;
+        bool IsMoving => state == State.Move;
+        bool movingDownwards = true;
+        Vector2 upwardsStartPos, movingStartPos;
+        AttackPatern attackPatern = new();
 
         new void Start()
         {
             base.Start();
-            pathSpeed = path.speed;
+            upwardsStartPos = transform.position;
             currentSpeed = speed;
-            attackPattern = new (float time, bool ultimate)[totalAttackSize];
-            FillAttackPattern();
+            health = GetComponentInChildren<BossHealth>();
+            player = FindObjectOfType<PlayerController>().gameObject;
+            attackPatern = new(Random.Range(3, 5), Random.Range(0, 2) == 0, Random.Range(0, 2) == 0);
+            StartCoroutine("Attack");
         }
 
-        // Update is called once per frame
         void Update()
         {
+
+            if (IsUpwards)
+            {
+                timeElapsed += Time.deltaTime;
+                float t = upwardsCurve.Evaluate(timeElapsed / 1);
+                Vector2 targetPosition = upwardsStartPos + (Vector2.up * .16f * 6);
+                Vector2 newPos = Vector2.Lerp(upwardsStartPos, targetPosition, t);
+                transform.position = newPos;
+                if (timeElapsed >= 1)
+                {
+                    state = State.Move;
+                    movingStartPos = targetPosition;
+                    timeElapsed = 0;
+                    transform.position = targetPosition;
+                }
+            }
+            else if (IsMoving)
+            {
+                timeElapsed += Time.deltaTime;
+                float t = upwardsCurve.Evaluate(timeElapsed / 1);
+                Vector2 direction = Vector2.up * movementRange;
+                Vector2 targetPosition;
+                targetPosition = movingDownwards ? movingStartPos - direction : movingStartPos + direction;
+                Vector2 newPos = Vector2.Lerp(movingStartPos, targetPosition, t);
+                transform.position = new(transform.position.x, newPos.y);
+                if (timeElapsed >= 1)
+                {
+                    movingDownwards = !movingDownwards;
+                    movingStartPos = transform.position;
+                    timeElapsed = 0;
+                }
+            }
+
+            if (attackPatern.isTailAttack)
+            {
+            }
+            else
+            {
+
+            }
+
             if (player.transform.position.x > transform.position.x) transform.localScale = new Vector3(-1, 1);
             else transform.localScale = new Vector3(1, 1);
         }
         private void LateUpdate()
         {
-            animHead.SetBool("attacking", attacking);
-            animNeck.SetBool("attacking", attacking);
+            animHead.SetBool("Attack", IsAttacking);
+            animNeck.SetBool("Attack", IsAttacking);
+            animTail.SetBool("Attack", IsAttacking);
         }
         public void OnDamage()
         {
-            if (health.MyHealth < health.maxHealth / 2.25f && !newPatterns)
+            if (health.MyHealth < health.maxHealth / 2)
             {
-                FillUltimateAttackPatern();
-                newPatterns = true;
+
             }
-        }
-        private void FillAttackPattern()
-        {
-            for (int i = 0; i < attackPattern.Length; i++)
-            {
-                attackPattern[i].time = Random.Range(3.5f, 6.2f);
-            }
-            StartCoroutine("Attack");
-        }
-        private void FillUltimateAttackPatern()
-        {
-            for (int i = 0; i < attackPattern.Length; i++)
-            {
-                attackPattern[i].time = Random.Range(3.23f, 5.4f);
-                attackPattern[i].ultimate = Random.Range(1, 3) == 2;
-            }
-            StartCoroutine("Attack");
         }
         IEnumerator Attack()
         {
-            int index = 0;
-            yield return new WaitForSeconds(beginNeutralTime);//waits before start attack
-
-            while (health.MyHealth > 0)
-            {
-                if (!attackPattern[index].ultimate)
-                {
-                    StopCoroutine("AttackRate");
-                    attacking = true; StartCoroutine("AttackRate", fireBall);
-                }
-                else Ultimate();
-                path.speed = 0;
-                yield return new WaitForSeconds(attackPattern[index].time);//ends the attack
-                if (onUltimate) UnsetUltimate();
-                attacking = false;
-                path.speed = pathSpeed;
-                LoadMaterial(defaultMaterial);
-                index++;
-                yield return new WaitForSeconds(attackPattern[index].time);//waits before start attack
-                index++;
-            }
-        }
-        private void LoadMaterial(Material material)
-        {
-            foreach (SpriteRenderer element in ridleyAllRenderers)
-            {
-                element.material = material;
-            }
-        }
-        IEnumerator AttackRate(GameObject p)
-        {
-            while (attacking)
-            {
-                yield return new WaitForSeconds(projectilRepeatRate);
-                GameObject o = Instantiate(p, firePoint.transform.position, Quaternion.identity);
-                o.transform.SetParent(null);
-            }
-        }
-        IEnumerator OnceUlti(GameObject p)
-        {
-            attacking = true;
-            health.SetHealthColor(Color.white);
             yield return new WaitForSeconds(beginNeutralTime);
-            GameObject o = Instantiate(p, firePoint.transform.position, Quaternion.identity);
-            o.transform.SetParent(null);
-            attacking = false;
-            health.SetHealthColor(health.currentHealthColor);
+            animMain.SetTrigger("Fly");
+            yield return new WaitForSeconds(.35f);
+            state = State.Upwards;
+            int count = 0;
+            while (health.MyHealth > 0 && IsAttacking)
+            {
+                Instantiate(fireBall, firePoint.transform.position, Quaternion.identity, null);
+                yield return new WaitForSeconds(fireBallAmount / attackPatern.attackTime);
+                count++;
+                if (count >= fireBallAmount)
+                {
+                    count = 0;
+                    yield return new WaitForSeconds(beginNeutralTime);
+                }
+            }
         }
-        void Ultimate()
+        private enum State
         {
-            StopCoroutine("AttackRate");
-            StartCoroutine("OnceUlti", blackHole);
-            onUltimate = true;
-            LoadMaterial(gold);
-            health.GetComponent<Collider2D>().enabled = false;
-
+            Attack, Upwards, Move, Idle
         }
-        void UnsetUltimate()
+        private struct AttackPatern
         {
-            health.GetComponent<Collider2D>().enabled = true;
-            onUltimate = false;
+            public int attackTime;
+            public bool isBlackHoleLast;
+            public bool isTailAttack;
+            public AttackPatern(int attackTime, bool isBlackHoleLast, bool isTailAttack)
+            {
+                this.attackTime = attackTime;
+                this.isBlackHoleLast = isBlackHoleLast;
+                this.isTailAttack = isTailAttack;
+            }
         }
     }
+
 }
