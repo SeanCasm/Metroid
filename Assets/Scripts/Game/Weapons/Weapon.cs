@@ -50,8 +50,9 @@ namespace MetroidDX.Player.Weapon
             }
             health.SetDide(transform.position.x);
         }
-        protected void TryAvoidBodyShield(WeaponType beamType, InvulnerableFields inv)
+        protected void TryAvoidBodyShield(WeaponType beamType, BodyShield shield)
         {
+            InvulnerableFields inv = shield.inv;
             switch (beamType)
             {
                 case WeaponType.Beam:
@@ -76,6 +77,8 @@ namespace MetroidDX.Player.Weapon
                     if (inv.spazer) rejected = true;
                     break;
             }
+            if (rejected)
+                shield.OnHit(damage);
         }
     }
 }

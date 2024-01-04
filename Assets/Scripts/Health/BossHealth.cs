@@ -77,11 +77,13 @@ namespace MetroidDX.Enemies
         IEnumerator Dissolve()
         {
             float fade = 1;
-            while (fade > 0)
+            float elapsedTime = 0;
+            while (fade <= 1)
             {
-                float localFade = fade -= Time.deltaTime;
+                fade = Mathf.Lerp(0, 1, elapsedTime / 1);
+                elapsedTime += Time.deltaTime;
                 foreach (SpriteRenderer sprite in sprites)
-                    sprite.material.SetFloat("_Fade", localFade);
+                    sprite.material.SetFloat("_Fade", fade);
                 yield return null;
             }
             OnDeath();

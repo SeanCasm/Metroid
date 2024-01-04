@@ -16,7 +16,7 @@ namespace MetroidDX.Player.Weapon
         public System.Action onCollision;
         private bool poolRemoved;
         protected bool collided;
-        public Transform parent { get; set; }
+        public Transform parent { get; set; } = null;
 
         #region Unity methods
         protected void Awake()
@@ -56,7 +56,7 @@ namespace MetroidDX.Player.Weapon
                 Vector2 impactPoint = collision.ClosestPoint(transform.position);
                 if (hasShield)
                 {
-                    base.TryAvoidBodyShield(beamType, bs.inv);
+                    base.TryAvoidBodyShield(beamType, bs);
                     if (!collided && rejected)
                     {
                         InstantiateImpactAndConfig(impactPoint);

@@ -4,8 +4,8 @@ namespace MetroidDX.Game.Interactable
 {
     public class DamagePlayer : MonoBehaviour
     {
-        [SerializeField] int damage;
-        [SerializeField, Range(0f, 1f)] float stunProb;
+        [SerializeField] protected int damage;
+        [SerializeField, Range(0f, 1f)] protected float stunProb;
         private void OnTriggerEnter2D(Collider2D collision)
         {
             if (collision.CompareTag("Player"))
