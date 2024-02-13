@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4268752067807835255}
   - component: {fileID: 4268752067807835253}
   - component: {fileID: -8210776395161181019}
-  - component: {fileID: -3105291837973462295}
+  - component: {fileID: 8943102372395978616}
   m_Layer: 0
   m_Name: Power bomb
   m_TagString: Untagged
@@ -97,6 +97,25 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
@@ -128,7 +147,7 @@ MonoBehaviour:
   itemInfo: {fileID: 11400000, guid: d4b0d01d0b3086e4194bc680b6fdfa58, type: 2}
   reserveType: 2
   amount: 5
---- !u!114 &-3105291837973462295
+--- !u!114 &8943102372395978616
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -137,7 +156,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4268752067807835249}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   frameRate: 2
@@ -145,4 +164,3 @@ MonoBehaviour:
   - {fileID: 3291498482720572234, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
   - {fileID: -981477800548845755, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
   killObject: 0
-  scaledTime: 1

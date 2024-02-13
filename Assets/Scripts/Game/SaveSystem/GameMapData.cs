@@ -89,7 +89,7 @@ namespace MetroidDX.Game.Map
                 (int)miniMap.areaType,
                 miniMap.itemCollected,
                 explored,
-                new Vector3Int(miniMap.cellPos.x, miniMap.cellPos.y),
+                miniMap.cellPos,
                 miniMap.Doors
             ));
             MapTileCreator mapTileCreator = new(mainTilemap, miniMap.Doors, miniMap.cellPos);
@@ -130,9 +130,8 @@ namespace MetroidDX.Game.Map
         }
         private void UpdateItem(Vector3 pos)
         {
-            Vector3Int m = Utilities.TiledPosition(pos);
+            Vector3Int m = itemTilemap.WorldToCell(pos);
             TileGameMap t = tiles.Find(item => item.position == m);
-
             if (t != null)
             {
                 TileBase tile = mainTilemap.GetTile(m);

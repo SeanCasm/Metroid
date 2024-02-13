@@ -13,8 +13,8 @@ GameObject:
   - component: {fileID: 7824893213575205020}
   - component: {fileID: 8125364518172503431}
   - component: {fileID: 5503472297604172603}
-  - component: {fileID: 4102175377818307080}
   - component: {fileID: 8239168664608293574}
+  - component: {fileID: 1673436554594972019}
   m_Layer: 9
   m_Name: Waver 2
   m_TagString: Untagged
@@ -238,27 +238,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &4102175377818307080
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2139196174266745951}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  frameRate: 12
-  sprites:
-  - {fileID: 8214533453919594856, guid: 04eae3ff68dfa004587569f7c74380c1, type: 3}
-  - {fileID: 4243010851452873988, guid: 04eae3ff68dfa004587569f7c74380c1, type: 3}
-  - {fileID: -4121606008278893601, guid: 04eae3ff68dfa004587569f7c74380c1, type: 3}
-  - {fileID: 3521369255784064269, guid: 04eae3ff68dfa004587569f7c74380c1, type: 3}
-  - {fileID: 3382985123969430486, guid: 04eae3ff68dfa004587569f7c74380c1, type: 3}
-  killObject: 0
-  scaledTime: 1
 --- !u!61 &8239168664608293574
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -304,6 +283,26 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.1, y: 0.1}
   m_EdgeRadius: 0
+--- !u!114 &1673436554594972019
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2139196174266745951}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: 8214533453919594856, guid: 04eae3ff68dfa004587569f7c74380c1, type: 3}
+  - {fileID: 4243010851452873988, guid: 04eae3ff68dfa004587569f7c74380c1, type: 3}
+  - {fileID: -4121606008278893601, guid: 04eae3ff68dfa004587569f7c74380c1, type: 3}
+  - {fileID: 3521369255784064269, guid: 04eae3ff68dfa004587569f7c74380c1, type: 3}
+  - {fileID: 3382985123969430486, guid: 04eae3ff68dfa004587569f7c74380c1, type: 3}
+  killObject: 0
 --- !u!1 &8331522335515073416
 GameObject:
   m_ObjectHideFlags: 0

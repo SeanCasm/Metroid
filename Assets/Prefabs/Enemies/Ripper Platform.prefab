@@ -88,9 +88,9 @@ GameObject:
   - component: {fileID: 6588414347389444971}
   - component: {fileID: 6588414347389444973}
   - component: {fileID: 6588414347389444972}
-  - component: {fileID: 6268228826172083197}
   - component: {fileID: 250056426153685134}
   - component: {fileID: 429794315482506106}
+  - component: {fileID: 6505247023897506025}
   m_Layer: 3
   m_Name: Ripper Platform
   m_TagString: Suelo
@@ -194,27 +194,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &6268228826172083197
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6588414347389444969}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  frameRate: 12
-  sprites:
-  - {fileID: -3051635696284291390, guid: 9ce6d137f4166574abe0e24fd023bef0, type: 3}
-  - {fileID: 8829055744084617753, guid: 9ce6d137f4166574abe0e24fd023bef0, type: 3}
-  - {fileID: -5467295101514012888, guid: 9ce6d137f4166574abe0e24fd023bef0, type: 3}
-  - {fileID: -2056600799208427243, guid: 9ce6d137f4166574abe0e24fd023bef0, type: 3}
-  - {fileID: 7536953322315624001, guid: 9ce6d137f4166574abe0e24fd023bef0, type: 3}
-  killObject: 0
-  scaledTime: 1
 --- !u!82 &250056426153685134
 AudioSource:
   m_ObjectHideFlags: 0
@@ -332,6 +311,26 @@ MonoBehaviour:
   WallLayer:
     serializedVersion: 2
     m_Bits: 8
+--- !u!114 &6505247023897506025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6588414347389444969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: -3051635696284291390, guid: 9ce6d137f4166574abe0e24fd023bef0, type: 3}
+  - {fileID: 8829055744084617753, guid: 9ce6d137f4166574abe0e24fd023bef0, type: 3}
+  - {fileID: -5467295101514012888, guid: 9ce6d137f4166574abe0e24fd023bef0, type: 3}
+  - {fileID: -2056600799208427243, guid: 9ce6d137f4166574abe0e24fd023bef0, type: 3}
+  - {fileID: 7536953322315624001, guid: 9ce6d137f4166574abe0e24fd023bef0, type: 3}
+  killObject: 0
 --- !u!1001 &2627611423533413130
 PrefabInstance:
   m_ObjectHideFlags: 0

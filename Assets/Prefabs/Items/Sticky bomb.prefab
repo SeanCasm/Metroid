@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6946818699220308644}
   - component: {fileID: -511396705820084794}
   - component: {fileID: 3552171552454182223}
-  - component: {fileID: -58899185943055779}
+  - component: {fileID: 8827754693197269470}
   m_Layer: 0
   m_Name: Sticky bomb
   m_TagString: Untagged
@@ -112,6 +112,25 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
@@ -128,7 +147,7 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.14, y: 0.16}
   m_EdgeRadius: 0
---- !u!114 &-58899185943055779
+--- !u!114 &8827754693197269470
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -137,7 +156,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6946818699220308642}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   frameRate: 2
@@ -145,4 +164,3 @@ MonoBehaviour:
   - {fileID: -6142907083444426770, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
   - {fileID: 6206549863938389413, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
   killObject: 0
-  scaledTime: 1

@@ -75,7 +75,7 @@ GameObject:
   - component: {fileID: 4127814979773581403}
   - component: {fileID: 7323647548464003231}
   - component: {fileID: 6686887025984079657}
-  - component: {fileID: 6750544958571140107}
+  - component: {fileID: 5768980204980451576}
   m_Layer: 9
   m_Name: Krab feo
   m_TagString: Untagged
@@ -154,6 +154,7 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
+  leftDirection: 0
 --- !u!212 &7323647548464003231
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -302,7 +303,7 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &6750544958571140107
+--- !u!114 &5768980204980451576
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -311,7 +312,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4446105887802695193}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   frameRate: 12
@@ -322,7 +323,6 @@ MonoBehaviour:
   - {fileID: -2918721899305242553, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
   - {fileID: 568524178139554620, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
   killObject: 0
-  scaledTime: 1
 --- !u!1 &4873239217523688787
 GameObject:
   m_ObjectHideFlags: 0

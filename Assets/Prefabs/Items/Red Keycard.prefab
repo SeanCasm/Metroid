@@ -200,7 +200,7 @@ AudioSource:
     m_RotationOrder: 4
 --- !u!95 &28067081785665355
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -217,7 +217,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &7749346690524742467
 GameObject:
   m_ObjectHideFlags: 0
@@ -230,8 +231,8 @@ GameObject:
   - component: {fileID: 7749346690524742465}
   - component: {fileID: 7749346690524742464}
   - component: {fileID: 428533680062387975}
-  - component: {fileID: 6021348600693485583}
   - component: {fileID: 8102833986641598455}
+  - component: {fileID: 5709230080621232147}
   m_Layer: 0
   m_Name: Red Keycard
   m_TagString: Untagged
@@ -317,6 +318,25 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
@@ -362,24 +382,6 @@ MonoBehaviour:
         m_CallState: 2
   itemInfo: {fileID: 11400000, guid: d00a8614796025e49b95eb6a23036f2c, type: 2}
   itemType: 0
---- !u!114 &6021348600693485583
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7749346690524742467}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  frameRate: 2
-  sprites:
-  - {fileID: -882128574, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
-  - {fileID: -691039214, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
-  killObject: 0
-  scaledTime: 1
 --- !u!114 &8102833986641598455
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -393,3 +395,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   relatedTask: {fileID: 11400000, guid: 7361c6d016a2331459891a64e6bb22d7, type: 2}
+--- !u!114 &5709230080621232147
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7749346690524742467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 2
+  sprites:
+  - {fileID: -882128574, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
+  - {fileID: -691039214, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
+  killObject: 0

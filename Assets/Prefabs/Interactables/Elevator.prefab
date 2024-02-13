@@ -32,7 +32,7 @@ Transform:
   - {fileID: 8467704188616095148}
   - {fileID: 2309678764654120438}
   m_Father: {fileID: 0}
-  m_RootOrder: -1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &2690086363007722669
 Rigidbody2D:
@@ -51,6 +51,12 @@ Rigidbody2D:
   m_AngularDrag: 0.05
   m_GravityScale: 0
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
@@ -67,8 +73,8 @@ GameObject:
   - component: {fileID: 5921891584272181049}
   - component: {fileID: 7659668911193455463}
   - component: {fileID: 3086967706517804202}
-  - component: {fileID: 7016957143561721609}
   - component: {fileID: 1066449922578155055}
+  - component: {fileID: 101161070437515926}
   m_Layer: 3
   m_Name: Trigger
   m_TagString: Untagged
@@ -213,6 +219,25 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
@@ -229,28 +254,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.32, y: 0.1}
   m_EdgeRadius: 0
---- !u!114 &7016957143561721609
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6758783923600744211}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  frameRate: 32
-  sprites:
-  - {fileID: 1106847301, guid: c101280705ee91b459a3f0651e20a6cf, type: 3}
-  - {fileID: -807325717, guid: c101280705ee91b459a3f0651e20a6cf, type: 3}
-  - {fileID: 1195445678, guid: c101280705ee91b459a3f0651e20a6cf, type: 3}
-  - {fileID: 1812473035, guid: c101280705ee91b459a3f0651e20a6cf, type: 3}
-  - {fileID: 1195445678, guid: c101280705ee91b459a3f0651e20a6cf, type: 3}
-  - {fileID: -807325717, guid: c101280705ee91b459a3f0651e20a6cf, type: 3}
-  killObject: 0
-  scaledTime: 1
 --- !u!212 &1066449922578155055
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -303,6 +306,27 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &101161070437515926
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6758783923600744211}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 32
+  sprites:
+  - {fileID: 1106847301, guid: c101280705ee91b459a3f0651e20a6cf, type: 3}
+  - {fileID: -807325717, guid: c101280705ee91b459a3f0651e20a6cf, type: 3}
+  - {fileID: 1195445678, guid: c101280705ee91b459a3f0651e20a6cf, type: 3}
+  - {fileID: 1812473035, guid: c101280705ee91b459a3f0651e20a6cf, type: 3}
+  - {fileID: 1195445678, guid: c101280705ee91b459a3f0651e20a6cf, type: 3}
+  - {fileID: -807325717, guid: c101280705ee91b459a3f0651e20a6cf, type: 3}
+  killObject: 0
 --- !u!1 &6968138363306949414
 GameObject:
   m_ObjectHideFlags: 0
@@ -346,6 +370,25 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
@@ -396,18 +439,6 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_Vertices:
-  - position: {x: 0.27966118, y: -0.010025024, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 1}
-    uv: {x: 0, y: 0}
-  - position: {x: -0.2767849, y: 0.043525696, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 1}
-    uv: {x: 0, y: 0}
-  - position: {x: 0.27857208, y: 0.045248985, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 1}
-    uv: {x: 0, y: 0}
-  - position: {x: -0.27723503, y: -0.0072078705, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 1}
-    uv: {x: 0, y: 0}
   - position: {x: -0.27723503, y: -0.0072078705, z: 0}
     color: {r: 0, g: 0, b: 0, a: 1}
     uv: {x: 0, y: 0}
@@ -420,58 +451,76 @@ MonoBehaviour:
   - position: {x: -0.2767849, y: 0.043525696, z: 0}
     color: {r: 0, g: 0, b: 0, a: 1}
     uv: {x: 0, y: 0}
-  - position: {x: -0.3672, y: -0.0063, z: 0}
+  - position: {x: -0.27723503, y: -0.0072078705, z: 0}
+    color: {r: 0, g: 0, b: 0, a: 1}
+    uv: {x: 0, y: 0}
+  - position: {x: 0.27966118, y: -0.010025024, z: 0}
+    color: {r: 0, g: 0, b: 0, a: 1}
+    uv: {x: 0, y: 0}
+  - position: {x: 0.27857208, y: 0.045248985, z: 0}
+    color: {r: 0, g: 0, b: 0, a: 1}
+    uv: {x: 0, y: 0}
+  - position: {x: -0.2767849, y: 0.043525696, z: 0}
+    color: {r: 0, g: 0, b: 0, a: 1}
+    uv: {x: 0, y: 0}
+  - position: {x: -0.3677, y: 0.0081, z: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
     uv: {x: 0, y: 0}
-  - position: {x: -0.3581, y: -0.0466, z: 0}
+  - position: {x: -0.3657, y: -0.0331, z: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
     uv: {x: 0, y: 0}
-  - position: {x: -0.332, y: -0.0786, z: 0}
+  - position: {x: -0.3454, y: -0.0691, z: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
     uv: {x: 0, y: 0}
-  - position: {x: -0.2777, y: -0.0972, z: 0}
+  - position: {x: -0.3113, y: -0.0923, z: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
     uv: {x: 0, y: 0}
-  - position: {x: 0.2791, y: -0.1, z: 0}
+  - position: {x: -0.2808, y: -0.0982, z: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
     uv: {x: 0, y: 0}
-  - position: {x: 0.3194, y: -0.0907, z: 0}
+  - position: {x: 0.2753, y: -0.1083, z: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
     uv: {x: 0, y: 0}
-  - position: {x: 0.3512, y: -0.0645, z: 0}
+  - position: {x: 0.3156, y: -0.0995, z: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
     uv: {x: 0, y: 0}
-  - position: {x: 0.3696, y: -0.0082, z: 0}
+  - position: {x: 0.3478, y: -0.0737, z: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
     uv: {x: 0, y: 0}
-  - position: {x: 0.3685, y: 0.047, z: 0}
+  - position: {x: 0.3665, y: -0.0271, z: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
     uv: {x: 0, y: 0}
-  - position: {x: 0.3582, y: 0.087, z: 0}
+  - position: {x: 0.3733, y: 0.042, z: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
     uv: {x: 0, y: 0}
-  - position: {x: 0.3312, y: 0.1182, z: 0}
+  - position: {x: 0.3678, y: 0.0829, z: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
     uv: {x: 0, y: 0}
-  - position: {x: 0.2782, y: 0.1352, z: 0}
+  - position: {x: 0.3446, y: 0.1171, z: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
     uv: {x: 0, y: 0}
-  - position: {x: -0.277, y: 0.1335, z: 0}
+  - position: {x: 0.3086, y: 0.1373, z: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
     uv: {x: 0, y: 0}
-  - position: {x: -0.3171, y: 0.1239, z: 0}
+  - position: {x: 0.2831, y: 0.1408, z: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
     uv: {x: 0, y: 0}
-  - position: {x: -0.3488, y: 0.0974, z: 0}
+  - position: {x: -0.2696, y: 0.1372, z: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
     uv: {x: 0, y: 0}
-  - position: {x: -0.3667, y: 0.0444, z: 0}
+  - position: {x: -0.3097, y: 0.1275, z: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
     uv: {x: 0, y: 0}
-  m_Triangles: 000001000200010000000300040008000800040008000900040009000a0004000a000b00040005000c0004000b000c0005000c000d0005000d000e0005000e000f0005000600100005000f001000060010001100060011001200060012001300060007001400060013001400070014001500070015001600070016001700080004000700080017000700
+  - position: {x: -0.3413, y: 0.1008, z: 0}
+    color: {r: 0, g: 0, b: 0, a: 0}
+    uv: {x: 0, y: 0}
+  - position: {x: -0.3575, y: 0.0635, z: 0}
+    color: {r: 0, g: 0, b: 0, a: 0}
+    uv: {x: 0, y: 0}
+  m_Triangles: 000002000100000003000200040008000800040008000900040009000a0004000a000b0004000b000c00040005000d0004000c000d0005000d000e0005000e000f0005000f001000050006001100050010001100060011001200060012001300060013001400060014001500060007001600060015001600070016001700070017001800070018001900080004000700080019000700
   m_LocalBounds:
-    m_Center: {x: 0.0012000054, y: 0.017599996, z: 0}
-    m_Extent: {x: 0.36839998, y: 0.117599994, z: 0}
+    m_Center: {x: 0.0027999878, y: 0.01625, z: 0}
+    m_Extent: {x: 0.3705, y: 0.12455, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.03

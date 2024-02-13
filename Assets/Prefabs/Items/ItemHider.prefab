@@ -10,10 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 8752945872021136559}
   - component: {fileID: 8752945872021136556}
-  - component: {fileID: 8752945872021136557}
   - component: {fileID: 1694523615865463964}
   - component: {fileID: 7683764875514783061}
   - component: {fileID: 4582592147776522952}
+  - component: {fileID: 8083387597243302464}
   m_Layer: 3
   m_Name: ItemHider
   m_TagString: Suelo
@@ -88,25 +88,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &8752945872021136557
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8752945872021136554}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  frameRate: 2
-  sprites:
-  - {fileID: -4791418086612283835, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
-  - {fileID: -7729954866469044340, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
-  - {fileID: 5828523093097217363, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
-  killObject: 0
-  scaledTime: 1
 --- !u!50 &1694523615865463964
 Rigidbody2D:
   serializedVersion: 4
@@ -124,6 +105,12 @@ Rigidbody2D:
   m_AngularDrag: 0.05
   m_GravityScale: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
@@ -138,6 +125,25 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
@@ -166,3 +172,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59ed6223ed69c174885e775f946f02e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &8083387597243302464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8752945872021136554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 2
+  sprites:
+  - {fileID: -4791418086612283835, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
+  - {fileID: -7729954866469044340, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
+  - {fileID: 5828523093097217363, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
+  killObject: 0

@@ -13,8 +13,8 @@ GameObject:
   - component: {fileID: 2132167569011542129}
   - component: {fileID: 3531693101141793513}
   - component: {fileID: -3478064391997393042}
-  - component: {fileID: 8393649239753734353}
   - component: {fileID: 6969396378732779124}
+  - component: {fileID: 5306162088494885802}
   m_Layer: 6
   m_Name: Charged ice
   m_TagString: Beam
@@ -106,6 +106,12 @@ Rigidbody2D:
   m_AngularDrag: 0.05
   m_GravityScale: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
@@ -120,6 +126,25 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
@@ -232,25 +257,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &8393649239753734353
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8962746881424450070}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  frameRate: 12
-  sprites:
-  - {fileID: -342841500392956471, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
-  - {fileID: 3221046606929183262, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
-  - {fileID: -357460804, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
-  killObject: 0
-  scaledTime: 1
 --- !u!114 &6969396378732779124
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -276,3 +282,21 @@ MonoBehaviour:
   pooleable: 1
   impactConfig: {fileID: 11400000, guid: be576f24fe2aa5441b021f9ee83c08ad, type: 2}
   chargeConfig: {fileID: 11400000, guid: 7c5285a05ea73504791a401c17a4153b, type: 2}
+--- !u!114 &5306162088494885802
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8962746881424450070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: -342841500392956471, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  - {fileID: 3221046606929183262, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  - {fileID: -357460804, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  killObject: 0

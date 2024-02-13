@@ -209,6 +209,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 2181901
@@ -268,7 +269,7 @@ Transform:
   m_Children:
   - {fileID: 1471569606905790060}
   m_Father: {fileID: 0}
-  m_RootOrder: -1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &4450529614391929519
 SpriteRenderer:
@@ -332,7 +333,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7679663245949069993}
   - component: {fileID: 2608130635214708912}
-  - component: {fileID: 5660615218295685007}
+  - component: {fileID: 1849844347259416847}
   m_Layer: 0
   m_Name: button
   m_TagString: Untagged
@@ -407,7 +408,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &5660615218295685007
+--- !u!114 &1849844347259416847
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -416,7 +417,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6561367873112641577}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   frameRate: 6
@@ -426,7 +427,6 @@ MonoBehaviour:
   - {fileID: 1034424776, guid: 7915e3a3d4a1f8a478287683008a67b8, type: 3}
   - {fileID: -689323489, guid: 7915e3a3d4a1f8a478287683008a67b8, type: 3}
   killObject: 0
-  scaledTime: 1
 --- !u!1 &8112917158912693645
 GameObject:
   m_ObjectHideFlags: 0
@@ -474,6 +474,25 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0

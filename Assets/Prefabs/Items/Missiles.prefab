@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5465917710802128875}
   - component: {fileID: 5465917710802128877}
   - component: {fileID: -4709424215639218602}
-  - component: {fileID: 1076303068786959091}
+  - component: {fileID: 7035450054304783112}
   m_Layer: 0
   m_Name: Missiles
   m_TagString: Untagged
@@ -97,6 +97,25 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
@@ -128,7 +147,7 @@ MonoBehaviour:
   itemInfo: {fileID: 11400000, guid: f4494a02e63dac945b71222eaaca670d, type: 2}
   reserveType: 0
   amount: 10
---- !u!114 &1076303068786959091
+--- !u!114 &7035450054304783112
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -137,7 +156,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5465917710802128873}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   frameRate: 2
@@ -145,4 +164,3 @@ MonoBehaviour:
   - {fileID: 8006852044115031384, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
   - {fileID: -5105166932523073543, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
   killObject: 0
-  scaledTime: 1

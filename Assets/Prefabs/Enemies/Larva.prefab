@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1269237452172624284}
   - component: {fileID: 1269237452172624285}
   - component: {fileID: 5433913403751815824}
-  - component: {fileID: 620656922300709292}
+  - component: {fileID: 8477918988369970792}
   m_Layer: 9
   m_Name: Larva
   m_TagString: Untagged
@@ -144,6 +144,7 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
+  leftDirection: 0
 --- !u!82 &5433913403751815824
 AudioSource:
   m_ObjectHideFlags: 0
@@ -240,7 +241,7 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &620656922300709292
+--- !u!114 &8477918988369970792
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -249,7 +250,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1269237452172624354}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   frameRate: 12
@@ -261,7 +262,6 @@ MonoBehaviour:
   - {fileID: -8692180410050894852, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
   - {fileID: 9125546163975105687, guid: 1f56c361216d78e41af99fa5ee0818b2, type: 3}
   killObject: 0
-  scaledTime: 1
 --- !u!1 &1649900021931630048
 GameObject:
   m_ObjectHideFlags: 0

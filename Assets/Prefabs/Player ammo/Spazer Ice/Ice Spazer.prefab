@@ -107,6 +107,12 @@ Rigidbody2D:
   m_AngularDrag: 0.05
   m_GravityScale: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
@@ -121,6 +127,25 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
@@ -330,7 +355,6 @@ MonoBehaviour:
   - {fileID: 443024619, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
   - {fileID: -470605279, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
   killObject: 0
-  scaledTime: 1
 --- !u!114 &771785996155371559
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -371,8 +395,8 @@ GameObject:
   - component: {fileID: 12152963436924501}
   - component: {fileID: 7465182800218616743}
   - component: {fileID: 6484938521975036488}
-  - component: {fileID: 5388345355362845881}
   - component: {fileID: 3152409837093259633}
+  - component: {fileID: 872944005122857057}
   m_Layer: 6
   m_Name: Ice Spazer
   m_TagString: Beam
@@ -465,6 +489,12 @@ Rigidbody2D:
   m_AngularDrag: 0.05
   m_GravityScale: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
@@ -479,6 +509,25 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
@@ -670,25 +719,6 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
---- !u!114 &5388345355362845881
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4633565312394270705}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  frameRate: 12
-  sprites:
-  - {fileID: -664635129, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
-  - {fileID: 443024619, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
-  - {fileID: -470605279, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
-  killObject: 0
-  scaledTime: 1
 --- !u!114 &3152409837093259633
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -715,3 +745,21 @@ MonoBehaviour:
   impactConfig: {fileID: 11400000, guid: ca1e39030287a934ea8b62956f67a4b7, type: 2}
   chargeConfig: {fileID: 11400000, guid: 7c5285a05ea73504791a401c17a4153b, type: 2}
   childSpazerBeam: {fileID: 771785996155371559}
+--- !u!114 &872944005122857057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4633565312394270705}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: -664635129, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  - {fileID: 443024619, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  - {fileID: -470605279, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  killObject: 0
