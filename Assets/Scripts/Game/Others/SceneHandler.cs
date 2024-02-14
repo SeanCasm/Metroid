@@ -36,7 +36,7 @@ namespace MetroidDX.Game
         {
             RuntimeData.instance.LoadData();
             FadeAnimationCanvas.instance.StartFadeOut();
-            CurrentZone c = RuntimeData.instance.LoadScenarioToRuntimeData(obj);
+            CurrentZone c = RuntimeData.instance.LoadScenarioToRuntimeData(obj.Result);
             GameEvents.instance.RoomChange(c);
             yield return new WaitUntil(() => FadeAnimationCanvas.instance.IsFadeOutCompleted);
             EnablePlayer();

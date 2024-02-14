@@ -51,7 +51,6 @@ namespace MetroidDX.Game.Interactable
             if (audioSource.clip != null)
                 audioSource.Play();
             Pause.current.Disable();
-            HandCannonInput.instance.Disable();
             MessageHandler.instance.SetMessage("Game has been saved", showInfoInput: false);
             RuntimeData.instance.Position = (Vector2)spawn.position;
             SaveSystem.SavePlayerSlot(

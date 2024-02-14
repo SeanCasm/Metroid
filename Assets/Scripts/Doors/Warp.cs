@@ -17,13 +17,13 @@ namespace MetroidDX.Game.Interactable
         [SerializeField] Transform exit, camSlide;
         [SerializeField] float upsideDownYOffset = .1f, upwardsYOffset = 0;
         private PlayerController playerController;
-        private float vol;
+        private float volume;
         public bool IsHorizontal { get; set; }
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.CompareTag("Player"))
             {
-                sounds.audioMixer.GetFloat("SE volume", out vol);
+                sounds.audioMixer.GetFloat("SE volume", out volume);
                 sounds.audioMixer.SetFloat("SE volume", -80);
                 playerController = other.GetComponentInParent<PlayerController>();
                 playerController.OnWarp();
@@ -58,7 +58,7 @@ namespace MetroidDX.Game.Interactable
                 () =>
                 {
                     Time.timeScale = 1;
-                    sounds.audioMixer.SetFloat("SE volume", vol);
+                    sounds.audioMixer.SetFloat("SE volume", volume);
                     Pause.current.Enable();
                     playerController.enabled = true;
                 }
@@ -67,7 +67,7 @@ namespace MetroidDX.Game.Interactable
         private void SetCurrentScenario(AsyncOperationHandle<GameObject> g)
         {
             RuntimeData.instance.UnloadScenario();
-            CurrentZone c = RuntimeData.instance.LoadScenarioToRuntimeData(g);
+            CurrentZone c = RuntimeData.instance.LoadScenarioToRuntimeData(g.Result);
             GameEvents.instance.RoomChange(c);
         }
     }

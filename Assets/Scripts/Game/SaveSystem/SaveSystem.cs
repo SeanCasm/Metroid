@@ -21,7 +21,6 @@ namespace MetroidDX.Data
                 Debug.Log(metroidFolder);
             }
             string savePath = Path.Combine(metroidFolder, slotPath);
-            Debug.Log(savePath);
             FileStream stream = new FileStream(savePath, FileMode.Create);
             PersistentData data = new PersistentData(inventory, health, map, gun);
             formatter.Serialize(stream, data);

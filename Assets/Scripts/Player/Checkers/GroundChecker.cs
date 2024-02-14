@@ -16,7 +16,7 @@ namespace MetroidDX.Player
         [SerializeField, Range(.01f, .4f)] float checkDistance = .08f;
         [SerializeField, Range(.01f, .4f)] float wallDistance, wallEdgeOffset;
         [SerializeField, Range(.01f, 1f)] float frontDownwardsCheck = .1f;
-        [SerializeField] UnityEvent OnGroundLand;
+        [SerializeField] PlayerController player;
         private Rigidbody2D rigid;
         private bool firstGround = true, firstAir, onEdge;
         private float curGroundDis;
@@ -199,7 +199,7 @@ namespace MetroidDX.Player
                         float x = transform.position.x;
                         transform.position = new(groundHit.point.x, transform.position.y);
                     }
-                    OnGroundLand?.Invoke();
+                    player.OnGroundLand();
                     curGroundDis = checkDistance;
                     firstGround = isGrounded = true;
                     rigid.velocity /= 2;

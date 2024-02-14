@@ -13,7 +13,7 @@ namespace MetroidDX.Data
         public static bool newGame, recentlyLoadedGame;
         public int CurrentSlot { get; set; }
         public PersistentData GameData { get; set; }
-        public GameObject CurrentScenario { get; set; }
+        public GameObject CurrentScenario { get; private set; }
         public CurrentZone Scenario { get; set; }
         public Vector2 Position { get; set; }
         public List<int> Tasks { get; private set; } = new();
@@ -83,9 +83,9 @@ namespace MetroidDX.Data
         {
             Destroy(CurrentScenario);
         }
-        public CurrentZone LoadScenarioToRuntimeData(AsyncOperationHandle<GameObject> obj)
+        public CurrentZone LoadScenarioToRuntimeData(GameObject scenario)
         {
-            CurrentScenario = obj.Result;
+            CurrentScenario = scenario;
             ScenarioInfo scn = CurrentScenario.GetComponent<ScenarioInfo>();
             string prefabPath = scn.PrefabPath;
             Scenario = new CurrentZone(prefabPath, scn.scenarioName);

@@ -224,19 +224,23 @@ namespace MetroidDX.Player
             HandCannonInput.instance.Enable();
             anim.speed = 1;
         }
-        public void OnElevator(Vector2 position)
+        private void SetGroundStateSave(Vector2 position)
         {
             FrontIdle(position);
-            anim.Play("Saved", 0, 0);
             GroundState = GroundState.Save;
+            anim.Play("Save", 0, 0);
+            GroundState = GroundState.Save;
+            AnimStates();
+        }
+        public void OnElevator(Vector2 position)
+        {
+            SetGroundStateSave(position);
             anim.speed = 0;
         }
         public void OnSave(Vector2 position, float time = 3)
         {
-            FrontIdle(position);
-            anim.Play("Save", 0, 0);
-            GroundState = GroundState.Save;
-            Invoke("StopAnimation", time);
+            SetGroundStateSave(position);
+            Invoke(nameof(StopAnimation), time);
         }
         public void OnWarp()
         {
@@ -246,17 +250,14 @@ namespace MetroidDX.Player
         }
         private void FrontIdle(Vector2 position)
         {
-            ResetState();
+            jumpController.StopJump();
             jumpController.ResetState();
-            PlayerControllerInput.instance.Disable();
+            ResetState();
+            SetTransformCenter(position);
             PlayerControllerInput.instance.Disable();
             HandCannonInput.instance.Disable();
-            SetTransformCenter(position);
-            rigid.velocity = Vector2.zero;
         }
-        /// <summary>
-        /// Animation event.
-        /// </summary>
+
         public void StopAnimation()
         {
             GroundState = GroundState.Stand;
@@ -264,6 +265,7 @@ namespace MetroidDX.Player
             Pause.current.Enable();
             PlayerControllerInput.instance.Enable();
             HandCannonInput.instance.Enable();
+
         }
 
         #region On ground methods
@@ -275,7 +277,16 @@ namespace MetroidDX.Player
 
         public void OnGroundLand()
         {
+            if (IsMorphballed)
+            {
+                jumpController.OnLandGround();
+                return;
+            }
+
             if (IsMorphballed || Status == Status.Stun || Status == Status.Hurt)
+                return;
+
+            if (GroundState == GroundState.Save)
                 return;
 
             GroundState = GroundState.Land;
@@ -302,7 +313,7 @@ namespace MetroidDX.Player
         {
             anim.SetBool(AnimatorHashes.Param_Morph, IsMorphballed);
             anim.SetBool(AnimatorHashes.Param_Crouch, IsCrouched);
-            anim.SetBool(AnimatorHashes.Param_Idle, !IsMoving || groundChecker.wallInFront);
+            anim.SetBool(AnimatorHashes.Param_Idle, !IsMoving || (groundChecker.wallInFront && isGrounded));
             anim.SetBool(AnimatorHashes.Param_IsGrounded, isGrounded);
             anim.SetBool(AnimatorHashes.Param_MoonWalk, IsMoonwalking);
             anim.SetBool(AnimatorHashes.Param_Stand, IsStanded);
