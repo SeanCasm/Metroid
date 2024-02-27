@@ -38,6 +38,7 @@ namespace MetroidDX.Player
         public bool PreparedToShoot { get; private set; }
         private bool canShootBeams = true;
         private Coroutine fillingCoroutine;
+
         //0: missiles, 1: super missiles, 2: super bombs, 3: bouncing bomb
         public Dictionary<int, LimitedAmmo> limitedAmmo { get; set; } = new();
         void Start()
@@ -94,9 +95,9 @@ namespace MetroidDX.Player
             pressCount = -1;
             DisableSelection();
         }
+        public bool MissilesReserveIsFulled => limitedAmmo[0].isFullCapacity;
         public void InvokeOnStand() => OnStand?.Invoke();
         public void TakeFromCrystalFlash(int id) => limitedAmmo[id].Take(1);
-        public int AmmoRemaining(int id) => limitedAmmo[id].remainingToMax;
         public void UpdateMissiles(int amount) => limitedAmmo[0].Add(amount);
         public void UpdateSupers(int amount) => limitedAmmo[1].Add(amount);
         public void UpdateSuperBombs(int amount) => limitedAmmo[2].Add(amount);

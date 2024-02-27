@@ -16,7 +16,7 @@ namespace MetroidDX.Game.Interactable
             bool isPlayer = collision.CompareTag("Player");
             if (!isPlayer)
                 return;
-            if (isOpenedFirstTime)
+            if (isAlreadyOpened)
                 base.OpenDoor();
             else
             {

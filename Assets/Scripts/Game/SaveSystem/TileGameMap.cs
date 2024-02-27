@@ -31,14 +31,5 @@ namespace MetroidDX.Game.Map
         {
             return (TileName, (int)AreaType, HasItemGathered, IsExplored, posX, posY, Doors);
         }
-        private List<(string side, string doorType)> ConvertDoorList()
-        {
-            List<(string side, string doorType)> doorList = new();
-            Doors.ForEach(door =>
-            {
-                doorList.Add((door.side, door.doorType.ToString()));
-            });
-            return doorList;
-        }
     }
 }

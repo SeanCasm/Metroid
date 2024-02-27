@@ -252,7 +252,7 @@ namespace MetroidDX.Player
             }
             GameEvents.instance.UpdateHealth(MyHealth, CurrentETanks, HealthRounds);
         }
-        private void OnDeath()
+        private new void OnDeath()
         {
             player.SetDeathState();
             CancelInvoke();

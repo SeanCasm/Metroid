@@ -46,28 +46,31 @@ namespace MetroidDX.Game.Scenario
         }
         protected void OnTriggerEnter2D(Collider2D col)
         {
-            if (col.CompareTag("Player"))
+            print(col);
+            if (col.CompareTag(Utilities.playerTag))
             {
-                ApplySlow(col);
+                ApplySlow(col.GetComponentInParent<ISlowable>());
                 if (skinSwapper == null)
                     skinSwapper = col.GetComponentInParent<SkinSwapper>();
                 skinSwapper.OnGravitySelected += PlayerUsingGravity;
             }
             else if (col.CompareTag("Enemy"))
             {
-                ApplySlow(col);
+                ApplySlow(col.GetComponentInParent<ISlowable>());
             }
         }
         protected void OnTriggerExit2D(Collider2D col)
         {
-            if (col.CompareTag("Player"))
+            if (col.CompareTag(Utilities.playerTag))
             {
-                RevokeSlow(col);
+                var slowComponent = col.GetComponentInParent<ISlowable>();
+                RevokeSlow(slowComponent);
                 skinSwapper.OnGravitySelected -= PlayerUsingGravity;
             }
             else if (col.CompareTag("Enemy"))
             {
-                RevokeSlow(col);
+                var slowComponent = col.GetComponentInParent<ISlowable>();
+                RevokeSlow(slowComponent);
             }
         }
         protected void OnDisable()
@@ -75,20 +78,20 @@ namespace MetroidDX.Game.Scenario
             if (skinSwapper)
                 skinSwapper.OnGravitySelected -= PlayerUsingGravity;
         }
-        private void PlayerUsingGravity(bool isUsing, Collider2D coll)
+        private void PlayerUsingGravity(bool isUsing, ISlowable coll)
         {
             if (isUsing)
                 RevokeSlow(coll);
             else
                 ApplySlow(coll);
         }
-        protected void RevokeSlow(Collider2D col)
+        protected void RevokeSlow(ISlowable coll)
         {
-            col.GetComponentInParent<ISlowable>().RevokeSlow();
+            coll.RevokeSlow();
         }
-        protected void ApplySlow(Collider2D col)
+        protected void ApplySlow(ISlowable col)
         {
-            col.GetComponentInParent<ISlowable>().ApplySlow(slow);
+            col.ApplySlow(slow);
         }
     }
 }

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3617536517308293426}
   - component: {fileID: 5824931190671287815}
   - component: {fileID: 4765088120888929904}
-  m_Layer: 4
+  m_Layer: 0
   m_Name: Water_particles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4850,8 +4850,8 @@ GameObject:
   m_Component:
   - component: {fileID: 6055311865289496189}
   - component: {fileID: 6055311865289496178}
-  - component: {fileID: 2410361669073808930}
-  m_Layer: 4
+  - component: {fileID: 4657891319263248551}
+  m_Layer: 0
   m_Name: Top
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4925,7 +4925,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &2410361669073808930
+--- !u!114 &4657891319263248551
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4934,7 +4934,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6055311865289496188}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   frameRate: 3
@@ -4948,7 +4948,6 @@ MonoBehaviour:
   - {fileID: 38041873, guid: adbd40d2eaf837b4f974f63ee7ecc14d, type: 3}
   - {fileID: 1829619247, guid: adbd40d2eaf837b4f974f63ee7ecc14d, type: 3}
   killObject: 0
-  scaledTime: 1
 --- !u!1 &6055311865346689910
 GameObject:
   m_ObjectHideFlags: 0
@@ -4959,8 +4958,8 @@ GameObject:
   m_Component:
   - component: {fileID: 6055311865346689911}
   - component: {fileID: 6055311865346689908}
-  - component: {fileID: 3573023399221008227}
-  m_Layer: 4
+  - component: {fileID: 2569292802523931143}
+  m_Layer: 0
   m_Name: Bottom
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5034,7 +5033,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &3573023399221008227
+--- !u!114 &2569292802523931143
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5043,7 +5042,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6055311865346689910}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d23065fcbe1ea4d43bcb8affc523920e, type: 3}
+  m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   frameRate: 3
@@ -5057,7 +5056,6 @@ MonoBehaviour:
   - {fileID: 365482885, guid: adbd40d2eaf837b4f974f63ee7ecc14d, type: 3}
   - {fileID: -117392256, guid: adbd40d2eaf837b4f974f63ee7ecc14d, type: 3}
   killObject: 0
-  scaledTime: 1
 --- !u!1 &6055311866231588143
 GameObject:
   m_ObjectHideFlags: 0
@@ -5235,7 +5233,8 @@ GameObject:
   m_Component:
   - component: {fileID: 6055311866919507503}
   - component: {fileID: 3072756352884867655}
-  m_Layer: 4
+  - component: {fileID: 5949993445411242848}
+  m_Layer: 0
   m_Name: Water
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5302,3 +5301,30 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!50 &5949993445411242848
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6055311866919507497}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 5

@@ -200,7 +200,7 @@ namespace MetroidDX.Player
             if (ItemIsSelected(3))
             {
                 skin.SetGravitySuit(true);
-                playerController.RecoverSpeed();
+                playerController.RevokeSlow();
                 buttonEssentials.SetButton(3, true);
             }
             else

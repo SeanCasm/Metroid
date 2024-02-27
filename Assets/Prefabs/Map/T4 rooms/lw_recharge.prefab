@@ -45,18 +45,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49b945fe4bc68284cb9cf29e5626b0e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  localTilemap: {fileID: 6192928729680540396}
   topDoorConfig:
-    orientedHere: 0
     doorType: 0
   rightDoorConfig:
-    orientedHere: 1
     doorType: 1
   bottomDoorConfig:
-    orientedHere: 0
     doorType: 0
   leftDoorConfig:
-    orientedHere: 0
     doorType: 0
   areaType: 4
 --- !u!61 &8590628211795210433
@@ -115,6 +110,7 @@ GameObject:
   - component: {fileID: 6192928729680540370}
   - component: {fileID: 6192928729680540396}
   - component: {fileID: 6192928729680540371}
+  - component: {fileID: -6122966608417753821}
   m_Layer: 1
   m_Name: lw_recharge
   m_TagString: Untagged
@@ -339,3 +335,15 @@ TilemapRenderer:
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
   m_MaskInteraction: 0
+--- !u!114 &-6122966608417753821
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6192928729680540369}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41866c91b98e5144493988ac6c6533d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

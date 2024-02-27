@@ -17,8 +17,7 @@ namespace MetroidDX.Enemies
         [SerializeField] bool canFlip;
         private Collider2D hurtbox;
         private bool wallInFront, onSlope, positionFix;
-        public bool facingRight => dir == 1;
-        public bool isGrounded { get; private set; }
+        public bool IsFacingRight => dir == 1;
         protected int upsideDown = 1;
         private float dir;
         private Vector2 slopePerp;
@@ -41,7 +40,7 @@ namespace MetroidDX.Enemies
         }
         protected void CheckWall()
         {
-            Vector2 boxCastOrigin = new Vector2(
+            Vector2 boxCastOrigin = new(
                 hurtbox.bounds.center.x + hurtbox.bounds.extents.x * dir
                 , hurtbox.bounds.center.y
             );
@@ -85,8 +84,8 @@ namespace MetroidDX.Enemies
         protected void CheckGround()
         {
             Bounds boxBounds = hurtbox.bounds;
-            Vector2 groundBox = new Vector2(boxBounds.center.x, boxBounds.center.y - boxBounds.extents.y * upsideDown);
-            Vector2 frontRay = new Vector2(boxBounds.center.x + boxBounds.extents.x * dir, boxBounds.center.y - boxBounds.extents.y * upsideDown);
+            Vector2 groundBox = new(boxBounds.center.x, boxBounds.center.y - boxBounds.extents.y * upsideDown);
+            Vector2 frontRay = new(boxBounds.center.x + boxBounds.extents.x * dir, boxBounds.center.y - boxBounds.extents.y * upsideDown);
             RaycastHit2D frontHit = Physics2D.Raycast(frontRay, -transform.up, frontDownwardsCheck, groundLayer);
             RaycastHit2D middleHit = Physics2D.Raycast(groundBox, -transform.up, checkDistance, groundLayer);
 
@@ -102,14 +101,13 @@ namespace MetroidDX.Enemies
             Debug.DrawRay(frontRay, -transform.up * frontDownwardsCheck, Color.yellow);
             Debug.DrawRay(groundBox, -transform.up * checkDistance, Color.blue);
 
-            Vector2 boxSize = new Vector2(hurtbox.bounds.size.x - sideMargin, checkDistance);
+            Vector2 boxSize = new(hurtbox.bounds.size.x - sideMargin, checkDistance);
             Debug.DrawRay(groundBox - boxSize / 2f, Vector2.right * boxSize.x, Color.green);
             Debug.DrawRay(groundBox + boxSize / 2f, Vector2.left * boxSize.x, Color.green);
             Debug.DrawRay(groundBox - boxSize / 2f, Vector2.up * boxSize.y, Color.green);
             Debug.DrawRay(groundBox + boxSize / 2f, Vector2.down * boxSize.y, Color.green);
 #endif
 
-            isGrounded = groundHit.collider != null;
             if (!frontHit.collider)
             {
                 Flip();
@@ -124,11 +122,11 @@ namespace MetroidDX.Enemies
                     midGroundAngle *= -1;
                 midGroundAngle = Mathf.RoundToInt(midGroundAngle);
                 onSlope = midGroundAngle != 0;
-                transform.position = new Vector3(transform.position.x, middleHit.point.y);
+                transform.position = new(transform.position.x, middleHit.point.y);
             }
             if (!positionFix && onSlope)
             {
-                transform.position = new Vector3(transform.position.x, middleHit.point.y);
+                transform.position = new(transform.position.x, middleHit.point.y);
                 positionFix = true;
             }
             else if (!onSlope && positionFix)

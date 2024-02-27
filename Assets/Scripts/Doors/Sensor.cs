@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using MetroidDX.Data;
 using MetroidDX.Events;
+using MetroidDX.Player;
 
 namespace MetroidDX.Game.Interactable
 {
@@ -15,26 +16,24 @@ namespace MetroidDX.Game.Interactable
         [SerializeField] protected int weaponTierToUnlock;
         [SerializeField] Color blueDoorColor, lockColor;
         [SerializeField] AudioSource audioSource;
-        [SerializeField] Warp doorWarp;
         SpriteRenderer sRen;
         protected Animator _animator;
-        public AudioClip clip;
-        public AudioClip clip2;
-        protected bool isOpenedFirstTime, lockedByGadora;
-        private int id => transform.position.GetHashCode();
+        public AudioClip clip, clip2;
+        protected bool isAlreadyOpened, isLockedByGadora;
+        private int Id => transform.position.GetHashCode();
         private Color originalColor;
-        private bool isClosing;
         private string tileSide
         {
             get
             {
-                if (transform.parent.localScale.x == 1 && transform.parent.localRotation.z == 0)
+                float zRotation = transform.parent.eulerAngles.z;
+                if (zRotation == 0)
                     return "Left";
-                else if (transform.parent.localScale.x == -1 && transform.parent.localRotation.z == 0)
+                else if (zRotation == 180)
                     return "Right";
-                else if (transform.parent.localRotation.z == -90)
+                else if (zRotation == -90)
                     return "Top";
-                else if (transform.parent.localRotation.z == 90)
+                else if (zRotation == 90)
                     return "Bottom";
                 return "";
             }
@@ -42,22 +41,21 @@ namespace MetroidDX.Game.Interactable
         #region Unity Methods
         protected void Start()
         {
-            lockedByGadora = transform.Find("Gadora") != null;
+            isLockedByGadora = transform.Find("Gadora") != null;
             sRen = GetComponent<SpriteRenderer>();
             _animator = GetComponent<Animator>();
             originalColor = sRen.color;
-            CheckIfIsHorizontal();
             CloseAtRoomChange();
 
-            if (RuntimeData.instance.DoorExist(id))
+            if (RuntimeData.instance.DoorExist(Id))
             {
                 weaponTierToUnlock = 0;
                 sRen.color = blueDoorColor;
-                isOpenedFirstTime = true;
+                isAlreadyOpened = true;
                 bossDoor = false;
                 GameEvents.instance.DoorOpened(transform.position, tileSide);
             }
-            if (bossDoor && !RuntimeData.instance.DoorExist(id))
+            if (bossDoor && !RuntimeData.instance.DoorExist(Id))
                 LockDoor();
 
         }
@@ -66,30 +64,21 @@ namespace MetroidDX.Game.Interactable
             if (bossDoor)
                 return;
 
-            IPlayerWeapon pWeapon = collision?.GetComponent<IPlayerWeapon>();
-            if (pWeapon != null)
+            bool hasPlayerWeapon = collision.TryGetComponent(out IPlayerWeapon pWeapon);
+            if (hasPlayerWeapon)
             {
                 if (pWeapon.weaponTier == weaponTierToUnlock)
                     OpenDoor();
-                else if (pWeapon.weaponTier != weaponTierToUnlock && weaponHint != null && !isOpenedFirstTime)
+                else if (pWeapon.weaponTier != weaponTierToUnlock && weaponHint != null && !isAlreadyOpened)
                     ShowHint();
             }
         }
         #endregion
-        private void CheckIfIsHorizontal()
-        {
-            if (transform.parent.localScale.x == 1 && transform.parent.localRotation.z == 0)
-                doorWarp.IsHorizontal = true;
-            else if (transform.parent.localScale.x == -1 && transform.parent.localRotation.z == 0)
-                doorWarp.IsHorizontal = true;
-            else if (transform.parent.localRotation.z == -90)
-                doorWarp.IsHorizontal = false;
-            else if (transform.parent.localRotation.z == 90)
-                doorWarp.IsHorizontal = false;
-        }
+
         protected void CloseAtRoomChange()
         {
-            Vector2 playerPos = GameEssentials.current.playerController.TransformCenter;
+            var player = GameObject.FindGameObjectWithTag("Player");
+            Vector2 playerPos = player.GetComponent<PlayerController>().TransformCenter;
             float playerDis = Vector2.Distance(playerPos, transform.position);
             if (playerDis < 1)
                 Close();
@@ -99,7 +88,7 @@ namespace MetroidDX.Game.Interactable
             _animator.SetTrigger("Detect");
             SetNewDoor();
             GameEvents.instance.DoorOpened(transform.position, tileSide);
-            isOpenedFirstTime = true;
+            isAlreadyOpened = true;
         }
         protected void ShowHint()
         {
@@ -107,9 +96,9 @@ namespace MetroidDX.Game.Interactable
         }
         private void SetNewDoor()
         {
-            if (!RuntimeData.instance.DoorExist(id))
+            if (!RuntimeData.instance.DoorExist(Id))
             {
-                RuntimeData.instance.AddDoor(id);
+                RuntimeData.instance.AddDoor(Id);
                 weaponTierToUnlock = 0;
             }
         }
@@ -136,7 +125,6 @@ namespace MetroidDX.Game.Interactable
         }
         private void Close()
         {
-            isClosing = true;
             closeEvent.Invoke();
             _animator.SetTrigger("Close");
             Invoke(nameof(PlayClosingAudioDelayed), .1f);
@@ -148,7 +136,6 @@ namespace MetroidDX.Game.Interactable
         }
         void Closed()
         {
-            isClosing = false;
         }
     }
 }

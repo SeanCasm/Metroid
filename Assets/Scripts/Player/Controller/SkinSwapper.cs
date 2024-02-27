@@ -19,7 +19,7 @@ namespace MetroidDX.Player
         public List<Suit> suitsSelected = new();
         public Suit CurrentSuit { get; private set; }
         public event Action<bool> OnVariaSelected;
-        public event Action<bool, Collider2D> OnGravitySelected;
+        public event Action<bool, ISlowable> OnGravitySelected;
         public bool IsUsingVaria => UsingSomeSuit("Varia");
         public bool IsUsingGravity => UsingSomeSuit("Gravity");
         public bool IsUsingAlpha => UsingSomeSuit("Alpha");
@@ -58,7 +58,7 @@ namespace MetroidDX.Player
         public void SetGravitySuit(bool equip)
         {
             gravity.equipped = equip;
-            OnGravitySelected?.Invoke(equip, pCont.capsule);
+            OnGravitySelected?.Invoke(equip, pCont);
             SetCurrentSuit(gravity);
         }
         private void SetCurrentSuit(Suit newSuit)

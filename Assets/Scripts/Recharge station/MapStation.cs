@@ -14,7 +14,7 @@ namespace MetroidDX.Game.Scenario
     /// </summary>
     public class MapStation : Station
     {
-        [SerializeField] List<string> keys = new List<string>() { };
+        [SerializeField] string label = "terminal_1";
         private int id => transform.position.GetHashCode();
         private bool active = true;
         private new void Awake()
@@ -33,11 +33,9 @@ namespace MetroidDX.Game.Scenario
         {
             if (other.CompareTag("Player") && active)
             {
-                groundChecker = other.GetComponentInParent<Player.GroundChecker>();
-
                 base.OnTriggerEnter2D(other);
 
-                if (groundChecker.isGrounded && pCont.GroundState == GroundState.Stand)
+                if (IsPreparedToInteract)
                 {
                     base.EnableAnimation();
                     Invoke(nameof(Completed), 2.5f);
@@ -56,7 +54,7 @@ namespace MetroidDX.Game.Scenario
             FadeAnimationCanvas.instance.StartFadeIn(
                 () =>
                 {
-                    GameEvents.instance.MapTerminal(keys);
+                    GameEvents.instance.MapTerminal(label);
                     Time.timeScale = 0;
                     FadeAnimationCanvas.instance.StartFadeOut();
 

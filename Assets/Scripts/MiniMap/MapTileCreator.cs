@@ -17,6 +17,7 @@ namespace MetroidDX.Game.Map
             {DoorType.Missile,"#FF12DA"},
             {DoorType.SuperMissile,"#7AFF00"},
             {DoorType.SuperBomb,"#FF9A00"},
+            {DoorType.KeycardRed,"#FF0002"},
         };
         public MapTileCreator(Tilemap mainTilemap, List<(string side, DoorType doorType)> doors, Vector3Int cellPos)
         {

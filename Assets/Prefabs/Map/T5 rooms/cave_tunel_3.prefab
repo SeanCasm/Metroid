@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3289456481806297576}
   - component: {fileID: 156140719811245793}
   - component: {fileID: 1922996660018339073}
+  - component: {fileID: -8264187771721935322}
   m_Layer: 1
   m_Name: cave_tunel_3
   m_TagString: Untagged
@@ -26,7 +27,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2423033206616744007}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.2, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 3.2, y: 2.4, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -46,7 +47,7 @@ Tilemap:
   m_GameObject: {fileID: 2423033206616744007}
   m_Enabled: 1
   m_Tiles:
-  - first: {x: -7, y: -3, z: 0}
+  - first: {x: -9, y: -3, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 13
@@ -56,7 +57,7 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: -6, y: -3, z: 0}
+  - first: {x: -8, y: -3, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 12
@@ -66,17 +67,17 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: -7, y: -2, z: 0}
+  - first: {x: -9, y: -2, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 6
-      m_TileSpriteIndex: 8
+      m_TileSpriteIndex: 10
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: -6, y: -2, z: 0}
+  - first: {x: -8, y: -2, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 10
@@ -133,12 +134,12 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 0
     m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 1
     m_Data: {fileID: -1076255589, guid: f6a3120d302f89c41a9e9acf9fe391a3, type: 3}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
   - m_RefCount: 1
     m_Data: {fileID: 984848865, guid: f6a3120d302f89c41a9e9acf9fe391a3, type: 3}
   - m_RefCount: 1
@@ -240,6 +241,18 @@ TilemapRenderer:
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
   m_MaskInteraction: 0
+--- !u!114 &-8264187771721935322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2423033206616744007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41866c91b98e5144493988ac6c6533d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1304925470877952376
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -314,7 +327,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7648724723882398642, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.5
+      value: -8.5
       objectReference: {fileID: 0}
     - target: {fileID: 7648724723882398642, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
       propertyPath: m_LocalPosition.y
@@ -436,7 +449,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7648724723882398642, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.5
+      value: -8.5
       objectReference: {fileID: 0}
     - target: {fileID: 7648724723882398642, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
       propertyPath: m_LocalPosition.y
@@ -558,7 +571,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7648724723882398642, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.5
+      value: -7.5
       objectReference: {fileID: 0}
     - target: {fileID: 7648724723882398642, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
       propertyPath: m_LocalPosition.y
@@ -680,7 +693,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7648724723882398642, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.5
+      value: -7.5
       objectReference: {fileID: 0}
     - target: {fileID: 7648724723882398642, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
       propertyPath: m_LocalPosition.y

@@ -11,7 +11,6 @@ namespace MetroidDX.Player
         public int actualAmmo { get; private set; }
         public bool isFullCapacity { get => maxAmmo == actualAmmo; }
         public bool hasAmmo { get => actualAmmo > 0; }
-        public int remainingToMax => maxAmmo - actualAmmo;
         public int actualReserve { get; set; }
         public int maxReserve { get; set; }
         #endregion

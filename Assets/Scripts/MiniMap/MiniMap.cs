@@ -1,6 +1,4 @@
-using System.Collections;
 using System.Collections.Generic;
-using MetroidDX.Events;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -8,7 +6,6 @@ namespace MetroidDX.Game.Map
 {
     public class MiniMap : MonoBehaviour
     {
-        [SerializeField] Tilemap localTilemap;
         public DoorConfig topDoorConfig;
         public DoorConfig rightDoorConfig;
         public DoorConfig bottomDoorConfig;
@@ -25,15 +22,13 @@ namespace MetroidDX.Game.Map
         public bool explored { get; private set; }
         public bool itemCollected { get; private set; }
         public Tile tile { get; set; }
-        public Vector3Int cellPos { get; private set; }
+        public Vector3Int cellPos { get; set; }
         public List<(string side, DoorType doorType)> Doors { get; private set; } = new();
         private Collider2D box;
         private bool playerInside;
         private void OnEnable()
         {
             box = GetComponent<Collider2D>();
-            cellPos = Utilities.TiledPosition(transform.position);
-            tile = localTilemap.GetTile<Tile>(cellPos);
             ConfigDoorListToSave();
         }
         private void ConfigDoorListToSave()
@@ -47,14 +42,6 @@ namespace MetroidDX.Game.Map
             if (leftDoorConfig.orientedHere)
                 Doors.Add(("Left", leftDoorConfig.doorType));
         }
-        public void PrepareForMapStation()
-        {
-            Vector3Int m = Utilities.TiledPosition(transform.position);
-            tile = localTilemap.GetTile<Tile>(m);
-            cellPos = localTilemap.WorldToCell(transform.position);
-        }
-        //TODO: rehacer deteccion del player en collider
-
         private void OnTriggerStay2D(Collider2D other)
         {
             if (other.CompareTag("Player") && !playerInside)
@@ -63,8 +50,8 @@ namespace MetroidDX.Game.Map
                     other.bounds.min.y > box.bounds.min.y &&
                     other.bounds.max.y < box.bounds.max.y)
                 {
-                    tile = localTilemap.GetTile<Tile>(cellPos);
-                    GameEvents.instance.MapUpdate(this);
+                    // tile = localTilemap.GetTile<Tile>(cellPos);
+                    // GameEvents.instance.MapUpdate(this);
                     explored = true;
                     playerInside = true;
                 }
@@ -81,12 +68,12 @@ namespace MetroidDX.Game.Map
     [System.Serializable]
     public struct DoorConfig
     {
-        public bool orientedHere;
+        public readonly bool orientedHere;
         public DoorType doorType;
-        public DoorConfig(bool orientedHere, DoorType doorType)
+        public DoorConfig(DoorType doorType)
         {
-            this.orientedHere = orientedHere;
             this.doorType = doorType;
+            orientedHere = doorType != DoorType.None;
         }
     }
     public enum AreaType

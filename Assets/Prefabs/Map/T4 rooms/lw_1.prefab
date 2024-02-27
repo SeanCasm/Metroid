@@ -26,7 +26,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 526879888235922229}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 23.5, y: 3.5, z: 0}
+  m_LocalPosition: {x: 17.5, y: 3.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -45,20 +45,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49b945fe4bc68284cb9cf29e5626b0e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  localTilemap: {fileID: 1451033030104284086}
   topDoorConfig:
-    orientedHere: 0
     doorType: 0
   rightDoorConfig:
-    orientedHere: 0
     doorType: 0
   bottomDoorConfig:
-    orientedHere: 0
     doorType: 0
   leftDoorConfig:
-    orientedHere: 0
     doorType: 0
-  areaType: 0
+  areaType: 2
 --- !u!61 &5168596387853642183
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -130,7 +125,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 574682476012602792}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 24.5, y: 5.5, z: 0}
+  m_LocalPosition: {x: 18.5, y: 5.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -149,18 +144,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49b945fe4bc68284cb9cf29e5626b0e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  localTilemap: {fileID: 1451033030104284086}
   topDoorConfig:
-    orientedHere: 0
     doorType: 0
   rightDoorConfig:
-    orientedHere: 0
     doorType: 0
   bottomDoorConfig:
-    orientedHere: 0
     doorType: 0
   leftDoorConfig:
-    orientedHere: 0
     doorType: 0
   areaType: 0
 --- !u!61 &8728083254611666281
@@ -234,7 +224,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1252983936126691858}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 21.5, y: 5.5, z: 0}
+  m_LocalPosition: {x: 15.5, y: 5.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -253,18 +243,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49b945fe4bc68284cb9cf29e5626b0e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  localTilemap: {fileID: 1451033030104284086}
   topDoorConfig:
-    orientedHere: 0
     doorType: 0
   rightDoorConfig:
-    orientedHere: 0
     doorType: 0
   bottomDoorConfig:
-    orientedHere: 0
     doorType: 0
   leftDoorConfig:
-    orientedHere: 0
     doorType: 0
   areaType: 1
 --- !u!61 &4602044432216683592
@@ -323,6 +308,7 @@ GameObject:
   - component: {fileID: 1451033030104284040}
   - component: {fileID: 1451033030104284086}
   - component: {fileID: 1451033030104284041}
+  - component: {fileID: 5988348602314107894}
   m_Layer: 1
   m_Name: lw_1
   m_TagString: Untagged
@@ -338,7 +324,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1451033030104284043}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -19.2, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 3.2, y: 2.4, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -370,7 +356,7 @@ Tilemap:
   m_GameObject: {fileID: 1451033030104284043}
   m_Enabled: 1
   m_Tiles:
-  - first: {x: 21, y: 2, z: 0}
+  - first: {x: 15, y: 2, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 10
@@ -380,7 +366,7 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: 22, y: 2, z: 0}
+  - first: {x: 16, y: 2, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 10
@@ -390,7 +376,7 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: 23, y: 2, z: 0}
+  - first: {x: 17, y: 2, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 10
@@ -400,17 +386,17 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: 24, y: 2, z: 0}
+  - first: {x: 18, y: 2, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 7
-      m_TileSpriteIndex: 9
+      m_TileSpriteIndex: 10
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: 21, y: 3, z: 0}
+  - first: {x: 15, y: 3, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 14
@@ -420,7 +406,7 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: 22, y: 3, z: 0}
+  - first: {x: 16, y: 3, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 9
@@ -430,7 +416,7 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: 23, y: 3, z: 0}
+  - first: {x: 17, y: 3, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 9
@@ -440,17 +426,17 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: 24, y: 3, z: 0}
+  - first: {x: 18, y: 3, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 8
-      m_TileSpriteIndex: 10
+      m_TileIndex: 5
+      m_TileSpriteIndex: 9
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: 21, y: 4, z: 0}
+  - first: {x: 15, y: 4, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 13
@@ -460,7 +446,7 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: 22, y: 4, z: 0}
+  - first: {x: 16, y: 4, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 15
@@ -470,7 +456,7 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: 23, y: 4, z: 0}
+  - first: {x: 17, y: 4, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 15
@@ -480,7 +466,7 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: 24, y: 4, z: 0}
+  - first: {x: 18, y: 4, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 11
@@ -490,7 +476,7 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: 21, y: 5, z: 0}
+  - first: {x: 15, y: 5, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 16
@@ -500,7 +486,7 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: 22, y: 5, z: 0}
+  - first: {x: 16, y: 5, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 6
@@ -510,7 +496,7 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: 23, y: 5, z: 0}
+  - first: {x: 17, y: 5, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 6
@@ -520,7 +506,7 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: 24, y: 5, z: 0}
+  - first: {x: 18, y: 5, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 12
@@ -542,14 +528,14 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 0
     m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
+  - m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: 363f5278f15571243b6b4ddabfbcf0da, type: 2}
   - m_RefCount: 2
     m_Data: {fileID: 11400000, guid: 7eee264b44c131142af44c89b1bd3e8a, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: 8687f1417ffffd9498eae452af808a74, type: 2}
-  - m_RefCount: 1
-    m_Data: {fileID: 11400000, guid: 42fc776ab2951384cba7cffbc8c87cc7, type: 2}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 2
     m_Data: {fileID: 11400000, guid: 4d43c78ddf7646e45ab2fca087d7c2bb, type: 2}
   - m_RefCount: 3
@@ -586,9 +572,9 @@ Tilemap:
   - m_RefCount: 0
     m_Data: {fileID: 0}
   - m_RefCount: 1
-    m_Data: {fileID: -1077833138, guid: f6a3120d302f89c41a9e9acf9fe391a3, type: 3}
+    m_Data: {fileID: -1856158457, guid: f6a3120d302f89c41a9e9acf9fe391a3, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: -184777964, guid: f6a3120d302f89c41a9e9acf9fe391a3, type: 3}
+    m_Data: {fileID: -1077833138, guid: f6a3120d302f89c41a9e9acf9fe391a3, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: 782504404, guid: f6a3120d302f89c41a9e9acf9fe391a3, type: 3}
   - m_RefCount: 1
@@ -696,6 +682,18 @@ TilemapRenderer:
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
   m_MaskInteraction: 0
+--- !u!114 &5988348602314107894
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1451033030104284043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41866c91b98e5144493988ac6c6533d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2856823419661153214
 GameObject:
   m_ObjectHideFlags: 0
@@ -722,7 +720,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2856823419661153214}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 23.5, y: 5.5, z: 0}
+  m_LocalPosition: {x: 17.5, y: 5.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -741,18 +739,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49b945fe4bc68284cb9cf29e5626b0e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  localTilemap: {fileID: 1451033030104284086}
   topDoorConfig:
-    orientedHere: 0
     doorType: 0
   rightDoorConfig:
-    orientedHere: 0
     doorType: 0
   bottomDoorConfig:
-    orientedHere: 0
     doorType: 0
   leftDoorConfig:
-    orientedHere: 0
     doorType: 0
   areaType: 0
 --- !u!61 &3742959058307367576
@@ -826,7 +819,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6248173585783531496}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 21.5, y: 3.5, z: 0}
+  m_LocalPosition: {x: 15.5, y: 3.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -845,18 +838,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49b945fe4bc68284cb9cf29e5626b0e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  localTilemap: {fileID: 1451033030104284086}
   topDoorConfig:
-    orientedHere: 0
     doorType: 0
   rightDoorConfig:
-    orientedHere: 0
     doorType: 0
   bottomDoorConfig:
-    orientedHere: 0
     doorType: 0
   leftDoorConfig:
-    orientedHere: 1
     doorType: 1
   areaType: 0
 --- !u!61 &3957155351762221467
@@ -930,7 +918,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7683156695387130205}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 22.5, y: 5.5, z: 0}
+  m_LocalPosition: {x: 16.5, y: 5.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -949,18 +937,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49b945fe4bc68284cb9cf29e5626b0e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  localTilemap: {fileID: 1451033030104284086}
   topDoorConfig:
-    orientedHere: 0
     doorType: 0
   rightDoorConfig:
-    orientedHere: 0
     doorType: 0
   bottomDoorConfig:
-    orientedHere: 0
     doorType: 0
   leftDoorConfig:
-    orientedHere: 0
     doorType: 0
   areaType: 0
 --- !u!61 &603136186981630487
@@ -1034,7 +1017,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7979086044702583737}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 22.5, y: 4.5, z: 0}
+  m_LocalPosition: {x: 16.5, y: 4.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1053,18 +1036,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49b945fe4bc68284cb9cf29e5626b0e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  localTilemap: {fileID: 1451033030104284086}
   topDoorConfig:
-    orientedHere: 0
     doorType: 0
   rightDoorConfig:
-    orientedHere: 0
     doorType: 0
   bottomDoorConfig:
-    orientedHere: 0
     doorType: 0
   leftDoorConfig:
-    orientedHere: 0
     doorType: 0
   areaType: 0
 --- !u!61 &7979086044702583739
@@ -1138,7 +1116,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7979086044759665431}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 21.5, y: 4.5, z: 0}
+  m_LocalPosition: {x: 15.5, y: 4.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1157,18 +1135,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49b945fe4bc68284cb9cf29e5626b0e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  localTilemap: {fileID: 1451033030104284086}
   topDoorConfig:
-    orientedHere: 0
     doorType: 0
   rightDoorConfig:
-    orientedHere: 0
     doorType: 0
   bottomDoorConfig:
-    orientedHere: 0
     doorType: 0
   leftDoorConfig:
-    orientedHere: 0
     doorType: 0
   areaType: 0
 --- !u!61 &7979086044759665433
@@ -1242,7 +1215,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7979086044777249675}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 24.5, y: 4.5, z: 0}
+  m_LocalPosition: {x: 18.5, y: 4.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1261,18 +1234,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49b945fe4bc68284cb9cf29e5626b0e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  localTilemap: {fileID: 1451033030104284086}
   topDoorConfig:
-    orientedHere: 0
     doorType: 0
   rightDoorConfig:
-    orientedHere: 1
     doorType: 1
   bottomDoorConfig:
-    orientedHere: 0
     doorType: 0
   leftDoorConfig:
-    orientedHere: 0
     doorType: 0
   areaType: 0
 --- !u!61 &7979086044777249677
@@ -1346,7 +1314,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7979086045183283181}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 22.5, y: 3.5, z: 0}
+  m_LocalPosition: {x: 16.5, y: 3.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1365,18 +1333,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49b945fe4bc68284cb9cf29e5626b0e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  localTilemap: {fileID: 1451033030104284086}
   topDoorConfig:
-    orientedHere: 0
     doorType: 0
   rightDoorConfig:
-    orientedHere: 0
     doorType: 0
   bottomDoorConfig:
-    orientedHere: 0
     doorType: 0
   leftDoorConfig:
-    orientedHere: 0
     doorType: 0
   areaType: 0
 --- !u!61 &7979086045183283183
@@ -1450,7 +1413,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7979086045228657261}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 23.5, y: 4.5, z: 0}
+  m_LocalPosition: {x: 17.5, y: 4.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1469,18 +1432,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49b945fe4bc68284cb9cf29e5626b0e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  localTilemap: {fileID: 1451033030104284086}
   topDoorConfig:
-    orientedHere: 0
     doorType: 0
   rightDoorConfig:
-    orientedHere: 0
     doorType: 0
   bottomDoorConfig:
-    orientedHere: 0
     doorType: 0
   leftDoorConfig:
-    orientedHere: 0
     doorType: 0
   areaType: 0
 --- !u!61 &7979086045228657263
@@ -1554,7 +1512,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7979086045278566047}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 23.5, y: 2.5, z: 0}
+  m_LocalPosition: {x: 17.5, y: 2.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1573,18 +1531,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49b945fe4bc68284cb9cf29e5626b0e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  localTilemap: {fileID: 1451033030104284086}
   topDoorConfig:
-    orientedHere: 0
     doorType: 0
   rightDoorConfig:
-    orientedHere: 0
     doorType: 0
   bottomDoorConfig:
-    orientedHere: 0
     doorType: 0
   leftDoorConfig:
-    orientedHere: 0
     doorType: 0
   areaType: 0
 --- !u!61 &7979086045278566017
@@ -1658,7 +1611,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7979086045325706216}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 22.5, y: 2.5, z: 0}
+  m_LocalPosition: {x: 16.5, y: 2.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1677,18 +1630,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49b945fe4bc68284cb9cf29e5626b0e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  localTilemap: {fileID: 1451033030104284086}
   topDoorConfig:
-    orientedHere: 0
     doorType: 0
   rightDoorConfig:
-    orientedHere: 0
     doorType: 0
   bottomDoorConfig:
-    orientedHere: 0
     doorType: 0
   leftDoorConfig:
-    orientedHere: 0
     doorType: 0
   areaType: 1
 --- !u!61 &7979086045325706218
@@ -1762,7 +1710,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7979086045900002892}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 21.5, y: 2.5, z: 0}
+  m_LocalPosition: {x: 15.5, y: 2.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1781,18 +1729,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49b945fe4bc68284cb9cf29e5626b0e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  localTilemap: {fileID: 1451033030104284086}
   topDoorConfig:
-    orientedHere: 0
     doorType: 0
   rightDoorConfig:
-    orientedHere: 0
     doorType: 0
   bottomDoorConfig:
-    orientedHere: 0
     doorType: 0
   leftDoorConfig:
-    orientedHere: 0
     doorType: 0
   areaType: 0
 --- !u!61 &7979086045900002894
@@ -1866,7 +1809,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7979086046247331272}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 24.5, y: 2.5, z: 0}
+  m_LocalPosition: {x: 18.5, y: 2.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1885,18 +1828,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49b945fe4bc68284cb9cf29e5626b0e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  localTilemap: {fileID: 1451033030104284086}
   topDoorConfig:
-    orientedHere: 0
     doorType: 0
   rightDoorConfig:
-    orientedHere: 0
     doorType: 0
   bottomDoorConfig:
-    orientedHere: 0
     doorType: 0
   leftDoorConfig:
-    orientedHere: 0
     doorType: 0
   areaType: 0
 --- !u!61 &7979086046247331274
@@ -1970,7 +1908,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7979086046321679702}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 24.5, y: 3.5, z: 0}
+  m_LocalPosition: {x: 18.5, y: 3.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1989,18 +1927,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49b945fe4bc68284cb9cf29e5626b0e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  localTilemap: {fileID: 1451033030104284086}
   topDoorConfig:
-    orientedHere: 0
     doorType: 0
   rightDoorConfig:
-    orientedHere: 0
     doorType: 0
   bottomDoorConfig:
-    orientedHere: 0
     doorType: 0
   leftDoorConfig:
-    orientedHere: 0
     doorType: 0
   areaType: 0
 --- !u!61 &7979086046321679704

@@ -17,7 +17,7 @@ namespace MetroidDX.Enemies.IA
         private float wallAngle, slopeAngle, curSpeed;
         private bool wallInFront, fall;
         private int side = 1;
-        private bool isWalking => walkBehaviour == WalkBehaviour.OnWalk;
+        private bool IsWalking => walkBehaviour == WalkBehaviour.OnWalk;
         #endregion
         #region Unity Methods
         protected new void OnEnable()
@@ -39,6 +39,8 @@ namespace MetroidDX.Enemies.IA
         protected new void Awake()
         {
             base.Awake();
+            RaycastHit2D midHit = Physics2D.Raycast(transform.position, -transform.up, .16f, groundLayer);
+            transform.position = midHit.point;
             side = leftDirection ? -1 : 1;
             movementDir = transform.right * side;
             curSpeed = speed;
@@ -53,7 +55,7 @@ namespace MetroidDX.Enemies.IA
             if (!fall)
             {
                 movementDir = transform.right * side;
-                if (!Physics2D.Raycast(floorCorner.position, -transform.up, floorAware, groundLayer) && isWalking)
+                if (!Physics2D.Raycast(floorCorner.position, -transform.up, floorAware, groundLayer) && IsWalking)
                 {
                     base.SetVelocity(Vector2.zero);
                     walkBehaviour = WalkBehaviour.OnRotation;
@@ -66,7 +68,7 @@ namespace MetroidDX.Enemies.IA
                     }
                 }
                 else
-                if (Physics2D.Raycast(groundUnder.position, -transform.up, floorAware, groundLayer) && isWalking)
+                if (Physics2D.Raycast(groundUnder.position, -transform.up, floorAware, groundLayer) && IsWalking)
                 {
                     CheckAlign();
                     CheckWall();

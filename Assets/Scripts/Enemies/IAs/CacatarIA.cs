@@ -5,11 +5,9 @@ namespace MetroidDX.Enemies.IA
     {
         [SerializeField] float cooldownTime = 2.5f;
         [SerializeField] Pool bulletPool;
-        public GameObject bulletPrefab;
         private bool canAttack = true;
         private Transform shootPoint;
         private GameObject[] bulletArray = new GameObject[5];
-        private Weapon[] bulletComponent = new Weapon[5];
         new void Awake()
         {
             base.Awake();
@@ -64,6 +62,7 @@ namespace MetroidDX.Enemies.IA
         public void Shoot()
         {
             base.PlayAttackClip();
+            Weapon[] bulletComponent = new Weapon[5];
 
             for (int i = 0; i < 5; i++)
             {

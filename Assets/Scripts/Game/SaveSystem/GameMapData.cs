@@ -7,6 +7,8 @@ using MetroidDX.Data;
 using MetroidDX.Events;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
+using Unity.Mathematics;
+using MetroidDX.Player;
 
 namespace MetroidDX.Game.Map
 {
@@ -70,12 +72,6 @@ namespace MetroidDX.Game.Map
                     UpdateTileRegistered(miniMap);
             }
         }
-        private void UpdateTileFromTerminal(MiniMap miniMap)
-        {
-            if (!miniMap.explored)
-                TileRegister(miniMap, true);
-        }
-
         #region Private Methods
         private void UpdateTileRegistered(MiniMap miniMap)
         {
@@ -135,7 +131,7 @@ namespace MetroidDX.Game.Map
             if (t != null)
             {
                 TileBase tile = mainTilemap.GetTile(m);
-                MapTileCreator mapTileCreator = new MapTileCreator(mainTilemap, t.Doors, t.position);
+                MapTileCreator mapTileCreator = new(mainTilemap, t.Doors, t.position);
                 mapTileCreator.CreateItem(true);
                 itemTilemap.SetTile(t.position, tile);
                 t.HasItemGathered = true;
@@ -153,44 +149,39 @@ namespace MetroidDX.Game.Map
                 mainTilemap.SetTile(t.position, tile);
             }
         }
-        void UpdateMapFromTerminal(List<string> rooms)
+        void UpdateMapFromTerminal(string label)
         {
-            StartCoroutine(nameof(LoadAssets), rooms);
+            StartCoroutine(nameof(LoadAssets), label);
         }
-        IEnumerator LoadAssets(List<string> rooms)
+        IEnumerator LoadAssets(string label)
         {
-            loadHandle = Addressables.LoadAssetsAsync<GameObject>(rooms, Callback, Addressables.MergeMode.Intersection);
-            yield return loadHandle;
-            Addressables.Release(loadHandle);
+            var keys = new List<string>() { label };
+            loadHandle = Addressables.LoadAssetsAsync<GameObject>(keys, Callback, Addressables.MergeMode.Intersection);
+            yield return new WaitUntil(() => loadHandle.Status == AsyncOperationStatus.Succeeded);
 
-            void Callback(GameObject obj)
-            {
-                if (obj.name != currentArea.name)
-                    StartCoroutine(nameof(LoadMapTileWithDelay), obj);
-                else
-                    StartCoroutine(nameof(LoadMapTileWithDelay), currentArea);
-            }
+            Addressables.Release(loadHandle);
         }
-        IEnumerator LoadMapTileWithDelay(GameObject obj)
+
+        void Callback(GameObject mapPrefab)
         {
-            GameObject t = Instantiate(obj, transform.position, Quaternion.identity, transform);
-            yield return t;
-            MiniMap[] minimaps = t.GetComponentsInChildren<MiniMap>();
-            yield return minimaps;
-            foreach (MiniMap m in minimaps)
+            var mapInstantiated = Instantiate(mapPrefab, Vector2.zero, Quaternion.identity, transform);
+            var miniMapTileSetter = mapInstantiated.GetComponent<MiniMapTileSetter>().minimap;
+
+            foreach (var m in miniMapTileSetter)
             {
                 if (!tiles.Exists(item => item.position == m.cellPos))
-                    UpdateTileFromTerminal(m);
+                {
+                    if (!m.explored)
+                        TileRegister(m, true);
+                }
             }
-            Destroy(t);
+            Destroy(mapInstantiated);
         }
+
         #endregion
         public void LoadMap(PersistentData data)
         {
             var tileInfo = data.tileInfo;
-            Vector2 spawn = new(data.position[0], data.position[1]);
-            Vector3Int m = mainTilemap.WorldToCell(spawn);
-            // playerIcon.position = new Vector2(m.x + .5f * 3.2f, m.y + .5f * 2.4f);
             for (int i = 0; i < tileInfo.Count; i++)
             {
                 tiles.Add(new TileGameMap(

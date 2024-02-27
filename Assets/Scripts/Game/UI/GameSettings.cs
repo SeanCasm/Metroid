@@ -12,59 +12,56 @@ public class GameSettings : MonoBehaviour
     [SerializeField] RenderPipelineAsset[] qualityLevels;
     [SerializeField] AudioSource soundSource, musicSource;
     private float volumeLevel, musicLevel;
-    private const string soundVolume = "SE volume";
-    private const string musicVolume = "MU volume";
     private const string fullScreen = "fullScreen";
-
     private void Start()
     {
         LoadSettings();
 
         soundSource.ignoreListenerPause = true;
         musicSource.ignoreListenerPause = true;
-        if (PlayerPrefs.HasKey(soundVolume))
+        if (PlayerPrefs.HasKey(Utilities.volumeMixerName))
         {
-            volumeLevel = PlayerPrefs.GetFloat(soundVolume);
-            audioMixer.SetFloat(soundVolume, Mathf.Log10(volumeLevel) * 20);
+            volumeLevel = PlayerPrefs.GetFloat(Utilities.volumeMixerName);
+            audioMixer.SetFloat(Utilities.volumeMixerName, Mathf.Log10(volumeLevel) * 20);
             soundSlider.value = volumeLevel;
 
         }
-        else audioMixer.SetFloat(soundVolume, Mathf.Log10(initialVolumeLevel) * 20);
+        else audioMixer.SetFloat(Utilities.volumeMixerName, Mathf.Log10(initialVolumeLevel) * 20);
 
-        if (PlayerPrefs.HasKey(musicVolume))
+        if (PlayerPrefs.HasKey(Utilities.musicMixerVolume))
         {
-            musicLevel = PlayerPrefs.GetFloat(musicVolume);
-            musicMixer.SetFloat(musicVolume, Mathf.Log10(musicLevel) * 20);
+            musicLevel = PlayerPrefs.GetFloat(Utilities.musicMixerVolume);
+            musicMixer.SetFloat(Utilities.musicMixerVolume, Mathf.Log10(musicLevel) * 20);
             musicSlider.value = musicLevel;
 
         }
-        else musicMixer.SetFloat(musicVolume, Mathf.Log10(initialVolumeLevel) * 20);
+        else musicMixer.SetFloat(Utilities.musicMixerVolume, Mathf.Log10(initialVolumeLevel) * 20);
     }
     #region Sounds volume
     public void SetEffectsVolume(float volume)
     {
         float newVol = Mathf.Log10(volume) * 20;
-        audioMixer.SetFloat(soundVolume, volumeLevel = newVol);
-        PlayerPrefs.SetFloat(soundVolume, volume);
+        audioMixer.SetFloat(Utilities.volumeMixerName, volumeLevel = newVol);
+        PlayerPrefs.SetFloat(Utilities.volumeMixerName, volume);
         soundSource.Play();
     }
     public void SetEffectsVolume(bool mute)
     {
-        if (mute) audioMixer.SetFloat(soundVolume, -80);
-        else audioMixer.SetFloat(soundVolume, volumeLevel);
+        if (mute) audioMixer.SetFloat(Utilities.volumeMixerName, -80);
+        else audioMixer.SetFloat(Utilities.volumeMixerName, volumeLevel);
     }
     #endregion
     #region Music volume
     public void SetMusicVolume(bool decrease)
     {
-        if (decrease) musicMixer.SetFloat(musicVolume, -40);
-        else musicMixer.SetFloat(musicVolume, musicLevel);
+        if (decrease) musicMixer.SetFloat(Utilities.musicMixerVolume, -40);
+        else musicMixer.SetFloat(Utilities.musicMixerVolume, musicLevel);
     }
     public void SetMusicVolume(float volume)
     {
         float newVol = Mathf.Log10(volume) * 20;
-        musicMixer.SetFloat(musicVolume, musicLevel = newVol);
-        PlayerPrefs.SetFloat(musicVolume, volume);
+        musicMixer.SetFloat(Utilities.musicMixerVolume, musicLevel = newVol);
+        PlayerPrefs.SetFloat(Utilities.musicMixerVolume, volume);
         musicSource.Play();
     }
     #endregion

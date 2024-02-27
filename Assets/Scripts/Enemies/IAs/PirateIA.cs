@@ -61,9 +61,9 @@ namespace MetroidDX.Enemies.IA
         {
             float playerX = pDetect.GetPlayerTransformCenter().x;
             float selfX = transform.position.x;
-            if (playerX < selfX && facingRight)
+            if (playerX < selfX && IsFacingRight)
                 Flip();
-            else if (playerX > selfX && !facingRight)
+            else if (playerX > selfX && !IsFacingRight)
                 Flip();
         }
         protected void LateUpdate() => anim.SetBool("Idle", pDetect.Detected || isAttacking);
@@ -78,9 +78,9 @@ namespace MetroidDX.Enemies.IA
             if (pDetect.Detected)
                 return;
 
-            if (side < transform.position.x && facingRight)
+            if (side < transform.position.x && IsFacingRight)
                 Flip();
-            else if (side > transform.position.x && !facingRight)
+            else if (side > transform.position.x && !IsFacingRight)
                 Flip();
         }
 

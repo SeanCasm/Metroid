@@ -26,7 +26,12 @@ namespace MetroidDX.Game.Scenario
         {
             if (other.CompareTag("Player"))
             {
-                pCont = other.GetComponentInParent<PlayerController>();
+                if (groundChecker == null)
+                    groundChecker = other.GetComponentInParent<Player.GroundChecker>();
+
+                if (pCont == null)
+                    pCont = other.GetComponentInParent<PlayerController>();
+
                 if (!groundChecker.isGrounded || !pCont.IsStanded)
                     return;
 
@@ -37,12 +42,12 @@ namespace MetroidDX.Game.Scenario
                 if (playerOnRight && pCont.LeftLook)
                 {
                     armRight.SetActive(true);
-                    pCont.SetTransformCenter(new Vector3(groundPivotR.position.x, playerYPosition));
+                    pCont.SetTransformPosition(new Vector3(groundPivotR.position.x, playerYPosition));
                 }
                 else if (playerOnLeft && !pCont.LeftLook)
                 {
                     armLeft.SetActive(true);
-                    pCont.SetTransformCenter(new Vector3(groundPivotL.position.x, playerYPosition));
+                    pCont.SetTransformPosition(new Vector3(groundPivotL.position.x, playerYPosition));
                 }
 
                 pCont.ResetState();
@@ -50,6 +55,7 @@ namespace MetroidDX.Game.Scenario
         }
         protected void Completed(string msg)
         {
+            StopAllCoroutines();
             MessageHandler.instance.SetMessage($"{msg}", 2f, icon);
             StartCoroutine(nameof(WaitForRefillEndCompleted));
         }
@@ -58,6 +64,8 @@ namespace MetroidDX.Game.Scenario
             animator.SetBool("Activate", true);
             StartCoroutine(nameof(WaitForRefillStartCompleted));
         }
+        protected bool IsPreparedToInteract
+            => groundChecker.isGrounded && pCont.GroundState == GroundState.Stand;
         IEnumerator WaitForRefillStartCompleted()
         {
             PlayRefillStart();
@@ -74,6 +82,7 @@ namespace MetroidDX.Game.Scenario
         }
         private void PlayRefillLoop()
         {
+            audioSource.Stop();
             audioSource.loop = true;
             audioSource.clip = refillLoop;
             audioSource.Play();
@@ -86,6 +95,7 @@ namespace MetroidDX.Game.Scenario
         }
         private void PlayRefillEnd()
         {
+            audioSource.Stop();
             audioSource.loop = false;
             audioSource.clip = refillEnd;
             audioSource.Play();

@@ -8,8 +8,9 @@ namespace MetroidDX.Game
         {
             if (collision.CompareTag("Enemy"))
             {
-                collision.TryGetComponent<FishIA>(out FishIA fish);
-                fish?.BackToSpawn();
+                bool hasFishScript = collision.TryGetComponent(out FishIA fish);
+                if (hasFishScript)
+                    fish.BackToSpawn();
             }
         }
     }

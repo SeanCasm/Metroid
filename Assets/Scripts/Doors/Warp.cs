@@ -15,16 +15,31 @@ namespace MetroidDX.Game.Interactable
         [SerializeField] AssetReference nextzone;
         [SerializeField] AudioMixerGroup sounds;
         [SerializeField] Transform exit, camSlide;
-        [SerializeField] float upsideDownYOffset = .1f, upwardsYOffset = 0;
         private PlayerController playerController;
-        private float volume;
-        public bool IsHorizontal { get; set; }
+        private float volume, verticalOffset;
+        private bool isHorizontal;
+        private void Start()
+        {
+            CheckIfIsHorizontal();
+        }
+        private void CheckIfIsHorizontal()
+        {
+            float zRotation = transform.parent.eulerAngles.z;
+            isHorizontal = zRotation == 0 || zRotation == 180;
+            bool isLookingDown = zRotation == -90;
+
+            if (zRotation == -90 || zRotation == 90)
+                isHorizontal = false;
+
+            if (!isHorizontal)
+                verticalOffset = isLookingDown ? .32f : -.16f;
+        }
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.CompareTag("Player"))
             {
-                sounds.audioMixer.GetFloat("SE volume", out volume);
-                sounds.audioMixer.SetFloat("SE volume", -80);
+                sounds.audioMixer.GetFloat(Utilities.volumeMixerName, out volume);
+                sounds.audioMixer.SetFloat(Utilities.volumeMixerName, -80);
                 playerController = other.GetComponentInParent<PlayerController>();
                 playerController.OnWarp();
                 Pause.current.Disable();
@@ -32,22 +47,17 @@ namespace MetroidDX.Game.Interactable
                 FadeAnimationWorld.instance.StartFadeIn(
                     () =>
                     {
-                        Vector2 posUpside = new(playerController.transform.position.x, exit.position.y - upsideDownYOffset);
-                        Vector2 posUpwards = new(playerController.transform.position.x, exit.position.y - upwardsYOffset);
-                        switch (transform.eulerAngles.z)
+                        float xPosition = exit.position.x;
+                        float yPosition = playerController.TransformPosition.y;
+                        if (!isHorizontal)
                         {
-                            case 0:
-                                playerController.SetTransformCenter(new Vector3(exit.position.x, playerController.transform.position.y, 0));
-                                break;
-                            case 90:
-                                playerController.SetTransformCenter(posUpside);
-                                break;
-                            case 270:
-                                playerController.SetTransformCenter(posUpwards);
-                                break;
+                            xPosition = playerController.TransformPosition.x;
+                            yPosition = exit.position.y + verticalOffset;
                         }
+                        Vector2 newPosition = new(xPosition, yPosition);
+                        playerController.SetTransformPosition(newPosition);
                         nextzone.InstantiateAsync().Completed += (AsyncOperationHandle<GameObject> g) => { SetCurrentScenario(g); };
-                        GameEvents.instance.DoorEnter(camSlide.position, FadeOut, IsHorizontal);
+                        GameEvents.instance.DoorEnter(camSlide.position, FadeOut, isHorizontal);
                     }
                 );
             }
@@ -58,7 +68,7 @@ namespace MetroidDX.Game.Interactable
                 () =>
                 {
                     Time.timeScale = 1;
-                    sounds.audioMixer.SetFloat("SE volume", volume);
+                    sounds.audioMixer.SetFloat(Utilities.volumeMixerName, volume);
                     Pause.current.Enable();
                     playerController.enabled = true;
                 }

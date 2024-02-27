@@ -33,7 +33,7 @@ namespace MetroidDX.Events
         public event Action<int, bool> OnUpdateAmmoSelection;
         public event Action<MiniMap> OnMapUpdate;
         public event Action<CurrentZone> OnRoomChange;
-        public event Action<List<string>> OnMapTerminalStarted;
+        public event Action<string> OnMapTerminalStarted;
         public event Action OnMapTerminalCompleted;
         public Action<Vector2> OnMissileImpact;
         public Action<Vector2> OnCrumble;
@@ -60,11 +60,11 @@ namespace MetroidDX.Events
         {
             OnDoorOpened?.Invoke(pos, tileSide);
         }
-        public void MapTerminal(List<string> rooms)
+        public void MapTerminal(string label)
         {
             if (OnMapTerminalStarted != null)
             {
-                OnMapTerminalStarted(rooms);
+                OnMapTerminalStarted(label);
                 OnMapTerminalCompleted();
             }
         }

@@ -59,13 +59,9 @@ namespace MetroidDX.Events
             obj.GetComponent<SuperBomb>().MultiplyCurrentDamage(3);
             obj.GetComponent<Animator>().SetTrigger("Explode");
             PlayerController p = GameEssentials.current.playerController;
-            playerHitbox = p.gameObject.GetChild(0).GetChild(0).GetComponent<Collider2D>();
-            playerHitbox.enabled = false;
-            p.enabled = false;
-            p.SetDamageState(0, true);
-            Invoke(nameof(EnablePlayerHitbox), 2f);
+            PlayerKnockBack knockBack = p.GetComponentInChildren<PlayerKnockBack>();
+            knockBack.PowerBombHit(obj.transform.position.x);
         }
-        private void EnablePlayerHitbox() => playerHitbox.enabled = true;
         private IEnumerator DestroyObjects()
         {
             for (int i = 0; i < objectsToDestroy.Length; i++)

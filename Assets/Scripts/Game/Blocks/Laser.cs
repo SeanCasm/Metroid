@@ -7,7 +7,7 @@ namespace MetroidDX.Game.Scenario
     {
         [SerializeField] float resizeTime;
         [SerializeField] float idleTime = 3, blindSpeed = .025f;
-        [SerializeField] ParticleSystem particleSystem;
+        [SerializeField] ParticleSystem particles;
         [SerializeField] bool permaActive;
         [Tooltip("Loopable pattern list")]
         [SerializeField] List<Position> pattern = new();
@@ -43,7 +43,7 @@ namespace MetroidDX.Game.Scenario
         {
             float speed = height / resizeTime;
             float dissolveSpeed = 1 / resizeTime;
-            float rateOverTime = particleSystem.emission.rateOverTime.constant;
+            float rateOverTime = this.particles.emission.rateOverTime.constant;
             float particles = rateOverTime / resizeTime;
             UpdateQueue();
             yield return new WaitForSeconds(idleTime);
@@ -104,13 +104,13 @@ namespace MetroidDX.Game.Scenario
         }
         private void UpdateParticlesEmission(float particles)
         {
-            var emission = particleSystem.emission;
+            var emission = this.particles.emission;
             float x = emission.rateOverTime.constant;
             emission.rateOverTime = x + particles * Time.deltaTime;
         }
         private void ClampParticlesEmission(float value)
         {
-            var emission = particleSystem.emission;
+            var emission = particles.emission;
             emission.rateOverTime = value;
         }
         private void UpdateQueue()

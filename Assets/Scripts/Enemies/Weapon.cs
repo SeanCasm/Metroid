@@ -20,7 +20,7 @@ namespace MetroidDX.Enemies
         [SerializeField] bool dropeable;
         [SerializeField] DropProbs dropProbs;
         public Transform parent { get; set; }
-        protected void OnEnable()
+        protected new void OnEnable()
         {
             if (startSound != null) Instantiate(startSound);
             Invoke("BackToShootPoint", lifeTime);
@@ -31,16 +31,15 @@ namespace MetroidDX.Enemies
         }
         protected void BackToShootPoint()
         {
-            if (!pooleable)
+            if (parent == null || !pooleable)
             {
                 Destroy(gameObject);
+                return;
             }
-            else
-            {
-                transform.position = parent.position;
-                transform.SetParent(parent);
-                gameObject.SetActive(false);
-            }
+
+            transform.position = parent.position;
+            transform.SetParent(parent);
+            gameObject.SetActive(false);
         }
 
         protected void OnTriggerEnter2D(Collider2D collision)

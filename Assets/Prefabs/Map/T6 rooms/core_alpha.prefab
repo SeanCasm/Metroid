@@ -45,18 +45,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49b945fe4bc68284cb9cf29e5626b0e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  localTilemap: {fileID: 2514705102346093534}
   topDoorConfig:
-    orientedHere: 0
     doorType: 0
   rightDoorConfig:
-    orientedHere: 0
     doorType: 0
   bottomDoorConfig:
-    orientedHere: 0
     doorType: 0
   leftDoorConfig:
-    orientedHere: 1
     doorType: 2
   areaType: 1
 --- !u!61 &1082171079188266515
@@ -115,6 +110,7 @@ GameObject:
   - component: {fileID: 2514705102346093536}
   - component: {fileID: 2514705102346093534}
   - component: {fileID: 2514705102346093537}
+  - component: {fileID: 9115563237475310234}
   m_Layer: 1
   m_Name: core_alpha
   m_TagString: Untagged
@@ -336,6 +332,18 @@ TilemapRenderer:
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
   m_MaskInteraction: 0
+--- !u!114 &9115563237475310234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2514705102346093539}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41866c91b98e5144493988ac6c6533d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &9099531886873117014
 GameObject:
   m_ObjectHideFlags: 0
@@ -381,18 +389,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49b945fe4bc68284cb9cf29e5626b0e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  localTilemap: {fileID: 2514705102346093534}
   topDoorConfig:
-    orientedHere: 1
     doorType: 1
   rightDoorConfig:
-    orientedHere: 0
     doorType: 0
   bottomDoorConfig:
-    orientedHere: 0
     doorType: 0
   leftDoorConfig:
-    orientedHere: 0
     doorType: 0
   areaType: 0
 --- !u!61 &9099531886873117012
