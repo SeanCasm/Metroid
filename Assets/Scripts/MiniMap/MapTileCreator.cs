@@ -11,7 +11,6 @@ namespace MetroidDX.Game.Map
         Tilemap mainTilemap;
         readonly List<(string side, DoorType doorType)> doors = new();
         Vector3Int cellPos;
-        bool created;
         readonly Dictionary<DoorType, string> doorColorPalette = new(){
             {DoorType.Blue,"#42ADFF"},
             {DoorType.Missile,"#FF12DA"},
@@ -87,11 +86,8 @@ namespace MetroidDX.Game.Map
             }
             doorTex.Apply();
         }
-        public void CreateDoor(bool fromLoadGame = false)
+        public void CreateDoor()
         {
-            if (created)
-                return;
-
             (Tilemap doorTilemap, Texture2D doorTex) = CreateTile();
             Sprite sprite = Sprite.Create(doorTex, new Rect(0, 0, 8, 8), Vector2.one / 2, 8);
 
@@ -110,7 +106,6 @@ namespace MetroidDX.Game.Map
             Tile doorTile = ScriptableObject.CreateInstance<Tile>();
             doorTile.sprite = sprite;
             doorTilemap.SetTile(cellPos, doorTile);
-            created = true;
         }
         private (Tilemap, Texture2D) CreateTile()
         {

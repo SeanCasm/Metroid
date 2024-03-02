@@ -3,16 +3,18 @@ using MetroidDX.Player;
 using UnityEngine;
 using MetroidDX.Game.UI;
 using System.Collections;
+using UnityEngine.Events;
 
 namespace MetroidDX.Game.Scenario
 {
     public class Station : MonoBehaviour
     {
-        [SerializeField] AudioSource audioSource;
+        [SerializeField] protected AudioSource audioSource;
         [SerializeField] Sprite icon;
         [SerializeField] AudioClip refillStart, refillLoop, refillEnd;
         [SerializeField] protected GameObject armRight, armLeft;
         [SerializeField] protected Transform groundPivotR, groundPivotL;
+        [SerializeField] UnityEvent onActivated;
         protected Player.GroundChecker groundChecker;
         protected PlayerController pCont;
         protected Animator animator;
@@ -58,6 +60,7 @@ namespace MetroidDX.Game.Scenario
             StopAllCoroutines();
             MessageHandler.instance.SetMessage($"{msg}", 2f, icon);
             StartCoroutine(nameof(WaitForRefillEndCompleted));
+
         }
         protected void EnableAnimation()
         {
@@ -72,13 +75,12 @@ namespace MetroidDX.Game.Scenario
             yield return new WaitUntil(() => !audioSource.isPlaying);
             PlayRefillLoop();
         }
-        IEnumerator WaitForRefillEndCompleted()
+        protected virtual IEnumerator WaitForRefillEndCompleted()
         {
             PlayRefillEnd();
             yield return new WaitUntil(() => !audioSource.isPlaying);
-            animator.SetBool("Activate", false);
             EnableInputs();
-            DisableArms();
+            Animation_Disable();
         }
         private void PlayRefillLoop()
         {
@@ -93,7 +95,7 @@ namespace MetroidDX.Game.Scenario
             audioSource.clip = refillStart;
             audioSource.Play();
         }
-        private void PlayRefillEnd()
+        protected void PlayRefillEnd()
         {
             audioSource.Stop();
             audioSource.loop = false;
@@ -106,10 +108,14 @@ namespace MetroidDX.Game.Scenario
             HandCannonInput.instance.Disable();
             Pause.current.Disable();
         }
-        protected void DisableArms()
+        protected void Animation_Disable()
         {
-            armLeft.SetActive(false);
-            armRight.SetActive(false);
+            animator.SetBool("Activate", false);
+        }
+        protected void DisableStation()
+        {
+            onActivated?.Invoke();
+            animator.enabled = false;
         }
         protected void EnableInputs()
         {

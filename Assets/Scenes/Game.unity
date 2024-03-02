@@ -10644,11 +10644,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1255841038, guid: 347762ab402225348919782621c565d3, type: 3}
       propertyPath: m_LocalScale.x
-      value: 22
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1255841038, guid: 347762ab402225348919782621c565d3, type: 3}
       propertyPath: m_LocalScale.y
-      value: 22
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
       propertyPath: pause
@@ -10675,9 +10675,21 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2073544766}
     - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
+      propertyPath: mapTilemap
+      value: 
+      objectReference: {fileID: 684591088}
+    - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
       propertyPath: rightArrow
       value: 
       objectReference: {fileID: 41605575}
+    - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
+      propertyPath: gameMapData
+      value: 
+      objectReference: {fileID: 684591089}
+    - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
+      propertyPath: newOrthoSize
+      value: 18.6
+      objectReference: {fileID: 0}
     - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
       propertyPath: fullscreenMap
       value: 
@@ -10690,6 +10702,26 @@ PrefabInstance:
       propertyPath: zoneNameField
       value: 
       objectReference: {fileID: 824309530}
+    - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
+      propertyPath: tilemaps.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
+      propertyPath: tilemaps.Array.data[0]
+      value: 
+      objectReference: {fileID: 684591092}
+    - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
+      propertyPath: tilemaps.Array.data[1]
+      value: 
+      objectReference: {fileID: 684591091}
+    - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
+      propertyPath: tilemaps.Array.data[2]
+      value: 
+      objectReference: {fileID: 684591090}
+    - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
+      propertyPath: tilemaps.Array.data[3]
+      value: 
+      objectReference: {fileID: 684591090}
     - target: {fileID: 1873314771, guid: 347762ab402225348919782621c565d3, type: 3}
       propertyPath: back.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -10816,6 +10848,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1255841038, guid: 347762ab402225348919782621c565d3, type: 3}
   m_PrefabInstance: {fileID: 684591085}
   m_PrefabAsset: {fileID: 0}
+--- !u!1839735485 &684591088 stripped
+Tilemap:
+  m_CorrespondingSourceObject: {fileID: 7289438451513172898, guid: 347762ab402225348919782621c565d3, type: 3}
+  m_PrefabInstance: {fileID: 684591085}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &684591089 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3018665796268293812, guid: 347762ab402225348919782621c565d3, type: 3}
@@ -10827,6 +10864,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8da214c203f2064fb5186f7ec551230, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!4 &684591090 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4034242874328274281, guid: 347762ab402225348919782621c565d3, type: 3}
+  m_PrefabInstance: {fileID: 684591085}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &684591091 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2103256795, guid: 347762ab402225348919782621c565d3, type: 3}
+  m_PrefabInstance: {fileID: 684591085}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &684591092 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3055958581278854958, guid: 347762ab402225348919782621c565d3, type: 3}
+  m_PrefabInstance: {fileID: 684591085}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &693996256
 GameObject:
   m_ObjectHideFlags: 0
@@ -28303,9 +28355,73 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1293546763}
     - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: enableHealthReserve.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
       propertyPath: supplyTextChange.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1144712872}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: enableHealthReserve.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: enableHealthReserve.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: enableHealthReserve.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1697063256}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: enableHealthReserve.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 541367679}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: enableHealthReserve.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: enableHealthReserve.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: enableHealthReserve.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: AddItem
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: enableHealthReserve.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: SetButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: enableHealthReserve.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MetroidDX.Game.UI.NotesMenu, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: enableHealthReserve.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: ButtonUtilities, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: enableHealthReserve.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 105
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: enableHealthReserve.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_IntArgument
+      value: 105
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: enableHealthReserve.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: enableHealthReserve.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: enableHealthReserve.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 1086071663, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
       propertyPath: m_Enabled
       value: 0

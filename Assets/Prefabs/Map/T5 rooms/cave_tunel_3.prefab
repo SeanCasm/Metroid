@@ -47,7 +47,27 @@ Tilemap:
   m_GameObject: {fileID: 2423033206616744007}
   m_Enabled: 1
   m_Tiles:
-  - first: {x: -9, y: -3, z: 0}
+  - first: {x: -8, y: -3, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 10
+      m_TileSpriteIndex: 10
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
+  - first: {x: -7, y: -3, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 11
+      m_TileSpriteIndex: 11
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
+  - first: {x: -8, y: -2, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 13
@@ -57,31 +77,11 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: -8, y: -3, z: 0}
+  - first: {x: -7, y: -2, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 12
       m_TileSpriteIndex: 12
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: -9, y: -2, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 6
-      m_TileSpriteIndex: 10
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: -8, y: -2, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 10
-      m_TileSpriteIndex: 11
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -101,22 +101,22 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 0
     m_Data: {fileID: 0}
-  - m_RefCount: 1
-    m_Data: {fileID: 11400000, guid: c516dc84c7de90e4583a71cf8b75d33f, type: 2}
   - m_RefCount: 0
     m_Data: {fileID: 0}
   - m_RefCount: 0
     m_Data: {fileID: 0}
   - m_RefCount: 0
     m_Data: {fileID: 0}
-  - m_RefCount: 1
-    m_Data: {fileID: 11400000, guid: 7771f4573eb24e14aae0cf77c9347bae, type: 2}
   - m_RefCount: 0
     m_Data: {fileID: 0}
   - m_RefCount: 1
-    m_Data: {fileID: 11400000, guid: 137d25db0f2a46040bbb3a7433711044, type: 2}
+    m_Data: {fileID: 11400000, guid: de0c5884f933c2748af46d3369c788ed, type: 2}
   - m_RefCount: 1
-    m_Data: {fileID: 11400000, guid: 33c27f7007baffe49bf60049c8b348b8, type: 2}
+    m_Data: {fileID: 11400000, guid: 8687f1417ffffd9498eae452af808a74, type: 2}
+  - m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: dfc748a49acc61244b1761b737871121, type: 2}
+  - m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: 57455a26a400df945bb247f380477604, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 0
     m_Data: {fileID: 0}
@@ -139,13 +139,13 @@ Tilemap:
   - m_RefCount: 0
     m_Data: {fileID: 0}
   - m_RefCount: 1
-    m_Data: {fileID: -1076255589, guid: f6a3120d302f89c41a9e9acf9fe391a3, type: 3}
+    m_Data: {fileID: 1399814256, guid: f6a3120d302f89c41a9e9acf9fe391a3, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: 984848865, guid: f6a3120d302f89c41a9e9acf9fe391a3, type: 3}
+    m_Data: {fileID: -1077833138, guid: f6a3120d302f89c41a9e9acf9fe391a3, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: -436961341, guid: f6a3120d302f89c41a9e9acf9fe391a3, type: 3}
+    m_Data: {fileID: -2035056476, guid: f6a3120d302f89c41a9e9acf9fe391a3, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: 1931360806, guid: f6a3120d302f89c41a9e9acf9fe391a3, type: 3}
+    m_Data: {fileID: -1661366567, guid: f6a3120d302f89c41a9e9acf9fe391a3, type: 3}
   m_TileMatrixArray:
   - m_RefCount: 4
     m_Data:
@@ -327,7 +327,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7648724723882398642, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -8.5
+      value: -7.5
       objectReference: {fileID: 0}
     - target: {fileID: 7648724723882398642, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
       propertyPath: m_LocalPosition.y
@@ -392,6 +392,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 156140719811245793}
     - target: {fileID: 1189538206101774161, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
+      propertyPath: leftDoorConfig
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1189538206101774161, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
       propertyPath: exploredColor.a
       value: 1
       objectReference: {fileID: 0}
@@ -449,7 +453,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7648724723882398642, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -8.5
+      value: -7.5
       objectReference: {fileID: 0}
     - target: {fileID: 7648724723882398642, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
       propertyPath: m_LocalPosition.y
@@ -571,7 +575,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7648724723882398642, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -7.5
+      value: -6.5
       objectReference: {fileID: 0}
     - target: {fileID: 7648724723882398642, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
       propertyPath: m_LocalPosition.y
@@ -693,7 +697,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7648724723882398642, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -7.5
+      value: -6.5
       objectReference: {fileID: 0}
     - target: {fileID: 7648724723882398642, guid: d2f0ef38d6dec7e459a08f546b282eaa, type: 3}
       propertyPath: m_LocalPosition.y

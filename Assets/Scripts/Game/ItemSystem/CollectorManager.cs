@@ -69,24 +69,13 @@ namespace MetroidDX.Game.Scenario.Items
                 case ReserveType.ReserveTank:
                     SetEnergyReserve(reserve);
                     break;
-                case ReserveType.ReserveMissile:
-                    SetAmmoReserve(0, reserve);
-                    break;
-                case ReserveType.ReserveSuper:
-                    SetAmmoReserve(1, reserve);
-                    break;
             }
             playerInventory.AddReserve(reserve.id);
             audioPlayer.clip = reserveAcquired;
             audioPlayer.Play();
             Destroy(reserve.gameObject);
         }
-        private void SetAmmoReserve(int limitedAmmoId, ReserveAcquired reserve)
-        {
-            gun.AddReserve(limitedAmmoId, reserve.Amount);
-            buttonEssentials.SetButton(reserve.itemInfo.id);
-            notesMenu.AddItem(reserve.itemInfo.id);
-        }
+
         private void SetEnergyReserve(ReserveAcquired reserve)
         {
             int id = reserve.itemInfo.id;

@@ -15,6 +15,7 @@ namespace MetroidDX.Player
         [SerializeField] Material freeze, defaultMaterial;
         [SerializeField] float invTime;
         [SerializeField] UnityEvent<int, int> supplyTextChange;
+        [SerializeField] UnityEvent enableHealthReserve;
         public int HealthRounds { get => ETanks + 1; }
         public int CurrentETanks { get; private set; }
         public bool HasMaxHealth => MyHealth * (CurrentETanks + 1) == HealthRounds * maxHealth;
@@ -80,6 +81,11 @@ namespace MetroidDX.Player
             CurrentETanks = data.currentETanks;
             MyHealth = data.health;
             maxHealth = data.maxHealth;
+            EMaxReserves = data.eMaxReserves;
+            EReserves = data.eReserves;
+            enableHealthReserve?.Invoke();
+            if (EMaxReserves > 0)
+                supplyTextChange?.Invoke(this.EReserves, this.EMaxReserves);
             GameEvents.instance.UpdateHealth(MyHealth, CurrentETanks, HealthRounds);
         }
         public void AddEnergyReserve(int amount)

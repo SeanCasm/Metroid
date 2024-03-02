@@ -10,11 +10,11 @@ namespace MetroidDX.Game.Map
         private void OnEnable()
         {
             tilemap = GetComponent<Tilemap>();
-            minimap = GetComponentsInChildren<MiniMap>(true);
+            minimap = GetComponentsInChildren<MiniMap>();
             foreach (var item in minimap)
             {
                 Vector3Int position = tilemap.WorldToCell(item.transform.position);
-                item.cellPos = position;
+                item.cellPosition = position;
                 item.tile = tilemap.GetTile<Tile>(position);
             }
         }

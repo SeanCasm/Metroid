@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MetroidDX.Events;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -6,23 +7,23 @@ namespace MetroidDX.Game.Map
 {
     public class MiniMap : MonoBehaviour
     {
-        public DoorConfig topDoorConfig;
-        public DoorConfig rightDoorConfig;
-        public DoorConfig bottomDoorConfig;
-        public DoorConfig leftDoorConfig;
+        [SerializeField] DoorType topDoorConfig;
+        [SerializeField] DoorType rightDoorConfig;
+        [SerializeField] DoorType bottomDoorConfig;
+        [SerializeField] DoorType leftDoorConfig;
         public AreaType areaType = AreaType.Default;
         public bool HasAnyDoor
         {
-            get => topDoorConfig.orientedHere
-             || rightDoorConfig.orientedHere
-             || bottomDoorConfig.orientedHere
-             || leftDoorConfig.orientedHere
+            get => topDoorConfig != DoorType.None
+             || rightDoorConfig != DoorType.None
+             || bottomDoorConfig != DoorType.None
+             || leftDoorConfig != DoorType.None
             ;
         }
         public bool explored { get; private set; }
         public bool itemCollected { get; private set; }
         public Tile tile { get; set; }
-        public Vector3Int cellPos { get; set; }
+        public Vector3Int cellPosition { get; set; }
         public List<(string side, DoorType doorType)> Doors { get; private set; } = new();
         private Collider2D box;
         private bool playerInside;
@@ -33,14 +34,14 @@ namespace MetroidDX.Game.Map
         }
         private void ConfigDoorListToSave()
         {
-            if (topDoorConfig.orientedHere)
-                Doors.Add(("Top", topDoorConfig.doorType));
-            if (rightDoorConfig.orientedHere)
-                Doors.Add(("Right", rightDoorConfig.doorType));
-            if (bottomDoorConfig.orientedHere)
-                Doors.Add(("Bottom", bottomDoorConfig.doorType));
-            if (leftDoorConfig.orientedHere)
-                Doors.Add(("Left", leftDoorConfig.doorType));
+            if (topDoorConfig != DoorType.None)
+                Doors.Add(("Top", topDoorConfig));
+            if (rightDoorConfig != DoorType.None)
+                Doors.Add(("Right", rightDoorConfig));
+            if (bottomDoorConfig != DoorType.None)
+                Doors.Add(("Bottom", bottomDoorConfig));
+            if (leftDoorConfig != DoorType.None)
+                Doors.Add(("Left", leftDoorConfig));
         }
         private void OnTriggerStay2D(Collider2D other)
         {
@@ -50,8 +51,7 @@ namespace MetroidDX.Game.Map
                     other.bounds.min.y > box.bounds.min.y &&
                     other.bounds.max.y < box.bounds.max.y)
                 {
-                    // tile = localTilemap.GetTile<Tile>(cellPos);
-                    // GameEvents.instance.MapUpdate(this);
+                    GameEvents.instance.MapUpdate(this);
                     explored = true;
                     playerInside = true;
                 }
@@ -65,17 +65,7 @@ namespace MetroidDX.Game.Map
         }
 
     }
-    [System.Serializable]
-    public struct DoorConfig
-    {
-        public readonly bool orientedHere;
-        public DoorType doorType;
-        public DoorConfig(DoorType doorType)
-        {
-            this.doorType = doorType;
-            orientedHere = doorType != DoorType.None;
-        }
-    }
+
     public enum AreaType
     {
         Default = 0, Item = 1, Save = 2, MapStation, RechargeStation, Elevator

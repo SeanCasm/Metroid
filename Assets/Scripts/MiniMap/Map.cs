@@ -9,16 +9,20 @@ using UnityEngine.UI;
 using MetroidDX.GameInput;
 using TMPro;
 using MetroidDX.Data;
+using UnityEngine.Tilemaps;
+using MetroidDX.Game.Map;
 
 public class Map : MonoBehaviour
 {
     [SerializeField] Pause pause;
     [SerializeField] GameObject minimapRender;
-    [SerializeField] float limitX, limitY;
     [SerializeField] float movementSpeed, newOrthoSize = 29;
     [SerializeField] UnityEvent back, enable;
     [SerializeField] GameObject upArrow, rightArrow, downArrow, leftArrow;
     [SerializeField] TextMeshProUGUI zoneNameField;
+    [SerializeField] Tilemap mapTilemap;
+    [SerializeField] Transform[] tilemaps;
+    [SerializeField] GameMapData gameMapData;
     [Header("Cameras")]
     [SerializeField] CinemachineVirtualCamera mapVCAM;
     [SerializeField] Camera mapMainCam;
@@ -26,10 +30,10 @@ public class Map : MonoBehaviour
     private float defaultOrthoSize;
     private Transform pointer;
     private RenderTexture mainCamRenderTex, expandedTexture;
-    private Vector2 initialPosition;
     private Transform trParent => mapVCAM.transform.parent;
     private AudioSource audioSource;
     private InputActionMap am;
+    private Vector3 cameraWorldBoundsMax, cameraWorldBoundsMin;
     private void Start()
     {
         audioSource = GetComponent<AudioSource>();
@@ -57,16 +61,26 @@ public class Map : MonoBehaviour
         am.FindAction("Submit").started -= OnSubmit;
         am.FindAction("Cancel").started -= OnCancel;
     }
+    void SetCameraBounds()
+    {
+        Bounds mapBounds = mapTilemap.localBounds;
+        cameraWorldBoundsMax = mapTilemap.transform.TransformPoint(mapBounds.max);
+        cameraWorldBoundsMin = mapTilemap.transform.TransformPoint(mapBounds.min);
+    }
     public void Button_Enable()
     {
+        foreach (var item in tilemaps)
+            item.localScale = Vector2.one * 2;
+
         enable?.Invoke();
+        SetCameraBounds();
         zoneNameField.text = RuntimeData.instance.Scenario.zoneName;
         mainCamRenderTex = mapMainCam.targetTexture;
         mapMainCam.targetTexture = expandedTexture;
         defaultOrthoSize = mapVCAM.m_Lens.OrthographicSize;
         mapVCAM.m_Lens.OrthographicSize = newOrthoSize;
         pointer = mapVCAM.Follow;
-        initialPosition = pointer.position;
+        gameMapData.ConfigPlayerIconOnMapMenu();
         mapVCAM.Follow = null;
         mapVCAM.transform.position = Vector3.back * 10;
         trParent.position = pointer.position;
@@ -77,7 +91,10 @@ public class Map : MonoBehaviour
     }
     public void Button_Disable()
     {
+        foreach (var item in tilemaps)
+            item.localScale = new(3.2f, 2.4f);
         StopAllCoroutines();
+        gameMapData.ConfigPlayerIconOnMapMenuOut();
         mapVCAM.Follow = pointer;
         mapMainCam.targetTexture = mainCamRenderTex;
         mapVCAM.m_Lens.OrthographicSize = defaultOrthoSize;
@@ -141,15 +158,17 @@ public class Map : MonoBehaviour
         while (x != 0)
         {
             PlayClip();
+            float xMaxLimit = cameraWorldBoundsMax.x;
+            float xMinLimit = cameraWorldBoundsMin.x;
             trParent.position = new Vector3(
-                Mathf.Clamp(trParent.position.x + (movementSpeed * x), pointer.position.x - limitX, pointer.position.x + limitX),
+                Mathf.Clamp(trParent.position.x + (movementSpeed * x), xMinLimit, xMaxLimit),
                 trParent.position.y,
                 0f
             );
-            if (trParent.position.x >= pointer.position.x + limitX) rightArrow.SetActive(false);
+            if (trParent.position.x >= xMaxLimit) rightArrow.SetActive(false);
             else rightArrow.SetActive(true);
 
-            if (trParent.position.x <= pointer.position.x - limitX) leftArrow.SetActive(false);
+            if (trParent.position.x <= xMinLimit) leftArrow.SetActive(false);
             else leftArrow.SetActive(true);
             yield return new WaitForEndOfFrame();
         }
@@ -159,15 +178,17 @@ public class Map : MonoBehaviour
         while (y != 0)
         {
             PlayClip();
+            float yMaxLimit = cameraWorldBoundsMax.y;
+            float yMinLimit = cameraWorldBoundsMin.y;
             trParent.position = new Vector3(
                 trParent.position.x,
-                Mathf.Clamp(trParent.position.y + (movementSpeed * y), pointer.position.y - limitY, pointer.position.y + limitY),
+                Mathf.Clamp(trParent.position.y + (movementSpeed * y), yMinLimit, yMaxLimit),
                 0f
             );
-            if (trParent.position.y >= pointer.position.y + limitY) upArrow.SetActive(false);
+            if (trParent.position.y >= yMaxLimit) upArrow.SetActive(false);
             else upArrow.SetActive(true);
 
-            if (trParent.position.y <= pointer.position.y - limitY) downArrow.SetActive(false);
+            if (trParent.position.y <= yMinLimit) downArrow.SetActive(false);
             else downArrow.SetActive(true);
             yield return new WaitForEndOfFrame();
         }

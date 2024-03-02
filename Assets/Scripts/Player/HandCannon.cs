@@ -11,6 +11,7 @@ using MetroidDX.GameInput;
 using MetroidDX.Events;
 using MetroidDX.Game.UI;
 using MetroidDX.Game;
+using MetroidDX.Game.Scenario.Items;
 
 namespace MetroidDX.Player
 {
@@ -201,12 +202,13 @@ namespace MetroidDX.Player
             limitedAmmo.Clear();
             foreach (KeyValuePair<int, (int, int)> item in data.ammunition)
             {
+                var ammo = new LimitedAmmo(false, item.Key, beams.limitedAmmo[item.Key], item.Value.Item1, item.Value.Item2);
+                int id = item.Key;
                 limitedAmmo.Add(
                     item.Key,
-                    new LimitedAmmo(false, item.Key, beams.limitedAmmo[item.Key], item.Value.Item1, item.Value.Item2)
+                    ammo
                 );
             }
-
         }
         public void SetBeam()
         {
@@ -325,54 +327,6 @@ namespace MetroidDX.Player
             if (context.interaction is HoldInteraction)
                 DisableSelection(true);
         }
-        public void AddReserve(int id, int amount)
-        {
-            if (limitedAmmo.ContainsKey(id))
-            {
-                limitedAmmo[id].AddReserveCapacity(amount);
-                UnityEvent<int, int> supplyUpdate = id == 0 ? missileSupplyTextChange : superSupplyTextChange;
-                supplyUpdate?.Invoke(amount, amount);
-            }
-        }
-        /// <summary>
-        /// Fiils the missiles ammo count from UI
-        /// </summary>
-        public void FillMissiles()
-        {
-            if (fillingCoroutine == null && !limitedAmmo[0].isFullCapacity)
-                fillingCoroutine = StartCoroutine(nameof(StartFillingReserves), limitedAmmo[0]);
-            else if (fillingCoroutine != null)
-            {
-                StopCoroutine(fillingCoroutine);
-                fillingCoroutine = null;
-            }
-        }
-        /// <summary>
-        /// Fills the super missiles ammo count from UI
-        /// </summary>
-        public void FillSupers()
-        {
-            if (fillingCoroutine == null && !limitedAmmo[1].isFullCapacity)
-                fillingCoroutine = StartCoroutine(nameof(StartFillingReserves), limitedAmmo[1]);
-            else if (fillingCoroutine != null)
-            {
-                StopCoroutine(fillingCoroutine);
-                fillingCoroutine = null;
-            }
-        }
-        private IEnumerator StartFillingReserves(LimitedAmmo ammo)
-        {
-            UnityEvent<int, int> supplyUpdate = ammo.iD == 0 ? missileSupplyTextChange : superSupplyTextChange;
-            while (!ammo.isFullCapacity && ammo.actualReserve > 0)
-            {
-                ammo.Add(1);
-                ammo.actualReserve--;
-                supplyUpdate?.Invoke(ammo.actualReserve, ammo.maxReserve);
-                yield return new WaitForSecondsRealtime(.05f);
-            }
-            fillingCoroutine = null;
-        }
-
     }
 }
 public enum ShootMode

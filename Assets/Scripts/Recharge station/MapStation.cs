@@ -1,17 +1,13 @@
-using System.Collections.Generic;
 using UnityEngine;
-using MetroidDX.Player;
 using MetroidDX.GameInput;
 using MetroidDX.Events;
 using MetroidDX.Data;
 using MetroidDX.Game.UI.Animations;
 using MetroidDX.Game.UI;
+using System.Collections;
 
 namespace MetroidDX.Game.Scenario
 {
-    /// <summary>
-    /// Class attached to map revealer GameObjects in scene.
-    /// </summary>
     public class MapStation : Station
     {
         [SerializeField] string label = "terminal_1";
@@ -25,7 +21,7 @@ namespace MetroidDX.Game.Scenario
             if (registered)
             {
                 active = false;
-                TurnOff();
+                DisableStation();
                 return;
             }
         }
@@ -48,7 +44,12 @@ namespace MetroidDX.Game.Scenario
             RuntimeData.instance.AddMapTerminal(id);
             Invoke(nameof(TransitionToMinimap), 1.5f);
         }
-
+        protected override IEnumerator WaitForRefillEndCompleted()
+        {
+            PlayRefillEnd();
+            yield return new WaitUntil(() => !audioSource.isPlaying);
+            Animation_Disable();
+        }
         private void TransitionToMinimap()
         {
             FadeAnimationCanvas.instance.StartFadeIn(
@@ -67,8 +68,7 @@ namespace MetroidDX.Game.Scenario
         }
         private void TurnOff()
         {
-            base.DisableArms();
-            animator.enabled = false;
+            Animation_Disable();
             active = false;
         }
     }

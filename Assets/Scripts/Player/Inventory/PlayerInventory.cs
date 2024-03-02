@@ -190,9 +190,7 @@ namespace MetroidDX.Player
         {
             reserveIdentifiers = new List<int>(data.reserves);
             foreach (var element in data.items)
-            {
                 AddItem(element.Key, element.Value);
-            }
         }
         public void SetGravitySuit()
         {

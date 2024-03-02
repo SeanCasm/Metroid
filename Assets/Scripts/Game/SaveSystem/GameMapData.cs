@@ -7,8 +7,6 @@ using MetroidDX.Data;
 using MetroidDX.Events;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
-using Unity.Mathematics;
-using MetroidDX.Player;
 
 namespace MetroidDX.Game.Map
 {
@@ -20,6 +18,8 @@ namespace MetroidDX.Game.Map
         [SerializeField] Transform playerIcon;
         [SerializeField] Tilemap itemTilemap;
         GameObject currentArea;
+        Transform pointerCurrentParent;
+        Vector3Int currentCellPosition = Vector3Int.one * 999;
         AsyncOperationHandle<IList<GameObject>> loadHandle;
         public List<TileGameMap> tiles { get; set; } = new List<TileGameMap>();
         #endregion
@@ -44,22 +44,28 @@ namespace MetroidDX.Game.Map
         #endregion
         public void EnableCurrentRoomTilemap(CurrentZone room)
         {
+            playerIcon.SetParent(null);
             Addressables.InstantiateAsync(room.mapPath)
             .Completed += (AsyncOperationHandle<GameObject> obj) =>
             {
                 Destroy(currentArea);
                 currentArea = obj.Result;
+                currentArea.SetActive(false);
                 currentArea.transform.SetParent(transform, false);
                 currentArea.transform.localScale = new(.16f * Utilities.sectionWidth, .16f * Utilities.sectionHeight);
-                currentArea.name = currentArea.name.Split("(")[0];
                 currentArea.SetActive(true);
+                currentArea.name = currentArea.name.Split("(")[0];
             };
         }
         public void UpdateTile(MiniMap miniMap)
         {
-            playerIcon.position = mainTilemap.CellToWorld(miniMap.cellPos) + (Vector3.one * 1.5f);
+            Vector3Int cellPosition = miniMap.cellPosition;
+            if (currentCellPosition == cellPosition)
+                return;
 
-            TileGameMap c = tiles.FirstOrDefault(item => item.ComparePosition(miniMap.cellPos));
+            ConfigPlayerIcon(miniMap.transform);
+            currentCellPosition = cellPosition;
+            TileGameMap c = tiles.FirstOrDefault(item => item.ComparePosition(cellPosition));
             if (c == null)
             {
                 TileRegister(miniMap, false, true);
@@ -73,9 +79,27 @@ namespace MetroidDX.Game.Map
             }
         }
         #region Private Methods
+        public void ConfigPlayerIcon(Transform newParent)
+        {
+            playerIcon.SetParent(newParent);
+            playerIcon.localScale = Vector2.one * 7;
+            playerIcon.localPosition = Vector2.zero;
+        }
+        public void ConfigPlayerIconOnMapMenu()
+        {
+            pointerCurrentParent = playerIcon.parent;
+            ConfigPlayerIcon(null);
+            playerIcon.localScale = new(playerIcon.localScale.x * 3.2f, playerIcon.localScale.x * 2.4f);
+            Vector3 newPosition = mainTilemap.GetCellCenterWorld(currentCellPosition);
+            playerIcon.position = newPosition;
+        }
+        public void ConfigPlayerIconOnMapMenuOut()
+        {
+            ConfigPlayerIcon(pointerCurrentParent);
+        }
         private void UpdateTileRegistered(MiniMap miniMap)
         {
-            TileGameMap prevTile = tiles.Find((TileGameMap item) => item.position == miniMap.cellPos);
+            TileGameMap prevTile = tiles.Find((TileGameMap item) => item.position == miniMap.cellPosition);
             prevTile.HasItemGathered = true;
         }
         private void TileRegister(MiniMap miniMap, bool fromTerminal = false, bool explored = false)
@@ -85,10 +109,10 @@ namespace MetroidDX.Game.Map
                 (int)miniMap.areaType,
                 miniMap.itemCollected,
                 explored,
-                miniMap.cellPos,
+                miniMap.cellPosition,
                 miniMap.Doors
             ));
-            MapTileCreator mapTileCreator = new(mainTilemap, miniMap.Doors, miniMap.cellPos);
+            MapTileCreator mapTileCreator = new(mainTilemap, miniMap.Doors, miniMap.cellPosition);
             switch (miniMap.areaType)
             {
                 case AreaType.Item:
@@ -107,8 +131,8 @@ namespace MetroidDX.Game.Map
                     mapTileCreator.CreateElevator();
                     break;
             }
-
-            if ((fromTerminal && miniMap.HasAnyDoor) || (!fromTerminal && !miniMap.explored && miniMap.HasAnyDoor))
+            print(miniMap.HasAnyDoor);
+            if (miniMap.HasAnyDoor)
                 mapTileCreator.CreateDoor();
 
             string path = fromTerminal ? "Map" : "Map blue";
@@ -119,8 +143,7 @@ namespace MetroidDX.Game.Map
             void OnCompleted(AsyncOperationHandle<Tile> obj)
             {
                 Tile tile = fromTerminal ? miniMap.tile : obj.Result;
-                mainTilemap.SetTile(miniMap.cellPos, tile);
-                playerIcon.position = mainTilemap.CellToWorld(miniMap.cellPos) + (Vector3.one * 1.5f);
+                mainTilemap.SetTile(miniMap.cellPosition, tile);
                 Addressables.Release(obj);
             }
         }
@@ -169,7 +192,7 @@ namespace MetroidDX.Game.Map
 
             foreach (var m in miniMapTileSetter)
             {
-                if (!tiles.Exists(item => item.position == m.cellPos))
+                if (!tiles.Exists(item => item.position == m.cellPosition))
                 {
                     if (!m.explored)
                         TileRegister(m, true);

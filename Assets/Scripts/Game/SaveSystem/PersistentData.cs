@@ -10,8 +10,6 @@ namespace MetroidDX.Data
     {
         public int totalETanks, currentETanks, health, maxHealth;
         public int eReserves, eMaxReserves;
-        public int mReserves, mMaxReserves;
-        public int sReserves, sMaxReserves;
         public float[] position = new float[2];
         public string actualRoom;
         public List<int> reserves = new();
@@ -52,11 +50,6 @@ namespace MetroidDX.Data
             eReserves = health.EReserves;
             eMaxReserves = health.EMaxReserves;
             maxHealth = health.maxHealth;
-
-            mReserves = gun.limitedAmmo[0].actualReserve;
-            mMaxReserves = gun.limitedAmmo[0].maxReserve;
-            sReserves = gun.limitedAmmo[1].actualReserve;
-            sMaxReserves = gun.limitedAmmo[1].maxReserve;
 
             interactableObjects = new(RuntimeData.instance.InteractableObjects);
             enemiesList = new(RuntimeData.instance.Gadoras);

@@ -46,7 +46,6 @@ namespace MetroidDX.Game.Scenario
         }
         protected void OnTriggerEnter2D(Collider2D col)
         {
-            print(col);
             if (col.CompareTag(Utilities.playerTag))
             {
                 ApplySlow(col.GetComponentInParent<ISlowable>());
