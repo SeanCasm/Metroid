@@ -11,17 +11,17 @@ namespace MetroidDX.Game.Scenario
         {
             if (other.CompareTag("Player"))
             {
+                bool hasHandCannon = other.transform.root.TryGetComponent(out handCannon);
+
+                if (!hasHandCannon || handCannon.MissilesReserveIsFulled)
+                    return;
+
                 base.OnTriggerEnter2D(other);
 
                 if (IsPreparedToInteract)
                 {
-                    handCannon = other.GetComponentInParent<HandCannon>();
-
-                    if (handCannon != null && !handCannon.MissilesReserveIsFulled)
-                    {
-                        base.EnableAnimation();
-                        StartCoroutine(Recharge());
-                    }
+                    base.EnableAnimation();
+                    StartCoroutine(Recharge());
                 }
             }
         }

@@ -131,7 +131,6 @@ namespace MetroidDX.Game.Map
                     mapTileCreator.CreateElevator();
                     break;
             }
-            print(miniMap.HasAnyDoor);
             if (miniMap.HasAnyDoor)
                 mapTileCreator.CreateDoor();
 

@@ -6,35 +6,21 @@ namespace MetroidDX.Player.Weapon
     public class SpazerBeam : Beam
     {
         [SerializeField] SpazerBeam childSpazerBeam;
-        List<SpazerBeam> childs = new();
         private new void OnEnable()
         {
             base.OnEnable();
-            if (transform.childCount > 0)
-            {
-
-                if (childs.Count == 0)
-                    InstantiateOnce();
-                else
-                    RepositionateChilds();
-
-                childs[0].gameObject.SetActive(true);
-                childs[1].gameObject.SetActive(true);
-            }
+            if (transform.childCount == 1)
+                InstantiateChilds();
         }
-        private void RepositionateChilds()
+        private void InstantiateChilds()
         {
-            childs[0].transform.position = transform.position + transform.up * .1f;
-            childs[1].transform.position = transform.position + transform.up * -.1f;
-        }
-        private void InstantiateOnce()
-        {
-            var c1 = Instantiate(childSpazerBeam.gameObject, transform.position + transform.up * .1f, Quaternion.identity, null);
-            var c2 = Instantiate(childSpazerBeam.gameObject, transform.position + transform.up * -.1f, Quaternion.identity, null);
-            childs.Add(c1.GetComponent<SpazerBeam>());
-            childs.Add(c2.GetComponent<SpazerBeam>());
-            childs[0].parent = transform;
-            childs[1].parent = transform;
+            var c1 = Instantiate(childSpazerBeam.gameObject, transform.position + transform.up * .1f, transform.rotation, null);
+            var c2 = Instantiate(childSpazerBeam.gameObject, transform.position + transform.up * -.1f, transform.rotation, null);
+            c2.transform.eulerAngles = transform.eulerAngles;
+            c1.SetActive(true);
+            c2.SetActive(true);
+            c1.GetComponent<Weapon>().direction = transform.right;
+            c2.GetComponent<Weapon>().direction = transform.right;
         }
     }
 }

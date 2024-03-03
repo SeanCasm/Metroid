@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Events;
 using MetroidDX.Data;
 using MetroidDX.Events;
@@ -13,6 +11,7 @@ namespace MetroidDX.Game.Interactable
         public bool bossDoor;
         [SerializeField] UnityEvent openEvent, closeEvent;
         [SerializeField] protected WeaponHint weaponHint;
+        [SerializeField] RectTransform hintCanvasRect;
         [SerializeField] protected int weaponTierToUnlock;
         [SerializeField] Color blueDoorColor, lockColor;
         [SerializeField] AudioSource audioSource;
@@ -58,6 +57,7 @@ namespace MetroidDX.Game.Interactable
             if (bossDoor && !RuntimeData.instance.DoorExist(Id))
                 LockDoor();
 
+            ConfigHintCanvas();
         }
         void OnTriggerEnter2D(Collider2D collision)
         {
@@ -74,7 +74,18 @@ namespace MetroidDX.Game.Interactable
             }
         }
         #endregion
+        private void ConfigHintCanvas()
+        {
+            if (weaponHint == null)
+                return;
 
+            if (tileSide == "Right")
+            {
+                Vector2 anchoredPosition = hintCanvasRect.anchoredPosition;
+                hintCanvasRect.anchoredPosition = new(anchoredPosition.x, anchoredPosition.y * -1);
+                hintCanvasRect.Rotate(Vector3.forward * 180);
+            }
+        }
         protected void CloseAtRoomChange()
         {
             var player = GameObject.FindGameObjectWithTag("Player");

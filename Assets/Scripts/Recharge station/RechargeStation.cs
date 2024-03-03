@@ -11,17 +11,16 @@ namespace MetroidDX.Game.Scenario
         {
             if (other.CompareTag("Player"))
             {
+                bool hasHealth = other.transform.root.TryGetComponent(out playerHealth);
+                if (!hasHealth || playerHealth.HasMaxHealth)
+                    return;
+
                 base.OnTriggerEnter2D(other);
 
                 if (IsPreparedToInteract)
                 {
-                    playerHealth = other.GetComponentInParent<PlayerHealth>();
-
-                    if (playerHealth != null && !playerHealth.HasMaxHealth)
-                    {
-                        base.EnableAnimation();
-                        StartCoroutine(RechargeHealth());
-                    }
+                    base.EnableAnimation();
+                    StartCoroutine(RechargeHealth());
                 }
             }
         }
