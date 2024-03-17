@@ -9,7 +9,7 @@ namespace MetroidDX.Enemies
 {
     public class Boss : MonoBehaviour
     {
-        public List<Sensor> roomDoors = new List<Sensor>();
+        public List<Sensor> roomDoors = new();
         protected bool quarterReached, halfReached, lowReached;
         public int id;
         protected void Start()
@@ -27,6 +27,7 @@ namespace MetroidDX.Enemies
             RuntimeData.instance.AddBoss(id);
             foreach (Sensor door in roomDoors)
                 door.EnableDoor();
+            StopAllCoroutines();
         }
     }
 }

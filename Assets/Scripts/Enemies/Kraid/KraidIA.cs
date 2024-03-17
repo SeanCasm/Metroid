@@ -1,23 +1,25 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using UnityEngine;
 namespace MetroidDX.Enemies.IA
 {
     public class KraidIA : Boss
     {
         [SerializeField] Animator head;
         [SerializeField] AudioClip roarClip;
-        private BossHealth health;
+        [SerializeField] GameObject holeClaw;
+        [SerializeField] Transform[] holesFromBottomToTop;
         private AudioSource audioPlayer;
         private bool onRoar;
         private int hitsCount = 0;
         void Awake()
         {
             audioPlayer = GetComponent<AudioSource>();
-            health = GetComponentInChildren<BossHealth>();
             if (roarClip != null) audioPlayer.clip = roarClip;
         }
         new void Start()
         {
             base.Start();
+            StartCoroutine(InstantiateHoleClaw());
         }
         public void OnDamage()
         {
@@ -33,6 +35,19 @@ namespace MetroidDX.Enemies.IA
                 CancelInvoke();
                 Invoke("Roar", 0.8f);
                 Invoke("StopRoar", 2.74f);
+            }
+        }
+        IEnumerator InstantiateHoleClaw()
+        {
+            yield return new WaitForSeconds(3);
+            while (true)
+            {
+                for (int i = 0; i < holesFromBottomToTop.Length; i++)
+                {
+                    yield return new WaitForSeconds(2);
+                    Instantiate(holeClaw, holesFromBottomToTop[i].position, Quaternion.identity, null);
+                }
+                yield return new WaitForSeconds(2);
             }
         }
         public void RoarOnDeath()

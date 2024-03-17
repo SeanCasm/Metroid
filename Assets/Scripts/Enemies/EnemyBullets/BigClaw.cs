@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System;
 using UnityEngine;
+using UnityEngine.Events;
 namespace MetroidDX.Enemies
 {
     /// <summary>
@@ -9,17 +10,13 @@ namespace MetroidDX.Enemies
     /// </summary>
     public class BigClaw : Weapon
     {
-        [SerializeField] GameObject explosion;
-        [SerializeField] GameObject damageCol, ground;
-        public event Action OnDisable;
+        [SerializeField] UnityEvent onGroundCollision;
         private SpriteRenderer spriteRenderer;
-        private float curSpeed;
         new void Start()
         {
             base.Start();
-            curSpeed = speed;
             spriteRenderer = GetComponent<SpriteRenderer>();
-            transform.localScale = new Vector3(-direction.x, 1, 0);
+            direction = Vector2.left;
         }
         private new void FixedUpdate()
         {
@@ -30,39 +27,24 @@ namespace MetroidDX.Enemies
             if (other.CompareTag("Suelo"))
             {
                 base.speed = 0;
-                damageCol.SetActive(false);
-                ground.SetActive(true);
+                onGroundCollision?.Invoke();
                 StartCoroutine(nameof(StartToDissapear));
             }
         }
         IEnumerator StartToDissapear()
         {
-            yield return new WaitForSeconds(3);
-            StartCoroutine(nameof(FadeSprite));
-            yield return new WaitForSeconds(6);
-            StopCoroutine(nameof(FadeSprite));
-            ground.SetActive(false);
-            Instantiate(explosion, transform.position, Quaternion.identity, null);
-            rigid.bodyType = RigidbodyType2D.Kinematic;
-            damageCol.SetActive(true);
-            speed = curSpeed;
-            OnDisable?.Invoke();
-        }
-        IEnumerator FadeSprite()
-        {
-            while (gameObject.activeSelf)
+            float width = spriteRenderer.sprite.bounds.size.x;
+            Vector2 initial = transform.position;
+            Vector2 target = new(initial.x - width, initial.y);
+            float time = 4;
+            float elapsedTime = 0;
+            while (elapsedTime <= time)
             {
-                for (float i = 1; i >= .5f; i -= Time.deltaTime)
-                {
-                    spriteRenderer.color = new Color(1, 1, 1, i);
-                    yield return null;
-                }
-                for (float i = .5f; i <= 1; i += Time.deltaTime)
-                {
-                    spriteRenderer.color = new Color(1, 1, 1, i);
-                    yield return null;
-                }
+                transform.position = Vector3.Lerp(initial, target, elapsedTime / time);
+                yield return new WaitForEndOfFrame();
+                elapsedTime += Time.deltaTime;
             }
+            Destroy(gameObject);
         }
     }
 }

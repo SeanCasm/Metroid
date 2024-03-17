@@ -19,7 +19,6 @@ public interface IFullable
 public interface IPlayerWeapon
 {
     int weaponTier { get; }
-
 }
 public interface IRejectable
 {
@@ -32,4 +31,9 @@ public interface ISlowable
 {
     void ApplySlow(float newSlow);
     void RevokeSlow();
+}
+
+public interface Ix
+{
+    void InterpolationCompleted();
 }

@@ -3,13 +3,13 @@ using UnityEngine;
 using System;
 using UnityEngine.Events;
 using MetroidDX.Player.Audio;
-using MetroidDX.Events;
 using UnityEngine.InputSystem;
 using MetroidDX.Player.Habilities;
 
 namespace MetroidDX.Player
 {
-    public class JumpController : MonoBehaviour
+    [RequireComponent(typeof(LinearInterpolation))]
+    public class JumpController : MonoBehaviour, Ix
     {
         [Header("Sticky bomb settings")]
         [SerializeField] float checkRadius;
@@ -31,6 +31,7 @@ namespace MetroidDX.Player
         [SerializeField] Shinespark shineSpark;
         [SerializeField] ControllerAudio controllerAudio;
         [SerializeField] SpaceJump spaceJump;
+        private LinearInterpolation linearInerpolation;
         private float jumpTimeCounter, currentJumpForce;
         private Rigidbody2D rb;
         private Animator anim;
@@ -85,7 +86,6 @@ namespace MetroidDX.Player
                     JumpState();
                     if (playerController.IsMorphballed)
                         controllerAudio.PlayMorphJump();
-
                     break;
                 case JumpType.None:
                     jumpTimeCounter = jumpTime;
@@ -97,9 +97,6 @@ namespace MetroidDX.Player
                 case JumpType.Dash:
                     OnDash();
                     break;
-                case JumpType.Bomb:
-                    OnBombJump();
-                    break;
             }
         }
         private void Start()
@@ -109,6 +106,7 @@ namespace MetroidDX.Player
             currentJumpForce = jumpForce;
             rb = GetComponent<Rigidbody2D>();
             anim = GetComponentInChildren<Animator>();
+            linearInerpolation = GetComponent<LinearInterpolation>();
         }
         private void OnWallJump()
         {
@@ -199,7 +197,7 @@ namespace MetroidDX.Player
             if (context.started)
             {
                 if (playerController.IsStanded || playerController.IsMorphballed)
-                    Jump(currentJumpForce);
+                    Jump();
 
                 playerController.CancelMoonWalkingOnJump();
             }
@@ -261,10 +259,6 @@ namespace MetroidDX.Player
                 }
             }
         }
-        private void OnBombJump()
-        {
-            JumpState(nameof(BombJump));
-        }
         private void OnNormalJump()
         {
             if (groundChecker.isGrounded)
@@ -318,9 +312,8 @@ namespace MetroidDX.Player
             else
                 moveJump.Invoke();
         }
-        public void Jump(float jumpForce)
+        private void Jump()
         {
-            currentJumpForce = jumpForce;
             bool onMorph = playerController.IsMorphballed;
             bool canStickyToWall = playerController.CanStickToWall;
 
@@ -401,26 +394,16 @@ namespace MetroidDX.Player
                 jumpTimeCounter -= Time.deltaTime;
                 yield return null;
             }
-            // groundChecker.canCheckGround = true;
             StopJump();
         }
-        IEnumerator BombJump()
-        {
-            jumpTimeCounter = jumpTime / 1.2f;
-            while (jumpTimeCounter > 0)
-            {
-                rb.velocity = new Vector2(rb.velocity.x, Mathf.Clamp(rb.velocity.y, .1f, 2));
-                jumpTimeCounter -= Time.deltaTime;
-                yield return null;
-            }
-            SetJump(JumpType.None);
-            // groundChecker.canCheckGround = true;
-            StopJump();
-        }
-        public void JumpByBomb()
+        public void JumpByBomb(Vector3 target)
         {
             if (playerController.IsMorphballed)
+            {
+                rb.gravityScale = 0;
+                linearInerpolation.StartRigidbodyInterpolation(rb.position, target, .5f, rb, true, InterpolationCompleted);
                 SetJump(JumpType.Bomb);
+            }
         }
 
         public void StopJump() { isJumping = false; jumpTimeCounter = 0; }
@@ -443,6 +426,26 @@ namespace MetroidDX.Player
             if (IsAirShooting) IsFalling = false;
         }
 
+        public void InterpolationCompleted()
+        {
+            SetJump(JumpType.None);
+            rb.gravityScale = 1;
+            StopJump();
+            StartCoroutine(nameof(RecoverGravityAfterBombJump));
+        }
+        IEnumerator RecoverGravityAfterBombJump()
+        {
+            float time = 1;
+            float timeElapsed = 0;
+            while (timeElapsed <= time)
+            {
+                yield return new WaitForEndOfFrame();
+                float gravity = Mathf.Lerp(0, time, timeElapsed / time);
+                rb.gravityScale = gravity;
+                timeElapsed += Time.deltaTime;
+            }
+            rb.gravityScale = 1;
+        }
     }
 
     public enum DashState

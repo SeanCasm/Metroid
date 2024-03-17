@@ -14,7 +14,7 @@ namespace MetroidDX.Game.Scenario
         [SerializeField] AudioClip refillStart, refillLoop, refillEnd;
         [SerializeField] protected GameObject armRight, armLeft;
         [SerializeField] protected Transform groundPivotR, groundPivotL;
-        [SerializeField] UnityEvent onActivated;
+        [SerializeField] protected UnityEvent onActivated;
         protected Player.GroundChecker groundChecker;
         protected PlayerController pCont;
         protected Animator animator;
@@ -71,16 +71,18 @@ namespace MetroidDX.Game.Scenario
             => groundChecker.isGrounded && pCont.GroundState == GroundState.Stand;
         IEnumerator WaitForRefillStartCompleted()
         {
+            yield return new WaitForSeconds(.6f);
             PlayRefillStart();
             yield return new WaitUntil(() => !audioSource.isPlaying);
             PlayRefillLoop();
         }
         protected virtual IEnumerator WaitForRefillEndCompleted()
         {
+            yield return new WaitForSeconds(.6f);
             PlayRefillEnd();
             yield return new WaitUntil(() => !audioSource.isPlaying);
             EnableInputs();
-            Animation_Disable();
+            animator.SetBool("Activate", false);
         }
         private void PlayRefillLoop()
         {
@@ -108,15 +110,7 @@ namespace MetroidDX.Game.Scenario
             HandCannonInput.instance.Disable();
             Pause.current.Disable();
         }
-        protected void Animation_Disable()
-        {
-            animator.SetBool("Activate", false);
-        }
-        protected void DisableStation()
-        {
-            onActivated?.Invoke();
-            animator.enabled = false;
-        }
+
         protected void EnableInputs()
         {
             PlayerControllerInput.instance.Enable();

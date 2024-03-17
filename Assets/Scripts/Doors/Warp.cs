@@ -71,6 +71,7 @@ namespace MetroidDX.Game.Interactable
                     sounds.audioMixer.SetFloat(Utilities.volumeMixerName, volume);
                     Pause.current.Enable();
                     playerController.enabled = true;
+                    GameEvents.instance.CameraSlideCompleted();
                 }
             );
         }

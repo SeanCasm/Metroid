@@ -35,8 +35,13 @@ namespace MetroidDX.Events
         public event Action<CurrentZone> OnRoomChange;
         public event Action<string> OnMapTerminalStarted;
         public event Action OnMapTerminalCompleted;
+        public event Action OnCameraSlideCompleted;
         public Action<Vector2> OnMissileImpact;
         public Action<Vector2> OnCrumble;
+        public void CameraSlideCompleted()
+        {
+            OnCameraSlideCompleted?.Invoke();
+        }
         public void DashPickedUp()
         {
 

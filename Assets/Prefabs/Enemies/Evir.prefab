@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 1416498950106354793}
   - component: {fileID: 2237758871273659231}
   m_Layer: 9
-  m_Name: Evir 2
+  m_Name: Evir
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -81,9 +81,9 @@ SpriteRenderer:
   m_SortingLayerID: 930449575
   m_SortingLayer: 1
   m_SortingOrder: 14
-  m_Sprite: {fileID: 2198948086791370623, guid: 20f53ea33696a764e83d37dc498c7a20, type: 3}
+  m_Sprite: {fileID: -252176920, guid: 646699ef90376e140a2f536feab43893, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 0.34, y: 0.45}
@@ -101,15 +101,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 4041281617450859888}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2b60fb163a700554584b3dd183863e34, type: 3}
+  m_Script: {fileID: 11500000, guid: 79fae895b2777ff40b8caa88104aeb43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  waterSlowAffected: 1
+  waterSlowAffected: 0
   detectPlayer: 1
   speed: 0.3
   attack: {fileID: 0}
   useAnimator: 1
-  shootPoint: {fileID: 5607615885678904052}
   bulletsPool: {fileID: 1416498950106354793}
   layerMask:
     serializedVersion: 2
@@ -152,7 +151,7 @@ Animator:
   m_GameObject: {fileID: 4041281617450859888}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 22100000, guid: c1d206ef22acaf842bce86623a756135, type: 2}
+  m_Controller: {fileID: 9100000, guid: 8d2fa54600ea1174581735d88da21b8e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -394,7 +393,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9010116334188488285}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.06, y: -0.175, z: 0}
+  m_LocalPosition: {x: 0.031, y: -0.131, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

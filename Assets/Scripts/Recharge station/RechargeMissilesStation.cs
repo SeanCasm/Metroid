@@ -21,16 +21,16 @@ namespace MetroidDX.Game.Scenario
                 if (IsPreparedToInteract)
                 {
                     base.EnableAnimation();
-                    StartCoroutine(Recharge());
+                    StartCoroutine(nameof(Recharge));
                 }
             }
         }
         IEnumerator Recharge()
         {
-            yield return new WaitForSeconds(.25f);
+            yield return new WaitForSeconds(1.2f);
             while (!handCannon.MissilesReserveIsFulled)
             {
-                yield return new WaitForSeconds(.025f);
+                yield return new WaitForSeconds(.05f);
                 handCannon.UpdateMissiles(1);
             }
             yield return new WaitForSeconds(.25f);

@@ -163,24 +163,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damage: 19
-  lifeTime: 6
+  lifeTime: 5
   startSound: {fileID: 0}
-  speed: 1.15
+  speed: 1.1
   pooleable: 0
-  canDestroyBeams: 0
+  canSurviveBeamImpact: 0
   collisionParticles: {fileID: 1445918874815795454, guid: e3371070540864848b55dba04588d5ad, type: 3}
   onPlayerCollision:
     m_PersistentCalls:
       m_Calls: []
   dropeable: 1
   dropProbs:
-    missilePrb: 0
-    superPrb: 0
+    missilePrb: 0.198
+    superPrb: 0.079
     bombPrb: 0
     stickyPrb: 0
-    healthPrb: 0
-    bigHealthPrb: 0
+    healthPrb: 0.206
+    bigHealthPrb: 0.091
     refull: 0
+  groundDistance: 0.16
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 8
 --- !u!82 &5877729169082455744
 AudioSource:
   m_ObjectHideFlags: 0

@@ -21,6 +21,7 @@ namespace MetroidDX.Game.Interactable
         protected bool isAlreadyOpened, isLockedByGadora;
         private int Id => transform.position.GetHashCode();
         private Color originalColor;
+
         private string tileSide
         {
             get
@@ -92,7 +93,9 @@ namespace MetroidDX.Game.Interactable
             Vector2 playerPos = player.GetComponent<PlayerController>().TransformCenter;
             float playerDis = Vector2.Distance(playerPos, transform.position);
             if (playerDis < 1)
+            {
                 Close();
+            }
         }
         protected void OpenDoor()
         {

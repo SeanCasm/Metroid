@@ -118,9 +118,8 @@ namespace MetroidDX.Player
 #endif
             if (wallHit.collider)
             {
-                if (wallHit.normal == Vector2.left || wallHit.normal == Vector2.right)
-                    return wallInFront = true;
-
+                float angle = Vector2.Angle(Vector2.up, wallHit.normal);
+                return wallInFront = 90 - angle <= .1f;
             }
             return wallInFront = false;
         }
@@ -164,13 +163,12 @@ namespace MetroidDX.Player
             isGrounded = groundHit.collider;
             onEdge = isGrounded && !middleHit.collider;
             CheckWallInFront();
-
             if (!isGrounded)
             {
                 edgeCollider.enabled = true;
                 FirstAir();
             }
-            else if (isGrounded)
+            else
             {
                 edgeCollider.enabled = onEdge;
                 OnGround(groundHit);

@@ -29,19 +29,9 @@ namespace MetroidDX.Game.Animations
         IEnumerator HorizontalSlide(Vector3 target)
         {
             float elapsedTime = 0;
-            target = new(target.x, target.y, -10);
             Vector3 start = transform.position;
-            Vector3 aligned = new(start.x, target.y, target.z);
-            //Align in Y axis
-            while (elapsedTime < .35f)
-            {
-                transform.position = Vector3.Lerp(start, aligned, elapsedTime / .5f);
-                yield return null;
-                elapsedTime += Time.unscaledDeltaTime;
-            }
-            transform.position = aligned;
-            elapsedTime = 0;
-
+            target = new(target.x, start.y, -10);
+            Vector3 aligned = new(start.x, start.y, target.z);
             //Slide
             while (elapsedTime < time)
             {
@@ -55,19 +45,9 @@ namespace MetroidDX.Game.Animations
         IEnumerator VerticalSlide(Vector3 target)
         {
             float elapsedTime = 0;
-            target = new(target.x, target.y, -10);
             Vector3 start = transform.position;
-            Vector3 aligned = new(target.x, start.y, target.z);
-            //Align in X axis
-            while (elapsedTime < .35f)
-            {
-                yield return null;
-                transform.position = Vector3.Lerp(start, aligned, elapsedTime / .5f);
-                elapsedTime += Time.unscaledDeltaTime;
-            }
-            transform.position = aligned;
-            elapsedTime = 0;
-
+            target = new(start.x, target.y, -10);
+            Vector3 aligned = new(start.x, target.y, target.z);
             //Slide
             while (elapsedTime < time)
             {

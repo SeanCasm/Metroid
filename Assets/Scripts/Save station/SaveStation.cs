@@ -1,9 +1,6 @@
 ﻿using System.Collections;
-using System.Collections.Generic;
 using MetroidDX.Data;
-using MetroidDX.Events;
 using MetroidDX.Game.UI;
-using MetroidDX.GameInput;
 using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Game.Interactable

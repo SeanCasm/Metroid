@@ -1,48 +1,31 @@
-using System.Collections;
 using MetroidDX.Player;
 using UnityEngine;
 
 namespace MetroidDX.Game.Scenario
 {
-    public class Fluid : MonoBehaviour
+    [RequireComponent(typeof(LinearInterpolation))]
+    public class Fluid : MonoBehaviour, Ix
     {
         [SerializeField, Range(0, 1)] float slow = 0.8f;
         [SerializeField] bool waves;
         [SerializeField, Range(0, .16f)] float distance = .03f;
         [SerializeField, Range(0, 10)] float time = .5f;
-        [SerializeField] AnimationCurve curve;
+        private LinearInterpolation linearInerpolation;
         protected PlayerHealth playerH;
         protected SkinSwapper skinSwapper;
-        private bool targetReached;
         void Start()
         {
             if (waves)
-                StartCoroutine(nameof(StartWaves));
+            {
+                linearInerpolation = GetComponent<LinearInterpolation>();
+                StartWaves();
+            }
         }
-        private IEnumerator StartWaves()
+        private void StartWaves()
         {
             Vector2 initial = transform.position;
             Vector2 target = transform.position + Vector3.down * distance;
-            float elapsedTime = 0;
-            while (true)
-            {
-                transform.position = Vector3.Lerp(initial, target, curve.Evaluate(elapsedTime / time));
-
-                yield return new WaitForEndOfFrame();
-                elapsedTime += Time.deltaTime;
-                if (elapsedTime >= time)
-                {
-                    elapsedTime = 0;
-                    targetReached = !targetReached;
-                    yield return new WaitForSeconds(.1f);
-                    if (targetReached)
-                        target = transform.position + Vector3.up * distance;
-                    else
-                        target = transform.position + Vector3.down * distance;
-                    initial = transform.position;
-                    transform.position = target;
-                }
-            }
+            linearInerpolation.StartTransformInterpolation(initial, target, time, InterpolationCompleted);
         }
         protected void OnTriggerEnter2D(Collider2D col)
         {
@@ -86,11 +69,18 @@ namespace MetroidDX.Game.Scenario
         }
         protected void RevokeSlow(ISlowable coll)
         {
-            coll.RevokeSlow();
+            coll?.RevokeSlow();
         }
         protected void ApplySlow(ISlowable col)
         {
-            col.ApplySlow(slow);
+            col?.ApplySlow(slow);
+        }
+
+        public void InterpolationCompleted()
+        {
+            Vector2 initial = transform.position;
+            Vector2 target = transform.position + Vector3.up * distance;
+            linearInerpolation.StartTransformInterpolation(initial, target, time, StartWaves);
         }
     }
 }

@@ -12,7 +12,7 @@ namespace MetroidDX.Enemies
     {
         [SerializeField] protected float speed;
         [SerializeField] bool pooleable;
-        [SerializeField] bool canDestroyBeams;
+        [SerializeField] bool canSurviveBeamImpact = true;
         [SerializeField] GameObject collisionParticles;
         [SerializeField] UnityEvent<Collider2D> onPlayerCollision;
 
@@ -46,22 +46,26 @@ namespace MetroidDX.Enemies
         {
             bool isPlayerWeapon = collision.TryGetComponent(out Player.Weapon.Projectil weapon);
             Vector2 impactPoint = collision.ClosestPoint(transform.position);
-            if (canDestroyBeams && isPlayerWeapon)
+
+            if (isPlayerWeapon)
             {
                 InstantiateParticles();
                 weapon.FloorCollision(impactPoint);
-                BackToShootPoint();
-                return;
+
+                if (dropeable && !canSurviveBeamImpact)
+                {
+                    DropManager.instance.TryToDrop(transform.position, dropProbs);
+                    BackToShootPoint();
+                    return;
+                }
+
+                if (!canSurviveBeamImpact)
+                {
+                    BackToShootPoint();
+                    return;
+                }
             }
 
-            if (isPlayerWeapon && dropeable)
-            {
-                DropManager.instance.TryToDrop(transform.position, dropProbs);
-                InstantiateParticles();
-                weapon.FloorCollision(impactPoint);
-                BackToShootPoint();
-                return;
-            }
             switch (collision.tag)
             {
                 case "Player":

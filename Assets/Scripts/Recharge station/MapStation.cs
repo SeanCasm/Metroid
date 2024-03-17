@@ -17,13 +17,14 @@ namespace MetroidDX.Game.Scenario
         {
             base.Awake();
             bool registered = RuntimeData.instance.MapTerminalIsUsed(id);
-
             if (registered)
-            {
-                active = false;
-                DisableStation();
-                return;
-            }
+                Disable();
+        }
+        private void Disable()
+        {
+            active = false;
+            animator.SetBool("Activate", false);
+            onActivated?.Invoke();
         }
         private new void OnTriggerEnter2D(Collider2D other)
         {
@@ -38,6 +39,11 @@ namespace MetroidDX.Game.Scenario
                 }
             }
         }
+        private void Animation_DisableAnimator()
+        {
+            animator.enabled = false;
+            Disable();
+        }
         public void Completed()
         {
             base.Completed("Map update completed");
@@ -48,7 +54,7 @@ namespace MetroidDX.Game.Scenario
         {
             PlayRefillEnd();
             yield return new WaitUntil(() => !audioSource.isPlaying);
-            Animation_Disable();
+            animator.SetBool("Activate", false);
         }
         private void TransitionToMinimap()
         {
@@ -62,14 +68,8 @@ namespace MetroidDX.Game.Scenario
                     PlayerControllerInput.instance.Disable();
                     Pause.current.Disable();
                     HandCannonInput.instance.Disable();
-                    TurnOff();
                 }
             );
-        }
-        private void TurnOff()
-        {
-            Animation_Disable();
-            active = false;
         }
     }
 }

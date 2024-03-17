@@ -161,7 +161,7 @@ namespace MetroidDX.Game.Map
         }
         private void UpdateDoor(Vector3 pos, string tileSide)
         {
-            Vector3Int m = Utilities.TiledPosition(pos);
+            Vector3Int m = mainTilemap.WorldToCell(pos);
             TileGameMap t = tiles.Find(item => item.position == m);
             if (t != null)
             {

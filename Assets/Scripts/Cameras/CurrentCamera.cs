@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 using Cinemachine;
-using MetroidDX.Data;
 
 public class CurrentCamera : MonoBehaviour
 {
