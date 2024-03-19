@@ -6,7 +6,7 @@ namespace MetroidDX.Game.Interactable
     {
         [SerializeField] protected int damage;
         [SerializeField, Range(0f, 1f)] protected float stunProb;
-        private void OnTriggerEnter2D(Collider2D collision)
+        protected virtual void OnTriggerEnter2D(Collider2D collision)
         {
             if (collision.CompareTag("Player"))
             {

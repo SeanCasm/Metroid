@@ -1,21 +1,26 @@
 using MetroidDX.Data;
 using UnityEngine;
+using UnityEngine.Events;
 namespace MetroidDX.Enemies.IA
 {
     public class GadoraIA : EnemyBase
     {
         [SerializeField] GameObject gadoraBlast;
         [SerializeField] Transform shootPoint;
-        [SerializeField] Collider2D hurtbox;
+        [SerializeField] UnityEvent onDamage;
+        [SerializeField] float playerDistance = .16f * 5;
         private int id => transform.position.GetHashCode();
         private BoxCollider2D doorCollider => transform.parent.gameObject.GetComponent<BoxCollider2D>();
-        private int[] attackPattern = new int[5];
+        private int[] blinkPattern = new int[5];
+        private Transform player;
+        private bool isBlinking, isAttacking;
         new void Awake()
         {
             base.Awake();
             enemyHealth = GetComponentInChildren<EnemyHealth>();
-            for (int i = 0; i < attackPattern.Length; i++)
-                attackPattern[i] = Random.Range(2, 3);
+            player = GameEssentials.current.playerController.transform;
+            for (int i = 0; i < blinkPattern.Length; i++)
+                blinkPattern[i] = Random.Range(0, 2);
         }
         private new void OnEnable()
         {
@@ -30,35 +35,75 @@ namespace MetroidDX.Enemies.IA
             doorCollider.enabled = false;
             enemyHealth.OnDamage += OnDamage;
         }
+        private void Update()
+        {
+            float distanceToPlayer = Vector2.Distance(transform.position, player.position);
+            if (distanceToPlayer <= playerDistance && !isBlinking)
+            {
+                isBlinking = true;
+            }
+        }
         private void OnDisable()
         {
             enemyHealth.OnDamage -= OnDamage;
         }
-
+        private void LateUpdate()
+        {
+            anim.SetBool("Blink", isBlinking);
+            anim.SetBool("Attack", isAttacking);
+        }
         private void OnDamage()
         {
+            onDamage?.Invoke();
             if (enemyHealth.MyHealth <= 0)
             {
                 doorCollider.enabled = true;
                 RuntimeData.instance.AddEnemy(id);
             }
 
-            hurtbox.enabled = false;
-            anim.SetBool("Blink", true);
-            Invoke("OpenEye", attackPattern[Random.Range(0, attackPattern.Length)]);
+            isAttacking = isBlinking = true;
         }
 
         public void OpenEye()
         {
-            anim.SetBool("Blink", false);
-            hurtbox.enabled = true;
+            if (isAttacking && isBlinking)
+            {
+                Attack();
+                return;
+            }
+            int attack = Random.Range(0, 2);
+            if (attack == 1)
+                Attack();
+            else
+                Open();
         }
-        public void Attack()
+        void Animation_BlinkAgain()
         {
-            GameObject blast = Instantiate(gadoraBlast, shootPoint.position, Quaternion.identity);
-            blast.transform.SetParent(null);
-            blast.transform.eulerAngles = transform.parent.parent.eulerAngles;
-            blast.GetComponent<Weapon>().direction = blast.transform.right;
+            int blink = Random.Range(0, 2);
+            if (blink == 1)
+            {
+                Blink();
+                return;
+            }
+        }
+        void Open()
+        {
+            isAttacking = isBlinking = false;
+        }
+        void Blink()
+        {
+            isBlinking = true;
+            isAttacking = false;
+        }
+        void Attack()
+        {
+            isBlinking = false;
+            isAttacking = true;
+        }
+        void Animation_Attack()
+        {
+            Instantiate(gadoraBlast, shootPoint.position, Quaternion.identity, null);
+            Blink();
         }
     }
 }

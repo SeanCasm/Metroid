@@ -1,4 +1,6 @@
 
+using UnityEngine;
+
 namespace MetroidDX.Game.Interactable
 {
     public class RidleyTail : DamagePlayer
@@ -21,6 +23,10 @@ namespace MetroidDX.Game.Interactable
                 damage = currentDamage;
                 stunProb = currentStun;
             }
+        }
+        protected override void OnTriggerEnter2D(Collider2D collision)
+        {
+            base.OnTriggerEnter2D(collision);
         }
     }
 }

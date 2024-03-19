@@ -1,4 +1,5 @@
 using MetroidDX.Data;
+using MetroidDX.Player.Weapon;
 using UnityEngine;
 public interface IDataLoader
 {
@@ -36,4 +37,9 @@ public interface ISlowable
 public interface Ix
 {
     void InterpolationCompleted();
+}
+public interface IShield
+{
+    void OnHit(float damage);
+    bool CheckRejection(Projectil projectil);
 }

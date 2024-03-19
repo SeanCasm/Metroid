@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using MetroidDX.Game.Weapon;
-using MetroidDX.Enemies;
 using MetroidDX.Game;
 
 namespace MetroidDX.Player.Weapon
@@ -50,36 +49,7 @@ namespace MetroidDX.Player.Weapon
             }
             health.SetDide(transform.position.x);
         }
-        protected void TryAvoidBodyShield(WeaponType beamType, BodyShield shield)
-        {
-            InvulnerableFields inv = shield.inv;
-            switch (beamType)
-            {
-                case WeaponType.Beam:
-                    if (inv.beams) rejected = true;
-                    break;
-                case WeaponType.Plasma:
-                    if (inv.plasma) rejected = true;
-                    break;
-                case WeaponType.Missile:
-                    if (inv.missiles) rejected = true;
-                    break;
-                case WeaponType.SuperMissile:
-                    if (inv.supers) rejected = true;
-                    break;
-                case WeaponType.Bomb:
-                    if (inv.bombs) rejected = true;
-                    break;
-                case WeaponType.PoweBomb:
-                    if (inv.powerBombs) rejected = true;
-                    break;
-                case WeaponType.Spazer:
-                    if (inv.spazer) rejected = true;
-                    break;
-            }
-            if (rejected)
-                shield.OnHit(damage);
-        }
+
     }
 }
 public enum WeaponType { Missile, SuperMissile, Beam, IceBeam, Plasma, Bomb, PoweBomb, Spazer, All }

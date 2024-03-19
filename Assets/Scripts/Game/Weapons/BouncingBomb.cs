@@ -32,7 +32,7 @@ public class BouncingBomb : Bomb, IPooleable
     }
     void FixedUpdate()
     {
-        rigid.velocity = direction.normalized * currentSpeed * Time.deltaTime;
+        rigid.velocity = direction.normalized * currentSpeed;
     }
     new void OnTriggerEnter2D(Collider2D collision)
     {

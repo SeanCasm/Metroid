@@ -10,10 +10,10 @@ namespace MetroidDX.Game
     {
         public static DropManager instance;
         [SerializeField] List<Drop> drops;
-        public GameObject reloadAll;
         private Dictionary<string, GameObject> dropsMap = new();
         private PlayerHealth health;
         private HandCannon handCannon;
+        public List<Drop> DropsAvailables => drops;
         private void Awake()
         {
             instance = this;
