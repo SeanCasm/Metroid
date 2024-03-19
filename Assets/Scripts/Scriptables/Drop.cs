@@ -7,4 +7,5 @@ public class Drop : ScriptableObject
 {
     public GameObject item;
     public string itemName = "Lorem";
+    public bool isAmmo = true;
 }

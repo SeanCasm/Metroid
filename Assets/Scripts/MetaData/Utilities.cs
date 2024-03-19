@@ -120,4 +120,13 @@ public static class Utilities
         float rotationZ = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         return Quaternion.Euler(0, 0, rotationZ);
     }
+    public static Vector3 GetRandomPoint(this Bounds bounds)
+    {
+        Vector3 min = bounds.min;
+        Vector3 max = bounds.max;
+        float x = UnityEngine.Random.Range(min.x, max.x);
+        float y = UnityEngine.Random.Range(min.y, max.y);
+
+        return new(x, y);
+    }
 }

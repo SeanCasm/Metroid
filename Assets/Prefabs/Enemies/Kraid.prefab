@@ -93,19 +93,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   inv:
-    missiles: 0
-    supers: 0
-    beams: 0
-    bombs: 0
-    powerBombs: 0
-    freeze: 0
-    plasma: 0
-    charge: 0
-    spazer: 0
-    screw: 0
-    shinespark: 0
-    speedBooster: 0
-    laser: 0
+    missiles: 1
+    supers: 1
+    beams: 1
+    bombs: 1
+    powerBombs: 1
+    freeze: 1
+    plasma: 1
+    charge: 1
+    spazer: 1
+    screw: 1
+    shinespark: 1
+    speedBooster: 1
+    laser: 1
 --- !u!1 &219372878814750858
 GameObject:
   m_ObjectHideFlags: 0
@@ -818,7 +818,7 @@ Transform:
   - {fileID: 97627657}
   - {fileID: 810800961821264791}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &905967183074204634
 Rigidbody2D:
@@ -1844,7 +1844,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6cd375daced980349b2a9d32a0cec6cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: 55
+  health: 300
   OnDeath:
     m_PersistentCalls:
       m_Calls:
@@ -1914,6 +1914,7 @@ MonoBehaviour:
   - {fileID: 8744041667146136302}
   - {fileID: 6068676563625861536}
   boss: {fileID: 2643624070955536446}
+  dropReference: {fileID: 0}
   OnDamage:
     m_PersistentCalls:
       m_Calls:

@@ -5,9 +5,6 @@ using UnityEngine;
 using UnityEngine.Events;
 namespace MetroidDX.Enemies
 {
-    /// <summary>
-    /// Kraid big claw projectil
-    /// </summary>
     public class BigClaw : Weapon
     {
         [SerializeField] UnityEvent onGroundCollision;

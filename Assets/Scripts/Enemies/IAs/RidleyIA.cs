@@ -41,24 +41,21 @@ namespace MetroidDX.Enemies.IA
         {
             animHead.SetBool("Attack", IsIdle && !attackPatern.isTailAttack);
             animNeck.SetBool("Attack", IsIdle && !attackPatern.isTailAttack);
-            animTail.SetBool("Attack", IsIdle && attackPatern.isTailAttack);
+            animTail.SetBool("Attack", attackPatern.isTailAttack);
         }
         void Rotation()
         {
-            if (player.position.x > transform.position.x) transform.localScale = new Vector3(-1, 1);
-            else transform.localScale = new Vector3(1, 1);
+            transform.localScale = player.position.x > transform.position.x ? new Vector3(-1, 1) : new Vector3(1, 1);
         }
         void Actions()
         {
             Vector2 targetPosition, newPos;
-            float t;
             switch (state)
             {
                 case State.Upwards:
                     timeElapsed += Time.deltaTime;
-                    t = upwardsCurve.Evaluate(timeElapsed / 1);
                     targetPosition = upwardsStartPos + (Vector2.up * .16f * 6);
-                    newPos = Vector2.Lerp(upwardsStartPos, targetPosition, t);
+                    newPos = Vector2.Lerp(upwardsStartPos, targetPosition, upwardsCurve.Evaluate(timeElapsed / 2));
                     transform.position = newPos;
                     if (timeElapsed >= 1)
                     {
@@ -81,14 +78,14 @@ namespace MetroidDX.Enemies.IA
                     else
                     {
                         targetReached = true;
+                        timeElapsed = 0;
                     }
                     break;
                 case State.Idle:
                     timeElapsed += Time.deltaTime;
-                    t = upwardsCurve.Evaluate(timeElapsed / 1);
                     Vector2 direction = Vector2.up * movementRange;
                     targetPosition = movingDownwards ? movingStartPos - direction : movingStartPos + direction;
-                    newPos = Vector2.Lerp(movingStartPos, targetPosition, t);
+                    newPos = Vector2.Lerp(movingStartPos, targetPosition, upwardsCurve.Evaluate(timeElapsed / 2));
                     transform.position = new(transform.position.x, newPos.y);
                     if (timeElapsed >= 1)
                     {
@@ -145,6 +142,7 @@ namespace MetroidDX.Enemies.IA
         {
             int count = 0;
             state = State.Idle;
+            timeElapsed = 0;
             ridleyTail.OnAttack(false);
             while (health.MyHealth > 0 && !attackPatern.isTailAttack)
             {
@@ -182,19 +180,22 @@ namespace MetroidDX.Enemies.IA
                 this.agressive = agressive;
                 if (agressive)
                 {
-                    fireBallAttackRate = .35f;
-                    fireBalls = 20;
-                    tailAttackAmount = 3;
+                    fireBallAttackRate = .45f;
+                    fireBalls = 18;
+                    tailAttackAmount = 4;
                 }
                 else
                 {
-                    fireBallAttackRate = .45f;
-                    fireBalls = 15;
-                    tailAttackAmount = 2;
+                    fireBallAttackRate = .65f;
+                    fireBalls = 12;
+                    tailAttackAmount = 3;
                 }
                 tailAttacks = new bool[10];
                 for (int i = 0; i < 10; i++)
-                    tailAttacks[i] = Random.Range(0, 2) == 0;
+                {
+                    int n = Random.Range(0, 4);
+                    tailAttacks[i] = n >= 0 && n <= 2;
+                }
                 index = 0;
                 isTailAttack = tailAttacks[index];
             }
@@ -204,7 +205,6 @@ namespace MetroidDX.Enemies.IA
                 if (index >= 10)
                     index = 0;
                 isTailAttack = tailAttacks[index];
-                print("Tail attack:" + isTailAttack);
             }
         }
     }

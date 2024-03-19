@@ -8,6 +8,7 @@ namespace MetroidDX.Enemies
     {
         [SerializeField] SpriteRenderer[] sprites;
         [SerializeField] MetroidDX.Enemies.Boss boss;
+        [SerializeField] Transform dropReference;
         [SerializeField] UnityEvent OnDamage;
         public bool onInvulnerable { get; set; }
         bool isDead;
@@ -42,9 +43,9 @@ namespace MetroidDX.Enemies
             foreach (SpriteRenderer element in sprites)
                 element.color = Color.white;
         }
-        //TODO: DROP SUPER METROID
-        private void OnDeathLate()
+        private void OnLateDeath()
         {
+            BossBattleDrop.current.DropABunch(dropReference);
             Destroy(gameObject.GetParent());
         }
         IEnumerator Dissolve()
@@ -60,7 +61,7 @@ namespace MetroidDX.Enemies
                     sprite.material.SetFloat("_Fade", fade);
                 yield return null;
             }
-            OnDeathLate();
+            OnLateDeath();
         }
 
 

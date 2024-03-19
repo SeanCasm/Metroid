@@ -6,20 +6,20 @@ namespace MetroidDX.Enemies
     {
         [Tooltip("Item to drop when this enemy dies")]
         [SerializeField] GameObject item;
-        [SerializeField] LayerMask groundLayer;
-        private int Id => transform.position.GetHashCode();
+        private int id;
         private void OnEnable()
         {
-            if (RuntimeData.instance.HasEnemy(Id))
-                Destroy(gameObject);
+            id = transform.parent.position.GetHashCode();
+            if (RuntimeData.instance.HasEnemy(id))
+                Destroy(transform.parent.gameObject);
         }
         public void OnDeathDestroyed()
         {
-            RuntimeData.instance?.AddEnemy(Id);
+            RuntimeData.instance?.AddEnemy(id);
             if (item != null)
             {
-                var hit = Physics2D.Raycast(transform.position, Vector2.down, 1f, groundLayer);
-                Instantiate(item, hit.point, Quaternion.identity, null);
+                Vector3 point = new(transform.position.x, transform.position.y - .16f);
+                Instantiate(item, point, Quaternion.identity, null);
             }
         }
     }

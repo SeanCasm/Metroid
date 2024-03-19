@@ -46,19 +46,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   inv:
-    missiles: 0
-    supers: 0
-    beams: 0
-    bombs: 0
-    powerBombs: 0
-    freeze: 0
-    plasma: 0
-    charge: 0
-    spazer: 0
-    screw: 0
-    shinespark: 0
-    speedBooster: 0
-    laser: 0
+    missiles: 1
+    supers: 1
+    beams: 1
+    bombs: 1
+    powerBombs: 1
+    freeze: 1
+    plasma: 1
+    charge: 1
+    spazer: 1
+    screw: 1
+    shinespark: 1
+    speedBooster: 1
+    laser: 1
 --- !u!61 &3838641171617271482
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -290,7 +290,7 @@ SpriteRenderer:
   m_SortingLayerID: 2181901
   m_SortingLayer: 2
   m_SortingOrder: 100
-  m_Sprite: {fileID: 8594102065694713815, guid: 1b54b27d134b8494ca798f96bda73f62, type: 3}
+  m_Sprite: {fileID: 960441367, guid: 1b54b27d134b8494ca798f96bda73f62, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 1
   m_FlipY: 0
@@ -320,7 +320,22 @@ MonoBehaviour:
   useAnimator: 1
   gadoraBlast: {fileID: 1843530356404384999, guid: 8558d56c18a1fa145ac9337cad46db36, type: 3}
   shootPoint: {fileID: 5087077402712921751}
-  hurtbox: {fileID: 7940985189559548081}
+  onDamage:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1799860238106709421}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  playerDistance: 0.79999995
 --- !u!95 &7426352251889530698
 Animator:
   serializedVersion: 5
@@ -752,7 +767,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

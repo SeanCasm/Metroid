@@ -1,4 +1,3 @@
-using MetroidDX.Enemies;
 using MetroidDX.Game;
 using MetroidDX.Game.Scenario;
 using MetroidDX.Game.UI;
@@ -52,11 +51,11 @@ namespace MetroidDX.Player.Weapon
             if (collision.CompareTag("Enemy"))
             {
                 collision.TryGetComponent(out Health<float> health);
-                bool hasShield = collision.TryGetComponent(out BodyShield bs);
+                bool hasShield = collision.TryGetComponent(out IShield shield);
                 Vector2 impactPoint = collision.ClosestPoint(transform.position);
                 if (hasShield)
                 {
-                    base.TryAvoidBodyShield(beamType, bs);
+                    rejected = shield.CheckRejection(this);
                     if (!collided && rejected)
                     {
                         InstantiateImpactAndConfig(impactPoint);
@@ -81,6 +80,7 @@ namespace MetroidDX.Player.Weapon
             }
             else CheckCollisions(collision);
         }
+
         protected void CheckCollisions(Collider2D collision)
         {
             Vector2 impactPoint = collision.ClosestPoint(transform.position);
