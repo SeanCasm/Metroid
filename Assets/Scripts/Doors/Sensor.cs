@@ -89,8 +89,8 @@ namespace MetroidDX.Game.Interactable
         }
         protected void CloseAtRoomChange()
         {
-            var player = GameObject.FindGameObjectWithTag("Player");
-            Vector2 playerPos = player.GetComponent<PlayerController>().TransformCenter;
+            var player = GameEssentials.current.playerController;
+            Vector2 playerPos = player.TransformCenter;
             float playerDis = Vector2.Distance(playerPos, transform.position);
             if (playerDis < 1)
             {

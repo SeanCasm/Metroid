@@ -1,81 +1,80 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 namespace MetroidDX.Enemies.IA
 {
     public class Owtch : EnemyGrounded
     {
         [Tooltip("This multiply the current speed when the player is detected around this enemy.")]
         [SerializeField] float speedMultiplier;
-        [SerializeField] Collider2D hurt;
         [Tooltip("Time to hide after hits the player")]
-        [SerializeField] float hideTime;
-        [Tooltip("Time it takes to hide underground")]
-        [SerializeField, Range(0.35f, 2f)] float hidingVel;
-        [Tooltip("Time it takes to get out underground. Half of this time is corresponding the time it's hiding")]
-        [SerializeField] float timeToOut;
-        [SerializeField] Collider2D coll;
+        [SerializeField] float timeToReachUnderground;
+        [Tooltip("Time it takes to get out underground.")]
+        [SerializeField] float timeUnderground = 3;
         [SerializeField] float spriteHeight;
-        private float hideAmount;
-        private bool hiding;
-        private new void OnEnable()
-        {
-            base.OnEnable();
-            pDetect.OnDetection += OnDetected;
-            pDetect.OnOut += OnOut;
-        }
-        private void OnDisable()
-        {
-            pDetect.OnDetection -= OnDetected;
-            pDetect.OnOut -= OnOut;
-        }
+        [SerializeField] UnityEvent<bool> onHide;
+        private bool isHiding;
         private new void Awake()
         {
             base.Awake();
             currentSpeed = speed;
+            enemyHealth.OnDamage = Hide;
         }
         private void Update()
         {
-            if (!hiding)
+            if (!isHiding)
                 base.UpdateCheck();
         }
         private void FixedUpdate()
         {
-            if (!hiding)
+            if (!isHiding)
                 base.OnFixedUpdate();
             else
                 base.SetVelocity(Vector2.zero);
         }
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.CompareTag("Player") && other.IsTouching(hurt) && !hiding)
+            if (other.CompareTag("Player") && !isHiding)
+                Hide();
+        }
+        void Hide()
+        {
+            if (enemyHealth.MyHealth > 0)
                 StartCoroutine(HideMe());
         }
-        private void OnDetected() => currentSpeed *= speedMultiplier;
-        private void OnOut() => currentSpeed = speed;
+        void BackToNormalSpeed()
+        {
+            currentSpeed = speed;
+        }
         private IEnumerator HideMe()
         {
-            float vel = spriteHeight / hidingVel;
-            hiding = true;
+            isHiding = true;
             base.SetVelocity(Vector2.zero);
-            yield return new WaitForSeconds(hideTime);
-            coll.isTrigger = true;
-            hideAmount = 0;
-            while (hideAmount < spriteHeight)
+            float timeElapsed = 0;
+            float positionAux = transform.position.y;
+            float targetUnderground = transform.position.y - spriteHeight;
+            currentSpeed *= speedMultiplier;
+            onHide?.Invoke(false);
+            while (timeElapsed <= timeToReachUnderground)
             {
-                hideAmount += (vel);
-                transform.position = new Vector2(transform.position.x, transform.position.y - vel);
-                yield return new WaitForSeconds(vel);
+                float y = Mathf.Lerp(transform.position.y, targetUnderground, timeElapsed / timeToReachUnderground);
+                transform.position = new(transform.position.x, y);
+                yield return null;
+                timeElapsed += Time.deltaTime;
             }
-            hideAmount = 0;
-            yield return new WaitForSeconds(timeToOut);
-            while (hideAmount < spriteHeight)
+            timeElapsed = 0;
+            yield return new WaitForSeconds(timeUnderground);
+            onHide?.Invoke(true);
+            while (timeElapsed <= timeToReachUnderground)
             {
-                hideAmount += (vel);
-                transform.position = new Vector2(transform.position.x, transform.position.y + vel);
-                yield return new WaitForSeconds(vel);
+                float y = Mathf.Lerp(transform.position.y, positionAux, timeElapsed / timeToReachUnderground);
+                transform.position = new(transform.position.x, y);
+                yield return null;
+                timeElapsed += Time.deltaTime;
             }
-            coll.isTrigger = hiding = false;
+            isHiding = false;
+            Invoke(nameof(BackToNormalSpeed), 3);
         }
     }
 }

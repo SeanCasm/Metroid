@@ -26,9 +26,9 @@ namespace MetroidDX.Enemies
                 StartCoroutine(nameof(VisualFeedBack));
                 if (health <= 0)
                 {
+                    OnDeath?.Invoke();
                     StopCoroutine(nameof(VisualFeedBack));
                     isDead = true;
-                    boss.OnDeath();
                     StartCoroutine(nameof(Dissolve));
                 }
             }

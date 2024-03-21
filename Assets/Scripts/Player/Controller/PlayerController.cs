@@ -344,7 +344,7 @@ namespace MetroidDX.Player
         public void SetDamageState(PlayerDamageInfo knockbackInfo)
         {
             PlayerControllerInput.instance.Disable();
-            HandCannonInput.instance.SetFire(false);
+            handCannon.DisableInputWhilePlayerHurt();
             Status = Status.Hurt;
             Rigid.velocity = Vector2.zero;
             StopRun();
@@ -368,7 +368,8 @@ namespace MetroidDX.Player
         public void SetDeathState()
         {
             PlayerControllerInput.instance.Disable();
-            HandCannonInput.instance.SetFire(false);
+            handCannon.DisableInputWhilePlayerHurt();
+
             Status = Status.Hurt;
             Rigid.velocity = Vector2.zero;
         }

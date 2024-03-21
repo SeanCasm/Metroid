@@ -10,13 +10,11 @@ namespace MetroidDX.Enemies
     public class Boss : MonoBehaviour
     {
         public List<Sensor> roomDoors = new();
-        protected bool quarterReached, halfReached, lowReached;
         public int id;
         protected void Start()
         {
-            quarterReached = halfReached = lowReached = false;
         }
-        private void OnEnable()
+        protected void OnEnable()
         {
             foreach (Sensor door in roomDoors)
                 door.LockDoor();

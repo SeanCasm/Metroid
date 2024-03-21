@@ -102,7 +102,8 @@ namespace MetroidDX.Enemies.IA
         }
         void Animation_Attack()
         {
-            Instantiate(gadoraBlast, shootPoint.position, Quaternion.identity, null);
+            GameObject blast = Instantiate(gadoraBlast, shootPoint.position, Quaternion.identity, null);
+            blast.GetComponent<Weapon>().direction = transform.right;
             Blink();
         }
     }

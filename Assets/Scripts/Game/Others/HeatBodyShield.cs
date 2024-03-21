@@ -1,52 +1,68 @@
 using System.Collections;
 using MetroidDX.Player.Weapon;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace MetroidDX.Enemies
 {
     public class HeatBodyShield : MonoBehaviour, IShield
     {
         public InvulnerableFields hittableBy;
-
+        [SerializeField] int charges = 3;
         [SerializeField] float resistence = 120;
-        [SerializeField] Collider2D shieldCollider;
-        [SerializeField] GameObject shieldBackground;
+        [SerializeField] UnityEvent onDisabled, onEnabled;
         Material material;
         float currentResistence;
+        bool cooldownActivated;
         private void Start()
         {
             currentResistence = resistence;
             material = GetComponent<SpriteRenderer>().material;
         }
+        void DestroyShield()
+        {
+            onDisabled?.Invoke();
+            Destroy(gameObject);
+        }
         public void OnHit(float damage)
         {
-            currentResistence -= damage;
-
-            if (currentResistence <= 0)
+            if (charges == 0 && currentResistence == 0)
             {
+                DestroyShield();
+                return;
+            }
+
+            currentResistence -= damage;
+            if (currentResistence <= 0)
                 currentResistence = 0;
-                StartCoroutine(FadeShield());
+
+            if (currentResistence <= 0 && !cooldownActivated)
+            {
+                cooldownActivated = true;
+                if (charges > 0)
+                    StartCoroutine(FadeShield());
             }
             material.SetFloat("_Fade", currentResistence / resistence);
         }
         IEnumerator FadeShield()
         {
             float fade = 0;
+            float time = 1;
             float elapsedTime = 0;
 
-            shieldBackground.SetActive(false);
-            shieldCollider.enabled = false;
+            onDisabled?.Invoke();
             yield return new WaitForSeconds(3);
-            shieldBackground.SetActive(true);
-            while (fade <= 1)
+            onEnabled?.Invoke();
+            while (elapsedTime <= time)
             {
-                fade = Mathf.Lerp(0, 1, elapsedTime / 1);
+                fade = Mathf.Lerp(0, 1, elapsedTime / time);
                 elapsedTime += Time.deltaTime;
                 material.SetFloat("_Fade", fade);
                 yield return null;
             }
             currentResistence = resistence;
-            shieldCollider.enabled = true;
+            cooldownActivated = false;
+            charges--;
         }
 
         public bool CheckRejection(Projectil projectil)
