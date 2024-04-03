@@ -1,18 +1,20 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-namespace MetroidDX.Enemies.IA
+namespace MetroidDX.Enemies.AI
 {
     [RequireComponent(typeof(AudioSource))]
     public class Turret : MonoBehaviour
     {
         [SerializeField] Transform shooter;
         Transform player;
+        Animator animator;
         AudioSource audioSource;
         Vector2 direction;
         Pool pool;
         void Start()
         {
+            animator = GetComponent<Animator>();
             pool = GetComponent<Pool>();
             audioSource = GetComponent<AudioSource>();
         }
@@ -48,9 +50,13 @@ namespace MetroidDX.Enemies.IA
         {
             while (player != null)
             {
-                yield return new WaitForSeconds(2);
+                yield return new WaitForSeconds(1);
+                animator.speed = 4;
+                yield return new WaitForSeconds(1);
+                animator.speed = 1;
                 Shoot();
             }
+            animator.speed = 1;
         }
         private void Shoot()
         {

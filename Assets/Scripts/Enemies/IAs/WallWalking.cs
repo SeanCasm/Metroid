@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Events;
 using UnityEngine;
-namespace MetroidDX.Enemies.IA
+namespace MetroidDX.Enemies.AI
 {
     public class WallWalking : EnemyBase
     {

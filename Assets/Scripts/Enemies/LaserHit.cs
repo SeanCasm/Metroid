@@ -15,9 +15,9 @@ namespace MetroidDX.Game.Interactable
             {
                 var health = other.GetComponentInParent<PlayerHealth>();
                 playerController = other.GetComponentInParent<ISlowable>();
-                playerController.ApplySlow(.7f);
-                StartCoroutine(Hit(health));
+                playerController.ApplySlow(.5f);
                 playerInside = true;
+                StartCoroutine(Hit(health));
             }
         }
         private void OnTriggerExit2D(Collider2D other)

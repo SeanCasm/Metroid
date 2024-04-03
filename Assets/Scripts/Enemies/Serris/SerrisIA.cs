@@ -3,7 +3,7 @@ using MetroidDX.Player;
 using PathCreation;
 using PathCreation.Examples;
 using UnityEngine;
-namespace MetroidDX.Enemies.IA
+namespace MetroidDX.Enemies.AI
 {
     public class SerrisIA : Boss
     {

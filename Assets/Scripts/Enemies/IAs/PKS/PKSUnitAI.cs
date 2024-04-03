@@ -1,7 +1,7 @@
 using MetroidDX.Game;
 using UnityEngine;
 
-namespace MetroidDX.Enemies
+namespace MetroidDX.Enemies.AI
 {
     [RequireComponent(typeof(PlatformComplement))]
     public class PKSUnitAI : EnemyBase

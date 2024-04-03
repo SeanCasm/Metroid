@@ -2,7 +2,7 @@
 using UnityEngine;
 using MetroidDX.Game.Interactable;
 
-namespace MetroidDX.Enemies.IA
+namespace MetroidDX.Enemies.AI
 {
     public class RidleyIA : Boss
     {

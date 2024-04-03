@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-namespace MetroidDX.Enemies.IA
+namespace MetroidDX.Enemies.AI
 {
     public class EvirVariantAI : Evir
     {

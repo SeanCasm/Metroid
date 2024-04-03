@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-namespace MetroidDX.Enemies
+namespace MetroidDX.Enemies.AI
 {
     /// <summary>
     /// Kamikaze specialized unit

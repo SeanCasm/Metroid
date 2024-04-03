@@ -14,10 +14,8 @@ namespace MetroidDX.Enemies
         [SerializeField] int poolSize;
         public Transform[] ShootPoint => shootPoint;
         public int actual { get; set; } = 0;
-        public int prev { get; set; }
-        private int poolSizeKraid;
         public int PoolSize => poolSize;
-        public List<GameObject> pool { get; private set; } = new List<GameObject>();
+        public List<GameObject> pool { get; private set; } = new();
         private System.Action OnShoot = delegate { };
         private void Awake()
         {
@@ -34,14 +32,7 @@ namespace MetroidDX.Enemies
             if (actual == poolSize) actual = 0;
             return pool[actual];
         }
-        //Solo para Kraid
-        public void ActivePrevPoolObject()
-        {
-            if (prev < 0) prev = poolSizeKraid - 1;
-            pool[prev].SetActive(true);
-            pool[prev].transform.SetParent(null);
-            prev--;
-        }
+
         void OnLoadDone(UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle<GameObject> obj)
         {
             for (int i = 0; i < poolSize; i++)

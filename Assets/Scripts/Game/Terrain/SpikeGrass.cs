@@ -3,13 +3,11 @@ using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Game.Scenario
 {
-    [RequireComponent(typeof(BoxCollider2D))]
     [RequireComponent(typeof(AudioSource))]
     public class SpikeGrass : MonoBehaviour
     {
         [SerializeField] int damage;
         [SerializeField] float rate;
-        BoxCollider2D box;
         PlayerHealth playerH;
         AudioSource audioSource;
         SpriteRenderer spriteRenderer;
@@ -17,10 +15,7 @@ namespace MetroidDX.Game.Scenario
         private void Start()
         {
             audioSource = GetComponent<AudioSource>();
-            box = GetComponent<BoxCollider2D>();
             spriteRenderer = GetComponent<SpriteRenderer>();
-
-            box.size = new(spriteRenderer.size.x, box.size.y);
         }
         private void OnTriggerEnter2D(Collider2D other)
         {

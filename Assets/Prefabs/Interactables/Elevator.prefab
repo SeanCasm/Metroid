@@ -24,6 +24,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4050068084438579734}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.8, y: 1, z: 1}
@@ -32,7 +33,6 @@ Transform:
   - {fileID: 8467704188616095148}
   - {fileID: 2309678764654120438}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &2690086363007722669
 Rigidbody2D:
@@ -89,13 +89,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6758783923600744211}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2990223470296476070}
-  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!82 &5921891584272181049
 AudioSource:
@@ -246,7 +246,7 @@ BoxCollider2D:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 0.32, y: 0.06}
-    newSize: {x: 0.64, y: 0.08}
+    newSize: {x: 0.64, y: 0.06}
     adaptiveTilingThreshold: 0.5
     drawMode: 1
     adaptiveTiling: 0
@@ -295,12 +295,12 @@ SpriteRenderer:
   m_SortingLayerID: 930449575
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 1106847301, guid: c101280705ee91b459a3f0651e20a6cf, type: 3}
+  m_Sprite: {fileID: 1259883363, guid: dcb8d4e1dbc1d714084148d4bc2d2eb9, type: 3}
   m_Color: {r: 1, g: 0.70148605, b: 0, a: 0.78431374}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 1
-  m_Size: {x: 0.64, y: 0.08}
+  m_Size: {x: 0.64, y: 0.06}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -320,12 +320,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   frameRate: 32
   sprites:
-  - {fileID: 1106847301, guid: c101280705ee91b459a3f0651e20a6cf, type: 3}
-  - {fileID: -807325717, guid: c101280705ee91b459a3f0651e20a6cf, type: 3}
-  - {fileID: 1195445678, guid: c101280705ee91b459a3f0651e20a6cf, type: 3}
-  - {fileID: 1812473035, guid: c101280705ee91b459a3f0651e20a6cf, type: 3}
-  - {fileID: 1195445678, guid: c101280705ee91b459a3f0651e20a6cf, type: 3}
-  - {fileID: -807325717, guid: c101280705ee91b459a3f0651e20a6cf, type: 3}
+  - {fileID: 1259883363, guid: dcb8d4e1dbc1d714084148d4bc2d2eb9, type: 3}
+  - {fileID: 482241708, guid: dcb8d4e1dbc1d714084148d4bc2d2eb9, type: 3}
+  - {fileID: -2040443890, guid: dcb8d4e1dbc1d714084148d4bc2d2eb9, type: 3}
+  - {fileID: -1219752512, guid: dcb8d4e1dbc1d714084148d4bc2d2eb9, type: 3}
+  - {fileID: -2040443890, guid: dcb8d4e1dbc1d714084148d4bc2d2eb9, type: 3}
+  - {fileID: 482241708, guid: dcb8d4e1dbc1d714084148d4bc2d2eb9, type: 3}
   killObject: 0
 --- !u!1 &6968138363306949414
 GameObject:
@@ -352,13 +352,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6968138363306949414}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2990223470296476070}
-  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &2064386973092496412
 BoxCollider2D:
@@ -438,89 +438,9 @@ MonoBehaviour:
   m_ShadowIntensity: 0.75
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
-  m_Vertices:
-  - position: {x: -0.27723503, y: -0.0072078705, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 1}
-    uv: {x: 0, y: 0}
-  - position: {x: 0.27966118, y: -0.010025024, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 1}
-    uv: {x: 0, y: 0}
-  - position: {x: 0.27857208, y: 0.045248985, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 1}
-    uv: {x: 0, y: 0}
-  - position: {x: -0.2767849, y: 0.043525696, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 1}
-    uv: {x: 0, y: 0}
-  - position: {x: -0.27723503, y: -0.0072078705, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 1}
-    uv: {x: 0, y: 0}
-  - position: {x: 0.27966118, y: -0.010025024, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 1}
-    uv: {x: 0, y: 0}
-  - position: {x: 0.27857208, y: 0.045248985, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 1}
-    uv: {x: 0, y: 0}
-  - position: {x: -0.2767849, y: 0.043525696, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 1}
-    uv: {x: 0, y: 0}
-  - position: {x: -0.3607, y: -0.029, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 0}
-    uv: {x: 0, y: 0}
-  - position: {x: -0.3449, y: -0.0671, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 0}
-    uv: {x: 0, y: 0}
-  - position: {x: -0.3136, y: -0.0941, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 0}
-    uv: {x: 0, y: 0}
-  - position: {x: -0.2706, y: -0.1044, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 0}
-    uv: {x: 0, y: 0}
-  - position: {x: 0.2787, y: -0.0967, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 0}
-    uv: {x: 0, y: 0}
-  - position: {x: 0.3187, y: -0.0867, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 0}
-    uv: {x: 0, y: 0}
-  - position: {x: 0.3501, y: -0.0598, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 0}
-    uv: {x: 0, y: 0}
-  - position: {x: 0.3661, y: -0.0218, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 0}
-    uv: {x: 0, y: 0}
-  - position: {x: 0.3672, y: -0.0007, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 0}
-    uv: {x: 0, y: 0}
-  - position: {x: 0.3641, y: 0.0455, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 0}
-    uv: {x: 0, y: 0}
-  - position: {x: 0.352, y: 0.085, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 0}
-    uv: {x: 0, y: 0}
-  - position: {x: 0.3235, y: 0.1149, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 0}
-    uv: {x: 0, y: 0}
-  - position: {x: 0.2752, y: 0.1295, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 0}
-    uv: {x: 0, y: 0}
-  - position: {x: -0.2808, y: 0.1353, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 0}
-    uv: {x: 0, y: 0}
-  - position: {x: -0.321, y: 0.1262, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 0}
-    uv: {x: 0, y: 0}
-  - position: {x: -0.3531, y: 0.1002, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 0}
-    uv: {x: 0, y: 0}
-  - position: {x: -0.37, y: 0.0625, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 0}
-    uv: {x: 0, y: 0}
-  - position: {x: -0.3705, y: 0.0307, z: 0}
-    color: {r: 0, g: 0, b: 0, a: 0}
-    uv: {x: 0, y: 0}
-  m_Triangles: 000002000100000003000200040008000800040008000900040009000a0004000a000b00040005000c0004000b000c0005000c000d0005000d000e0005000e000f0005000f001000050006001100050010001100060011001200060012001300060013001400060007001500060014001500070015001600070016001700070017001800070018001900080004000700080019000700
   m_LocalBounds:
-    m_Center: {x: -0.0016500056, y: 0.015449997, z: 0}
-    m_Extent: {x: 0.36885, y: 0.119849995, z: 0}
+    m_Center: {x: -0.0012000054, y: 0.019199997, z: 0}
+    m_Extent: {x: 0.371, y: 0.1232, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.03

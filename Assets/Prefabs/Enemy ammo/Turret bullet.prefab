@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 2757069017147216401}
   - component: {fileID: 1844921691191327923}
   - component: {fileID: 8896814630520489596}
-  - component: {fileID: 3273430558131766990}
   m_Layer: 6
   m_Name: Turret bullet
   m_TagString: EnemyBeam
@@ -28,13 +27,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 29168715530883716}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.85, y: -0.65000004, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &29168715530883718
 SpriteRenderer:
@@ -77,12 +76,12 @@ SpriteRenderer:
   m_SortingLayerID: 2181901
   m_SortingLayer: 2
   m_SortingOrder: 75
-  m_Sprite: {fileID: -1202324899, guid: 386b1d0083c2c33459327f05442a5fe0, type: 3}
+  m_Sprite: {fileID: -825756849, guid: 7690294b63212534cb5fa7c2d7699f16, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.06, y: 0.02}
+  m_Size: {x: 0.1, y: 0.1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -132,7 +131,7 @@ MonoBehaviour:
   startSound: {fileID: 0}
   speed: 1.4
   pooleable: 1
-  canDestroyBeams: 0
+  canSurviveBeamImpact: 1
   collisionParticles: {fileID: 1445918874815795454, guid: e3371070540864848b55dba04588d5ad, type: 3}
   onPlayerCollision:
     m_PersistentCalls:
@@ -181,22 +180,3 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.04
---- !u!114 &3273430558131766990
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 29168715530883716}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  frameRate: 12
-  sprites:
-  - {fileID: 431596752, guid: 386b1d0083c2c33459327f05442a5fe0, type: 3}
-  - {fileID: -1202324899, guid: 386b1d0083c2c33459327f05442a5fe0, type: 3}
-  - {fileID: -409793117, guid: 386b1d0083c2c33459327f05442a5fe0, type: 3}
-  - {fileID: 2140589614, guid: 386b1d0083c2c33459327f05442a5fe0, type: 3}
-  killObject: 0

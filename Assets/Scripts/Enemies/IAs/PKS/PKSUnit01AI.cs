@@ -1,6 +1,6 @@
 using System.Collections;
 using UnityEngine;
-namespace MetroidDX.Enemies
+namespace MetroidDX.Enemies.AI
 {
     [RequireComponent(typeof(Pool))]
     public class PKSUnit01AI : PKSUnitAI

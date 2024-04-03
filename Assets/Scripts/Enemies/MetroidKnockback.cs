@@ -1,6 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using MetroidDX.Enemies.IA;
+using MetroidDX.Enemies.AI;
 using MetroidDX.Player.Weapon;
 using UnityEngine;
 namespace MetroidDX.Enemies

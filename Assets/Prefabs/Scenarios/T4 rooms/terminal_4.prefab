@@ -24,13 +24,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1435242329046946633}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 67.84, y: 8.96, z: 0}
   m_LocalScale: {x: 1.002, y: 1.002, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6510833315285965965}
-  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!60 &8371306050799299170
 PolygonCollider2D:
@@ -107,6 +107,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6510833315285965964}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.64, y: -0.16, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -117,7 +118,6 @@ Transform:
   - {fileID: 7075350605739606908}
   - {fileID: 3235710370303926435}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1962459463729034631
 MonoBehaviour:
@@ -167,7 +167,7 @@ GameObject:
   m_TagString: Suelo
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &6510833315648949428
 Transform:
@@ -176,13 +176,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6510833315648949431}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6510833316126050458}
-  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1839735485 &6510833315648949434
 Tilemap:
@@ -1499,7 +1499,7 @@ CompositeCollider2D:
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
-  m_GeometryType: 0
+  m_GeometryType: 1
   m_GenerationType: 0
   m_EdgeRadius: 0
   m_ColliderPaths:
@@ -1583,20 +1583,46 @@ CompositeCollider2D:
         Y: 76800000
   m_CompositePaths:
     m_Paths:
-    - - {x: 69.75997, y: 7.6800003}
-      - {x: 69.75997, y: 10.08}
-      - {x: 66.56, y: 10.07997}
-      - {x: 66.560036, y: 9.28}
-      - {x: 66.880005, y: 9.280029}
-      - {x: 66.880035, y: 9.92}
-      - {x: 69.6, y: 9.9199705}
-      - {x: 69.59997, y: 7.9999995}
-      - {x: 67.59999, y: 8.000007}
-      - {x: 66.95999, y: 8.639999}
-      - {x: 66.56, y: 8.63997}
-      - {x: 66.560036, y: 7.6800003}
+    - - {x: 66.880005, y: 9.92}
+      - {x: 69.6, y: 9.92}
+      - {x: 69.6, y: 9.76}
+      - {x: 69.76, y: 9.76}
+      - {x: 69.76, y: 10.08}
+      - {x: 66.56, y: 10.08}
+      - {x: 66.56, y: 9.76}
+      - {x: 66.880005, y: 9.76}
+    - - {x: 66.880005, y: 9.759999}
+      - {x: 66.56, y: 9.759999}
+      - {x: 66.56, y: 9.28}
+      - {x: 66.880005, y: 9.28}
+    - - {x: 69.76, y: 9.759999}
+      - {x: 69.6, y: 9.759999}
+      - {x: 69.6, y: 8.8}
+      - {x: 69.76, y: 8.8}
+    - - {x: 69.76, y: 8.799999}
+      - {x: 69.6, y: 8.799999}
+      - {x: 69.6, y: 8}
+      - {x: 69.76, y: 8}
+    - - {x: 67.520004, y: 8.079988}
+      - {x: 67.520004, y: 8.08}
+      - {x: 67.44, y: 8.16}
+      - {x: 67.200005, y: 8.399994}
+      - {x: 67.200005, y: 8.400001}
+      - {x: 67.12, y: 8.48}
+      - {x: 66.96, y: 8.639999}
+      - {x: 66.56, y: 8.639999}
+      - {x: 66.56, y: 8}
+      - {x: 67.6, y: 8}
+    - - {x: 67.200005, y: 8.16}
+      - {x: 67.200005, y: 8.32}
+      - {x: 67.200005, y: 8.32}
+      - {x: 67.200005, y: 8.16}
+    - - {x: 69.76, y: 7.9999995}
+      - {x: 66.56, y: 7.9999995}
+      - {x: 66.56, y: 7.6800003}
+      - {x: 69.76, y: 7.6800003}
   m_VertexDistance: 0.0005
-  m_OffsetDistance: 0.00005
+  m_OffsetDistance: 0
   m_UseDelaunayMesh: 0
   m_CompositeGameObject: {fileID: 6510833315648949431}
 --- !u!19719996 &6361854403735522351
@@ -1651,7 +1677,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &6510833316071218048
 Transform:
@@ -1660,13 +1686,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6510833316071218051}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6510833316126050458}
-  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1839735485 &6510833316071218054
 Tilemap:
@@ -4119,7 +4145,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &6510833316126050458
 Transform:
@@ -4128,6 +4154,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6510833316126050453}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -4136,7 +4163,6 @@ Transform:
   - {fileID: 6510833315648949428}
   - {fileID: 6510833316071218048}
   m_Father: {fileID: 6510833315285965965}
-  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!156049354 &6510833316126050459
 Grid:

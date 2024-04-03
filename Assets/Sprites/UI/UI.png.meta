@@ -112,7 +112,7 @@ TextureImporter:
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
-  ignoreMasterTextureLimit: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -164,6 +164,7 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
@@ -176,6 +177,7 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 1
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
@@ -188,6 +190,7 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 1
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
@@ -200,6 +203,20 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Windows Store Apps
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
@@ -730,6 +747,69 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: UI_19
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 33
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 580f0d02673f97c4f80ef50279c6cb3d
+      internalID: 968644963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_20
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 51
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6337c8595ac2e554898e024c855f532f
+      internalID: 1322677315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_27
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 51
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9658481f324b75d4b888353fc3302a64
+      internalID: -1275275059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -741,32 +821,35 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      UI_11: 9094600903545770030
+      UI_0: -1557013538026691241
       UI_1: 82707731993968007
-      UI_4: 8586885197115800619
-      UI_25: -7543061489181569089
-      UI_21: -256003546741158619
-      UI_2: 1080825480604336155
-      UI_3: -9136572144232859775
-      UI_9: -273060469431498887
+      UI_10: 8391660652416901024
+      UI_11: 9094600903545770030
+      UI_12: -4532114073746202998
       UI_13: -8346291274449466048
+      UI_14: -343943630576144839
+      UI_15: 7301787903208175943
+      UI_16: 1652299931923453484
+      UI_17: 388057999756033245
+      UI_18: -5481780447360278658
+      UI_19: 968644963
+      UI_2: 1080825480604336155
+      UI_20: 1322677315
+      UI_21: -256003546741158619
       UI_22: 238177201661318622
       UI_23: 9084407170249120912
       UI_24: -4464969597253999955
-      UI_12: -4532114073746202998
-      UI_0: -1557013538026691241
-      UI_7: 7843416716369364892
-      UI_16: 1652299931923453484
+      UI_25: -7543061489181569089
       UI_26: -3947773304791079134
-      UI_15: 7301787903208175943
-      UI_17: 388057999756033245
-      UI_14: -343943630576144839
-      UI_10: 8391660652416901024
-      UI_8: -6595680761151332689
-      UI_6: 7448113381798972013
-      UI_18: -5481780447360278658
+      UI_27: -1275275059
+      UI_3: -9136572144232859775
+      UI_4: 8586885197115800619
       UI_5: 8160775752198118580
-  spritePackingTag: 
+      UI_6: 7448113381798972013
+      UI_7: 7843416716369364892
+      UI_8: -6595680761151332689
+      UI_9: -273060469431498887
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
   assetBundleName: 
