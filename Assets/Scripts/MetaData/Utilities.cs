@@ -6,6 +6,12 @@ public static class Utilities
     public const string volumeMixerName = "SE volume";
     public const string musicMixerVolume = "MU volume";
     public const string playerTag = "Player";
+    public const string Monktus = "Monktus";
+    public const string Nepture = "Nepture";
+    public const string Caes = "Caes";
+    public const string Caestida = "Caestida";
+    public const string Atertida = "Atertida";
+    public const string Timurestida = "Timurestida";
 
     #region Color
     public static Color Default(this Color color)

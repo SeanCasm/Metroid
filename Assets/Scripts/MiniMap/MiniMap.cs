@@ -12,6 +12,7 @@ namespace MetroidDX.Game.Map
         [SerializeField] DoorType bottomDoorConfig;
         [SerializeField] DoorType leftDoorConfig;
         public AreaType areaType = AreaType.Default;
+        public string AreaNameString { get; set; }
         public bool HasAnyDoor
         {
             get => topDoorConfig != DoorType.None
@@ -65,6 +66,7 @@ namespace MetroidDX.Game.Map
         }
 
     }
+
 
     public enum AreaType
     {

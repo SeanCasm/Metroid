@@ -5,6 +5,7 @@ namespace MetroidDX.Game.Map
 {
     public class MiniMapTileSetter : MonoBehaviour
     {
+        [SerializeField] AreaName areaName = AreaName.Monktus;
         private Tilemap tilemap;
         public MiniMap[] minimap { get; private set; }
         private void OnEnable()
@@ -16,7 +17,12 @@ namespace MetroidDX.Game.Map
                 Vector3Int position = tilemap.WorldToCell(item.transform.position);
                 item.cellPosition = position;
                 item.tile = tilemap.GetTile<Tile>(position);
+                item.AreaNameString = areaName.ToString();
             }
         }
+    }
+    public enum AreaName
+    {
+        Monktus, Nepture, Caes, Caestida, Atertida, Timurestida
     }
 }
