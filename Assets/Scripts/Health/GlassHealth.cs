@@ -5,7 +5,7 @@ using UnityEngine.Events;
 namespace MetroidDX.Enemies
 {
     [RequireComponent(typeof(AudioSource))]
-    public class WindowHealth : Health<float>
+    public class GlassHealth : Health<float>
     {
         [SerializeField] Collider2D hitbox;
         [SerializeField] Sprite[] damageStatus;

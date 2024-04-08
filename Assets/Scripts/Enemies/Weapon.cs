@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using MetroidDX.Game;
 using MetroidDX.Game.Weapon;
 using MetroidDX.Player;
@@ -15,15 +13,18 @@ namespace MetroidDX.Enemies
         [SerializeField] bool canSurviveBeamImpact = true;
         [SerializeField] GameObject collisionParticles;
         [SerializeField] UnityEvent<Collider2D> onPlayerCollision;
+        [SerializeField] UnityEvent onGroundCollision;
 
         [Header("Drop settings")]
         [SerializeField] bool dropeable;
         [SerializeField] DropProbs dropProbs;
         public Transform parent { get; set; }
+        public UnityEvent GroundCollision { get => onGroundCollision; set => onGroundCollision = value; }
+        public Vector2 ImpactPoint { get; private set; }
         protected new void OnEnable()
         {
             if (startSound != null) Instantiate(startSound);
-            Invoke("BackToShootPoint", lifeTime);
+            Invoke(nameof(BackToShootPoint), lifeTime);
         }
         protected void OnBecameInvisible()
         {
@@ -45,12 +46,12 @@ namespace MetroidDX.Enemies
         protected void OnTriggerEnter2D(Collider2D collision)
         {
             bool isPlayerWeapon = collision.TryGetComponent(out Player.Weapon.Projectil weapon);
-            Vector2 impactPoint = collision.ClosestPoint(transform.position);
+            ImpactPoint = collision.ClosestPoint(transform.position);
 
             if (isPlayerWeapon)
             {
                 InstantiateParticles();
-                weapon.FloorCollision(impactPoint);
+                weapon.FloorCollision(ImpactPoint);
 
                 if (dropeable && !canSurviveBeamImpact)
                 {
@@ -74,6 +75,7 @@ namespace MetroidDX.Enemies
                     SetCollisionDamage(collision);
                     break;
                 case "Suelo":
+                    GroundCollision?.Invoke();
                     InstantiateParticles();
                     BackToShootPoint();
                     break;
@@ -82,7 +84,7 @@ namespace MetroidDX.Enemies
             void InstantiateParticles()
             {
                 if (collisionParticles)
-                    Instantiate(collisionParticles, impactPoint, Quaternion.identity);
+                    Instantiate(collisionParticles, ImpactPoint, Quaternion.identity);
 
             }
         }

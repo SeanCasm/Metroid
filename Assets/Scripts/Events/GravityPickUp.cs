@@ -10,7 +10,7 @@ namespace MetroidDX.Events
         [SerializeField] string suitName = "gravity";
         [Header("Animation")]
         [SerializeField] float timeAnimation;
-        [SerializeField] float sizeSpeed = 3;
+        [SerializeField] float maxScale = 5;
         private AudioSource audioSource;
         private SpriteRenderer spriteRenderer;
         private void OnEnable()
@@ -36,28 +36,36 @@ namespace MetroidDX.Events
                 GameEssentials.current.playerHealth.Invulnerable = true;
                 HandCannonInput.instance.Disable();
                 Pause.current.Disable();
-                StartCoroutine("StartAnimation");
+                StartCoroutine(nameof(StartAnimation));
             }
         }
         IEnumerator StartAnimation()
         {
             audioSource.Play();
-            //expand
-            for (float i = transform.localScale.x; i < timeAnimation / 2; i += Time.deltaTime)
+            float splitTime = timeAnimation / 2;
+            float elapsedTime = 0;
+            while (elapsedTime <= splitTime)
             {
-                transform.localScale = new Vector3(i * sizeSpeed, i * sizeSpeed, 0);
-                yield return null;
+                float size = Mathf.Lerp(0, maxScale, elapsedTime / splitTime);
+                transform.localScale = Vector2.one * size;
+                yield return new WaitForEndOfFrame();
+                elapsedTime += Time.deltaTime;
+            }
+            elapsedTime = 0;
+            while (elapsedTime <= splitTime)
+            {
+                float alpha = Mathf.Lerp(1, 0, elapsedTime / splitTime);
+                Color spriteColor = spriteRenderer.color;
+                spriteRenderer.color = new(spriteColor.r, spriteColor.g, spriteColor.b, alpha);
+
+                float y = transform.localScale.y;
+                float newYScale = Mathf.Lerp(y, 0, elapsedTime / splitTime);
+                transform.localScale = new(transform.localScale.x, newYScale);
+                yield return new WaitForEndOfFrame();
+                elapsedTime += Time.deltaTime;
             }
 
-            for (float i = timeAnimation / 2; i >= 0; i -= Time.deltaTime)
-            {
-                transform.localScale = new Vector3(i * sizeSpeed, i * sizeSpeed, 0);
-                yield return null;
-            }
             GameEssentials.current.playerHealth.Invulnerable = false;
-            PlayerControllerInput.instance.Enable();
-            HandCannonInput.instance.Enable();
-            Pause.current.Enable();
             Destroy(gameObject);
         }
     }

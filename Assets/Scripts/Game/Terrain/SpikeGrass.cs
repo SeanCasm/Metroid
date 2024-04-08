@@ -3,49 +3,31 @@ using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Game.Scenario
 {
-    [RequireComponent(typeof(AudioSource))]
     public class SpikeGrass : MonoBehaviour
     {
         [SerializeField] int damage;
         [SerializeField] float rate;
-        PlayerHealth playerH;
-        AudioSource audioSource;
-        SpriteRenderer spriteRenderer;
+        IBurnable burnable;
         JumpController jumpController;
-        private void Start()
-        {
-            audioSource = GetComponent<AudioSource>();
-            spriteRenderer = GetComponent<SpriteRenderer>();
-        }
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.CompareTag("Player"))
             {
-                if (!playerH)
-                    playerH = other.GetComponentInParent<PlayerHealth>();
+                burnable ??= other.GetComponentInParent<PlayerHealth>();
                 if (!jumpController)
                     jumpController = other.GetComponentInParent<JumpController>();
                 jumpController.CanJump = false;
-                StartCoroutine(nameof(StartDamage));
+                burnable.TakeByBurn(damage, rate, burnType: BurnType.Another);
             }
         }
         private void OnTriggerExit2D(Collider2D other)
         {
             if (other.CompareTag("Player"))
             {
-                playerH = null;
-                audioSource.Stop();
+                burnable.StopBurn();
+                burnable = null;
                 jumpController.CanJump = true;
                 StopAllCoroutines();
-            }
-        }
-        private IEnumerator StartDamage()
-        {
-            while (true)
-            {
-                playerH.TakeByDrain(damage);
-                audioSource.Play();
-                yield return new WaitForSeconds(rate);
             }
         }
     }

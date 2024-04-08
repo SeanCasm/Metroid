@@ -258,11 +258,9 @@ namespace MetroidDX.Player
         public void StopAnimation()
         {
             GroundState = GroundState.Stand;
-            anim.Play("Saved", 0, 0);
             Pause.current.Enable();
             PlayerControllerInput.instance.Enable();
             HandCannonInput.instance.Enable();
-
         }
 
         #region On ground methods

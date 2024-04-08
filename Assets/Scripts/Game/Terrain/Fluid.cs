@@ -11,7 +11,6 @@ namespace MetroidDX.Game.Scenario
         [SerializeField, Range(0, .16f)] float distance = .03f;
         [SerializeField, Range(0, 10)] float time = .5f;
         private LinearInterpolation linearInerpolation;
-        protected PlayerHealth playerH;
         protected SkinSwapper skinSwapper;
         void Start()
         {

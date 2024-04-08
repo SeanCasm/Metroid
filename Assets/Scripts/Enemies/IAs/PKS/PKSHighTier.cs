@@ -3,19 +3,16 @@ using MetroidDX.Game.Scenario;
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
-    [RequireComponent(typeof(Pool))]
     public class PKSHighTier : Boss
     {
         [SerializeField] Transform lasersParent;
         [SerializeField] Laser followerLaser;
         [SerializeField] GameObject[] notFollowerLasers;
-        [SerializeField] LayerMask groundLayer;
-        [SerializeField] float groundDistance = 0.08f, speed = 1;
+        [SerializeField] float speed = 1;
         [SerializeField] Transform roomCenter;
         [SerializeField] int angleUpdate = 4;
-        [SerializeField] AttackState attackState = AttackState.Laser;
+        [SerializeField] AttackState attackState = AttackState.LaserPlayer;
         Rigidbody2D rigid;
-        Pool pool;
         int shootingCount, currentShootingCount;
         float currentSpeed;
         bool shootInitialized;
@@ -25,7 +22,6 @@ namespace MetroidDX.Enemies.AI
         private void Start()
         {
             rigid = GetComponent<Rigidbody2D>();
-            pool = GetComponent<Pool>();
             Init();
         }
         private void Update()
@@ -33,16 +29,10 @@ namespace MetroidDX.Enemies.AI
             Vector2 position = transform.position;
             switch (attackState)
             {
-                case AttackState.Laser:
+                case AttackState.LaserPlayer:
                     Laser();
                     break;
-                case AttackState.Shooting:
-                    if (currentSpeed != 0)
-                        MoveToCenter(position);
-                    else
-                        Shoot();
-                    break;
-                case AttackState.LaserRotating:
+                case AttackState.LaserStatic:
                     if (currentSpeed != 0)
                         MoveToCenter(position);
                     else
@@ -55,17 +45,15 @@ namespace MetroidDX.Enemies.AI
         {
             switch (attackState)
             {
-                case AttackState.Laser:
+                case AttackState.LaserPlayer:
                     rigid.velocity = direction * currentSpeed;
                     break;
-                case AttackState.Shooting:
-                    rigid.velocity = Vector2.zero;
-                    break;
-                case AttackState.LaserRotating:
+                case AttackState.LaserStatic:
                     rigid.velocity = Vector2.zero;
                     break;
             }
         }
+
         void MoveToCenter(Vector2 current)
         {
             rigid.position = Vector2.MoveTowards(current, roomCenter.position, currentSpeed * 2.5f * Time.deltaTime);
@@ -75,43 +63,11 @@ namespace MetroidDX.Enemies.AI
                 currentSpeed = 0;
             }
         }
-        void Upwards()
-        {
-            RaycastHit2D hit = Physics2D.Raycast(transform.position, transform.up, groundDistance, groundLayer);
-            if (hit.collider)
-            {
-                int yDirection = Random.Range(0, 2) == 0 ? 1 : -1;
-                direction = new(0, yDirection);
-                attackState = AttackState.Laser;
-            }
-        }
         void Init()
         {
             shootingCount = Random.Range(4, 5);
             currentSpeed = speed;
             player = GameEssentials.current.playerController.transform;
-
-            int angle = 0;
-            var bulletPool = pool.pool;
-            for (int i = 0; i < pool.PoolSize; i++)
-            {
-                var weapon = bulletPool[i].GetComponent<Weapon>();
-                weapon.direction = Quaternion.Euler(0, 0, angle) * Vector2.right;
-                weapon.transform.eulerAngles = new Vector3(0, 0, angle);
-                angle += 45;
-            }
-        }
-        IEnumerator ShootBulletsFromPool()
-        {
-            while (currentShootingCount < shootingCount)
-            {
-                for (int i = 0; i < pool.PoolSize / 2; i++)
-                    pool.ActiveNextPoolObject();
-                yield return new WaitForSeconds(2);
-                currentShootingCount++;
-            }
-            currentShootingCount = 0;
-            ChangeAttackState();
         }
 
         void RotateLaserParent()
@@ -120,15 +76,11 @@ namespace MetroidDX.Enemies.AI
             {
                 EnableNotFollowerLasers(true);
                 followerLaser.gameObject.SetActive(false);
+                Invoke(nameof(ChangeAttackState), Random.Range(4, 6));
             }
             lasersParent.Rotate(new(0, 0, angleUpdate * Time.deltaTime));
         }
-        void Shoot()
-        {
-            if (!shootInitialized)
-                StartCoroutine(nameof(ShootBulletsFromPool));
-            shootInitialized = true;
-        }
+
         void ChangeAttackState()
         {
             Reset();
@@ -140,6 +92,7 @@ namespace MetroidDX.Enemies.AI
         }
         void Reset()
         {
+            currentSpeed = speed;
             EnableNotFollowerLasers(false);
             followerLaser.gameObject.SetActive(false);
             currentShootingCount = 0;
@@ -156,12 +109,13 @@ namespace MetroidDX.Enemies.AI
                 EnableNotFollowerLasers(false);
                 followerLaser.transform.parent.gameObject.SetActive(true);
             }
-            RotateIndividualLaser();
+            AimToPlayer();
         }
-        void RotateIndividualLaser()
+        void AimToPlayer()
         {
             if (!followerLaser.IsFiring)
             {
+                currentSpeed = 0;
                 Vector2 laserDirection = (player.position - followerLaser.CurrentPos).normalized;
                 float rotationZ = Mathf.Atan2(laserDirection.y, laserDirection.x) * Mathf.Rad2Deg;
                 followerLaser.Rotate(rotationZ);
@@ -172,6 +126,7 @@ namespace MetroidDX.Enemies.AI
                 if (!shootInitialized)
                     currentShootingCount++;
                 shootInitialized = true;
+                currentSpeed = speed;
             }
         }
         void EnableNotFollowerLasers(bool enable)
@@ -181,7 +136,7 @@ namespace MetroidDX.Enemies.AI
         }
         private enum AttackState
         {
-            Laser, Shooting, LaserRotating
+            LaserPlayer, LaserStatic
         }
     }
 }

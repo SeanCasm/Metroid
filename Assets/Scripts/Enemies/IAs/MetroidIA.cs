@@ -5,15 +5,15 @@ namespace MetroidDX.Enemies.AI
     public class MetroidIA : EnemyBase
     {
         [Header("Configuration")]
-        [SerializeField] float damageDelay;
+        [SerializeField] float damageRate;
         [SerializeField] float sideRotation, catchRadius;
         [SerializeField] int drainAmount = 1;
         [SerializeField] Transform catchPlayer;
         [SerializeField] LayerMask playerLayer;
         [SerializeField] Collider2D hurtbox;
-        private bool onPlayer, followPlayer;
+        private bool onPlayer, followPlayer, draining;
         public bool canCheck { get; set; }
-        private PlayerHealth pHealth;
+        private IBurnable pHealth;
         private new void Awake()
         {
             base.Awake();
@@ -28,6 +28,7 @@ namespace MetroidDX.Enemies.AI
         private void OnDisable()
         {
             pDetect.OnDetection -= EnableComp;
+            pHealth.StopBurn();
         }
         private void Update()
         {
@@ -35,15 +36,17 @@ namespace MetroidDX.Enemies.AI
             {
                 var hit = Physics2D.OverlapCircle(catchPlayer.position, catchRadius, playerLayer);
                 onPlayer = hit != null;
-                if (onPlayer && !IsInvoking(nameof(Damage)))
+                if (onPlayer && !draining)
                 {
+                    Damage();
                     hurtbox.isTrigger = true;
-                    InvokeRepeating(nameof(Damage), damageDelay, damageDelay);
                     anim.SetFloat("Anim speed", 2f);
                 }
                 else if (!onPlayer)
                 {
-                    hurtbox.isTrigger = false;
+                    if (draining)
+                        pHealth.StopBurn();
+                    draining = hurtbox.isTrigger = false;
                     CancelInvoke(nameof(Damage));
                     anim.SetFloat("Anim speed", 1f);
                 }
@@ -59,8 +62,7 @@ namespace MetroidDX.Enemies.AI
                 }
                 else if (onPlayer)
                 {
-                    transform.rotation = Quaternion.Euler(0, 0, 0);
-                    transform.position = pDetect.GetPlayerTransformCenter();
+                    transform.SetPositionAndRotation(pDetect.GetPlayerTransformCenter(), Quaternion.Euler(0, 0, 0));
                 }
             }
         }
@@ -77,12 +79,13 @@ namespace MetroidDX.Enemies.AI
         {
             canCheck = !freezed;
             onPlayer = false;
-            CancelInvoke();
         }
+
         void Damage()
         {
             enemyHealth.Take(-drainAmount / 2);
-            pHealth.TakeByDrain(drainAmount);
+            pHealth.TakeByBurn(drainAmount, damageRate, burnType: BurnType.Another);
+            draining = true;
         }
     }
 }

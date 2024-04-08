@@ -8,7 +8,7 @@ using MetroidDX.Enemies;
 
 namespace MetroidDX.Player
 {
-    public class PlayerHealth : Health<int>, IFreezeable, IDataLoader
+    public class PlayerHealth : Health<int>, IFreezeable, IDataLoader, IBurnable
     {
         #region Properties
         [SerializeField] SkinSwapper skinSwapper;
@@ -28,7 +28,7 @@ namespace MetroidDX.Player
         public bool Invulnerable { get; set; }
         public bool freezed { get; set; }
         private bool freezeInvulnerablility;
-        private Coroutine healingCoroutine;
+        private Coroutine healingCoroutine, burnCoroutine;
         public bool IsFullHealth => HealthRounds * MyHealth == HealthRounds * maxHealth;
         public bool unFreezing { get; set; }
         #endregion
@@ -40,6 +40,7 @@ namespace MetroidDX.Player
             audioSource = GetComponent<AudioSource>();
             player = GetComponent<PlayerController>();
             _renderer = GetComponentInChildren<SpriteRenderer>();
+            skinSwapper.OnVariaSelected += StopBurn;
         }
         private void OnEnable()
         {
@@ -55,9 +56,9 @@ namespace MetroidDX.Player
         {
             if (!freezeInvulnerablility)
             {
-                CancelInvoke("Unfreeze");
+                CancelInvoke(nameof(Unfreeze));
                 StopAllCoroutines();
-                Invoke("Unfreeze", 4f);
+                Invoke(nameof(Unfreeze), 4f);
                 _renderer.material = freeze;
                 player.Freeze(true);
                 freezed = freezeInvulnerablility = true;
@@ -70,7 +71,7 @@ namespace MetroidDX.Player
         }
         public void Unfreeze()
         {
-            Invoke("CanBeFreeze", 2.5f);
+            Invoke(nameof(CanBeFreezed), 2.5f);
             _renderer.material = defaultMaterial;
             player.Freeze(false);
             freezed = false;
@@ -148,8 +149,43 @@ namespace MetroidDX.Player
                 SetDamage(amount);
             }
         }
-        public void TakeByBurn(int damageAmount) => Damage(damageAmount, true);
-        public void TakeByDrain(int damageAmount) => Damage(damageAmount, false);
+        public IEnumerator HitByBurn(int amount, float rate, float time = 999)
+        {
+            float elapsedTime = 0;
+            while (elapsedTime <= time)
+            {
+                Damage(amount, true);
+                yield return new WaitForSeconds(rate);
+                elapsedTime += rate;
+                if (!audioSource.isPlaying)
+                {
+                    if (audioSource.clip != damageClip)
+                        audioSource.clip = damageClip;
+                    audioSource.Play();
+                }
+            }
+        }
+        public bool TakeByBurn(int amount, float rate, float time = 999, BurnType burnType = BurnType.Another)
+        {
+            if (burnType == BurnType.Lava)
+            {
+                if (!skinSwapper.IsUsingVaria)
+                {
+                    burnCoroutine = StartCoroutine(HitByBurn(amount, rate, time));
+                    return true;
+                }
+            }
+            else
+            {
+                burnCoroutine = StartCoroutine(HitByBurn(amount, rate, time));
+            }
+            return false;
+        }
+        public void StopBurn()
+        {
+            if (burnCoroutine != null)
+                StopCoroutine(burnCoroutine);
+        }
         /// <summary>
         /// Adds health points to player health count
         /// </summary>
@@ -201,7 +237,7 @@ namespace MetroidDX.Player
             }
             _renderer.material.SetFloat("_Fade", 0);
         }
-        private void CanBeFreeze() => freezeInvulnerablility = false;
+        private void CanBeFreezed() => freezeInvulnerablility = false;
         public IEnumerator FreezeVisualFeedBack()
         {
             _renderer.color = _renderer.color.Default();

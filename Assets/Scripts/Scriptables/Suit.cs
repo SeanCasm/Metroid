@@ -1,6 +1,7 @@
+using System;
 using UnityEngine;
 [CreateAssetMenu(fileName = "new Suit", menuName = "ScriptableObjects/Player/Suit")]
-public class Suit : ScriptableObject
+public class Suit : ScriptableObject, IComparable<Suit>
 {
     public string suitName = "";
     public bool equipped;
@@ -10,4 +11,9 @@ public class Suit : ScriptableObject
     public int priority;
     [Range(0, 1)]
     public float defense = 0;
+
+    public int CompareTo(Suit suit)
+    {
+        return priority.CompareTo(suit.priority);
+    }
 }

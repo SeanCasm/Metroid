@@ -3708,8 +3708,8 @@ ParticleSystem:
   CollisionModule:
     enabled: 0
     serializedVersion: 4
-    type: 0
-    collisionMode: 0
+    type: 1
+    collisionMode: 1
     colliderForce: 0
     multiplyColliderForceByParticleSize: 0
     multiplyColliderForceByParticleSpeed: 0
@@ -3879,9 +3879,9 @@ ParticleSystem:
     radiusScale: 1
     collidesWith:
       serializedVersion: 2
-      m_Bits: 4294967295
+      m_Bits: 8
     maxCollisionShapes: 256
-    quality: 0
+    quality: 2
     voxelSize: 0.5
     collisionMessages: 0
     collidesWithDynamic: 1
@@ -4930,7 +4930,6 @@ GameObject:
   - component: {fileID: 8556407598556296141}
   - component: {fileID: 8556407598556296142}
   - component: {fileID: 6169537679345338953}
-  - component: {fileID: 4235047393047796106}
   - component: {fileID: 5093678301202315943}
   - component: {fileID: 8778470026326636800}
   m_Layer: 0
@@ -5129,26 +5128,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &4235047393047796106
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8556407598556296143}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bf4cd2113123a1044a4c2cec9cec952f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  bulletPrefab:
-    m_AssetGUID: c0006296d903ff747a7acf43e23f82ab
-    m_SubObjectName: 
-    m_SubObjectType: 
-    m_EditorAssetChanged: 0
-  shootPoint:
-  - {fileID: 7265276920876827465}
-  poolSize: 8
 --- !u!50 &5093678301202315943
 Rigidbody2D:
   serializedVersion: 4
@@ -5199,14 +5178,10 @@ MonoBehaviour:
   - {fileID: 2144712633083761712}
   - {fileID: 8767131491657006540}
   - {fileID: 3666597227074747880}
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  groundDistance: 0.32
   speed: 1
   roomCenter: {fileID: 0}
   angleUpdate: 48
-  attackState: 0
+  attackState: 2
 --- !u!1 &8792846152441727089
 GameObject:
   m_ObjectHideFlags: 0

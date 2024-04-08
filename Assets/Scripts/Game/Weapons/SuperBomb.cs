@@ -26,12 +26,9 @@ public class SuperBomb : Bomb
     {
         if (col.CompareTag("Enemy"))
         {
-            EnemyHealth health = col.GetComponent<EnemyHealth>();
-            if (health != null)
+            if (col.TryGetComponent<EnemyHealth>(out var health))
                 enemies.Add(health);
         }
-        if (col.CompareTag("Player"))
-            playerHealth = col.GetComponentInParent<PlayerHealth>();
     }
     #endregion
     private void Explode()
@@ -55,6 +52,5 @@ public class SuperBomb : Bomb
             var enemy = enemies[i];
             TryDoDamage(damage, enemy, beamType);
         }
-        playerHealth?.TakeByBurn(3);
     }
 }

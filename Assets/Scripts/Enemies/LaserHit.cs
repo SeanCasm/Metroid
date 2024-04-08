@@ -1,5 +1,3 @@
-using System.Collections;
-using MetroidDX.Player;
 using UnityEngine;
 
 namespace MetroidDX.Game.Interactable
@@ -7,35 +5,30 @@ namespace MetroidDX.Game.Interactable
     public class LaserHit : MonoBehaviour
     {
         [SerializeField] float rateInSeconds;
-        bool playerInside;
         ISlowable playerController;
+        IBurnable burnable;
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.CompareTag("Player"))
             {
-                var health = other.GetComponentInParent<PlayerHealth>();
+                burnable ??= other.GetComponentInParent<IBurnable>();
                 playerController = other.GetComponentInParent<ISlowable>();
                 playerController.ApplySlow(.5f);
-                playerInside = true;
-                StartCoroutine(Hit(health));
+                burnable.TakeByBurn(1, rateInSeconds, burnType: BurnType.Laser);
             }
         }
         private void OnTriggerExit2D(Collider2D other)
         {
             if (other.CompareTag("Player"))
             {
-                playerController.RevokeSlow();
-                playerInside = false;
+                playerController?.RevokeSlow();
+                burnable?.StopBurn();
             }
         }
-        IEnumerator Hit(PlayerHealth health)
+        private void OnDisable()
         {
-            while (playerInside)
-            {
-                if (!health.inv.laser)
-                    health.TakeByBurn(1);
-                yield return new WaitForSeconds(rateInSeconds);
-            }
+            playerController?.RevokeSlow();
+            burnable?.StopBurn();
         }
     }
 }

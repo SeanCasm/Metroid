@@ -6,7 +6,7 @@ namespace MetroidDX.Enemies.AI
     public class SkirtAI : EnemyBase
     {
         [SerializeField] Transform body;
-        [SerializeField] float checkDistance = .08f;
+        [SerializeField] float checkDistance = .08f, damageRate = .1f;
         [SerializeField] List<GameObject> tail = new();
         [SerializeField] bool repeatHide;
         [SerializeField] float delay;
@@ -170,15 +170,8 @@ namespace MetroidDX.Enemies.AI
         IEnumerator HurtPlayer()
         {
             float time = 2;
-            while (time > 0)
-            {
-                pDetect.Health.TakeByDrain(1);
-                for (int i = 0; i < 4; i++)
-                {
-                    yield return new WaitForEndOfFrame();
-                    time -= Time.deltaTime;
-                }
-            }
+            pDetect.Health.TakeByBurn(1, damageRate, 2);
+            yield return new WaitForSeconds(time);
             DropPlayer();
         }
         private void OnDestroy()
