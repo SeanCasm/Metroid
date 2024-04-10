@@ -691,7 +691,7 @@ namespace MetroidDX.Player
         {
             float timeElapsed = 0f;
             float current = this.currentSpeed;
-            while (timeElapsed < timeForRunning && xInput == 0)
+            while (timeElapsed < timeForStopRunning && xInput == 0)
             {
                 if (groundChecker.wallInFront)
                     break;
