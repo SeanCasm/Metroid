@@ -5,30 +5,22 @@ namespace MetroidDX.Enemies.AI
 {
     public class SkirtAI : EnemyBase
     {
-        [SerializeField] Transform body;
         [SerializeField] float checkDistance = .08f, damageRate = .1f;
-        [SerializeField] List<GameObject> tail = new();
-        [SerializeField] bool repeatHide;
-        [SerializeField] float delay;
+        [SerializeField] Transform body;
+        [SerializeField] LinearInterpolation linearInterpolation;
+        [SerializeField] List<Transform> tail = new();
         private State state = State.Idle;
         private bool playerCatched;
-        private int count = 0;
-        float dis = 0;
-        Vector2 initialPosition, target;
-        Vector3 eulers;
+        private int tailCount;
+        Vector2 initialPosition;
+        Vector3 initialEulers;
         private void Start()
         {
             body.SetParent(null);
-            eulers = transform.eulerAngles;
+            InitTail();
+            initialEulers = transform.eulerAngles;
             pDetect.transform.SetParent(null);
-            for (int i = 0; i < tail.Count; i++)
-            {
-                tail[i].transform.SetParent(null);
-                tail[i].SetActive(false);
-            }
             initialPosition = transform.position;
-            if (repeatHide)
-                StartCoroutine("Move");
         }
         private new void OnEnable()
         {
@@ -43,112 +35,94 @@ namespace MetroidDX.Enemies.AI
             if (state != State.Idle)
                 return;
 
-            state = State.Moving;
-            target = pDetect.GetPlayerTransformCenter();
-            transform.rotation = Utilities.LookAtDirection(target, transform.position);
-            StartCoroutine(nameof(UpdateCoroutine));
-        }
-        private void CheckTarget()
-        {
-            if (state != State.Moving)
+            if (playerCatched)
                 return;
+            pDetect.Pause = true;
+            state = State.Move;
+            StartCoroutine(nameof(Move));
+        }
 
-            float distance = Vector2.Distance(transform.position, target);
-            if (distance <= .001f)
-            {
-                state = State.Backwards;
-                target = initialPosition;
-            }
-        }
-        private IEnumerator UpdateCoroutine()
-        {
-            while (state != State.Idle)
-            {
-                float s = speed * Time.deltaTime;
-                transform.position = Vector2.MoveTowards(transform.position, target, s);
-                dis += s;
-                if (dis >= checkDistance && state == State.Moving)
-                {
-                    DrawTail();
-                    dis = 0;
-                }
-                else
-                if (dis >= checkDistance && state == State.Backwards)
-                {
-                    EraseTail();
-                    dis = 0;
-                }
-                CatchPlayer();
-                CheckTarget();
-                CheckInitialTarget();
-                yield return null;
-            }
-        }
         IEnumerator Move()
         {
-            yield return new WaitForSeconds(delay);
-            float distance = .32f;
-            float t = 0;
-            bool startPos = true;
-            Vector2 currentStart = transform.position;
-            Vector2 currentEnd = new(transform.position.x, transform.position.y + distance);
-            while (true)
+            Vector2 target = pDetect.GetPlayerTransformCenter();
+            float distance = ResetDistance(target);
+            float tailBatch = 0;
+            transform.rotation = Utilities.LookAtDirection(target, transform.position);
+            linearInterpolation.StartTransformInterpolation(initialPosition, target, 1);
+            while (distance > .01f)
             {
-                if (pDetect.Detected || playerCatched)
-                    continue;
-                Vector2 newStart = startPos ? currentStart : currentEnd;
-                Vector2 newEnd = !startPos ? currentStart : currentEnd;
-                Vector2 newPos = Vector2.Lerp(newStart, newEnd, t);
-                transform.position = newPos;
+                distance = Vector2.Distance(transform.position, target);
                 yield return null;
-                t += Time.deltaTime;
-                if (t >= 3)
+                tailBatch = IncrementBatch(tailBatch, transform.position, true);
+                TryCatchPlayer();
+                if (playerCatched)
                 {
-                    pDetect.detector.enabled = !pDetect.detector.enabled;
-                    startPos = !startPos;
-                    t = 0;
-                    yield return new WaitForSeconds(2);
+                    linearInterpolation.InterruptTransformInterpolation();
+                    break;
                 }
-
             }
+            distance = ResetDistance(initialPosition);
+            tailBatch = 0;
+            linearInterpolation.StartTransformInterpolation(target, initialPosition, 1);
+            while (distance > .01f)
+            {
+                distance = Vector2.Distance(transform.position, initialPosition);
+                yield return null;
+                tailBatch = IncrementBatch(tailBatch, transform.position, false);
+            }
+
+            if (playerCatched)
+                StartCoroutine(nameof(HurtPlayer));
+            else
+                MovementCompleted();
+            state = State.Idle;
+            transform.eulerAngles = initialEulers;
         }
-        private void DrawTail()
+        void MovementCompleted()
         {
-            Transform tailPos = tail[count].transform;
-            tail[count].SetActive(true);
-            tailPos.position = new(transform.position.x, transform.position.y);
-            count++;
-            if (count == tail.Count)
-                count = tail.Count - 1;
+            pDetect.Pause = false;
         }
-        private void EraseTail()
+        float ResetDistance(Vector2 target)
         {
-            tail[count].SetActive(false);
-            count--;
-            if (count <= 0)
-                count = 0;
+            return Vector2.Distance(transform.position, target);
+        }
+        float IncrementBatch(float tailBatch, Vector2 position, bool enableTail)
+        {
+            tailBatch += Time.deltaTime;
+            if (tailBatch >= .08f)
+            {
+                if (enableTail)
+                    EnableTail(position);
+                else
+                    DisableTail();
+                tailBatch = 0;
+            }
+            return tailBatch;
+        }
+        private void InitTail()
+        {
+            tail.ForEach(t => t.SetParent(null));
+        }
+        private void EnableTail(Vector2 position)
+        {
+            tail[tailCount].position = position;
+            tail[tailCount].gameObject.SetActive(true);
+            tailCount++;
+            if (tailCount == tail.Count)
+                tailCount = tail.Count - 1;
+        }
+        private void DisableTail()
+        {
+            tail[tailCount].gameObject.SetActive(false);
+            tailCount--;
+            if (tailCount <= 0)
+                tailCount = 0;
         }
         private void LateUpdate()
         {
-            anim.SetBool("Attack", state != State.Idle);
+            Anim.SetBool("Attack", state != State.Idle);
         }
-        private void CheckInitialTarget()
-        {
-            if (state != State.Backwards)
-                return;
-            float distance = Vector2.Distance(transform.position, initialPosition);
-            if (distance <= .01f)
-            {
-                if (playerCatched)
-                    StartCoroutine(nameof(HurtPlayer));
-
-                transform.eulerAngles = eulers;
-                playerCatched = false;
-                state = State.Idle;
-                target = transform.position;
-            }
-        }
-        private void CatchPlayer()
+        private void TryCatchPlayer()
         {
             float playerDistance = Vector2.Distance(transform.position, pDetect.GetPlayerTransformCenter());
             if (playerDistance <= checkDistance && !playerCatched)
@@ -160,12 +134,8 @@ namespace MetroidDX.Enemies.AI
         private void DropPlayer()
         {
             pDetect.Controller.CatchByEnemy(false);
-            pDetect.detector.enabled = false;
-            Invoke(nameof(Enable), 3);
-        }
-        private void Enable()
-        {
-            pDetect.detector.enabled = true;
+            playerCatched = false;
+            Invoke(nameof(MovementCompleted), 3);
         }
         IEnumerator HurtPlayer()
         {
@@ -176,11 +146,12 @@ namespace MetroidDX.Enemies.AI
         }
         private void OnDestroy()
         {
-            tail.ForEach(item => Destroy(item));
+            tail.ForEach(item => Destroy(item.gameObject));
+            Destroy(body.gameObject);
         }
         private enum State
         {
-            Moving, Idle, Backwards
+            Move, Idle
         }
     }
 }

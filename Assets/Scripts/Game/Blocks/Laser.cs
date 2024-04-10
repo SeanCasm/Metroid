@@ -44,32 +44,20 @@ namespace MetroidDX.Game.Scenario
         private IEnumerator SwapPosition()
         {
             UpdateQueue();
-            float elapsedTime = 0;
 
             yield return new WaitForSeconds(idleTime);
             while (isEnabled)
             {
-                IsFiring = true;
-                box.enabled = true;
+                StartCoroutine(nameof(Enable));
+                yield return new WaitUntil(() => IsFiring);
                 yield return new WaitForSeconds(activeTime);
-                IsFiring = false;
-                while (elapsedTime <= duration)
-                {
-                    emissionModule.rateOverTime = Mathf.Lerp(particlesInEmission, 0, elapsedTime / duration);
-                    yield return null;
-                    elapsedTime += Time.deltaTime;
-                }
-                elapsedTime = 0;
-                emissionModule.rateOverTime = 0;
-                box.enabled = false;
-                UpdateQueue();
-                yield return new WaitForSeconds(idleTime);
                 StartCoroutine(nameof(Disable));
-                elapsedTime = 0;
-                emissionModule.rateOverTime = particlesInEmission;
+                UpdateQueue();
+                yield return new WaitUntil(() => !IsFiring);
+                yield return new WaitForSeconds(idleTime);
             }
         }
-        IEnumerator Disable()
+        IEnumerator Enable()
         {
             float elapsedTime = 0;
             while (elapsedTime <= duration)
@@ -78,6 +66,22 @@ namespace MetroidDX.Game.Scenario
                 yield return null;
                 elapsedTime += Time.deltaTime;
             }
+            IsFiring = true;
+            box.enabled = true;
+            emissionModule.rateOverTime = particlesInEmission;
+        }
+        IEnumerator Disable()
+        {
+            float elapsedTime = 0;
+            while (elapsedTime <= duration)
+            {
+                emissionModule.rateOverTime = Mathf.Lerp(particlesInEmission, 0, elapsedTime / duration);
+                yield return null;
+                elapsedTime += Time.deltaTime;
+            }
+            IsFiring = false;
+            box.enabled = false;
+            emissionModule.rateOverTime = 0;
         }
         private void DrawLaser(Vector2 point)
         {
@@ -123,6 +127,15 @@ namespace MetroidDX.Game.Scenario
                     break;
             }
         }
+        public void Activate()
+        {
+            StartCoroutine(nameof(Enable));
+        }
+        public void Interrupt()
+        {
+            if (gameObject.activeSelf && Parent.gameObject.activeSelf)
+                StartCoroutine(nameof(Disable));
+        }
         public void UpdateStatus()
         {
             isEnabled = !isEnabled;
@@ -130,8 +143,7 @@ namespace MetroidDX.Game.Scenario
                 Start();
             else
             {
-                StartCoroutine(nameof(Disable));
-                StopCoroutine(nameof(Disable));
+                Interrupt();
             }
         }
         public enum Position

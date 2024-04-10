@@ -1,7 +1,7 @@
 using UnityEngine;
+using UnityEngine.Audio;
 namespace MetroidDX.Enemies
 {
-    [RequireComponent(typeof(AudioSource))]
     public class EnemyBase : MonoBehaviour, ISlowable
     {
         [Header("Enemy behaviour")]
@@ -11,25 +11,25 @@ namespace MetroidDX.Enemies
         [SerializeField] protected float speed;
         [Header("Sound effects")]
         [SerializeField] protected AudioClip attack;
-        [SerializeField] bool useAnimator = true;
-        public Animator anim { get; set; }
-        public Rigidbody2D rigid { get; set; }
+        [SerializeField] AudioMixerGroup audioMixer;
+        public Animator Anim { get; set; }
+        public Rigidbody2D Rigid { get; set; }
         protected EnemyHealth enemyHealth;
         protected PlayerDetector pDetect;
         protected bool isVisible;
-        protected float currentSpeed { get; set; }
+        protected bool IsUsingAnimator { get; private set; }
+        protected float CurrentSpeed { get; set; }
 
         protected float slow = 1;
         private AudioSource audioSource;
         protected void Awake()
         {
             if (detectPlayer) pDetect = GetComponentInChildren<PlayerDetector>();
-            audioSource = GetComponent<AudioSource>();
-            if (useAnimator)
-                anim = GetComponent<Animator>();
+            ConfigAudioListener();
+            ConfigAnimator();
             enemyHealth = GetComponentInChildren<EnemyHealth>();
-            rigid = GetComponent<Rigidbody2D>();
-            currentSpeed = speed;
+            Rigid = GetComponent<Rigidbody2D>();
+            CurrentSpeed = speed;
         }
         protected void OnEnable()
         {
@@ -38,40 +38,57 @@ namespace MetroidDX.Enemies
         protected void OnBecameVisible()
         {
             isVisible = true;
-            if (useAnimator)
-                anim.speed = slow;
+            if (IsUsingAnimator)
+                Anim.speed = slow;
         }
         protected void OnBecameInvisible()
         {
             isVisible = false;
-            if (useAnimator)
-                anim.speed = 0;
+            if (IsUsingAnimator)
+                Anim.speed = 0;
         }
-
+        void ConfigAnimator()
+        {
+            IsUsingAnimator = TryGetComponent(out Animator tempAnim);
+            Anim = IsUsingAnimator ? tempAnim : null;
+        }
+        void ConfigAudioListener()
+        {
+            if (attack != null && audioSource == null)
+            {
+                audioSource = gameObject.AddComponent<AudioSource>();
+                audioSource.loop = false;
+                audioSource.playOnAwake = false;
+                audioSource.outputAudioMixerGroup = audioMixer;
+            }
+        }
         public void ApplySlow(float newSlow)
         {
             if (waterSlowAffected)
             {
-                if (useAnimator)
-                    anim.speed = newSlow;
+                if (IsUsingAnimator)
+                    Anim.speed = newSlow;
                 slow = newSlow;
             }
         }
         protected void SetVelocity(Vector2 newSpeed)
         {
-            rigid.velocity = newSpeed;
+            Rigid.velocity = newSpeed;
         }
         protected void PlayAttackClip()
         {
-            audioSource.clip = attack;
-            audioSource.Play();
+            if (audioSource != null && attack != null)
+            {
+                audioSource.clip = attack;
+                audioSource.Play();
+            }
         }
         public void RevokeSlow()
         {
             if (waterSlowAffected)
             {
-                if (useAnimator)
-                    anim.speed = 1;
+                if (IsUsingAnimator)
+                    Anim.speed = 1;
                 slow = 1;
             }
         }

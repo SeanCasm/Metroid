@@ -67,22 +67,22 @@ namespace MetroidDX.Enemies.AI
             switch (currentState)
             {
                 case State.Patrol:
-                    currentSpeed = speed;
+                    CurrentSpeed = speed;
                     base.SetVelocity(platform.GetVelocity);
                     break;
                 case State.Attack:
-                    currentSpeed = 0;
+                    CurrentSpeed = 0;
                     base.SetVelocity(Vector2.zero);
                     break;
                 case State.Follow:
-                    currentSpeed = speed * 1.3f;
-                    base.SetVelocity(currentSpeed * PlayerDirection);
+                    CurrentSpeed = speed * 1.3f;
+                    base.SetVelocity(CurrentSpeed * PlayerDirection);
                     break;
             }
         }
         protected void LateUpdate()
         {
-            anim.SetBool("Attack", currentState == State.Attack);
+            Anim.SetBool("Attack", currentState == State.Attack);
         }
         protected virtual void Animation_Attack()
         {

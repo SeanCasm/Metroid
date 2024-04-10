@@ -10,7 +10,7 @@ namespace MetroidDX.Enemies.AI
         private void Start()
         {
             target.SetParent(null);
-            currentSpeed = speed;
+            CurrentSpeed = speed;
             curTarget = target.position;
             curIdleTime = idleTime;
             spawn = transform.position;
@@ -19,7 +19,7 @@ namespace MetroidDX.Enemies.AI
         {
             if (Vector2.Distance(transform.position, curTarget) > 0.005f)
             {
-                transform.position = Vector2.MoveTowards(transform.position, curTarget, currentSpeed * Time.deltaTime);
+                transform.position = Vector2.MoveTowards(transform.position, curTarget, CurrentSpeed * Time.deltaTime);
                 curIdleTime = idleTime;
             }
             else

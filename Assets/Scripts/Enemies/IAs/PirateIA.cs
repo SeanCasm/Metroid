@@ -28,13 +28,13 @@ namespace MetroidDX.Enemies.AI
         protected void Update()
         {
             UpdateCheck();
-            if (pDetect.Detected && !isAttacking && Time.timeScale > 0)
+            if (pDetect.IsDetected && !isAttacking && Time.timeScale > 0)
             {
                 PlayerPositionCheck();
                 AttackCheck();
             }
-            else if (!pDetect.Detected && !isAttacking && Time.timeScale > 0)
-                currentSpeed = speed;
+            else if (!pDetect.IsDetected && !isAttacking && Time.timeScale > 0)
+                CurrentSpeed = speed;
 
         }
         private void Anim_StopAttack()
@@ -46,14 +46,14 @@ namespace MetroidDX.Enemies.AI
             if (!isAttacking)
             {
                 if (pDetect.GetPlayerTransformCenter().y >= transform.position.y + minAltitude)
-                    anim.SetTrigger("Shoot D up");
+                    Anim.SetTrigger("Shoot D up");
 
                 else if (pDetect.GetPlayerTransformCenter().y < transform.position.y - minAltitude)
-                    anim.SetTrigger("Shoot D down");
+                    Anim.SetTrigger("Shoot D down");
 
-                else anim.SetTrigger("Shoot");
+                else Anim.SetTrigger("Shoot");
 
-                currentSpeed = 0;
+                CurrentSpeed = 0;
                 isAttacking = true;
             }
         }
@@ -66,7 +66,7 @@ namespace MetroidDX.Enemies.AI
             else if (playerX > selfX && !IsFacingRight)
                 Flip();
         }
-        protected void LateUpdate() => anim.SetBool("Idle", pDetect.Detected || isAttacking);
+        protected void LateUpdate() => Anim.SetBool("Idle", pDetect.IsDetected || isAttacking);
         protected void FixedUpdate()
         {
             base.OnFixedUpdate();
@@ -75,7 +75,7 @@ namespace MetroidDX.Enemies.AI
         #endregion
         protected void OnDamage(float side)
         {
-            if (pDetect.Detected)
+            if (pDetect.IsDetected)
                 return;
 
             if (side < transform.position.x && IsFacingRight)

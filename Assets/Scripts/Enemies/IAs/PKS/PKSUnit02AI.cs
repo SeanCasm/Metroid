@@ -37,12 +37,12 @@ namespace MetroidDX.Enemies.AI
             switch (currentState)
             {
                 case State.Patrol:
-                    currentSpeed = speed;
-                    base.SetVelocity(currentSpeed * direction);
+                    CurrentSpeed = speed;
+                    base.SetVelocity(CurrentSpeed * direction);
                     break;
                 case State.Follow:
-                    currentSpeed = speed * 1.5f;
-                    base.SetVelocity(currentSpeed * PlayerDirection);
+                    CurrentSpeed = speed * 1.5f;
+                    base.SetVelocity(CurrentSpeed * PlayerDirection);
                     break;
             }
         }

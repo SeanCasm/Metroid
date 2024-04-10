@@ -18,7 +18,7 @@ namespace MetroidDX.Enemies.AI
         {
             base.Awake();
             pHealth = FindObjectOfType<PlayerHealth>();
-            anim.speed = 0;
+            Anim.speed = 0;
         }
         private new void OnEnable()
         {
@@ -40,7 +40,7 @@ namespace MetroidDX.Enemies.AI
                 {
                     Damage();
                     hurtbox.isTrigger = true;
-                    anim.SetFloat("Anim speed", 2f);
+                    Anim.SetFloat("Anim speed", 2f);
                 }
                 else if (!onPlayer)
                 {
@@ -48,10 +48,10 @@ namespace MetroidDX.Enemies.AI
                         pHealth.StopBurn();
                     draining = hurtbox.isTrigger = false;
                     CancelInvoke(nameof(Damage));
-                    anim.SetFloat("Anim speed", 1f);
+                    Anim.SetFloat("Anim speed", 1f);
                 }
 
-                if ((pDetect.Detected || followPlayer) && !onPlayer)
+                if ((pDetect.IsDetected || followPlayer) && !onPlayer)
                 {
                     followPlayer = true;
                     if (transform.position.x < pDetect.GetPlayerTransformCenter().x)
@@ -68,7 +68,7 @@ namespace MetroidDX.Enemies.AI
         }
         private void EnableComp()
         {
-            anim.speed = 1;
+            Anim.speed = 1;
         }
         private void Attack()
         {

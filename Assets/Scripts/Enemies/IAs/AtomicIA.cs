@@ -43,14 +43,14 @@ namespace MetroidDX.Enemies.AI
         }
         private void Update()
         {
-            if (pDetect.Detected)
+            if (pDetect.IsDetected)
             {
                 float distance = Vector2.Distance(pDetect.GetPlayerTransformCenter(), transform.position);
                 currentDirection = (pDetect.GetPlayerTransformCenter() - transform.position).normalized;
-                if (distance <= distanceToExplode && currentSpeed == speed)
+                if (distance <= distanceToExplode && CurrentSpeed == speed)
                 {
                     StartCoroutine(nameof(Explode));
-                    currentSpeed /= 2;
+                    CurrentSpeed /= 2;
                 }
             }
             else

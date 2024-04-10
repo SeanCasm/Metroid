@@ -12,7 +12,7 @@ namespace MetroidDX.Enemies
         {
             facingRight = transform.localScale.x > 0;
             direction = facingRight ? Vector2.right : Vector2.left;
-            currentSpeed = speed;
+            CurrentSpeed = speed;
         }
         void Update()
         {
@@ -21,14 +21,14 @@ namespace MetroidDX.Enemies
         }
         void FixedUpdate()
         {
-            base.SetVelocity(new Vector2(currentSpeed, 0));
+            base.SetVelocity(new Vector2(CurrentSpeed, 0));
         }
         void Flip()
         {
             facingRight = !facingRight;
             float localScaleX = transform.localScale.x;
             localScaleX *= -1f;
-            currentSpeed = speed * localScaleX;
+            CurrentSpeed = speed * localScaleX;
             direction = Vector2.one * localScaleX;
             transform.localScale = new Vector2(localScaleX, transform.localScale.y);
         }

@@ -27,7 +27,7 @@ namespace MetroidDX.Enemies.AI
         }
         protected virtual void JumpAnimation()
         {
-            rigid.gravityScale = 1;
+            Rigid.gravityScale = 1;
             jumpState = JumpState.Jumping;
         }
         protected virtual void StopJump() => jumpState = JumpState.Falling;
@@ -60,8 +60,8 @@ namespace MetroidDX.Enemies.AI
                 isGrounded = groundHit.collider != null;
             if (isGrounded)
             {
-                rigid.velocity = Vector2.zero;
-                rigid.gravityScale = 0;
+                Rigid.velocity = Vector2.zero;
+                Rigid.gravityScale = 0;
             }
         }
         protected void CheckWall()
@@ -101,7 +101,7 @@ namespace MetroidDX.Enemies.AI
         protected void FixedUpdate()
         {
             if (jumpState == JumpState.Jumping)
-                base.SetVelocity(new Vector2(currentSpeed * dir * slow, jumpForce * slow));
+                base.SetVelocity(new Vector2(CurrentSpeed * dir * slow, jumpForce * slow));
             else if (isGrounded && jumpState == JumpState.None)
                 base.SetVelocity(Vector2.zero);
         }
@@ -110,11 +110,11 @@ namespace MetroidDX.Enemies.AI
             yield return new WaitForSeconds(idleAfterJump);
             while (true)
             {
-                if (isGrounded && !pDetect.Detected && base.isVisible)
+                if (isGrounded && !pDetect.IsDetected && base.isVisible)
                 {
                     jumpState = JumpState.Prepared;
                     isGrounded = false;
-                    anim.SetTrigger("Jump");
+                    Anim.SetTrigger("Jump");
                 }
                 yield return new WaitForSeconds(idleAfterJump);
             }

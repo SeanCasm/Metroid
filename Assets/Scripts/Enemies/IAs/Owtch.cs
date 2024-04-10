@@ -18,7 +18,7 @@ namespace MetroidDX.Enemies.AI
         private new void Awake()
         {
             base.Awake();
-            currentSpeed = speed;
+            CurrentSpeed = speed;
             enemyHealth.OnDamage = Hide;
         }
         private void Update()
@@ -45,7 +45,7 @@ namespace MetroidDX.Enemies.AI
         }
         void BackToNormalSpeed()
         {
-            currentSpeed = speed;
+            CurrentSpeed = speed;
         }
         private IEnumerator HideMe()
         {
@@ -54,7 +54,7 @@ namespace MetroidDX.Enemies.AI
             float timeElapsed = 0;
             float positionAux = transform.position.y;
             float targetUnderground = transform.position.y - spriteHeight;
-            currentSpeed *= speedMultiplier;
+            CurrentSpeed *= speedMultiplier;
             onHide?.Invoke(false);
             while (timeElapsed <= timeToReachUnderground)
             {

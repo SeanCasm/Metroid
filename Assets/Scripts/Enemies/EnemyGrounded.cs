@@ -137,9 +137,9 @@ namespace MetroidDX.Enemies
         protected void OnFixedUpdate()
         {
             if (onSlope)
-                base.SetVelocity(new Vector2(-currentSpeed * slopePerp.x * dir, -currentSpeed * slopePerp.y) * slow);
+                base.SetVelocity(new Vector2(-CurrentSpeed * slopePerp.x * dir, -CurrentSpeed * slopePerp.y) * slow);
             else
-                base.SetVelocity(new Vector2(currentSpeed * dir, 0f) * slow);
+                base.SetVelocity(new Vector2(CurrentSpeed * dir, 0f) * slow);
         }
         void StickToGround()
         {

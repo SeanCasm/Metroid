@@ -10,7 +10,7 @@ namespace MetroidDX.Enemies.AI
         {
             if (jumpState == JumpState.Falling)
                 base.CheckGround();
-            if (pDetect.Detected && base.isGrounded)
+            if (pDetect.IsDetected && base.isGrounded)
             {
                 if (pDetect.Player.transform.position.x < transform.position.x && facingRight)
                     base.Flip();
@@ -21,12 +21,12 @@ namespace MetroidDX.Enemies.AI
             if (base.isGrounded)
                 jumpState = JumpState.None;
 
-            if (!pDetect.Detected && base.isGrounded)
+            if (!pDetect.IsDetected && base.isGrounded)
                 base.CheckWall();
         }
         void LateUpdate()
         {
-            anim.SetBool("isGrounded", base.isGrounded && jumpState == JumpState.None);
+            Anim.SetBool("isGrounded", base.isGrounded && jumpState == JumpState.None);
         }
         protected override IEnumerator Jump()
         {
@@ -37,7 +37,7 @@ namespace MetroidDX.Enemies.AI
                 {
                     jumpState = JumpState.Prepared;
                     isGrounded = false;
-                    anim.SetTrigger("Jump");
+                    Anim.SetTrigger("Jump");
                 }
                 yield return new WaitForSeconds(idleAfterJump);
             }

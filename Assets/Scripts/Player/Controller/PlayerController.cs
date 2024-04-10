@@ -462,12 +462,14 @@ namespace MetroidDX.Player
             if (c)
             {
                 transform.SetParent(enemy, true);
+                transform.rotation = Quaternion.identity;
                 StopMovement();
                 anim.Play("Fall", 0, 0);
             }
             else
             {
                 EnableMovement();
+                transform.rotation = Quaternion.identity;
                 transform.SetParent(null);
             }
         }

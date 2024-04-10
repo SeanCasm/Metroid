@@ -1,142 +1,100 @@
 using System.Collections;
 using MetroidDX.Game.Scenario;
+using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
     public class PKSHighTier : Boss
     {
-        [SerializeField] Transform lasersParent;
         [SerializeField] Laser followerLaser;
-        [SerializeField] GameObject[] notFollowerLasers;
         [SerializeField] float speed = 1;
         [SerializeField] Transform roomCenter;
-        [SerializeField] int angleUpdate = 4;
-        [SerializeField] AttackState attackState = AttackState.LaserPlayer;
+        [SerializeField] AttackState attackState = AttackState.Follow;
         Rigidbody2D rigid;
         int shootingCount, currentShootingCount;
         float currentSpeed;
         bool shootInitialized;
-        Vector2 direction;
-        Transform player;
-
+        PlayerController player;
+        GameObject laserParent;
         private void Start()
         {
+            laserParent = followerLaser.transform.parent.gameObject;
             rigid = GetComponent<Rigidbody2D>();
             Init();
         }
         private void Update()
         {
-            Vector2 position = transform.position;
+            // Vector2 position = transform.position;
             switch (attackState)
             {
-                case AttackState.LaserPlayer:
+                case AttackState.Follow:
                     Laser();
                     break;
-                case AttackState.LaserStatic:
-                    if (currentSpeed != 0)
-                        MoveToCenter(position);
-                    else
-                        RotateLaserParent();
+                case AttackState.Hide:
                     break;
             }
 
-        }
-        private void FixedUpdate()
-        {
-            switch (attackState)
-            {
-                case AttackState.LaserPlayer:
-                    rigid.velocity = direction * currentSpeed;
-                    break;
-                case AttackState.LaserStatic:
-                    rigid.velocity = Vector2.zero;
-                    break;
-            }
-        }
-
-        void MoveToCenter(Vector2 current)
-        {
-            rigid.position = Vector2.MoveTowards(current, roomCenter.position, currentSpeed * 2.5f * Time.deltaTime);
-            float distance = Vector2.Distance(current, roomCenter.position);
-            if (distance == 0f)
-            {
-                currentSpeed = 0;
-            }
         }
         void Init()
         {
             shootingCount = Random.Range(4, 5);
             currentSpeed = speed;
-            player = GameEssentials.current.playerController.transform;
+            player = GameEssentials.current.playerController;
         }
 
-        void RotateLaserParent()
+
+        IEnumerator ChangeAttackState(float delay)
         {
-            if (!notFollowerLasers[0].activeSelf)
-            {
-                EnableNotFollowerLasers(true);
-                followerLaser.gameObject.SetActive(false);
-                Invoke(nameof(ChangeAttackState), Random.Range(4, 6));
-            }
-            lasersParent.Rotate(new(0, 0, angleUpdate * Time.deltaTime));
+            yield return new WaitForSeconds(delay);
+            StartCoroutine(nameof(Reset));
+            yield return new WaitUntil(() => currentShootingCount == 0);
+            GenerateAttack();
         }
-
-        void ChangeAttackState()
+        IEnumerator Reset()
         {
-            Reset();
-
+            currentSpeed = speed;
+            followerLaser.Interrupt();
+            yield return new WaitUntil(() => !followerLaser.IsFiring);
+            followerLaser.transform.eulerAngles = Vector2.zero;
+            currentShootingCount = 0;
+        }
+        void GenerateAttack()
+        {
             int enumLength = System.Enum.GetNames(typeof(AttackState)).Length;
             int randomIndex = Random.Range(0, enumLength);
             AttackState randomAttackState = (AttackState)randomIndex;
             attackState = randomAttackState;
         }
-        void Reset()
-        {
-            currentSpeed = speed;
-            EnableNotFollowerLasers(false);
-            followerLaser.gameObject.SetActive(false);
-            currentShootingCount = 0;
-            lasersParent.eulerAngles = Vector2.zero;
-            followerLaser.transform.eulerAngles = Vector2.zero;
-        }
         private void Laser()
         {
-            if (currentShootingCount >= shootingCount)
-                ChangeAttackState();
-            rigid.position = Vector2.MoveTowards(transform.position, player.position, currentSpeed * Time.deltaTime);
-            if (!followerLaser.transform.parent.gameObject.activeSelf)
-            {
-                EnableNotFollowerLasers(false);
-                followerLaser.transform.parent.gameObject.SetActive(true);
-            }
+            if (!laserParent.activeSelf)
+                laserParent.SetActive(true);
+            Vector2 playerPosition = player.TransformCenter + .16f * 3 * Vector3.up;
+            rigid.position = Vector2.MoveTowards(transform.position, playerPosition, currentSpeed * Time.deltaTime);
             AimToPlayer();
         }
         void AimToPlayer()
         {
-            if (!followerLaser.IsFiring)
-            {
-                currentSpeed = 0;
-                Vector2 laserDirection = (player.position - followerLaser.CurrentPos).normalized;
-                float rotationZ = Mathf.Atan2(laserDirection.y, laserDirection.x) * Mathf.Rad2Deg;
-                followerLaser.Rotate(rotationZ);
-                shootInitialized = false;
-            }
-            else
+            if (followerLaser.IsFiring)
             {
                 if (!shootInitialized)
+                {
                     currentShootingCount++;
-                shootInitialized = true;
-                currentSpeed = speed;
+                    shootInitialized = true;
+                    currentSpeed = 0;
+                }
+                return;
             }
-        }
-        void EnableNotFollowerLasers(bool enable)
-        {
-            foreach (var laser in notFollowerLasers)
-                laser.SetActive(enable);
+
+            currentSpeed = speed;
+            Vector2 laserDirection = (player.TransformCenter - followerLaser.CurrentPos).normalized;
+            float rotationZ = Mathf.Atan2(laserDirection.y, laserDirection.x) * Mathf.Rad2Deg;
+            followerLaser.Rotate(rotationZ);
+            shootInitialized = false;
         }
         private enum AttackState
         {
-            LaserPlayer, LaserStatic
+            Follow, Hide
         }
     }
 }

@@ -38,27 +38,28 @@ namespace MetroidDX.Enemies.AI
             onAttack?.Invoke(false);
             currentState = State.Attack;
             enemyHealth.collideDamage *= 2;
+            base.PlayAttackClip();
         }
         private void Update()
         {
             switch (currentState)
             {
                 case State.Idle:
-                    currentSpeed = 0;
+                    CurrentSpeed = 0;
                     break;
                 case State.Attack:
-                    currentSpeed = speed;
-                    transform.position = Vector2.MoveTowards(transform.position, target.position, currentSpeed * Time.deltaTime);
+                    CurrentSpeed = speed;
+                    transform.position = Vector2.MoveTowards(transform.position, target.position, CurrentSpeed * Time.deltaTime);
                     if (Vector2.Distance(transform.position, target.position) <= .04f)
                     {
-                        currentSpeed = 0;
+                        CurrentSpeed = 0;
                         currentState = State.Hide;
                         Invoke(nameof(Hide), .5f);
                     }
                     break;
                 case State.Hide:
-                    if (currentSpeed != 0)
-                        transform.position = Vector2.MoveTowards(transform.position, hideTarget, currentSpeed * Time.deltaTime);
+                    if (CurrentSpeed != 0)
+                        transform.position = Vector2.MoveTowards(transform.position, hideTarget, CurrentSpeed * Time.deltaTime);
                     float distance = Vector2.Distance(transform.position, hideTarget);
                     if (distance <= .002f)
                         Destroy(gameObject);
@@ -67,11 +68,11 @@ namespace MetroidDX.Enemies.AI
         }
         private void Hide()
         {
-            currentSpeed = hideSpeed;
+            CurrentSpeed = hideSpeed;
         }
         private void LateUpdate()
         {
-            anim.SetBool("EnemyDetected", currentState == State.Attack);
+            Anim.SetBool("EnemyDetected", currentState == State.Attack);
         }
         public enum State
         {

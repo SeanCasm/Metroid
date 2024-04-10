@@ -35,7 +35,7 @@ namespace MetroidDX.Enemies.AI
         }
         private void LateUpdate()
         {
-            anim.SetBool("isAttacking", isAttacking);
+            Anim.SetBool("isAttacking", isAttacking);
         }
         public void Attack()
         {
@@ -54,7 +54,7 @@ namespace MetroidDX.Enemies.AI
         }
         private void StopAttack()
         {
-            isAttacking = pDetect.Detected;
+            isAttacking = pDetect.IsDetected;
         }
     }
 }

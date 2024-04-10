@@ -18,7 +18,7 @@ namespace MetroidDX.Enemies.AI
         {
             base.Awake();
             pDetect.OnDetection += OnCharge;
-            currentSpeed = speed;
+            CurrentSpeed = speed;
         }
         private void OnDisable()
         {
@@ -40,13 +40,13 @@ namespace MetroidDX.Enemies.AI
         }
         private void LateUpdate()
         {
-            anim.SetBool("detected", curState == CurrentState.Charging);
-            anim.SetBool("prepared", curState == CurrentState.Ramming);
+            Anim.SetBool("detected", curState == CurrentState.Charging);
+            Anim.SetBool("prepared", curState == CurrentState.Ramming);
         }
         #endregion
         private void OnCharge()
         {
-            currentSpeed = speed * 2;
+            CurrentSpeed = speed * 2;
             curState = CurrentState.Charging;
         }
         public void Charged()
