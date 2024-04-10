@@ -34,7 +34,7 @@ namespace MetroidDX.Game.Scenario
                 if (pCont == null)
                     pCont = other.GetComponentInParent<PlayerController>();
 
-                if (!groundChecker.isGrounded || !pCont.IsStanded)
+                if (!groundChecker.isGrounded || !pCont.IsStanUp)
                     return;
 
                 DisableInputs();

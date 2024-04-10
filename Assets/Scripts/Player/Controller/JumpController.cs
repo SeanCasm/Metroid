@@ -196,7 +196,7 @@ namespace MetroidDX.Player
 
             if (context.started)
             {
-                if (playerController.IsStanded || playerController.IsMorphballed)
+                if (playerController.IsStanUp || playerController.IsMorphballed)
                     Jump();
 
                 playerController.CancelMoonWalkingOnJump();
@@ -214,7 +214,7 @@ namespace MetroidDX.Player
         {
             if (isJumping)
             {
-                rb.AddForce(Vector2.up * currentJumpForce * jumpSlow, ForceMode2D.Impulse);
+                rb.AddForce(currentJumpForce * jumpSlow * Vector2.up, ForceMode2D.Impulse);
             }
             if (groundChecker.wallInFront)
                 return Vector2.up * rb.velocity.y;
@@ -301,11 +301,10 @@ namespace MetroidDX.Player
         {
             if (XInput == 0)
             {
-                if (shineSpark.SparkState == SparkSate.Charged
-                    && playerController.GroundState == GroundState.Stand)
+                if (shineSpark.IsCharged && playerController.IsStanUp)
                 {
                     idleJump.Invoke();
-                    shineSpark.SparkState = SparkSate.Prepared;
+                    shineSpark.SparkState = ShinesparkState.Prepared;
                 }
                 else idleJump.Invoke();
             }

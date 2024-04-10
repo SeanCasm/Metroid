@@ -197,6 +197,7 @@ namespace MetroidDX.Player
                         float x = transform.position.x;
                         transform.position = new(groundHit.point.x, transform.position.y);
                     }
+                    rigid.velocity = Vector2.zero;
                     player.OnGroundLand();
                     curGroundDis = checkDistance;
                     firstGround = isGrounded = true;

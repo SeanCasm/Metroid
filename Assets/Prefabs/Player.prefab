@@ -10613,6 +10613,7 @@ MonoBehaviour:
   damage: 99
   damageRate: 0.05
   shinesParkVel: 400
+  minHealth: 30
   impactDamage: 20
   fadeSpeed: 0.025
   invokeRate: 0.1
@@ -11040,12 +11041,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   groundChecker: {fileID: 210899528}
-  maxDelay: 0.6
-  speed: 1.45
-  runningSpeed: 1.75
-  speedBooster: 3.5
+  regularSpeed: 1.45
+  runningSpeed: 1.9
+  speedBooster: 3
   maxSpeed: 1.75
-  speedIncreaseOverTime: 1
+  timeForRunning: 0.5
+  timeForStopRunning: 0.1
   jumpController: {fileID: 1086071677}
   skinSwapper: {fileID: 5876600726841306740}
   shinespark: {fileID: 5992512962085593907}

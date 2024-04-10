@@ -11,7 +11,7 @@ namespace MetroidDX.Player
     {
         [Header("Settings")]
         [SerializeField] float triggerTime = 3.5f;
-        [SerializeField] float damage = 999, damageRate = .1f, shinesParkVel;
+        [SerializeField] float damage = 999, damageRate = .1f, shinesParkVel, minHealth;
         [SerializeField] int impactDamage = 20;
         [SerializeField] float fadeSpeed, invokeRate, yOffset;
         [SerializeField] float tailLenght = 4F;
@@ -27,12 +27,13 @@ namespace MetroidDX.Player
         [SerializeField] Material boostMaterial, defaultMaterial;
         [SerializeField] PlayerPowerState powerState;
         private Queue<GameObject> tail = new();
-        public bool isInvoking { get; protected set; }
+        private bool isTailInvoked;
         private Vector2 hyperJumpDir;
         private bool collision;
         private CollisionType collisionType = CollisionType.None;
-        private SparkSate sparkSate = SparkSate.None;
-        public SparkSate SparkState
+        private ShinesparkState sparkSate = ShinesparkState.None;
+        public bool IsCharged => sparkSate == ShinesparkState.Charged;
+        public ShinesparkState SparkState
         {
             get => sparkSate;
             set
@@ -40,18 +41,23 @@ namespace MetroidDX.Player
                 sparkSate = value;
                 switch (sparkSate)
                 {
-                    case SparkSate.Spark:
+                    case ShinesparkState.Spark:
                         StartShineSpark();
                         break;
-                    case SparkSate.None:
+                    case ShinesparkState.None:
                         powerState.currentPower = PowerState.None;
                         CancelTail();
                         break;
-                    case SparkSate.Charged:
+                    case ShinesparkState.Charged:
+                        StartTail();
                         CancelInvoke(nameof(AbortHyperJump));
                         Invoke(nameof(AbortHyperJump), triggerTime);
                         break;
-                    case SparkSate.Prepared:
+                    case ShinesparkState.Prepared:
+                        break;
+                    case ShinesparkState.SpeedBooster:
+                        StartTail();
+                        powerState.SetSpeedBooster();
                         break;
                 }
             }
@@ -69,24 +75,24 @@ namespace MetroidDX.Player
         private void OnDisable()
         {
             hyperJumpDir = Vector2.zero;
-            isInvoking = false;
+            isTailInvoked = false;
         }
 
-        public void StartTail()
+        private void StartTail()
         {
-            if (!isInvoking)
+            if (!isTailInvoked)
             {
                 CancelFade();
                 StartFade();
-                isInvoking = true;
+                isTailInvoked = true;
                 StartCoroutine(nameof(Tail));
             }
         }
         public void CancelTail()
         {
-            if (isInvoking)
+            if (isTailInvoked)
             {
-                isInvoking = false;
+                isTailInvoked = false;
             }
         }
         public void StartFade()
@@ -113,7 +119,7 @@ namespace MetroidDX.Player
         }
         private IEnumerator Tail()
         {
-            while (isInvoking)
+            while (isTailInvoked)
             {
                 yield return new WaitUntil(() => tail.Count > 0);
                 GameObject gg = tail.Dequeue();
@@ -127,7 +133,7 @@ namespace MetroidDX.Player
         }
         void OnTriggerEnter2D(Collider2D other)
         {
-            if (sparkSate != SparkSate.Spark) return;
+            if (sparkSate != ShinesparkState.Spark) return;
 
             if (other.CompareTag("Enemy"))
             {
@@ -142,7 +148,7 @@ namespace MetroidDX.Player
         }
         private void OnCollisionEnter2D(Collision2D other)
         {
-            if (sparkSate != SparkSate.Spark) return;
+            if (sparkSate != ShinesparkState.Spark) return;
             if (other.gameObject.CompareTag("Crumble"))
             {
                 other.gameObject.TryGetComponent(out SpeedBlock speedBlock);
@@ -167,7 +173,7 @@ namespace MetroidDX.Player
             rb.gravityScale = 1;
             playerController.enabled = true;
             StopAllCoroutines();
-            SparkState = SparkSate.None;
+            SparkState = ShinesparkState.None;
             enabled = collision = false;
         }
         private void DisableShinespark()
@@ -179,7 +185,7 @@ namespace MetroidDX.Player
             collision = false;
             playerController.ResetState();
             playerController.RestoreValuesAfterHit();
-            SparkState = SparkSate.None;
+            SparkState = ShinesparkState.None;
             enabled = false;
         }
         private void OnCollision()
@@ -221,17 +227,18 @@ namespace MetroidDX.Player
             StartTail();
             StartCoroutine(nameof(StartFixedUpdate));
         }
-        public void CancelCharge()
+        public void SpeedBoosterCancel()
         {
-            if (SparkState != SparkSate.Charged && SparkState != SparkSate.Prepared)
+            if (sparkSate == ShinesparkState.SpeedBooster)
             {
+                SparkState = ShinesparkState.None;
                 CancelFade();
                 CancelTail();
             }
         }
         public void TryUpShineSpark(Animator animator)
         {
-            if (SparkState == SparkSate.Prepared)
+            if (SparkState == ShinesparkState.Prepared)
             {
                 SetJumpUp();
                 animator.SetTrigger("HyperJump up");
@@ -240,31 +247,28 @@ namespace MetroidDX.Player
 
         public void TryAngleShineSpark(bool leftLook, Animator animator)
         {
-            if (SparkState == SparkSate.Prepared)
+            if (SparkState == ShinesparkState.Prepared)
             {
                 SetJumpAngleUp(leftLook);
                 animator.SetTrigger("HyperJump LR");
             }
         }
-        /// <summary>
-        /// Disable shinespark when time to do it is over.
-        /// </summary>
         public void AbortHyperJump()
         {
-            if (SparkState != SparkSate.None)
+            if (SparkState != ShinesparkState.None)
             {
                 StopAllCoroutines();
                 CancelFade();
                 CancelTail();
-                SparkState = SparkSate.None;
+                SparkState = ShinesparkState.None;
             }
         }
         public void TrySetDirection(float xInput, Animator animator)
         {
-            if (SparkState == SparkSate.Prepared)
+            if (SparkState == ShinesparkState.Prepared)
             {
                 hyperJumpDir = new Vector2(xInput, 0);
-                SparkState = SparkSate.Spark;
+                SparkState = ShinesparkState.Spark;
                 animator.SetTrigger("HyperJump LR");
             }
         }
@@ -274,12 +278,12 @@ namespace MetroidDX.Player
             if (leftLook) hyperJumpDir = Vector2.left + Vector2.up;
             else hyperJumpDir = Vector2.one;
 
-            SparkState = SparkSate.Spark;
+            SparkState = ShinesparkState.Spark;
         }
         private void SetJumpUp()
         {
             hyperJumpDir = Vector2.up;
-            SparkState = SparkSate.Spark;
+            SparkState = ShinesparkState.Spark;
         }
         IEnumerator MovePowerGhost(Vector2 perp)
         {
@@ -292,17 +296,20 @@ namespace MetroidDX.Player
         }
         IEnumerator StartUpdate()
         {
+
             health.TakeByBurn(1, damageRate, burnType: BurnType.Another);
             while (!collision)
             {
+                if (health.MyHealth <= minHealth)
+                {
+                    Stop();
+                }
                 bool wallInFront = groundChecker.CheckWallInFront();
                 bool groundOverHead = groundChecker.groundOverHead;
                 if (wallInFront || groundOverHead)
                 {
                     yield return new WaitUntil(() => collisionType == CollisionType.Ground);
-                    OnCollision();
-                    Invoke(nameof(DisableShinespark), 1.1f);
-                    health.Take(impactDamage);
+                    Stop();
                 }
                 else
                 {
@@ -310,10 +317,11 @@ namespace MetroidDX.Player
 
                     if (groundChecker.onSlope)
                     {
+                        health.StopBurn();
                         ResetShine();
                         DisableShinespark();
                         playerController.RecoverSpeedBooster();
-                        SparkState = SparkSate.Charged;
+                        SparkState = ShinesparkState.Charged;
                         StartTail();
                         StartFade();
                     }
@@ -321,6 +329,14 @@ namespace MetroidDX.Player
                 yield return new WaitForEndOfFrame();
             }
             health.StopBurn();
+
+            void Stop()
+            {
+                health.StopBurn();
+                OnCollision();
+                Invoke(nameof(DisableShinespark), 1.1f);
+                health.Take(impactDamage);
+            }
         }
         IEnumerator StartFixedUpdate()
         {
@@ -336,8 +352,8 @@ namespace MetroidDX.Player
             Ground, Speed, Enemy, None
         }
     }
-    public enum SparkSate
+    public enum ShinesparkState
     {
-        Charged, Prepared, Spark, None
+        Charged, Prepared, Spark, SpeedBooster, None
     }
 }
