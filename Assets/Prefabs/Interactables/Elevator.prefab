@@ -75,7 +75,7 @@ GameObject:
   - component: {fileID: 3086967706517804202}
   - component: {fileID: 1066449922578155055}
   - component: {fileID: 101161070437515926}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: Trigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -205,10 +205,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc045aadaab5643499c7d49178995d35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 2.7
   rigid: {fileID: 2690086363007722669}
   audioSource: {fileID: 5921891584272181049}
-  elevatorTargetPosition: {x: 65.28, y: -19.6, z: 0}
+  spawnTop: {fileID: 0}
+  spawnBottom: {fileID: 0}
 --- !u!61 &3086967706517804202
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -241,7 +241,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: 0.03}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -252,7 +252,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.32, y: 0.1}
+  m_Size: {x: 0.27, y: 0.04}
   m_EdgeRadius: 0
 --- !u!212 &1066449922578155055
 SpriteRenderer:
@@ -296,7 +296,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_Sprite: {fileID: 1259883363, guid: dcb8d4e1dbc1d714084148d4bc2d2eb9, type: 3}
-  m_Color: {r: 1, g: 0.70148605, b: 0, a: 0.78431374}
+  m_Color: {r: 1, g: 0.70148605, b: 0, a: 0.49019608}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 1
@@ -392,7 +392,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.0010905564, y: -0.014350614}
+  m_Offset: {x: 0, y: 0.02}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -403,7 +403,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.59661347, y: 0.027229864}
+  m_Size: {x: 0.76, y: 0.027229864}
   m_EdgeRadius: 0
 --- !u!114 &7611164229712951153
 MonoBehaviour:
@@ -439,8 +439,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: -0.0012000054, y: 0.019199997, z: 0}
-    m_Extent: {x: 0.371, y: 0.1232, z: 0}
+    m_Center: {x: 0.002550006, y: 0.022349998, z: 0}
+    m_Extent: {x: 0.37405, y: 0.11555, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.03

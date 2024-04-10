@@ -6,21 +6,33 @@ namespace MetroidDX.Game.Interactable
     [RequireComponent(typeof(AudioSource))]
     public class MagneticElevator : MonoBehaviour
     {
-        [Tooltip("Positive means upwards and Negative means downwards")]
-        [SerializeField] float speed = 1f;
         [SerializeField] Rigidbody2D rigid;
         [SerializeField] AudioSource audioSource;
-        [Tooltip("Elevator target position from another room")]
-        [SerializeField]
-        Vector3 elevatorTargetPosition;
+        [SerializeField] Transform spawnTop, spawnBottom;
+        float elevatorTargetPosition;
         PlayerController playerController;
-
+        bool IsEnabled = true;
+        Transform initialParent;
         private void Start()
         {
-            playerController = FindObjectOfType<PlayerController>();
-            if (playerController.GroundState == GroundState.Save)
-                Destroy(transform.parent.gameObject);
+            playerController = GameEssentials.current.playerController;
+            initialParent = transform.parent.parent;
             audioSource.loop = true;
+            ConfigElevator();
+        }
+        void ConfigElevator()
+        {
+            float topDistance = Vector2.Distance(playerController.transform.position, spawnTop.position);
+            if (topDistance <= 1.65f)
+            {
+                elevatorTargetPosition = spawnBottom.position.y;
+                transform.parent.position = spawnTop.position;
+            }
+            else
+            {
+                elevatorTargetPosition = spawnTop.position.y;
+                transform.parent.position = spawnBottom.position;
+            }
         }
         public void StartTravel()
         {
@@ -30,8 +42,20 @@ namespace MetroidDX.Game.Interactable
         {
             if (other.CompareTag("Player"))
             {
-                if (playerController.GroundState != GroundState.Save)
+                if (playerController.GroundState != GroundState.Save && IsEnabled)
+                {
+                    IsEnabled = false;
+                    audioSource.Play();
                     StartTravel();
+                }
+            }
+        }
+        private void OnTriggerExit2D(Collider2D other)
+        {
+            if (other.CompareTag("Player"))
+            {
+                if (!IsEnabled)
+                    IsEnabled = true;
             }
         }
         private void OnTargetReached()
@@ -39,23 +63,28 @@ namespace MetroidDX.Game.Interactable
             playerController.ResetState();
             playerController.ElevatorExit();
             rigid.velocity = Vector2.zero;
+            rigid.bodyType = RigidbodyType2D.Static;
         }
         IEnumerator Travel()
         {
-            audioSource.Play();
-            rigid.bodyType = RigidbodyType2D.Kinematic;
-            playerController.OnElevator(transform.position);
+            rigid.bodyType = RigidbodyType2D.Dynamic;
+            playerController.OnElevator(transform.parent.position);
             transform.parent.SetParent(playerController.transform, true);
-            while (true)
+            Vector2 currentPos = playerController.transform.position;
+            float elapsedTime = 0;
+            while (elapsedTime <= 4)
             {
-                Vector3 pos = Vector3.MoveTowards(playerController.transform.position, elevatorTargetPosition, speed * Time.deltaTime);
-                playerController.SetTransformPosition(pos);
-                if (pos.y == elevatorTargetPosition.y)
-                    break;
+                float y = Mathf.Lerp(currentPos.y, elevatorTargetPosition, elapsedTime / 4);
+                Vector2 position = new(transform.parent.position.x, y);
+                playerController.SetTransformPosition(position);
                 yield return null;
+                elapsedTime += Time.deltaTime;
             }
-            playerController.StopAnimation();
-            Destroy(transform.parent.gameObject);
+            transform.parent.SetParent(initialParent, true);
+            transform.parent.position = new(transform.parent.position.x, elevatorTargetPosition);
+            playerController.SetTransformPosition(transform.parent.position);
+            ConfigElevator();
+            OnTargetReached();
         }
     }
 }

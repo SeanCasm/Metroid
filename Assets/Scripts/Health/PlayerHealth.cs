@@ -112,7 +112,7 @@ namespace MetroidDX.Player
                 bool hasHealth = other.TryGetComponent(out EnemyHealth enemyHealth);
                 if (!hasHealth)
                     return;
-                if (!enemyHealth.inv.speedBooster && player.OnSpeedBooster)
+                if (!enemyHealth.inv.speedBooster && player.IsSpeedBooster)
                     enemyHealth.Take(999);
             }
         }
