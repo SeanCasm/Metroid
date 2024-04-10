@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-namespace MetroidDX.Enemies.IA
+namespace MetroidDX.Enemies.AI
 {
     public class MotoIA : EnemyGrounded
     {
@@ -18,7 +18,7 @@ namespace MetroidDX.Enemies.IA
         {
             base.Awake();
             pDetect.OnDetection += OnCharge;
-            currentSpeed = speed;
+            CurrentSpeed = speed;
         }
         private void OnDisable()
         {
@@ -40,13 +40,13 @@ namespace MetroidDX.Enemies.IA
         }
         private void LateUpdate()
         {
-            anim.SetBool("detected", curState == CurrentState.Charging);
-            anim.SetBool("prepared", curState == CurrentState.Ramming);
+            Anim.SetBool("detected", curState == CurrentState.Charging);
+            Anim.SetBool("prepared", curState == CurrentState.Ramming);
         }
         #endregion
         private void OnCharge()
         {
-            currentSpeed = speed * 2;
+            CurrentSpeed = speed * 2;
             curState = CurrentState.Charging;
         }
         public void Charged()

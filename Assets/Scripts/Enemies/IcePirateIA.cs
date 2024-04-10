@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-namespace MetroidDX.Enemies.IA
+namespace MetroidDX.Enemies.AI
 {
     public class IcePirateIA : PirateIA
     {
@@ -18,13 +18,13 @@ namespace MetroidDX.Enemies.IA
             {
                 if (pDetect.Health.freezed && !waitAfterFreeze)
                 {
-                    currentSpeed = 0;
+                    CurrentSpeed = 0;
                     waitAfterFreeze = true;
                     UpdateCheck();
                 }
                 else if (!pDetect.Health.freezed && waitAfterFreeze)
                 {
-                    currentSpeed = speed;
+                    CurrentSpeed = speed;
                     waitAfterFreeze = false;
                 }
             }
@@ -36,7 +36,7 @@ namespace MetroidDX.Enemies.IA
         private new void LateUpdate()
         {
             base.LateUpdate();
-            anim.SetBool("Idle", waitAfterFreeze);
+            Anim.SetBool("Idle", waitAfterFreeze);
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿using MetroidDX.Enemies.IA;
+﻿using MetroidDX.Enemies.AI;
 using UnityEngine;
 namespace MetroidDX.Game
 {

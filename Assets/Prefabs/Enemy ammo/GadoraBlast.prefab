@@ -28,13 +28,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1843530356404384999}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1843530356404385016
 SpriteRenderer:
@@ -77,12 +77,12 @@ SpriteRenderer:
   m_SortingLayerID: 2181901
   m_SortingLayer: 2
   m_SortingOrder: 6
-  m_Sprite: {fileID: -7656317365198251544, guid: 1b54b27d134b8494ca798f96bda73f62, type: 3}
+  m_Sprite: {fileID: 587703008, guid: 1b54b27d134b8494ca798f96bda73f62, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 1
+  m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.19, y: 0.46}
+  m_Size: {x: 0.24, y: 0.48}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -147,18 +147,18 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.0067935176, y: -0.0022644997}
+  m_Offset: {x: 0.04, y: -0.0022644997}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.19, y: 0.46}
-    newSize: {x: 0.19, y: 0.46}
+    oldSize: {x: 0.23, y: 0.48}
+    newSize: {x: 0.24, y: 0.48}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.09036168, y: 0.41470984}
+  m_Size: {x: 0.09036168, y: 0.32}
   m_EdgeRadius: 0
 --- !u!114 &5995173687546414912
 MonoBehaviour:
@@ -177,9 +177,12 @@ MonoBehaviour:
   startSound: {fileID: 0}
   speed: 1.5
   pooleable: 0
-  canDestroyBeams: 1
+  canSurviveBeamImpact: 1
   collisionParticles: {fileID: 1445918874815795454, guid: e3371070540864848b55dba04588d5ad, type: 3}
   onPlayerCollision:
+    m_PersistentCalls:
+      m_Calls: []
+  onGroundCollision:
     m_PersistentCalls:
       m_Calls: []
   dropeable: 0
@@ -205,8 +208,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   frameRate: 12
   sprites:
-  - {fileID: 7455384035757656381, guid: 1b54b27d134b8494ca798f96bda73f62, type: 3}
-  - {fileID: -7656317365198251544, guid: 1b54b27d134b8494ca798f96bda73f62, type: 3}
-  - {fileID: 2109002994007051555, guid: 1b54b27d134b8494ca798f96bda73f62, type: 3}
-  - {fileID: -1129508263233022521, guid: 1b54b27d134b8494ca798f96bda73f62, type: 3}
+  - {fileID: 587703008, guid: 1b54b27d134b8494ca798f96bda73f62, type: 3}
+  - {fileID: 1699233153, guid: 1b54b27d134b8494ca798f96bda73f62, type: 3}
+  - {fileID: -1688052916, guid: 1b54b27d134b8494ca798f96bda73f62, type: 3}
+  - {fileID: -689822312, guid: 1b54b27d134b8494ca798f96bda73f62, type: 3}
   killObject: 0

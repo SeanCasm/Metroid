@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-namespace MetroidDX.Enemies.IA
+namespace MetroidDX.Enemies.AI
 {
     public class FishIA : EnemyBase
     {
@@ -47,7 +47,7 @@ namespace MetroidDX.Enemies.IA
                 flip = true;
             }
 
-            if (pDetect.Detected && !ignorePlayer && !limitReached)
+            if (pDetect.IsDetected && !ignorePlayer && !limitReached)
             {
                 transform.position = Vector3.MoveTowards(transform.position, pDetect.GetPlayerTransformCenter(), swimToPlayer * Time.deltaTime);
                 if (facingRight && pDetect.Player.transform.position.x < transform.position.x)
@@ -89,12 +89,12 @@ namespace MetroidDX.Enemies.IA
 
         private void FixedUpdate()
         {
-            if (flip) base.SetVelocity(new Vector2(0f, rigid.velocity.y));
+            if (flip) base.SetVelocity(new Vector2(0f, Rigid.velocity.y));
             else base.SetVelocity(new Vector2(velocity, 0f));
         }
         private void LateUpdate()
         {
-            anim.SetBool("Flip", flip);
+            Anim.SetBool("Flip", flip);
         }
         public IEnumerator BackToSpawn()
         {

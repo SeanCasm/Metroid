@@ -16,6 +16,10 @@ public class LinearInterpolation : MonoBehaviour
             Interrupt();
         StartCoroutine(RigidbodyInterpolation(initialPosition, targetPosition, totalTime, rigid, endAction));
     }
+    public void InterruptTransformInterpolation()
+    {
+        StopCoroutine(nameof(StartTransformInterpolation));
+    }
     void Interrupt()
     {
         StopCoroutine(nameof(RigidbodyInterpolation));

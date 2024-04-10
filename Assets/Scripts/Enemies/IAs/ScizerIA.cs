@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-namespace MetroidDX.Enemies.IA
+namespace MetroidDX.Enemies.AI
 {
 
     public class ScizerIA : EnemyGrounded
@@ -35,7 +35,7 @@ namespace MetroidDX.Enemies.IA
         }
         private void LateUpdate()
         {
-            anim.SetBool("isAttacking", isAttacking);
+            Anim.SetBool("isAttacking", isAttacking);
         }
         public void Attack()
         {
@@ -54,7 +54,7 @@ namespace MetroidDX.Enemies.IA
         }
         private void StopAttack()
         {
-            isAttacking = pDetect.Detected;
+            isAttacking = pDetect.IsDetected;
         }
     }
 }

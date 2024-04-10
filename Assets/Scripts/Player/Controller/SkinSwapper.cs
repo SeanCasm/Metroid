@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -16,9 +15,9 @@ namespace MetroidDX.Player
         private PlayerController pCont;
         private List<Sprite> suitLeft = new();
         private List<Sprite> suitRight = new();
-        public List<Suit> suitsSelected = new();
+        private List<Suit> suitsSelected = new();
         public Suit CurrentSuit { get; private set; }
-        public event Action<bool> OnVariaSelected;
+        public event Action OnVariaSelected;
         public event Action<bool, ISlowable> OnGravitySelected;
         public bool IsUsingVaria => UsingSomeSuit("Varia");
         public bool IsUsingGravity => UsingSomeSuit("Gravity");
@@ -32,58 +31,72 @@ namespace MetroidDX.Player
             suitsSelected.Add(alpha);
             suitsSelected.Add(varia);
             suitsSelected = suitsSelected.OrderBy(x => x.priority).ToList();
-            SetPowerSuit();
-
+            SetDefaultSuit();
         }
-        private bool UsingSomeSuit(string suitName)
-        {
-            return suitsSelected.Find(x => x.suitName == suitName && x.equipped) != null;
-        }
-        public void SetPowerSuit()
-        {
-            SetCurrentSuit(power);
-        }
+        private bool UsingSomeSuit(string suitName) =>
+         suitsSelected.Find(x => x.suitName == suitName && x.equipped) != null;
         public void SetAlphaSuit(bool equip)
         {
-            alpha.equipped = equip;
             alphaSuit.isActive = equip;
-            SetCurrentSuit(alpha);
+            if (equip)
+                EquipSuit(alpha);
+            else
+                RemoveAndReplaceSuit(alpha);
         }
         public void SetVariaSuit(bool equip)
         {
-            varia.equipped = equip;
-            OnVariaSelected?.Invoke(equip);
-            SetCurrentSuit(varia);
+            if (equip)
+            {
+                OnVariaSelected?.Invoke();
+                EquipSuit(varia);
+            }
+            else
+                RemoveAndReplaceSuit(varia);
         }
         public void SetGravitySuit(bool equip)
         {
-            gravity.equipped = equip;
             OnGravitySelected?.Invoke(equip, pCont);
-            SetCurrentSuit(gravity);
-        }
-        private void SetCurrentSuit(Suit newSuit)
-        {
-            if (this.CurrentSuit == null)
-            {
-                SelectSkin();
-            }
+            if (equip)
+                EquipSuit(gravity);
             else
-            if (this.CurrentSuit.priority > newSuit.priority)
+                RemoveAndReplaceSuit(gravity);
+        }
+        void SetDefaultSuit()
+        {
+            CurrentSuit = power;
+            CurrentSuit.equipped = true;
+            suit.sprite = CurrentSuit.portait;
+            suitLeft = new(power.suitLeft);
+            suitRight = new(power.suitRight);
+        }
+        private void RemoveAndReplaceSuit(Suit suit)
+        {
+            if (suit.priority < CurrentSuit.priority)
             {
-                SelectSkin();
+                suit.equipped = false;
+                return;
             }
-            else if (!newSuit.equipped)
-            {
-                newSuit = suitsSelected.First(x => x.priority > newSuit.priority && x.equipped);
-                SelectSkin();
-            }
-            void SelectSkin()
-            {
-                this.CurrentSuit = newSuit;
-                suit.sprite = newSuit.portait;
-                suitLeft = new List<Sprite>(newSuit.suitLeft);
-                suitRight = new List<Sprite>(newSuit.suitRight);
-            }
+
+            Suit newSuit = suitsSelected
+                            .FindAll(suit => suit.priority != CurrentSuit.priority && suit.equipped)
+                            .Max();
+            CurrentSuit.equipped = false;
+            SetSuit(newSuit);
+        }
+        private void EquipSuit(Suit newSuit)
+        {
+            if (newSuit.priority > CurrentSuit.priority)
+                SetSuit(newSuit);
+            else
+                newSuit.equipped = true;
+        }
+        void SetSuit(Suit newSuit)
+        {
+            CurrentSuit = newSuit;
+            CurrentSuit.equipped = true;
+            suit.sprite = newSuit.portait;
+            suitLeft = new(newSuit.suitLeft);
+            suitRight = new(newSuit.suitRight);
         }
         void LateUpdate()
         {
@@ -93,6 +106,12 @@ namespace MetroidDX.Player
                 spriteRenderer.sprite = pCont.LeftLook ? suitLeft[index] : suitRight[index];
             }
         }
-
+        private void OnDestroy()
+        {
+            power.equipped = true;
+            varia.equipped = false;
+            gravity.equipped = false;
+            alpha.equipped = false;
+        }
     }
 }

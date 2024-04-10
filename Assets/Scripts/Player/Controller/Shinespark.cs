@@ -145,8 +145,7 @@ namespace MetroidDX.Player
             if (sparkSate != SparkSate.Spark) return;
             if (other.gameObject.CompareTag("Crumble"))
             {
-                SpeedBlock speedBlock;
-                other.gameObject.TryGetComponent<SpeedBlock>(out speedBlock);
+                other.gameObject.TryGetComponent(out SpeedBlock speedBlock);
 
                 if (speedBlock != null)
                 {
@@ -286,14 +285,14 @@ namespace MetroidDX.Player
         {
             while (shinesparkGhost[0].activeSelf)
             {
-                shinesparkGhost[0].transform.Translate(perp * Time.deltaTime * 3, Space.World);
-                shinesparkGhost[1].transform.Translate(-perp * Time.deltaTime * 3, Space.World);
+                shinesparkGhost[0].transform.Translate(3 * Time.deltaTime * perp, Space.World);
+                shinesparkGhost[1].transform.Translate(3 * Time.deltaTime * -perp, Space.World);
                 yield return null;
             }
         }
         IEnumerator StartUpdate()
         {
-            float timer = 0;
+            health.TakeByBurn(1, damageRate, burnType: BurnType.Another);
             while (!collision)
             {
                 bool wallInFront = groundChecker.CheckWallInFront();
@@ -302,7 +301,7 @@ namespace MetroidDX.Player
                 {
                     yield return new WaitUntil(() => collisionType == CollisionType.Ground);
                     OnCollision();
-                    Invoke("DisableShinespark", 1.1f);
+                    Invoke(nameof(DisableShinespark), 1.1f);
                     health.Take(impactDamage);
                 }
                 else
@@ -319,21 +318,16 @@ namespace MetroidDX.Player
                         StartFade();
                     }
                 }
-                timer += Time.deltaTime;
-                if (timer >= damageRate)
-                {
-                    timer = 0;
-                    health.TakeByBurn(1);
-                }
                 yield return new WaitForEndOfFrame();
             }
+            health.StopBurn();
         }
         IEnumerator StartFixedUpdate()
         {
             StartCoroutine(nameof(StartUpdate));
             while (!collision)
             {
-                rb.velocity = hyperJumpDir * shinesParkVel * Time.deltaTime;
+                rb.velocity = shinesParkVel * Time.deltaTime * hyperJumpDir;
                 yield return new WaitForFixedUpdate();
             }
         }

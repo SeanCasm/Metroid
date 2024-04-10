@@ -1,5 +1,5 @@
 ﻿using UnityEngine;
-namespace MetroidDX.Enemies.IA
+namespace MetroidDX.Enemies.AI
 {
     /// <summary>
     /// Enemy instantiated in the pool of enemies.

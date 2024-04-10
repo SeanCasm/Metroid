@@ -1,7 +1,7 @@
 using MetroidDX.Data;
 using UnityEngine;
 using UnityEngine.Events;
-namespace MetroidDX.Enemies.IA
+namespace MetroidDX.Enemies.AI
 {
     public class GadoraIA : EnemyBase
     {
@@ -11,16 +11,11 @@ namespace MetroidDX.Enemies.IA
         [SerializeField] float playerDistance = .16f * 5;
         private int id => transform.position.GetHashCode();
         private BoxCollider2D doorCollider => transform.parent.gameObject.GetComponent<BoxCollider2D>();
-        private int[] blinkPattern = new int[5];
-        private Transform player;
-        private bool isBlinking, isAttacking;
+        private bool isAttacking;
         new void Awake()
         {
             base.Awake();
             enemyHealth = GetComponentInChildren<EnemyHealth>();
-            player = GameEssentials.current.playerController.transform;
-            for (int i = 0; i < blinkPattern.Length; i++)
-                blinkPattern[i] = Random.Range(0, 2);
         }
         private new void OnEnable()
         {
@@ -35,22 +30,13 @@ namespace MetroidDX.Enemies.IA
             doorCollider.enabled = false;
             enemyHealth.OnDamage += OnDamage;
         }
-        private void Update()
-        {
-            float distanceToPlayer = Vector2.Distance(transform.position, player.position);
-            if (distanceToPlayer <= playerDistance && !isBlinking)
-            {
-                isBlinking = true;
-            }
-        }
         private void OnDisable()
         {
             enemyHealth.OnDamage -= OnDamage;
         }
         private void LateUpdate()
         {
-            anim.SetBool("Blink", isBlinking);
-            anim.SetBool("Attack", isAttacking);
+            Anim.SetBool("Attack", isAttacking);
         }
         private void OnDamage()
         {
@@ -61,49 +47,14 @@ namespace MetroidDX.Enemies.IA
                 RuntimeData.instance.AddEnemy(id);
             }
 
-            isAttacking = isBlinking = true;
-        }
-
-        public void OpenEye()
-        {
-            if (isAttacking && isBlinking)
-            {
-                Attack();
-                return;
-            }
-            int attack = Random.Range(0, 2);
-            if (attack == 1)
-                Attack();
-            else
-                Open();
-        }
-        void Animation_BlinkAgain()
-        {
-            int blink = Random.Range(0, 2);
-            if (blink == 1)
-            {
-                Blink();
-                return;
-            }
-        }
-        void Open()
-        {
-            isAttacking = isBlinking = false;
-        }
-        void Blink()
-        {
-            isBlinking = true;
-            isAttacking = false;
-        }
-        void Attack()
-        {
-            isBlinking = false;
             isAttacking = true;
         }
         void Animation_Attack()
         {
-            Instantiate(gadoraBlast, shootPoint.position, Quaternion.identity, null);
-            Blink();
+            GameObject blast = Instantiate(gadoraBlast, shootPoint.position, transform.rotation, transform);
+            blast.transform.SetParent(null, true);
+            isAttacking = false;
+            // blast.GetComponent<Weapon>().direction = transform.right;
         }
     }
 }

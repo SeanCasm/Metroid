@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.Events;
-namespace MetroidDX.Enemies.IA
+namespace MetroidDX.Enemies.AI
 {
     public class SkreeAI : EnemyBase
     {
@@ -8,13 +8,14 @@ namespace MetroidDX.Enemies.IA
         [SerializeField] Transform target;
         [SerializeField] float hideSpeed = -.25f;
         private State currentState = State.Idle;
-        private Vector2 direction;
+        private Vector3 hideTarget;
+        private float halfHeight;
         // Start is called before the first frame update
         new void Awake()
         {
-            direction = transform.position - target.position;
+            halfHeight = GetComponent<SpriteRenderer>().size.y / 2;
             target.SetParent(null);
-            currentSpeed = speed;
+            SetHideTarget();
             base.Awake();
         }
         private new void OnEnable()
@@ -27,45 +28,51 @@ namespace MetroidDX.Enemies.IA
             pDetect.OnDetection -= PlayerDetected;
             Destroy(target.gameObject);
         }
+        private void SetHideTarget()
+        {
+            Vector3 direction = (target.position - transform.position).normalized;
+            hideTarget = target.position + (direction * halfHeight);
+        }
         private void PlayerDetected()
         {
             onAttack?.Invoke(false);
             currentState = State.Attack;
             enemyHealth.collideDamage *= 2;
+            base.PlayAttackClip();
         }
         private void Update()
-        {
-            if (currentState == State.Attack)
-                if (Vector2.Distance(transform.position, target.position) <= .04f)
-                {
-                    currentSpeed = 0f;
-                    currentState = State.Hide;
-                    Invoke("Hide", 1.5f);
-                }
-        }
-        private void FixedUpdate()
         {
             switch (currentState)
             {
                 case State.Idle:
-                    base.SetVelocity(Vector2.zero);
+                    CurrentSpeed = 0;
                     break;
                 case State.Attack:
-                    Vector2 movement = Vector2.MoveTowards(transform.position, target.position, currentSpeed * Time.deltaTime);
-                    transform.position = movement;
+                    CurrentSpeed = speed;
+                    transform.position = Vector2.MoveTowards(transform.position, target.position, CurrentSpeed * Time.deltaTime);
+                    if (Vector2.Distance(transform.position, target.position) <= .04f)
+                    {
+                        CurrentSpeed = 0;
+                        currentState = State.Hide;
+                        Invoke(nameof(Hide), .5f);
+                    }
                     break;
                 case State.Hide:
-                    base.SetVelocity(direction * hideSpeed);
+                    if (CurrentSpeed != 0)
+                        transform.position = Vector2.MoveTowards(transform.position, hideTarget, CurrentSpeed * Time.deltaTime);
+                    float distance = Vector2.Distance(transform.position, hideTarget);
+                    if (distance <= .002f)
+                        Destroy(gameObject);
                     break;
             }
         }
         private void Hide()
         {
-            Destroy(gameObject, 1);
+            CurrentSpeed = hideSpeed;
         }
         private void LateUpdate()
         {
-            anim.SetBool("EnemyDetected", currentState == State.Attack);
+            Anim.SetBool("EnemyDetected", currentState == State.Attack);
         }
         public enum State
         {

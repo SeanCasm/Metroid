@@ -10,13 +10,14 @@ namespace MetroidDX.Game.Interactable
         private void Start()
         {
             currentDamage = damage;
+            currentStun = stunProb;
         }
         public void OnAttack(bool attack)
         {
             if (attack)
             {
                 damage *= 2;
-                stunProb = .3f;
+                stunProb = .12f;
             }
             else
             {

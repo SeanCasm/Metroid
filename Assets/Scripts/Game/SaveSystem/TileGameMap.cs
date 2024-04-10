@@ -1,7 +1,5 @@
 using UnityEngine;
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace MetroidDX.Game.Map
 {
@@ -14,8 +12,9 @@ namespace MetroidDX.Game.Map
         public bool HasItemGathered { get; set; }
         readonly int posX;
         readonly int posY;
+        readonly string areaName;
 
-        public TileGameMap(string tileName, int areaType, bool itemGathered, bool explored, Vector3Int pos, List<(string side, DoorType doorType)> doors)
+        public TileGameMap(string tileName, int areaType, bool itemGathered, bool explored, Vector3Int pos, List<(string side, DoorType doorType)> doors, string areaName)
         {
             TileName = tileName;
             AreaType = areaType;
@@ -24,12 +23,13 @@ namespace MetroidDX.Game.Map
             posX = pos.x;
             posY = pos.y;
             Doors = doors;
+            this.areaName = areaName;
         }
         public bool ComparePosition(Vector3Int pos) => pos.x == posX && pos.y == posY;
         public Vector3Int position => new Vector3Int(posX, posY, 0);
-        public (string, int, bool, bool, int, int, List<(string side, DoorType doorType)> doors) DataToTuple()
+        public (string, int, bool, bool, int, int, List<(string side, DoorType doorType)> doors, string areaName) DataToTuple()
         {
-            return (TileName, (int)AreaType, HasItemGathered, IsExplored, posX, posY, Doors);
+            return (TileName, (int)AreaType, HasItemGathered, IsExplored, posX, posY, Doors, areaName);
         }
     }
 }

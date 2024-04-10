@@ -6,7 +6,7 @@ namespace MetroidDX.Game.Scenario
     public class Laser : MonoBehaviour, IInteractable
     {
         [SerializeField] float resizeTime;
-        [SerializeField] float idleTime = 3, blindSpeed = .025f;
+        [SerializeField] float idleTime = 3, activeTime = 3;
         [SerializeField] ParticleSystem particles;
         [SerializeField] bool permaActive;
         [Tooltip("Loopable pattern list")]
@@ -14,23 +14,25 @@ namespace MetroidDX.Game.Scenario
         [SerializeField] BoxCollider2D box;
         [SerializeField] LayerMask groundLayer;
         Position laserPosition;
-        Color color;
-        SpriteRenderer spriteRenderer;
-        AudioSource audioSource;
+        private ParticleSystem.EmissionModule emissionModule;
         private Queue<Position> patternQueue = new();
         private bool isEnabled = true;
-        private float SizeY => spriteRenderer.size.y;
+        public bool IsFiring { get; private set; }
         float width = .16f;
         const float height = .08f;
+        float duration = .5f;
+        float particlesInEmission;
         Transform Parent => transform.parent;
         public Vector3 CurrentPos => transform.position;
         private void Start()
         {
-            audioSource ??= GetComponent<AudioSource>();
-            spriteRenderer ??= GetComponent<SpriteRenderer>();
-            spriteRenderer.material.SetColor("_Color", color);
-            pattern.ForEach(item => patternQueue.Enqueue(item));
-            laserPosition = pattern[0];
+            emissionModule = particles.emission;
+            particlesInEmission = emissionModule.rateOverTime.constant;
+            if (pattern.Count > 0)
+            {
+                pattern.ForEach(item => patternQueue.Enqueue(item));
+                laserPosition = pattern[0];
+            }
 
             if (!permaActive)
                 StartCoroutine(nameof(SwapPosition));
@@ -41,45 +43,45 @@ namespace MetroidDX.Game.Scenario
         }
         private IEnumerator SwapPosition()
         {
-            float speed = height / resizeTime;
-            float dissolveSpeed = 1 / resizeTime;
-            float rateOverTime = this.particles.emission.rateOverTime.constant;
-            float particles = rateOverTime / resizeTime;
             UpdateQueue();
+
             yield return new WaitForSeconds(idleTime);
             while (isEnabled)
             {
-
-                float currentFade = spriteRenderer.material.GetFloat("_Fade");
-
-                while (SizeY > 0)
-                {
-                    spriteRenderer.size = new Vector2(width, SizeY - speed * Time.deltaTime);
-                    currentFade -= dissolveSpeed * Time.deltaTime;
-                    spriteRenderer.material.SetFloat("_Fade", currentFade);
-                    UpdateParticlesEmission(-particles);
-                    yield return new WaitForEndOfFrame();
-                }
-
-                spriteRenderer.size = new Vector2(width, 0);
-                box.enabled = false;
-                ClampParticlesEmission(0);
-                yield return new WaitForSeconds(idleTime);
+                StartCoroutine(nameof(Enable));
+                yield return new WaitUntil(() => IsFiring);
+                yield return new WaitForSeconds(activeTime);
+                StartCoroutine(nameof(Disable));
                 UpdateQueue();
-
-                while (SizeY < height)
-                {
-                    spriteRenderer.size = new Vector2(width, SizeY + speed * Time.deltaTime);
-                    currentFade += dissolveSpeed * Time.deltaTime;
-                    spriteRenderer.material.SetFloat("_Fade", currentFade);
-                    UpdateParticlesEmission(particles);
-                    yield return new WaitForEndOfFrame();
-                }
-                spriteRenderer.size = new Vector2(width, height);
-                box.enabled = true;
-                ClampParticlesEmission(rateOverTime);
+                yield return new WaitUntil(() => !IsFiring);
                 yield return new WaitForSeconds(idleTime);
             }
+        }
+        IEnumerator Enable()
+        {
+            float elapsedTime = 0;
+            while (elapsedTime <= duration)
+            {
+                emissionModule.rateOverTime = Mathf.Lerp(0, particlesInEmission, elapsedTime / duration);
+                yield return null;
+                elapsedTime += Time.deltaTime;
+            }
+            IsFiring = true;
+            box.enabled = true;
+            emissionModule.rateOverTime = particlesInEmission;
+        }
+        IEnumerator Disable()
+        {
+            float elapsedTime = 0;
+            while (elapsedTime <= duration)
+            {
+                emissionModule.rateOverTime = Mathf.Lerp(particlesInEmission, 0, elapsedTime / duration);
+                yield return null;
+                elapsedTime += Time.deltaTime;
+            }
+            IsFiring = false;
+            box.enabled = false;
+            emissionModule.rateOverTime = 0;
         }
         private void DrawLaser(Vector2 point)
         {
@@ -88,7 +90,6 @@ namespace MetroidDX.Game.Scenario
             Debug.DrawRay(CurrentPos, transform.right * distance, Color.green, 1f);
 #endif
             width = distance;
-            spriteRenderer.size = new Vector2(width, SizeY);
             box.size = new Vector2(width, height / 2);
             box.transform.localPosition = new Vector3(width / 2, 0);
         }
@@ -98,20 +99,9 @@ namespace MetroidDX.Game.Scenario
             if (hit.collider != null)
                 DrawLaser(hit.point);
         }
-        public void RecalculateLaserDistance(Vector2 hit)
+        public void Rotate(float z)
         {
-            DrawLaser(hit);
-        }
-        private void UpdateParticlesEmission(float particles)
-        {
-            var emission = this.particles.emission;
-            float x = emission.rateOverTime.constant;
-            emission.rateOverTime = x + particles * Time.deltaTime;
-        }
-        private void ClampParticlesEmission(float value)
-        {
-            var emission = particles.emission;
-            emission.rateOverTime = value;
+            transform.eulerAngles = new(0, 0, z);
         }
         private void UpdateQueue()
         {
@@ -137,11 +127,24 @@ namespace MetroidDX.Game.Scenario
                     break;
             }
         }
+        public void Activate()
+        {
+            StartCoroutine(nameof(Enable));
+        }
+        public void Interrupt()
+        {
+            if (gameObject.activeSelf && Parent.gameObject.activeSelf)
+                StartCoroutine(nameof(Disable));
+        }
         public void UpdateStatus()
         {
             isEnabled = !isEnabled;
             if (isEnabled)
                 Start();
+            else
+            {
+                Interrupt();
+            }
         }
         public enum Position
         {

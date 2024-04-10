@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-namespace MetroidDX.Enemies.IA
+namespace MetroidDX.Enemies.AI
 {
 
     public class PirateIA : EnemyGrounded
@@ -28,13 +28,13 @@ namespace MetroidDX.Enemies.IA
         protected void Update()
         {
             UpdateCheck();
-            if (pDetect.Detected && !isAttacking && Time.timeScale > 0)
+            if (pDetect.IsDetected && !isAttacking && Time.timeScale > 0)
             {
                 PlayerPositionCheck();
                 AttackCheck();
             }
-            else if (!pDetect.Detected && !isAttacking && Time.timeScale > 0)
-                currentSpeed = speed;
+            else if (!pDetect.IsDetected && !isAttacking && Time.timeScale > 0)
+                CurrentSpeed = speed;
 
         }
         private void Anim_StopAttack()
@@ -46,14 +46,14 @@ namespace MetroidDX.Enemies.IA
             if (!isAttacking)
             {
                 if (pDetect.GetPlayerTransformCenter().y >= transform.position.y + minAltitude)
-                    anim.SetTrigger("Shoot D up");
+                    Anim.SetTrigger("Shoot D up");
 
                 else if (pDetect.GetPlayerTransformCenter().y < transform.position.y - minAltitude)
-                    anim.SetTrigger("Shoot D down");
+                    Anim.SetTrigger("Shoot D down");
 
-                else anim.SetTrigger("Shoot");
+                else Anim.SetTrigger("Shoot");
 
-                currentSpeed = 0;
+                CurrentSpeed = 0;
                 isAttacking = true;
             }
         }
@@ -66,7 +66,7 @@ namespace MetroidDX.Enemies.IA
             else if (playerX > selfX && !IsFacingRight)
                 Flip();
         }
-        protected void LateUpdate() => anim.SetBool("Idle", pDetect.Detected || isAttacking);
+        protected void LateUpdate() => Anim.SetBool("Idle", pDetect.IsDetected || isAttacking);
         protected void FixedUpdate()
         {
             base.OnFixedUpdate();
@@ -75,7 +75,7 @@ namespace MetroidDX.Enemies.IA
         #endregion
         protected void OnDamage(float side)
         {
-            if (pDetect.Detected)
+            if (pDetect.IsDetected)
                 return;
 
             if (side < transform.position.x && IsFacingRight)

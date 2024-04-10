@@ -4,12 +4,13 @@ namespace MetroidDX.Game.Map
 {
     public class ScenarioInfo : MonoBehaviour
     {
-        public string scenarioName;
+        [SerializeField] AreaName areaName = AreaName.Monktus;
         [SerializeField] string prefabAddress;
+        public string AreaNameString => areaName.ToString();
         public string PrefabPath => prefabAddress;
         void OnEnable()
         {
-            MessageHandler.instance.SetMessage(scenarioName, 5f, null, false);
+            MessageHandler.instance.SetMessage(AreaNameString, 5f, null, false);
         }
     }
 }

@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-namespace MetroidDX.Enemies.IA
+namespace MetroidDX.Enemies.AI
 {
     public class ChootIA : EnemyBase
     {
@@ -27,7 +27,7 @@ namespace MetroidDX.Enemies.IA
         }
         void Update()
         {
-            if (pDetect.Detected && !canJump && !resting && !enemyHealth.freezed)
+            if (pDetect.IsDetected && !canJump && !resting && !enemyHealth.freezed)
             {
                 StartCoroutine(Jump());
                 canJump = true;
@@ -35,9 +35,7 @@ namespace MetroidDX.Enemies.IA
         }
         private void OnResting()
         {
-            pDetect.detector.enabled = false;
-            pDetect.detector.enabled = true;
-            pDetect.Detected = false;
+            pDetect.IsDetected = false;
             resting = false;
         }
         IEnumerator Jump()
@@ -87,8 +85,8 @@ namespace MetroidDX.Enemies.IA
         }
         void LateUpdate()
         {
-            anim.SetBool("Jump", canJump);
-            anim.SetBool("Grounded", groundUnder);
+            Anim.SetBool("Jump", canJump);
+            Anim.SetBool("Grounded", groundUnder);
         }
         #endregion
         IEnumerator Shoot()

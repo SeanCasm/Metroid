@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-namespace MetroidDX.Enemies.IA
+namespace MetroidDX.Enemies.AI
 {
 
     public class PowampIA : EnemyBase
@@ -51,7 +51,7 @@ namespace MetroidDX.Enemies.IA
         }
         private void LateUpdate()
         {
-            anim.SetBool("detected", pD.Detected && !ignoring);
+            Anim.SetBool("detected", pD.IsDetected && !ignoring);
         }
         public void Shoot()
         {

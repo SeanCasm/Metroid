@@ -188,6 +188,10 @@ namespace MetroidDX.Player
                 pool.EnableNextBombPoolObject();
             }
         }
+        public void DisableInputWhilePlayerHurt()
+        {
+            HandCannonInput.instance.SetFire(false);
+        }
         public void TryResetAfterPlayerHurt()
         {
             if (!OverHeatBar.overHeated)

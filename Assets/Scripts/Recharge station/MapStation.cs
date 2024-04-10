@@ -10,7 +10,7 @@ namespace MetroidDX.Game.Scenario
 {
     public class MapStation : Station
     {
-        [SerializeField] string label = "terminal_1";
+        [SerializeField] string label = "overworld";
         private int id => transform.position.GetHashCode();
         private bool active = true;
         private new void Awake()

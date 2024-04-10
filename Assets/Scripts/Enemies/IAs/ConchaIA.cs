@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-namespace MetroidDX.Enemies.IA
+namespace MetroidDX.Enemies.AI
 {
     public class ConchaIA : EnemyBase
     {
@@ -14,7 +14,7 @@ namespace MetroidDX.Enemies.IA
         {
             base.Awake();
             spriteRenderer = GetComponent<SpriteRenderer>();
-            currentSpeed = speed;
+            CurrentSpeed = speed;
         }
         private new void OnEnable()
         {
@@ -36,14 +36,14 @@ namespace MetroidDX.Enemies.IA
                 0,
                 groundLayer
             );
-            if (r.collider != null && currentSpeed != 0)
+            if (r.collider != null && CurrentSpeed != 0)
                 ChangeDirection(r.normal);
         }
         private void Attack()
         {
-            currentSpeed = 0;
+            CurrentSpeed = 0;
             base.SetVelocity(Vector2.zero);
-            rigid.velocity = Vector2.zero;
+            Rigid.velocity = Vector2.zero;
             StartCoroutine(nameof(Shoot));
         }
         private IEnumerator Shoot()
@@ -60,18 +60,18 @@ namespace MetroidDX.Enemies.IA
                 angle += 360 / 8;
                 time -= attackingTime / 8;
             }
-            currentSpeed = speed;
+            CurrentSpeed = speed;
         }
         private void FixedUpdate()
         {
-            base.SetVelocity(direction * currentSpeed);
+            base.SetVelocity(direction * CurrentSpeed);
         }
         private void ChangeDirection(Vector2 normal)
         {
-            currentSpeed = 0;
+            CurrentSpeed = 0;
             direction = Vector2.Reflect(direction, normal);
-            spriteRenderer.flipX = rigid.velocity.x < 0;
-            currentSpeed = speed;
+            spriteRenderer.flipX = Rigid.velocity.x < 0;
+            CurrentSpeed = speed;
         }
     }
 }

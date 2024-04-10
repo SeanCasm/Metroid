@@ -15,14 +15,12 @@ using MetroidDX.Game.Map;
 public class Map : MonoBehaviour
 {
     [SerializeField] Pause pause;
-    [SerializeField] GameObject minimapRender;
     [SerializeField] float movementSpeed, newOrthoSize = 29;
     [SerializeField] UnityEvent back, enable;
     [SerializeField] GameObject upArrow, rightArrow, downArrow, leftArrow;
     [SerializeField] TextMeshProUGUI zoneNameField;
     [SerializeField] Tilemap mapTilemap;
     [SerializeField] Transform[] tilemaps;
-    [SerializeField] GameMapData gameMapData;
     [Header("Cameras")]
     [SerializeField] CinemachineVirtualCamera mapVCAM;
     [SerializeField] Camera mapMainCam;
@@ -80,13 +78,10 @@ public class Map : MonoBehaviour
         defaultOrthoSize = mapVCAM.m_Lens.OrthographicSize;
         mapVCAM.m_Lens.OrthographicSize = newOrthoSize;
         pointer = mapVCAM.Follow;
-        gameMapData.ConfigPlayerIconOnMapMenu();
-        mapVCAM.Follow = null;
         mapVCAM.transform.position = Vector3.back * 10;
         trParent.position = pointer.position;
         pause.currentMenu = CurrentMenu.Map;
         pause.pauseType = PauseType.Menu;
-        minimapRender.SetActive(false);
         am.Enable();
     }
     public void Button_Disable()
@@ -94,17 +89,10 @@ public class Map : MonoBehaviour
         foreach (var item in tilemaps)
             item.localScale = new(3.2f, 2.4f);
         StopAllCoroutines();
-        gameMapData.ConfigPlayerIconOnMapMenuOut();
-        mapVCAM.Follow = pointer;
         mapMainCam.targetTexture = mainCamRenderTex;
         mapVCAM.m_Lens.OrthographicSize = defaultOrthoSize;
-        rightArrow.SetActive(true);
-        upArrow.SetActive(true);
-        downArrow.SetActive(true);
-        leftArrow.SetActive(true);
         pause.EnableInputFromMap();
         trParent.position = Vector3.zero;
-        minimapRender.SetActive(true);
         back?.Invoke();
         am.Disable();
     }

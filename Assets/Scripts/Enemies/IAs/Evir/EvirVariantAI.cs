@@ -1,14 +1,14 @@
 using System.Collections;
 using UnityEngine;
 
-namespace MetroidDX.Enemies.IA
+namespace MetroidDX.Enemies.AI
 {
     public class EvirVariantAI : Evir
     {
         protected override void Update()
         {
             base.Update();
-            currentSpeed = pDetect.detector ? 0 : speed;
+            CurrentSpeed = pDetect.IsDetected ? 0 : speed;
         }
         public override void Animation_Shoot()
         {
@@ -16,12 +16,18 @@ namespace MetroidDX.Enemies.IA
         }
         private void Animation_IdleCooldown()
         {
-            anim.SetBool("Attack", false);
+            Anim.SetBool("Attack", false);
             Invoke(nameof(StartAttackAgain), 2);
         }
         private void StartAttackAgain()
         {
-            anim.SetBool("Attack", true);
+            Anim.SetBool("Attack", true);
+        }
+        protected override void OnPlayerExit()
+        {
+            base.OnPlayerExit();
+            CancelInvoke(nameof(StartAttackAgain));
+            StopCoroutine(nameof(ShootBurst));
         }
         IEnumerator ShootBurst()
         {

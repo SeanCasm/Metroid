@@ -1,5 +1,5 @@
 ﻿using UnityEngine;
-namespace MetroidDX.Enemies.IA
+namespace MetroidDX.Enemies.AI
 {
     public class CacatarIA : EnemyGrounded
     {
@@ -26,7 +26,7 @@ namespace MetroidDX.Enemies.IA
         private void Cooldown()
         {
             canAttack = true;
-            pDetect.detector.enabled = true;
+            pDetect.Pause = true;
         }
         private void Update()
         {
@@ -38,14 +38,14 @@ namespace MetroidDX.Enemies.IA
         }
         private void Move()
         {
-            if (pDetect.Detected)
+            if (pDetect.IsDetected)
             {
                 canAttack = true;
                 PlayerDetected();
             }
             else
             {
-                currentSpeed = speed;
+                CurrentSpeed = speed;
             }
         }
         private void PlayerDetected()
@@ -53,8 +53,8 @@ namespace MetroidDX.Enemies.IA
             if (canAttack)
             {
                 base.SetVelocity(Vector2.zero);
-                currentSpeed = 0;
-                anim.SetTrigger("Attack");
+                CurrentSpeed = 0;
+                Anim.SetTrigger("Attack");
                 Invoke(nameof(Cooldown), cooldownTime);
                 canAttack = false;
             }

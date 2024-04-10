@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using MetroidDX.Game.Map;
 using MetroidDX.Game.Scenes;
 using UnityEngine;
-using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace MetroidDX.Data
 {
@@ -88,7 +87,7 @@ namespace MetroidDX.Data
             CurrentScenario = scenario;
             ScenarioInfo scn = CurrentScenario.GetComponent<ScenarioInfo>();
             string prefabPath = scn.PrefabPath;
-            Scenario = new CurrentZone(prefabPath, scn.scenarioName);
+            Scenario = new CurrentZone(prefabPath, scn.AreaNameString);
             return Scenario;
         }
         public void LoadData()

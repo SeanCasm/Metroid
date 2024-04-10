@@ -258,11 +258,9 @@ namespace MetroidDX.Player
         public void StopAnimation()
         {
             GroundState = GroundState.Stand;
-            anim.Play("Saved", 0, 0);
             Pause.current.Enable();
             PlayerControllerInput.instance.Enable();
             HandCannonInput.instance.Enable();
-
         }
 
         #region On ground methods
@@ -344,7 +342,7 @@ namespace MetroidDX.Player
         public void SetDamageState(PlayerDamageInfo knockbackInfo)
         {
             PlayerControllerInput.instance.Disable();
-            HandCannonInput.instance.SetFire(false);
+            handCannon.DisableInputWhilePlayerHurt();
             Status = Status.Hurt;
             Rigid.velocity = Vector2.zero;
             StopRun();
@@ -368,7 +366,8 @@ namespace MetroidDX.Player
         public void SetDeathState()
         {
             PlayerControllerInput.instance.Disable();
-            HandCannonInput.instance.SetFire(false);
+            handCannon.DisableInputWhilePlayerHurt();
+
             Status = Status.Hurt;
             Rigid.velocity = Vector2.zero;
         }
@@ -463,12 +462,14 @@ namespace MetroidDX.Player
             if (c)
             {
                 transform.SetParent(enemy, true);
+                transform.rotation = Quaternion.identity;
                 StopMovement();
                 anim.Play("Fall", 0, 0);
             }
             else
             {
                 EnableMovement();
+                transform.rotation = Quaternion.identity;
                 transform.SetParent(null);
             }
         }

@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace MetroidDX.Enemies.IA
+namespace MetroidDX.Enemies.AI
 {
     public class Evir : EnemyBase
     {
@@ -10,10 +10,10 @@ namespace MetroidDX.Enemies.IA
         [SerializeField] protected LayerMask layerMask;
         [SerializeField] protected float groundAware;
         private int dir = 1;
-        protected void Start() => currentSpeed = speed;
+        protected void Start() => CurrentSpeed = speed;
         protected virtual void Update()
         {
-            if (pDetect.Detected)
+            if (pDetect.IsDetected)
             {
                 if (pDetect.Player.transform.position.x < transform.position.x && transform.localScale.x > 0)
                 {
@@ -27,7 +27,7 @@ namespace MetroidDX.Enemies.IA
             if (Physics2D.Raycast(transform.position, Vector2.up * dir, groundAware, layerMask))
                 dir *= -1;
         }
-        protected void FixedUpdate() => base.SetVelocity(new Vector2(0f, currentSpeed * dir));
+        protected void FixedUpdate() => base.SetVelocity(new Vector2(0f, CurrentSpeed * dir));
         protected new void OnEnable()
         {
             base.OnEnable();
@@ -41,11 +41,13 @@ namespace MetroidDX.Enemies.IA
         }
         protected void Attack()
         {
-            anim.SetBool("Attack", true);
+            CurrentSpeed = 0;
+            Anim.SetBool("Attack", true);
         }
-        protected void OnPlayerExit()
+        protected virtual void OnPlayerExit()
         {
-            anim.SetBool("Attack", false);
+            CurrentSpeed = speed;
+            Anim.SetBool("Attack", false);
         }
         public virtual void Animation_Shoot()
         {

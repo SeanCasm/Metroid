@@ -9,7 +9,7 @@ using MetroidDX.Events;
 
 namespace MetroidDX.Enemies
 {
-    public class EnemyHealth : Health<float>, IFreezeable
+    public class EnemyHealth : Health<float>, IFreezeable, IBurnable
     {
         [SerializeField] InvulnerableFields invOnFreeze;
         [Header("Drop settings")]
@@ -28,8 +28,9 @@ namespace MetroidDX.Enemies
         protected Material dissolve;
         public bool unFreezing { get; set; }
         public bool freezed { get; set; }
-        private Dictionary<string, bool> defaultInv = new Dictionary<string, bool>();
+        private Dictionary<string, bool> defaultInv = new();
         private bool isInside;
+        private Coroutine burnCoroutine;
         private Collider2D playerBox;
 
         #region Unity methods
@@ -237,6 +238,39 @@ namespace MetroidDX.Enemies
                 OnSideDamage?.Invoke(side);
                 side = 0;
             }
+        }
+
+        public IEnumerator HitByBurn(int amount, float rate, float time = 999)
+        {
+            float elapsedTime = 0;
+            while (elapsedTime <= time)
+            {
+                Take(amount);
+                yield return new WaitForSeconds(rate);
+                elapsedTime += rate;
+                if (!audioSource.isPlaying)
+                    audioSource.Play();
+            }
+        }
+
+        public bool TakeByBurn(int amount, float rate, float time = 999, BurnType burnType = BurnType.Another)
+        {
+            if (burnType == BurnType.Lava)
+            {
+                burnCoroutine = StartCoroutine(HitByBurn(amount, rate, time));
+                return true;
+            }
+            else
+            {
+                burnCoroutine = StartCoroutine(HitByBurn(amount, rate, time));
+            }
+            return false;
+        }
+
+        public void StopBurn()
+        {
+            if (burnCoroutine != null)
+                StopCoroutine(burnCoroutine);
         }
         #endregion
     }

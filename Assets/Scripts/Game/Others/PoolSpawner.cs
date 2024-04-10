@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 using MetroidDX.Player;
-using MetroidDX.Enemies.IA;
+using MetroidDX.Enemies.AI;
 
 public class PoolSpawner : MonoBehaviour
 {

@@ -57,7 +57,7 @@ namespace MetroidDX.Game
 
                 int amountToDrop = Random.Range(3, 7);
                 for (int j = 0; j < amountToDrop; j++)
-                    InstantiateItem(ammoDrops[j], bounds);
+                    InstantiateItem(ammoDrops[i], bounds);
             }
         }
         void SetPlayerReferences()

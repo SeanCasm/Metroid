@@ -25,8 +25,7 @@ namespace MetroidDX.Enemies
         protected new void Awake()
         {
             base.Awake();
-            RaycastHit2D midHit = Physics2D.Raycast(transform.position, -transform.up, checkDistance, groundLayer);
-            transform.position = midHit.point;
+            StickToGround();
             hurtbox = transform.Find("HurtBox").GetComponent<Collider2D>();
             dir = transform.eulerAngles.y == 0 ? 1 : -1;
             upsideDown = (Vector2)transform.up == Vector2.up ? 1 : -1;
@@ -138,9 +137,15 @@ namespace MetroidDX.Enemies
         protected void OnFixedUpdate()
         {
             if (onSlope)
-                base.SetVelocity(new Vector2(-currentSpeed * slopePerp.x * dir, -currentSpeed * slopePerp.y) * slow);
+                base.SetVelocity(new Vector2(-CurrentSpeed * slopePerp.x * dir, -CurrentSpeed * slopePerp.y) * slow);
             else
-                base.SetVelocity(new Vector2(currentSpeed * dir, 0f) * slow);
+                base.SetVelocity(new Vector2(CurrentSpeed * dir, 0f) * slow);
+        }
+        void StickToGround()
+        {
+            transform.position = new(transform.position.x, transform.position.y + .04f);
+            RaycastHit2D midHit = Physics2D.Raycast(transform.position, -transform.up, checkDistance, groundLayer);
+            transform.position = midHit.point;
         }
     }
 }

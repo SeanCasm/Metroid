@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-namespace MetroidDX.Enemies.IA
+namespace MetroidDX.Enemies.AI
 {
     public class HornadIA : Jumper
     {
@@ -12,7 +12,7 @@ namespace MetroidDX.Enemies.IA
         {
             if (jumpState == JumpState.Falling)
                 base.CheckGround();
-            if (pDetect.Detected && base.isGrounded)
+            if (pDetect.IsDetected && base.isGrounded)
             {
                 if (pDetect.Player.transform.position.x < transform.position.x && facingRight)
                     base.Flip();
@@ -23,13 +23,13 @@ namespace MetroidDX.Enemies.IA
             if (base.isGrounded)
                 jumpState = JumpState.None;
 
-            if (!pDetect.Detected && base.isGrounded)
+            if (!pDetect.IsDetected && base.isGrounded)
                 base.CheckWall();
         }
         void LateUpdate()
         {
-            anim.SetBool("isGrounded", base.isGrounded && jumpState == JumpState.None);
-            anim.SetBool("Attack", pDetect.Detected);
+            Anim.SetBool("isGrounded", base.isGrounded && jumpState == JumpState.None);
+            Anim.SetBool("Attack", pDetect.IsDetected);
         }
 
         public void Shoot()

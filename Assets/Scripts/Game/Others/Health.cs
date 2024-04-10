@@ -19,12 +19,5 @@ namespace MetroidDX.Game
         public abstract void Take(T damage);
         public abstract void SetDide(float side);
     }
-    public interface IFreezeable
-    {
-        bool unFreezing { get; set; }
-        bool freezed { get; set; }
-        void FreezeMe();
-        void Unfreeze();
-        IEnumerator FreezeVisualFeedBack();
-    }
+
 }

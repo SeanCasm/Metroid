@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-namespace MetroidDX.Enemies.IA
+namespace MetroidDX.Enemies.AI
 {
     public class SovaAI : WallWalking
     {
@@ -15,7 +15,7 @@ namespace MetroidDX.Enemies.IA
         private new void Update()
         {
             base.Update();
-            if (pDetect.Detected)
+            if (pDetect.IsDetected)
             {
                 if (pDetect.GetPlayerTransformCenter().x < transform.position.x
                 && transform.eulerAngles.y != 180)

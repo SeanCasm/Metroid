@@ -1,5 +1,3 @@
-using System.Collections;
-using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Game.Scenario
 {
@@ -7,25 +5,15 @@ namespace MetroidDX.Game.Scenario
     {
         [SerializeField] float damageRate;
         [SerializeField] int damage;
-        private AudioSource audioPlayer;
-        private void Awake()
-        {
-            audioPlayer = GetComponent<AudioSource>();
-        }
+        IBurnable burnable;
         new void OnTriggerEnter2D(Collider2D col)
         {
             base.OnTriggerEnter2D(col);
             if (col.CompareTag("Player"))
             {
-                if (playerH == null)
-                    playerH = col.GetComponentInParent<PlayerHealth>();
-
-                if (skinSwapper == null)
-                    skinSwapper = col.GetComponentInParent<SkinSwapper>();
-
-                skinSwapper.OnVariaSelected += PlayerUsingVaria;
-                StartCoroutine(nameof(StartDamage));
-
+                print("XDDD");
+                burnable ??= col.GetComponentInParent<IBurnable>();
+                bool affected = burnable.TakeByBurn(damage, damageRate, burnType: BurnType.Lava);
             }
             else if (col.CompareTag("Enemy"))
             {
@@ -36,33 +24,7 @@ namespace MetroidDX.Game.Scenario
             base.OnTriggerExit2D(col);
             if (col.CompareTag("Player"))
             {
-                audioPlayer.Stop();
-                skinSwapper.OnVariaSelected -= PlayerUsingVaria;
-                StopCoroutine(nameof(StartDamage));
-            }
-        }
-        private new void OnDisable()
-        {
-            skinSwapper.OnVariaSelected -= PlayerUsingVaria;
-        }
-        private void PlayerUsingVaria(bool isUsing)
-        {
-            if (!isUsing)
-                StartCoroutine(nameof(StartDamage));
-            else
-            {
-                audioPlayer.Stop();
-                StopCoroutine(nameof(StartDamage));
-            }
-        }
-        private IEnumerator StartDamage()
-        {
-            while (!skinSwapper.IsUsingVaria)
-            {
-                playerH.TakeByBurn(damage);
-                if (!audioPlayer.isPlaying)
-                    audioPlayer.Play();
-                yield return new WaitForSeconds(damageRate);
+                burnable.StopBurn();
             }
         }
     }
