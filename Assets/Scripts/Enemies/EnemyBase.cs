@@ -11,7 +11,6 @@ namespace MetroidDX.Enemies
         [SerializeField] protected float speed;
         [Header("Sound effects")]
         [SerializeField] protected AudioClip attack;
-        [SerializeField] AudioMixerGroup audioMixer;
         public Animator Anim { get; set; }
         public Rigidbody2D Rigid { get; set; }
         protected EnemyHealth enemyHealth;
@@ -56,10 +55,9 @@ namespace MetroidDX.Enemies
         {
             if (attack != null && audioSource == null)
             {
-                audioSource = gameObject.AddComponent<AudioSource>();
+                audioSource = GetComponent<AudioSource>();
                 audioSource.loop = false;
                 audioSource.playOnAwake = false;
-                audioSource.outputAudioMixerGroup = audioMixer;
             }
         }
         public void ApplySlow(float newSlow)

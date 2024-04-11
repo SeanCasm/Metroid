@@ -60,6 +60,7 @@ namespace MetroidDX.Player
         public bool LeftLook { get; private set; }
         public Rigidbody2D Rigid { get; set; }
         public Action Interactions { get; set; }
+        Coroutine speedIncrement, speedDecrement;
         private Aim aim;
         public Vector3 TransformCenter => jumpController.JumpType == JumpType.Moving
                 ? transform.position
@@ -327,7 +328,9 @@ namespace MetroidDX.Player
             handCannon.DisableInputWhilePlayerHurt();
             Status = Status.Hurt;
             Rigid.velocity = Vector2.zero;
-            StopRun();
+            currentSpeed = 0;
+            CancelSpeedIncrement();
+            CancelSpeedDecrement();
 
             bool lookToLeft = knockbackInfo.direction == 1;
             OnLeft(lookToLeft);
@@ -352,10 +355,12 @@ namespace MetroidDX.Player
 
             Status = Status.Hurt;
             Rigid.velocity = Vector2.zero;
+            currentSpeed = 0;
         }
         public void OnStickyToWall(bool enabled)
         {
             PlayerControllerInput.instance.SetActiveHorizontal(enabled);
+            currentSpeed = 0;
             if (!enabled)
                 xInput = 0;
         }
@@ -373,7 +378,7 @@ namespace MetroidDX.Player
         {
             CancelInvoke();
             StopAllCoroutines();
-            xInput = yInput = 0;
+            currentSpeed = xInput = yInput = 0;
             aim.ResetAim();
             Rigid.velocity = Vector2.zero;
             handCannon.fireType = ShootMode.None;
@@ -434,7 +439,7 @@ namespace MetroidDX.Player
         }
         private void StopMovement()
         {
-            xInput = yInput = 0;
+            currentSpeed = xInput = yInput = 0;
             PlayerControllerInput.instance.Disable();
             HandCannonInput.instance.Disable();
             Rigid.bodyType = RigidbodyType2D.Static;
@@ -670,7 +675,13 @@ namespace MetroidDX.Player
         }
         void CancelSpeedIncrement()
         {
-            StopCoroutine(nameof(IncreaseSpeed));
+            if (speedIncrement != null)
+                StopCoroutine(speedIncrement);
+        }
+        void CancelSpeedDecrement()
+        {
+            if (speedDecrement != null)
+                StopCoroutine(speedDecrement);
         }
 
         private IEnumerator IncreaseSpeed(float max)
@@ -768,11 +779,11 @@ namespace MetroidDX.Player
         }
         void StartSpeedIncrement(float maxSpeed)
         {
-            StartCoroutine(nameof(IncreaseSpeed), maxSpeed);
+            speedIncrement = StartCoroutine(nameof(IncreaseSpeed), maxSpeed);
         }
         void StartSpeedDecrement(float targetSpeed)
         {
-            StartCoroutine(nameof(DecreaseSpeed), targetSpeed);
+            speedDecrement = StartCoroutine(nameof(DecreaseSpeed), targetSpeed);
         }
         private void HorizontalMovement()
         {
