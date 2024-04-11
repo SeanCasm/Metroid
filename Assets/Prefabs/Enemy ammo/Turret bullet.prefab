@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2757069017147216401}
   - component: {fileID: 1844921691191327923}
   - component: {fileID: 8896814630520489596}
+  - component: {fileID: 7739051430921906770}
   m_Layer: 6
   m_Name: Turret bullet
   m_TagString: EnemyBeam
@@ -136,6 +137,9 @@ MonoBehaviour:
   onPlayerCollision:
     m_PersistentCalls:
       m_Calls: []
+  onGroundCollision:
+    m_PersistentCalls:
+      m_Calls: []
   dropeable: 0
   dropProbs:
     missilePrb: 0
@@ -180,3 +184,22 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.04
+--- !u!114 &7739051430921906770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 29168715530883716}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: -825756849, guid: 7690294b63212534cb5fa7c2d7699f16, type: 3}
+  - {fileID: -1323007185, guid: 7690294b63212534cb5fa7c2d7699f16, type: 3}
+  - {fileID: 2096266153, guid: 7690294b63212534cb5fa7c2d7699f16, type: 3}
+  - {fileID: 82548017, guid: 7690294b63212534cb5fa7c2d7699f16, type: 3}
+  killObject: 0

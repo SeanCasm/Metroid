@@ -11,15 +11,16 @@ namespace MetroidDX.Enemies.AI
         [SerializeField] Transform roomCenter;
         [SerializeField] AttackState attackState = AttackState.Follow;
         Rigidbody2D rigid;
-        int shootingCount, currentShootingCount;
         float currentSpeed;
         bool shootInitialized;
         PlayerController player;
         GameObject laserParent;
+        Animator animator;
         private void Start()
         {
             laserParent = followerLaser.transform.parent.gameObject;
             rigid = GetComponent<Rigidbody2D>();
+            animator = GetComponent<Animator>();
             Init();
         }
         private void Update()
@@ -37,18 +38,8 @@ namespace MetroidDX.Enemies.AI
         }
         void Init()
         {
-            shootingCount = Random.Range(4, 5);
             currentSpeed = speed;
             player = GameEssentials.current.playerController;
-        }
-
-
-        IEnumerator ChangeAttackState(float delay)
-        {
-            yield return new WaitForSeconds(delay);
-            StartCoroutine(nameof(Reset));
-            yield return new WaitUntil(() => currentShootingCount == 0);
-            GenerateAttack();
         }
         IEnumerator Reset()
         {
@@ -56,14 +47,6 @@ namespace MetroidDX.Enemies.AI
             followerLaser.Interrupt();
             yield return new WaitUntil(() => !followerLaser.IsFiring);
             followerLaser.transform.eulerAngles = Vector2.zero;
-            currentShootingCount = 0;
-        }
-        void GenerateAttack()
-        {
-            int enumLength = System.Enum.GetNames(typeof(AttackState)).Length;
-            int randomIndex = Random.Range(0, enumLength);
-            AttackState randomAttackState = (AttackState)randomIndex;
-            attackState = randomAttackState;
         }
         private void Laser()
         {
@@ -79,11 +62,15 @@ namespace MetroidDX.Enemies.AI
             {
                 if (!shootInitialized)
                 {
-                    currentShootingCount++;
                     shootInitialized = true;
                     currentSpeed = 0;
+                    animator.SetBool("AttackLoop", true);
                 }
                 return;
+            }
+            else
+            {
+                animator.SetBool("AttackLoop", false);
             }
 
             currentSpeed = speed;

@@ -9,7 +9,7 @@ using MetroidDX.Events;
 
 namespace MetroidDX.Enemies
 {
-    public class EnemyHealth : Health<float>, IFreezeable, IBurnable
+    public class EnemyHealth : Health<float>, IFreezeable, IBurnable, IInvulnerable
     {
         [SerializeField] InvulnerableFields invOnFreeze;
         [Header("Drop settings")]
@@ -28,6 +28,7 @@ namespace MetroidDX.Enemies
         protected Material dissolve;
         public bool unFreezing { get; set; }
         public bool freezed { get; set; }
+        public Dictionary<string, bool> DefaultInvulnerabilities => defaultInv;
         private Dictionary<string, bool> defaultInv = new();
         private bool isInside;
         private Coroutine burnCoroutine;
@@ -80,7 +81,7 @@ namespace MetroidDX.Enemies
         }
         #endregion
 
-        private void AddDefaultInv2Dictionary()
+        public void AddDefaultInv2Dictionary()
         {
             defaultInv = new Dictionary<string, bool>()
             {
@@ -93,7 +94,7 @@ namespace MetroidDX.Enemies
                 {nameof(inv.powerBombs),inv.powerBombs}
             };
         }
-        private void SetFreezedInv()
+        public void SetFreezedInv()
         {
             inv.missiles = invOnFreeze.missiles;
             inv.powerBombs = invOnFreeze.powerBombs;
@@ -103,7 +104,7 @@ namespace MetroidDX.Enemies
             inv.supers = invOnFreeze.supers;
             inv.bombs = invOnFreeze.bombs;
         }
-        private void SetDefaultInvulnerabilities()
+        public void SetDefaultInvulnerabilities()
         {
             inv.missiles = defaultInv[nameof(inv.missiles)];
             inv.powerBombs = defaultInv[nameof(inv.powerBombs)];
@@ -255,14 +256,20 @@ namespace MetroidDX.Enemies
 
         public bool TakeByBurn(int amount, float rate, float time = 999, BurnType burnType = BurnType.Another)
         {
-            if (burnType == BurnType.Lava)
+            switch (burnType)
             {
-                burnCoroutine = StartCoroutine(HitByBurn(amount, rate, time));
-                return true;
-            }
-            else
-            {
-                burnCoroutine = StartCoroutine(HitByBurn(amount, rate, time));
+                case BurnType.Another:
+                    break;
+                case BurnType.Laser:
+                    if (!inv.laser)
+                    {
+                        burnCoroutine = StartCoroutine(HitByBurn(amount, rate, time));
+                        return true;
+                    }
+                    break;
+                case BurnType.Lava:
+                    burnCoroutine = StartCoroutine(HitByBurn(amount, rate, time));
+                    return true;
             }
             return false;
         }
