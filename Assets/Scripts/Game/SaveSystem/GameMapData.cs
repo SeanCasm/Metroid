@@ -20,7 +20,6 @@ namespace MetroidDX.Game.Map
         [SerializeField] Tile unexplored, monktus, nepture, caes, caestida, atertida, timurestida;
         [SerializeField] string mapTilesPath = "Assets/Tilemap/Tile Palettes";
         GameObject currentArea;
-        Transform pointerCurrentParent;
         Vector3Int currentCellPosition = Vector3Int.one * 999;
         AsyncOperationHandle<IList<GameObject>> loadHandle;
         string currentAreaName;
@@ -48,7 +47,6 @@ namespace MetroidDX.Game.Map
         #endregion
         public void EnableCurrentRoomTilemap(CurrentZone room)
         {
-            playerIcon.SetParent(null);
             Addressables.InstantiateAsync(room.mapPath)
             .Completed += (AsyncOperationHandle<GameObject> obj) =>
             {
@@ -70,8 +68,8 @@ namespace MetroidDX.Game.Map
             if (currentCellPosition == cellPosition)
                 return;
 
-            ConfigPlayerIcon(miniMap.transform);
             currentCellPosition = cellPosition;
+            ConfigPlayerIcon();
             TileGameMap c = Tiles.FirstOrDefault(item => item.ComparePosition(cellPosition));
             if (c == null)
             {
@@ -85,23 +83,10 @@ namespace MetroidDX.Game.Map
                     UpdateTileRegistered(miniMap);
             }
         }
-        #region Public Methods
-        public void ConfigPlayerIcon(Transform newParent)
+        private void ConfigPlayerIcon()
         {
-            playerIcon.SetParent(newParent);
-            playerIcon.localScale = Vector2.one * 7;
-            playerIcon.localPosition = Vector2.zero;
-        }
-        public void ConfigPlayerIconOnMapMenu()
-        {
-            pointerCurrentParent = playerIcon.parent;
-            // playerIcon.localScale = new(playerIcon.localScale.x * 3.2f, playerIcon.localScale.x * 2.4f);
-            Vector3 newPosition = mainTilemap.GetCellCenterWorld(currentCellPosition);
+            Vector3 newPosition = areaColorTilemap.GetCellCenterWorld(currentCellPosition);
             playerIcon.position = newPosition;
-        }
-        public void ConfigPlayerIconOnMapMenuOut()
-        {
-            ConfigPlayerIcon(pointerCurrentParent);
         }
         private void UpdateTileRegistered(MiniMap miniMap)
         {
@@ -227,7 +212,6 @@ namespace MetroidDX.Game.Map
             Destroy(mapInstantiated);
         }
 
-        #endregion
         Tile GetTileColor()
         {
             return currentAreaName switch

@@ -67,9 +67,6 @@ public class Map : MonoBehaviour
     }
     public void Button_Enable()
     {
-        foreach (var item in tilemaps)
-            item.localScale = Vector2.one * 2;
-
         enable?.Invoke();
         SetCameraBounds();
         zoneNameField.text = RuntimeData.instance.Scenario.zoneName;
@@ -86,8 +83,6 @@ public class Map : MonoBehaviour
     }
     public void Button_Disable()
     {
-        foreach (var item in tilemaps)
-            item.localScale = new(3.2f, 2.4f);
         StopAllCoroutines();
         mapMainCam.targetTexture = mainCamRenderTex;
         mapVCAM.m_Lens.OrthographicSize = defaultOrthoSize;
