@@ -21,10 +21,10 @@ namespace MetroidDX.Game.Map
              || leftDoorConfig != DoorType.None
             ;
         }
-        public bool explored { get; private set; }
-        public bool itemCollected { get; private set; }
-        public Tile tile { get; set; }
-        public Vector3Int cellPosition { get; set; }
+        public bool Explored { get; private set; }
+        public bool ItemCollected { get; private set; }
+        public Tile Tile { get; set; }
+        public Vector3Int CellPosition { get; set; }
         public List<(string side, DoorType doorType)> Doors { get; private set; } = new();
         private Collider2D box;
         private bool playerInside;
@@ -53,7 +53,7 @@ namespace MetroidDX.Game.Map
                     other.bounds.max.y < box.bounds.max.y)
                 {
                     GameEvents.instance.MapUpdate(this);
-                    explored = true;
+                    Explored = true;
                     playerInside = true;
                 }
         }
