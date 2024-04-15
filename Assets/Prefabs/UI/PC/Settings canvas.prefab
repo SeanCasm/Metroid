@@ -1498,9 +1498,9 @@ MonoBehaviour:
             m_BoolArgument: 1
           m_CallState: 2
         - m_Target: {fileID: 5409637901250594661}
-          m_TargetAssemblyTypeName: MetroidDX.Game.UI.DeviceBinding, Assembly-CSharp
-          m_MethodName: SetResetActiveBindings
-          m_Mode: 6
+          m_TargetAssemblyTypeName: MetroidDX.Game.UI.DefaultSettings, Assembly-CSharp
+          m_MethodName: SetKeyboardBindingReset
+          m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -1516,18 +1516,6 @@ MonoBehaviour:
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 1
-          m_CallState: 2
-        - m_Target: {fileID: 5409637901250594661}
-          m_TargetAssemblyTypeName: MetroidDX.Game.UI.DefaultSettings, Assembly-CSharp
-          m_MethodName: SetSelectOnUp
-          m_Mode: 2
-          m_Arguments:
-            m_ObjectArgument: {fileID: 3178214625141801145}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.UI.Selectable, UnityEngine.UI
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
@@ -1915,7 +1903,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 546, y: -965}
+  m_AnchoredPosition: {x: 546, y: -1050}
   m_SizeDelta: {x: 792, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7428410123799942495
@@ -1971,7 +1959,7 @@ MonoBehaviour:
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 2240094350360096482}
+    m_SelectOnUp: {fileID: 6938793144412568608}
     m_SelectOnDown: {fileID: 5409637901059823911}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
@@ -2793,6 +2781,18 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+        - m_Target: {fileID: 5409637901250594661}
+          m_TargetAssemblyTypeName: MetroidDX.Game.UI.DefaultSettings, Assembly-CSharp
+          m_MethodName: SetResetAudioConfig
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &751024108356008016
 GameObject:
   m_ObjectHideFlags: 0
@@ -2914,7 +2914,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 5825626340725582899}
   m_Direction: 2
   m_Value: 0.5
-  m_Size: 1
+  m_Size: 0.53981483
   m_NumberOfSteps: 1
   m_OnValueChanged:
     m_PersistentCalls:
@@ -3503,7 +3503,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 546, y: -795}
+  m_AnchoredPosition: {x: 546, y: -540}
   m_SizeDelta: {x: 792, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1850886043405821073
@@ -6091,7 +6091,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 546, y: -710}
+  m_AnchoredPosition: {x: 546, y: -370}
   m_SizeDelta: {x: 792, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6876917053773371832
@@ -6426,7 +6426,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 4528952845230195042}
   m_Direction: 2
   m_Value: 0.5
-  m_Size: 0.58592963
+  m_Size: 0.53981483
   m_NumberOfSteps: 11
   m_OnValueChanged:
     m_PersistentCalls:
@@ -7545,7 +7545,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 546, y: -285}
+  m_AnchoredPosition: {x: 546, y: -455}
   m_SizeDelta: {x: 792, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5899610023366208974
@@ -7801,7 +7801,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 546, y: -370}
+  m_AnchoredPosition: {x: 546, y: -30}
   m_SizeDelta: {x: 792, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6304468717858353485
@@ -9411,7 +9411,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 497}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &5012294706129926259
 MonoBehaviour:
@@ -9966,7 +9966,7 @@ RectTransform:
   m_Father: {fileID: 5409637899252107766}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.49995, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -10358,9 +10358,9 @@ RectTransform:
   - {fileID: 5409637899948443591}
   m_Father: {fileID: 8802190258271678126}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 546, y: -455}
   m_SizeDelta: {x: 792, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5409637899397109106
@@ -10606,9 +10606,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637899600040354}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 0, y: -30}
   m_SizeDelta: {x: 500, y: 60}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &5409637899419522514
@@ -11015,8 +11015,8 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5409637901250594662}
-        m_TargetAssemblyTypeName: GameSettings, Assembly-CSharp
+      - m_Target: {fileID: 1587825045306888274}
+        m_TargetAssemblyTypeName: MetroidDX.Game.Config.AudioSettings, Assembly-CSharp
         m_MethodName: SetEffectsVolume
         m_Mode: 0
         m_Arguments:
@@ -11320,9 +11320,9 @@ RectTransform:
   - {fileID: 5409637901168719365}
   m_Father: {fileID: 8802190258271678126}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 546, y: -30}
   m_SizeDelta: {x: 792, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5409637899552159243
@@ -11576,9 +11576,9 @@ RectTransform:
   - {fileID: 5409637899909644446}
   m_Father: {fileID: 8802190258271678126}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 546, y: -285}
   m_SizeDelta: {x: 792, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5409637899600040381
@@ -11832,9 +11832,9 @@ RectTransform:
   - {fileID: 5409637900832651022}
   m_Father: {fileID: 8802190258271678126}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 546, y: -115}
   m_SizeDelta: {x: 792, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5409637899611171749
@@ -12117,9 +12117,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637899945230187}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 800, y: -30}
   m_SizeDelta: {x: 300, y: 60}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &5409637899715920613
@@ -12519,8 +12519,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637901024681966}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.49995, y: 0}
+  m_AnchorMax: {x: 0.49995, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 35, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -12594,9 +12594,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637900538466152}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 800, y: -30}
   m_SizeDelta: {x: 300, y: 60}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &5409637899791556764
@@ -12736,9 +12736,9 @@ RectTransform:
   - {fileID: 5409637900780677167}
   m_Father: {fileID: 8802190258271678126}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 546, y: -710}
   m_SizeDelta: {x: 792, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5409637899839926180
@@ -13118,9 +13118,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637899600040354}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 800, y: -30}
   m_SizeDelta: {x: 300, y: 60}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &5409637899909644444
@@ -13472,9 +13472,9 @@ RectTransform:
   - {fileID: 5409637900292772881}
   m_Father: {fileID: 8802190258271678126}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 546, y: -965}
   m_SizeDelta: {x: 792, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5409637899915153299
@@ -13531,7 +13531,7 @@ MonoBehaviour:
     m_Mode: 4
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 5409637901101586255}
-    m_SelectOnDown: {fileID: 5409637901059823911}
+    m_SelectOnDown: {fileID: 3178214625141801145}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 3
@@ -13728,9 +13728,9 @@ RectTransform:
   - {fileID: 5409637899715920615}
   m_Father: {fileID: 8802190258271678126}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 546, y: -370}
   m_SizeDelta: {x: 792, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5409637899945230186
@@ -13976,9 +13976,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637899397109107}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 800, y: -30}
   m_SizeDelta: {x: 300, y: 60}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &5409637899948443589
@@ -14221,9 +14221,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637899611171754}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 0, y: -30}
   m_SizeDelta: {x: 500, y: 60}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &5409637900098711912
@@ -14355,9 +14355,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637900591457785}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 0, y: -30}
   m_SizeDelta: {x: 500, y: 60}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &5409637900108027121
@@ -14489,9 +14489,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637900591457785}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 800, y: -30}
   m_SizeDelta: {x: 300, y: 60}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &5409637900123327964
@@ -15183,9 +15183,9 @@ RectTransform:
   - {fileID: 5409637900558728303}
   m_Father: {fileID: 8802190258271678126}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 546, y: -200}
   m_SizeDelta: {x: 792, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5409637900236171860
@@ -15674,9 +15674,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637899397109107}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 0, y: -30}
   m_SizeDelta: {x: 500, y: 60}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &5409637900254339764
@@ -16010,9 +16010,9 @@ MonoBehaviour:
             m_BoolArgument: 1
           m_CallState: 2
         - m_Target: {fileID: 5409637901250594661}
-          m_TargetAssemblyTypeName: MetroidDX.Game.UI.DeviceBinding, Assembly-CSharp
-          m_MethodName: SetResetActiveBindings
-          m_Mode: 6
+          m_TargetAssemblyTypeName: MetroidDX.Game.UI.DefaultSettings, Assembly-CSharp
+          m_MethodName: SetGamepadBindingReset
+          m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -16028,18 +16028,6 @@ MonoBehaviour:
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-        - m_Target: {fileID: 5409637901250594661}
-          m_TargetAssemblyTypeName: MetroidDX.Game.UI.DefaultSettings, Assembly-CSharp
-          m_MethodName: SetSelectOnUp
-          m_Mode: 2
-          m_Arguments:
-            m_ObjectArgument: {fileID: 3130950994540552011}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.UI.Selectable, UnityEngine.UI
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
@@ -16211,9 +16199,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637899915153326}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 800, y: -30}
   m_SizeDelta: {x: 300, y: 60}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &5409637900292772887
@@ -16428,9 +16416,9 @@ RectTransform:
   - {fileID: 5409637900742756140}
   m_Father: {fileID: 8802190258271678126}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 546, y: -540}
   m_SizeDelta: {x: 792, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5409637900367827202
@@ -16761,8 +16749,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5409637901250594662}
-        m_TargetAssemblyTypeName: GameSettings, Assembly-CSharp
+      - m_Target: {fileID: 2746079440938128071}
+        m_TargetAssemblyTypeName: MetroidDX.Game.Config.VideoSettings, Assembly-CSharp
         m_MethodName: SetFullScreen
         m_Mode: 1
         m_Arguments:
@@ -17060,9 +17048,9 @@ RectTransform:
   - {fileID: 5409637899791556766}
   m_Father: {fileID: 8802190258271678126}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 546, y: -625}
   m_SizeDelta: {x: 792, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5409637900538466155
@@ -17308,9 +17296,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637899552159240}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 0, y: -30}
   m_SizeDelta: {x: 500, y: 60}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &5409637900558667488
@@ -17442,9 +17430,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637900236171861}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 800, y: -30}
   m_SizeDelta: {x: 300, y: 60}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &5409637900558728301
@@ -17584,9 +17572,9 @@ RectTransform:
   - {fileID: 5409637900123327966}
   m_Father: {fileID: 8802190258271678126}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 546, y: -795}
   m_SizeDelta: {x: 792, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5409637900591457784
@@ -17832,9 +17820,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637899839926181}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 0, y: -30}
   m_SizeDelta: {x: 500, y: 60}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &5409637900707052719
@@ -18028,8 +18016,8 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5409637901250594662}
-        m_TargetAssemblyTypeName: GameSettings, Assembly-CSharp
+      - m_Target: {fileID: 1587825045306888274}
+        m_TargetAssemblyTypeName: MetroidDX.Game.Config.AudioSettings, Assembly-CSharp
         m_MethodName: SetMusicVolume
         m_Mode: 0
         m_Arguments:
@@ -18248,7 +18236,7 @@ RectTransform:
   m_Father: {fileID: 5409637901313702440}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.49995, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -18322,9 +18310,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637900367827203}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 800, y: -30}
   m_SizeDelta: {x: 300, y: 60}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &5409637900742756114
@@ -18669,6 +18657,18 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+        - m_Target: {fileID: 5409637901250594661}
+          m_TargetAssemblyTypeName: MetroidDX.Game.UI.DefaultSettings, Assembly-CSharp
+          m_MethodName: SetResetVideoConfig
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &5409637900761731285
 GameObject:
   m_ObjectHideFlags: 0
@@ -18762,8 +18762,8 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5409637901250594662}
-        m_TargetAssemblyTypeName: GameSettings, Assembly-CSharp
+      - m_Target: {fileID: 2746079440938128071}
+        m_TargetAssemblyTypeName: MetroidDX.Game.Config.VideoSettings, Assembly-CSharp
         m_MethodName: SetQuality
         m_Mode: 0
         m_Arguments:
@@ -19136,9 +19136,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637899839926181}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 800, y: -30}
   m_SizeDelta: {x: 300, y: 60}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &5409637900780677165
@@ -19270,9 +19270,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637901101586096}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 800, y: -30}
   m_SizeDelta: {x: 300, y: 60}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &5409637900826741584
@@ -19404,9 +19404,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637899611171754}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 800, y: -30}
   m_SizeDelta: {x: 300, y: 60}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &5409637900832651020
@@ -19538,9 +19538,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637900236171861}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 0, y: -30}
   m_SizeDelta: {x: 500, y: 60}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &5409637900866949959
@@ -19672,9 +19672,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637900538466152}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 0, y: -30}
   m_SizeDelta: {x: 500, y: 60}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &5409637900875712864
@@ -19806,9 +19806,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637899915153326}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 0, y: -30}
   m_SizeDelta: {x: 500, y: 60}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &5409637900905470066
@@ -20021,9 +20021,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637900367827203}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 0, y: -30}
   m_SizeDelta: {x: 500, y: 60}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &5409637901029915619
@@ -20155,8 +20155,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637900246859788}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.49995, y: 0}
+  m_AnchorMax: {x: 0.49995, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 35, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -20212,7 +20212,6 @@ GameObject:
   - component: {fileID: 5409637901059823911}
   - component: {fileID: 5409637901059823910}
   - component: {fileID: 6796616965580525335}
-  - component: {fileID: 3333014297042665902}
   m_Layer: 5
   m_Name: Reset
   m_TagString: Untagged
@@ -20323,8 +20322,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 5409637901250594661}
-        m_TargetAssemblyTypeName: MetroidDX.Game.UI.DeviceBinding, Assembly-CSharp
-        m_MethodName: ResetActiveBindings
+        m_TargetAssemblyTypeName: MetroidDX.Game.UI.DefaultSettings, Assembly-CSharp
+        m_MethodName: Reset
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -20396,35 +20395,6 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
---- !u!114 &3333014297042665902
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5409637901059823904}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Delegates:
-  - eventID: 9
-    callback:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
-          m_MethodName: Play
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
 --- !u!1 &5409637901079517643
 GameObject:
   m_ObjectHideFlags: 0
@@ -20457,9 +20427,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637901101586096}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 0, y: -30}
   m_SizeDelta: {x: 500, y: 60}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &5409637901079517646
@@ -20599,9 +20569,9 @@ RectTransform:
   - {fileID: 5409637900826741586}
   m_Father: {fileID: 8802190258271678126}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 546, y: -880}
   m_SizeDelta: {x: 792, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5409637901101586099
@@ -20847,9 +20817,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637899945230187}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 0, y: -30}
   m_SizeDelta: {x: 500, y: 60}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &5409637901145856005
@@ -20981,9 +20951,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5409637899552159240}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 800, y: -30}
   m_SizeDelta: {x: 300, y: 60}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &5409637901168719371
@@ -21304,11 +21274,12 @@ GameObject:
   - component: {fileID: 5409637901250594657}
   - component: {fileID: 5409637901250594656}
   - component: {fileID: 5409637901250594659}
-  - component: {fileID: 5409637901250594662}
   - component: {fileID: 5409637901250594660}
   - component: {fileID: 5409637901250594666}
   - component: {fileID: 5409637901250594661}
   - component: {fileID: 6302434351419741920}
+  - component: {fileID: 2746079440938128071}
+  - component: {fileID: 1587825045306888274}
   m_Layer: 0
   m_Name: Settings canvas
   m_TagString: Untagged
@@ -21404,31 +21375,6 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &5409637901250594662
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5409637901250594685}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca430c3451eec8a40a9ee2319516aca7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  audioMixer: {fileID: 24100000, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
-  musicMixer: {fileID: 24100000, guid: 4d98966d540b3cf46a733ceff99b1cee, type: 2}
-  initialVolumeLevel: 0.5
-  toggleComponent: {fileID: 831272340274552517}
-  soundSlider: {fileID: 5409637899492724353}
-  musicSlider: {fileID: 5409637900722027793}
-  quality: {fileID: 5409637900761731289}
-  qualityLevels:
-  - {fileID: 11400000, guid: fac4887eaba3f0645af65df8103f4acd, type: 2}
-  - {fileID: 11400000, guid: 532c69f1f413d17418e99c26273d9db0, type: 2}
-  - {fileID: 11400000, guid: 7fb96d05d2ce8f8499c361b56cce19c0, type: 2}
-  soundSource: {fileID: 5409637899492724359}
-  musicSource: {fileID: 5409637900722027799}
 --- !u!114 &5409637901250594660
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21503,6 +21449,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   resetButton: {fileID: 5409637901059823911}
+  audioSettings: {fileID: 1587825045306888274}
+  video: {fileID: 2746079440938128071}
   keyboardRebinds:
   - {fileID: 5409637899552159241}
   - {fileID: 5409637899611171755}
@@ -21548,6 +21496,44 @@ MonoBehaviour:
   select: {fileID: 5589693761814062511, guid: 5dc5c6bc9b60fd347b5ef5934ab715ab, type: 3}
   back: {fileID: 2405428865147003270, guid: 5dc5c6bc9b60fd347b5ef5934ab715ab, type: 3}
   customInputMessage: Select
+--- !u!114 &2746079440938128071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5409637901250594685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5317e73dc39049a4bbbff474a25f296c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  qualitySlider: {fileID: 5409637900761731289}
+  fullscreenToggle: {fileID: 831272340274552517}
+  qualityLevels:
+  - {fileID: 11400000, guid: fac4887eaba3f0645af65df8103f4acd, type: 2}
+  - {fileID: 11400000, guid: 532c69f1f413d17418e99c26273d9db0, type: 2}
+  - {fileID: 11400000, guid: 7fb96d05d2ce8f8499c361b56cce19c0, type: 2}
+--- !u!114 &1587825045306888274
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5409637901250594685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4d7e498f93a46f48841476de2486d34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  initialVolumeLevel: 0.3
+  initialMusicLevel: 0.25
+  soundSlider: {fileID: 5409637899492724353}
+  musicSlider: {fileID: 5409637900722027793}
+  audioMixer: {fileID: 24100000, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
+  musicMixer: {fileID: 24100000, guid: 4d98966d540b3cf46a733ceff99b1cee, type: 2}
+  soundSource: {fileID: 5409637899492724359}
+  musicSource: {fileID: 5409637900722027799}
 --- !u!1 &5409637901261251585
 GameObject:
   m_ObjectHideFlags: 0
@@ -21760,7 +21746,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 546, y: -30}
+  m_AnchoredPosition: {x: 546, y: -625}
   m_SizeDelta: {x: 792, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4986693575216752336
@@ -22006,8 +21992,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 6470608676807279702}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 0.23009259}
+  m_AnchorMax: {x: 1, y: 0.7699074}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -22439,7 +22425,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 546, y: -455}
+  m_AnchoredPosition: {x: 546, y: -285}
   m_SizeDelta: {x: 792, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6275866023502819472
@@ -23824,7 +23810,7 @@ RectTransform:
   m_Father: {fileID: 6095095853673605820}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -24459,8 +24445,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1265421165402988799}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.20703518}
-  m_AnchorMax: {x: 1, y: 0.7929648}
+  m_AnchorMin: {x: 0, y: 0.23009259}
+  m_AnchorMax: {x: 1, y: 0.7699074}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -24550,7 +24536,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 412}
+  m_SizeDelta: {x: 0, y: 497}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &5732485104100693825
 MonoBehaviour:
@@ -24634,7 +24620,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 546, y: -625}
+  m_AnchoredPosition: {x: 546, y: -710}
   m_SizeDelta: {x: 792, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &406973758329111894
@@ -25294,7 +25280,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 546, y: -965}
+  m_AnchoredPosition: {x: 546, y: -1050}
   m_SizeDelta: {x: 792, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2107405854909862813
@@ -25350,7 +25336,7 @@ MonoBehaviour:
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 5409637901101586255}
+    m_SelectOnUp: {fileID: 5409637899915153325}
     m_SelectOnDown: {fileID: 5409637901059823911}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
@@ -25458,7 +25444,7 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 0}
+        - m_Target: {fileID: 4249264550296647739}
           m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
           m_MethodName: Play
           m_Mode: 1
@@ -25996,7 +25982,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 546, y: -540}
+  m_AnchoredPosition: {x: 546, y: -115}
   m_SizeDelta: {x: 792, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3620311318394710050
@@ -26520,7 +26506,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 546, y: -200}
+  m_AnchoredPosition: {x: 546, y: -795}
   m_SizeDelta: {x: 792, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4870847217836699524
@@ -27729,7 +27715,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 546, y: -115}
+  m_AnchoredPosition: {x: 546, y: -200}
   m_SizeDelta: {x: 792, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8529213957043355633
@@ -28707,7 +28693,7 @@ MonoBehaviour:
     m_Mode: 4
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 2240094350360096482}
-    m_SelectOnDown: {fileID: 5409637901059823911}
+    m_SelectOnDown: {fileID: 3130950994540552011}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 3
