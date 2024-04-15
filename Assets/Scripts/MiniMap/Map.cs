@@ -10,7 +10,6 @@ using MetroidDX.GameInput;
 using TMPro;
 using MetroidDX.Data;
 using UnityEngine.Tilemaps;
-using MetroidDX.Game.Map;
 
 public class Map : MonoBehaviour
 {
@@ -20,7 +19,6 @@ public class Map : MonoBehaviour
     [SerializeField] GameObject upArrow, rightArrow, downArrow, leftArrow;
     [SerializeField] TextMeshProUGUI zoneNameField;
     [SerializeField] Tilemap mapTilemap;
-    [SerializeField] Transform[] tilemaps;
     [Header("Cameras")]
     [SerializeField] CinemachineVirtualCamera mapVCAM;
     [SerializeField] Camera mapMainCam;
@@ -42,6 +40,24 @@ public class Map : MonoBehaviour
     {
         GameEvents.instance.OnMapTerminalCompleted += Button_Enable;
         am = BaseGameInput.current.GetActionMap("Map");
+        EnableActions();
+    }
+    private void OnDisable()
+    {
+        GameEvents.instance.OnMapTerminalCompleted -= Button_Enable;
+        DisableActions();
+    }
+    void DisableActions()
+    {
+        am.FindAction("AD").started -= OnADStarted;
+        am.FindAction("AD").canceled -= OnADCanceled;
+        am.FindAction("WS").started -= OnWSStarted;
+        am.FindAction("WS").canceled -= OnWSCanceled;
+        am.FindAction("Submit").started -= OnSubmit;
+        am.FindAction("Cancel").started -= OnCancel;
+    }
+    void EnableActions()
+    {
         am.FindAction("AD").started += OnADStarted;
         am.FindAction("AD").canceled += OnADCanceled;
         am.FindAction("WS").started += OnWSStarted;
@@ -49,15 +65,12 @@ public class Map : MonoBehaviour
         am.FindAction("Submit").started += OnSubmit;
         am.FindAction("Cancel").started += OnCancel;
     }
-    private void OnDisable()
+    void ConfigParams()
     {
-        GameEvents.instance.OnMapTerminalCompleted -= Button_Enable;
-        am.FindAction("AD").started -= OnADStarted;
-        am.FindAction("AD").canceled -= OnADCanceled;
-        am.FindAction("WS").started -= OnWSStarted;
-        am.FindAction("WS").canceled -= OnWSCanceled;
-        am.FindAction("Submit").started -= OnSubmit;
-        am.FindAction("Cancel").started -= OnCancel;
+        mainCamRenderTex = mapMainCam.targetTexture;
+        mapMainCam.targetTexture = expandedTexture;
+        defaultOrthoSize = mapVCAM.m_Lens.OrthographicSize;
+        mapVCAM.m_Lens.OrthographicSize = newOrthoSize;
     }
     void SetCameraBounds()
     {
@@ -67,16 +80,10 @@ public class Map : MonoBehaviour
     }
     public void Button_Enable()
     {
-        foreach (var item in tilemaps)
-            item.localScale = Vector2.one * 2;
-
         enable?.Invoke();
         SetCameraBounds();
+        ConfigParams();
         zoneNameField.text = RuntimeData.instance.Scenario.zoneName;
-        mainCamRenderTex = mapMainCam.targetTexture;
-        mapMainCam.targetTexture = expandedTexture;
-        defaultOrthoSize = mapVCAM.m_Lens.OrthographicSize;
-        mapVCAM.m_Lens.OrthographicSize = newOrthoSize;
         pointer = mapVCAM.Follow;
         mapVCAM.transform.position = Vector3.back * 10;
         trParent.position = pointer.position;
@@ -86,8 +93,6 @@ public class Map : MonoBehaviour
     }
     public void Button_Disable()
     {
-        foreach (var item in tilemaps)
-            item.localScale = new(3.2f, 2.4f);
         StopAllCoroutines();
         mapMainCam.targetTexture = mainCamRenderTex;
         mapVCAM.m_Lens.OrthographicSize = defaultOrthoSize;

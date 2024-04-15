@@ -20,7 +20,7 @@ namespace MetroidDX.Data
         public List<int> bossesList = new();
         public List<int> enemiesList = new();
         public List<int> mapTerminals = new();
-        public List<(string, int, bool, bool, int, int, List<(string side, DoorType doorType)> doors, string areaName)> tilesData = new();
+        public List<TileGameMap> tilesData = new();
         public List<int> doorsUnlocked = new();
         public string timeString;
         public float time;
@@ -35,9 +35,7 @@ namespace MetroidDX.Data
                 p => p.Key,
                 p => (p.Value.maxAmmo, p.Value.actualAmmo)
             );
-            tilesData = map.Tiles
-            .Select(item => item.DataToTuple())
-            .ToList();
+            tilesData = map.Tiles;
 
             timeString = TimeCounter.instance.TimeArrayIntToString();
             time = TimeCounter.instance.time;
