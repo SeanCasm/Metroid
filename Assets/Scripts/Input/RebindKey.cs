@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
@@ -14,15 +12,14 @@ namespace MetroidDX.Game.UI
         [SerializeField] int compositeIndex, compositeIndexUI = -1;
         [SerializeField] InputActionReference[] duplicates;
         public InputActionReference actionReference;
-        private string actionTextAux;
-        private const string text = "Waiting input...";
-        private InputActionRebindingExtensions.RebindingOperation rebindingOperation;
+        private RebindingOperation rebindingOperation;
         private bool binding, prevDisabled;
-        private TextMeshProUGUI keyText, actionText;
+        private TextMeshProUGUI keyText;
+        GameObject newInputText;
         public void Start()
         {
-            actionText = gameObject.GetChild(0).GetComponent<TextMeshProUGUI>();
-            keyText = gameObject.GetChild(1).GetComponent<TextMeshProUGUI>();
+            newInputText = gameObject.GetChild(1);
+            keyText = gameObject.GetChild(2).GetComponent<TextMeshProUGUI>();
             keyText.text = BindToText();
         }
 
@@ -34,7 +31,7 @@ namespace MetroidDX.Game.UI
 
         public void SetKeyText()
         {
-            keyText = gameObject.GetChild(1).GetComponent<TextMeshProUGUI>();
+            keyText = gameObject.GetChild(2).GetComponent<TextMeshProUGUI>();
             keyText.text = BindToText();
         }
 
@@ -42,8 +39,7 @@ namespace MetroidDX.Game.UI
         {
             if (!binding)
             {
-                actionTextAux = actionText.text;
-                actionText.text = text;
+                EnableInputText(true);
                 PerformIR();
             }
         }
@@ -90,7 +86,11 @@ namespace MetroidDX.Game.UI
             actionReference.action.Enable();
             keyText.text = BindToText();
             rebindingOperation.Dispose();
-            actionText.text = actionTextAux;
+            EnableInputText(false);
+        }
+        void EnableInputText(bool enable)
+        {
+            newInputText.SetActive(enable);
         }
 
         private void RebindComplete(RebindingOperation op)
@@ -117,7 +117,7 @@ namespace MetroidDX.Game.UI
                 }
 
             rebindingOperation.Dispose();
-            actionText.text = actionTextAux;
+            EnableInputText(false);
             BaseGameInput.current.SaveBindings();
         }
         public void RemoveRebindsAndUpdateDisplay()
