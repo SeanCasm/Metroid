@@ -9,6 +9,10 @@ namespace MetroidDX.Enemies.AI
         #region Properties
         [SerializeField] protected Pool bulletsPool;
         [SerializeField] protected float minAltitude;
+        [Header("Pirate behaviour config")]
+        [SerializeField] bool isSentinel;
+        [SerializeField] float attackCooldown = 1;
+        [SerializeField] bool toCrouchDown;
         private bool isAttacking;
         #endregion
         #region Unity Methods
@@ -28,12 +32,14 @@ namespace MetroidDX.Enemies.AI
         protected void Update()
         {
             UpdateCheck();
+            if (isSentinel)
+                CurrentSpeed = 0;
             if (pDetect.IsDetected && !isAttacking && Time.timeScale > 0)
             {
                 PlayerPositionCheck();
                 AttackCheck();
             }
-            else if (!pDetect.IsDetected && !isAttacking && Time.timeScale > 0)
+            else if (!pDetect.IsDetected && !isAttacking && Time.timeScale > 0 && !isSentinel)
                 CurrentSpeed = speed;
 
         }
@@ -66,7 +72,11 @@ namespace MetroidDX.Enemies.AI
             else if (playerX > selfX && !IsFacingRight)
                 Flip();
         }
-        protected void LateUpdate() => Anim.SetBool("Idle", pDetect.IsDetected || isAttacking);
+        protected void LateUpdate()
+        {
+            Anim.SetBool("Idle", !pDetect.IsDetected && !isAttacking && CurrentSpeed == 0);
+            Anim.SetBool("Crouch", toCrouchDown && !isAttacking && CurrentSpeed == 0);
+        }
         protected void FixedUpdate()
         {
             base.OnFixedUpdate();
