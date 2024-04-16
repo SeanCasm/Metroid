@@ -13,7 +13,7 @@ namespace MetroidDX.Player
         #region Properties
         [SerializeField] SkinSwapper skinSwapper;
         [SerializeField] Material freeze, defaultMaterial;
-        [SerializeField] float invTime;
+        [SerializeField] float invTime, reserveFillRate = 2.5f;
         [SerializeField] UnityEvent<int, int> supplyTextChange;
         [SerializeField] UnityEvent enableHealthReserve;
         public int HealthRounds { get => ETanks + 1; }
@@ -28,7 +28,7 @@ namespace MetroidDX.Player
         public bool Invulnerable { get; set; }
         public bool freezed { get; set; }
         private bool freezeInvulnerablility;
-        private Coroutine healingCoroutine, burnCoroutine;
+        private Coroutine healingCoroutine, burnCoroutine, reserveFill;
         public bool IsFullHealth => HealthRounds * MyHealth == HealthRounds * maxHealth;
         public bool unFreezing { get; set; }
         #endregion
@@ -86,24 +86,47 @@ namespace MetroidDX.Player
             EReserves = data.eReserves;
             enableHealthReserve?.Invoke();
             if (EMaxReserves > 0)
+            {
                 supplyTextChange?.Invoke(this.EReserves, this.EMaxReserves);
+                TryStartReserveFill();
+            }
             GameEvents.instance.UpdateHealth(MyHealth, CurrentETanks, HealthRounds);
         }
         public void AddEnergyReserve(int amount)
         {
             EReserves += amount;
             EMaxReserves += amount;
-            supplyTextChange?.Invoke(this.EReserves, this.EMaxReserves);
+            supplyTextChange?.Invoke(EReserves, EMaxReserves);
+            TryStartReserveFill();
+        }
+        IEnumerator FillReserve()
+        {
+            while (true)
+            {
+                yield return new WaitForSecondsRealtime(reserveFillRate);
+                if (EReserves < EMaxReserves)
+                {
+                    EReserves++;
+                    supplyTextChange?.Invoke(EReserves, EMaxReserves);
+                }
+            }
+        }
+        void TryStartReserveFill()
+        {
+            reserveFill ??= StartCoroutine(nameof(FillReserve));
         }
         public void ReserveHealing()
         {
             if (healingCoroutine == null && !HasMaxHealth)
+            {
                 healingCoroutine = StartCoroutine(nameof(Fill));
+            }
             else if (healingCoroutine != null)
             {
                 StopCoroutine(healingCoroutine);
                 healingCoroutine = null;
             }
+            TryStartReserveFill();
         }
         private void OnTriggerEnter2D(Collider2D other)
         {
