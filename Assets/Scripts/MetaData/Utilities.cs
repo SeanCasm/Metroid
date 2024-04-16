@@ -3,6 +3,8 @@ using System;
 public static class Utilities
 {
     public const int sectionHeight = 15, sectionWidth = 20;
+    public const int maxEnergyTanks = 6;
+    public const int energyTanksUISizeX = 15;
     public const string volumeMixerName = "SE volume";
     public const string musicMixerVolume = "MU volume";
     public const string playerTag = "Player";

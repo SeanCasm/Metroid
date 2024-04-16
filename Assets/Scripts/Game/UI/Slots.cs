@@ -10,8 +10,8 @@ namespace MetroidDX.Game.UI
     public class Slots : MonoBehaviour
     {
         [SerializeField] GameObject[] energySlots, missileSlots, superMissileSlots, superBombSlots, stickySlots;
-        [SerializeField] RectTransform[] energyTanksStack1, energyTanksStack2;
-        [SerializeField] RectTransform[] healthShadowsStack1, healthShadowsStack2;
+        [SerializeField] RectTransform[] energyTanksStack1;
+        [SerializeField] RectTransform[] healthShadowsStack1;
         [SerializeField] UnityEvent<int> onChooseDifficult;
         [SerializeField] MetroidDX.Game.Scenes.MainScene mainScene;
         [Tooltip("Array of play time in order: slot-1,slot-2,slot-3")]
@@ -35,48 +35,20 @@ namespace MetroidDX.Game.UI
                 }
             }
         }
-        void ShowItems(int slotIndex)
+        void ShowItems(int index)
         {
-            PersistentData data = this.data[slotIndex];
-            int totalTanks = data.totalETanks;
-            for (int i = 0; i < 4; i++)
-            {
-                if (!data.ammunition.ContainsKey(i))
-                    continue;
-
-            }
+            PersistentData data = this.data[index];
             if (data.ammunition.ContainsKey(0))
-            {
-                missileSlots[slotIndex].SetActive(true);
-                missileSlots[slotIndex].GetComponentInChildren<TextMeshProUGUI>().text = data.ammunition[0].Item1.ToString();
-            }
+                EnableSupply(missileSlots, index, data.ammunition[0].max);
             if (data.ammunition.ContainsKey(1))
-            {
-                superMissileSlots[slotIndex].SetActive(true);
-                superMissileSlots[slotIndex].GetComponentInChildren<TextMeshProUGUI>().text = data.ammunition[1].Item1.ToString();
-            }
+                EnableSupply(superMissileSlots, index, data.ammunition[1].max);
             if (data.ammunition.ContainsKey(2))
-            {
-                superBombSlots[slotIndex].SetActive(true);
-                superBombSlots[slotIndex].GetComponentInChildren<TextMeshProUGUI>().text = data.ammunition[2].Item1.ToString();
-            }
+                EnableSupply(superBombSlots, index, data.ammunition[2].max);
             if (data.ammunition.ContainsKey(3))
-            {
-                stickySlots[slotIndex].SetActive(true);
-                stickySlots[slotIndex].GetComponentInChildren<TextMeshProUGUI>().text = data.ammunition[3].Item1.ToString();
-            }
+                EnableSupply(stickySlots, index, data.ammunition[3].max);
 
-            times[slotIndex].text = data.timeString;
-            energySlots[slotIndex].SetActive(true);
-            energySlots[slotIndex].GetComponent<TextMeshProUGUI>().text = $"Energy: {data.health.ToString()}";
-
-            energyTanksStack1[slotIndex].sizeDelta = new Vector2(Mathf.Clamp(data.currentETanks * 16, 0, 96), 16);
-            healthShadowsStack1[slotIndex].sizeDelta = new Vector2(Mathf.Clamp(totalTanks * 16, 0, 96), 16);
-            if (totalTanks * 16 > 96)
-            {
-                healthShadowsStack2[slotIndex].sizeDelta = new Vector2(Mathf.Clamp(data.currentETanks * 16, 0, 96), 16);
-                energyTanksStack2[slotIndex].sizeDelta = new Vector2(Mathf.Clamp((totalTanks - 6) * 16, 0, 96), 16);
-            }
+            times[index].text = data.timeString;
+            EnableEnergy(data, index);
         }
         //Called in the delete save panel
         public void DeleteGameSlotData(int slotToDelete)
@@ -88,9 +60,7 @@ namespace MetroidDX.Game.UI
             superBombSlots[slotToDelete].SetActive(false);
             stickySlots[slotToDelete].SetActive(false);
             energyTanksStack1[slotToDelete].sizeDelta = Vector2.zero;
-            energyTanksStack2[slotToDelete].sizeDelta = Vector2.zero;
             healthShadowsStack1[slotToDelete].sizeDelta = Vector2.zero;
-            healthShadowsStack2[slotToDelete].sizeDelta = Vector2.zero;
             energySlots[slotToDelete].SetActive(false);
         }
 
@@ -111,6 +81,21 @@ namespace MetroidDX.Game.UI
                 onChooseDifficult?.Invoke(slotIndex);
                 RuntimeData.newGame = true;
             }
+        }
+        void EnableSupply(GameObject[] supply, int index, int max)
+        {
+            supply[index].SetActive(true);
+            supply[index].GetComponentInChildren<TextMeshProUGUI>().text = $"{max}";
+        }
+
+        void EnableEnergy(PersistentData data, int index)
+        {
+            energySlots[index].SetActive(true);
+            energySlots[index].GetComponent<TextMeshProUGUI>().text = $"Energy: {data.health}";
+
+            int sizeXETanks = Utilities.energyTanksUISizeX;
+            energyTanksStack1[index].sizeDelta = new(Mathf.Clamp(data.currentETanks * sizeXETanks, 0, sizeXETanks * Utilities.maxEnergyTanks), 10);
+            healthShadowsStack1[index].sizeDelta = energyTanksStack1[index].sizeDelta;
         }
     }
 }
