@@ -1,13 +1,10 @@
 using System.Collections;
-using System.Collections.Generic;
 using MetroidDX.Enemies.AI;
-using MetroidDX.Player.Weapon;
 using UnityEngine;
 namespace MetroidDX.Enemies
 {
     public class MetroidKnockback : MonoBehaviour
     {
-        [SerializeField] float knockbackTime = .5f;
         [SerializeField] float knockbackForce = 2.5f;
         private Rigidbody2D rigid;
         private MetroidIA metroidIA;
@@ -18,23 +15,24 @@ namespace MetroidDX.Enemies
         }
         private void OnTriggerEnter2D(Collider2D other)
         {
-            bool isBomb = other.TryGetComponent(out Bomb bomb);
-            if (isBomb)
+            bool canReject = other.TryGetComponent(out IEnemyStunner stunner);
+            if (canReject && metroidIA.canCheck)
             {
-                metroidIA.canCheck = false;
                 float dir = Mathf.Sign(transform.position.x - other.transform.position.x);
-                StartCoroutine(nameof(Knockback), dir);
+                int knockBackTime = stunner.Stun();
+                metroidIA.canCheck = false;
+                StartCoroutine(Knockback(dir, knockBackTime));
             }
 
         }
-        private IEnumerator Knockback(float dir)
+        private IEnumerator Knockback(float dir, float time)
         {
-            float counter = knockbackTime;
-            while (counter > 0)
+            float counter = 0;
+            while (counter <= time)
             {
                 rigid.velocity = new Vector2(knockbackForce * dir, knockbackForce) * Time.deltaTime;
                 yield return new WaitForEndOfFrame();
-                counter -= Time.deltaTime;
+                counter += Time.deltaTime;
             }
             metroidIA.canCheck = true;
         }

@@ -273,10 +273,8 @@ namespace MetroidDX.Player
         }
         private void Damage(int amount, bool burnDamage = true)
         {
-            if (skinSwapper.IsUsingVaria && burnDamage)
-                return;
-
-            amount = (int)(amount - (float)amount * skinSwapper.CurrentSuit.defense);
+            if (!burnDamage)
+                amount = (int)(amount - (float)amount * skinSwapper.CurrentSuit.defense);
 
             MyHealth -= amount;
             if (!HasHealth)

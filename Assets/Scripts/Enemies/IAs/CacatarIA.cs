@@ -18,15 +18,16 @@ namespace MetroidDX.Enemies.AI
         {
             base.OnEnable();
             pDetect.OnDetection += PlayerDetected;
+            pDetect.OnOut += Walk;
         }
         private void OnDisable()
         {
             pDetect.OnDetection -= PlayerDetected;
+            pDetect.OnOut -= Walk;
         }
         private void Cooldown()
         {
             canAttack = true;
-            pDetect.Pause = true;
         }
         private void Update()
         {
@@ -47,6 +48,11 @@ namespace MetroidDX.Enemies.AI
             {
                 CurrentSpeed = speed;
             }
+        }
+        void Walk()
+        {
+            CurrentSpeed = speed;
+            canAttack = true;
         }
         private void PlayerDetected()
         {

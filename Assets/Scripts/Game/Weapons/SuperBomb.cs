@@ -53,4 +53,8 @@ public class SuperBomb : Bomb
             TryDoDamage(damage, enemy, beamType);
         }
     }
+    public override int Stun()
+    {
+        return 2;
+    }
 }

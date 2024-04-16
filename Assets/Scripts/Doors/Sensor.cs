@@ -15,8 +15,8 @@ namespace MetroidDX.Game.Interactable
         [SerializeField] protected int weaponTierToUnlock;
         [SerializeField] Color blueDoorColor, lockColor;
         [SerializeField] AudioSource audioSource;
-        SpriteRenderer sRen;
-        protected Animator _animator;
+        [SerializeField] protected Animator animator;
+        [SerializeField] SpriteRenderer sRen;
         public AudioClip clip, clip2;
         protected bool isAlreadyOpened, isLockedByGadora;
         private int Id => transform.position.GetHashCode();
@@ -42,8 +42,6 @@ namespace MetroidDX.Game.Interactable
         protected void Start()
         {
             isLockedByGadora = transform.Find("Gadora") != null;
-            sRen = GetComponent<SpriteRenderer>();
-            _animator = GetComponent<Animator>();
             originalColor = sRen.color;
             CloseAtRoomChange();
 
@@ -99,7 +97,7 @@ namespace MetroidDX.Game.Interactable
         }
         protected void OpenDoor()
         {
-            _animator.SetTrigger("Detect");
+            animator.SetTrigger("Detect");
             SetNewDoor();
             GameEvents.instance.DoorOpened(transform.position, tileSide);
             isAlreadyOpened = true;
@@ -122,14 +120,14 @@ namespace MetroidDX.Game.Interactable
         }
         public void LockDoor()
         {
-            _animator.enabled = false;
+            animator.enabled = false;
             sRen.color = lockColor;
             bossDoor = true;
         }
         public void EnableDoor()
         {
             sRen.color = originalColor;
-            _animator.enabled = true;
+            animator.enabled = true;
             bossDoor = false;
         }
         public void Open()
@@ -140,7 +138,7 @@ namespace MetroidDX.Game.Interactable
         private void Close()
         {
             closeEvent.Invoke();
-            _animator.SetTrigger("Close");
+            animator.SetTrigger("Close");
             Invoke(nameof(PlayClosingAudioDelayed), .1f);
             Invoke(nameof(Closed), .5f);
         }
