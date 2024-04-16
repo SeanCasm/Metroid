@@ -5388,7 +5388,19 @@ MonoBehaviour:
   health: 180
   OnDeath:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8778470026326636800}
+        m_TargetAssemblyTypeName: MetroidDX.Enemies.Boss, Assembly-CSharp
+        m_MethodName: OnDeath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   inv:
     missiles: 0
     supers: 0
@@ -5405,7 +5417,6 @@ MonoBehaviour:
     laser: 1
   sprites:
   - {fileID: 8556407598556296141}
-  boss: {fileID: 8778470026326636800}
   dropReference: {fileID: 0}
   OnDamage:
     m_PersistentCalls:

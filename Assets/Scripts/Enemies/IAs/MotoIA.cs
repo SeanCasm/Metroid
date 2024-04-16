@@ -6,7 +6,6 @@ namespace MetroidDX.Enemies.AI
     public class MotoIA : EnemyGrounded
     {
         #region Properties
-        [SerializeField] BoxCollider2D playerDetector;
         private CurrentState curState = CurrentState.Default;
         private enum CurrentState
         {
@@ -52,14 +51,15 @@ namespace MetroidDX.Enemies.AI
         public void Charged()
         {
             curState = CurrentState.Ramming;
-            playerDetector.enabled = false;
+            pDetect.Pause = true;
             enemyHealth.collideDamage *= 2;
-            Invoke("StopRamming", 3f);
+            Invoke(nameof(StopRamming), 3f);
         }
         private void StopRamming()
         {
-            playerDetector.enabled = true;
+            pDetect.Pause = false;
             enemyHealth.collideDamage /= 2;
+            CurrentSpeed = speed;
             curState = CurrentState.Default;
         }
     }

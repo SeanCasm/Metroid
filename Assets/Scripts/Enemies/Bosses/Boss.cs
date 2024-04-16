@@ -1,6 +1,4 @@
-using System.Collections;
 using System.Collections.Generic;
-using MetroidDX.Audio;
 using MetroidDX.Data;
 using MetroidDX.Game.Interactable;
 using UnityEngine;
@@ -13,18 +11,30 @@ namespace MetroidDX.Enemies
         public int id;
         protected void Start()
         {
+            if (RuntimeData.instance.HasBoss(id))
+            {
+                EnableDoors();
+                Destroy(gameObject);
+            }
+            else
+            {
+                DisableDoors();
+            }
         }
-        protected void OnEnable()
+        void DisableDoors()
         {
             foreach (Sensor door in roomDoors)
                 door.LockDoor();
         }
-        public void OnDeath()
+        void EnableDoors()
         {
-            GameObject.FindObjectOfType<PlayTrack>().PlayNormalTrack();
-            RuntimeData.instance.AddBoss(id);
             foreach (Sensor door in roomDoors)
                 door.EnableDoor();
+        }
+        public virtual void OnDeath()
+        {
+            RuntimeData.instance.AddBoss(id);
+            EnableDoors();
             StopAllCoroutines();
         }
     }

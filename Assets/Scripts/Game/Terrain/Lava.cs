@@ -11,7 +11,6 @@ namespace MetroidDX.Game.Scenario
             base.OnTriggerEnter2D(col);
             if (col.CompareTag("Player"))
             {
-                print("XDDD");
                 burnable ??= col.GetComponentInParent<IBurnable>();
                 bool affected = burnable.TakeByBurn(damage, damageRate, burnType: BurnType.Lava);
             }

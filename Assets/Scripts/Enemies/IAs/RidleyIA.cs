@@ -133,14 +133,14 @@ namespace MetroidDX.Enemies.AI
             else
                 StartCoroutine(nameof(FireBallAttack));
         }
-        public new void OnDeath()
+        public override void OnDeath()
         {
             currentSpeed = 0;
             enabled = false;
             animTail.enabled = false;
-            base.OnDeath();
             animHead.SetBool("Attack", true);
             animNeck.SetBool("Attack", true);
+            base.OnDeath();
         }
         IEnumerator FlyUpwards()
         {

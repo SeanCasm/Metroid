@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using MetroidDX.Player.Weapon;
-public class BouncingBomb : Bomb, IPooleable
+public class BouncingBomb : Bomb, IPooleable, IEnemyStunner
 {
     [SerializeField] float speed;
     [SerializeField] bool pooleable;
@@ -66,5 +66,9 @@ public class BouncingBomb : Bomb, IPooleable
         else audioPlayer.clip = null;
 
         isExploding = false;
+    }
+    public int Stun()
+    {
+        return 1;
     }
 }

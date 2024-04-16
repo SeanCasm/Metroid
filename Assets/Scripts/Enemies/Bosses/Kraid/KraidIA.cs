@@ -31,10 +31,7 @@ namespace MetroidDX.Enemies.AI
             if (hitsCount == 4) { hitsCount = 0; onRoar = true; }
             if (onRoar)
             {
-                head.SetTrigger("Damaged");
-                CancelInvoke();
-                Invoke("Roar", 0.8f);
-                Invoke("StopRoar", 2.74f);
+                StartRoar();
             }
         }
         IEnumerator InstantiateHoleClaw()
@@ -50,16 +47,26 @@ namespace MetroidDX.Enemies.AI
                 yield return new WaitForSeconds(2);
             }
         }
-        public void RoarOnDeath()
+        public override void OnDeath()
         {
-            audioPlayer.Stop();
-            head.SetTrigger("Damaged");
-            CancelInvoke();
-            audioPlayer.Play();
+            StopAllCoroutines();
+
+            if (audioPlayer.isPlaying)
+                audioPlayer.Stop();
+
+            StartRoar();
+            base.OnDeath();
         }
         void StopRoar()
         {
             onRoar = false;
+        }
+        void StartRoar()
+        {
+            head.SetTrigger("Damaged");
+            CancelInvoke();
+            Invoke(nameof(Roar), 0.8f);
+            Invoke(nameof(StopRoar), 2.74f);
         }
         private void Roar()
         {

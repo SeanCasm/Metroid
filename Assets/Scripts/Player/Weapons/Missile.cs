@@ -4,27 +4,30 @@ using MetroidDX.Events;
 using UnityEngine;
 namespace MetroidDX.Player.Weapon
 {
-    public class Missile : Projectil, IRejectable
+    public class Missile : Projectil, IRejectable, IEnemyStunner
     {
         #region Unity methods
         new private void Awake()
         {
             base.Awake();
         }
-        new void OnEnable() {
+        new void OnEnable()
+        {
             base.OnEnable();
         }
         new void FixedUpdate()
         {
             base.FixedUpdate();
         }
-        new void OnDisable() {
+        new void OnDisable()
+        {
             base.OnDisable();
         }
         new void OnTriggerEnter2D(Collider2D collision)
         {
             base.OnTriggerEnter2D(collision);
-            if(collision.tag=="Suelo" && beamType==WeaponType.SuperMissile){
+            if (collision.CompareTag(Utilities.groundTag) && beamType == WeaponType.SuperMissile)
+            {
                 GameEvents.instance.OnMissileImpact?.Invoke(transform.position);
             }
         }
@@ -36,6 +39,11 @@ namespace MetroidDX.Player.Weapon
         new void Reject()
         {
             base.Reject();
+        }
+
+        public int Stun()
+        {
+            return 2;
         }
     }
 }
