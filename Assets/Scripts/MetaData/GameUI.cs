@@ -15,8 +15,8 @@ namespace MetroidDX.Game.UI
         public static GameUI current;
         #region Properties
         [SerializeField] TextMeshProUGUI health;
-        [SerializeField] Image healthStack1, healthStack2;
-        [SerializeField] Image healthShadowStack1, healthShadowStack2;
+        [SerializeField] Image healthStack1;
+        [SerializeField] Image healthShadowStack1;
         [SerializeField] List<Cooldowns> itemCooldowns = new();
         [Serializable]
         public struct Cooldowns
@@ -29,6 +29,7 @@ namespace MetroidDX.Game.UI
         private Dictionary<int, GameObject> ammoElements = new();
         private Dictionary<int, (TextMeshProUGUI curr, TextMeshProUGUI max)> ammoText = new();
         private Dictionary<string, Cooldowns> itemCooldownsMap = new();
+        private const float energySizeX = 15;
         private void Start()
         {
             itemCooldownsMap = itemCooldowns.ToDictionary(k => k.itemName, v => v);
@@ -117,14 +118,9 @@ namespace MetroidDX.Game.UI
         public void UpdateHealth(int amount, int tanks, int healthRound)
         {
             health.text = amount.ToString();
-            healthStack1.rectTransform.sizeDelta = new Vector2(Mathf.Clamp(tanks * 16, 0, 96), 16);
-            healthShadowStack1.rectTransform.sizeDelta = new Vector2(Mathf.Clamp((healthRound - 1) * 16, 0, 96), 16);
-            if (tanks * 16 > 96)
-            {
-                healthStack2.rectTransform.sizeDelta = new Vector2(Mathf.Clamp((tanks - 6) * 16, 0, 96), 16);
-                healthShadowStack2.rectTransform.sizeDelta = new Vector2(Mathf.Clamp(((healthRound - 1) - 6) * 16, 0, 96), 16);
-            }
-
+            int maxEnergyTanks = Utilities.maxEnergyTanks;
+            healthStack1.rectTransform.sizeDelta = new Vector2(Mathf.Clamp(tanks * energySizeX, 0, energySizeX * maxEnergyTanks), 10);
+            healthShadowStack1.rectTransform.sizeDelta = new Vector2(Mathf.Clamp((healthRound - 1) * energySizeX, 0, energySizeX * maxEnergyTanks), 10);
         }
 
     }
