@@ -6,7 +6,7 @@ using MetroidDX.Enemies;
 
 namespace MetroidDX.Player.Weapon
 {
-    public class Bomb : Weapon, IPooleable
+    public class Bomb : Weapon, IPooleable, IEnemyStunner
     {
         [SerializeField] protected AudioClip bombExplosion, bomset;
         [SerializeField] protected float timeToExplode;
@@ -55,7 +55,12 @@ namespace MetroidDX.Player.Weapon
             audioPlayer.clip = bomset;
         }
 
-        #endregion 
+        public virtual int Stun()
+        {
+            return 1;
+        }
+
+        #endregion
     }
 }
 

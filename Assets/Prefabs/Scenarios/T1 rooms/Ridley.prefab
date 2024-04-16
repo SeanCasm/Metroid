@@ -17762,6 +17762,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1522148314186653894, guid: e48af5628365788498f4cdc18233dd3d, type: 3}
   m_PrefabInstance: {fileID: 638267312}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7810795475053127534 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7810795474416175326, guid: e48af5628365788498f4cdc18233dd3d, type: 3}
+  m_PrefabInstance: {fileID: 638267312}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fbe3a6f923ff414d9d3fe9525f03be4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &477654859757398085
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17775,6 +17786,10 @@ PrefabInstance:
       value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 4259222686010609200, guid: 0ea68555ff5c37c4bb05399881842203, type: 3}
+      propertyPath: roomDoors.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4259222686010609200, guid: 0ea68555ff5c37c4bb05399881842203, type: 3}
       propertyPath: fireballAttackSpotLeft
       value: 
       objectReference: {fileID: 3406188510221632954}
@@ -17786,6 +17801,14 @@ PrefabInstance:
       propertyPath: fireballAttackTransform
       value: 
       objectReference: {fileID: 3406188510221632954}
+    - target: {fileID: 4259222686010609200, guid: 0ea68555ff5c37c4bb05399881842203, type: 3}
+      propertyPath: roomDoors.Array.data[0]
+      value: 
+      objectReference: {fileID: 4729062673966185531}
+    - target: {fileID: 4259222686010609200, guid: 0ea68555ff5c37c4bb05399881842203, type: 3}
+      propertyPath: roomDoors.Array.data[1]
+      value: 
+      objectReference: {fileID: 7810795475053127534}
     - target: {fileID: 4259222686010609200, guid: 0ea68555ff5c37c4bb05399881842203, type: 3}
       propertyPath: fireballAttackTransform2
       value: 
@@ -18208,6 +18231,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1522148314186653894, guid: e48af5628365788498f4cdc18233dd3d, type: 3}
   m_PrefabInstance: {fileID: 3297906424446596325}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4729062673966185531 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7810795474416175326, guid: e48af5628365788498f4cdc18233dd3d, type: 3}
+  m_PrefabInstance: {fileID: 3297906424446596325}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fbe3a6f923ff414d9d3fe9525f03be4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &5891167823960425111
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18302,19 +18336,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4088006110832443764, guid: ca3dd57ca16a4ad439bcc37c98a2a385, type: 3}
       propertyPath: m_LocalBounds.m_Center.x
-      value: 0.030099988
+      value: 0.028199911
       objectReference: {fileID: 0}
     - target: {fileID: 4088006110832443764, guid: ca3dd57ca16a4ad439bcc37c98a2a385, type: 3}
       propertyPath: m_LocalBounds.m_Center.y
-      value: -0.31049997
+      value: -0.30804998
       objectReference: {fileID: 0}
     - target: {fileID: 4088006110832443764, guid: ca3dd57ca16a4ad439bcc37c98a2a385, type: 3}
       propertyPath: m_LocalBounds.m_Extent.x
-      value: 3.9825
+      value: 3.9752
       objectReference: {fileID: 0}
     - target: {fileID: 4088006110832443764, guid: ca3dd57ca16a4ad439bcc37c98a2a385, type: 3}
       propertyPath: m_LocalBounds.m_Extent.y
-      value: 1.2532
+      value: 1.25355
       objectReference: {fileID: 0}
     - target: {fileID: 4088006110832443764, guid: ca3dd57ca16a4ad439bcc37c98a2a385, type: 3}
       propertyPath: m_Triangles.Array.data[1]

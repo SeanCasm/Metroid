@@ -6,6 +6,7 @@ namespace MetroidDX.Enemies.AI
     {
         [SerializeField] UnityEvent<bool> onAttack;
         [SerializeField] Transform target;
+        [SerializeField] LayerMask groundLayer;
         [SerializeField] float hideSpeed = -.25f;
         private State currentState = State.Idle;
         private Vector3 hideTarget;
@@ -14,8 +15,6 @@ namespace MetroidDX.Enemies.AI
         new void Awake()
         {
             halfHeight = GetComponent<SpriteRenderer>().size.y / 2;
-            target.SetParent(null);
-            SetHideTarget();
             base.Awake();
         }
         private new void OnEnable()
@@ -35,6 +34,9 @@ namespace MetroidDX.Enemies.AI
         }
         private void PlayerDetected()
         {
+            AdjustTarget();
+
+            SetHideTarget();
             onAttack?.Invoke(false);
             currentState = State.Attack;
             enemyHealth.collideDamage *= 2;
@@ -65,6 +67,15 @@ namespace MetroidDX.Enemies.AI
                         Destroy(gameObject);
                     break;
             }
+        }
+        void AdjustTarget()
+        {
+            target.SetParent(null);
+
+            target.position = pDetect.GetPlayerTransformCenter();
+            Vector3 direction = (target.position - transform.position).normalized;
+            var rayHit = Physics2D.Raycast(target.position, direction, 1, groundLayer);
+            target.position = rayHit.point;
         }
         private void Hide()
         {

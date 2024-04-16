@@ -7,10 +7,8 @@ namespace MetroidDX.Enemies
     public class BossHealth : Health<float>
     {
         [SerializeField] SpriteRenderer[] sprites;
-        [SerializeField] MetroidDX.Enemies.Boss boss;
         [SerializeField] Transform dropReference;
         [SerializeField] UnityEvent OnDamage;
-        public bool onInvulnerable { get; set; }
         bool isDead;
         private void Awake()
         {
@@ -19,14 +17,13 @@ namespace MetroidDX.Enemies
         }
         public override void Take(float damage)
         {
-            if (!onInvulnerable && !isDead)
+            if (!isDead)
             {
                 OnDamage?.Invoke();
                 health -= damage;
                 StartCoroutine(nameof(VisualFeedBack));
                 if (health <= 0)
                 {
-                    OnDeath?.Invoke();
                     StopCoroutine(nameof(VisualFeedBack));
                     isDead = true;
                     StartCoroutine(nameof(Dissolve));
@@ -50,6 +47,8 @@ namespace MetroidDX.Enemies
         }
         IEnumerator Dissolve()
         {
+            OnDeath?.Invoke();
+
             float fade = 1;
             float elapsedTime = 0;
             float time = 3;

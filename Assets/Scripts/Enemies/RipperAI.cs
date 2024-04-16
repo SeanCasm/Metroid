@@ -5,18 +5,16 @@ namespace MetroidDX.Enemies
     {
         [SerializeField] float wallAware = 0.5f;
         [SerializeField] LayerMask groundLayer;
-        [SerializeField] EnemyHealth health;
-        private bool facingRight;
         Vector2 direction;
         private void Start()
         {
-            facingRight = transform.localScale.x > 0;
-            direction = facingRight ? Vector2.right : Vector2.left;
+            direction = transform.localScale.x > 0 ? Vector2.right : Vector2.left;
             CurrentSpeed = speed;
         }
         void Update()
         {
-            if (Physics2D.Raycast(transform.position, direction, wallAware, groundLayer))
+            var rayHit = Physics2D.Raycast(transform.position, direction, wallAware, groundLayer);
+            if (rayHit.collider != null)
                 Flip();
         }
         void FixedUpdate()
@@ -25,11 +23,10 @@ namespace MetroidDX.Enemies
         }
         void Flip()
         {
-            facingRight = !facingRight;
             float localScaleX = transform.localScale.x;
             localScaleX *= -1f;
             CurrentSpeed = speed * localScaleX;
-            direction = Vector2.one * localScaleX;
+            direction = new(localScaleX, 0);
             transform.localScale = new Vector2(localScaleX, transform.localScale.y);
         }
     }

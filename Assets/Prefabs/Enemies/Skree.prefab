@@ -152,7 +152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7dad78ba38f70fa45a8110efd4e7c79b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  checkerRatio: 1.6
+  checkerRatio: 0.32
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -315,7 +315,6 @@ MonoBehaviour:
   detectPlayer: 1
   speed: 3.65
   attack: {fileID: 8300000, guid: 40bc80b0284ed1e4e80e6eff1246d4c0, type: 3}
-  useAnimator: 1
   onAttack:
     m_PersistentCalls:
       m_Calls:
@@ -332,6 +331,9 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   target: {fileID: 2554207629457829998}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 8
   hideSpeed: 0.25
 --- !u!82 &4681556188323641024
 AudioSource:

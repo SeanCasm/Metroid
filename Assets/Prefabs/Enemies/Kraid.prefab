@@ -1844,7 +1844,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6cd375daced980349b2a9d32a0cec6cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: 250
+  health: 225
   OnDeath:
     m_PersistentCalls:
       m_Calls:
@@ -1861,8 +1861,8 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 2643624070955536446}
-        m_TargetAssemblyTypeName: MetroidDX.Enemies.IA.KraidIA, Assembly-CSharp
-        m_MethodName: RoarOnDeath
+        m_TargetAssemblyTypeName: MetroidDX.Enemies.AI.KraidIA, Assembly-CSharp
+        m_MethodName: OnDeath
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1901,7 +1901,6 @@ MonoBehaviour:
   - {fileID: 1269363718551511836}
   - {fileID: 8744041667146136302}
   - {fileID: 6068676563625861536}
-  boss: {fileID: 2643624070955536446}
   dropReference: {fileID: 0}
   OnDamage:
     m_PersistentCalls:
