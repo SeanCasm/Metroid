@@ -9,53 +9,107 @@ namespace MetroidDX.Enemies.AI
         #region Properties
         [SerializeField] protected Pool bulletsPool;
         [SerializeField] protected float minAltitude;
+        [Header("Pirate behaviour config")]
+        [SerializeField] bool isWard;
+        [SerializeField] float attackCooldown = 1;
+        [SerializeField] bool toCrouchDown;
         private bool isAttacking;
+        float elapsedPatrollingTime;
+        int[] idleTimers;
+        int patrolIndex;
         #endregion
         #region Unity Methods
         protected new void Awake()
         {
             base.Awake();
+            GeneratePatrolPause();
         }
         protected new void OnEnable()
         {
             base.OnEnable();
             enemyHealth.OnSideDamage += OnDamage;
+            pDetect.OnDetection += Attack;
         }
         protected void OnDisable()
         {
             enemyHealth.OnSideDamage -= OnDamage;
+            pDetect.OnDetection -= Attack;
         }
         protected void Update()
         {
-            UpdateCheck();
-            if (pDetect.IsDetected && !isAttacking && Time.timeScale > 0)
+            if (isWard)
+                CurrentSpeed = 0;
+            else
             {
-                PlayerPositionCheck();
-                AttackCheck();
+                if (!isAttacking)
+                {
+                    elapsedPatrollingTime += Time.deltaTime;
+                    if (elapsedPatrollingTime >= idleTimers[patrolIndex] && IsMoving)
+                        Warning();
+                }
+                UpdateCheck();
             }
-            else if (!pDetect.IsDetected && !isAttacking && Time.timeScale > 0)
-                CurrentSpeed = speed;
-
+        }
+        void ClampPatrolIndex()
+        {
+            if (patrolIndex >= idleTimers.Length)
+                patrolIndex = 0;
+        }
+        void GeneratePatrolPause()
+        {
+            idleTimers = new int[2] { GenerateIdleTimes(), GenerateIdleTimes() };
+        }
+        int GenerateIdleTimes()
+        {
+            return Random.Range(3, 6);
         }
         private void Anim_StopAttack()
         {
+            Invoke(nameof(Cooldown), attackCooldown);
+        }
+        void Cooldown()
+        {
+            if (pDetect.IsDetected)
+                Attack();
+            else if (!pDetect.IsDetected && !isWard)
+                Move();
+        }
+        void Warning()
+        {
+            CurrentSpeed = 0;
+            Invoke(nameof(MoveAfterIdlePatrol), 3);
+        }
+        void Attack()
+        {
+            PlayerPositionCheck();
+            AttackCheck();
+        }
+        void Move()
+        {
+            CurrentSpeed = speed;
             isAttacking = false;
+            patrolIndex++;
+            ClampPatrolIndex();
+        }
+        void MoveAfterIdlePatrol()
+        {
+            Move();
+            elapsedPatrollingTime = 0;
+            patrolIndex++;
+            ClampPatrolIndex();
         }
         private void AttackCheck()
         {
-            if (!isAttacking)
-            {
-                if (pDetect.GetPlayerTransformCenter().y >= transform.position.y + minAltitude)
-                    Anim.SetTrigger("Shoot D up");
+            if (pDetect.GetPlayerTransformCenter().y >= transform.position.y + minAltitude)
+                Anim.SetTrigger("Shoot D up");
 
-                else if (pDetect.GetPlayerTransformCenter().y < transform.position.y - minAltitude)
-                    Anim.SetTrigger("Shoot D down");
+            else if (pDetect.GetPlayerTransformCenter().y < transform.position.y - minAltitude)
+                Anim.SetTrigger("Shoot D down");
 
-                else Anim.SetTrigger("Shoot");
+            else Anim.SetTrigger("Shoot");
 
-                CurrentSpeed = 0;
-                isAttacking = true;
-            }
+            CurrentSpeed = 0;
+            isAttacking = true;
         }
         private void PlayerPositionCheck()
         {
@@ -66,7 +120,12 @@ namespace MetroidDX.Enemies.AI
             else if (playerX > selfX && !IsFacingRight)
                 Flip();
         }
-        protected void LateUpdate() => Anim.SetBool("Idle", pDetect.IsDetected || isAttacking);
+        protected void LateUpdate()
+        {
+            Anim.SetBool("Attack", isAttacking);
+            Anim.SetBool("Idle", !pDetect.IsDetected && !isAttacking && !IsMoving);
+            Anim.SetBool("Crouch", toCrouchDown && !isAttacking && !IsMoving);
+        }
         protected void FixedUpdate()
         {
             base.OnFixedUpdate();
