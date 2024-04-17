@@ -13,7 +13,7 @@ namespace MetroidDX.Game.Interactable
             if (bossDoor)
                 return;
 
-            bool isPlayer = collision.CompareTag("Player");
+            bool isPlayer = collision.CompareTag(Utilities.playerTag);
             if (!isPlayer)
                 return;
             if (isAlreadyOpened)
