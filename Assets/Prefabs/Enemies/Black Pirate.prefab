@@ -109,7 +109,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.07, y: 1.07, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6726278828629599563}
@@ -352,7 +352,6 @@ MonoBehaviour:
   detectPlayer: 1
   speed: 0.45
   attack: {fileID: 8300000, guid: 7d0cce7cee7d8034780baedba880c36a, type: 3}
-  useAnimator: 1
   wallDistance: 0.16
   wallEdgeOffset: 0.016
   groundLayer:
@@ -364,6 +363,9 @@ MonoBehaviour:
   canFlip: 1
   bulletsPool: {fileID: 8950548213099278661}
   minAltitude: 0.5
+  isWard: 0
+  attackCooldown: 1
+  toCrouchDown: 0
 --- !u!1 &2542759771964458624
 GameObject:
   m_ObjectHideFlags: 0
