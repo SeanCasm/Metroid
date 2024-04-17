@@ -158,9 +158,9 @@ namespace MetroidDX.Game.Map
                     miniMap.AreaNameString
                 );
         }
-        private void UpdateItem(Vector3 pos)
+        private void UpdateItem()
         {
-            Vector3Int m = itemTilemap.WorldToCell(pos);
+            Vector3Int m = itemTilemap.WorldToCell(playerIcon.position);
             TileGameMap t = Tiles.Find(item => item.Position == m);
             if (t != null)
             {
