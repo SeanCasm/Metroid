@@ -27,7 +27,7 @@ namespace MetroidDX.Events
         public event Action<string> OnSuitPickUp;
         public event Action<int> OnAmmoItemAcquired;
         public event Action<Vector3, string> OnDoorOpened;
-        public event Action<Vector3> OnItemPickUp;
+        public event Action OnItemPickUp;
         public event Action<int, int, int> OnUpdateAmmo;
         public event Action<int, int, int> OnUpdateHealth;
         public event Action<int, bool> OnUpdateAmmoSelection;
@@ -44,17 +44,15 @@ namespace MetroidDX.Events
         }
         public void DashPickedUp()
         {
-
             OnDashPickedUp?.Invoke();
         }
         public void DoorEnter(Vector3 target, Action callback, bool isHorizontal)
         {
             OnDoorEnter?.Invoke(target, callback, isHorizontal);
         }
-        public void ItemPickUp(Vector3 pos)
+        public void ItemPickUp()
         {
-
-            OnItemPickUp?.Invoke(pos);
+            OnItemPickUp?.Invoke();
         }
         public void SuitPickUp(string suitName)
         {

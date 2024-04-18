@@ -17,7 +17,7 @@ namespace MetroidDX.Game.Scenario.Items
             bool registered = CollectorManager.instance.CheckRegisterItems(itemInfo.id, false);
             if (registered)
             {
-                GameEvents.instance.ItemPickUp(transform.position);
+                GameEvents.instance.ItemPickUp();
                 if (GetComponentInParent<ItemHider>() != null)
                     Destroy(transform.parent.gameObject);
                 else
@@ -27,9 +27,9 @@ namespace MetroidDX.Game.Scenario.Items
 
         private void OnTriggerEnter2D(Collider2D collision)
         {
-            if (collision.CompareTag("Player") && enabled)
+            if (collision.CompareTag(Utilities.playerTag) && enabled)
             {
-                GameEvents.instance.ItemPickUp(transform.position);
+                GameEvents.instance.ItemPickUp();
                 CollectorManager.instance.HandlePickupItem(this);
                 ActivateEvent?.Invoke();
             }

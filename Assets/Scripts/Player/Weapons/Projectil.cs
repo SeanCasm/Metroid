@@ -31,7 +31,7 @@ namespace MetroidDX.Player.Weapon
         {
             base.OnEnable();
             collided = false;
-            Invoke("BackToGun", lifeTime);
+            Invoke(nameof(BackToGun), lifeTime);
             if (hotPoints > 0)
                 OverHeatBar.onFire?.Invoke(hotPoints);
             if (parent != null)
@@ -48,7 +48,7 @@ namespace MetroidDX.Player.Weapon
         }
         protected void OnTriggerEnter2D(Collider2D collision)
         {
-            if (collision.CompareTag("Enemy"))
+            if (collision.CompareTag(Utilities.enemyTag))
             {
                 collision.TryGetComponent(out Health<float> health);
                 bool hasShield = collision.TryGetComponent(out IShield shield);
@@ -84,7 +84,7 @@ namespace MetroidDX.Player.Weapon
         protected void CheckCollisions(Collider2D collision)
         {
             Vector2 impactPoint = collision.ClosestPoint(transform.position);
-            if (collision.CompareTag("Suelo") && collision.name != "freezed") FloorCollision(impactPoint);
+            if (collision.CompareTag(Utilities.groundTag) && collision.name != "freezed") FloorCollision(impactPoint);
             else if (collision.CompareTag("Crumble"))
             {
                 collision.GetComponent<CrumbleBlock>().CheckCollision(gameObject.tag, FloorCollision, impactPoint);
