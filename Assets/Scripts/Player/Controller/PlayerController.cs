@@ -198,10 +198,7 @@ namespace MetroidDX.Player
         public void CancelMoonWalkingOnJump()
         {
             if (IsMoonwalking)
-            {
-                GroundState = GroundState.Stand;
-                // HorizontalMovement();
-            }
+                CancelMoonwalk();
         }
         public void ElevatorExit()
         {
@@ -661,16 +658,17 @@ namespace MetroidDX.Player
         }
         public void OnHorizontalCancel(InputAction.CallbackContext context)
         {
-            xInput = (int)context.ReadValue<float>();
-
+            int value = (int)context.ReadValue<float>();
+            xInput = value;
+            lastXInput = value;
             if (Time.timeScale > 0) CancelHorizontalDelayed();
             else PlayerControllerInput.instance.AddToUnscaledActions(0, CancelHorizontalDelayed);
         }
 
         void CancelHorizontalDelayed()
         {
-            StartSpeedDecrement(0);
             CancelSpeedIncrement();
+            StartSpeedDecrement(0);
             aim.HorizontalCanceled();
         }
         void CancelSpeedIncrement()
@@ -806,10 +804,7 @@ namespace MetroidDX.Player
                 else if (!LeftLook && xInput > 0) OnLeft(true);
             }
             else
-            {
-                if (xInput < 0 && !LeftLook) OnLeft(true);
-                else if (xInput > 0 && LeftLook) OnLeft(false);
-            }
+                UpdateOrientation();
 
             shinespark.TrySetDirection(xInput, anim);
 
@@ -885,10 +880,19 @@ namespace MetroidDX.Player
         }
         public void OnMoonWalkCancel(InputAction.CallbackContext context)
         {
+            CancelMoonwalk();
+        }
+        void CancelMoonwalk()
+        {
             moonWalkActivated = false;
             GroundState = GroundState.Stand;
+            UpdateOrientation();
         }
-
+        void UpdateOrientation()
+        {
+            if (xInput < 0 && !LeftLook) OnLeft(true);
+            else if (xInput > 0 && LeftLook) OnLeft(false);
+        }
         public void ApplySlow(float newSlow)
         {
             if (!skinSwapper.IsUsingGravity)

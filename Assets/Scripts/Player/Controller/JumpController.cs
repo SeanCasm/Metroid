@@ -196,10 +196,10 @@ namespace MetroidDX.Player
 
             if (context.started)
             {
+                playerController.CancelMoonWalkingOnJump();
+
                 if (playerController.IsStanUp || playerController.IsMorphballed)
                     Jump();
-
-                playerController.CancelMoonWalkingOnJump();
             }
         }
         public void OnJumpCancel(InputAction.CallbackContext context)
@@ -207,7 +207,7 @@ namespace MetroidDX.Player
             if (!CanJump)
                 return;
 
-            if (context.canceled && playerController.GroundState != GroundState.Crouched)
+            if (context.canceled && !playerController.IsCrouched)
                 StartCoroutine(nameof(CancelJumpDelay));
         }
         public Vector2 AirMovement(float xVelocity, float jumpSlow)
