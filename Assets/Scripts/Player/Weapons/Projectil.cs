@@ -4,18 +4,16 @@ using MetroidDX.Game.UI;
 using UnityEngine;
 namespace MetroidDX.Player.Weapon
 {
-    public class Projectil : Weapon, IRejectable, IPooleable, IPlayerWeapon
+    public class Projectil : Weapon, IRejectable, IPlayerWeapon
     {
         [SerializeField] protected GameObject reject;
         [SerializeField] protected float speed;
         [Tooltip("When beam collides generates this impact.")]
         [SerializeField] protected GameObject impactPrefab;
-        [SerializeField] protected bool pooleable;
         [SerializeField] ImpactConfig impactConfig;
         public System.Action onCollision;
         private bool poolRemoved;
         protected bool collided;
-        public Transform parent { get; set; } = null;
 
         #region Unity methods
         protected void Awake()
@@ -31,12 +29,12 @@ namespace MetroidDX.Player.Weapon
         {
             base.OnEnable();
             collided = false;
-            Invoke("BackToGun", lifeTime);
+            Invoke(nameof(BackToGun), lifeTime);
             if (hotPoints > 0)
                 OverHeatBar.onFire?.Invoke(hotPoints);
             if (parent != null)
             {
-                direction = parent.right;
+                Direction = parent.right;
                 transform.eulerAngles = parent.eulerAngles;
             }
             transform.SetParent(null);
@@ -44,11 +42,11 @@ namespace MetroidDX.Player.Weapon
         }
         protected void FixedUpdate()
         {
-            if (!rejected) rigid.velocity = direction.normalized * speed;
+            if (!rejected) rigid.velocity = Direction.normalized * speed;
         }
         protected void OnTriggerEnter2D(Collider2D collision)
         {
-            if (collision.CompareTag("Enemy"))
+            if (collision.CompareTag(Utilities.enemyTag))
             {
                 collision.TryGetComponent(out Health<float> health);
                 bool hasShield = collision.TryGetComponent(out IShield shield);
@@ -84,7 +82,7 @@ namespace MetroidDX.Player.Weapon
         protected void CheckCollisions(Collider2D collision)
         {
             Vector2 impactPoint = collision.ClosestPoint(transform.position);
-            if (collision.CompareTag("Suelo") && collision.name != "freezed") FloorCollision(impactPoint);
+            if (collision.CompareTag(Utilities.groundTag) && collision.name != "freezed") FloorCollision(impactPoint);
             else if (collision.CompareTag("Crumble"))
             {
                 collision.GetComponent<CrumbleBlock>().CheckCollision(gameObject.tag, FloorCollision, impactPoint);

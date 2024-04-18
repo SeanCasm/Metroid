@@ -14,8 +14,10 @@ GameObject:
   - component: {fileID: 5345353530380637069}
   - component: {fileID: 7073456175901707358}
   - component: {fileID: 522476963744874000}
+  - component: {fileID: 4890395989895345068}
+  - component: {fileID: 7239685439268981276}
   m_Layer: 9
-  m_Name: Ly Fire
+  m_Name: Multiviola
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -177,15 +179,16 @@ MonoBehaviour:
   waterSlowAffected: 1
   detectPlayer: 1
   speed: 0.9
-  attack: {fileID: 0}
-  useAnimator: 0
-  projectil: {fileID: 713739263067028680, guid: 9a7c56c5b7c2ef0439de56d7f9f63bbf, type: 3}
+  attack: {fileID: 8300000, guid: de40ce99498359e4ab98b33b56edf6da, type: 3}
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
   groundDistance: 0.15
-  attackingTime: 5
   direction: {x: 1, y: 1}
+  pool: {fileID: 4890395989895345068}
+  attackRounds: 3
+  fireballs: 8
+  attackCooldown: 2
 --- !u!114 &522476963744874000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205,6 +208,122 @@ MonoBehaviour:
   - {fileID: 9166843502826909648, guid: 04eae3ff68dfa004587569f7c74380c1, type: 3}
   - {fileID: -349932096310769734, guid: 04eae3ff68dfa004587569f7c74380c1, type: 3}
   killObject: 0
+--- !u!114 &4890395989895345068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4132778431123493385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf4cd2113123a1044a4c2cec9cec952f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bulletPrefab:
+    m_AssetGUID: 9a7c56c5b7c2ef0439de56d7f9f63bbf
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  shootPoint:
+  - {fileID: 4386658536497697724}
+  poolSize: 20
+--- !u!82 &7239685439268981276
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4132778431123493385}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: -2255450904627122113, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &8135425860435042026
 GameObject:
   m_ObjectHideFlags: 0

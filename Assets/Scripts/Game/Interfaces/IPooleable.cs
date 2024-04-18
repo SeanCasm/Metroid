@@ -1,5 +1,6 @@
 using UnityEngine;
 public interface IPooleable
 {
-    Transform parent { get; set; }
+    Transform Parent { get; set; }
+    void SetPooleable(bool isPooleable);
 }

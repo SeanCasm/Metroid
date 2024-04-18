@@ -29,9 +29,9 @@ namespace MetroidDX.Game.Scenario.Items
         }
         private void OnTriggerEnter2D(Collider2D collision)
         {
-            if (collision.CompareTag("Player") && enabled)
+            if (collision.CompareTag(Utilities.playerTag) && enabled)
             {
-                GameEvents.instance.ItemPickUp(transform.position);
+                GameEvents.instance.ItemPickUp();
                 CollectorManager.instance.HandlePickupReserve(this);
             }
         }

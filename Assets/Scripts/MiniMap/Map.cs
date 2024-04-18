@@ -85,6 +85,7 @@ public class Map : MonoBehaviour
         ConfigParams();
         zoneNameField.text = RuntimeData.instance.Scenario.zoneName;
         pointer = mapVCAM.Follow;
+        mapVCAM.Follow = null;
         mapVCAM.transform.position = Vector3.back * 10;
         trParent.position = pointer.position;
         pause.currentMenu = CurrentMenu.Map;
@@ -94,6 +95,7 @@ public class Map : MonoBehaviour
     public void Button_Disable()
     {
         StopAllCoroutines();
+        mapVCAM.Follow = pointer;
         mapMainCam.targetTexture = mainCamRenderTex;
         mapVCAM.m_Lens.OrthographicSize = defaultOrthoSize;
         pause.EnableInputFromMap();

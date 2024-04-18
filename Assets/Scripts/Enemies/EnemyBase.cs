@@ -18,7 +18,7 @@ namespace MetroidDX.Enemies
         protected bool isVisible;
         protected bool IsUsingAnimator { get; private set; }
         protected float CurrentSpeed { get; set; }
-
+        protected bool IsMoving => CurrentSpeed != 0;
         protected float slow = 1;
         private AudioSource audioSource;
         protected void Awake()

@@ -89,10 +89,10 @@ GameObject:
   - component: {fileID: 3067192571556272881}
   - component: {fileID: 2428920244013112089}
   - component: {fileID: 8564206100837043521}
-  - component: {fileID: 4245313958306902804}
   - component: {fileID: 1017510371647651627}
+  - component: {fileID: 5985383516103658493}
   m_Layer: 9
-  m_Name: Ly
+  m_Name: Viola
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -239,30 +239,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.1, y: 0.1}
   m_EdgeRadius: 0
---- !u!114 &4245313958306902804
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3067192571556272886}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 95b84ca1036b6f84f9c3a91d16ca2ef7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  waterSlowAffected: 1
-  detectPlayer: 0
-  speed: 0.9
-  attack: {fileID: 0}
-  useAnimator: 0
-  projectil: {fileID: 0}
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  groundDistance: 0.15
-  attackingTime: 0
-  direction: {x: -1, y: 1}
 --- !u!114 &1017510371647651627
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -284,6 +260,27 @@ MonoBehaviour:
   - {fileID: 8292184227028635649, guid: 04eae3ff68dfa004587569f7c74380c1, type: 3}
   - {fileID: 4330674092343549377, guid: 04eae3ff68dfa004587569f7c74380c1, type: 3}
   killObject: 0
+--- !u!114 &5985383516103658493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3067192571556272886}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db119c46729eecc4c8addfc229f9efec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  waterSlowAffected: 1
+  detectPlayer: 0
+  speed: 0.9
+  attack: {fileID: 0}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  groundDistance: 0.15
+  direction: {x: -1, y: 1}
 --- !u!1001 &2206141667989526965
 PrefabInstance:
   m_ObjectHideFlags: 0

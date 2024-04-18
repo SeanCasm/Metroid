@@ -17,7 +17,7 @@ namespace MetroidDX.Enemies
         }
         protected override void FixedUpdate()
         {
-            rigid.velocity = new Vector2(dir * speed, speed * -parent.up.y / 2) * Time.deltaTime;
+            rigid.velocity = new Vector2(dir * speed, speed * -Parent.up.y / 2) * Time.deltaTime;
             if ((transform.position.x >= initialX && dir == 1)
             || (transform.position.x <= initialX && dir == -1))
             {
