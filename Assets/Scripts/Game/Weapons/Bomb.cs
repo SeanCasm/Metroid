@@ -13,7 +13,6 @@ namespace MetroidDX.Player.Weapon
         protected Animator animator;
         protected AudioSource audioPlayer;
         protected System.Action OnExplosion;
-        public Transform SetParent { get; set; }
         #region Unity methods
         protected new void OnEnable()
         {
@@ -30,7 +29,7 @@ namespace MetroidDX.Player.Weapon
         }
         protected void OnTriggerEnter2D(Collider2D col)
         {
-            if (col.CompareTag("Enemy"))
+            if (col.CompareTag(Utilities.enemyTag))
             {
                 EnemyHealth health = col.GetComponent<EnemyHealth>();
                 if (health != null)
@@ -48,9 +47,9 @@ namespace MetroidDX.Player.Weapon
         private void Destroy()
         {
             OnExplosion?.Invoke();
-            transform.SetParent(SetParent);
+            transform.SetParent(parent);
             animator.Rebind();
-            transform.position = SetParent.position;
+            transform.position = parent.position;
             gameObject.SetActive(false);
             audioPlayer.clip = bomset;
         }
