@@ -19,8 +19,8 @@ namespace MetroidDX.Player.Weapon
             c2.transform.eulerAngles = transform.eulerAngles;
             c1.SetActive(true);
             c2.SetActive(true);
-            c1.GetComponent<Weapon>().direction = transform.right;
-            c2.GetComponent<Weapon>().direction = transform.right;
+            c1.GetComponent<Weapon>().Direction = transform.right;
+            c2.GetComponent<Weapon>().Direction = transform.right;
         }
     }
 }

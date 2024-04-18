@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
-    public class CacatarIA : EnemyGrounded
+    public class CacatacAI : EnemyGrounded
     {
         [SerializeField] float cooldownTime = 2.5f;
         [SerializeField] Pool bulletPool;
@@ -72,13 +72,13 @@ namespace MetroidDX.Enemies.AI
 
             for (int i = 0; i < 5; i++)
             {
-                bulletArray[i] = bulletPool.ActiveNextPoolObject();
+                bulletArray[i] = bulletPool.EnableNextPoolObject();
                 bulletComponent[i] = bulletArray[i].GetComponent<Weapon>();
             }
             int angle = 0;
             for (int i = 0; i < bulletComponent.Length; i++)
             {
-                bulletComponent[i].direction = Quaternion.Euler(0, 0, angle) * Vector2.right;
+                bulletComponent[i].Direction = Quaternion.Euler(0, 0, angle) * Vector2.right;
                 bulletComponent[i].transform.eulerAngles = new Vector3(0, 0, angle);
                 angle += 45 * upsideDown;
             }

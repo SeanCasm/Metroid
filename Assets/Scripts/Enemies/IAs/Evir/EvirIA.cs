@@ -5,7 +5,7 @@ namespace MetroidDX.Enemies.AI
     {
         public override void Animation_Shoot()
         {
-            bulletsPool.ActiveNextPoolObject();
+            bulletsPool.EnableNextPoolObject();
         }
     }
 }

@@ -29,7 +29,7 @@ namespace MetroidDX.Enemies.AI
             base.PlayAttackClip();
             while (i > 0)
             {
-                pool.ActiveNextPoolObject();
+                pool.EnableNextPoolObject();
                 yield return new WaitForSeconds(.2f);
                 i--;
             }

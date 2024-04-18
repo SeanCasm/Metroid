@@ -148,7 +148,7 @@ namespace MetroidDX.Enemies.AI
             base.PlayAttackClip();
 
             foreach (Transform element in bulletsPool.ShootPoint)
-                bulletsPool.ActiveNextPoolObject();
+                bulletsPool.EnableNextPoolObject();
         }
     }
 }
