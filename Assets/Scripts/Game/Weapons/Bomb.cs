@@ -6,19 +6,19 @@ using MetroidDX.Enemies;
 
 namespace MetroidDX.Player.Weapon
 {
-    public class Bomb : Weapon, IPooleable, IEnemyStunner
+    public class Bomb : Weapon, IEnemyStunner
     {
         [SerializeField] protected AudioClip bombExplosion, bomset;
         [SerializeField] protected float timeToExplode;
         protected Animator animator;
         protected AudioSource audioPlayer;
         protected System.Action OnExplosion;
-        public Transform parent { get; set; }
+        public Transform SetParent { get; set; }
         #region Unity methods
         protected new void OnEnable()
         {
             OverHeatBar.onFire.Invoke(hotPoints);
-            Invoke("Explode", timeToExplode);
+            Invoke(nameof(Explode), timeToExplode);
             transform.SetParent(null);
             audioPlayer = GetComponent<AudioSource>();
 
@@ -48,9 +48,9 @@ namespace MetroidDX.Player.Weapon
         private void Destroy()
         {
             OnExplosion?.Invoke();
-            transform.SetParent(parent);
+            transform.SetParent(SetParent);
             animator.Rebind();
-            transform.position = parent.position;
+            transform.position = SetParent.position;
             gameObject.SetActive(false);
             audioPlayer.clip = bomset;
         }
@@ -58,6 +58,11 @@ namespace MetroidDX.Player.Weapon
         public virtual int Stun()
         {
             return 1;
+        }
+
+        public void SetPooleable(bool pooleable)
+        {
+
         }
 
         #endregion

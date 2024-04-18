@@ -34,7 +34,7 @@ namespace MetroidDX.Enemies.AI
             int count = 3;
             while (count > 0)
             {
-                bulletsPool.ActiveNextPoolObject();
+                bulletsPool.EnableNextPoolObject();
                 yield return new WaitForSeconds(.25f);
                 count--;
             }

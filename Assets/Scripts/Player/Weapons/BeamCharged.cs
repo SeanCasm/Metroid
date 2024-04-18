@@ -8,7 +8,7 @@ namespace MetroidDX.Player.Weapon
         {
             Invoke("BackToGun", lifeTime);
             OverHeatBar.onFire.Invoke(hotPoints);
-            direction = transform.parent.right;
+            Direction = transform.parent.right;
             transform.eulerAngles = transform.parent.eulerAngles;
         }
         new private void Awake()
@@ -17,7 +17,7 @@ namespace MetroidDX.Player.Weapon
         }
         new void FixedUpdate()
         {
-            if (!rejected) rigid.velocity = direction.normalized * speed;
+            if (!rejected) rigid.velocity = Direction.normalized * speed;
         }
         new void OnTriggerEnter2D(Collider2D collision)
         {

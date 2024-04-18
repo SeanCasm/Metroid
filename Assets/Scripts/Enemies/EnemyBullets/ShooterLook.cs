@@ -12,7 +12,7 @@ namespace MetroidDX.Enemies
         new void OnEnable()
         {
             base.OnEnable();
-            direction = transform.right;
+            Direction = transform.right;
         }
         new void FixedUpdate()
         {

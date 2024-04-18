@@ -61,7 +61,7 @@ namespace MetroidDX.Enemies.AI
         private void Shoot()
         {
             audioSource.Play();
-            pool.ActiveNextPoolObject().GetComponent<Weapon>().direction = direction;
+            pool.EnableNextPoolObject().GetComponent<Weapon>().Direction = direction;
         }
     }
 }
