@@ -79,7 +79,7 @@ namespace MetroidDX.Player
                     limitedAmmo[i].Select(true);
                     countableID = i;
                     if (limitedAmmo[i].iD != 2)
-                    { //super bomb
+                    { //not super bomb
                         SetLimitedShoot();
                         canShootBeams = false;
                         pool.SetBeamToPool(limitedAmmo[i].ammoPrefab);
@@ -264,6 +264,20 @@ namespace MetroidDX.Player
             CancelInvoke(nameof(Charged));
             Charge(false);
             PreparedToShoot = false;
+        }
+        public void ShootStickyBombWhileMorphJump(InputAction.CallbackContext context)
+        {
+            if (!CheckLimitedAmmo(3))
+                return;
+            if (!pCont.IsMorphballed)
+                return;
+
+            if (limitedAmmo[3].selected)
+            {
+                firePoint.Rotate(new(0, 0, 270));
+                Fire();
+                firePoint.Rotate(Vector2.zero);
+            }
         }
         public void SetNormalShoot() => Fire = NormalShoot;
         public void SetChargedShoot() => Fire = ChargedShoot;

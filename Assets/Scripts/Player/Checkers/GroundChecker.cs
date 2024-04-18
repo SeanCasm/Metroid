@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 using System;
-using UnityEngine.Events;
 
 namespace MetroidDX.Player
 {
@@ -201,7 +200,6 @@ namespace MetroidDX.Player
                     player.OnGroundLand();
                     curGroundDis = checkDistance;
                     firstGround = isGrounded = true;
-                    rigid.velocity /= 2;
                 }
                 firstAir = false;
             }
