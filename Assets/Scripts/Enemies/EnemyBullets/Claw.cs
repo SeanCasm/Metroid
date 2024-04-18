@@ -33,7 +33,7 @@ namespace MetroidDX.Enemies
         {
             float currentSpeed = speed;
             speed = 0;
-            direction = Vector2.Reflect(direction, normal);
+            Direction = Vector2.Reflect(Direction, normal);
             speed = currentSpeed;
         }
         IEnumerator Rotate()

@@ -5,10 +5,8 @@ using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Enemies
 {
-    public class GroundFire : WeaponBase<int>, IPooleable
+    public class GroundFire : WeaponBase<int>
     {
-        [SerializeField] bool pooleable;
-        public Transform parent { get; set; }
         private new void OnEnable()
         {
             StartCoroutine(nameof(Vanish));

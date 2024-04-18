@@ -18,7 +18,6 @@ namespace MetroidDX.Enemies
         private Collider2D hurtbox;
         private bool wallInFront, onSlope, positionFix;
         public bool IsFacingRight => dir == 1;
-        protected bool IsMoving => CurrentSpeed != 0;
         protected int upsideDown = 1;
         private float dir;
         private Vector2 slopePerp;

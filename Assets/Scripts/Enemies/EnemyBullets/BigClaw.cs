@@ -13,7 +13,7 @@ namespace MetroidDX.Enemies
         {
             base.Start();
             spriteRenderer = GetComponent<SpriteRenderer>();
-            direction = Vector2.left;
+            Direction = Vector2.left;
         }
         private new void FixedUpdate()
         {

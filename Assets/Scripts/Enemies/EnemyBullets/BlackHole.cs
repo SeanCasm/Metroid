@@ -23,7 +23,7 @@ namespace MetroidDX.Enemies
         private void Update()
         {
             if (!collided)
-                direction = (playerPos - transform.position).normalized;
+                Direction = (playerPos - transform.position).normalized;
             else speed = 0;
         }
 

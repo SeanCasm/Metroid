@@ -43,6 +43,6 @@ namespace MetroidDX.Enemies
             anim.speed = accelerate ? 2 : 1;
         }
         private void Close() => StopAllCoroutines();
-        private void Attack() => pool.ActiveNextPoolObject();
+        private void Attack() => pool.EnableNextPoolObject();
     }
 }

@@ -2,10 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using MetroidDX.Player.Weapon;
-public class BouncingBomb : Bomb, IPooleable, IEnemyStunner
+public class BouncingBomb : Bomb, IEnemyStunner
 {
     [SerializeField] float speed;
-    [SerializeField] bool pooleable;
     private bool poolRemoved, isExploding;
     Collider2D bombCollider;
     private float currentSpeed;
@@ -21,9 +20,9 @@ public class BouncingBomb : Bomb, IPooleable, IEnemyStunner
         Pool.OnPoolChanged += PoolChanged;
         currentSpeed = speed;
         OnExplosion += BackToGun;
-        Invoke("Explode", timeToExplode);
-        direction = parent.right;
-        transform.eulerAngles = parent.eulerAngles;
+        Invoke(nameof(Explode), timeToExplode);
+        Direction = SetParent.right;
+        transform.eulerAngles = SetParent.eulerAngles;
     }
     private void OnDisable()
     {
@@ -32,7 +31,7 @@ public class BouncingBomb : Bomb, IPooleable, IEnemyStunner
     }
     void FixedUpdate()
     {
-        rigid.velocity = direction.normalized * currentSpeed;
+        rigid.velocity = Direction.normalized * currentSpeed;
     }
     new void OnTriggerEnter2D(Collider2D collision)
     {

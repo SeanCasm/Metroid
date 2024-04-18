@@ -11,10 +11,10 @@ GameObject:
   - component: {fileID: 2139196174266745921}
   - component: {fileID: 2139196174266745950}
   - component: {fileID: 7824893213575205020}
-  - component: {fileID: 8125364518172503431}
   - component: {fileID: 5503472297604172603}
   - component: {fileID: 8239168664608293574}
   - component: {fileID: 1673436554594972019}
+  - component: {fileID: 33689194404757194}
   m_Layer: 9
   m_Name: Waver 2
   m_TagString: Untagged
@@ -29,6 +29,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2139196174266745951}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -37,7 +38,6 @@ Transform:
   - {fileID: 1918950819557347911}
   - {fileID: 980993783935971604}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2139196174266745950
 SpriteRenderer:
@@ -118,30 +118,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &8125364518172503431
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2139196174266745951}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 95b84ca1036b6f84f9c3a91d16ca2ef7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  waterSlowAffected: 1
-  detectPlayer: 0
-  speed: 0.8
-  attack: {fileID: 0}
-  useAnimator: 0
-  projectil: {fileID: 0}
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  groundDistance: 0.15
-  attackingTime: 0
-  direction: {x: 1, y: -1}
 --- !u!82 &5503472297604172603
 AudioSource:
   m_ObjectHideFlags: 0
@@ -281,7 +257,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.1, y: 0.1}
+  m_Size: {x: 0.05, y: 0.05}
   m_EdgeRadius: 0
 --- !u!114 &1673436554594972019
 MonoBehaviour:
@@ -303,6 +279,29 @@ MonoBehaviour:
   - {fileID: 3521369255784064269, guid: 04eae3ff68dfa004587569f7c74380c1, type: 3}
   - {fileID: 3382985123969430486, guid: 04eae3ff68dfa004587569f7c74380c1, type: 3}
   killObject: 0
+--- !u!114 &33689194404757194
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2139196174266745951}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21285c2882b87dc43ac1f773fd466ffc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  waterSlowAffected: 1
+  detectPlayer: 0
+  speed: 1.15
+  attack: {fileID: 0}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  groundDistance: 0.16
+  direction: {x: 1, y: 0}
+  amplitude: 0.64
+  frequency: 3
 --- !u!1 &8331522335515073416
 GameObject:
   m_ObjectHideFlags: 0
@@ -327,13 +326,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8331522335515073416}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2139196174266745921}
-  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &3302804214193992518
 BoxCollider2D:

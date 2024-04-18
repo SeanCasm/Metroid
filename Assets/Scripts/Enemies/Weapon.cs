@@ -6,10 +6,9 @@ using UnityEngine.Events;
 
 namespace MetroidDX.Enemies
 {
-    public class Weapon : WeaponBase<int>, IPooleable
+    public class Weapon : WeaponBase<int>
     {
         [SerializeField] protected float speed;
-        [SerializeField] bool pooleable;
         [SerializeField] bool canSurviveBeamImpact = true;
         [SerializeField] GameObject collisionParticles;
         [SerializeField] UnityEvent<Collider2D> onPlayerCollision;
@@ -18,7 +17,6 @@ namespace MetroidDX.Enemies
         [Header("Drop settings")]
         [SerializeField] bool dropeable;
         [SerializeField] DropProbs dropProbs;
-        public Transform parent { get; set; }
         public UnityEvent GroundCollision { get => onGroundCollision; set => onGroundCollision = value; }
         public Vector2 ImpactPoint { get; private set; }
         protected new void OnEnable()
@@ -32,14 +30,14 @@ namespace MetroidDX.Enemies
         }
         protected void BackToShootPoint()
         {
-            if (parent == null || !pooleable)
+            if (Parent == null || !pooleable)
             {
                 Destroy(gameObject);
                 return;
             }
 
-            transform.position = parent.position;
-            transform.SetParent(parent);
+            transform.position = Parent.position;
+            transform.SetParent(Parent);
             gameObject.SetActive(false);
         }
 
@@ -69,12 +67,12 @@ namespace MetroidDX.Enemies
 
             switch (collision.tag)
             {
-                case "Player":
+                case Utilities.playerTag:
                     onPlayerCollision?.Invoke(collision);
                     InstantiateParticles();
                     SetCollisionDamage(collision);
                     break;
-                case "Suelo":
+                case Utilities.groundTag:
                     GroundCollision?.Invoke();
                     InstantiateParticles();
                     BackToShootPoint();
@@ -98,7 +96,7 @@ namespace MetroidDX.Enemies
         }
         protected virtual void FixedUpdate()
         {
-            rigid.velocity = direction * speed;
+            rigid.velocity = Direction * speed;
         }
     }
 }

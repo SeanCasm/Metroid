@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using MetroidDX.Game.Weapon;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
@@ -23,7 +24,7 @@ namespace MetroidDX.Enemies
             bulletPrefab.LoadAssetAsync<GameObject>().Completed += OnLoadDone;
         }
         public bool anyBulletIntoPool => pool.Count > 0;
-        public GameObject ActiveNextPoolObject()
+        public GameObject EnableNextPoolObject()
         {
             OnShoot?.Invoke();
             pool[actual].SetActive(true);
@@ -40,7 +41,9 @@ namespace MetroidDX.Enemies
                 foreach (Transform item in shootPoint)
                 {
                     GameObject gObj = Instantiate(obj.Result, item.position, Quaternion.identity, item);
-                    gObj.GetComponent<IPooleable>().parent = item;
+                    var weapon = gObj.GetComponent<WeaponBase<int>>();
+                    weapon.Parent = item;
+                    weapon.SetPooleable(true);
                     pool.Add(gObj);
                     gObj.SetActive(false);
                 }
