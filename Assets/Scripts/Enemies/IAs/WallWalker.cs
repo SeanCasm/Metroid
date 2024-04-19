@@ -4,7 +4,7 @@ using MetroidDX.Events;
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
-    public class WallWalking : EnemyBase
+    public class WallWalker : EnemyBase
     {
         #region Properties
         [SerializeField] int direction;
@@ -78,7 +78,7 @@ namespace MetroidDX.Enemies.AI
             {
                 RaycastHit2D hit = Physics2D.Raycast(fallCheck.position, Vector2.down, fallAware, groundLayer);
                 Debug.DrawRay(fallCheck.position, Vector2.down * fallAware, Color.red);
-                transform.eulerAngles = new Vector3(0, 0, 270);
+                transform.eulerAngles = new Vector3(0, 0, -180);
                 if (hit)
                 {
                     base.SetVelocity(Vector2.zero);
@@ -108,7 +108,7 @@ namespace MetroidDX.Enemies.AI
         {
             fall = true;
             movementDir = Vector2.down;
-            curSpeed *= 4.5f;
+            curSpeed *= 7;
         }
         private void CheckAlign()
         {

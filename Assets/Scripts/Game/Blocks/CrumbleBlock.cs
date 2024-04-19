@@ -10,15 +10,12 @@ namespace MetroidDX.Game.Scenario
         #region Properties
         [SerializeField] string[] tags;
         [SerializeField] protected string mainTag;
-        private SpriteRenderer spriteRenderer, childRenderer;
         protected Animator anim;
         #endregion
         #region Unity methods
         protected void Awake()
         {
-            spriteRenderer = GetComponent<SpriteRenderer>();
             anim = GetComponent<Animator>();
-            childRenderer = GetComponentInChildren<SpriteRenderer>();
         }
         #endregion
         public void CheckCollision(string tag, System.Action<Vector2> onCollide, Vector2 impactPoint)

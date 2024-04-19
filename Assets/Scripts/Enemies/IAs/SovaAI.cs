@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
-    public class SovaAI : WallWalking
+    public class SovaAI : WallWalker
     {
         [SerializeField] float fireRate = 1.1f;
         private Pool bulletPool;

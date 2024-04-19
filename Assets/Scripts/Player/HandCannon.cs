@@ -11,7 +11,6 @@ using MetroidDX.GameInput;
 using MetroidDX.Events;
 using MetroidDX.Game.UI;
 using MetroidDX.Game;
-using MetroidDX.Game.Scenario.Items;
 
 namespace MetroidDX.Player
 {

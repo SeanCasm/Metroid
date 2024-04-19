@@ -5,6 +5,7 @@ using UnityEngine.Events;
 using MetroidDX.Player.Audio;
 using UnityEngine.InputSystem;
 using MetroidDX.Player.Habilities;
+using UnityEditor.ShaderGraph.Internal;
 
 namespace MetroidDX.Player
 {
@@ -17,6 +18,7 @@ namespace MetroidDX.Player
         [Tooltip("Time on wall when player is wall jumping")]
         [SerializeField, Range(.01f, 1f)] float jumpTime = 0.35f;
         [SerializeField] float jumpForce = 45, dashForce = 10, dashingTime = .25f;
+        [SerializeField, Range(-5, -1)] float fallingMaxSpeed = -2;
         [Header("Floor config")]
         [SerializeField] float wallDistance, wallEdgeOffset;
         [SerializeField] CapsuleCollider2D capsule;
@@ -66,7 +68,7 @@ namespace MetroidDX.Player
             get
             {
                 RaycastHit2D wallHit = Physics2D.BoxCast(
-                    new Vector2(capsule.bounds.center.x + (capsule.size.x / 2) * -XInput, capsule.bounds.center.y),
+                    new Vector2(capsule.bounds.center.x + capsule.size.x / 2 * -XInput, capsule.bounds.center.y),
                     new Vector2(wallDistance, capsule.bounds.size.y - wallEdgeOffset), 0f, new Vector2(-XInput, 0), wallDistance, groundLayer
                 );
 
@@ -219,12 +221,14 @@ namespace MetroidDX.Player
             if (groundChecker.wallInFront)
                 return Vector2.up * rb.velocity.y;
 
-            return new Vector2(xVelocity * dashFactor, rb.velocity.y);
+            float yVel = rb.velocity.y;
+            if (yVel < fallingMaxSpeed)
+                yVel = fallingMaxSpeed;
+            return new Vector2(xVelocity * dashFactor, yVel);
         }
         private IEnumerator CancelJumpDelay()
         {
             yield return new WaitForSeconds(.1f);
-            // groundChecker.canCheckGround = true;
             StopJump();
         }
         private void OnSpaceJump()
@@ -277,7 +281,6 @@ namespace MetroidDX.Player
             dashFactor = 0;
             onDashStart?.Invoke();
             anim.SetTrigger("HyperJump LR");
-            // groundChecker.canCheckGround = false;
             rb.velocity = Vector2.zero;
             StartCoroutine(nameof(DashUpdate));
         }

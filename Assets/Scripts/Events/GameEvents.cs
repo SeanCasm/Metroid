@@ -28,6 +28,7 @@ namespace MetroidDX.Events
         public event Action<int> OnAmmoItemAcquired;
         public event Action<Vector3, string> OnDoorOpened;
         public event Action OnItemPickUp;
+        public event Action<bool> OnShinespark;
         public event Action<int, int, int> OnUpdateAmmo;
         public event Action<int, int, int> OnUpdateHealth;
         public event Action<int, bool> OnUpdateAmmoSelection;
@@ -96,6 +97,10 @@ namespace MetroidDX.Events
         public void UpdateHealth(int health, int rounds, int healthRound)
         {
             OnUpdateHealth?.Invoke(health, rounds, healthRound);
+        }
+        public void Shinespark(bool enabled)
+        {
+            OnShinespark?.Invoke(enabled);
         }
     }
 }

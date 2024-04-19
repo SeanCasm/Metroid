@@ -23,6 +23,7 @@ namespace MetroidDX.Player
         public int EReserves { get; private set; }
         public int EMaxReserves { get; private set; }
         public bool HasHealth => CurrentETanks > 0 || (MyHealth > 0 && CurrentETanks == 0);
+        public bool HasEnoughtHealthForShineSpark => MyHealth * (CurrentETanks + 1) > 20;
         private PlayerController player;
         public AudioClip damageClip;
         public bool Invulnerable { get; set; }
