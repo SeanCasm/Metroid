@@ -59,7 +59,7 @@ namespace MetroidDX.Player
         private float moonwalkSpeedDecreaser = 1, xVelocity;
         public Vector3 TransformCenter => jumpController.JumpType == JumpType.Moving
                 ? transform.position
-                : new Vector3(transform.position.x, transform.position.y + spriteRenderer.bounds.size.y);
+                : new Vector3(transform.position.x, transform.position.y + spriteRenderer.bounds.extents.y);
         #endregion
         #region Unity methods
         void Start()
@@ -154,7 +154,8 @@ namespace MetroidDX.Player
         private void FrameActions()
         {
             groundOverHead = groundChecker.groundOverHead;
-            groundChecker.CheckGround(xInput);
+            if (!jumpController.IsJumping)
+                groundChecker.CheckGround(xInput);
 
             xVelocity = GetVelocity();
             isGrounded = groundChecker.isGrounded;
@@ -207,11 +208,15 @@ namespace MetroidDX.Player
             SetGroundStateSave(position);
             Invoke(nameof(StopAnimation), time);
         }
-        public void OnWarp()
+        public void OnWarpEnter()
         {
-            ResetRigidVelocity();
             RevokeSlow();
             enabled = false;
+        }
+        public void OnWarpExit()
+        {
+            if (shinespark.SparkState != ShinesparkState.Spark && !enabled)
+                enabled = true;
         }
         private void FrontIdle(Vector2 position)
         {
@@ -222,7 +227,14 @@ namespace MetroidDX.Player
             PlayerControllerInput.instance.Disable();
             HandCannonInput.instance.Disable();
         }
-
+        public void AfterShinespark()
+        {
+            // ResetState();
+            GroundState = GroundState.Stand;
+            anim.Rebind();
+            AnimStates();
+            RestoreValuesAfterHit();
+        }
         public void StopAnimation()
         {
             GroundState = GroundState.Stand;
@@ -269,6 +281,9 @@ namespace MetroidDX.Player
         #endregion
         private void AnimStates()
         {
+            if (shinespark.SparkState == ShinesparkState.Spark)
+                return;
+
             anim.SetBool(AnimatorHashes.Param_Morph, IsMorphballed);
             anim.SetBool(AnimatorHashes.Param_Crouch, IsCrouched);
             anim.SetBool(AnimatorHashes.Param_Idle, !IsMoving || (groundChecker.wallInFront && isGrounded));

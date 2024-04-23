@@ -4,15 +4,13 @@ namespace MetroidDX.Enemies.AI
     public class CacatacAI : EnemyGrounded
     {
         [SerializeField] float cooldownTime = 2.5f;
+        [SerializeField] int projectils = 5;
         [SerializeField] Pool bulletPool;
         private bool canAttack = true;
-        private Transform shootPoint;
-        private GameObject[] bulletArray = new GameObject[5];
         new void Awake()
         {
             base.Awake();
             bulletPool = GetComponent<Pool>();
-            shootPoint = transform.GetChild(transform.childCount - 1);
         }
         private new void OnEnable()
         {
@@ -68,20 +66,17 @@ namespace MetroidDX.Enemies.AI
         public void Shoot()
         {
             base.PlayAttackClip();
-            Weapon[] bulletComponent = new Weapon[5];
-
-            for (int i = 0; i < 5; i++)
-            {
-                bulletArray[i] = bulletPool.EnableNextPoolObject();
-                bulletComponent[i] = bulletArray[i].GetComponent<Weapon>();
-            }
+            Weapon[] bulletComponent = new Weapon[projectils];
             int angle = 0;
-            for (int i = 0; i < bulletComponent.Length; i++)
+            for (int i = 0; i < projectils; i++)
             {
-                bulletComponent[i].Direction = Quaternion.Euler(0, 0, angle) * Vector2.right;
+                var bullet = bulletPool.EnableNextPoolObject();
+                bulletComponent[i] = bullet.GetComponent<Weapon>();
                 bulletComponent[i].transform.eulerAngles = new Vector3(0, 0, angle);
+                bulletComponent[i].Direction = bulletComponent[i].transform.right;
                 angle += 45 * upsideDown;
             }
+
         }
     }
 }

@@ -26,7 +26,7 @@ namespace MetroidDX.Game.Scenario
 
         protected void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.CompareTag("Player"))
+            if (other.CompareTag(Utilities.playerTag))
             {
                 if (groundChecker == null)
                     groundChecker = other.GetComponentInParent<Player.GroundChecker>();

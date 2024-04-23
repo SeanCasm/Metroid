@@ -6,10 +6,6 @@ namespace MetroidDX.Game.Scenario
     public class BombBlock : CrumbleBlock
     {
         #region Unity methods
-        new void Awake()
-        {
-            base.Awake();
-        }
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.CompareTag(mainTag))

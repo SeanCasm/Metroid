@@ -11,6 +11,10 @@ public class Suit : ScriptableObject, IComparable<Suit>
     public int priority;
     [Range(0, 1)]
     public float defense = 0;
+    [Range(0, 3)]
+    public float invulnerableTime = 2;
+    [Range(0, 5)]
+    public float reserveFillRate = 2.5f;
 
     public int CompareTo(Suit suit)
     {

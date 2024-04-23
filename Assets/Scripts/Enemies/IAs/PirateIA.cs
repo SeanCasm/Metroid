@@ -7,8 +7,9 @@ namespace MetroidDX.Enemies.AI
     public class PirateIA : EnemyGrounded
     {
         #region Properties
-        [SerializeField] protected Pool bulletsPool;
         [SerializeField] protected float minAltitude;
+        [SerializeField] protected Pool bulletsPool;
+        [SerializeField] Transform centerReference;
         [Header("Pirate behaviour config")]
         [SerializeField] bool isWard;
         [SerializeField] float attackCooldown = 1;
@@ -65,6 +66,7 @@ namespace MetroidDX.Enemies.AI
         }
         private void Anim_StopAttack()
         {
+            isAttacking = false;
             Invoke(nameof(Cooldown), attackCooldown);
         }
         void Cooldown()
@@ -81,8 +83,11 @@ namespace MetroidDX.Enemies.AI
         }
         void Attack()
         {
-            PlayerPositionCheck();
-            AttackCheck();
+            if (!isAttacking)
+            {
+                PlayerPositionCheck();
+                AttackCheck();
+            }
         }
         void Move()
         {
@@ -93,17 +98,19 @@ namespace MetroidDX.Enemies.AI
         }
         void MoveAfterIdlePatrol()
         {
-            Move();
+            CurrentSpeed = speed;
+            isAttacking = false;
             elapsedPatrollingTime = 0;
             patrolIndex++;
             ClampPatrolIndex();
         }
         private void AttackCheck()
         {
-            if (pDetect.GetPlayerTransformCenter().y >= transform.position.y + minAltitude)
+            Vector3 player = pDetect.GetPlayerTransformCenter();
+            if (player.y >= centerReference.position.y + minAltitude)
                 Anim.SetTrigger("Shoot D up");
 
-            else if (pDetect.GetPlayerTransformCenter().y < transform.position.y - minAltitude)
+            else if (player.y < centerReference.position.y - minAltitude)
                 Anim.SetTrigger("Shoot D down");
 
             else Anim.SetTrigger("Shoot");
@@ -124,7 +131,7 @@ namespace MetroidDX.Enemies.AI
         {
             Anim.SetBool("Attack", isAttacking);
             Anim.SetBool("Idle", !pDetect.IsDetected && !isAttacking && !IsMoving);
-            Anim.SetBool("Crouch", toCrouchDown && !isAttacking && !IsMoving);
+            // Anim.SetBool("Crouch", toCrouchDown && !isAttacking && !IsMoving);
         }
         protected void FixedUpdate()
         {

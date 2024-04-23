@@ -47,7 +47,8 @@ namespace MetroidDX.Player
         public bool IsScrewLocked { get; set; }
         public bool IsSpaceLocked { get; set; }
         public bool CanJump { get; set; } = true;
-        private bool screwEnable, spaceEnable, isJumping, dashEnable;
+        public bool IsJumping { get; set; }
+        private bool screwEnable, spaceEnable, dashEnable;
         private bool SpaceJump => IsSpinJumping && spaceEnable && !screwEnable && !IsSpaceLocked;
         private bool ScrewAttack => IsSpinJumping && screwEnable && !IsScrewLocked;
         public JumpType JumpType { get; private set; } = JumpType.None;
@@ -135,7 +136,7 @@ namespace MetroidDX.Player
             }
             groundChecker.FirstAir();
             StartCoroutine(jumpCoroutineName);
-            isJumping = true;
+            IsJumping = true;
         }
         public void ChangeJumpForce(bool selected)
         {
@@ -180,7 +181,7 @@ namespace MetroidDX.Player
         }
         private void SetGround()
         {
-            IsAirShooting = FirstSpaceJump = IsFalling = isJumping = firstAir = false;
+            IsAirShooting = FirstSpaceJump = IsFalling = IsJumping = firstAir = false;
             SetJump(JumpType.None);
         }
 
@@ -214,7 +215,7 @@ namespace MetroidDX.Player
         }
         public Vector2 AirMovement(float xVelocity, float jumpSlow)
         {
-            if (isJumping)
+            if (IsJumping)
             {
                 rb.AddForce(currentJumpForce * jumpSlow * Vector2.up, ForceMode2D.Impulse);
             }
@@ -277,7 +278,7 @@ namespace MetroidDX.Player
         private void OnDash()
         {
             dashState = DashState.Dashing;
-            isJumping = false;
+            IsJumping = false;
             dashFactor = 0;
             onDashStart?.Invoke();
             anim.SetTrigger("HyperJump LR");
@@ -408,10 +409,10 @@ namespace MetroidDX.Player
             }
         }
 
-        public void StopJump() { isJumping = false; jumpTimeCounter = 0; }
+        public void StopJump() { IsJumping = false; jumpTimeCounter = 0; }
         private void OnShinesparkFull()
         {
-            isJumping = false;
+            IsJumping = false;
             SetJump(JumpType.None);
         }
         public void OnAir()

@@ -5,10 +5,6 @@ namespace MetroidDX.Game.Scenario
 {
     public class StepBlock : CrumbleBlock
     {
-        new void Awake()
-        {
-            anim = GetComponentInParent<Animator>();
-        }
         void OnTriggerEnter2D(Collider2D collision)
         {
             if (collision.CompareTag("Player"))
@@ -17,7 +13,7 @@ namespace MetroidDX.Game.Scenario
         private void OnTriggerExit2D(Collider2D collision)
         {
             if (collision.CompareTag("Player"))
-                Invoke("ResetState", 2f);
+                Invoke(nameof(ResetState), 2f);
         }
 
         private void ResetState() => anim.SetBool("Hide", false);

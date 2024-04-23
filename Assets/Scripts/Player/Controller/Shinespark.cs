@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using MetroidDX.GameInput;
 using MetroidDX.Enemies;
-using MetroidDX.Game.Scenario;
 using MetroidDX.Events;
+using System;
 
 namespace MetroidDX.Player
 {
@@ -29,7 +29,6 @@ namespace MetroidDX.Player
         [SerializeField] Material boostMaterial, defaultMaterial;
         [SerializeField] PlayerPowerState powerState;
         private Queue<GameObject> tail = new();
-        private Queue<SpeedBlock> speedBlocks = new();
         private bool isTailInvoked;
         private Vector2 hyperJumpDir;
         private ShinesparkState sparkSate = ShinesparkState.None;
@@ -147,17 +146,6 @@ namespace MetroidDX.Player
                     DisableAfterEnemy();
             }
         }
-        void OnCollisionEnter2D(Collision2D other)
-        {
-            if (sparkSate != ShinesparkState.Spark) return;
-
-            if (other.gameObject.CompareTag(Utilities.groundTag))
-            {
-                bool block = other.gameObject.TryGetComponent(out SpeedBlock speedBlock);
-                if (!block)
-                    Stop();
-            }
-        }
         private void DisableAfterEnemy()
         {
             rb.velocity = Vector2.zero;
@@ -170,11 +158,8 @@ namespace MetroidDX.Player
         private void DisableShinespark()
         {
             rb.gravityScale = 1;
-            playerController.enabled = true;
-            StopAllCoroutines();
-            playerController.ResetState();
-            playerController.RestoreValuesAfterHit();
             SparkState = ShinesparkState.None;
+            playerController.AfterShinespark();
             enabled = false;
         }
         private void OnCollision()
@@ -203,7 +188,6 @@ namespace MetroidDX.Player
             CancelInvoke(nameof(AbortHyperJump));
             playerController.enabled = false;
             rb.gravityScale = 0;
-            PlayerControllerInput.instance.Disable();
             HandCannonInput.instance.SetFire(false);
             StartTail();
             health.TakeByBurn(1, damageRate, burnType: BurnType.Another);
@@ -269,24 +253,81 @@ namespace MetroidDX.Player
             hyperJumpDir = Vector2.up;
             SparkState = ShinesparkState.Spark;
         }
+        private bool HasWallInFront()
+        {
+            Vector2 boxCastOrigin = new(
+                capsule.bounds.center.x + capsule.bounds.extents.x * hyperJumpDir.x
+                , capsule.bounds.center.y
+            );
+
+            RaycastHit2D wallHit = Physics2D.BoxCast(
+                boxCastOrigin,
+                new Vector2(capsule.bounds.extents.x, capsule.bounds.size.y - .026f),
+                0f,
+                hyperJumpDir,
+                slopeDistanceCheck,
+                groundLayer
+            );
+#if UNITY_EDITOR
+
+            Vector2 topLeft = boxCastOrigin + new Vector2(0, (capsule.bounds.size.y - .026f) * 0.5f);
+            Vector2 bottomLeft = boxCastOrigin - new Vector2(0, (capsule.bounds.size.y - .026f) * 0.5f);
+            Vector2 topRight = topLeft + new Vector2(slopeDistanceCheck * hyperJumpDir.x, 0);
+            Vector2 bottomRight = bottomLeft + new Vector2(slopeDistanceCheck * hyperJumpDir.x, 0);
+
+            Debug.DrawRay(topLeft, topRight - topLeft, Color.red);
+            Debug.DrawRay(topRight, bottomRight - topRight, Color.red);
+            Debug.DrawRay(bottomRight, bottomLeft - bottomRight, Color.red);
+            Debug.DrawRay(bottomLeft, topLeft - bottomLeft, Color.red);
+#endif
+            if (wallHit.collider)
+            {
+                float angle = Vector2.Angle(Vector2.up, wallHit.normal);
+                return 90 - angle <= .1f;
+            }
+            return false;
+        }
+        bool IsOnSlope()
+        {
+            float centerX = capsule.bounds.center.x + capsule.bounds.extents.x * hyperJumpDir.x;
+            float minY = capsule.bounds.min.y + .026f;
+            Vector2 hurtboxMid = new(centerX, minY);
+            RaycastHit2D middleHit = Physics2D.Raycast(hurtboxMid, Vector2.down, slopeDistanceCheck, groundLayer);
+
+#if UNITY_EDITOR
+
+            Debug.DrawRay(hurtboxMid, transform.right * slopeDistanceCheck, Color.blue);
+#endif
+
+            if (middleHit.collider)
+            {
+                float midGroundAngle = Vector2.Angle(middleHit.normal, Vector2.up);
+                midGroundAngle = Mathf.RoundToInt(midGroundAngle);
+                return Math.Abs(midGroundAngle) != 90;
+            }
+            return false;
+        }
         IEnumerator StartUpdate()
         {
-            while (health.HasEnoughtHealthForShineSpark)
+            bool isOnSlope = false;
+            bool wallInFront = false;
+            while (!isOnSlope && health.HasEnoughtHealthForShineSpark && !wallInFront)
             {
-                bool isOnSlope = IsOnSlope();
-                if (isOnSlope)
-                {
-                    health.StopBurn();
-                    ResetShine();
-                    DisableShinespark();
-                    playerController.RecoverSpeedBooster();
-                    SparkState = ShinesparkState.Charged;
-                    StartFade();
-                    break;
-                }
+                isOnSlope = IsOnSlope();
+                wallInFront = HasWallInFront();
                 yield return new WaitForEndOfFrame();
             }
-            Stop();
+            if (isOnSlope)
+            {
+                health.StopBurn();
+                ResetShine();
+                DisableShinespark();
+                SparkState = ShinesparkState.Charged;
+                playerController.RecoverSpeedBooster();
+                StartFade();
+            }
+            else if (!health.HasEnoughtHealthForShineSpark || wallInFront)
+                Stop();
         }
         void Stop()
         {
@@ -294,25 +335,6 @@ namespace MetroidDX.Player
             OnCollision();
             Invoke(nameof(DisableShinespark), 1.1f);
             health.Take(impactDamage);
-        }
-        bool IsOnSlope()
-        {
-            float centerX = capsule.bounds.center.x;
-            float minY = capsule.bounds.min.y + .026f;
-            Vector2 hurtboxMid = new(centerX, minY);
-            RaycastHit2D middleHit = Physics2D.Raycast(hurtboxMid, -transform.up, slopeDistanceCheck, groundLayer);
-            if (middleHit)
-            {
-                float midGroundAngle = Vector2.SignedAngle(middleHit.normal, Vector2.up);
-                Vector2 slopePerp = Vector2.Perpendicular(middleHit.normal).normalized;
-                if (slopePerp.y * hyperJumpDir.x < 0)
-                    midGroundAngle *= -1;
-
-                midGroundAngle = Mathf.RoundToInt(midGroundAngle);
-
-                return midGroundAngle != 0;
-            }
-            return false;
         }
         IEnumerator StartFixedUpdate()
         {

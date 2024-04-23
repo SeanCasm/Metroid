@@ -47,7 +47,7 @@ namespace MetroidDX.Events
         private void DestroyRoom()
         {
             RuntimeData.instance.IsFinalMissionCompleted = true;
-            GameEssentials.current?.playerHealth.One();
+            GameEssentials.current?.playerHealth.HugeHit();
 
             InstantiatePowerBomb();
             StartCoroutine(nameof(DestroyObjects));

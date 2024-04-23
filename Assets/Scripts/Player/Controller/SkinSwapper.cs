@@ -10,7 +10,6 @@ namespace MetroidDX.Player
         [Tooltip("Player suit background image on item menu")]
         [SerializeField] Image suit;
         [SerializeField] Suit power, gravity, alpha, varia;
-        [SerializeField] AlphaSuit alphaSuit;
         private SpriteRenderer spriteRenderer;
         private PlayerController pCont;
         private List<Sprite> suitLeft = new();
@@ -37,12 +36,14 @@ namespace MetroidDX.Player
          suitsSelected.Find(x => x.suitName == suitName && x.equipped) != null;
         public void SetAlphaSuit(bool equip)
         {
-            alphaSuit.isActive = equip;
             if (equip)
                 EquipSuit(alpha);
             else
                 RemoveAndReplaceSuit(alpha);
         }
+        public float CurrentDefense => CurrentSuit.defense;
+        public float CurrentReserveFillingRate => CurrentSuit.reserveFillRate;
+        public float CurrentInvulnerableTime => CurrentSuit.invulnerableTime;
         public void SetVariaSuit(bool equip)
         {
             if (equip)

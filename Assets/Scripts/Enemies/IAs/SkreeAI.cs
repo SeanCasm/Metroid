@@ -71,10 +71,8 @@ namespace MetroidDX.Enemies.AI
         void AdjustTarget()
         {
             target.SetParent(null);
-
             target.position = pDetect.GetPlayerTransformCenter();
-            Vector3 direction = (target.position - transform.position).normalized;
-            var rayHit = Physics2D.Raycast(target.position, direction, 1, groundLayer);
+            var rayHit = Physics2D.Raycast(target.position, -transform.up, 2, groundLayer);
             target.position = rayHit.point;
         }
         private void Hide()

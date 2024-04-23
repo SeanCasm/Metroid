@@ -13,7 +13,6 @@ namespace MetroidDX.Player
         #region Properties
         [SerializeField] SkinSwapper skinSwapper;
         [SerializeField] Material freeze, defaultMaterial;
-        [SerializeField] float invTime, reserveFillRate = 2.5f;
         [SerializeField] UnityEvent<int, int> supplyTextChange;
         [SerializeField] UnityEvent enableHealthReserve;
         public int HealthRounds { get => ETanks + 1; }
@@ -104,7 +103,7 @@ namespace MetroidDX.Player
         {
             while (true)
             {
-                yield return new WaitForSecondsRealtime(reserveFillRate);
+                yield return new WaitForSecondsRealtime(skinSwapper.CurrentReserveFillingRate);
                 if (EReserves < EMaxReserves)
                 {
                     EReserves++;
@@ -144,6 +143,7 @@ namespace MetroidDX.Player
         {
             while (EReserves > 0 && !HasMaxHealth)
             {
+                print("XD");
                 Add(1);
                 EReserves--;
                 supplyTextChange?.Invoke(EReserves, EMaxReserves);
@@ -227,9 +227,9 @@ namespace MetroidDX.Player
             }
             GameEvents.instance.UpdateHealth(MyHealth, CurrentETanks, HealthRounds);
         }
-        public void One()
+        public void HugeHit()
         {
-            MyHealth = 1;
+            MyHealth = 30;
             CurrentETanks = 0;
             GameEvents.instance.UpdateHealth(MyHealth, CurrentETanks, HealthRounds);
         }
@@ -239,7 +239,7 @@ namespace MetroidDX.Player
         private IEnumerator InvulnerableFeedback()
         {
             StartCoroutine(InvulnerableFade());
-            yield return new WaitForSeconds(invTime);
+            yield return new WaitForSeconds(skinSwapper.CurrentInvulnerableTime);
             StopCoroutine(InvulnerableFade());
             Invulnerable = false;
             _renderer.material.SetFloat("_Fade", 0);
@@ -298,7 +298,7 @@ namespace MetroidDX.Player
         private void Damage(int amount, bool burnDamage = true)
         {
             if (!burnDamage)
-                amount = (int)(amount - (float)amount * skinSwapper.CurrentSuit.defense);
+                amount = (int)(amount - (float)amount * skinSwapper.CurrentDefense);
 
             MyHealth -= amount;
             if (!HasHealth)

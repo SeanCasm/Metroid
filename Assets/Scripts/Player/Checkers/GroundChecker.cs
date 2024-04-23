@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using System;
+using MetroidDX.Game.Scenario;
 
 namespace MetroidDX.Player
 {
@@ -22,7 +23,7 @@ namespace MetroidDX.Player
         private bool firstAir, firstTouchingGround = true;
         private float curGroundDis;
         private Vector2 slopePerp;
-        public bool onSlope { get; private set; }
+        private bool onSlope;
         private Vector2 dir;
         public bool isGrounded { get; private set; } = true;
         public bool wallInFront { get; private set; }
@@ -136,6 +137,7 @@ namespace MetroidDX.Player
         {
             isGrounded = wallInFront = onSlope = false;
         }
+
         Vector2 GetHurtboxMid()
         {
             float centerX = capsule.bounds.center.x;
@@ -144,6 +146,8 @@ namespace MetroidDX.Player
         }
         public void CheckGround(float xInput)
         {
+            if (playerPowerState.currentPower == PowerState.Shinespark)
+                return;
             SetDirection(xInput);
             Vector2 hurtboxMid = GetHurtboxMid();
             Vector2 frontRay = new(capsule.bounds.center.x + frontRayXOrigin * dir.x, capsule.bounds.min.y + .026f);
@@ -170,7 +174,6 @@ namespace MetroidDX.Player
             Debug.DrawRay(hurtboxMid + boxSize / 2f, Vector2.down * boxSize.y, Color.green);
 #endif
 
-
             isGrounded = groundHit.collider;
 
             if (!isGrounded)
@@ -180,11 +183,7 @@ namespace MetroidDX.Player
 
             CheckWallInFront();
 
-            if (!isGrounded) FirstAir();
-            else OnGround();
-
-
-            if (middleHit)
+            if (isGrounded)
             {
                 float frontGroundAngle = Vector2.SignedAngle(frontHit.normal, Vector2.up);
                 Vector2 frontSlopePerp = Vector2.Perpendicular(frontHit.normal).normalized;
@@ -199,26 +198,31 @@ namespace MetroidDX.Player
 
                 midGroundAngle = Mathf.RoundToInt(midGroundAngle);
                 frontGroundAngle = Mathf.RoundToInt(frontGroundAngle);
-                if (frontGroundAngle != midGroundAngle && frontHit.collider)
+
+                if (frontGroundAngle != midGroundAngle && middleHit.collider && frontHit.collider)
                 {
                     slopePerp = frontSlopePerp;
-                    transform.position = new Vector3(transform.position.x, frontHit.point.y);
+                    FirstGroundTouching(GetHitYPoint(frontHit));
                 }
-
+                FirstGroundTouching(GetHitYPoint(groundHit));
                 onSlope = midGroundAngle != 0;
             }
-
-            void OnGround()
+            else
             {
-                if (!firstTouchingGround)
-                {
-                    transform.position = new Vector3(transform.position.x, middleHit.point.y);
-                    player.OnGroundLand();
-                    curGroundDis = checkDistance;
-                    firstTouchingGround = true;
-                }
-                firstAir = false;
+                FirstAir();
             }
+        }
+        float GetHitYPoint(RaycastHit2D hit) => hit.point.y;
+        void FirstGroundTouching(float yPoint)
+        {
+            if (!firstTouchingGround)
+            {
+                transform.position = new Vector3(transform.position.x, yPoint);
+                player.OnGroundLand();
+                curGroundDis = checkDistance;
+                firstTouchingGround = true;
+            }
+            firstAir = false;
         }
         public Vector2 OnGroundMovement(float currentSpeed)
         {
