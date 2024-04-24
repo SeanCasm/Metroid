@@ -17,7 +17,7 @@ namespace MetroidDX.Player
         }
         private void CapsulePosition()
         {
-            float y = spriteRenderer.bounds.size.y;
+            float y = spriteRenderer.bounds.size.y - .02f;
             float spriteCenter = y / 2;
             capsule.transform.localPosition = new(0, spriteCenter + colliderPositionOffset);
             capsule.size = new(.075f, y);

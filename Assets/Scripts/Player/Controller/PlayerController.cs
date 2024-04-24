@@ -681,10 +681,16 @@ namespace MetroidDX.Player
         private IEnumerator IncreaseSpeed(float max)
         {
             float timeElapsed = 0f;
+            if ((LeftLook && xInput > 0) || (!LeftLook && xInput < 0))
+                yield return new WaitForSeconds(.05f);
+
             while (timeElapsed < timeForRunning)
             {
                 if (groundChecker.wallInFront)
+                {
+                    currentSpeed = 0;
                     break;
+                }
                 currentSpeed = Mathf.Lerp(currentSpeed, max, timeElapsed / timeForRunning);
                 SetRunningState(currentSpeed);
                 yield return null;
@@ -695,10 +701,13 @@ namespace MetroidDX.Player
         {
             float timeElapsed = 0f;
             float current = this.currentSpeed;
-            while (timeElapsed < timeForStopRunning && xInput == 0 && isGrounded)
+            while (timeElapsed < timeForStopRunning && isGrounded)
             {
                 if (groundChecker.wallInFront)
+                {
+                    currentSpeed = 0;
                     break;
+                }
                 currentSpeed = Mathf.Lerp(current, targetSpeed, timeElapsed / timeForStopRunning);
                 SetRunningState(currentSpeed);
                 yield return null;
@@ -725,7 +734,8 @@ namespace MetroidDX.Player
         }
         IEnumerator WaitForUnmorphToStanup()
         {
-            xInput = 0;
+            CancelSpeedIncrement();
+            StartSpeedDecrement(0);
             yield return new WaitUntil(() => IsCrouched);
             PlayMidAnimationByHash(AnimatorHashes.Anim_ToCrouch, true);
         }
@@ -739,9 +749,8 @@ namespace MetroidDX.Player
                     else if (standUp && !twice)
                     {
                         PlayMidAnimationByHash(AnimatorHashes.Anim_UnMorph, true);
-                        if (NextState == GroundState.Crouched)
-                            StartCoroutine(WaitForUnmorphToStanup());
-
+                        CancelSpeedIncrement();
+                        currentSpeed = 0;
                     }
                     else if (standUp && twice)
                     {

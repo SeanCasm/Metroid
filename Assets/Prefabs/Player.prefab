@@ -10922,7 +10922,6 @@ GameObject:
   - component: {fileID: 210899528}
   - component: {fileID: 1086071670}
   - component: {fileID: 1086071677}
-  - component: {fileID: 2967193978571871167}
   - component: {fileID: 8824198060313677728}
   - component: {fileID: 5115496132058134741}
   - component: {fileID: 4466233599045696965}
@@ -10966,8 +10965,8 @@ MonoBehaviour:
   runningSpeed: 1.9
   speedBooster: 3
   maxSpeed: 1.75
-  timeForRunning: 0.5
-  timeForStopRunning: 0.1
+  timeForRunning: 1
+  timeForStopRunning: 0.2
   jumpController: {fileID: 1086071677}
   skinSwapper: {fileID: 5876600726841306740}
   shinespark: {fileID: 5992512962085593907}
@@ -11114,7 +11113,6 @@ MonoBehaviour:
   gravity: {fileID: 11400000, guid: 353563f996c6afa44952ee87b053e45f, type: 2}
   alpha: {fileID: 11400000, guid: 58a5b4adccf5b344a8f24a0cacc43e47, type: 2}
   varia: {fileID: 11400000, guid: f2a1644c135915340ae45a9ed2e98f60, type: 2}
-  alphaSuit: {fileID: 2967193978571871167}
 --- !u!114 &210899527
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11210,8 +11208,6 @@ MonoBehaviour:
   skinSwapper: {fileID: 5876600726841306740}
   freeze: {fileID: 2100000, guid: d98ee5717d605db4fabba644f8a7bea8, type: 2}
   defaultMaterial: {fileID: 2100000, guid: 08ac29a42fe0f8f44820a092db157626, type: 2}
-  invTime: 2.15
-  reserveFillRate: 2.5
   supplyTextChange:
     m_PersistentCalls:
       m_Calls:
@@ -11393,19 +11389,6 @@ MonoBehaviour:
   shineSpark: {fileID: 5992512962085593907}
   controllerAudio: {fileID: 2933695650017637350}
   spaceJump: {fileID: 5115496132058134741}
---- !u!114 &2967193978571871167
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8898891342960035920}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 84e04e5e5f401de4ba082adfa691f3da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  spikeDamage: 7.5
 --- !u!114 &8824198060313677728
 MonoBehaviour:
   m_ObjectHideFlags: 0
