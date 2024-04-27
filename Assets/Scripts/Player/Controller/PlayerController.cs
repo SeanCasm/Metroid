@@ -686,7 +686,7 @@ namespace MetroidDX.Player
 
             while (timeElapsed < timeForRunning)
             {
-                if (groundChecker.wallInFront)
+                if (groundChecker.wallInFront && isGrounded && !IsMorphballed)
                 {
                     currentSpeed = 0;
                     break;
@@ -703,7 +703,7 @@ namespace MetroidDX.Player
             float current = this.currentSpeed;
             while (timeElapsed < timeForStopRunning && isGrounded)
             {
-                if (groundChecker.wallInFront)
+                if (groundChecker.wallInFront && isGrounded && !IsMorphballed)
                 {
                     currentSpeed = 0;
                     break;
@@ -789,6 +789,12 @@ namespace MetroidDX.Player
         }
         private void HorizontalMovement()
         {
+            if (IsCrouched && groundOverHead)
+            {
+                UpdateOrientation();
+                return;
+            }
+
             if ((IsCrouched && !InTransition) || NextState == GroundState.Crouched)
             {
                 anim.Play(anim.GetCurrentAnimatorStateInfo(0).fullPathHash, 0, .99f);

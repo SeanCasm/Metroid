@@ -41853,10 +41853,14 @@ PrefabInstance:
       propertyPath: scaledTime
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8272982001128268726, guid: ed52c26abe576934ab72d20f58cd6283, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 338955410158009082, guid: ed52c26abe576934ab72d20f58cd6283, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1879576497}
   m_SourcePrefab: {fileID: 100100000, guid: ed52c26abe576934ab72d20f58cd6283, type: 3}
 --- !u!4 &1879576495 stripped
 Transform:
@@ -41868,6 +41872,24 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 338955410158009082, guid: ed52c26abe576934ab72d20f58cd6283, type: 3}
   m_PrefabInstance: {fileID: 1879576494}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1879576497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1879576496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a778430cb0a9bf24d9c02ea783cf9790, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: -8819235430389777743, guid: 6405cd0c116285e4f9565ffb7f2eac88, type: 3}
+  - {fileID: -5518383787186535947, guid: 6405cd0c116285e4f9565ffb7f2eac88, type: 3}
+  - {fileID: -3046411952131721132, guid: 6405cd0c116285e4f9565ffb7f2eac88, type: 3}
+  killObject: 1
 --- !u!1 &1998460969
 GameObject:
   m_ObjectHideFlags: 0

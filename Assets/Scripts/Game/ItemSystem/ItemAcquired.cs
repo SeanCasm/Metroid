@@ -17,7 +17,6 @@ namespace MetroidDX.Game.Scenario.Items
             bool registered = CollectorManager.instance.CheckRegisterItems(itemInfo.id, false);
             if (registered)
             {
-                GameEvents.instance.ItemPickUp();
                 if (GetComponentInParent<ItemHider>() != null)
                     Destroy(transform.parent.gameObject);
                 else

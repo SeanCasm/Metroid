@@ -18,7 +18,7 @@ namespace MetroidDX.Enemies
         public int PoolSize => poolSize;
         public List<GameObject> pool { get; private set; } = new();
         private System.Action OnShoot = delegate { };
-        private void Awake()
+        private void Start()
         {
             if (shootPoint.Length == 0) { shootPoint = new Transform[1]; shootPoint[0] = transform; }
             bulletPrefab.LoadAssetAsync<GameObject>().Completed += OnLoadDone;

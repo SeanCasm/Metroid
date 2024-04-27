@@ -8,8 +8,8 @@ namespace MetroidDX.Game.Map
 {
     public class MapTileCreator
     {
-        Tilemap mainTilemap;
-        readonly List<(string side, DoorType doorType)> doors = new();
+        Tilemap mainTilemap, doorTilemap;
+        readonly List<DoorData> doors = new();
         Vector3Int cellPos;
         readonly Dictionary<DoorType, string> doorColorPalette = new(){
             {DoorType.Blue,"#42ADFF"},
@@ -18,22 +18,23 @@ namespace MetroidDX.Game.Map
             {DoorType.SuperBomb,"#FF9A00"},
             {DoorType.KeycardRed,"#FF0002"},
         };
-        public MapTileCreator(Tilemap mainTilemap, List<(string side, DoorType doorType)> doors, Vector3Int cellPos)
+        public MapTileCreator(Tilemap mainTilemap, List<DoorData> doors, Vector3Int cellPos)
         {
             this.mainTilemap = mainTilemap;
             this.doors = doors;
             this.cellPos = cellPos;
+            this.doorTilemap = GetDoorTilemap(mainTilemap);
         }
         public void UpdateDoor(string tileSide = "")
         {
-            (Tilemap doorTilemap, Texture2D doorTex) = CreateTile();
+            Texture2D doorTex = CreateTile();
             ColorUtility.TryParseHtmlString(doorColorPalette[DoorType.Blue], out Color doorColor);
             for (int i = 0; i < doors.Count; i++)
             {
-                string side = doors[i].side.ToString();
+                string side = doors[i].Side;
                 if (side == tileSide)
                 {
-                    doors[i] = (side, doors[i].doorType);
+                    doors[i] = new(side, true, doors[i].DoorType);
                     break;
                 }
             }
@@ -86,17 +87,17 @@ namespace MetroidDX.Game.Map
             }
             doorTex.Apply();
         }
-        public void CreateDoor()
+        public void CreateAllDoors()
         {
-            (Tilemap doorTilemap, Texture2D doorTex) = CreateTile();
+            Texture2D doorTex = CreateTile();
             Sprite sprite = Sprite.Create(doorTex, new Rect(0, 0, 8, 8), Vector2.one / 2, 8);
 
             if (doors.Count > 0)
             {
-                foreach (var (side, doorType) in doors)
+                foreach (var door in doors)
                 {
-                    string tileSide = side.ToString();
-                    string color = doorColorPalette[doorType];
+                    string tileSide = door.Side;
+                    string color = doorColorPalette[door.DoorType];
 
                     ColorUtility.TryParseHtmlString(color, out Color doorColor);
                     SetDoorPixels(tileSide, doorTex, doorColor);
@@ -107,10 +108,9 @@ namespace MetroidDX.Game.Map
             doorTile.sprite = sprite;
             doorTilemap.SetTile(cellPos, doorTile);
         }
-        private (Tilemap, Texture2D) CreateTile()
+        private Texture2D CreateTile()
         {
-            Tilemap doorTilemap = mainTilemap.transform.parent.gameObject.GetChild(0).GetComponent<Tilemap>();
-            Texture2D doorTex = new Texture2D(8, 8)
+            Texture2D doorTex = new(8, 8)
             {
                 filterMode = FilterMode.Point,
                 wrapMode = TextureWrapMode.Clamp,
@@ -122,7 +122,7 @@ namespace MetroidDX.Game.Map
                     doorTex.SetPixel(x, y, new Color(0, 0, 0, 0));
 
             doorTex.Apply();
-            return (doorTilemap, doorTex);
+            return doorTex;
         }
         public void CreateItem(bool pickedup = false)
         {
@@ -158,6 +158,10 @@ namespace MetroidDX.Game.Map
                 itemTilemap.SetTile(cellPos, areaTile);
                 Addressables.Release<Sprite>(obj.Result);
             };
+        }
+        private Tilemap GetDoorTilemap(Tilemap mainTilemap)
+        {
+            return mainTilemap.transform.parent.gameObject.GetChild(0).GetComponent<Tilemap>();
         }
     }
 }

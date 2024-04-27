@@ -25,7 +25,7 @@ namespace MetroidDX.Game.Map
         public bool ItemCollected { get; private set; }
         public Tile Tile { get; set; }
         public Vector3Int CellPosition { get; set; }
-        public List<(string side, DoorType doorType)> Doors { get; private set; } = new();
+        public List<DoorData> Doors { get; private set; } = new();
         private Collider2D box;
         private bool playerInside;
         private void OnEnable()
@@ -36,17 +36,17 @@ namespace MetroidDX.Game.Map
         private void ConfigDoorListToSave()
         {
             if (topDoorConfig != DoorType.None)
-                Doors.Add(("Top", topDoorConfig));
+                Doors.Add(new("Top", false, topDoorConfig));
             if (rightDoorConfig != DoorType.None)
-                Doors.Add(("Right", rightDoorConfig));
+                Doors.Add(new("Right", false, rightDoorConfig));
             if (bottomDoorConfig != DoorType.None)
-                Doors.Add(("Bottom", bottomDoorConfig));
+                Doors.Add(new("Bottom", false, bottomDoorConfig));
             if (leftDoorConfig != DoorType.None)
-                Doors.Add(("Left", leftDoorConfig));
+                Doors.Add(new("Left", false, leftDoorConfig));
         }
         private void OnTriggerStay2D(Collider2D other)
         {
-            if (other.CompareTag("Player") && !playerInside)
+            if (other.CompareTag(Utilities.playerTag) && !playerInside)
                 if (other.bounds.min.x > box.bounds.min.x &&
                     other.bounds.max.x < box.bounds.max.x &&
                     other.bounds.min.y > box.bounds.min.y &&
@@ -59,7 +59,7 @@ namespace MetroidDX.Game.Map
         }
         private void OnTriggerExit2D(Collider2D other)
         {
-            if (other.CompareTag("Player"))
+            if (other.CompareTag(Utilities.playerTag))
             {
                 playerInside = false;
             }

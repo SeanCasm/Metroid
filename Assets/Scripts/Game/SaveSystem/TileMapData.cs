@@ -5,10 +5,10 @@ using System;
 namespace MetroidDX.Game.Map
 {
     [Serializable]
-    public class TileGameMap
+    public class TileMapData
     {
         public string TileName { get; private set; }
-        public List<(string side, DoorType doorType)> Doors { get; private set; } = new();
+        public List<DoorData> Doors { get; private set; } = new();
         public int AreaType { get; private set; }
         public bool IsExplored { get; private set; }
         public bool HasItemGathered { get; set; }
@@ -16,7 +16,7 @@ namespace MetroidDX.Game.Map
         readonly int posY;
         public string AreaName { get; set; }
 
-        public TileGameMap(string tileName, int areaType, bool itemGathered, bool explored, Vector3Int pos, List<(string side, DoorType doorType)> doors, string areaName)
+        public TileMapData(string tileName, int areaType, bool itemGathered, bool explored, Vector3Int pos, List<DoorData> doors, string areaName)
         {
             TileName = tileName;
             AreaType = areaType;
