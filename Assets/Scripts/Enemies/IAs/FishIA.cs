@@ -3,115 +3,127 @@ using System.Collections.Generic;
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
-    public class FishIA : EnemyBase
+    public class SkulteraAI : EnemyBase
     {
-        [SerializeField] private float playerIgnoringTime;
-        private Vector3 spawnPoint;
-        Vector2 direction, playerDirection;
-        private bool flip, facingRight, ignorePlayer;
-        public float swimVelocity, swimToPlayer;
-        private float velocity;
-        public float groundDistance;
-        public LayerMask groundLayer, playerLayer;
+        [SerializeField] LayerMask groundLayer;
+        [SerializeField] Collider2D hurtbox;
+        private Vector3 spawnPoint, direction, playerPosition;
+        private bool flip, facingRight, playerPositionLocated, isReturning;
         new void Awake()
         {
             base.Awake();
-            velocity = swimVelocity;
-        }
-        private void Start()
-        {
             spawnPoint = transform.position;
+            facingRight = transform.right.x == Vector2.right.x;
+            direction = facingRight ? Vector2.right : Vector2.left;
         }
-
-        // Update is called once per frame
         void Update()
         {
-            if (flip && !IsInvoking("StopFlip")) Invoke("StopFlip", 0.4f);
-            if (transform.localScale.x < 0f)
+            if (pDetect.IsDetected)
             {
-                facingRight = false;
-                direction = Vector2.left;
-                playerDirection = Vector2.right;
-            }
-            else if (transform.localScale.x > 0f)
-            {
-                facingRight = true;
-                direction = Vector2.right;
-                playerDirection = Vector2.left;
-            }
+                if (!playerPositionLocated)
+                    AttackPlayer();
 
-            if (Physics2D.Raycast(transform.position, direction, groundDistance, groundLayer))
-            {
-                swimVelocity = 0f;
-                limitReached = false;
-                flip = true;
-            }
-
-            if (pDetect.IsDetected && !ignorePlayer && !limitReached)
-            {
-                transform.position = Vector3.MoveTowards(transform.position, pDetect.GetPlayerTransformCenter(), swimToPlayer * Time.deltaTime);
-                if (facingRight && pDetect.Player.transform.position.x < transform.position.x)
+                if (!pDetect.Pause)
                 {
-                    flip = true;
+                    float playerX = playerPosition.x;
+                    HandleFlip(playerX);
+
+                    pDetect.Pause = true;
                 }
-                else if (!facingRight && pDetect.Player.transform.position.x > transform.position.x)
-                {
-                    flip = true;
-                }
-
+                float distance = Vector2.Distance(transform.position, playerPosition);
+                if (distance <= 0.01f)
+                    ResetPlayerLocation();
             }
-            if (pDetect.Player != null)
+            else
             {
-                if (transform.position == pDetect.GetPlayerTransformCenter())
+                if (!isReturning)
                 {
-                    ignorePlayer = true;
-                    if (!IsInvoking("NoIgnorePlayer")) Invoke("NoIgnorePlayer", playerIgnoringTime);
+                    playerPositionLocated = false;
+                    direction = transform.right;
+                    RaycastHit2D groundHit = GroundChecker();
+                    if (!flip && groundHit.collider)
+                        StartFlip();
                 }
             }
-            if (limitReached && !IsInvoking("NoLimitReached")) Invoke("NoLimitReached", 2.5f);
         }
-        void NoLimitReached()
+        RaycastHit2D GroundChecker()
         {
-            limitReached = false;
+            Vector2 boxCastOrigin = new(
+                    hurtbox.bounds.center.x + hurtbox.bounds.extents.x * transform.right.x
+                    , hurtbox.bounds.center.y
+                );
+            RaycastHit2D groundHit = Physics2D.BoxCast(
+                boxCastOrigin
+                , new Vector2(hurtbox.bounds.size.x, .16f)
+                , 0f
+                , -transform.up
+                , 0
+                , groundLayer
+            );
+            return groundHit;
         }
-        bool limitReached;
-        public bool LimitReached { get { return limitReached; } set { limitReached = value; } }
-        void NoIgnorePlayer()
+        void AttackPlayer()
         {
-            ignorePlayer = false;
+            CurrentSpeed = speed * 1.5f;
+            playerPosition = pDetect.GetPlayerTransformCenter();
+            direction = pDetect.PlayerDirection(transform.position);
+            playerPositionLocated = true;
+        }
+        void ResetPlayerLocation()
+        {
+            pDetect.IsDetected = false;
+            playerPositionLocated = false;
+            pDetect.Pause = false;
+            playerPosition = Vector2.zero;
         }
         void StopFlip()
         {
             flip = false;
-            swimVelocity = velocity;
+            CurrentSpeed = speed;
             Flip();
+        }
+        void StartFlip()
+        {
+            Anim.SetTrigger("Flip");
+            flip = true;
+            CurrentSpeed = 0;
         }
 
         private void FixedUpdate()
         {
-            if (flip) base.SetVelocity(new Vector2(0f, Rigid.velocity.y));
-            else base.SetVelocity(new Vector2(velocity, 0f));
+            if (flip) base.SetVelocity(Vector2.zero);
+            else base.SetVelocity(CurrentSpeed * direction);
         }
-        private void LateUpdate()
+        public void StartBackToSpawn()
         {
-            Anim.SetBool("Flip", flip);
+            pDetect.IsDetected = false;
+            pDetect.Pause = true;
+            StartCoroutine(nameof(BackToSpawn));
         }
-        public IEnumerator BackToSpawn()
+        private IEnumerator BackToSpawn()
         {
-            while (transform.position != spawnPoint)
+            isReturning = true;
+            float distance = Vector2.Distance(transform.position, spawnPoint);
+            direction = (spawnPoint - transform.position).normalized;
+            HandleFlip(spawnPoint.x);
+            while (distance > 0.01f)
             {
-                yield return new WaitForSeconds(0.2f);
-                transform.position = Vector3.MoveTowards(transform.position, spawnPoint, swimToPlayer * Time.deltaTime);
+                distance = Vector2.Distance(transform.position, spawnPoint);
+                yield return null;
             }
+            isReturning = pDetect.Pause = false;
+        }
+        void HandleFlip(float xPosition)
+        {
+            if (facingRight && xPosition < transform.position.x)
+                StartFlip();
+            else if (!facingRight && xPosition > transform.position.x)
+                StartFlip();
         }
         private void Flip()
         {
             facingRight = !facingRight;
-            float localScaleX = transform.localScale.x;
-            localScaleX = localScaleX * -1f;
-            velocity *= -1;
-
-            transform.localScale = new Vector3(localScaleX, transform.localScale.y, transform.localScale.z);
+            transform.Rotate(new(0, 180, 0));
         }
     }
 }

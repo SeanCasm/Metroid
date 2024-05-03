@@ -219,8 +219,6 @@ namespace MetroidDX.Player
             {
                 rb.AddForce(currentJumpForce * jumpSlow * Vector2.up, ForceMode2D.Impulse);
             }
-            if (groundChecker.wallInFront)
-                return Vector2.up * rb.velocity.y;
 
             float yVel = rb.velocity.y;
             if (yVel < fallingMaxSpeed)

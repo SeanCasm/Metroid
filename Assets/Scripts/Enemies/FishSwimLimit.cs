@@ -6,11 +6,15 @@ namespace MetroidDX.Game
     {
         private void OnTriggerEnter2D(Collider2D collision)
         {
-            if (collision.CompareTag("Enemy"))
+            if (collision.CompareTag(Utilities.enemyTag))
             {
-                bool hasFishScript = collision.TryGetComponent(out FishIA fish);
+                bool hasFishScript = collision
+                    .transform.parent
+                    .TryGetComponent(out SkulteraAI fish);
+
+                print(hasFishScript);
                 if (hasFishScript)
-                    fish.BackToSpawn();
+                    fish.StartBackToSpawn();
             }
         }
     }

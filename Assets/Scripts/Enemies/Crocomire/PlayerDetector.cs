@@ -25,7 +25,7 @@ namespace MetroidDX.Enemies
         {
             if (!Pause)
             {
-                Vector3 playerDirection = PlayerDirection();
+                Vector3 playerDirection = PlayerDirection(transform.position);
                 Vector3 currentPosition = transform.position;
                 var groundHit = Physics2D.Raycast(currentPosition, playerDirection, checkerRatio, groundLayer);
                 var playerHit = Physics2D.Raycast(currentPosition, playerDirection, checkerRatio, playerLayer);
@@ -49,9 +49,9 @@ namespace MetroidDX.Enemies
                 }
             }
         }
-        public Vector3 PlayerDirection()
+        public Vector3 PlayerDirection(Vector3 originPoint)
         {
-            return (Controller.TransformCenter - transform.position).normalized;
+            return (Controller.TransformCenter - originPoint).normalized;
         }
         void GetPlayerComponents(Collider2D playerBox)
         {

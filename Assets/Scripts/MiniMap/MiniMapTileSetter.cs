@@ -15,9 +15,9 @@ namespace MetroidDX.Game.Map
             foreach (var item in minimap)
             {
                 Vector3Int position = tilemap.WorldToCell(item.transform.position);
-                item.CellPosition = position;
-                item.Tile = tilemap.GetTile<Tile>(position);
-                item.AreaNameString = areaName.ToString();
+                Tile tile = tilemap.GetTile<Tile>(position);
+                string areaNameString = areaName.ToString();
+                item.Initialize(position, tile, areaNameString);
             }
         }
     }

@@ -312,6 +312,7 @@ namespace MetroidDX.Player
         private void OnShinesparkNone()
         {
             ResetState();
+            Rigid.gravityScale = 1;
             if (Status != Status.Hurt)
                 Status = Status.Normal;
 
@@ -686,11 +687,6 @@ namespace MetroidDX.Player
 
             while (timeElapsed < timeForRunning)
             {
-                if (groundChecker.wallInFront && isGrounded && !IsMorphballed)
-                {
-                    currentSpeed = 0;
-                    break;
-                }
                 currentSpeed = Mathf.Lerp(currentSpeed, max, timeElapsed / timeForRunning);
                 SetRunningState(currentSpeed);
                 yield return null;
@@ -703,11 +699,6 @@ namespace MetroidDX.Player
             float current = this.currentSpeed;
             while (timeElapsed < timeForStopRunning && isGrounded)
             {
-                if (groundChecker.wallInFront && isGrounded && !IsMorphballed)
-                {
-                    currentSpeed = 0;
-                    break;
-                }
                 currentSpeed = Mathf.Lerp(current, targetSpeed, timeElapsed / timeForStopRunning);
                 SetRunningState(currentSpeed);
                 yield return null;

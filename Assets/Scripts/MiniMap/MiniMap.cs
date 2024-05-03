@@ -22,9 +22,9 @@ namespace MetroidDX.Game.Map
             ;
         }
         public bool Explored { get; private set; }
-        public bool ItemCollected { get; private set; }
-        public Tile Tile { get; set; }
+        public Tile Tile { get; private set; }
         public Vector3Int CellPosition { get; set; }
+        public Vector3 WorldPosition => transform.position;
         public List<DoorData> Doors { get; private set; } = new();
         private Collider2D box;
         private bool playerInside;
@@ -32,6 +32,12 @@ namespace MetroidDX.Game.Map
         {
             box = GetComponent<Collider2D>();
             ConfigDoorListToSave();
+        }
+        public void Initialize(Vector3Int position, Tile tile, string areaName)
+        {
+            this.CellPosition = position;
+            this.Tile = tile;
+            this.AreaNameString = areaName;
         }
         private void ConfigDoorListToSave()
         {

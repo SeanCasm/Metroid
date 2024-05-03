@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 using System;
-using MetroidDX.Game.Scenario;
 
 namespace MetroidDX.Player
 {
@@ -226,8 +225,6 @@ namespace MetroidDX.Player
         }
         public Vector2 OnGroundMovement(float currentSpeed)
         {
-            if (wallInFront)
-                return Vector2.up * rigid.velocity.y;
             if (Mathf.Approximately(0, currentSpeed))
                 return Vector2.zero;
             else if (onSlope)

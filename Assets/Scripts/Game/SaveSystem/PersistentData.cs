@@ -20,7 +20,7 @@ namespace MetroidDX.Data
         public List<int> bossesList = new();
         public List<int> enemiesList = new();
         public List<int> mapTerminals = new();
-        public List<TileMapData> tilesData = new();
+        public Dictionary<int, TileMapData> tilesData = new();
         public List<int> doorsUnlocked = new();
         public string timeString;
         public float time;
