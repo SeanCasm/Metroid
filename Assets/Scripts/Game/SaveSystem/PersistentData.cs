@@ -35,7 +35,7 @@ namespace MetroidDX.Data
                 p => p.Key,
                 p => (p.Value.maxAmmo, p.Value.actualAmmo)
             );
-            tilesData = map.Tiles;
+            tilesData = map.BoundariesTiles;
 
             timeString = TimeCounter.instance.TimeArrayIntToString();
             time = TimeCounter.instance.time;

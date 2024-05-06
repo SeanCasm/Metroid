@@ -7,7 +7,8 @@ namespace MetroidDX.Game.Map
     [Serializable]
     public class TileMapData
     {
-        public string TileName { get; private set; } = null;
+        public string AreaColorTileName { get; private set; }
+        public string BoundsTileName { get; private set; } = null;
         public List<DoorData> Doors { get; private set; } = new();
         public int AreaType { get; private set; }
         public bool IsExplored { get; set; }
@@ -16,9 +17,22 @@ namespace MetroidDX.Game.Map
         readonly int posY;
         public string AreaName { get; set; }
 
-        public TileMapData(string tileName, int areaType, bool explored, Vector3Int pos, List<DoorData> doors, string areaName)
+        public TileMapData(string areaColorTileName, int areaType, bool explored, Vector3Int pos, List<DoorData> doors, string areaName)
         {
-            TileName = tileName;
+            AreaColorTileName = areaColorTileName;
+            AreaType = areaType;
+            IsExplored = explored;
+            posX = pos.x;
+            posY = pos.y;
+            Doors = doors;
+            AreaName = areaName;
+
+            BoundsTileName = null;
+        }
+        public TileMapData(string areaColorTileName, string tileName, int areaType, bool explored, Vector3Int pos, List<DoorData> doors, string areaName)
+        {
+            AreaColorTileName = areaColorTileName;
+            BoundsTileName = tileName;
             AreaType = areaType;
             IsExplored = explored;
             posX = pos.x;
