@@ -107,6 +107,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   checkerRatio: 1.12
+  timeout: 3
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -281,15 +282,15 @@ MonoBehaviour:
   detectPlayer: 1
   speed: 0.17
   attack: {fileID: 0}
-  useAnimator: 0
-  direction: 1
-  floorAware: 0.15
-  wallAware: 0.16
+  floorAware: 0.08
+  wallAware: 0.045
   fallAware: 0.067
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
-  leftDirection: 0
+  floorCorner: {fileID: 1204312503545087156}
+  groundUnder: {fileID: 5110973856647521477}
+  fallCheck: {fileID: 1577006059333840830}
   fireRate: 1.5
 --- !u!114 &1015932485454883957
 MonoBehaviour:

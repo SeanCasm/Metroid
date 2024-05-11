@@ -20470,6 +20470,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Ice Pirate
       objectReference: {fileID: 0}
+    - target: {fileID: 164532759450319849, guid: 3788f7b656d4c1b46a4a1621a709cdd3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5839227517794685431, guid: 3788f7b656d4c1b46a4a1621a709cdd3, type: 3}
       propertyPath: OnDeath.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -20478,10 +20482,6 @@ PrefabInstance:
       propertyPath: OnDeath.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 5839227517794685431, guid: 3788f7b656d4c1b46a4a1621a709cdd3, type: 3}
-      propertyPath: OnDeath.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 304375921302242511}
     - target: {fileID: 5839227517794685431, guid: 3788f7b656d4c1b46a4a1621a709cdd3, type: 3}
       propertyPath: OnDeath.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -20505,34 +20505,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 164532759450319849, guid: 3788f7b656d4c1b46a4a1621a709cdd3, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 304375921302242511}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3788f7b656d4c1b46a4a1621a709cdd3, type: 3}
 --- !u!4 &3863119075797939522 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 164532759450319846, guid: 3788f7b656d4c1b46a4a1621a709cdd3, type: 3}
   m_PrefabInstance: {fileID: 4022849131650993828}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &3863119075797939533 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 164532759450319849, guid: 3788f7b656d4c1b46a4a1621a709cdd3, type: 3}
-  m_PrefabInstance: {fileID: 4022849131650993828}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &304375921302242511
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3863119075797939533}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c90a1ce68143d25439812c6f9390a0ba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  item: {fileID: 0}
 --- !u!1001 &5088938745688456972
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21065,6 +21044,10 @@ PrefabInstance:
     - target: {fileID: 8008298716128378549, guid: 24419418f55d5a442b8867141b886596, type: 3}
       propertyPath: m_Name
       value: Energy reserve
+      objectReference: {fileID: 0}
+    - target: {fileID: 8008298716128378549, guid: 24419418f55d5a442b8867141b886596, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

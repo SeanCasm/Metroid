@@ -8,6 +8,7 @@ namespace MetroidDX.Game
     {
         [SerializeField] protected T health;
         [SerializeField] protected UnityEvent OnDeath;
+        [SerializeField] protected UnityEvent OnDeathLate;
         [Header("Default invulnerabilities")]
         public InvulnerableFields inv;
         public T maxHealth { get; set; }

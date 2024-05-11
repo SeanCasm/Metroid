@@ -37,8 +37,8 @@ namespace MetroidDX.Events
         public event Action<string> OnMapTerminalStarted;
         public event Action OnMapTerminalCompleted;
         public event Action OnCameraSlideCompleted;
-        public Action<Vector2> OnMissileImpact;
-        public Action<Vector2> OnCrumble;
+        public event Action<Vector2> OnMissileImpact;
+        public event Action<Vector2> OnCrumble;
         public void CameraSlideCompleted()
         {
             OnCameraSlideCompleted?.Invoke();
@@ -46,6 +46,14 @@ namespace MetroidDX.Events
         public void DashPickedUp()
         {
             OnDashPickedUp?.Invoke();
+        }
+        public void MissileImpact(Vector2 position)
+        {
+            OnMissileImpact?.Invoke(position);
+        }
+        public void Crumble(Vector2 position)
+        {
+            OnCrumble?.Invoke(position);
         }
         public void DoorEnter(Vector3 target, Action callback, bool isHorizontal)
         {

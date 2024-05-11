@@ -14591,6 +14591,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 8113105699088608351}
     m_Modifications:
     - target: {fileID: 4115258409617347280, guid: cebf9a2513f59f04f8f2d03fb26c7906, type: 3}
+      propertyPath: respawn
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4115258409617347280, guid: cebf9a2513f59f04f8f2d03fb26c7906, type: 3}
       propertyPath: onDeathRegister.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -14598,10 +14602,6 @@ PrefabInstance:
       propertyPath: onDeathRegister.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 4115258409617347280, guid: cebf9a2513f59f04f8f2d03fb26c7906, type: 3}
-      propertyPath: onDeathRegister.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 3887926820213731706}
     - target: {fileID: 4115258409617347280, guid: cebf9a2513f59f04f8f2d03fb26c7906, type: 3}
       propertyPath: onDeathRegister.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -14673,29 +14673,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2590705242999970116, guid: cebf9a2513f59f04f8f2d03fb26c7906, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3887926820213731706}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cebf9a2513f59f04f8f2d03fb26c7906, type: 3}
---- !u!1 &447668408080610933 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2590705242999970116, guid: cebf9a2513f59f04f8f2d03fb26c7906, type: 3}
-  m_PrefabInstance: {fileID: 2720869867930414897}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &3887926820213731706
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 447668408080610933}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c90a1ce68143d25439812c6f9390a0ba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  item: {fileID: 0}
 --- !u!4 &7444457767089967087 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4797035500508930270, guid: cebf9a2513f59f04f8f2d03fb26c7906, type: 3}
@@ -14788,6 +14767,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 1700730345725948877}
     m_Modifications:
     - target: {fileID: 1369965217883337619, guid: ddeaab9b302820c41a2e141f0b68304f, type: 3}
+      propertyPath: respawn
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1369965217883337619, guid: ddeaab9b302820c41a2e141f0b68304f, type: 3}
       propertyPath: onDeathRegister.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -14795,10 +14778,6 @@ PrefabInstance:
       propertyPath: onDeathRegister.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 1369965217883337619, guid: ddeaab9b302820c41a2e141f0b68304f, type: 3}
-      propertyPath: onDeathRegister.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 416566725715514898}
     - target: {fileID: 1369965217883337619, guid: ddeaab9b302820c41a2e141f0b68304f, type: 3}
       propertyPath: onDeathRegister.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -14874,29 +14853,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6165899778013447373, guid: ddeaab9b302820c41a2e141f0b68304f, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 416566725715514898}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ddeaab9b302820c41a2e141f0b68304f, type: 3}
---- !u!1 &1297570420327957325 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6165899778013447373, guid: ddeaab9b302820c41a2e141f0b68304f, type: 3}
-  m_PrefabInstance: {fileID: 5156701022241228672}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &416566725715514898
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1297570420327957325}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c90a1ce68143d25439812c6f9390a0ba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  item: {fileID: 0}
 --- !u!4 &2928797739406228509 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8013423558243089309, guid: ddeaab9b302820c41a2e141f0b68304f, type: 3}
@@ -15051,6 +15009,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 3058705359127585390}
     m_Modifications:
     - target: {fileID: 4115258409617347280, guid: cebf9a2513f59f04f8f2d03fb26c7906, type: 3}
+      propertyPath: respawn
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4115258409617347280, guid: cebf9a2513f59f04f8f2d03fb26c7906, type: 3}
       propertyPath: onDeathRegister.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -15058,10 +15020,6 @@ PrefabInstance:
       propertyPath: onDeathRegister.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 4115258409617347280, guid: cebf9a2513f59f04f8f2d03fb26c7906, type: 3}
-      propertyPath: onDeathRegister.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 9116596137701654981}
     - target: {fileID: 4115258409617347280, guid: cebf9a2513f59f04f8f2d03fb26c7906, type: 3}
       propertyPath: onDeathRegister.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -15133,34 +15091,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2590705242999970116, guid: cebf9a2513f59f04f8f2d03fb26c7906, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 9116596137701654981}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cebf9a2513f59f04f8f2d03fb26c7906, type: 3}
 --- !u!4 &3838923728558549672 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4797035500508930270, guid: cebf9a2513f59f04f8f2d03fb26c7906, type: 3}
   m_PrefabInstance: {fileID: 8634779915856185974}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &6062106939520209714 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2590705242999970116, guid: cebf9a2513f59f04f8f2d03fb26c7906, type: 3}
-  m_PrefabInstance: {fileID: 8634779915856185974}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &9116596137701654981
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6062106939520209714}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c90a1ce68143d25439812c6f9390a0ba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  item: {fileID: 0}
 --- !u!1001 &8767273849033030939
 PrefabInstance:
   m_ObjectHideFlags: 0

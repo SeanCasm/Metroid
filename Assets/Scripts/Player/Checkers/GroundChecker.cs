@@ -140,7 +140,7 @@ namespace MetroidDX.Player
         Vector2 GetHurtboxMid()
         {
             float centerX = capsule.bounds.center.x;
-            float minY = capsule.bounds.min.y + .026f;
+            float minY = capsule.bounds.min.y + .016f;
             return new(centerX, minY);
         }
         public void CheckGround(float xInput)
@@ -149,7 +149,7 @@ namespace MetroidDX.Player
                 return;
             SetDirection(xInput);
             Vector2 hurtboxMid = GetHurtboxMid();
-            Vector2 frontRay = new(capsule.bounds.center.x + frontRayXOrigin * dir.x, capsule.bounds.min.y + .026f);
+            Vector2 frontRay = new(capsule.bounds.center.x + frontRayXOrigin * dir.x, capsule.bounds.min.y + .016f);
 
             RaycastHit2D frontHit = Physics2D.Raycast(frontRay, -transform.up, frontDownwardsCheck, groundLayer);
             RaycastHit2D middleHit = Physics2D.Raycast(hurtboxMid, -transform.up, curGroundDis, groundLayer);
@@ -211,7 +211,7 @@ namespace MetroidDX.Player
                 FirstAir();
             }
         }
-        float GetHitYPoint(RaycastHit2D hit) => hit.point.y;
+        float GetHitYPoint(RaycastHit2D hit) => hit.point.y - .016f;
         void FirstGroundTouching(float yPoint)
         {
             if (!firstTouchingGround)

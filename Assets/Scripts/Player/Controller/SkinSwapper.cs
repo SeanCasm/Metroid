@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using MetroidDX.Events;
 using UnityEngine;
 using UnityEngine.UI;
 namespace MetroidDX.Player
@@ -16,8 +17,6 @@ namespace MetroidDX.Player
         private List<Sprite> suitRight = new();
         private List<Suit> suitsSelected = new();
         public Suit CurrentSuit { get; private set; }
-        public event Action OnVariaSelected;
-        public event Action<bool, ISlowable> OnGravitySelected;
         public bool IsUsingVaria => UsingSomeSuit("Varia");
         public bool IsUsingGravity => UsingSomeSuit("Gravity");
         public bool IsUsingAlpha => UsingSomeSuit("Alpha");
@@ -33,9 +32,10 @@ namespace MetroidDX.Player
             SetDefaultSuit();
         }
         private bool UsingSomeSuit(string suitName) =>
-         suitsSelected.Find(x => x.suitName == suitName && x.equipped) != null;
+         suitsSelected.Find(x => x.suitName == suitName && x.equipped);
         public void SetAlphaSuit(bool equip)
         {
+            alpha.equipped = equip;
             if (equip)
                 EquipSuit(alpha);
             else
@@ -46,9 +46,10 @@ namespace MetroidDX.Player
         public float CurrentInvulnerableTime => CurrentSuit.invulnerableTime;
         public void SetVariaSuit(bool equip)
         {
+            varia.equipped = equip;
             if (equip)
             {
-                OnVariaSelected?.Invoke();
+                PlayerEvents.current.VariaSelected();
                 EquipSuit(varia);
             }
             else
@@ -56,7 +57,8 @@ namespace MetroidDX.Player
         }
         public void SetGravitySuit(bool equip)
         {
-            OnGravitySelected?.Invoke(equip, pCont);
+            gravity.equipped = equip;
+            PlayerEvents.current.GravitySelected(equip, pCont);
             if (equip)
                 EquipSuit(gravity);
             else
@@ -64,8 +66,8 @@ namespace MetroidDX.Player
         }
         void SetDefaultSuit()
         {
+            power.equipped = true;
             CurrentSuit = power;
-            CurrentSuit.equipped = true;
             suit.sprite = CurrentSuit.portait;
             suitLeft = new(power.suitLeft);
             suitRight = new(power.suitRight);
@@ -88,13 +90,10 @@ namespace MetroidDX.Player
         {
             if (newSuit.priority > CurrentSuit.priority)
                 SetSuit(newSuit);
-            else
-                newSuit.equipped = true;
         }
         void SetSuit(Suit newSuit)
         {
             CurrentSuit = newSuit;
-            CurrentSuit.equipped = true;
             suit.sprite = newSuit.portait;
             suitLeft = new(newSuit.suitLeft);
             suitRight = new(newSuit.suitRight);

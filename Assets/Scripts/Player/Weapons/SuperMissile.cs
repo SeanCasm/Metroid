@@ -11,7 +11,7 @@ namespace MetroidDX.Player.Weapon
             base.OnTriggerEnter2D(collision);
             if (collision.CompareTag(Utilities.groundTag) && beamType == WeaponType.SuperMissile)
             {
-                GameEvents.instance.OnMissileImpact?.Invoke(transform.position);
+                GameEvents.instance.MissileImpact(transform.position);
             }
         }
         public int Stun()

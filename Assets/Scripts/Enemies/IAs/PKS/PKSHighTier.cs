@@ -8,7 +8,6 @@ namespace MetroidDX.Enemies.AI
     {
         [SerializeField] Laser followerLaser;
         [SerializeField] float speed = 1;
-        [SerializeField] Transform roomCenter;
         [SerializeField] AttackState attackState = AttackState.Follow;
         Rigidbody2D rigid;
         float currentSpeed;
@@ -79,9 +78,18 @@ namespace MetroidDX.Enemies.AI
             followerLaser.Rotate(rotationZ);
             shootInitialized = false;
         }
+        public override void OnDeath()
+        {
+            attackState = AttackState.Death;
+            if (followerLaser.IsFiring)
+                followerLaser.Interrupt();
+            animator.enabled = false;
+            currentSpeed = 0;
+            base.OnDeath();
+        }
         private enum AttackState
         {
-            Follow, Hide
+            Follow, Hide, Death
         }
     }
 }

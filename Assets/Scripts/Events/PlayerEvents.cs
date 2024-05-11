@@ -8,7 +8,10 @@ namespace MetroidDX.Events
         public event Action OnPlayerDeathStart, OnVulnerable;
         public event Func<bool> OnDownflash;
         public event Action OnCrystalFlash;
+        public event Action<bool> OnFreezed;
         public event Func<bool> OnHealthFlash;
+        public event Action OnVariaSelected;
+        public event Action<bool, ISlowable> OnGravitySelected;
         private void Start()
         {
             current = this;
@@ -17,12 +20,25 @@ namespace MetroidDX.Events
         {
             OnVulnerable?.Invoke();
         }
+        public void VariaSelected()
+        {
+            OnVariaSelected?.Invoke();
+        }
+        public void GravitySelected(bool selected, ISlowable slowable)
+        {
+            OnGravitySelected?.Invoke(selected, slowable);
+        }
         public bool Downflash()
         {
             if (OnDownflash != null)
                 return OnDownflash();
             return false;
         }
+        public void Freezed(bool freeze)
+        {
+            OnFreezed?.Invoke(freeze);
+        }
+
         public bool HealthFlash()
         {
             if (OnHealthFlash != null)

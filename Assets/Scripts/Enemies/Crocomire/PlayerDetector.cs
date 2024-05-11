@@ -4,7 +4,7 @@ namespace MetroidDX.Enemies
 {
     public class PlayerDetector : MonoBehaviour
     {
-        [SerializeField] float checkerRatio;
+        [SerializeField] float checkerRatio, timeout;
         [SerializeField] LayerMask groundLayer, playerLayer;
         public bool Pause { get; set; }
         public bool IsDetected { get; set; }
@@ -12,6 +12,7 @@ namespace MetroidDX.Enemies
         public GameObject Player { get; set; }
         public PlayerHealth Health { get; private set; }
         public PlayerController Controller { get; private set; }
+        public float Timeout { get => timeout; }
         public Vector3 GetPlayerTransformCenter()
         {
             return Controller.TransformCenter;

@@ -157,7 +157,6 @@ namespace MetroidDX.Player
             if (!jumpController.IsJumping)
                 groundChecker.CheckGround(xInput);
 
-            xVelocity = GetVelocity();
             isGrounded = groundChecker.isGrounded;
 
             if (shinespark.SparkState != ShinesparkState.Spark)
@@ -168,15 +167,19 @@ namespace MetroidDX.Player
         }
         private void CalculatePhysics()
         {
-            if (isGrounded && !IsLanding)
+            xVelocity = GetVelocity();
+
+            if (groundChecker.wallInFront)
+                Rigid.velocity = new(0, Rigid.velocity.y);
+            else if (isGrounded && !IsLanding)
                 Rigid.velocity = groundChecker.OnGroundMovement(xVelocity);
             else if (!isGrounded && !IsLanding)
-                Rigid.velocity = jumpController.AirMovement(xVelocity * .7f, slow);
+                Rigid.velocity = jumpController.AirMovement(xVelocity * .85f);
 
             if (isGrounded)
-                Rigid.gravityScale = xVelocity == 0 ? 0 : 1;
+                Rigid.gravityScale = xVelocity == 0 ? 0 : CurrentGravityForce;
             else
-                Rigid.gravityScale = 1;
+                Rigid.gravityScale = CurrentGravityForce;
         }
         public void CancelMoonWalkingOnJump()
         {
@@ -393,6 +396,9 @@ namespace MetroidDX.Player
             transform.position = vector;
         }
         public Vector2 TransformPosition => transform.position;
+
+        public float CurrentGravityForce { get; set; } = 1;
+
         public void RestoreValuesAfterHit()
         {
             Status = Status.Normal;
@@ -899,12 +905,17 @@ namespace MetroidDX.Player
         public void ApplySlow(float newSlow)
         {
             if (!skinSwapper.IsUsingGravity)
+            {
                 slow = newSlow;
+                jumpController.IsSlowed = true;
+                CurrentGravityForce = newSlow / 2;
+            }
         }
 
         public void RevokeSlow()
         {
-            slow = 1;
+            CurrentGravityForce = slow = 1;
+            jumpController.IsSlowed = false;
         }
     }
     public enum RunningState

@@ -42,7 +42,7 @@ namespace MetroidDX.Game.Scenario
 
         private void DeactivatingBlock()
         {
-            GameEvents.instance.OnCrumble?.Invoke(transform.position);
+            GameEvents.instance.Crumble(transform.position);
             Destroy(gameObject);
         }
         #endregion

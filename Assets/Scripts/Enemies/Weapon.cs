@@ -40,6 +40,11 @@ namespace MetroidDX.Enemies
             transform.SetParent(Parent);
             gameObject.SetActive(false);
         }
+        public void SetRotationAndApplyDirection(float angle)
+        {
+            transform.eulerAngles = new Vector3(0, 0, angle);
+            Direction = transform.right;
+        }
 
         protected void OnTriggerEnter2D(Collider2D collision)
         {

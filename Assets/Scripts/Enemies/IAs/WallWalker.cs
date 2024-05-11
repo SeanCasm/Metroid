@@ -7,16 +7,12 @@ namespace MetroidDX.Enemies.AI
     public class WallWalker : EnemyBase
     {
         #region Properties
-        [SerializeField] int direction;
         [SerializeField] protected float floorAware, wallAware, fallAware;
         [SerializeField] protected LayerMask groundLayer;
-        [SerializeField] bool leftDirection;
-        private Transform floorCorner, groundUnder, fallCheck;
-        private Vector2 slopePerp, movementDir;
+        [SerializeField] protected Transform floorCorner, groundUnder, fallCheck;
+        private Vector2 movementDir;
         private WalkBehaviour walkBehaviour = WalkBehaviour.OnWalk;
-        private float wallAngle, slopeAngle, curSpeed;
-        private bool wallInFront, fall;
-        private int side = 1;
+        private bool fall;
         private bool IsWalking => walkBehaviour == WalkBehaviour.OnWalk;
         #endregion
         #region Unity Methods
@@ -39,64 +35,71 @@ namespace MetroidDX.Enemies.AI
         protected new void Awake()
         {
             base.Awake();
-            RaycastHit2D midHit = Physics2D.Raycast(transform.position, -transform.up, .16f, groundLayer);
+            RaycastHit2D midHit = Physics2D.Raycast(groundUnder.position, -transform.up, .16f, groundLayer);
             transform.position = midHit.point;
-            side = leftDirection ? -1 : 1;
-            movementDir = transform.right * side;
-            curSpeed = speed;
-            floorCorner = transform.GetChild(0);
-            floorCorner.localPosition = new(floorCorner.localPosition.x * side, floorCorner.localPosition.y);
-            groundUnder = transform.GetChild(transform.childCount - 2);
-            fallCheck = transform.GetChild(transform.childCount - 1);
-            fallCheck.localPosition = new(fallCheck.localPosition.x * side, fallCheck.localPosition.y);
+            movementDir = transform.right;
+            CurrentSpeed = speed;
         }
         protected void Update()
         {
             if (!fall)
             {
-                movementDir = transform.right * side;
-                if (!Physics2D.Raycast(floorCorner.position, -transform.up, floorAware, groundLayer) && IsWalking)
+                movementDir = transform.right;
+                RaycastHit2D edgeHit = Physics2D.Raycast(groundUnder.position, -transform.up, floorAware, groundLayer);
+                Debug.DrawRay(groundUnder.position, -transform.up * floorAware, Color.yellow);
+
+                if (!edgeHit.collider && IsWalking)
                 {
+                    // print("EDGE DETECTED");
+
                     base.SetVelocity(Vector2.zero);
                     walkBehaviour = WalkBehaviour.OnRotation;
-                    RaycastHit2D hit2D = Physics2D.Raycast(floorCorner.position, -floorCorner.right * side, floorAware, groundLayer);
-                    if (hit2D.collider)
+                    RaycastHit2D groundHit = Physics2D.Raycast(floorCorner.position, -movementDir, floorAware, groundLayer);
+                    Debug.DrawRay(floorCorner.position, -movementDir * floorAware, Color.yellow);
+                    if (groundHit.collider)
                     {
-                        transform.position = hit2D.point;
-                        transform.Rotate(new Vector3(0, 0, -90 * side));
+                        transform.position = groundHit.point;
+                        transform.Rotate(new Vector3(0, 0, -90));
                         walkBehaviour = WalkBehaviour.OnWalk;
                     }
                 }
                 else
-                if (Physics2D.Raycast(groundUnder.position, -transform.up, floorAware, groundLayer) && IsWalking)
                 {
-                    CheckAlign();
-                    CheckWall();
+                    RaycastHit2D groundHit = Physics2D.Raycast(groundUnder.position, -transform.up, floorAware, groundLayer);
+                    if (groundHit.collider && IsWalking)
+                    {
+                        SlopeInit(groundHit);
+                        CheckWall();
+                    }
                 }
             }
             else
             {
+                float yAngle = transform.eulerAngles.y;
                 RaycastHit2D hit = Physics2D.Raycast(fallCheck.position, Vector2.down, fallAware, groundLayer);
                 Debug.DrawRay(fallCheck.position, Vector2.down * fallAware, Color.red);
-                transform.eulerAngles = new Vector3(0, 0, -180);
-                if (hit)
+                transform.eulerAngles = new Vector3(0, yAngle, -180);
+                if (hit.collider)
                 {
                     base.SetVelocity(Vector2.zero);
                     fall = false;
                     transform.position = hit.point;
-                    transform.eulerAngles = new Vector3(0, 0, 0);
-                    curSpeed = speed;
+                    transform.eulerAngles = transform.up * yAngle;
+                    CurrentSpeed = speed;
                 }
             }
         }
         protected void FixedUpdate()
         {
-            base.SetVelocity(curSpeed * movementDir);
+            base.SetVelocity(CurrentSpeed * movementDir);
         }
         #endregion
         #region Private Methods 
         private void ReactToMissileImpact(Vector2 pos)
         {
+            if (fall)
+                return;
+
             if (transform.eulerAngles.z != 0 && isVisible)
                 Fall();
         }
@@ -108,40 +111,35 @@ namespace MetroidDX.Enemies.AI
         {
             fall = true;
             movementDir = Vector2.down;
-            curSpeed *= 7;
+            CurrentSpeed *= 7;
         }
-        private void CheckAlign()
-        {
-            RaycastHit2D align = Physics2D.Raycast(groundUnder.position, -transform.up, floorAware, groundLayer);
-            if (align)
-                SlopeInit(align);
-        }
+
         private void SlopeInit(RaycastHit2D align)
         {
-            slopeAngle = Vector2.Angle(align.normal, Vector2.up);
-            slopePerp = Vector2.Perpendicular(align.normal).normalized;
-            if ((slopePerp.y < 0 && direction < 0) || (slopePerp.y > 0 && direction > 0)) slopeAngle *= -1;
-            transform.eulerAngles = new Vector3(0, 0, slopeAngle);
+            float slopeAngle = Vector2.Angle(align.normal, Vector2.up);
+            Vector2 slopePerp = Vector2.Perpendicular(align.normal).normalized;
+            if ((slopePerp.y < 0 && transform.eulerAngles.y != 0) || (slopePerp.y > 0 && transform.eulerAngles.y == 0)) slopeAngle *= -1;
+            transform.eulerAngles = new Vector3(0, transform.eulerAngles.y, slopeAngle);
         }
         private void CheckWall()
         {
-            RaycastHit2D wallHit = Physics2D.Raycast(groundUnder.position, transform.right * side, wallAware, groundLayer);
-            if (wallHit && transform.eulerAngles.z % 90 == 0)
+            RaycastHit2D wallHit = Physics2D.Raycast(groundUnder.position, transform.right, wallAware, groundLayer);
+            Debug.DrawRay(groundUnder.position, transform.right * wallAware, Color.black);
+            bool wallInFront = false;
+            if (wallHit.collider && transform.eulerAngles.z % 90 == 0)
             {
-                wallAngle = Vector2.Angle(wallHit.normal, transform.right);
-                // print($"WallAngle: {wallAngle}");
+                float wallAngle = Vector2.Angle(wallHit.normal, transform.right);
                 if (wallAngle % 180 == 0)
                     wallInFront = true;
             }
-            else wallAngle = 0;
 
             if (wallInFront)
             {
+                // print("WALL DETECTED");
                 base.SetVelocity(Vector2.zero);
 
-                transform.Rotate(new Vector3(0, 0, 90 * side), Space.Self);
+                transform.Rotate(new Vector3(0, 0, 90), Space.Self);
                 transform.position = wallHit.point;
-                wallInFront = false;
             }
         }
         #endregion

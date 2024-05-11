@@ -1,3 +1,4 @@
+using MetroidDX.Events;
 using MetroidDX.Player;
 using UnityEngine;
 
@@ -12,13 +13,22 @@ namespace MetroidDX.Game.Scenario
         [SerializeField, Range(0, 10)] float time = .5f;
         private LinearInterpolation linearInerpolation;
         protected SkinSwapper skinSwapper;
-        void Start()
+        bool playerInside;
+        protected void Start()
         {
             if (waves)
             {
                 linearInerpolation = GetComponent<LinearInterpolation>();
                 StartWaves();
             }
+        }
+        protected void OnEnable()
+        {
+            PlayerEvents.current.OnGravitySelected += PlayerUsingGravity;
+        }
+        protected void OnDisable()
+        {
+            PlayerEvents.current.OnGravitySelected -= PlayerUsingGravity;
         }
         private void StartWaves()
         {
@@ -30,12 +40,10 @@ namespace MetroidDX.Game.Scenario
         {
             if (col.CompareTag(Utilities.playerTag))
             {
+                playerInside = true;
                 ApplySlow(col.GetComponentInParent<ISlowable>());
-                if (skinSwapper == null)
-                    skinSwapper = col.GetComponentInParent<SkinSwapper>();
-                skinSwapper.OnGravitySelected += PlayerUsingGravity;
             }
-            else if (col.CompareTag("Enemy"))
+            else if (col.CompareTag(Utilities.enemyTag))
             {
                 ApplySlow(col.GetComponentInParent<ISlowable>());
             }
@@ -46,25 +54,21 @@ namespace MetroidDX.Game.Scenario
             {
                 var slowComponent = col.GetComponentInParent<ISlowable>();
                 RevokeSlow(slowComponent);
-                skinSwapper.OnGravitySelected -= PlayerUsingGravity;
+                playerInside = false;
             }
-            else if (col.CompareTag("Enemy"))
+            else if (col.CompareTag(Utilities.enemyTag))
             {
                 var slowComponent = col.GetComponentInParent<ISlowable>();
                 RevokeSlow(slowComponent);
             }
         }
-        protected void OnDisable()
-        {
-            if (skinSwapper)
-                skinSwapper.OnGravitySelected -= PlayerUsingGravity;
-        }
         private void PlayerUsingGravity(bool isUsing, ISlowable coll)
         {
-            if (isUsing)
-                RevokeSlow(coll);
-            else
-                ApplySlow(coll);
+            if (playerInside)
+                if (isUsing)
+                    RevokeSlow(coll);
+                else
+                    ApplySlow(coll);
         }
         protected void RevokeSlow(ISlowable coll)
         {

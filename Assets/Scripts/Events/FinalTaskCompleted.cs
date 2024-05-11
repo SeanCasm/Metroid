@@ -11,7 +11,7 @@ namespace MetroidDX.Events
     {
         [SerializeField] Transform core;
         [SerializeField] GameObject powerBomb, explosion;
-        [SerializeField] GameObject[] objectsToDestroy;
+        [SerializeField] DestroyableObjectRegister[] objectsToDestroy;
         [SerializeField] ExplosionConfig explosionConfig;
         private Collider2D playerHitbox;
         public void OnCompletedTask()
@@ -66,11 +66,11 @@ namespace MetroidDX.Events
         {
             for (int i = 0; i < objectsToDestroy.Length; i++)
             {
-                objectsToDestroy[i]?.GetComponentInChildren<EnemyDeathRegister>()?.OnDeathDestroyed();
+                objectsToDestroy[i].OnDeathDestroyed();
                 var e = Instantiate(explosion, objectsToDestroy[i].transform.position, Quaternion.identity);
                 e.GetComponent<Explosion>().ConfigBeforeEnable(explosionConfig);
                 if (objectsToDestroy[i] != null)
-                    Destroy(objectsToDestroy[i]);
+                    Destroy(objectsToDestroy[i].gameObject);
                 yield return new WaitForSeconds(.1f);
             }
             base.UpdateTaskUI();

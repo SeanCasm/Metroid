@@ -5,7 +5,6 @@ using UnityEngine.Events;
 using MetroidDX.Player.Audio;
 using UnityEngine.InputSystem;
 using MetroidDX.Player.Habilities;
-using UnityEditor.ShaderGraph.Internal;
 
 namespace MetroidDX.Player
 {
@@ -16,12 +15,14 @@ namespace MetroidDX.Player
         [SerializeField] float checkRadius;
         [Header("Jump settings")]
         [Tooltip("Time on wall when player is wall jumping")]
-        [SerializeField, Range(.01f, 1f)] float jumpTime = 0.35f;
-        [SerializeField] float jumpForce = 45, dashForce = 10, dashingTime = .25f;
+        [SerializeField, Range(.01f, 1f)] float jumpTilesDistance = .64f;
+        [SerializeField, Range(.01f, 1f)] float jumpTime = .25f;
+        [SerializeField] float dashForce = 10, dashingTime = .25f;
         [SerializeField, Range(-5, -1)] float fallingMaxSpeed = -2;
         [Header("Floor config")]
         [SerializeField] float wallDistance, wallEdgeOffset;
         [SerializeField] CapsuleCollider2D capsule;
+        [SerializeField] AnimationCurve jumpCurve;
         [SerializeField] LayerMask groundLayer;
         [SerializeField] GroundChecker groundChecker;
         [Header("Misc events")]
@@ -34,10 +35,11 @@ namespace MetroidDX.Player
         [SerializeField] ControllerAudio controllerAudio;
         [SerializeField] SpaceJump spaceJump;
         private LinearInterpolation linearInerpolation;
-        private float jumpTimeCounter, currentJumpForce;
+        private float currentJumpTilesDistance;
         private Rigidbody2D rb;
         private Animator anim;
         public float XInput { get; set; }
+        public bool IsSlowed { get; set; }
         private bool IsSpinJumping => JumpType == JumpType.Moving;
         private bool firstAir;
         public bool IsAirShooting { get; set; }
@@ -57,13 +59,12 @@ namespace MetroidDX.Player
         public void SetNormalJump() => OnJump = OnNormalJump;
         private Action OnJump = delegate { };
         private byte dashFactor = 1;
+        private Coroutine jumpRoutine;
         private int spin = Animator.StringToHash("Spin");
         private int idleJump = Animator.StringToHash("IdleJump");
         private int fall = Animator.StringToHash("Fall");
         private int space = Animator.StringToHash("SpaceJump");
         private int screw = Animator.StringToHash("Screw");
-        private const int spaceJumpMaxCount = 3;
-
         private (bool canWalljump, Vector2 direction) HaveWallBehind
         {
             get
@@ -76,10 +77,14 @@ namespace MetroidDX.Player
                 return (wallHit && Mathf.Round(Vector2.Angle(wallHit.normal, Vector2.up)) == 90, Vector2.right * -XInput);
             }
         }
+
+        public float CurrentGravityForce { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+
         public void SetJump(JumpType jumpType)
         {
             this.JumpType = jumpType;
-            StopCoroutine(nameof(StartJump));
+            if (jumpRoutine != null)
+                StopCoroutine(jumpRoutine);
             switch (jumpType)
             {
                 case JumpType.Moving:
@@ -91,7 +96,6 @@ namespace MetroidDX.Player
                         controllerAudio.PlayMorphJump();
                     break;
                 case JumpType.None:
-                    jumpTimeCounter = jumpTime;
                     onScrew?.Invoke(false);
                     break;
                 case JumpType.WallJump:
@@ -105,8 +109,7 @@ namespace MetroidDX.Player
         private void Start()
         {
             OnJump = OnNormalJump;
-            jumpTimeCounter = jumpTime;
-            currentJumpForce = jumpForce;
+            currentJumpTilesDistance = jumpTilesDistance;
             rb = GetComponent<Rigidbody2D>();
             anim = GetComponentInChildren<Animator>();
             linearInerpolation = GetComponent<LinearInterpolation>();
@@ -127,7 +130,7 @@ namespace MetroidDX.Player
         }
 
         public void LoadDash() => dashState = DashState.Waiting;
-        private void JumpState(string jumpCoroutineName = "StartJump")
+        private void JumpState()
         {
             if (!firstAir)
             {
@@ -135,12 +138,12 @@ namespace MetroidDX.Player
                 firstAir = true;
             }
             groundChecker.FirstAir();
-            StartCoroutine(jumpCoroutineName);
             IsJumping = true;
+            jumpRoutine = StartCoroutine(StartJump());
         }
         public void ChangeJumpForce(bool selected)
         {
-            currentJumpForce = selected ? jumpForce * 1.15f : jumpForce;
+            currentJumpTilesDistance = selected ? jumpTilesDistance + .48f : jumpTilesDistance;
         }
         public void DisableSpace()
         {
@@ -213,17 +216,24 @@ namespace MetroidDX.Player
             if (context.canceled && !playerController.IsCrouched)
                 StartCoroutine(nameof(CancelJumpDelay));
         }
-        public Vector2 AirMovement(float xVelocity, float jumpSlow)
+        public Vector2 AirMovement(float xVelocity)
         {
-            if (IsJumping)
+            return new Vector2(xVelocity * dashFactor, rb.velocity.y);
+        }
+        private IEnumerator StartJump()
+        {
+            float currentY = rb.position.y;
+            float elapsedTime = 0;
+            float target = currentY + currentJumpTilesDistance;
+            while (elapsedTime < jumpTime && IsJumping)
             {
-                rb.AddForce(currentJumpForce * jumpSlow * Vector2.up, ForceMode2D.Impulse);
+                float y = Mathf.Lerp(currentY, target, jumpCurve.Evaluate(elapsedTime / jumpTime));
+                rb.velocity = new(rb.velocity.x, 0);
+                rb.position = new Vector2(rb.position.x, y);
+                elapsedTime += Time.deltaTime;
+                yield return null;
             }
-
-            float yVel = rb.velocity.y;
-            if (yVel < fallingMaxSpeed)
-                yVel = fallingMaxSpeed;
-            return new Vector2(xVelocity * dashFactor, yVel);
+            StopJump();
         }
         private IEnumerator CancelJumpDelay()
         {
@@ -234,7 +244,6 @@ namespace MetroidDX.Player
         {
             if (IsSpaceLocked)
                 return;
-            jumpTimeCounter = jumpTime;
 
             JumpHandler(OnIdle, OnMoving);
             spaceJump.UpdateCount();
@@ -266,7 +275,6 @@ namespace MetroidDX.Player
         {
             if (groundChecker.isGrounded)
             {
-                jumpTimeCounter = jumpTime;
                 JumpHandler(OnIdle, OnMoving);
             }
 
@@ -387,16 +395,7 @@ namespace MetroidDX.Player
             }
         }
 
-        IEnumerator StartJump()
-        {
-            jumpTimeCounter = jumpTime;
-            while (jumpTimeCounter > 0)
-            {
-                jumpTimeCounter -= Time.deltaTime;
-                yield return null;
-            }
-            StopJump();
-        }
+
         public void JumpByBomb(Vector3 target)
         {
             if (playerController.IsMorphballed)
@@ -407,7 +406,13 @@ namespace MetroidDX.Player
             }
         }
 
-        public void StopJump() { IsJumping = false; jumpTimeCounter = 0; }
+        public void StopJump()
+        {
+            IsJumping = false;
+            if (jumpRoutine != null)
+                StopCoroutine(jumpRoutine);
+            jumpRoutine = null;
+        }
         private void OnShinesparkFull()
         {
             IsJumping = false;
@@ -430,7 +435,7 @@ namespace MetroidDX.Player
         public void InterpolationCompleted()
         {
             SetJump(JumpType.None);
-            rb.gravityScale = 1;
+            rb.gravityScale = playerController.CurrentGravityForce;
             StopJump();
             StartCoroutine(nameof(RecoverGravityAfterBombJump));
         }
@@ -441,11 +446,11 @@ namespace MetroidDX.Player
             while (timeElapsed <= time)
             {
                 yield return new WaitForEndOfFrame();
-                float gravity = Mathf.Lerp(0, time, timeElapsed / time);
+                float gravity = Mathf.Lerp(0, playerController.CurrentGravityForce, timeElapsed / time);
                 rb.gravityScale = gravity;
                 timeElapsed += Time.deltaTime;
             }
-            rb.gravityScale = 1;
+            rb.gravityScale = playerController.CurrentGravityForce;
         }
     }
 

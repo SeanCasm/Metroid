@@ -66,14 +66,11 @@ namespace MetroidDX.Enemies.AI
         public void Shoot()
         {
             base.PlayAttackClip();
-            Weapon[] bulletComponent = new Weapon[projectils];
-            int angle = 0;
+            int angle = 45;
             for (int i = 0; i < projectils; i++)
             {
                 var bullet = bulletPool.EnableNextPoolObject();
-                bulletComponent[i] = bullet.GetComponent<Weapon>();
-                bulletComponent[i].transform.eulerAngles = new Vector3(0, 0, angle);
-                bulletComponent[i].Direction = bulletComponent[i].transform.right;
+                bullet.GetComponent<Weapon>().SetRotationAndApplyDirection(angle);
                 angle += 45 * upsideDown;
             }
 

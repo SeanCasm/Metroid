@@ -42,6 +42,7 @@ namespace MetroidDX.Enemies
         }
         private void OnLateDeath()
         {
+            OnDeathLate.Invoke();
             BossBattleDrop.current.DropABunch(dropReference);
             Destroy(gameObject.GetParent());
         }
@@ -60,6 +61,7 @@ namespace MetroidDX.Enemies
                     sprite.material.SetFloat("_Fade", fade);
                 yield return null;
             }
+
             OnLateDeath();
         }
 

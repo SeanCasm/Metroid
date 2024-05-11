@@ -28,7 +28,7 @@ namespace MetroidDX.Player
             if (y > groundStateClampedY)
                 finalYSize = groundStateClampedY;
 
-            capsule.transform.localPosition = transform.up * (finalYSize + colliderPositionOffset) / 2;
+            capsule.transform.localPosition = transform.up * (finalYSize + colliderPositionOffset) / 2 + transform.up * .016f;
             capsule.size = new(.075f, finalYSize);
             edge.transform.position = new(capsule.bounds.center.x, capsule.bounds.min.y + edge.size.y / 2);
         }

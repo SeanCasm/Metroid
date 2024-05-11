@@ -6,12 +6,14 @@ using System;
 using MetroidDX.Game;
 using MetroidDX.Player;
 using MetroidDX.Events;
+using MetroidDX.Data;
 
 namespace MetroidDX.Enemies
 {
     public class EnemyHealth : Health<float>, IFreezeable, IBurnable, IInvulnerable
     {
         [SerializeField] InvulnerableFields invOnFreeze;
+        [SerializeField] bool respawn = true;
         [Header("Drop settings")]
         [SerializeField] bool dropeable = true;
         [SerializeField] DropProbs dropProbs;
@@ -26,6 +28,7 @@ namespace MetroidDX.Enemies
         private Behaviour[] components;
         protected Collider2D hurtbox;
         protected Material dissolve;
+        private int id;
         public bool unFreezing { get; set; }
         public bool freezed { get; set; }
         public Dictionary<string, bool> DefaultInvulnerabilities => defaultInv;
@@ -37,6 +40,10 @@ namespace MetroidDX.Enemies
         #region Unity methods
         protected void Start()
         {
+            id = transform.parent.GetHashCode();
+            if (RuntimeData.instance.HasEnemy(id))
+                Destroy(gameObject);
+
             audioSource = GetComponent<AudioSource>();
             components = transform.parent.gameObject.GetComponents<Behaviour>();
             maxHealth = health;
@@ -60,7 +67,7 @@ namespace MetroidDX.Enemies
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.CompareTag("Player") && !freezed)
+            if (other.CompareTag(Utilities.playerTag) && !freezed)
             {
                 if (collideDamage > 0)
                 {
@@ -198,6 +205,8 @@ namespace MetroidDX.Enemies
         }
         private void DestroyOnDeath()
         {
+            if (!respawn)
+                RuntimeData.instance.AddEnemy(id);
             Destroy(gameObject.GetParent());
         }
         private IEnumerator VisualFeedBack()

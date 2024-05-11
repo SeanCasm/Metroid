@@ -9425,6 +9425,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4592070351984872155, guid: 6f4b76494f1007d4c921bca1faa71d79, type: 3}
+      propertyPath: respawn
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4592070351984872155, guid: 6f4b76494f1007d4c921bca1faa71d79, type: 3}
       propertyPath: onDeathRegister.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -9432,10 +9436,6 @@ PrefabInstance:
       propertyPath: onDeathRegister.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 4592070351984872155, guid: 6f4b76494f1007d4c921bca1faa71d79, type: 3}
-      propertyPath: onDeathRegister.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 9143785633983555573}
     - target: {fileID: 4592070351984872155, guid: 6f4b76494f1007d4c921bca1faa71d79, type: 3}
       propertyPath: onDeathRegister.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -9507,29 +9507,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6165899778013447373, guid: 6f4b76494f1007d4c921bca1faa71d79, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 9143785633983555573}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6f4b76494f1007d4c921bca1faa71d79, type: 3}
---- !u!1 &5688717965877902119 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6165899778013447373, guid: 6f4b76494f1007d4c921bca1faa71d79, type: 3}
-  m_PrefabInstance: {fileID: 1973649723808956394}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &9143785633983555573
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5688717965877902119}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c90a1ce68143d25439812c6f9390a0ba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  item: {fileID: 0}
 --- !u!4 &8383074344363705463 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8013423558243089309, guid: 6f4b76494f1007d4c921bca1faa71d79, type: 3}
@@ -10209,19 +10188,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4088006110832443764, guid: ca3dd57ca16a4ad439bcc37c98a2a385, type: 3}
       propertyPath: m_LocalBounds.m_Center.x
-      value: 0.020999908
+      value: 0.011300087
       objectReference: {fileID: 0}
     - target: {fileID: 4088006110832443764, guid: ca3dd57ca16a4ad439bcc37c98a2a385, type: 3}
       propertyPath: m_LocalBounds.m_Center.y
-      value: -0.40540004
+      value: -0.39945006
       objectReference: {fileID: 0}
     - target: {fileID: 4088006110832443764, guid: ca3dd57ca16a4ad439bcc37c98a2a385, type: 3}
       propertyPath: m_LocalBounds.m_Extent.x
-      value: 4.0554
+      value: 4.0596
       objectReference: {fileID: 0}
     - target: {fileID: 4088006110832443764, guid: ca3dd57ca16a4ad439bcc37c98a2a385, type: 3}
       propertyPath: m_LocalBounds.m_Extent.y
-      value: 3.424
+      value: 3.42015
       objectReference: {fileID: 0}
     - target: {fileID: 4088006110832443764, guid: ca3dd57ca16a4ad439bcc37c98a2a385, type: 3}
       propertyPath: m_Triangles.Array.data[1]

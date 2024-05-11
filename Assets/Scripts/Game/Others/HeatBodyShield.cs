@@ -52,7 +52,6 @@ namespace MetroidDX.Enemies
 
             onDisabled?.Invoke();
             yield return new WaitForSeconds(3);
-            onEnabled?.Invoke();
             while (elapsedTime <= time)
             {
                 fade = Mathf.Lerp(0, 1, elapsedTime / time);
@@ -60,6 +59,7 @@ namespace MetroidDX.Enemies
                 material.SetFloat("_Fade", fade);
                 yield return null;
             }
+            onEnabled?.Invoke();
             currentResistence = resistence;
             cooldownActivated = false;
             charges--;

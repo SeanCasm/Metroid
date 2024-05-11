@@ -5488,7 +5488,7 @@ Transform:
   m_GameObject: {fileID: 8006405514972158241}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.024, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11191,6 +11191,9 @@ MonoBehaviour:
   OnDeath:
     m_PersistentCalls:
       m_Calls: []
+  OnDeathLate:
+    m_PersistentCalls:
+      m_Calls: []
   inv:
     missiles: 0
     supers: 0
@@ -11245,7 +11248,7 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
-  overHeadCheck: 0.016
+  overHeadCheck: 0.04
   checkDistance: 0.13
   wallDistance: 0.039
   wallEdgeOffset: 0.046
@@ -11316,14 +11319,38 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   checkRadius: 0.08
-  jumpTime: 0.45
-  jumpForce: 0.325
+  jumpTilesDistance: 0.8
+  jumpTime: 0.8
   dashForce: 250
   dashingTime: 0.1
-  fallingMaxSpeed: -2.5
+  fallingMaxSpeed: -4
   wallDistance: 0.08
   wallEdgeOffset: 0.1
   capsule: {fileID: 1086071663}
+  jumpCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   groundLayer:
     serializedVersion: 2
     m_Bits: 8

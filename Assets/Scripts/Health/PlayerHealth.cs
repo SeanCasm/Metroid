@@ -40,7 +40,7 @@ namespace MetroidDX.Player
             audioSource = GetComponent<AudioSource>();
             player = GetComponent<PlayerController>();
             _renderer = GetComponentInChildren<SpriteRenderer>();
-            skinSwapper.OnVariaSelected += StopBurn;
+            PlayerEvents.current.OnVariaSelected += StopBurn;
         }
         private void OnEnable()
         {
@@ -63,6 +63,7 @@ namespace MetroidDX.Player
                 player.Freeze(true);
                 freezed = freezeInvulnerablility = true;
                 StartCoroutine(FreezeVisualFeedBack());
+                PlayerEvents.current.Freezed(true);
             }
         }
         public void LoadDefaultData(BaseData baseData)
@@ -75,6 +76,7 @@ namespace MetroidDX.Player
             _renderer.material = defaultMaterial;
             player.Freeze(false);
             freezed = false;
+            PlayerEvents.current.Freezed(false);
         }
         public void LoadHealth(PersistentData data)
         {
@@ -143,7 +145,6 @@ namespace MetroidDX.Player
         {
             while (EReserves > 0 && !HasMaxHealth)
             {
-                print("XD");
                 Add(1);
                 EReserves--;
                 supplyTextChange?.Invoke(EReserves, EMaxReserves);

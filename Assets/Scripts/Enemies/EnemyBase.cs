@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Audio;
 namespace MetroidDX.Enemies
 {
     public class EnemyBase : MonoBehaviour, ISlowable
@@ -19,6 +18,9 @@ namespace MetroidDX.Enemies
         protected bool IsUsingAnimator { get; private set; }
         protected float CurrentSpeed { get; set; }
         protected bool IsMoving => CurrentSpeed != 0;
+
+        public float CurrentGravityForce { get; set; } = 1;
+
         protected float slow = 1;
         private AudioSource audioSource;
         protected void Awake()
@@ -67,10 +69,12 @@ namespace MetroidDX.Enemies
                 if (IsUsingAnimator)
                     Anim.speed = newSlow;
                 slow = newSlow;
+                CurrentGravityForce = newSlow / 2;
             }
         }
         protected void SetVelocity(Vector2 newSpeed)
         {
+            Rigid.gravityScale = CurrentGravityForce;
             Rigid.velocity = newSpeed;
         }
         protected void PlayAttackClip()
@@ -87,7 +91,7 @@ namespace MetroidDX.Enemies
             {
                 if (IsUsingAnimator)
                     Anim.speed = 1;
-                slow = 1;
+                CurrentGravityForce = slow = 1;
             }
         }
     }

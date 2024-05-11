@@ -9,15 +9,15 @@ public class PoolSpawner : MonoBehaviour
     PlayerController playerPos;
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag(Utilities.playerTag))
         {
             playerPos = other.GetComponentInParent<PlayerController>();
-            InvokeRepeating(nameof(Activate), 0, 3f);
+            InvokeRepeating(nameof(Activate), 2f, 3f);
         }
     }
     void OnTriggerExit2D(Collider2D col)
     {
-        if (col.CompareTag("Player"))
+        if (col.CompareTag(Utilities.playerTag))
             CancelInvoke(nameof(Activate));
     }
     void Activate()
