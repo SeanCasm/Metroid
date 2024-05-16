@@ -15,10 +15,9 @@ namespace MetroidDX.Player
         [SerializeField] float checkRadius;
         [Header("Jump settings")]
         [Tooltip("Time on wall when player is wall jumping")]
-        [SerializeField, Range(.01f, 1f)] float jumpTilesDistance = .64f;
+        [SerializeField, Range(.01f, 1f)] float jumpForce = .64f;
         [SerializeField, Range(.01f, 1f)] float jumpTime = .25f;
         [SerializeField] float dashForce = 10, dashingTime = .25f;
-        [SerializeField, Range(-5, -1)] float fallingMaxSpeed = -2;
         [Header("Floor config")]
         [SerializeField] float wallDistance, wallEdgeOffset;
         [SerializeField] CapsuleCollider2D capsule;
@@ -35,7 +34,7 @@ namespace MetroidDX.Player
         [SerializeField] ControllerAudio controllerAudio;
         [SerializeField] SpaceJump spaceJump;
         private LinearInterpolation linearInerpolation;
-        private float currentJumpTilesDistance;
+        private float currentJumpTime;
         private Rigidbody2D rb;
         private Animator anim;
         public float XInput { get; set; }
@@ -109,7 +108,7 @@ namespace MetroidDX.Player
         private void Start()
         {
             OnJump = OnNormalJump;
-            currentJumpTilesDistance = jumpTilesDistance;
+            currentJumpTime = jumpTime;
             rb = GetComponent<Rigidbody2D>();
             anim = GetComponentInChildren<Animator>();
             linearInerpolation = GetComponent<LinearInterpolation>();
@@ -143,7 +142,7 @@ namespace MetroidDX.Player
         }
         public void ChangeJumpForce(bool selected)
         {
-            currentJumpTilesDistance = selected ? jumpTilesDistance + .48f : jumpTilesDistance;
+            currentJumpTime = selected ? jumpTime + .18f : jumpTime;
         }
         public void DisableSpace()
         {
@@ -222,14 +221,10 @@ namespace MetroidDX.Player
         }
         private IEnumerator StartJump()
         {
-            float currentY = rb.position.y;
             float elapsedTime = 0;
-            float target = currentY + currentJumpTilesDistance;
-            while (elapsedTime < jumpTime && IsJumping)
+            while (elapsedTime < currentJumpTime && IsJumping)
             {
-                float y = Mathf.Lerp(currentY, target, jumpCurve.Evaluate(elapsedTime / jumpTime));
-                rb.velocity = new(rb.velocity.x, 0);
-                rb.position = new Vector2(rb.position.x, y);
+                rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
                 elapsedTime += Time.deltaTime;
                 yield return null;
             }

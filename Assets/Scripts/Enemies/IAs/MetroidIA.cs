@@ -27,7 +27,7 @@ namespace MetroidDX.Enemies.AI
         private void OnDisable()
         {
             pDetect.OnDetection -= EnableComp;
-            pHealth.StopBurn();
+            StopBurn();
         }
         private void Update()
         {
@@ -43,7 +43,7 @@ namespace MetroidDX.Enemies.AI
                 else if (!onPlayer)
                 {
                     if (draining)
-                        pHealth.StopBurn();
+                        StopBurn();
                     draining = false;
                     CancelInvoke(nameof(Damage));
                     Anim.SetFloat("Anim speed", 1f);
@@ -80,7 +80,7 @@ namespace MetroidDX.Enemies.AI
             Anim.SetFloat("Anim speed", 1);
             Anim.SetBool("Knockout", true);
             CurrentSpeed = 0;
-            pHealth.StopBurn();
+            StopBurn();
             Anim.speed = 1;
             Invoke(nameof(StopKnockout), time);
         }
@@ -93,11 +93,16 @@ namespace MetroidDX.Enemies.AI
             canCheck = true;
             CurrentSpeed = speed;
         }
+        void StopBurn()
+        {
+            pHealth.StopBurn(gameObject.GetInstanceID());
+        }
 
         void Damage()
         {
             enemyHealth.Take(-drainAmount / 2);
-            pHealth.TakeByBurn(drainAmount, damageRate, burnType: BurnType.Another);
+            Burn burn = new(gameObject.GetInstanceID(), BurnType.Another);
+            pHealth.TakeByBurn(drainAmount, damageRate, burn);
             draining = true;
         }
     }

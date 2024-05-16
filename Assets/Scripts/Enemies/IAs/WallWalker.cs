@@ -8,11 +8,12 @@ namespace MetroidDX.Enemies.AI
     {
         #region Properties
         [SerializeField] protected float floorAware, wallAware, fallAware;
+        [SerializeField] float rotationTime = .1f;
         [SerializeField] protected LayerMask groundLayer;
         [SerializeField] protected Transform floorCorner, groundUnder, fallCheck;
         private Vector2 movementDir;
         private WalkBehaviour walkBehaviour = WalkBehaviour.OnWalk;
-        private bool fall;
+        private bool isFalling;
         private bool IsWalking => walkBehaviour == WalkBehaviour.OnWalk;
         #endregion
         #region Unity Methods
@@ -42,7 +43,7 @@ namespace MetroidDX.Enemies.AI
         }
         protected void Update()
         {
-            if (!fall)
+            if (!isFalling)
             {
                 movementDir = transform.right;
                 RaycastHit2D edgeHit = Physics2D.Raycast(groundUnder.position, -transform.up, floorAware, groundLayer);
@@ -50,23 +51,17 @@ namespace MetroidDX.Enemies.AI
 
                 if (!edgeHit.collider && IsWalking)
                 {
-                    // print("EDGE DETECTED");
-
-                    base.SetVelocity(Vector2.zero);
                     walkBehaviour = WalkBehaviour.OnRotation;
                     RaycastHit2D groundHit = Physics2D.Raycast(floorCorner.position, -movementDir, floorAware, groundLayer);
                     Debug.DrawRay(floorCorner.position, -movementDir * floorAware, Color.yellow);
                     if (groundHit.collider)
-                    {
-                        transform.position = groundHit.point;
-                        transform.Rotate(new Vector3(0, 0, -90));
-                        walkBehaviour = WalkBehaviour.OnWalk;
-                    }
+                        StartCoroutine(SmoothRotation(-90, groundHit.point));
                 }
                 else
+                if (IsWalking && edgeHit.collider)
                 {
                     RaycastHit2D groundHit = Physics2D.Raycast(groundUnder.position, -transform.up, floorAware, groundLayer);
-                    if (groundHit.collider && IsWalking)
+                    if (groundHit.collider)
                     {
                         SlopeInit(groundHit);
                         CheckWall();
@@ -82,7 +77,7 @@ namespace MetroidDX.Enemies.AI
                 if (hit.collider)
                 {
                     base.SetVelocity(Vector2.zero);
-                    fall = false;
+                    isFalling = false;
                     transform.position = hit.point;
                     transform.eulerAngles = transform.up * yAngle;
                     CurrentSpeed = speed;
@@ -91,13 +86,14 @@ namespace MetroidDX.Enemies.AI
         }
         protected void FixedUpdate()
         {
-            base.SetVelocity(CurrentSpeed * movementDir);
+            if (IsWalking || isFalling)
+                base.SetVelocity(CurrentSpeed * movementDir);
         }
         #endregion
         #region Private Methods 
         private void ReactToMissileImpact(Vector2 pos)
         {
-            if (fall)
+            if (isFalling)
                 return;
 
             if (transform.eulerAngles.z != 0 && isVisible)
@@ -109,7 +105,7 @@ namespace MetroidDX.Enemies.AI
         }
         private void Fall()
         {
-            fall = true;
+            isFalling = true;
             movementDir = Vector2.down;
             CurrentSpeed *= 7;
         }
@@ -132,15 +128,29 @@ namespace MetroidDX.Enemies.AI
                 if (wallAngle % 180 == 0)
                     wallInFront = true;
             }
-
             if (wallInFront)
             {
-                // print("WALL DETECTED");
-                base.SetVelocity(Vector2.zero);
-
-                transform.Rotate(new Vector3(0, 0, 90), Space.Self);
-                transform.position = wallHit.point;
+                walkBehaviour = WalkBehaviour.OnRotation;
+                StartCoroutine(SmoothRotation(90, wallHit.point));
             }
+        }
+        IEnumerator SmoothRotation(float target, Vector2 positionTarget)
+        {
+            float speedAux = CurrentSpeed;
+            CurrentSpeed = 0;
+            float current = transform.eulerAngles.z;
+            float elapsedTime = 0;
+            target += current;
+            while (elapsedTime < rotationTime)
+            {
+                float newZEulerAngle = Mathf.Lerp(current, target, elapsedTime / rotationTime);
+                transform.eulerAngles = new Vector3(0, 0, newZEulerAngle);
+                yield return new WaitForEndOfFrame();
+                elapsedTime += Time.deltaTime;
+            }
+            transform.position = positionTarget;
+            CurrentSpeed = speedAux;
+            walkBehaviour = WalkBehaviour.OnWalk;
         }
         #endregion
     }

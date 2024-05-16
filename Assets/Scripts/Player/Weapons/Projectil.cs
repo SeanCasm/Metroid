@@ -56,16 +56,17 @@ namespace MetroidDX.Player.Weapon
                     rejected = shield.CheckRejection(this);
                     if (!collided && rejected)
                     {
+                        RejectImpact(impactPoint);
+                    }
+                    else if (!collided && !reject)
+                    {
                         InstantiateImpactAndConfig(impactPoint);
-                        Reject();
                         BackToGun();
                     }
                 }
                 else if (health == null)
                 {
-                    InstantiateImpactAndConfig(impactPoint);
-                    Reject();
-                    BackToGun();
+                    RejectImpact(impactPoint);
                 }
                 else if (health != null)
                 {
@@ -77,6 +78,13 @@ namespace MetroidDX.Player.Weapon
                 return;
             }
             else CheckCollisions(collision);
+
+            void RejectImpact(Vector2 impactPoint)
+            {
+                InstantiateImpactAndConfig(impactPoint);
+                Reject();
+                BackToGun();
+            }
         }
 
         protected void CheckCollisions(Collider2D collision)

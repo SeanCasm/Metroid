@@ -33,8 +33,8 @@ namespace MetroidDX.Enemies
         public bool freezed { get; set; }
         public Dictionary<string, bool> DefaultInvulnerabilities => defaultInv;
         private Dictionary<string, bool> defaultInv = new();
+        private Dictionary<int, Burn> burnCoroutines = new();
         private bool isInside;
-        private Coroutine burnCoroutine;
         private Collider2D playerBox;
 
         #region Unity methods
@@ -250,7 +250,7 @@ namespace MetroidDX.Enemies
             }
         }
 
-        public IEnumerator HitByBurn(int amount, float rate, float time = 999)
+        public IEnumerator HitByBurn(int amount, float rate, int originId, float time = 999)
         {
             float elapsedTime = 0;
             while (elapsedTime <= time)
@@ -261,32 +261,43 @@ namespace MetroidDX.Enemies
                 if (!audioSource.isPlaying)
                     audioSource.Play();
             }
+            burnCoroutines.Remove(originId);
         }
 
-        public bool TakeByBurn(int amount, float rate, float time = 999, BurnType burnType = BurnType.Another)
+        public bool TakeByBurn(int amount, float rate, Burn burnClass, float time = 999)
         {
-            switch (burnType)
+            switch (burnClass.burnType)
             {
                 case BurnType.Another:
                     break;
                 case BurnType.Laser:
                     if (!inv.laser)
                     {
-                        burnCoroutine = StartCoroutine(HitByBurn(amount, rate, time));
+                        AddBurnCoroutine();
                         return true;
                     }
                     break;
                 case BurnType.Lava:
-                    burnCoroutine = StartCoroutine(HitByBurn(amount, rate, time));
+                    AddBurnCoroutine();
                     return true;
             }
             return false;
+
+            void AddBurnCoroutine()
+            {
+                int originId = burnClass.originId;
+                burnClass.BurnCoroutineAssociated = StartCoroutine(HitByBurn(amount, rate, originId, time));
+                burnCoroutines.Add(burnClass.originId, burnClass);
+            }
         }
 
-        public void StopBurn()
+        public void StopBurn(int id)
         {
-            if (burnCoroutine != null)
-                StopCoroutine(burnCoroutine);
+            if (burnCoroutines.ContainsKey(id))
+            {
+                StopCoroutine(burnCoroutines[id].BurnCoroutineAssociated);
+                burnCoroutines.Remove(id);
+            }
         }
         #endregion
     }

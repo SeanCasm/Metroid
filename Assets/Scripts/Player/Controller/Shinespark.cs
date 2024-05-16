@@ -190,7 +190,8 @@ namespace MetroidDX.Player
             rb.gravityScale = 0;
             HandCannonInput.instance.SetFire(false);
             StartTail();
-            health.TakeByBurn(1, damageRate, burnType: BurnType.Another);
+            Burn burn = new(gameObject.GetInstanceID(), BurnType.Another);
+            health.TakeByBurn(1, damageRate, burn);
             GameEvents.instance.Shinespark(true);
             StartCoroutine(nameof(StartUpdate));
             StartCoroutine(nameof(StartFixedUpdate));
@@ -319,7 +320,7 @@ namespace MetroidDX.Player
             }
             if (isOnSlope)
             {
-                health.StopBurn();
+                health.StopBurn(gameObject.GetInstanceID());
                 ResetShine();
                 DisableShinespark();
                 SparkState = ShinesparkState.Charged;
@@ -331,7 +332,7 @@ namespace MetroidDX.Player
         }
         void Stop()
         {
-            health.StopBurn();
+            health.StopBurn(gameObject.GetInstanceID());
             OnCollision();
             Invoke(nameof(DisableShinespark), 1.1f);
             health.Take(impactDamage);

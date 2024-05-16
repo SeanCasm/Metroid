@@ -5436,9 +5436,33 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 3250654460653214929}
+        m_TargetAssemblyTypeName: MetroidDX.Enemies.HeatBodyShield, Assembly-CSharp
+        m_MethodName: DestroyShield
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   OnDeathLate:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2382294272063381946}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   inv:
     missiles: 0
     supers: 0
@@ -5664,6 +5688,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bc6a6148d8987cb41a12a310d7bc7763, type: 3}
+--- !u!114 &3250654460653214929 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3595956914905023786, guid: bc6a6148d8987cb41a12a310d7bc7763, type: 3}
+  m_PrefabInstance: {fileID: 2088476987780766203}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfa97c93d1466c649843d48037093a9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!58 &3340942804060583673 stripped
 CircleCollider2D:
   m_CorrespondingSourceObject: {fileID: 3649792590970990338, guid: bc6a6148d8987cb41a12a310d7bc7763, type: 3}

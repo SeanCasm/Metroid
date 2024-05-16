@@ -19,7 +19,7 @@ namespace MetroidDX.Enemies
             currentResistence = resistence;
             material = GetComponent<SpriteRenderer>().material;
         }
-        void DestroyShield()
+        public void DestroyShield()
         {
             onDisabled?.Invoke();
             Destroy(gameObject);
@@ -76,12 +76,12 @@ namespace MetroidDX.Enemies
                 WeaponType.Bomb => hittableBy.bombs,
                 WeaponType.PoweBomb => hittableBy.powerBombs,
                 WeaponType.Spazer => hittableBy.spazer,
-                _ => true,
+                _ => false,
             };
             if (canHit)
                 OnHit(projectil.Damage);
 
-            return canHit;
+            return !canHit;
         }
     }
 }

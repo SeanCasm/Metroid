@@ -5,6 +5,8 @@ using MetroidDX.Game;
 using MetroidDX.Data;
 using MetroidDX.Events;
 using MetroidDX.Enemies;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace MetroidDX.Player
 {
@@ -28,7 +30,8 @@ namespace MetroidDX.Player
         public bool Invulnerable { get; set; }
         public bool freezed { get; set; }
         private bool freezeInvulnerablility;
-        private Coroutine healingCoroutine, burnCoroutine, reserveFill;
+        private Coroutine healingCoroutine, reserveFill;
+        private Dictionary<int, Burn> burnCoroutines = new();
         public bool IsFullHealth => HealthRounds * MyHealth == HealthRounds * maxHealth;
         public bool unFreezing { get; set; }
         #endregion
@@ -40,7 +43,7 @@ namespace MetroidDX.Player
             audioSource = GetComponent<AudioSource>();
             player = GetComponent<PlayerController>();
             _renderer = GetComponentInChildren<SpriteRenderer>();
-            PlayerEvents.current.OnVariaSelected += StopBurn;
+            PlayerEvents.current.OnVariaSelected += VariaSuitSelected;
         }
         private void OnEnable()
         {
@@ -174,42 +177,72 @@ namespace MetroidDX.Player
                 SetDamage(amount);
             }
         }
-        public IEnumerator HitByBurn(int amount, float rate, float time = 999)
+        public IEnumerator HitByBurn(int amount, float rate, int originId, float time = 999)
         {
             float elapsedTime = 0;
             while (elapsedTime <= time)
             {
-                Damage(amount, true);
+                if (Time.timeScale > 0)
+                {
+                    if (!audioSource.isPlaying)
+                    {
+                        if (audioSource.clip != damageClip)
+                            audioSource.clip = damageClip;
+
+                        audioSource.Play();
+                    }
+                    Damage(amount, true);
+                }
                 yield return new WaitForSeconds(rate);
                 elapsedTime += rate;
-                if (!audioSource.isPlaying)
-                {
-                    if (audioSource.clip != damageClip)
-                        audioSource.clip = damageClip;
-                    audioSource.Play();
-                }
             }
+            burnCoroutines.Remove(originId);
         }
-        public bool TakeByBurn(int amount, float rate, float time = 999, BurnType burnType = BurnType.Another)
+        public bool TakeByBurn(int amount, float rate, Burn burnClass, float time = 999)
         {
-            if (burnType == BurnType.Lava)
+            if (burnClass.burnType == BurnType.Lava)
             {
                 if (!skinSwapper.IsUsingVaria)
                 {
-                    burnCoroutine = StartCoroutine(HitByBurn(amount, rate, time));
+                    AddBurnCoroutine();
                     return true;
                 }
             }
             else
             {
-                burnCoroutine = StartCoroutine(HitByBurn(amount, rate, time));
+                AddBurnCoroutine();
             }
             return false;
+
+            void AddBurnCoroutine()
+            {
+                int originId = burnClass.originId;
+                burnClass.BurnCoroutineAssociated = StartCoroutine(HitByBurn(amount, rate, originId, time));
+                burnCoroutines.Add(burnClass.originId, burnClass);
+            }
         }
-        public void StopBurn()
+        public void StopBurn(int id)
         {
-            if (burnCoroutine != null)
-                StopCoroutine(burnCoroutine);
+            if (burnCoroutines.ContainsKey(id))
+            {
+                StopCoroutine(burnCoroutines[id].BurnCoroutineAssociated);
+                burnCoroutines.Remove(id);
+            }
+        }
+        public void VariaSuitSelected(bool isSelected)
+        {
+            if (isSelected)
+            {
+                List<Burn> burningByLavaCoroutines = burnCoroutines
+                                            .Values
+                                            .Where(x => x.burnType == BurnType.Lava)
+                                            .ToList();
+                burningByLavaCoroutines.ForEach(item =>
+                {
+                    StopCoroutine(item.BurnCoroutineAssociated);
+                    burnCoroutines.Remove(item.originId);
+                });
+            }
         }
         /// <summary>
         /// Adds health points to player health count
@@ -336,6 +369,7 @@ namespace MetroidDX.Player
         public override void SetDide(float side)
         {
         }
+
         #endregion
     }
 }

@@ -18,7 +18,8 @@ namespace MetroidDX.Game.Interactable
                 var slowableInterface = other.GetComponentInParent<ISlowable>();
 
                 slowableInterface?.ApplySlow(slowApplied);
-                burnableInterface?.TakeByBurn(1, rateInSeconds, burnType: BurnType.Laser);
+                Burn burn = new(gameObject.GetInstanceID(), BurnType.Laser);
+                burnableInterface?.TakeByBurn(1, rateInSeconds, burn);
 
                 int id = other.GetInstanceID();
                 slowable.Add(id, slowableInterface);
@@ -30,12 +31,14 @@ namespace MetroidDX.Game.Interactable
                 var slowableInterface = other.GetComponent<ISlowable>();
 
                 slowableInterface?.ApplySlow(slowApplied);
-                burnableInterface?.TakeByBurn(1, rateInSeconds, burnType: BurnType.Laser);
+                Burn burn = new(gameObject.GetInstanceID(), BurnType.Laser);
+                burnableInterface?.TakeByBurn(1, rateInSeconds, burn);
 
                 int id = other.GetInstanceID();
                 slowable.Add(id, slowableInterface);
                 burnable.Add(id, burnableInterface);
             }
+
         }
         private void OnTriggerExit2D(Collider2D other)
         {
@@ -51,7 +54,7 @@ namespace MetroidDX.Game.Interactable
                 if (burnable.ContainsKey(id))
                 {
                     var value = burnable[id];
-                    value?.StopBurn();
+                    value?.StopBurn(gameObject.GetInstanceID());
                     burnable.Remove(id);
                 }
             }
@@ -59,7 +62,7 @@ namespace MetroidDX.Game.Interactable
         void DisableEffects()
         {
             slowable.Values.ToList().ForEach(s => s.RevokeSlow());
-            burnable.Values.ToList().ForEach(b => b.StopBurn());
+            burnable.Values.ToList().ForEach(b => b.StopBurn(gameObject.GetInstanceID()));
         }
         private void OnDisable()
         {

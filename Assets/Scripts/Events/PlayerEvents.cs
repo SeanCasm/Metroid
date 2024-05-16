@@ -10,7 +10,7 @@ namespace MetroidDX.Events
         public event Action OnCrystalFlash;
         public event Action<bool> OnFreezed;
         public event Func<bool> OnHealthFlash;
-        public event Action OnVariaSelected;
+        public event Action<bool> OnVariaSelected;
         public event Action<bool, ISlowable> OnGravitySelected;
         private void Start()
         {
@@ -20,9 +20,9 @@ namespace MetroidDX.Events
         {
             OnVulnerable?.Invoke();
         }
-        public void VariaSelected()
+        public void VariaSelected(bool isSelected)
         {
-            OnVariaSelected?.Invoke();
+            OnVariaSelected?.Invoke(isSelected);
         }
         public void GravitySelected(bool selected, ISlowable slowable)
         {

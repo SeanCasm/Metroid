@@ -15,6 +15,7 @@ public class Map : MonoBehaviour
 {
     [SerializeField] Pause pause;
     [SerializeField] float movementSpeed, newOrthoSize = 29;
+    [SerializeField] float timeToResetCameraPosition = .25f;
     [SerializeField] UnityEvent back, enable;
     [SerializeField] GameObject upArrow, rightArrow, downArrow, leftArrow;
     [SerializeField] TextMeshProUGUI zoneNameField;
@@ -134,7 +135,7 @@ public class Map : MonoBehaviour
         if (context.started)
         {
             StopAllCoroutines();
-            trParent.position = pointer.position;
+            StartCoroutine(MoveSmoothly(pointer.position));
         }
     }
 
@@ -147,6 +148,17 @@ public class Map : MonoBehaviour
     {
         if (!audioSource.isPlaying)
             audioSource.Play();
+    }
+    IEnumerator MoveSmoothly(Vector3 target)
+    {
+        float elapsedTime = 0;
+        while (elapsedTime < timeToResetCameraPosition)
+        {
+            trParent.position = Vector2.Lerp(transform.position, target, elapsedTime / timeToResetCameraPosition);
+            yield return new WaitForEndOfFrame();
+            elapsedTime += Time.deltaTime;
+        }
+        trParent.position = target;
     }
     IEnumerator MoveAD(float x)
     {

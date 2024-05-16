@@ -1,4 +1,3 @@
-using System.Collections;
 using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Game.Scenario
@@ -11,20 +10,21 @@ namespace MetroidDX.Game.Scenario
         JumpController jumpController;
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.CompareTag("Player"))
+            if (other.CompareTag(Utilities.playerTag))
             {
                 burnable ??= other.GetComponentInParent<PlayerHealth>();
                 if (!jumpController)
                     jumpController = other.GetComponentInParent<JumpController>();
                 jumpController.CanJump = false;
-                burnable.TakeByBurn(damage, rate, burnType: BurnType.Another);
+                Burn burn = new(gameObject.GetInstanceID(), BurnType.Another);
+                burnable.TakeByBurn(damage, rate, burn);
             }
         }
         private void OnTriggerExit2D(Collider2D other)
         {
-            if (other.CompareTag("Player"))
+            if (other.CompareTag(Utilities.playerTag))
             {
-                burnable.StopBurn();
+                burnable.StopBurn(gameObject.GetInstanceID());
                 burnable = null;
                 jumpController.CanJump = true;
                 StopAllCoroutines();

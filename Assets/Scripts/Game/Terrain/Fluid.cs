@@ -12,8 +12,7 @@ namespace MetroidDX.Game.Scenario
         [SerializeField, Range(0, .16f)] float distance = .03f;
         [SerializeField, Range(0, 10)] float time = .5f;
         private LinearInterpolation linearInerpolation;
-        protected SkinSwapper skinSwapper;
-        bool playerInside;
+        protected bool playerInside;
         protected void Start()
         {
             if (waves)

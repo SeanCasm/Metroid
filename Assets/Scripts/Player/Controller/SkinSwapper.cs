@@ -47,9 +47,9 @@ namespace MetroidDX.Player
         public void SetVariaSuit(bool equip)
         {
             varia.equipped = equip;
+            PlayerEvents.current.VariaSelected(equip);
             if (equip)
             {
-                PlayerEvents.current.VariaSelected();
                 EquipSuit(varia);
             }
             else

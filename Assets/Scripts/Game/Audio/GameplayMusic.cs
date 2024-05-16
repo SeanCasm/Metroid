@@ -7,7 +7,7 @@ namespace MetroidDX.Audio
     {
         public static GameplayMusic current;
 
-        [SerializeField] AudioClip deathMusic;
+        [SerializeField] AudioClip deathMusic, bossTrack;
         private bool halfVolume;
         private void Awake()
         {
@@ -44,9 +44,14 @@ namespace MetroidDX.Audio
             audioSource.volume = audioSource.volume * 2;
             halfVolume = false;
         }
+        public void PlayBossTrack()
+        {
+            audioSource.loop = true;
+            audioSource.clip = bossTrack;
+            audioSource.Play();
+        }
         public void Play(AudioClip track)
         {
-
             if (audioSource.clip == null || track.name != audioSource.clip.name)
             {
                 audioSource.loop = true;

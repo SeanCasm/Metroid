@@ -13,7 +13,7 @@ public class ToggleOnOff : MonoBehaviour
         }
         else
         {
-            selectedRect.anchoredPosition = new Vector2(125, 0);
+            selectedRect.anchoredPosition = new Vector2(175, 0);
         }
     }
 }

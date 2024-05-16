@@ -33,19 +33,10 @@ namespace MetroidDX.Enemies
         /// <param name="target">transform of the target point</param>
         public void ThrowPrefab(Transform throwPoint, Vector3 target)
         {
-            float xdistance = target.x - throwPoint.position.x;
-            xdistance = Mathf.Clamp(Mathf.Abs(xdistance), 0.02f, maxTravelDistance) * Mathf.Sign(xdistance);
-
-            float ydistance = target.y - throwPoint.position.y;
-            ydistance = Mathf.Clamp(ydistance, 0.02f, maxAltitude);
-            float throwAngle;
-            throwAngle = Mathf.Atan((ydistance + 4.905f * (timeTillHit * timeTillHit)) / xdistance);
-            float totalVelo = xdistance / (Mathf.Cos(throwAngle) * timeTillHit);
-            float xVelo, yVelo;
-            xVelo = totalVelo * Mathf.Cos(throwAngle);
-            yVelo = totalVelo * Mathf.Sin(throwAngle);
-            rigid = GetComponent<Rigidbody2D>();
-            rigid.velocity = new Vector2(xVelo, yVelo);
+            if (rigid == null)
+                rigid = GetComponent<Rigidbody2D>();
+            Vector3 velocity = Utilities.ParabolicThrow(throwPoint, target, maxTravelDistance, maxAltitude, timeTillHit);
+            rigid.velocity = velocity;
         }
     }
 }

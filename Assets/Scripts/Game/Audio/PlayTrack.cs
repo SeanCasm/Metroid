@@ -1,16 +1,21 @@
-﻿using UnityEngine;
+﻿using MetroidDX.Enemies;
+using UnityEngine;
 namespace MetroidDX.Audio
 {
     public class PlayTrack : MonoBehaviour
     {
-        [SerializeField] AudioClip track, bossTrack;
-        [SerializeField] int bossId = -1;
+        [SerializeField] AudioClip track;
         private void Start()
         {
-            if (bossId == -1 || Data.RuntimeData.instance.HasBoss(bossId))
-                GameplayMusic.current.Play(track);
-            else
-                GameplayMusic.current.Play(bossTrack);
+            var bossComponent = FindObjectOfType<Boss>();
+            if (bossComponent != null)
+            {
+                int id = bossComponent.id;
+                if (Data.RuntimeData.instance.HasBoss(id))
+                    PlayNormalTrack();
+                else
+                    GameplayMusic.current.PlayBossTrack();
+            }
         }
         public void PlayNormalTrack()
         {

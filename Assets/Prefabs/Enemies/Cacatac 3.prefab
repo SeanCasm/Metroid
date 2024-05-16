@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1070985728453682200
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2957328556390772536}
+  m_Layer: 9
+  m_Name: ground
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2957328556390772536
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1070985728453682200}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.04, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5968883911979778834}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2148619835260098274
 GameObject:
   m_ObjectHideFlags: 0
@@ -45,6 +76,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   checkerRatio: 1.12
+  timeout: 0
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -121,6 +153,7 @@ Transform:
   - {fileID: 4488869019787877935}
   - {fileID: 4796245791603910833}
   - {fileID: 1552649046995557182}
+  - {fileID: 2957328556390772536}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &5968883911979778835
@@ -220,8 +253,10 @@ MonoBehaviour:
   checkDistance: 0.125
   sideMargin: 0.016
   frontDownwardsCheck: 0.158
+  groundCheckerOrigin: {fileID: 2957328556390772536}
   canFlip: 0
   cooldownTime: 2.5
+  projectils: 5
   bulletPool: {fileID: -3236755956423578381}
 --- !u!50 &8536013034009556836
 Rigidbody2D:

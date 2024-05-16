@@ -14,6 +14,7 @@ namespace MetroidDX.Enemies
         [SerializeField, Range(.01f, .4f)] float checkDistance = .08f;
         [SerializeField, Range(.01f, .4f)] float sideMargin = .016f;
         [SerializeField, Range(.01f, 1f)] float frontDownwardsCheck = .1f;
+        [SerializeField] Transform groundCheckerOrigin;
         [SerializeField] bool canFlip;
         private Collider2D hurtbox;
         private bool wallInFront, onSlope, positionFix;
@@ -83,12 +84,12 @@ namespace MetroidDX.Enemies
         protected void CheckGround()
         {
             Bounds boxBounds = hurtbox.bounds;
-            Vector2 groundBox = new(boxBounds.center.x, boxBounds.center.y - boxBounds.extents.y * upsideDown);
+            Vector2 groundOrigin = groundCheckerOrigin.position;
             Vector2 frontRay = new(boxBounds.center.x + boxBounds.extents.x * dir, boxBounds.center.y - boxBounds.extents.y * upsideDown);
             RaycastHit2D frontHit = Physics2D.Raycast(frontRay, -transform.up, frontDownwardsCheck, groundLayer);
-            RaycastHit2D middleHit = Physics2D.Raycast(groundBox, -transform.up, checkDistance, groundLayer);
+            RaycastHit2D middleHit = Physics2D.Raycast(groundOrigin, -transform.up, checkDistance, groundLayer);
 
-            RaycastHit2D groundHit = Physics2D.BoxCast(groundBox,
+            RaycastHit2D groundHit = Physics2D.BoxCast(groundOrigin,
                 new Vector2(boxBounds.size.x - sideMargin, checkDistance),
                 0f,
                 -transform.up,
@@ -98,13 +99,13 @@ namespace MetroidDX.Enemies
 
 #if UNITY_EDITOR
             Debug.DrawRay(frontRay, -transform.up * frontDownwardsCheck, Color.yellow);
-            Debug.DrawRay(groundBox, -transform.up * checkDistance, Color.blue);
+            Debug.DrawRay(groundOrigin, -transform.up * checkDistance, Color.blue);
 
             Vector2 boxSize = new(hurtbox.bounds.size.x - sideMargin, checkDistance);
-            Debug.DrawRay(groundBox - boxSize / 2f, Vector2.right * boxSize.x, Color.green);
-            Debug.DrawRay(groundBox + boxSize / 2f, Vector2.left * boxSize.x, Color.green);
-            Debug.DrawRay(groundBox - boxSize / 2f, Vector2.up * boxSize.y, Color.green);
-            Debug.DrawRay(groundBox + boxSize / 2f, Vector2.down * boxSize.y, Color.green);
+            Debug.DrawRay(groundOrigin - boxSize / 2f, Vector2.right * boxSize.x, Color.green);
+            Debug.DrawRay(groundOrigin + boxSize / 2f, Vector2.left * boxSize.x, Color.green);
+            Debug.DrawRay(groundOrigin - boxSize / 2f, Vector2.up * boxSize.y, Color.green);
+            Debug.DrawRay(groundOrigin + boxSize / 2f, Vector2.down * boxSize.y, Color.green);
 #endif
 
             if (!frontHit.collider)

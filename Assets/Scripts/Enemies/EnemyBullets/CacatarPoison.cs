@@ -11,10 +11,10 @@ namespace MetroidDX.Enemies
         [SerializeField] int poison = 2;
         public void OnPlayerCollision(Collider2D coll)
         {
-            transform.SetParent(null);
             IBurnable playerHealth = coll.GetComponentInParent<PlayerHealth>();
-            playerHealth.TakeByBurn(poison, rate, timePoisoned);
-            Destroy(gameObject);
+            Burn burn = new(gameObject.GetInstanceID(), BurnType.Another);
+            playerHealth.TakeByBurn(poison, rate, burn, timePoisoned);
         }
+
     }
 }

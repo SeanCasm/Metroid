@@ -15,8 +15,9 @@ namespace MetroidDX.Enemies.AI
         PlayerController player;
         GameObject laserParent;
         Animator animator;
-        private void Start()
+        private new void Start()
         {
+            base.Start();
             laserParent = followerLaser.transform.parent.gameObject;
             rigid = GetComponent<Rigidbody2D>();
             animator = GetComponent<Animator>();
@@ -80,9 +81,8 @@ namespace MetroidDX.Enemies.AI
         }
         public override void OnDeath()
         {
+            Destroy(laserParent);
             attackState = AttackState.Death;
-            if (followerLaser.IsFiring)
-                followerLaser.Interrupt();
             animator.enabled = false;
             currentSpeed = 0;
             base.OnDeath();

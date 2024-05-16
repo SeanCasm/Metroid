@@ -139,4 +139,19 @@ public static class Utilities
 
         return new(x, y);
     }
+    public static Vector3 ParabolicThrow(Transform throwPoint, Vector3 target, float maxTravelDistance, float maxAltitude, float timeTillHit)
+    {
+        float xdistance = target.x - throwPoint.position.x;
+        xdistance = Mathf.Clamp(Mathf.Abs(xdistance), 0.02f, maxTravelDistance) * Mathf.Sign(xdistance);
+
+        float ydistance = target.y - throwPoint.position.y;
+        ydistance = Mathf.Clamp(ydistance, 0.02f, maxAltitude);
+        float throwAngle;
+        throwAngle = Mathf.Atan((ydistance + 4.905f * (timeTillHit * timeTillHit)) / xdistance);
+        float totalVelo = xdistance / (Mathf.Cos(throwAngle) * timeTillHit);
+        float xVelo, yVelo;
+        xVelo = totalVelo * Mathf.Cos(throwAngle);
+        yVelo = totalVelo * Mathf.Sin(throwAngle);
+        return new Vector2(xVelo, yVelo);
+    }
 }

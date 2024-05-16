@@ -117,6 +117,7 @@ Transform:
   - {fileID: 5605886154411666914}
   - {fileID: 3683604566860750840}
   - {fileID: 1081849273067371299}
+  - {fileID: 1096181936092431754}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2439020459736602654
@@ -360,6 +361,7 @@ MonoBehaviour:
   checkDistance: 0.17
   sideMargin: 0.016
   frontDownwardsCheck: 0.1
+  groundCheckerOrigin: {fileID: 1096181936092431754}
   canFlip: 1
   minAltitude: 0.32
   bulletsPool: {fileID: 8950548213099278661}
@@ -474,12 +476,44 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   checkerRatio: 1.12
+  timeout: 0
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
   playerLayer:
     serializedVersion: 2
     m_Bits: 256
+--- !u!1 &8919402515029845381
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1096181936092431754}
+  m_Layer: 9
+  m_Name: ground
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1096181936092431754
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8919402515029845381}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.046728972, y: 0.023364486, z: 0}
+  m_LocalScale: {x: 0.93457943, y: 0.93457943, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2439020459736602655}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &6556406129570554630
 PrefabInstance:
   m_ObjectHideFlags: 0

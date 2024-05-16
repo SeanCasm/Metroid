@@ -801,6 +801,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   checkerRatio: 0.8
+  timeout: 0
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -905,7 +906,6 @@ GameObject:
   - component: {fileID: 705688586313042045}
   - component: {fileID: 1958864693}
   - component: {fileID: 5099399263377872235}
-  - component: {fileID: 3058548256756023428}
   m_Layer: 0
   m_Name: Skirt
   m_TagString: Untagged
@@ -956,11 +956,11 @@ MonoBehaviour:
   detectPlayer: 1
   speed: 1.12
   attack: {fileID: 0}
-  audioMixer: {fileID: 0}
   checkDistance: 0.12
   damageRate: 0.1
+  timeToReachTarget: 0.75
   body: {fileID: 3696549503625762872}
-  linearInterpolation: {fileID: 3058548256756023428}
+  linearInterpolation: {fileID: 0}
   tail:
   - {fileID: 5255552566183986577}
   - {fileID: 8305606193202248160}
@@ -1107,42 +1107,6 @@ CircleCollider2D:
   m_Offset: {x: 0.06, y: 0}
   serializedVersion: 2
   m_Radius: 0.02
---- !u!114 &3058548256756023428
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8549007660614956873}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7ea226b1bf0349f458a6519763975a17, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  curve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!1 &9005092012734413467
 GameObject:
   m_ObjectHideFlags: 0
