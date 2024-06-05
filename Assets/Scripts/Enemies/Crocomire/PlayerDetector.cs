@@ -12,7 +12,9 @@ namespace MetroidDX.Enemies
         public GameObject Player { get; set; }
         public PlayerHealth Health { get; private set; }
         public PlayerController Controller { get; private set; }
+        public ISelectableWeapon SelectableWeapon { get; private set; }
         public float Timeout { get => timeout; }
+        public LayerMask PlayerLayerMask => playerLayer;
         public Vector3 GetPlayerTransformCenter()
         {
             return Controller.TransformCenter;
@@ -27,11 +29,24 @@ namespace MetroidDX.Enemies
             if (!Pause)
             {
                 Vector3 playerDirection = PlayerDirection(transform.position);
+                float playerDistance = 0;
+                float groundDistance = 0;
                 Vector3 currentPosition = transform.position;
                 var groundHit = Physics2D.Raycast(currentPosition, playerDirection, checkerRatio, groundLayer);
                 var playerHit = Physics2D.Raycast(currentPosition, playerDirection, checkerRatio, playerLayer);
 
-                IsDetected = groundHit.collider == null && playerHit.collider != null;
+                if (playerHit.collider)
+                    playerDistance = Vector2.Distance(playerHit.point, currentPosition);
+                if (groundHit.collider)
+                    groundDistance = Vector2.Distance(groundHit.point, currentPosition);
+
+                if (groundHit.collider != null && playerHit.collider != null && playerDistance < groundDistance)
+                    IsDetected = true;
+                else if (groundHit.collider == null && playerHit.collider != null)
+                    IsDetected = true;
+                else
+                    IsDetected = false;
+
                 if (IsDetected)
                 {
                     if (Player == null)
@@ -57,14 +72,15 @@ namespace MetroidDX.Enemies
         void GetPlayerComponents(Collider2D playerBox)
         {
             Player = Controller.gameObject;
+            SelectableWeapon = playerBox.GetComponentInParent<ISelectableWeapon>();
             Health = playerBox.GetComponentInParent<PlayerHealth>();
         }
         void OnPlayerOut()
         {
+            OnOut?.Invoke();
+            SelectableWeapon = null;
             Health = null;
             Player = null;
-
-            OnOut?.Invoke();
         }
     }
 }

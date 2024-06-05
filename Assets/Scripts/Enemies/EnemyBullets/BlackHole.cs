@@ -24,7 +24,7 @@ namespace MetroidDX.Enemies
         {
             if (!collided)
                 Direction = (playerPos - transform.position).normalized;
-            else speed = 0;
+            else Speed = 0;
         }
 
         private new void OnTriggerEnter2D(Collider2D collision)
@@ -42,7 +42,7 @@ namespace MetroidDX.Enemies
             else if (collision.CompareTag("Player"))
             {
                 PlayerKnockBack playerKnockBack = collision.GetComponent<PlayerKnockBack>();
-                playerKnockBack.TryHitPlayer(damage, transform.position.x);
+                playerKnockBack.TryHitPlayer(Damage, transform.position.x);
 
                 Anim();
             }

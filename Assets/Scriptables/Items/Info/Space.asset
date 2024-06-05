@@ -12,12 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0c5637ebf5d714458e06e6a6434bad5, type: 3}
   m_Name: Space
   m_EditorClassIdentifier: 
+  id: 14
+  category: 3
   icon: {fileID: 3051288500821414484, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
   description: 'Allows to jump multiple times in the air.
 
     Press the jump button
     continuosly to start jumping again.'
   itemName: Space jump
+  codeItemName: space_jump
   collected: 0
-  id: 9
-  category: 3
+  selected: 0
+  incompatibilities:
+  - {fileID: 11400000, guid: 4abba56fac4687a429b86f23070d4cf0, type: 2}

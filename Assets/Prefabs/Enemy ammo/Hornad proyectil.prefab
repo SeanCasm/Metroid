@@ -148,7 +148,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!114 &9154046463297135193
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -161,13 +161,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5985107c6550b24c84106a386c0c03a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 12
-  lifeTime: 5
-  startSound: {fileID: 0}
-  speed: 1.2
+  properties:
+    Speed: 1.5
+    Lifetime: 5
+    Damage: 12
+    RejectPrefab: {fileID: 1269435714947100089, guid: 9e7ee116e94e14b4f8055a62af25d361, type: 3}
+    ImpactPrefab: {fileID: 1445918874815795454, guid: e3371070540864848b55dba04588d5ad, type: 3}
+    StartSound: {fileID: 0}
+    ImpactConfig: {fileID: 0}
+  beamType: 0
   pooleable: 0
   canSurviveBeamImpact: 0
-  collisionParticles: {fileID: 1445918874815795454, guid: e3371070540864848b55dba04588d5ad, type: 3}
   onPlayerCollision:
     m_PersistentCalls:
       m_Calls: []
@@ -183,6 +187,6 @@ MonoBehaviour:
     healthPrb: 0
     bigHealthPrb: 0.498
     refull: 0
-  timeTillHit: 0.35
-  maxTravelDistance: 0.85
-  maxAltitude: 0.25
+  timeTillHit: 0.65
+  maxTravelDistance: 1.12
+  maxAltitude: 0.64

@@ -12,11 +12,11 @@ namespace MetroidDX.Enemies
             {
                 IFreezeable ifreezeable = other.GetComponentInParent<IFreezeable>();
                 ifreezeable.FreezeMe();
-                BackToShootPoint();
+                BackToGun();
             }
             else if (other.CompareTag("Suelo"))
             {
-                BackToShootPoint();
+                BackToGun();
             }
         }
     }

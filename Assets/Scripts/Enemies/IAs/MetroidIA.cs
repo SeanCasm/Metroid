@@ -5,40 +5,46 @@ namespace MetroidDX.Enemies.AI
     public class MetroidIA : EnemyBase
     {
         [Header("Configuration")]
+        [SerializeField] float slowAppliedToPlayer = .15f;
         [SerializeField] float damageRate;
         [SerializeField] float catchRadius;
         [SerializeField] int drainAmount = 1;
         [SerializeField] Transform catchPlayer;
         [SerializeField] LayerMask playerLayer;
-        private bool onPlayer, followPlayer, draining;
-        private bool canCheck;
+        private bool onPlayer, draining;
+        private bool canCheck, slowApplied;
+        private Vector2 playerDirection = Vector2.zero;
         private IBurnable pHealth;
+        ISlowable playerSlowable;
+        SlowData slowData;
         private new void Awake()
         {
             base.Awake();
+            slowData = new(SlowType.Enemy, slowAppliedToPlayer);
             pHealth = FindObjectOfType<PlayerHealth>();
             Anim.speed = 0;
+            CurrentSpeed = 0;
         }
         private new void OnEnable()
         {
             base.OnEnable();
-            pDetect.OnDetection += EnableComp;
+            pDetect.OnDetection += PlayerDetected;
         }
         private void OnDisable()
         {
-            pDetect.OnDetection -= EnableComp;
+            pDetect.OnDetection -= PlayerDetected;
             StopBurn();
         }
         private void Update()
         {
             if (canCheck && Time.timeScale > 0)
             {
-                var hit = Physics2D.OverlapCircle(catchPlayer.position, catchRadius, playerLayer);
-                onPlayer = hit != null;
+                onPlayer = IsPlayerInsideCatchRadious();
                 if (onPlayer && !draining)
                 {
+                    draining = true;
                     Damage();
-                    Anim.SetFloat("Anim speed", 2f);
+                    Anim.SetFloat("animSpeed", 2f);
                 }
                 else if (!onPlayer)
                 {
@@ -46,47 +52,60 @@ namespace MetroidDX.Enemies.AI
                         StopBurn();
                     draining = false;
                     CancelInvoke(nameof(Damage));
-                    Anim.SetFloat("Anim speed", 1f);
+                    Anim.SetFloat("animSpeed", 1f);
                 }
-                Vector3 position = pDetect.GetPlayerTransformCenter();
-
-                if ((pDetect.IsDetected || followPlayer) && !onPlayer)
-                {
-                    followPlayer = true;
-                    transform.position = Vector2.MoveTowards(transform.position, position, CurrentSpeed * Time.deltaTime);
-                }
-                else if (onPlayer)
-                {
-                    transform.position = position;
-                }
+                Move();
             }
         }
-        private void EnableComp()
+        bool IsPlayerInsideCatchRadious()
         {
-            Anim.speed = 1;
+            Collider2D hit = Physics2D.OverlapCircle(catchPlayer.position, catchRadius, playerLayer);
+            return hit != null && Vector2.Distance(catchPlayer.position, hit.bounds.center) < .04f;
+        }
+        void Move()
+        {
+            if (pDetect.IsDetected)
+                playerDirection = pDetect.PlayerDirection(catchPlayer.position);
+        }
+        private void FixedUpdate()
+        {
+            if (pDetect.IsDetected && !onPlayer)
+                base.SetVelocity(CurrentSpeed * playerDirection);
+            else if (onPlayer)
+                base.SetVelocity(pDetect.Controller.Rigid.velocity);
+        }
+        private void PlayerDetected()
+        {
+            Anim.SetFloat("animSpeed", 1f);
         }
         private void Attack()
         {
             canCheck = true;
+            CurrentSpeed = speed;
         }
         public void OnFreeze(bool freezed)
         {
             canCheck = !freezed;
-            onPlayer = false;
+            if (draining)
+                StopBurn();
+            draining = onPlayer = false;
+            Anim.SetFloat("animSpeed", 0);
         }
         public void Knockout(int time)
         {
-            onPlayer = canCheck = false;
-            Anim.SetFloat("Anim speed", 1);
+            if (draining)
+                StopBurn();
+            draining = onPlayer = canCheck = false;
+            Anim.SetFloat("animSpeed", 1);
             Anim.SetBool("Knockout", true);
             CurrentSpeed = 0;
-            StopBurn();
             Anim.speed = 1;
             Invoke(nameof(StopKnockout), time);
         }
         void StopKnockout()
         {
             Anim.SetBool("Knockout", false);
+            Anim.SetFloat("animSpeed", 1);
         }
         void Animation_RestartCheck()
         {
@@ -96,14 +115,21 @@ namespace MetroidDX.Enemies.AI
         void StopBurn()
         {
             pHealth.StopBurn(gameObject.GetInstanceID());
+            if (slowApplied)
+            {
+                slowApplied = false;
+                playerSlowable?.RevokeSlow(slowData);
+            }
         }
 
         void Damage()
         {
             enemyHealth.Take(-drainAmount / 2);
+            playerSlowable ??= pDetect.Player.GetComponent<ISlowable>();
+            playerSlowable.ApplySlow(slowData);
+            slowApplied = true;
             Burn burn = new(gameObject.GetInstanceID(), BurnType.Another);
             pHealth.TakeByBurn(drainAmount, damageRate, burn);
-            draining = true;
         }
     }
 }

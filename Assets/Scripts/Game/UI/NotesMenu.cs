@@ -1,111 +1,141 @@
-using System.Collections;
 using System.Collections.Generic;
 using TMPro;
-using UnityEngine.UI;
-using System.Linq;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using MetroidDX.GameInput;
+using MetroidDX.Scriptables;
+using MetroidDX.Player;
+using System.Linq;
+using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 
 namespace MetroidDX.Game.UI
 {
     public class NotesMenu : MonoBehaviour
     {
+        [SerializeField] ItemManager itemManager;
         [SerializeField] AudioSource audioSource;
-        [SerializeField] ItemInfoContainer itemInfoContainer;
-        [Header("Fields for description panel")]
-        [SerializeField] TextMeshProUGUI itemName;
-        [SerializeField] TextMeshProUGUI itemDescriptionPanel;
-        [Header("Fields for list panel")]
-        [SerializeField] GameObject sampleButton;
-        [SerializeField] GameObject content;
+        [SerializeField] TextMeshProUGUI itemNameField;
+        [SerializeField] TextMeshProUGUI categoryField;
+        [SerializeField] TextMeshProUGUI itemDescriptionField;
+        [SerializeField] ItemSelectable sampleItemSelectableOnScene;
+        [SerializeField] Transform itemListContainer;
         [SerializeField] Animator leftArrow, rightArrow;
-        [Header("Panel layout")]
-        [SerializeField] int itemsCapacity = 12;
-        [SerializeField] int pages = 2;
-        private List<List<ItemUI>> itemPages = new List<List<ItemUI>>();
-        private InputActionMap notesActions;
-        private GameObject currentItem;
-        private int currentPage = 0;
-        private void OnEnable()
-        {
-            notesActions = BaseGameInput.current.GetActionMap("Notes");
-            notesActions.FindAction("Navigation").started += OnNavigation;
 
-            notesActions.Enable();
-            if (!currentItem)
-                FirstSelect();
-        }
-        private void OnDisable()
+        private ItemInfo.Group currentCategory;
+        private Dictionary<ItemInfo.Group, List<ItemSelectable>> currentGroupedItems = new();
+        private void Init()
         {
-            notesActions.FindAction("Navigation").started -= OnNavigation;
-            notesActions.Disable();
-            currentItem = null;
+            PopulateItemListPage();
+            SetListCategoryContent();
+
+            sampleItemSelectableOnScene.gameObject.SetActive(false);
         }
 
-        public Dictionary<int, ItemUI> InitDefaultPanel(List<ItemInfo> items, Dictionary<int, ItemUI> itemsMap)
+        private void PopulateItemListPage()
         {
-            List<ItemUI> panelList = new List<ItemUI>();
-
-            items.ForEach(i =>
+            foreach (ItemInfo.Group category in System.Enum.GetValues(typeof(ItemInfo.Group)))
             {
-                GameObject newItem = Instantiate(sampleButton, Vector3.zero, Quaternion.identity, content.transform);
-                ItemUI itemUI = new ItemUI(newItem, i);
+                List<ItemStatusOnInventory> items = itemManager.GetItemsByCategory(category);
 
-                var eventTrigger = newItem.GetComponent<EventTrigger>();
-                EventTrigger.Entry entry = new EventTrigger.Entry();
-                entry.eventID = EventTriggerType.Select;
-                entry.callback.AddListener(
-                    data =>
+                if (items.Count > 0)
+                {
+                    foreach (ItemStatusOnInventory item in items)
                     {
-                        itemName.text = i.itemName;
-                        itemDescriptionPanel.text = i.description;
+                        CreateButton(item);
                     }
-                );
-                eventTrigger.triggers.Add(entry);
-                panelList.Add(itemUI);
-
-                if (i.collected)
-                {
-                    itemUI.ShowIcon();
-                    itemUI.ShowName();
-                }
-                else
-                {
-                    itemUI.HideName();
-                    itemUI.button.interactable = false;
-                }
-            });
-            content.transform.DetachChildren();
-            sampleButton.SetActive(false);
-            var query = panelList.GroupBy(item => item.itemInfo.category);
-            List<ItemUI> queryList = new();
-            foreach (var i in query)
-            {
-                foreach (var j in i)
-                {
-                    j.refObject.transform.SetParent(content.transform);
-                    itemsMap.Add(j.itemInfo.id, j);
-                    queryList.Add(j);
                 }
             }
-
-            for (int i = 0; i < pages; i++)
-            {
-                int startIndex = itemsCapacity * i;
-                int endIndex = Mathf.Min(startIndex + itemsCapacity, queryList.Count);
-                itemPages.Add(queryList.GetRange(startIndex, endIndex - startIndex));
-            }
-            itemPages.ForEach(page =>
-            {
-                page.ForEach(item => item.refObject.SetActive(false));
-            });
-            return itemsMap;
         }
+        void SetListCategoryContent()
+        {
+            currentCategory = currentGroupedItems.Keys.ToList()[0];
+            ItemSelectable currentItem = GetFirstInteractable(currentCategory);
+            ShowContent();
+            if (currentItem != null)
+                UpdateEventSystemtSelectedGameObject(currentItem.gameObject);
+        }
+        void UpdateButton(ItemStatusOnInventory item)
+        {
+            ItemInfo scriptableReference = item.scriptableObjectRef;
+            var itemInstantiated = currentGroupedItems[scriptableReference.Category].FirstOrDefault(v => v.CodeItemName == scriptableReference.CodeItemName);
+            if (itemInstantiated != null)
+            {
+                itemInstantiated.Init(item, itemNameField, itemDescriptionField);
+                itemInstantiated.GetComponent<Button>().interactable = itemInstantiated.Collected;
+            }
+        }
+        void CreateButton(ItemStatusOnInventory item)
+        {
+            ItemInfo scriptableReference = item.scriptableObjectRef;
 
-        private void OnNavigation(InputAction.CallbackContext context)
+            var category = scriptableReference.Category;
+            if (!currentGroupedItems.ContainsKey(category))
+                currentGroupedItems.Add(category, new List<ItemSelectable>());
+
+            ItemSelectable newItem = Instantiate(sampleItemSelectableOnScene, transform.position, Quaternion.identity, itemListContainer);
+            newItem.gameObject.SetActive(true);
+            newItem.Init(item, itemNameField, itemDescriptionField);
+            newItem.GetComponent<Button>().interactable = newItem.Collected;
+
+            currentGroupedItems[category].Add(newItem);
+
+            newItem.gameObject.SetActive(true);
+        }
+        private void ShowItemListCategory(ItemInfo.Group itemCategory)
+        {
+            if (currentGroupedItems.ContainsKey(itemCategory))
+            {
+                currentGroupedItems[itemCategory].ForEach(v => v.gameObject.SetActive(true));
+                var differentItemGroups = currentGroupedItems.Keys
+                                                .Where(k => k != itemCategory)
+                                                .ToList();
+                differentItemGroups.ForEach(v => currentGroupedItems[v]
+                                .ForEach(l => l.gameObject.SetActive(false)));
+            }
+        }
+        private void UpdatePanel(int dir)
+        {
+            currentCategory = UpdateCategory(currentCategory, dir);
+            ItemSelectable currentItem = GetFirstInteractable(currentCategory);
+            ShowContent();
+            if (currentItem != null)
+                UpdateEventSystemtSelectedGameObject(currentItem.gameObject);
+        }
+        void UpdateEventSystemtSelectedGameObject(GameObject selected)
+        {
+            if (selected != null)
+                EventSystem.current.SetSelectedGameObject(selected);
+        }
+        void ShowContent()
+        {
+            categoryField.text = currentCategory.ToString();
+            ShowItemListCategory(currentCategory);
+        }
+        public void AddItem(ItemStatusOnInventory item)
+        {
+            if (currentGroupedItems.Count == 0)
+                Init();
+
+            UpdateButton(item);
+        }
+        private ItemSelectable GetFirstInteractable(ItemInfo.Group itemCategory)
+        {
+            return currentGroupedItems[itemCategory].FirstOrDefault(v => v.Collected);
+        }
+        private ItemInfo.Group UpdateCategory(ItemInfo.Group itemCategory, int amount)
+        {
+            int currentCategoryIndex = currentGroupedItems.ToList().FindIndex(k => k.Key == itemCategory);
+            currentCategoryIndex += amount;
+            int totalKeys = currentGroupedItems.Keys.Count;
+            if (currentCategoryIndex >= totalKeys)
+                currentCategoryIndex = 0;
+            else if (currentCategoryIndex < 0)
+                currentCategoryIndex = totalKeys - 1;
+
+            return currentGroupedItems.Keys.ToArray()[currentCategoryIndex];
+        }
+        public void OnNavigation(InputAction.CallbackContext context)
         {
             Vector2 dir = context.ReadValue<Vector2>();
             audioSource.Play();
@@ -119,83 +149,6 @@ namespace MetroidDX.Game.UI
                 UpdatePanel(-1);
                 leftArrow.SetTrigger("Start");
             }
-        }
-
-        public void UpdatePanel(int dir)
-        {
-            int newPage = 0;
-            if (currentPage + dir < 0)
-                newPage = pages - 1;
-            else if (currentPage + dir > pages - 1)
-                newPage = 0;
-            else
-                newPage = currentPage + dir;
-            if (newPage != currentPage)
-                itemPages[currentPage].ForEach(i => i.refObject.SetActive(false));
-            currentPage = newPage;
-            itemPages[currentPage].ForEach(i => i.refObject.SetActive(true));
-            Button b = itemPages[currentPage].FirstOrDefault(i => i.button.interactable).button;
-            if (b)
-                EventSystem.current.SetSelectedGameObject(b.gameObject);
-        }
-
-        private ItemUI GetFirstInteractable()
-        {
-            ItemUI itemUI = itemPages[currentPage].FirstOrDefault(i => i.button.interactable);
-            return itemUI;
-        }
-        private void FirstSelect()
-        {
-            ItemUI item = GetFirstInteractable();
-            GameObject first = item.refObject;
-            EventSystem.current.SetSelectedGameObject(first);
-            itemName.text = item.itemInfo.itemName;
-            itemDescriptionPanel.text = item.itemInfo.description;
-        }
-        private void FirstSelect(ItemUI selected)
-        {
-            EventSystem.current.SetSelectedGameObject(selected.refObject);
-            itemName.text = selected.itemInfo.itemName;
-            itemDescriptionPanel.text = selected.itemInfo.description;
-
-        }
-
-        public void AddItem(ItemInfo item)
-        {
-            ItemUI panelItem = itemInfoContainer.itemsMap[item.id];
-            itemPages[currentPage].ForEach(i => i.refObject.SetActive(false));
-            int page = GetPageByItem(item.id);
-            currentPage = page;
-            itemPages[page].ForEach(i => i.refObject.SetActive(true));
-            panelItem.button.interactable = true;
-            panelItem.ShowIcon();
-            panelItem.panelItemName.text = item.itemName;
-
-            currentItem = panelItem.refObject;
-            FirstSelect(panelItem);
-        }
-        public void AddItem(int id)
-        {
-            ItemUI panelItem = itemInfoContainer.itemsMap[id];
-            panelItem.button.interactable = true;
-            panelItem.ShowIcon();
-            panelItem.ShowName();
-        }
-        private int GetPageByItem(int id)
-        {
-            for (int i = 0; i < itemPages.Count; i++)
-            {
-                ItemUI item = itemPages[i].FirstOrDefault(item => item.itemInfo.id == id);
-                if (item.button != null)
-                    return i;
-            }
-            return 0;
-        }
-
-        private void OnItemSelect()
-        {
-            itemName.text = "";
-            itemDescriptionPanel.text = "";
         }
     }
 }

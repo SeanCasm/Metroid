@@ -10,7 +10,7 @@ using MetroidDX.Data;
 
 namespace MetroidDX.Enemies
 {
-    public class EnemyHealth : Health<float>, IFreezeable, IBurnable, IInvulnerable
+    public class EnemyHealth : Health, IFreezeable, IBurnable, IInvulnerable
     {
         [SerializeField] InvulnerableFields invOnFreeze;
         [SerializeField] bool respawn = true;
@@ -156,7 +156,7 @@ namespace MetroidDX.Enemies
             hurtbox.enabled = true;
             SetDefaultInvulnerabilities();
         }
-        public override void Take(float amount)
+        public override void Take(int amount)
         {
             if (health <= 0)
                 return;

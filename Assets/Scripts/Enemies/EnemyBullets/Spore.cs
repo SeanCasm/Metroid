@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 namespace MetroidDX.Enemies
 {
@@ -9,15 +7,15 @@ namespace MetroidDX.Enemies
         private float dir = 1;
         private float timer;
         private float initialX;
-        private new void Start()
+        private new void Awake()
         {
-            base.Start();
+            base.Awake();
             initialX = transform.position.x;
             dir = Random.Range(0, 2) == 0 ? -1 : 1;
         }
         protected override void FixedUpdate()
         {
-            rigid.velocity = new Vector2(dir * speed, speed * -Parent.up.y / 2) * Time.deltaTime;
+            rigid.velocity = new Vector2(dir * Speed, Speed * -Parent.up.y / 2) * Time.deltaTime;
             if ((transform.position.x >= initialX && dir == 1)
             || (transform.position.x <= initialX && dir == -1))
             {

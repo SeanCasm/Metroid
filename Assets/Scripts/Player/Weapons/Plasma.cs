@@ -12,7 +12,7 @@ namespace MetroidDX.Player.Weapon
                 if (health == null) Reject();
                 if (health != null)
                 {
-                    TryDoDamage(damage, health, beamType);
+                    TryDoDamage(health);
                     if (rejected) Reject();
                 }
             }

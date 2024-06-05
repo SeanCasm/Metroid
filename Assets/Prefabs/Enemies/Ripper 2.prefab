@@ -182,12 +182,10 @@ MonoBehaviour:
   detectPlayer: 0
   speed: 1.8
   attack: {fileID: 0}
-  useAnimator: 0
   wallAware: 0.2
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
-  health: {fileID: 2126958589730391372}
 --- !u!50 &7529187779353539247
 Rigidbody2D:
   serializedVersion: 4
@@ -281,7 +279,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1671138251056074468, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.12
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1671138251056074468, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: m_LocalPosition.y
@@ -538,17 +536,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.18, y: 0.1}
   m_EdgeRadius: 0
---- !u!114 &2126958589730391372 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
-  m_PrefabInstance: {fileID: 5676200466554325187}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 534842691376615128}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0efbd828323091b4a8f0eae89aa660d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &6482079690300540455 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1671138251056074468, guid: 270d2a303514dae408b1fc32378c6829, type: 3}

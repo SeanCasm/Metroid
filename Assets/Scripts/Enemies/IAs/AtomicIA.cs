@@ -1,94 +1,66 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace MetroidDX.Enemies.AI
 {
-    public class AtomicIA : EnemyBase
+    public class AtomicIA : ViolaAI
     {
-        [SerializeField] float fadeSpeed;
-        [SerializeField] float distanceToExplode;
-        [SerializeField] float movementArea = 2f;
-        [SerializeField] Material explosionMaterial;
-        private SpriteRenderer spriteRenderer;
-        private Vector2 currentDirection;
-        private List<PatrolMovement> movement = new();
-        private Vector3 initialPos;
-        private int movementIndex;
-        private struct PatrolMovement
+        [SerializeField] protected float cooldownTime;
+        [SerializeField] protected Pool pool;
+        bool isChangingDirection;
+        Vector2 playerDirection;
+        float elapsedTime;
+        protected Coroutine attackCoroutine;
+        protected override void OnEnable()
         {
-            public Vector3 Dir { get; private set; }
-            public float Time { get; private set; }
-            public PatrolMovement(Vector3 dir, float time)
-            {
-                Dir = dir;
-                Time = time;
-            }
+            pDetect.OnDetection += Attack;
+            pDetect.OnOut += StopAttack;
         }
-        private new void Awake()
+        private new void OnDisable()
         {
-            base.Awake();
-            initialPos = transform.position;
-            spriteRenderer = GetComponent<SpriteRenderer>();
-            for (int i = 0; i < 10; i++)
-            {
-                Vector3 pos = Random.insideUnitCircle;
-                var dir = (initialPos + pos - transform.position).normalized;
-                float time = Random.Range(2, 3);
-                PatrolMovement p = new(dir, time);
-                movement.Add(p);
-            }
-            currentDirection = movement[0].Dir;
-            InvokeRepeating(nameof(NewPatrolMove), movement[0].Time, movement[0].Time);
+            pDetect.OnDetection -= Attack;
+            pDetect.OnOut -= StopAttack;
         }
-        private void Update()
+        protected override void Update()
         {
             if (pDetect.IsDetected)
             {
-                float distance = Vector2.Distance(pDetect.GetPlayerTransformCenter(), transform.position);
-                currentDirection = (pDetect.GetPlayerTransformCenter() - transform.position).normalized;
-                if (distance <= distanceToExplode && CurrentSpeed == speed)
+                elapsedTime += Time.deltaTime;
+                if (!isChangingDirection)
                 {
-                    StartCoroutine(nameof(Explode));
-                    CurrentSpeed /= 2;
+                    playerDirection = pDetect.PlayerDirection(transform.position);
+                    isChangingDirection = true;
+                }
+                direction = Vector2.Lerp(direction, playerDirection, elapsedTime / .5f);
+                if (elapsedTime >= .5f)
+                {
+                    isChangingDirection = false;
+                    elapsedTime = 0;
                 }
             }
             else
-            {
-                float distance = Vector2.Distance(transform.position, initialPos);
-                if (distance >= movementArea)
-                    currentDirection = (initialPos - transform.position).normalized;
+                base.Update();
+        }
+        protected virtual void Attack()
+        {
+            CurrentSpeed = speed / 2;
+            attackCoroutine = StartCoroutine(StartAttacking());
+            Anim.SetBool("Attack", true);
+        }
 
-            }
-        }
-        void FixedUpdate()
+        void StopAttack()
         {
-            base.SetVelocity(currentDirection * speed);
+            CurrentSpeed = speed;
+            StopCoroutine(attackCoroutine);
+            Anim.SetBool("Attack", false);
         }
-        private IEnumerator Explode()
+        protected virtual IEnumerator StartAttacking()
         {
-            float i = 3;
-            float d = fadeSpeed * 1.5f;
-            spriteRenderer.material = explosionMaterial;
-            while (i > 0)
+            while (pDetect.IsDetected)
             {
-                spriteRenderer.material.SetFloat("_Fade", .2f);
-                yield return new WaitForSeconds(fadeSpeed);
-                spriteRenderer.material.SetFloat("_Fade", 1f);
-                yield return new WaitForSeconds(fadeSpeed);
-                if (i <= 1)
-                    fadeSpeed = d;
-                i -= Time.deltaTime + fadeSpeed * 2;
+                yield return new WaitForSeconds(cooldownTime);
+                pool.EnableNextPoolObject();
             }
-            base.SetVelocity(Vector2.zero);
-            enemyHealth.Take(999);
-        }
-        void NewPatrolMove()
-        {
-            currentDirection = movement[movementIndex].Dir;
-            movementIndex++;
-            if (movementIndex == movement.Count - 1)
-                movementIndex = 0;
         }
     }
 }

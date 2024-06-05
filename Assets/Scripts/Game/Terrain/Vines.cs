@@ -2,24 +2,27 @@ using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Game.Scenario
 {
-    public class Vines : MonoBehaviour
+    public class Vines : GroundElement
     {
-        JumpController jumpController;
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.CompareTag("Player"))
+            if (other.CompareTag(Utilities.playerTag))
             {
                 if (!jumpController)
                     jumpController = other.GetComponentInParent<JumpController>();
+                playerISlowable ??= other.GetComponentInParent<ISlowable>();
+                playerISlowable.ApplySlow(slowData);
                 jumpController.CanJump = false;
                 jumpController.StopJump();
             }
         }
         private void OnTriggerExit2D(Collider2D other)
         {
-            if (other.CompareTag("Player"))
+            if (other.CompareTag(Utilities.playerTag))
             {
                 jumpController.CanJump = true;
+                playerISlowable.RevokeSlow(slowData);
+                playerISlowable = null;
             }
         }
     }

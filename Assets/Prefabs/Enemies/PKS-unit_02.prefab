@@ -4944,8 +4944,8 @@ SpriteRenderer:
   m_SortingLayerID: 2181901
   m_SortingLayer: 2
   m_SortingOrder: 1
-  m_Sprite: {fileID: 575079888, guid: 7690294b63212534cb5fa7c2d7699f16, type: 3}
-  m_Color: {r: 1, g: 0.6556604, b: 0.9162782, a: 1}
+  m_Sprite: {fileID: 517525374, guid: 7690294b63212534cb5fa7c2d7699f16, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -5120,6 +5120,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   checkerRatio: 1.28
+  timeout: 0
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -5426,6 +5427,9 @@ MonoBehaviour:
   OnDeath:
     m_PersistentCalls:
       m_Calls: []
+  OnDeathLate:
+    m_PersistentCalls:
+      m_Calls: []
   inv:
     missiles: 0
     supers: 0
@@ -5454,6 +5458,7 @@ MonoBehaviour:
     shinespark: 0
     speedBooster: 0
     laser: 0
+  respawn: 1
   dropeable: 1
   dropProbs:
     missilePrb: 0.35

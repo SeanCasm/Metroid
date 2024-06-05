@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Audio;
 using UnityEngine.UI;
 
 namespace MetroidDX.Game.Config
@@ -28,18 +27,19 @@ namespace MetroidDX.Game.Config
         }
         void SetLegendPanelScale(int scaleOption)
         {
-            switch (scaleOption)
-            {
-                case 0:
-                    mapLegendPanel.localScale = Vector2.one * .75f;
-                    break;
-                case 1:
-                    mapLegendPanel.localScale = Vector2.one * .85f;
-                    break;
-                case 2:
-                    mapLegendPanel.localScale = Vector2.one;
-                    break;
-            }
+            if (mapLegendPanel != null)
+                switch (scaleOption)
+                {
+                    case 0:
+                        mapLegendPanel.localScale = Vector2.one * .75f;
+                        break;
+                    case 1:
+                        mapLegendPanel.localScale = Vector2.one * .85f;
+                        break;
+                    case 2:
+                        mapLegendPanel.localScale = Vector2.one;
+                        break;
+                }
         }
         public void SetLegendPanelScaleFromSlider(float scaleOption)
         {

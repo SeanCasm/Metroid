@@ -10,26 +10,21 @@ namespace MetroidDX.Game.Scenario.Items
     {
         #region Properties
         public static CollectorManager instance;
-        [SerializeField] NotesMenu notesMenu;
         [SerializeField] AudioClip reserveAcquired, itemAcquired;
-        [SerializeField] ButtonUtilities buttonEssentials;
+        [SerializeField] ItemManager itemManager;
         [SerializeField] HandCannon gun;
         [SerializeField] PlayerHealth playerHealth;
         [SerializeField] PlayerInventory playerInventory;
         private AudioSource audioPlayer;
         #endregion
         #region Public Methods
-        public bool CheckRegisterItems(int id, bool isReserve)
+        public bool ItemAlreadyCollected(string itemName)
         {
-            if (isReserve)
-                return playerInventory.ContainsReserve(id);
-
-            return playerInventory.ContainsItem(id);
+            return itemManager.HasItemCollected(itemName);
         }
-        private void AddToPlayerInventory(int id)
+        public bool ReserveAlreadyCollected(int positionHash)
         {
-            buttonEssentials.SetButton(id, true);
-            playerInventory.AddItem(id, true);
+            return playerInventory.ContainsReserve(positionHash);
         }
         #endregion
         #region Unity Methods
@@ -42,24 +37,17 @@ namespace MetroidDX.Game.Scenario.Items
         #endregion
         #region Private Methods
 
-        private void ReserveAcquired(ReserveAcquired reserve)
+        private void ReserveAcquired(Reserve reserve)
         {
+            itemManager.CollectReserve(reserve.itemInfo.CodeItemName, true, false);
+
             switch (reserve.ItemType)
             {
-                case ReserveType.Missile:
-                    gun.AddCapacityTo(0, reserve.Amount);
+                case ReserveType.Ammunition:
+                    SetAmmo(reserve);
                     break;
-                case ReserveType.SuperMissile:
-                    SetAmmo(reserve, 1);
-                    break;
-                case ReserveType.SuperBomb:
-                    SetAmmo(reserve, 2);
-                    break;
-                case ReserveType.EnergyTank:
+                case ReserveType.Energy:
                     playerHealth.FillHealth(1);
-                    break;
-                case ReserveType.StickyBomb:
-                    SetAmmo(reserve, 3);
                     break;
                 case ReserveType.Special:
                     break;
@@ -67,29 +55,25 @@ namespace MetroidDX.Game.Scenario.Items
                     SetEnergyReserve(reserve);
                     break;
             }
-            playerInventory.AddReserve(reserve.id);
+            playerInventory.AddReserve(reserve.PositionHashCode);
             audioPlayer.clip = reserveAcquired;
             audioPlayer.Play();
             Destroy(reserve.gameObject);
         }
 
-        private void SetEnergyReserve(ReserveAcquired reserve)
+        private void SetEnergyReserve(Reserve reserve)
         {
-            int id = reserve.itemInfo.id;
             playerHealth.AddEnergyReserve(reserve.Amount);
-            buttonEssentials.SetButton(id);
-            notesMenu.AddItem(id);
         }
-        private void SetAmmo(ReserveAcquired reserve, int id)
+        private void SetAmmo(Reserve reserve)
         {
-            if (!gun.CheckLimitedAmmo(id))
-            {
-                notesMenu.AddItem(reserve.itemInfo.id);
-                gun.AddNewLimitedAmmo(id, reserve.Amount);
-            }
-            else gun.AddCapacityTo(id, reserve.Amount);
+            string itemName = reserve.itemInfo.CodeItemName;
+            if (gun.AmmunitionIsLocked(itemName))
+                gun.AddNewAmmunition(itemName, reserve.Amount);
+            else
+                gun.AddCapacityTo(itemName, reserve.Amount);
         }
-        private void ItemAcquired(ItemAcquired item)
+        private void ItemAcquired(Item item)
         {
             if (item.itemType == ItemType.Gravity)
                 GameEvents.instance.SuitPickUp("gravity");
@@ -97,21 +81,20 @@ namespace MetroidDX.Game.Scenario.Items
                 GameEvents.instance.SuitPickUp("alpha");
             else if (item.itemType == ItemType.Varia)
                 GameEvents.instance.SuitPickUp("varia");
-            AddToPlayerInventory(item.itemInfo.id);
+
+            playerInventory.AddItem(item.ItemInformation.CodeItemName, true);
             audioPlayer.clip = itemAcquired;
             Destroy(item.gameObject);
             audioPlayer.Play();
         }
-        public void HandlePickupItem(ItemAcquired itemS)
+        public void HandlePickupItem(Item itemS)
         {
-            SetPickupMessage($"{itemS.itemInfo.itemName}", itemS.itemInfo.icon);
-            notesMenu.AddItem(itemS.itemInfo);
+            SetPickupMessage($"{itemS.ItemInformation.ItemName}", itemS.ItemInformation.Icon);
             ItemAcquired(itemS);
         }
-        public void HandlePickupReserve(ReserveAcquired reserveItem)
+        public void HandlePickupReserve(Reserve reserveItem)
         {
-            SetPickupMessage($"{reserveItem.itemInfo.itemName}", reserveItem.itemInfo.icon);
-            notesMenu.AddItem(reserveItem.itemInfo);
+            SetPickupMessage($"{reserveItem.itemInfo.ItemName}", reserveItem.itemInfo.Icon);
             ReserveAcquired(reserveItem);
         }
         private void SetPickupMessage(string msg, Sprite itemSprite)

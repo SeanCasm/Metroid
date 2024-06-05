@@ -1,8 +1,10 @@
 using UnityEngine;
-[CreateAssetMenu(fileName = "new Charge config", menuName = "ScriptableObjects/Effects/Charge")]
-
-public class ChargeConfig : ScriptableObject
+namespace MetroidDX.Scriptables
 {
-    public float scale = 1;
-    public Material material;
+    [CreateAssetMenu(fileName = "new Charge config", menuName = "ScriptableObjects/Effects/Charge")]
+    public class ChargeConfig : ScriptableObject
+    {
+        public float scale = 1;
+        public Material material;
+    }
 }

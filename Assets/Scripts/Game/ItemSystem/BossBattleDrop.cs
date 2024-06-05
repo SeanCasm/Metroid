@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using MetroidDX.Player;
+using MetroidDX.Scriptables;
 using UnityEngine;
 
 namespace MetroidDX.Game
@@ -49,10 +50,11 @@ namespace MetroidDX.Game
         {
             for (int i = 0; i < ammoDrops.Count; i++)
             {
-                if (!handCannon.CheckLimitedAmmo(i))
+                Drop ammoDrop = ammoDrops[i];
+                if (!handCannon.AmmunitionExists(ammoDrop.codeItemName))
                     continue;
 
-                if (handCannon.limitedAmmo[i].isFullCapacity)
+                if (handCannon.IsAmmunitionFullCapacity(ammoDrop.codeItemName))
                     continue;
 
                 int amountToDrop = Random.Range(3, 7);
@@ -71,7 +73,7 @@ namespace MetroidDX.Game
         {
             var dropsFromManager = DropManager.instance.DropsAvailables;
             ammoDrops = dropsFromManager.FindAll(item => item.isAmmo);
-            healthDrops = dropsFromManager.FindAll(item => !item.isAmmo && item.itemName != "refull");
+            healthDrops = dropsFromManager.FindAll(item => !item.isAmmo && item.codeItemName != "bigger_health");
         }
     }
 }

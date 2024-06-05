@@ -1,5 +1,6 @@
 
 using MetroidDX.Game;
+using MetroidDX.Scriptables;
 using UnityEngine;
 
 namespace MetroidDX.Enemies

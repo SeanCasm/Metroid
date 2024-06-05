@@ -7,10 +7,11 @@ using MetroidDX.Events;
 using MetroidDX.Enemies;
 using System.Collections.Generic;
 using System.Linq;
+using MetroidDX.Scriptables;
 
 namespace MetroidDX.Player
 {
-    public class PlayerHealth : Health<int>, IFreezeable, IDataLoader, IBurnable
+    public class PlayerHealth : Health, IFreezeable, IDataLoader, IBurnable
     {
         #region Properties
         [SerializeField] SkinSwapper skinSwapper;
@@ -71,7 +72,9 @@ namespace MetroidDX.Player
         }
         public void LoadDefaultData(BaseData baseData)
         {
-            baseData.SetHealthData(this);
+            MyHealth = baseData.health;
+            maxHealth = baseData.health;
+            FillHealth(baseData.energyTanks);
         }
         public void Unfreeze()
         {
@@ -80,22 +83,6 @@ namespace MetroidDX.Player
             player.Freeze(false);
             freezed = false;
             PlayerEvents.current.Freezed(false);
-        }
-        public void LoadHealth(PersistentData data)
-        {
-            ETanks = data.totalETanks;
-            CurrentETanks = data.currentETanks;
-            MyHealth = data.health;
-            maxHealth = data.maxHealth;
-            EMaxReserves = data.eMaxReserves;
-            EReserves = data.eReserves;
-            enableHealthReserve?.Invoke();
-            if (EMaxReserves > 0)
-            {
-                supplyTextChange?.Invoke(this.EReserves, this.EMaxReserves);
-                TryStartReserveFill();
-            }
-            GameEvents.instance.UpdateHealth(MyHealth, CurrentETanks, HealthRounds);
         }
         public void AddEnergyReserve(int amount)
         {
@@ -368,6 +355,23 @@ namespace MetroidDX.Player
 
         public override void SetDide(float side)
         {
+        }
+
+        public void LoadFromSaveFileData(PersistentData data)
+        {
+            ETanks = data.totalETanks;
+            CurrentETanks = data.currentETanks;
+            MyHealth = data.health;
+            maxHealth = data.maxHealth;
+            EMaxReserves = data.eMaxReserves;
+            EReserves = data.eReserves;
+            enableHealthReserve?.Invoke();
+            if (EMaxReserves > 0)
+            {
+                supplyTextChange?.Invoke(this.EReserves, this.EMaxReserves);
+                TryStartReserveFill();
+            }
+            GameEvents.instance.UpdateHealth(MyHealth, CurrentETanks, HealthRounds);
         }
 
         #endregion

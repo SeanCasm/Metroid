@@ -9,9 +9,9 @@ namespace MetroidDX.Enemies
     {
         [SerializeField] UnityEvent onGroundCollision;
         private SpriteRenderer spriteRenderer;
-        new void Start()
+        private new void Awake()
         {
-            base.Start();
+            base.Awake();
             spriteRenderer = GetComponent<SpriteRenderer>();
             Direction = Vector2.left;
         }
@@ -21,9 +21,9 @@ namespace MetroidDX.Enemies
         }
         new void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.CompareTag("Suelo"))
+            if (other.CompareTag(Utilities.groundTag))
             {
-                base.speed = 0;
+                base.Speed = 0;
                 onGroundCollision?.Invoke();
                 StartCoroutine(nameof(StartToDissapear));
             }

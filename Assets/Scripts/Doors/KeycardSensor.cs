@@ -1,6 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using MetroidDX.Player;
+using MetroidDX.Scriptables;
 using UnityEngine;
 
 namespace MetroidDX.Game.Interactable
@@ -20,7 +19,7 @@ namespace MetroidDX.Game.Interactable
                 base.OpenDoor();
             else
             {
-                bool containsKeycard = collision.GetComponentInParent<PlayerInventory>().ContainsItem(keycardItem.id);
+                bool containsKeycard = collision.GetComponentInParent<PlayerInventory>().ContainsItem(keycardItem.ItemName);
                 if (containsKeycard)
                     base.OpenDoor();
             }

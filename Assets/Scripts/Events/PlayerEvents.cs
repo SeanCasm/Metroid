@@ -6,6 +6,7 @@ namespace MetroidDX.Events
     {
         public static PlayerEvents current;
         public event Action OnPlayerDeathStart, OnVulnerable;
+        public event Action<string> OnItemSwapSelection;
         public event Func<bool> OnDownflash;
         public event Action OnCrystalFlash;
         public event Action<bool> OnFreezed;
@@ -19,6 +20,10 @@ namespace MetroidDX.Events
         public void Vulnerable()
         {
             OnVulnerable?.Invoke();
+        }
+        public void ItemSwapSelection(string itemName)
+        {
+            OnItemSwapSelection?.Invoke(itemName);
         }
         public void VariaSelected(bool isSelected)
         {

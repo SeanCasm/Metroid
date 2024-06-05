@@ -8,10 +8,10 @@ using MetroidDX.Player;
 public class SuperBomb : Bomb
 {
     #region Unity methods
+    [SerializeField] float damageRate = .2f;
     private Collider2D coll2D;
     private List<EnemyHealth> enemies = new();
-    private PlayerHealth playerHealth;
-    public void MultiplyCurrentDamage(float multiplier) => damage *= multiplier;
+    public void MultiplyCurrentDamage(int multiplier) => Damage *= multiplier;
     new void Start()
     {
         base.Start();
@@ -20,7 +20,7 @@ public class SuperBomb : Bomb
     new private void OnEnable()
     {
         base.OnEnable();
-        InvokeRepeating(nameof(RepeatingDamage), .25f, .25f);
+        InvokeRepeating(nameof(RepeatingDamage), damageRate, damageRate);
     }
     new void OnTriggerEnter2D(Collider2D col)
     {
@@ -50,7 +50,7 @@ public class SuperBomb : Bomb
         for (int i = 0; i < enemies.Count; i++)
         {
             var enemy = enemies[i];
-            TryDoDamage(damage, enemy, beamType);
+            TryDoDamage(enemy);
         }
     }
     public override int Stun()

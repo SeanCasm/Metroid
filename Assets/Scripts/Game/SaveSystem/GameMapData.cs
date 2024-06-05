@@ -7,10 +7,11 @@ using MetroidDX.Data;
 using MetroidDX.Events;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
+using MetroidDX.Scriptables;
 
 namespace MetroidDX.Game.Map
 {
-    public class GameMapData : MonoBehaviour
+    public class GameMapData : MonoBehaviour, IDataLoader
     {
         #region Properties
         [Tooltip("Main tilemap where bounds tiles will be placed")]
@@ -267,25 +268,6 @@ namespace MetroidDX.Game.Map
                 _ => monktus,
             };
         }
-        public void LoadMap(PersistentData data)
-        {
-            var tileInfo = data.tilesData;
-            foreach (var item in tileInfo)
-            {
-                TileMapData tileData = item.Value;
-                BoundariesTiles.Add(item.Key, tileData);
-
-                LoadAreaTypes(tileData);
-                LoadColoredAreaTile(tileData);
-                LoadTilesDoors(tileData);
-                if (tileData.BoundsTileName != null)
-                {
-                    string tileName = tileData.BoundsTileName;
-                    Tile tile = mapTilesCollection[int.Parse(tileName)];
-                    mainTilemap.SetTile(tileData.Position, tile);
-                }
-            }
-        }
         void LoadAreaTypes(TileMapData item)
         {
             if (item.AreaType == 1)
@@ -333,6 +315,30 @@ namespace MetroidDX.Game.Map
                 tile.sprite = obj.Result;
                 itemTilemap.SetTile(item.Position, tile);
             };
+        }
+
+        public void LoadDefaultData(BaseData baseData)
+        {
+        }
+
+        public void LoadFromSaveFileData(PersistentData data)
+        {
+            var tileInfo = data.tilesData;
+            foreach (var item in tileInfo)
+            {
+                TileMapData tileData = item.Value;
+                BoundariesTiles.Add(item.Key, tileData);
+
+                LoadAreaTypes(tileData);
+                LoadColoredAreaTile(tileData);
+                LoadTilesDoors(tileData);
+                if (tileData.BoundsTileName != null)
+                {
+                    string tileName = tileData.BoundsTileName;
+                    Tile tile = mapTilesCollection[int.Parse(tileName)];
+                    mainTilemap.SetTile(tileData.Position, tile);
+                }
+            }
         }
     }
 }

@@ -1,17 +1,17 @@
-using System.Collections;
-using System.Collections.Generic;
+using MetroidDX.Events;
+using MetroidDX.Scriptables;
 using UnityEngine;
 
 public class ButtonItem : MonoBehaviour
 {
-    [SerializeField] ButtonUtilities buttonEssentials;
-    public ItemInfo itemInfo;
+    [SerializeField] ItemInfo itemInfo;
     public bool selected { get; set; }
+    public string ItemName => itemInfo.CodeItemName;
     /// <summary>
     /// Called from UI
     /// </summary>
     public void SetStatus()
     {
-        buttonEssentials.SetButton(itemInfo.id, !selected);
+        PlayerEvents.current.ItemSwapSelection(ItemName);
     }
 }

@@ -1,33 +1,53 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using UnityEngine;
 namespace MetroidDX.Enemies
 {
     public class RipperAI : EnemyBase
     {
         [SerializeField] float wallAware = 0.5f;
         [SerializeField] LayerMask groundLayer;
-        Vector2 direction;
-        private void Start()
+        SpriteRenderer spriteRenderer;
+        bool isRotating;
+        protected void Start()
         {
-            direction = transform.localScale.x > 0 ? Vector2.right : Vector2.left;
             CurrentSpeed = speed;
+            spriteRenderer = GetComponent<SpriteRenderer>();
         }
-        void Update()
+        protected void Update()
         {
-            var rayHit = Physics2D.Raycast(transform.position, direction, wallAware, groundLayer);
-            if (rayHit.collider != null)
+            Vector3 rayOrigin = transform.position + transform.right * spriteRenderer.bounds.extents.x;
+            var rayHit = Physics2D.Raycast(rayOrigin, transform.right, wallAware, groundLayer);
+            if (rayHit.collider != null && !isRotating)
                 Flip();
         }
-        void FixedUpdate()
+        protected void FixedUpdate()
         {
-            base.SetVelocity(new Vector2(CurrentSpeed, 0));
+            base.SetVelocity(transform.right * CurrentSpeed);
         }
         void Flip()
         {
-            float localScaleX = transform.localScale.x;
-            localScaleX *= -1f;
-            CurrentSpeed = speed * localScaleX;
-            direction = new(localScaleX, 0);
-            transform.localScale = new Vector2(localScaleX, transform.localScale.y);
+            StartCoroutine(SmoothSpeedUpdate());
+            isRotating = true;
+        }
+        IEnumerator SmoothSpeedUpdate()
+        {
+            float timeElapsed = 0;
+            while (timeElapsed < .25f)
+            {
+                timeElapsed += Time.deltaTime;
+                CurrentSpeed = Mathf.Lerp(CurrentSpeed, 0, timeElapsed / .5f);
+                yield return null;
+            }
+            transform.Rotate(new(0, 180, 0));
+            isRotating = false;
+
+            timeElapsed = 0;
+            while (timeElapsed < .25f)
+            {
+                timeElapsed += Time.deltaTime;
+                CurrentSpeed = Mathf.Lerp(CurrentSpeed, speed, timeElapsed / .5f);
+                yield return null;
+            }
         }
     }
 }

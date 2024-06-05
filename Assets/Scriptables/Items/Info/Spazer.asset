@@ -9,12 +9,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e0c5637ebf5d714458e06e6a6434bad5, type: 3}
+  m_Script: {fileID: 11500000, guid: 96f675b2f150afc4cb6b626b8cfa5937, type: 3}
   m_Name: Spazer
   m_EditorClassIdentifier: 
+  id: 102
+  category: 1
   icon: {fileID: -2471566076793432796, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
   description: Beams are splited in three powerful beams
   itemName: Spazer beam
+  codeItemName: spazer_beam
   collected: 0
-  id: 2
-  category: 1
+  selected: 0
+  incompatibilities:
+  - {fileID: 11400000, guid: efe509fa3c1ee65428132c84563c9602, type: 2}
+  prefab: {fileID: 7426397115488978364, guid: 79857cf8527dbdc4f9d099f8336508a1, type: 3}
+  chargedPrefab: {fileID: 6549151509881346881, guid: 1ab8d14060f5ce64499efbfabfceadd7, type: 3}

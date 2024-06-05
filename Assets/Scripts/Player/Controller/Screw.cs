@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace MetroidDX.Player.Habilities
 {
-    public class Screw : JumpCooldown
+    public class Screw : Jump
     {
         [SerializeField] PlayerPowerState powerState;
         void OnDisable() => powerState.currentPower = PowerState.None;
@@ -17,15 +17,15 @@ namespace MetroidDX.Player.Habilities
                 if (enemy.inv.screw)
                     return;
 
-                base.UpdateCount();
                 enemy.Take(999);
+                base.StartCooldown();
             }
         }
-        protected override void OnCountUpdate()
+        protected override void OnCooldownCompleted()
         {
             jumpController.IsScrewLocked = false;
         }
-        protected override void OnMinimumCount()
+        protected override void OnCooldownStart()
         {
             jumpController.IsScrewLocked = true;
             powerState.currentPower = PowerState.None;

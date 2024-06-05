@@ -14,10 +14,11 @@ namespace MetroidDX.Player.Weapon
         private int actualBP = 0;
         private int poolSize = 12;
         public static System.Action OnPoolChanged;
-        public List<GameObject> pool { get; private set; } = new();
-        public List<GameObject> bombPool { get; set; } = new();
-        public List<GameObject> chargedPool { get; set; } = new();
-        public void SetBeamToPool(GameObject beamPrefab)
+        private List<GameObject> pool = new();
+        private List<GameObject> bombPool = new();
+        private List<GameObject> chargedPool = new();
+        public bool IsBombPoolInitialized { get; private set; }
+        public void InitializeBeamPool(GameObject beamPrefab)
         {
             OnPoolChanged?.Invoke();
             pool.ForEach(item =>
@@ -34,7 +35,7 @@ namespace MetroidDX.Player.Weapon
                 gObj.SetActive(false);
             }
         }
-        public void SetBombToPool(GameObject prefab)
+        public void InitializeBombPool(GameObject prefab)
         {
             for (int i = 0; i < bombPoolSize; i++)
             {
@@ -43,6 +44,7 @@ namespace MetroidDX.Player.Weapon
                 bombPool.Add(gObj);
                 gObj.SetActive(false);
             }
+            IsBombPoolInitialized = true;
         }
         public void SetChargedBeamToPool(GameObject beamPrefab)
         {
@@ -62,6 +64,9 @@ namespace MetroidDX.Player.Weapon
         }
         public void EnableNextBombPoolObject()
         {
+            if (shootPoint.childCount == 0)
+                return;
+
             if (actualBP == bombPoolSize) actualBP = 0;
             bombPool[actualBP].SetActive(true);
             bombPool[actualBP].transform.SetParent(null);
@@ -69,6 +74,8 @@ namespace MetroidDX.Player.Weapon
         }
         public void ActiveNextChargedPoolObject()
         {
+            if (shootPoint.childCount == 0)
+                return;
             if (actualCP == poolSize) actualCP = 0;
             chargedPool[actualCP].SetActive(true);
             chargedPool[actualCP].transform.SetParent(null);
@@ -76,11 +83,12 @@ namespace MetroidDX.Player.Weapon
         }
         public void ActiveNextPoolObject()
         {
+            if (shootPoint.childCount == 0)
+                return;
             if (actual == poolSize) actual = 0;
             pool[actual].SetActive(true);
             pool[actual].transform.SetParent(null);
             actual++;
         }
-        public float GetHeatPointsFromCurrentAmmunition() => pool[actual].GetComponent<Weapon>().hotPoints;
     }
 }

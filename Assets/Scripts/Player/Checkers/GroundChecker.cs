@@ -104,7 +104,7 @@ namespace MetroidDX.Player
                 boxCastOrigin,
                 new Vector2(wallDistance, capsule.bounds.size.y - wallEdgeOffset),
                 0f,
-                Vector2.right * dir,
+                dir,
                 wallDistance,
                 groundLayer
             );

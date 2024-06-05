@@ -23,15 +23,13 @@ namespace MetroidDX.Events
             }
         }
         public event Action<Vector3, Action, bool> OnDoorEnter;
-        public event Action OnDashPickedUp;
         public event Action<string> OnSuitPickUp;
-        public event Action<int> OnAmmoItemAcquired;
         public event Action<Vector3, string> OnDoorOpened;
         public event Action OnItemPickUp;
         public event Action<bool> OnShinespark;
-        public event Action<int, int, int> OnUpdateAmmo;
+        public event Action<string, int, int> OnUpdateAmmo;
         public event Action<int, int, int> OnUpdateHealth;
-        public event Action<int, bool> OnUpdateAmmoSelection;
+        public event Action<string, bool> OnUpdateAmmoSelection;
         public event Action<MiniMap> OnMapUpdate;
         public event Action<CurrentZone> OnRoomChange;
         public event Action<string> OnMapTerminalStarted;
@@ -42,10 +40,6 @@ namespace MetroidDX.Events
         public void CameraSlideCompleted()
         {
             OnCameraSlideCompleted?.Invoke();
-        }
-        public void DashPickedUp()
-        {
-            OnDashPickedUp?.Invoke();
         }
         public void MissileImpact(Vector2 position)
         {
@@ -84,23 +78,17 @@ namespace MetroidDX.Events
         {
             OnRoomChange?.Invoke(room);
         }
-
-        public void AmmoItemAcquired(int id)
-        {
-
-            OnAmmoItemAcquired?.Invoke(id);
-        }
         public void MapUpdate(MiniMap miniMap)
         {
             OnMapUpdate?.Invoke(miniMap);
         }
-        public void UpdateAmmoSelection(int id, bool select)
+        public void UpdateAmmoSelection(string ammunitionName, bool select)
         {
-            OnUpdateAmmoSelection?.Invoke(id, select);
+            OnUpdateAmmoSelection?.Invoke(ammunitionName, select);
         }
-        public void UpdateAmmo(int id, int amount, int maxAmmo)
+        public void UpdateAmmo(string ammunitionName, int amount, int maxAmmo)
         {
-            OnUpdateAmmo?.Invoke(id, amount, maxAmmo);
+            OnUpdateAmmo?.Invoke(ammunitionName, amount, maxAmmo);
         }
         public void UpdateHealth(int health, int rounds, int healthRound)
         {

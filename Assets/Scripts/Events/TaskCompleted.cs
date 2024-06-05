@@ -1,6 +1,7 @@
 using MetroidDX.Data;
 using MetroidDX.Game;
 using MetroidDX.Game.UI;
+using MetroidDX.Scriptables;
 using UnityEngine;
 
 namespace MetroidDX.Events

@@ -2,12 +2,11 @@ using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Game.Scenario
 {
-    public class SpikeGrass : MonoBehaviour
+    public class SpikeGrass : GroundElement
     {
         [SerializeField] int damage;
         [SerializeField] float rate;
         IBurnable burnable;
-        JumpController jumpController;
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.CompareTag(Utilities.playerTag))

@@ -15,10 +15,12 @@ GameObject:
   - component: {fileID: -3478064391997393042}
   - component: {fileID: 6969396378732779124}
   - component: {fileID: 5306162088494885802}
+  - component: {fileID: 6859745234908526624}
+  - component: {fileID: 2481099992045136924}
   m_Layer: 6
   m_Name: Charged ice
   m_TagString: Beam
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: -1412012063857583412, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
@@ -29,13 +31,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8962746881424450070}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3231831641287952798
 SpriteRenderer:
@@ -269,18 +271,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea5a3c052f7beff488bf46fe4a8b5818, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 6
-  lifeTime: 5
-  startSound: {fileID: 5581565508754413713, guid: 79ea7e457b2098946a9490c650b23d59, type: 3}
-  hotPoints: 22
-  iD: -4
-  tier: 0
+  properties:
+    Speed: 3
+    Lifetime: 5
+    Damage: 8
+    RejectPrefab: {fileID: 1269435714947100089, guid: 9e7ee116e94e14b4f8055a62af25d361, type: 3}
+    ImpactPrefab: {fileID: 4592220869597079597, guid: e3315b239f61a1b4d9384c489df00d0c, type: 3}
+    StartSound: {fileID: 5581565508754413713, guid: 79ea7e457b2098946a9490c650b23d59, type: 3}
+    ImpactConfig: {fileID: 11400000, guid: be576f24fe2aa5441b021f9ee83c08ad, type: 2}
   beamType: 3
-  reject: {fileID: 1269435714947100089, guid: 1526e6a0d59e4104091250b4d03d7a52, type: 3}
-  speed: 3
-  impactPrefab: {fileID: 4592220869597079597, guid: e3315b239f61a1b4d9384c489df00d0c, type: 3}
   pooleable: 1
-  impactConfig: {fileID: 11400000, guid: be576f24fe2aa5441b021f9ee83c08ad, type: 2}
+  tier: 0
   chargeConfig: {fileID: 11400000, guid: 7c5285a05ea73504791a401c17a4153b, type: 2}
 --- !u!114 &5306162088494885802
 MonoBehaviour:
@@ -300,3 +301,28 @@ MonoBehaviour:
   - {fileID: 3221046606929183262, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
   - {fileID: -357460804, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
   killObject: 0
+--- !u!114 &6859745234908526624
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8962746881424450070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2cb8f4517aead5439d01c10ae8f6983, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  heatPoints: 22
+--- !u!114 &2481099992045136924
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8962746881424450070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1d08014dcbb5bb41a17e279f67a61c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

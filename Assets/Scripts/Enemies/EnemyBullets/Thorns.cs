@@ -1,13 +1,11 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+
 namespace MetroidDX.Enemies
 {
     public class Thorns : Weapon
     {
-        new void Start()
+        new void Awake()
         {
-            base.Start();
+            base.Awake();
         }
         private new void OnEnable()
         {

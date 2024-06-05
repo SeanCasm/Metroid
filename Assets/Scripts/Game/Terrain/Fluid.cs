@@ -5,16 +5,16 @@ using UnityEngine;
 namespace MetroidDX.Game.Scenario
 {
     [RequireComponent(typeof(LinearInterpolation))]
-    public class Fluid : MonoBehaviour, Ix
+    public class Fluid : GroundElement, Ix
     {
-        [SerializeField, Range(0, 1)] float slow = 0.8f;
         [SerializeField] bool waves;
         [SerializeField, Range(0, .16f)] float distance = .03f;
         [SerializeField, Range(0, 10)] float time = .5f;
         private LinearInterpolation linearInerpolation;
         protected bool playerInside;
-        protected void Start()
+        protected new void Start()
         {
+            base.Start();
             if (waves)
             {
                 linearInerpolation = GetComponent<LinearInterpolation>();
@@ -71,11 +71,12 @@ namespace MetroidDX.Game.Scenario
         }
         protected void RevokeSlow(ISlowable coll)
         {
-            coll?.RevokeSlow();
+
+            coll?.RevokeSlow(slowData);
         }
         protected void ApplySlow(ISlowable col)
         {
-            col?.ApplySlow(slow);
+            col?.ApplySlow(slowData);
         }
 
         public void InterpolationCompleted()

@@ -4,6 +4,7 @@ using System.Collections;
 using MetroidDX.Game;
 using MetroidDX.Enemies;
 using MetroidDX.Player;
+using MetroidDX.Scriptables;
 
 namespace MetroidDX.Events
 {

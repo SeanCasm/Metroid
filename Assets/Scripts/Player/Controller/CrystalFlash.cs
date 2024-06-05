@@ -74,19 +74,19 @@ namespace MetroidDX.Player
             float m = 1, sm = 1, sb = 1;
             while (m > 0)
             {
-                handCannon.TakeFromCrystalFlash(0);
+                handCannon.TakeMissilesFromCrystalFlash();
                 m--;
                 yield return new WaitForSeconds(.01f);
             }
             while (sm > 0)
             {
-                handCannon.TakeFromCrystalFlash(1);
+                handCannon.TakeSuperMissilesFromCrystalFlash();
                 sm--;
                 yield return new WaitForSeconds(.01f);
             }
             while (sb > 0)
             {
-                handCannon.TakeFromCrystalFlash(2);
+                handCannon.TakePowerBombsFromCrystalFlash();
                 sb--;
                 yield return new WaitForSeconds(.01f);
             }

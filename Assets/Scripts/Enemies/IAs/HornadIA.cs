@@ -36,7 +36,8 @@ namespace MetroidDX.Enemies.AI
         {
             GameObject myBullet = Instantiate(bulletPrefab, _firePoint.position, Quaternion.identity) as GameObject;
             Throw bulletComponent = myBullet.GetComponent<Throw>();
-            bulletComponent.ThrowPrefab(_firePoint, pDetect.GetPlayerTransformCenter());
+            Vector2 target = new(pDetect.GetPlayerTransformCenter().x, _firePoint.position.y);
+            bulletComponent.ThrowPrefab(_firePoint, target);
         }
 
     }

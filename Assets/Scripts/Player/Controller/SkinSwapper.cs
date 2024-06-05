@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using MetroidDX.Events;
+using MetroidDX.Scriptables;
 using UnityEngine;
 using UnityEngine.UI;
 namespace MetroidDX.Player
@@ -33,7 +34,7 @@ namespace MetroidDX.Player
         }
         private bool UsingSomeSuit(string suitName) =>
          suitsSelected.Find(x => x.suitName == suitName && x.equipped);
-        public void SetAlphaSuit(bool equip)
+        public void SetHyperSuit(bool equip)
         {
             alpha.equipped = equip;
             if (equip)

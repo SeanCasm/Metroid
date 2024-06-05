@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MetroidDX.Game.Map;
 using MetroidDX.Game.Scenes;
+using MetroidDX.Scriptables;
 using UnityEngine;
 
 namespace MetroidDX.Data
@@ -40,34 +41,26 @@ namespace MetroidDX.Data
             return false;
         }
         public void AddTask(int taskId) => Tasks.Add(taskId);
-        public bool HasBoss(int id) => DefeatedBosess.Exists(item => item == id);
+        public bool HasBoss(int id) => DefeatedBosess.Contains(id);
         public void AddEnemy(int id) => Gadoras.Add(id);
         public void AddBoss(int id) => DefeatedBosess.Add(id);
         public void AddDoor(int id) => OpenedDoors.Add(id);
         public bool MapTerminalIsUsed(int id) => MapStations.Contains(id);
         public bool HasEnemy(int id) => Gadoras.Contains(id);
         public bool DoorExist(int id) => OpenedDoors.Contains(id);
-        public bool CheckBossExistence(int id) => DefeatedBosess.Contains(id);
         public void InitDoorsList(List<int> newList) => OpenedDoors = newList;
         public void InitGadoraList(List<int> newList) => Gadoras = newList;
         public void InitBossList(List<int> newList) => DefeatedBosess = newList;
         public void InitMapTerminalsList(List<int> newList) => MapStations = newList;
         public void AddMapTerminal(int id) => MapStations.Add(id);
-        public Vector2 FloatArrayToVector2() => new(GameData.position[0], GameData.position[1]);
         private void Awake()
         {
             instance = this;
         }
-        private void LoadToPlayer()
+        private void LoadStoragedData()
         {
-            GameEssentials.current.handCannon.LoadData(GameData);
-            GameEssentials.current.playerHealth.LoadHealth(GameData);
-            GameEssentials.current.playerInventory.LoadInventory(GameData);
+            GameEssentials.current.ComponentsForDataLoad.ForEach(component => component.LoadFromSaveFileData(GameData));
             GameEssentials.current.playerController.transform.position = new Vector3(GameData.position[0], GameData.position[1], 0);
-        }
-        private void LoadToMap()
-        {
-            GameEssentials.current.gameMapData.LoadMap(GameData);
         }
         private void LoadToGameSession()
         {
@@ -95,21 +88,17 @@ namespace MetroidDX.Data
             if (newGame)
             {
                 recentlyLoadedGame = false;
-
-                GameEssentials.current.handCannon.LoadDefaultData(SelectedData);
-                GameEssentials.current.playerInventory.LoadDefaultData(SelectedData);
-                GameEssentials.current.playerHealth.LoadDefaultData(SelectedData);
+                GameEssentials.current.ComponentsForDataLoad.ForEach(component => component.LoadDefaultData(SelectedData));
             }
             else
             {
-                LoadToPlayer();
+                LoadStoragedData();
                 LoadToGameSession();
-                LoadToMap();
                 TimeCounter.instance.time = GameData.time;
                 recentlyLoadedGame = true;
             }
         }
-        public Vector2 GetSpawnPosition() => newGame ? GameScene.spawn : FloatArrayToVector2();
+        public Vector2 GetSpawnPosition() => newGame ? GameScene.spawn : new(GameData.position[0], GameData.position[1]);
     }
 
     public struct CurrentZone

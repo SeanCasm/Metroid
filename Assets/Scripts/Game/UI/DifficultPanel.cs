@@ -1,6 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using MetroidDX.Data;
+using MetroidDX.Scriptables;
 using UnityEngine;
 namespace MetroidDX.Game.UI
 {

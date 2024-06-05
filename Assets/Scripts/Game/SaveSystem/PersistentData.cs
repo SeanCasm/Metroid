@@ -14,8 +14,8 @@ namespace MetroidDX.Data
         public string actualRoom;
         public List<int> reserves = new();
         public List<int> tasks = new();
-        public Dictionary<int, (int max, int actual)> ammunition = new();
-        public Dictionary<int, bool> items = new();
+        public Dictionary<string, Ammunition> ammunition = new();
+        public Dictionary<string, ItemStatusOnInventory> items = new();
         public Dictionary<int, bool> interactableObjects = new();
         public List<int> bossesList = new();
         public List<int> enemiesList = new();
@@ -31,17 +31,14 @@ namespace MetroidDX.Data
 
             actualRoom = RuntimeData.instance.Scenario.prefabPath;
 
-            ammunition = gun.limitedAmmo.ToDictionary(
-                p => p.Key,
-                p => (p.Value.maxAmmo, p.Value.actualAmmo)
-            );
+            ammunition = gun.LimitedAmmo;
             tilesData = map.BoundariesTiles;
 
             timeString = TimeCounter.instance.TimeArrayIntToString();
             time = TimeCounter.instance.time;
 
-            reserves = new(inventory.reserveIdentifiers);
-            items = inventory.playerItems;
+            reserves = new(inventory.Reserves);
+            items = inventory.GetItemStatuses();
             totalETanks = health.ETanks;
             currentETanks = health.CurrentETanks;
             this.health = health.MyHealth;

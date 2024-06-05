@@ -16,10 +16,11 @@ GameObject:
   - component: {fileID: 3212225609320430776}
   - component: {fileID: 2773168149740860086}
   - component: {fileID: 902315196351008925}
+  - component: {fileID: 5936145078628241775}
   m_Layer: 6
   m_Name: bombs
   m_TagString: Bomb
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: -1412012063857583412, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
@@ -282,13 +283,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00e4ff56872a59f4794053fbc7ce18de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 5
-  lifeTime: 5
-  startSound: {fileID: 0}
-  hotPoints: 14
-  iD: 0
-  tier: 0
+  properties:
+    Speed: 0
+    Lifetime: 0
+    Damage: 8
+    RejectPrefab: {fileID: 1269435714947100089, guid: 9e7ee116e94e14b4f8055a62af25d361, type: 3}
+    ImpactPrefab: {fileID: 0}
+    StartSound: {fileID: 0}
+    ImpactConfig: {fileID: 0}
   beamType: 5
+  pooleable: 0
+  tier: 0
   bombExplosion: {fileID: 8300000, guid: 0abb9a5cc2d161e43b874afc79462e61, type: 3}
   bomset: {fileID: 8300000, guid: 9c5f3e07a87305e408bdbf27ba6afe6a, type: 3}
   timeToExplode: 1.5
@@ -342,6 +347,19 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
+--- !u!114 &5936145078628241775
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4374123270714136259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2cb8f4517aead5439d01c10ae8f6983, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  heatPoints: 14
 --- !u!1 &8504530602933792442
 GameObject:
   m_ObjectHideFlags: 0

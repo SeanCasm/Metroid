@@ -1,11 +1,12 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-
-[CreateAssetMenu(fileName = "new Drop", menuName = "ScriptableObjects/Items/Drop")]
-public class Drop : ScriptableObject
+namespace MetroidDX.Scriptables
 {
-    public GameObject item;
-    public string itemName = "Lorem";
-    public bool isAmmo = true;
+
+    [CreateAssetMenu(fileName = "new Drop", menuName = "ScriptableObjects/Items/Drop")]
+    public class Drop : ScriptableObject
+    {
+        public GameObject item;
+        public string codeItemName = "super_missile_for_example";
+        public bool isAmmo = true;
+    }
 }

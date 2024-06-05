@@ -5,9 +5,9 @@ namespace MetroidDX.Enemies
 {
     public class ShooterLook : Weapon
     {
-        new void Start()
+        new void Awake()
         {
-            base.Start();
+            base.Awake();
         }
         new void OnEnable()
         {

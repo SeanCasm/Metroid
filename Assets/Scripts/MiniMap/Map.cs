@@ -17,7 +17,7 @@ public class Map : MonoBehaviour
     [SerializeField] float movementSpeed, newOrthoSize = 29;
     [SerializeField] float timeToResetCameraPosition = .25f;
     [SerializeField] UnityEvent back, enable;
-    [SerializeField] GameObject upArrow, rightArrow, downArrow, leftArrow;
+    [SerializeField] Image upArrow, rightArrow, downArrow, leftArrow;
     [SerializeField] TextMeshProUGUI zoneNameField;
     [SerializeField] Tilemap mapTilemap;
     [Header("Cameras")]
@@ -27,13 +27,15 @@ public class Map : MonoBehaviour
     private float defaultOrthoSize;
     private Transform pointer;
     private RenderTexture mainCamRenderTex, expandedTexture;
-    private Transform trParent => mapVCAM.transform.parent;
+    private Transform virtualCamParent;
     private AudioSource audioSource;
     private InputActionMap am;
     private Vector3 cameraWorldBoundsMax, cameraWorldBoundsMin;
     private void Start()
     {
         audioSource = GetComponent<AudioSource>();
+        virtualCamParent = mapVCAM.transform.parent;
+
         expandedTexture = new RenderTexture(Screen.width, Screen.height, 24);
         fullscreenMap.texture = expandedTexture;
     }
@@ -75,6 +77,8 @@ public class Map : MonoBehaviour
     }
     void SetCameraBounds()
     {
+        mapTilemap.CompressBounds();
+
         Bounds mapBounds = mapTilemap.localBounds;
         cameraWorldBoundsMax = mapTilemap.transform.TransformPoint(mapBounds.max);
         cameraWorldBoundsMin = mapTilemap.transform.TransformPoint(mapBounds.min);
@@ -88,7 +92,7 @@ public class Map : MonoBehaviour
         pointer = mapVCAM.Follow;
         mapVCAM.Follow = null;
         mapVCAM.transform.position = Vector3.back * 10;
-        trParent.position = pointer.position;
+        virtualCamParent.position = pointer.position;
         pause.currentMenu = CurrentMenu.Map;
         pause.pauseType = PauseType.Menu;
         am.Enable();
@@ -100,7 +104,7 @@ public class Map : MonoBehaviour
         mapMainCam.targetTexture = mainCamRenderTex;
         mapVCAM.m_Lens.OrthographicSize = defaultOrthoSize;
         pause.EnableInputFromMap();
-        trParent.position = Vector3.zero;
+        virtualCamParent.position = Vector3.zero;
         back?.Invoke();
         am.Disable();
     }
@@ -149,34 +153,48 @@ public class Map : MonoBehaviour
         if (!audioSource.isPlaying)
             audioSource.Play();
     }
+    private void UpdateHorizontalArrows(float xMinLimit, float xMaxLimit)
+    {
+        if (virtualCamParent.position.x >= xMaxLimit) rightArrow.enabled = false;
+        else rightArrow.enabled = true;
+
+        if (virtualCamParent.position.x <= xMinLimit) leftArrow.enabled = false;
+        else leftArrow.enabled = true;
+    }
+    private void UpdateVerticalArrows(float yMinLimit, float yMaxLimit)
+    {
+        if (virtualCamParent.position.y >= yMaxLimit) upArrow.enabled = false;
+        else upArrow.enabled = true;
+
+        if (virtualCamParent.position.y <= yMinLimit) downArrow.enabled = false;
+        else downArrow.enabled = true;
+    }
     IEnumerator MoveSmoothly(Vector3 target)
     {
         float elapsedTime = 0;
         while (elapsedTime < timeToResetCameraPosition)
         {
-            trParent.position = Vector2.Lerp(transform.position, target, elapsedTime / timeToResetCameraPosition);
+            virtualCamParent.position = Vector2.Lerp(virtualCamParent.position, target, elapsedTime / timeToResetCameraPosition);
             yield return new WaitForEndOfFrame();
-            elapsedTime += Time.deltaTime;
+            elapsedTime += Time.unscaledDeltaTime;
         }
-        trParent.position = target;
+        UpdateHorizontalArrows(cameraWorldBoundsMin.x, cameraWorldBoundsMax.x);
+        UpdateVerticalArrows(cameraWorldBoundsMin.y, cameraWorldBoundsMax.y);
+        virtualCamParent.position = target;
     }
     IEnumerator MoveAD(float x)
     {
         while (x != 0)
         {
             PlayClip();
-            float xMaxLimit = cameraWorldBoundsMax.x;
             float xMinLimit = cameraWorldBoundsMin.x;
-            trParent.position = new Vector3(
-                Mathf.Clamp(trParent.position.x + (movementSpeed * x), xMinLimit, xMaxLimit),
-                trParent.position.y,
+            float xMaxLimit = cameraWorldBoundsMax.x;
+            virtualCamParent.position = new Vector3(
+                Mathf.Clamp(virtualCamParent.position.x + (movementSpeed * x), xMinLimit, xMaxLimit),
+                virtualCamParent.position.y,
                 0f
             );
-            if (trParent.position.x >= xMaxLimit) rightArrow.SetActive(false);
-            else rightArrow.SetActive(true);
-
-            if (trParent.position.x <= xMinLimit) leftArrow.SetActive(false);
-            else leftArrow.SetActive(true);
+            UpdateHorizontalArrows(xMinLimit, xMaxLimit);
             yield return new WaitForEndOfFrame();
         }
     }
@@ -185,18 +203,14 @@ public class Map : MonoBehaviour
         while (y != 0)
         {
             PlayClip();
-            float yMaxLimit = cameraWorldBoundsMax.y;
             float yMinLimit = cameraWorldBoundsMin.y;
-            trParent.position = new Vector3(
-                trParent.position.x,
-                Mathf.Clamp(trParent.position.y + (movementSpeed * y), yMinLimit, yMaxLimit),
+            float yMaxLimit = cameraWorldBoundsMax.y;
+            virtualCamParent.position = new Vector3(
+                virtualCamParent.position.x,
+                Mathf.Clamp(virtualCamParent.position.y + (movementSpeed * y), yMinLimit, yMaxLimit),
                 0f
             );
-            if (trParent.position.y >= yMaxLimit) upArrow.SetActive(false);
-            else upArrow.SetActive(true);
-
-            if (trParent.position.y <= yMinLimit) downArrow.SetActive(false);
-            else downArrow.SetActive(true);
+            UpdateVerticalArrows(yMinLimit, yMaxLimit);
             yield return new WaitForEndOfFrame();
         }
     }

@@ -1,20 +1,23 @@
 using UnityEngine;
-[CreateAssetMenu(fileName = "new Task", menuName = "ScriptableObjects/Tasks/Task")]
-public class Task : ScriptableObject
+namespace MetroidDX.Scriptables
 {
-    public int id;
-    public Task dependsOf;
-    public Sprite icon;
-    public bool current;
-    public bool completed;
-    public string missionName;
-    [Multiline(5)]
-    public string description;
-    public int listOrder;
-    public void IsCurrent()
+    [CreateAssetMenu(fileName = "new Task", menuName = "ScriptableObjects/Tasks/Task")]
+    public class Task : ScriptableObject
     {
-        if (dependsOf != null)
-            current = dependsOf.completed;
-        current = false;
+        public int id;
+        public Task dependsOf;
+        public Sprite icon;
+        public bool current;
+        public bool completed;
+        public string missionName;
+        [Multiline(5)]
+        public string description;
+        public int listOrder;
+        public void IsCurrent()
+        {
+            if (dependsOf != null)
+                current = dependsOf.completed;
+            current = false;
+        }
     }
 }

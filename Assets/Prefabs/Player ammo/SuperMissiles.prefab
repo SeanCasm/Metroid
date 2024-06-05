@@ -14,10 +14,12 @@ GameObject:
   - component: {fileID: 1270553173580402753}
   - component: {fileID: 4313164370911781851}
   - component: {fileID: 472326169915129643}
+  - component: {fileID: 4970746348214790467}
+  - component: {fileID: 4386058759156503989}
   m_Layer: 6
   m_Name: SuperMissiles
   m_TagString: SuperMissile
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: -1412012063857583412, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
@@ -192,18 +194,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bd1c9b8dc84d514aa3d6aa36c04cb18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 16
-  lifeTime: 5
-  startSound: {fileID: 7119153977521584086, guid: ee8ceb9871c2a3e4bb964140c20840b5, type: 3}
-  hotPoints: 20
-  iD: 1
-  tier: 2
+  properties:
+    Speed: 3
+    Lifetime: 5
+    Damage: 18
+    RejectPrefab: {fileID: 1269435714947100089, guid: 9e7ee116e94e14b4f8055a62af25d361, type: 3}
+    ImpactPrefab: {fileID: 1402059906027353583, guid: 89025be6ef7841e4b9ae9e4551a0de8d, type: 3}
+    StartSound: {fileID: 7119153977521584086, guid: ee8ceb9871c2a3e4bb964140c20840b5, type: 3}
+    ImpactConfig: {fileID: 0}
   beamType: 1
-  reject: {fileID: 1269435714947100089, guid: 1526e6a0d59e4104091250b4d03d7a52, type: 3}
-  speed: 3
-  impactPrefab: {fileID: 1402059906027353583, guid: 89025be6ef7841e4b9ae9e4551a0de8d, type: 3}
   pooleable: 1
-  impactConfig: {fileID: 0}
+  tier: 2
+--- !u!114 &4970746348214790467
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3256416437917347827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2cb8f4517aead5439d01c10ae8f6983, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  heatPoints: 20
+--- !u!114 &4386058759156503989
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3256416437917347827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1d08014dcbb5bb41a17e279f67a61c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &3383141579255074182
 GameObject:
   m_ObjectHideFlags: 0

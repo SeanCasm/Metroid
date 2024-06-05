@@ -59,7 +59,7 @@ namespace MetroidDX.Enemies.AI
         }
         private IEnumerator FireTail()
         {
-            yield return new WaitUntil(() => bulletPool.anyBulletIntoPool);
+            yield return new WaitUntil(() => bulletPool.HasAnyBulletIntoPool);
             while (true)
             {
                 yield return new WaitForSeconds(fireRate);

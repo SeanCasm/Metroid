@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using MetroidDX.Scriptables;
+using UnityEngine;
 namespace MetroidDX.Player.Weapon
 {
     public class Beam : Projectil

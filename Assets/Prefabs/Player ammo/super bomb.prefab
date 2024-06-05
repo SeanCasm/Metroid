@@ -15,10 +15,11 @@ GameObject:
   - component: {fileID: 7931697060616659468}
   - component: {fileID: 3108185349816868933}
   - component: {fileID: 4487372320911903881}
+  - component: {fileID: 8406399354210217529}
   m_Layer: 6
   m_Name: super bomb
   m_TagString: SuperBomb
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: -1412012063857583412, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -253,16 +254,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cdc668ea0c32e64ab5df46578e7c4bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 3.5
-  lifeTime: 10
-  startSound: {fileID: 0}
-  hotPoints: 152
-  iD: 2
-  tier: 3
+  properties:
+    Speed: 0
+    Lifetime: 0
+    Damage: 1
+    ImpactPrefab: {fileID: 0}
+    StartSound: {fileID: 0}
+    ImpactConfig: {fileID: 0}
   beamType: 6
+  pooleable: 0
+  tier: 3
   bombExplosion: {fileID: 8300000, guid: a5fcc67bbe32086469c936411da3c7e4, type: 3}
   bomset: {fileID: 8300000, guid: 9c5f3e07a87305e408bdbf27ba6afe6a, type: 3}
   timeToExplode: 1.1
+  damageRate: 0.2
 --- !u!50 &4487372320911903881
 Rigidbody2D:
   serializedVersion: 4
@@ -290,3 +295,16 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 7
+--- !u!114 &8406399354210217529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 351056426103883310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2cb8f4517aead5439d01c10ae8f6983, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  heatPoints: 152

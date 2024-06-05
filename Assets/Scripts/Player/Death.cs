@@ -4,6 +4,7 @@ using MetroidDX.Events;
 using MetroidDX.Game.UI;
 using MetroidDX.Game.UI.Animations;
 using MetroidDX.GameInput;
+using MetroidDX.Scriptables;
 using UnityEngine;
 using UnityEngine.Events;
 namespace MetroidDX.Player

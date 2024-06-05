@@ -22,7 +22,7 @@ namespace MetroidDX.Enemies
                 0,
                 groundLayer
             );
-            if (r.collider != null && speed != 0)
+            if (r.collider != null && Speed != 0)
                 ChangeDirection(r.normal);
         }
         new void OnTriggerEnter2D(Collider2D collision)
@@ -31,10 +31,10 @@ namespace MetroidDX.Enemies
         }
         private void ChangeDirection(Vector2 normal)
         {
-            float currentSpeed = speed;
-            speed = 0;
+            float currentSpeed = Speed;
+            Speed = 0;
             Direction = Vector2.Reflect(Direction, normal);
-            speed = currentSpeed;
+            Speed = currentSpeed;
         }
         IEnumerator Rotate()
         {

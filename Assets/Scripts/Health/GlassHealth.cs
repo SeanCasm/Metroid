@@ -5,7 +5,7 @@ using UnityEngine.Events;
 namespace MetroidDX.Enemies
 {
     [RequireComponent(typeof(AudioSource))]
-    public class GlassHealth : Health<float>
+    public class GlassHealth : Health
     {
         [SerializeField] Collider2D hitbox;
         [SerializeField] Sprite[] damageStatus;
@@ -20,7 +20,7 @@ namespace MetroidDX.Enemies
         {
         }
 
-        public override void Take(float damage)
+        public override void Take(int damage)
         {
             if (health == maxHealth)
                 OnFirstImpact?.Invoke();

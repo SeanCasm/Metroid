@@ -62,14 +62,17 @@ namespace MetroidDX.Enemies
                 audioSource.playOnAwake = false;
             }
         }
-        public void ApplySlow(float newSlow)
+        public void ApplySlow(SlowData newSlow)
         {
-            if (waterSlowAffected)
+            if (waterSlowAffected && newSlow.IsLiquidSlowType)
             {
+                float slow = newSlow.AppliedSlow;
                 if (IsUsingAnimator)
-                    Anim.speed = newSlow;
-                slow = newSlow;
-                CurrentGravityForce = newSlow / 2;
+                    Anim.speed -= slow;
+                this.slow -= slow;
+                CurrentGravityForce -= slow;
+                if (this.slow < 1) this.slow = 1;
+                if (CurrentGravityForce < 1) CurrentGravityForce = 1;
             }
         }
         protected void SetVelocity(Vector2 newSpeed)
@@ -85,13 +88,13 @@ namespace MetroidDX.Enemies
                 audioSource.Play();
             }
         }
-        public void RevokeSlow()
+        public void RevokeSlow(SlowData slow)
         {
-            if (waterSlowAffected)
+            if (waterSlowAffected && slow.IsLiquidSlowType)
             {
                 if (IsUsingAnimator)
                     Anim.speed = 1;
-                CurrentGravityForce = slow = 1;
+                CurrentGravityForce = slow.AppliedSlow = 1;
             }
         }
     }

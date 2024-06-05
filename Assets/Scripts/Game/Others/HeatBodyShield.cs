@@ -1,4 +1,5 @@
 using System.Collections;
+using MetroidDX.Game.Weapon;
 using MetroidDX.Player.Weapon;
 using UnityEngine;
 using UnityEngine.Events;
@@ -24,7 +25,7 @@ namespace MetroidDX.Enemies
             onDisabled?.Invoke();
             Destroy(gameObject);
         }
-        public void OnHit(float damage)
+        public void OnHit(int damage)
         {
             if (charges == 0 && currentResistence == 0)
             {
@@ -65,7 +66,7 @@ namespace MetroidDX.Enemies
             charges--;
         }
 
-        public bool CheckRejection(Projectil projectil)
+        public bool CheckRejection(WeaponBase projectil)
         {
             bool canHit = projectil.BeamType switch
             {

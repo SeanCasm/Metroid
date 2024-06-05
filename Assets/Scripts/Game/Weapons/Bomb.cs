@@ -1,7 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using MetroidDX.Game.UI;
+﻿using UnityEngine;
 using MetroidDX.Enemies;
 
 namespace MetroidDX.Player.Weapon
@@ -16,7 +13,6 @@ namespace MetroidDX.Player.Weapon
         #region Unity methods
         protected new void OnEnable()
         {
-            OverHeatBar.onFire.Invoke(hotPoints);
             Invoke(nameof(Explode), timeToExplode);
             transform.SetParent(null);
             audioPlayer = GetComponent<AudioSource>();
@@ -31,9 +27,8 @@ namespace MetroidDX.Player.Weapon
         {
             if (col.CompareTag(Utilities.enemyTag))
             {
-                EnemyHealth health = col.GetComponent<EnemyHealth>();
-                if (health != null)
-                    TryDoDamage(damage, health, beamType);
+                if (col.TryGetComponent<EnemyHealth>(out var health))
+                    TryDoDamage(health);
             }
         }
         #endregion

@@ -11,7 +11,7 @@ namespace MetroidDX.Enemies.AI
         [SerializeField] int attackRounds;
         [SerializeField] int fireballs;
         [SerializeField] float attackCooldown;
-        private new void OnEnable()
+        protected override void OnEnable()
         {
             base.OnEnable();
             if (detectPlayer)
@@ -53,7 +53,7 @@ namespace MetroidDX.Enemies.AI
                 {
                     var p = pool.EnableNextPoolObject();
                     p.transform.eulerAngles = new Vector3(0, 0, angle);
-                    WeaponBase<int> fireball = p.GetComponent<WeaponBase<int>>();
+                    WeaponBase fireball = p.GetComponent<WeaponBase>();
                     fireball.Direction = Quaternion.Euler(0, 0, angle) * Vector2.right;
                     angle += 360 / fireballs;
                     yield return new WaitForSeconds(.05f);

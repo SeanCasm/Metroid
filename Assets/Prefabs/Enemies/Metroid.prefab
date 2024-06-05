@@ -128,6 +128,7 @@ MonoBehaviour:
   detectPlayer: 1
   speed: 1.2
   attack: {fileID: 0}
+  slowAppliedToPlayer: 0.2
   damageRate: 0.15
   catchRadius: 0.04
   drainAmount: 2
@@ -149,7 +150,7 @@ Rigidbody2D:
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDrag: 0
-  m_AngularDrag: 0.05
+  m_AngularDrag: 0
   m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -187,7 +188,7 @@ Transform:
   m_GameObject: {fileID: 5430123650571336168}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.0009999685, z: 0}
+  m_LocalPosition: {x: 0, y: 0.029, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -340,7 +341,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1671138251056074468, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.14
+      value: 0.118
       objectReference: {fileID: 0}
     - target: {fileID: 1671138251056074468, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: m_LocalPosition.z
@@ -496,7 +497,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9159481578032313437, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: m_IsTrigger
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9159481578032313437, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: m_ExcludeLayers.m_Bits

@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 namespace MetroidDX.Enemies
 {
-    public class BossHealth : Health<float>
+    public class BossHealth : Health
     {
         [SerializeField] SpriteRenderer[] sprites;
         [SerializeField] Transform dropReference;
@@ -15,7 +15,7 @@ namespace MetroidDX.Enemies
             rb2d = GetComponentInParent<Rigidbody2D>();
             maxHealth = health;
         }
-        public override void Take(float damage)
+        public override void Take(int damage)
         {
             if (!isDead)
             {

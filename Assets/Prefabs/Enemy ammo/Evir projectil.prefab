@@ -28,13 +28,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6590577412675561554}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1973178595714906044
 SpriteRenderer:
@@ -162,14 +162,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6836d83673f62a42b2ba85a54c2310f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 15
-  lifeTime: 5
-  startSound: {fileID: 0}
-  speed: 2
+  properties:
+    Speed: 2
+    Lifetime: 5
+    Damage: 15
+    RejectPrefab: {fileID: 1269435714947100089, guid: 9e7ee116e94e14b4f8055a62af25d361, type: 3}
+    ImpactPrefab: {fileID: 1445918874815795454, guid: e3371070540864848b55dba04588d5ad, type: 3}
+    StartSound: {fileID: 0}
+    ImpactConfig: {fileID: 0}
+  beamType: 0
   pooleable: 1
-  canDestroyBeams: 0
-  collisionParticles: {fileID: 1445918874815795454, guid: e3371070540864848b55dba04588d5ad, type: 3}
+  canSurviveBeamImpact: 1
   onPlayerCollision:
+    m_PersistentCalls:
+      m_Calls: []
+  onGroundCollision:
     m_PersistentCalls:
       m_Calls: []
   dropeable: 0

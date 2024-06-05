@@ -9,11 +9,11 @@ namespace MetroidDX.Game.Scenario
         private HandCannon handCannon;
         new void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.CompareTag("Player"))
+            if (other.CompareTag(Utilities.playerTag))
             {
                 bool hasHandCannon = other.transform.root.TryGetComponent(out handCannon);
 
-                if (!hasHandCannon || handCannon.MissilesReserveIsFulled)
+                if (!hasHandCannon || handCannon.MissilesReserveIsFulled())
                     return;
 
                 base.OnTriggerEnter2D(other);
@@ -28,7 +28,7 @@ namespace MetroidDX.Game.Scenario
         IEnumerator Recharge()
         {
             yield return new WaitForSeconds(1.2f);
-            while (!handCannon.MissilesReserveIsFulled)
+            while (!handCannon.MissilesReserveIsFulled())
             {
                 yield return new WaitForSeconds(.05f);
                 handCannon.UpdateMissiles(1);

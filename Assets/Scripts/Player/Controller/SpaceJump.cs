@@ -1,13 +1,12 @@
 namespace MetroidDX.Player.Habilities
 {
-    public class SpaceJump : JumpCooldown
+    public class SpaceJump : Jump
     {
-        protected override void OnCountUpdate()
+        protected override void OnCooldownCompleted()
         {
-            if (count > 0)
-                jumpController.IsSpaceLocked = false;
+            jumpController.IsSpaceLocked = false;
         }
-        protected override void OnMinimumCount()
+        protected override void OnCooldownStart()
         {
             jumpController.IsSpaceLocked = true;
         }

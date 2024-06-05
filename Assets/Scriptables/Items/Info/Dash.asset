@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0c5637ebf5d714458e06e6a6434bad5, type: 3}
   m_Name: Dash
   m_EditorClassIdentifier: 
+  id: 3
+  category: 3
   icon: {fileID: 1035836513, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
   description: 'Allows user to slide on the air.
 
@@ -23,7 +25,8 @@ MonoBehaviour:
     Useful
     when you need to reach some distance in a critical moment.'
   itemName: Dash
+  codeItemName: dash
   collected: 0
-  id: 11
-  category: 3
-  itemRef: {fileID: 0}
+  selected: 0
+  incompatibilities:
+  - {fileID: 11400000, guid: 551d827ad68500340a8f7260b7a2b22b, type: 2}

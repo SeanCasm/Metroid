@@ -7,22 +7,6 @@ namespace MetroidDX.Player.Weapon
     public class Missile : Projectil, IRejectable, IEnemyStunner
     {
         #region Unity methods
-        new private void Awake()
-        {
-            base.Awake();
-        }
-        new void OnEnable()
-        {
-            base.OnEnable();
-        }
-        new void FixedUpdate()
-        {
-            base.FixedUpdate();
-        }
-        new void OnDisable()
-        {
-            base.OnDisable();
-        }
         new void OnTriggerEnter2D(Collider2D collision)
         {
             base.OnTriggerEnter2D(collision);
@@ -31,16 +15,8 @@ namespace MetroidDX.Player.Weapon
                 GameEvents.instance.MissileImpact(transform.position);
             }
         }
-        new void OnBecameInvisible()
-        {
-            base.OnBecameInvisible();
-        }
-        #endregion
-        new void Reject()
-        {
-            base.Reject();
-        }
 
+        #endregion
         public int Stun()
         {
             return 2;

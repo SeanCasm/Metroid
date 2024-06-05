@@ -1,43 +1,33 @@
+using System.Collections.Generic;
 using MetroidDX.Player;
 using UnityEngine;
 
-namespace MetroidDX.Data
+namespace MetroidDX.Scriptables
 {
     [CreateAssetMenu(fileName = "new BaseData", menuName = "ScriptableObjects/Player/BaseData")]
+    /// <summary>
+    /// Handles the default data for a new game.
+    /// </summary>
     public class BaseData : ScriptableObject
     {
-        [Header("Player inventory")]
-        public int missileAmmo = 15;
-        public int superMissileAmmo = 0, superBombAmmo = 0;
-        public int stickyBombAmmo = 0;
-        public ItemInfo[] itemInfo;
+        [Header("Player inventory initial ammunition")]
+        [Range(0, 50)]
+        public int missiles;
+        [Range(0, 50)]
+        public int superMissiles, powerBombs, stickyBombs;
         [Header("Player health")]
         public int health = 99;
         public int energyTanks;
-        public virtual void SetInventoryData(PlayerInventory inventory)
-        {
-            foreach (var item in itemInfo)
-                inventory.AddItem(item.id, true);
-        }
-        public virtual void SetHandCannon(HandCannon gun)
-        {
-            if (missileAmmo > 0)
-                gun.AddNewLimitedAmmo(0, missileAmmo);
-            if (superMissileAmmo > 0)
-                gun.AddNewLimitedAmmo(1, superMissileAmmo);
-            if (superBombAmmo > 0)
-                gun.AddNewLimitedAmmo(2, superBombAmmo);
-            if (stickyBombAmmo > 0)
-                gun.AddNewLimitedAmmo(3, stickyBombAmmo);
 
-        }
+        [SerializeField] ItemInfo[] startingItems;
 
-        public virtual void SetHealthData(PlayerHealth playerHealth)
+        public bool ContainsMissiles() => missiles > 0;
+        public bool ContainsSupers() => superMissiles > 0;
+        public bool ContainsPowerBombs() => powerBombs > 0;
+        public bool ContainsStickyBombs() => stickyBombs > 0;
+        public ItemInfo[] GetInventoryDefaultData()
         {
-            playerHealth.MyHealth = health;
-            playerHealth.maxHealth = health;
-            playerHealth.FillHealth(energyTanks);
+            return startingItems;
         }
     }
 }
-

@@ -5,7 +5,7 @@ using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Enemies
 {
-    public class GroundFire : WeaponBase<int>
+    public class GroundFire : WeaponBase
     {
         private new void OnEnable()
         {
@@ -20,7 +20,7 @@ namespace MetroidDX.Enemies
         }
         private IEnumerator Vanish()
         {
-            yield return new WaitForSeconds(lifeTime);
+            yield return new WaitForSeconds(Lifetime);
             float count = transform.localScale.x;
             while (count > 0)
             {
@@ -34,10 +34,10 @@ namespace MetroidDX.Enemies
         }
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.CompareTag("Player"))
+            if (other.CompareTag(Utilities.playerTag))
             {
                 PlayerKnockBack playerKnockBack = other.GetComponent<PlayerKnockBack>();
-                playerKnockBack.TryHitPlayer(damage, transform.position.x);
+                playerKnockBack.TryHitPlayer(Damage, transform.position.x);
             }
         }
     }

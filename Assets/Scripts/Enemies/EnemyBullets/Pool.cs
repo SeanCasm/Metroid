@@ -13,25 +13,40 @@ namespace MetroidDX.Enemies
         [Tooltip("A transform array where the prefab is shooted, can be one or greater.")]
         [SerializeField] Transform[] shootPoint;
         [SerializeField] int poolSize;
+        private int actual = 0;
         public Transform[] ShootPoint => shootPoint;
-        public int actual { get; set; } = 0;
-        public int PoolSize => poolSize;
-        public List<GameObject> pool { get; private set; } = new();
-        private System.Action OnShoot = delegate { };
+        public List<GameObject> PoolList { get; private set; } = new();
+        public bool HasAnyBulletIntoPool => PoolList.Count > 0;
         private void Start()
         {
             if (shootPoint.Length == 0) { shootPoint = new Transform[1]; shootPoint[0] = transform; }
-            bulletPrefab.LoadAssetAsync<GameObject>().Completed += OnLoadDone;
+            if (bulletPrefab.Asset != null)
+                bulletPrefab.LoadAssetAsync<GameObject>().Completed += OnLoadDone;
         }
-        public bool anyBulletIntoPool => pool.Count > 0;
+        public void ConfigurePool(Vector2 newPosition, GameObject beam)
+        {
+            shootPoint[0].position = newPosition;
+            actual = 0;
+            if (HasAnyBulletIntoPool)
+                DestroyPool();
+
+            for (int i = 0; i < poolSize; i++)
+            {
+                GameObject gObj = Instantiate(beam, shootPoint[0].position, Quaternion.identity, shootPoint[0]);
+                var weapon = gObj.GetComponent<WeaponBase>();
+                weapon.Parent = shootPoint[0];
+                weapon.SetPooleable(true);
+                PoolList.Add(gObj);
+                gObj.SetActive(false);
+            }
+        }
         public GameObject EnableNextPoolObject()
         {
-            OnShoot?.Invoke();
-            pool[actual].SetActive(true);
-            pool[actual].transform.SetParent(null);
+            PoolList[actual].SetActive(true);
+            PoolList[actual].transform.SetParent(null);
             actual++;
             if (actual == poolSize) actual = 0;
-            return pool[actual];
+            return PoolList[actual];
         }
 
         void OnLoadDone(UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle<GameObject> obj)
@@ -41,17 +56,22 @@ namespace MetroidDX.Enemies
                 foreach (Transform item in shootPoint)
                 {
                     GameObject gObj = Instantiate(obj.Result, item.position, Quaternion.identity, item);
-                    var weapon = gObj.GetComponent<WeaponBase<int>>();
+                    var weapon = gObj.GetComponent<WeaponBase>();
                     weapon.Parent = item;
                     weapon.SetPooleable(true);
-                    pool.Add(gObj);
+                    PoolList.Add(gObj);
                     gObj.SetActive(false);
                 }
             }
         }
+        private void DestroyPool()
+        {
+            PoolList.ForEach(item => { Destroy(item); });
+            PoolList = new();
+        }
         private void OnDestroy()
         {
-            pool.ForEach(item => { Destroy(item); });
+            DestroyPool();
         }
     }
 }

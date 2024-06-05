@@ -1,4 +1,5 @@
 using MetroidDX.Player;
+using MetroidDX.Scriptables;
 using UnityEngine;
 namespace MetroidDX.Game
 {
@@ -22,7 +23,7 @@ namespace MetroidDX.Game
                     {
                         if (other.tag == "Enemy")
                         {
-                            other.TryGetComponent(out Health<int> health);
+                            other.TryGetComponent(out Health health);
                             health?.Take(damage);
                         }
                         else if (other.tag == "Player")

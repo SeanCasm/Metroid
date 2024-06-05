@@ -1,3 +1,4 @@
+using MetroidDX.Scriptables;
 using UnityEngine;
 
 namespace MetroidDX.Player.Weapon

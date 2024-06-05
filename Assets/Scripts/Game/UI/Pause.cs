@@ -19,7 +19,7 @@ namespace MetroidDX.Game.UI
         [SerializeField] UnityEvent<bool> onPlayerMenuPause;
         [SerializeField] UnityEvent minimapPress, inventoryPress, notesPress, missionPress;
         [SerializeField] UnityEvent backFromMenu, backFromItemMenu, backFromNotes, backFromTasks;
-        [SerializeField] ButtonUtilities buttonEssentials;
+        [SerializeField] ItemMenu buttonEssentials;
         [SerializeField] MessageHandler messageHandler;
         [SerializeField] MetroidDX.Game.Scenes.GameScene gameScene;
         [SerializeField] SettingsMenu settingsMenu;
@@ -263,11 +263,11 @@ namespace MetroidDX.Game.UI
 
         public void FirstSelectItem()
         {
-            foreach (KeyValuePair<int, ButtonItem> e in buttonEssentials.buttons)
+            foreach (var item in buttonEssentials.buttons)
             {
-                if (e.Value.gameObject.activeSelf)
+                if (item.Value.gameObject.activeSelf)
                 {
-                    Button firstItem = e.Value.GetComponent<Button>();
+                    Button firstItem = item.Value.GetComponent<Button>();
                     firstItem.Select();
                     EventSystem.current.SetSelectedGameObject(firstItem.gameObject);
                     break;

@@ -1,11 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-[CreateAssetMenu(fileName = "new CinematicInfo", menuName = "ScriptableObjects/Cinematics")]
-public class CinematicInfo : ScriptableObject
+namespace MetroidDX.Scriptables
 {
-    public int id;
-    [Multiline(5)]
-    public string message = "Something important here...";
+    [CreateAssetMenu(fileName = "new CinematicInfo", menuName = "ScriptableObjects/Cinematics")]
+    public class CinematicInfo : ScriptableObject
+    {
+        public int id;
+        [Multiline(5)]
+        public string message = "Something important here...";
 
+    }
 }

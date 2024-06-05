@@ -34,7 +34,7 @@ namespace MetroidDX.Player.Weapon
         {
             if (!health.inv.freeze)
             {
-                if (health.freezed && !health.unFreezing) health.Take(damage);
+                if (health.freezed && !health.unFreezing) health.Take(Damage);
                 health.FreezeMe();
             }
             else rejected = true;

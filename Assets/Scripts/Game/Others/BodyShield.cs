@@ -1,3 +1,4 @@
+using MetroidDX.Game.Weapon;
 using MetroidDX.Player.Weapon;
 using UnityEngine;
 namespace MetroidDX.Enemies
@@ -5,7 +6,7 @@ namespace MetroidDX.Enemies
     public class BodyShield : MonoBehaviour, IShield
     {
         public InvulnerableFields inv;
-        public bool CheckRejection(Projectil projectil)
+        public bool CheckRejection(WeaponBase projectil)
         {
             bool rejected = projectil.BeamType switch
             {
@@ -25,7 +26,7 @@ namespace MetroidDX.Enemies
             return rejected;
         }
 
-        public virtual void OnHit(float damage)
+        public virtual void OnHit(int damage)
         {
 
         }

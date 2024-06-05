@@ -5,6 +5,7 @@ namespace MetroidDX.Enemies.AI
 {
     public class MotoIA : EnemyGrounded
     {
+        [SerializeField] float chargingSpeed;
         #region Properties
         private CurrentState curState = CurrentState.Default;
         private enum CurrentState
@@ -39,28 +40,39 @@ namespace MetroidDX.Enemies.AI
         }
         private void LateUpdate()
         {
-            Anim.SetBool("detected", curState == CurrentState.Charging);
-            Anim.SetBool("prepared", curState == CurrentState.Ramming);
+            Anim.SetBool("Attack", curState == CurrentState.Ramming);
+            Anim.SetBool("Charge", curState == CurrentState.Charging);
         }
         #endregion
         private void OnCharge()
         {
-            CurrentSpeed = speed * 2;
+            if (curState != CurrentState.Default)
+                return;
+            StartCoroutine(SmoothSpeedUpdate(chargingSpeed));
             curState = CurrentState.Charging;
         }
         public void Charged()
         {
             curState = CurrentState.Ramming;
-            pDetect.Pause = true;
             enemyHealth.collideDamage *= 2;
             Invoke(nameof(StopRamming), 3f);
         }
         private void StopRamming()
         {
+            StartCoroutine(SmoothSpeedUpdate(speed));
             pDetect.Pause = false;
             enemyHealth.collideDamage /= 2;
-            CurrentSpeed = speed;
             curState = CurrentState.Default;
+        }
+        IEnumerator SmoothSpeedUpdate(float target)
+        {
+            float timeElapsed = 0;
+            while (timeElapsed < .5f)
+            {
+                timeElapsed += Time.deltaTime;
+                CurrentSpeed = Mathf.Lerp(CurrentSpeed, target, timeElapsed / .5f);
+                yield return null;
+            }
         }
     }
 }

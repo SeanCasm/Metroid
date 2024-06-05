@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using MetroidDX.Enemies;
 using MetroidDX.Player;
 using UnityEngine;
+using MetroidDX.Scriptables;
 namespace MetroidDX.Game
 {
     public class DropManager : MonoBehaviour
@@ -17,7 +18,7 @@ namespace MetroidDX.Game
         private void Awake()
         {
             instance = this;
-            dropsMap = drops.ToDictionary(key => key.itemName.ToLower(), val => val.item);
+            dropsMap = drops.ToDictionary(key => key.codeItemName.ToLower(), val => val.item);
             GameObject player = GameObject.FindGameObjectWithTag("Player");
             health = player.GetComponentInParent<PlayerHealth>();
             handCannon = player.GetComponentInParent<HandCannon>();
@@ -51,23 +52,28 @@ namespace MetroidDX.Game
         private List<KeyValuePair<string, float>> CreateProbs(DropProbs dropProbs)
         {
             List<KeyValuePair<string, float>> probs = new();
-            var ammo = handCannon.limitedAmmo;
+            var ammo = handCannon.LimitedAmmo;
 
-            if (ammo.ContainsKey(0) && !ammo[0].isFullCapacity && dropProbs.missilePrb > 0)
+            bool missilesAvailable = handCannon.AmmunitionExists("missile") && !handCannon.IsAmmunitionFullCapacity("missile");
+            bool supersAvailable = handCannon.AmmunitionExists("super_missile") && !handCannon.IsAmmunitionFullCapacity("super_missile");
+            bool powerBombAvailables = handCannon.AmmunitionExists("power_bomb") && !handCannon.IsAmmunitionFullCapacity("power_bomb");
+            bool stickyAvailable = handCannon.AmmunitionExists("sticky_bomb") && !handCannon.IsAmmunitionFullCapacity("sticky_bomb");
+
+            if (missilesAvailable && dropProbs.missilePrb > 0)
                 probs.Add(new KeyValuePair<string, float>("missile", dropProbs.missilePrb));
-            if (ammo.ContainsKey(1) && !ammo[1].isFullCapacity && dropProbs.superPrb > 0)
-                probs.Add(new KeyValuePair<string, float>("super", dropProbs.superPrb));
-            if (ammo.ContainsKey(2) && !ammo[2].isFullCapacity && dropProbs.bombPrb > 0)
-                probs.Add(new KeyValuePair<string, float>("bomb", dropProbs.bombPrb));
-            if (ammo.ContainsKey(3) && !ammo[3].isFullCapacity && dropProbs.stickyPrb > 0)
-                probs.Add(new KeyValuePair<string, float>("sticky", dropProbs.stickyPrb));
+            if (supersAvailable && dropProbs.superPrb > 0)
+                probs.Add(new KeyValuePair<string, float>("super_missile", dropProbs.superPrb));
+            if (powerBombAvailables && dropProbs.bombPrb > 0)
+                probs.Add(new KeyValuePair<string, float>("power_bomb", dropProbs.bombPrb));
+            if (stickyAvailable && dropProbs.stickyPrb > 0)
+                probs.Add(new KeyValuePair<string, float>("sticky_bomb", dropProbs.stickyPrb));
 
 
             if (!health.IsFullHealth)
             {
                 probs.Add(new KeyValuePair<string, float>("health", dropProbs.healthPrb));
-                probs.Add(new KeyValuePair<string, float>("bighealth", dropProbs.bigHealthPrb));
-                probs.Add(new KeyValuePair<string, float>("refull", dropProbs.refull));
+                probs.Add(new KeyValuePair<string, float>("big_health", dropProbs.bigHealthPrb));
+                probs.Add(new KeyValuePair<string, float>("bigger_health", dropProbs.refull));
             }
 
 

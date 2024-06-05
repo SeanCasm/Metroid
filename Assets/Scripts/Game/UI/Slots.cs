@@ -4,6 +4,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.Events;
 using MetroidDX.Data;
+using MetroidDX.Player;
 
 namespace MetroidDX.Game.UI
 {
@@ -38,17 +39,22 @@ namespace MetroidDX.Game.UI
         void ShowItems(int index)
         {
             PersistentData data = this.data[index];
-            if (data.ammunition.ContainsKey(0))
-                EnableSupply(missileSlots, index, data.ammunition[0].max);
-            if (data.ammunition.ContainsKey(1))
-                EnableSupply(superMissileSlots, index, data.ammunition[1].max);
-            if (data.ammunition.ContainsKey(2))
-                EnableSupply(superBombSlots, index, data.ammunition[2].max);
-            if (data.ammunition.ContainsKey(3))
-                EnableSupply(stickySlots, index, data.ammunition[3].max);
+            ShowAmmunitionData("missile", index, data, missileSlots);
+            ShowAmmunitionData("super_missile", index, data, superMissileSlots);
+            ShowAmmunitionData("power_bomb", index, data, superBombSlots);
+            ShowAmmunitionData("sticky_bomb", index, data, stickySlots);
 
             times[index].text = data.timeString;
             EnableEnergy(data, index);
+        }
+        void ShowAmmunitionData(string ammunitionName, int dataSlotIndex, PersistentData data, GameObject[] slots)
+        {
+            if (data.ammunition.ContainsKey(ammunitionName))
+            {
+                Ammunition ammunition = data.ammunition[ammunitionName];
+                if (!ammunition.IsLocked)
+                    EnableSupply(slots, dataSlotIndex, ammunition.maxAmmo);
+            }
         }
         //Called in the delete save panel
         public void DeleteGameSlotData(int slotToDelete)

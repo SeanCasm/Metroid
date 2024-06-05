@@ -16,11 +16,11 @@ namespace MetroidDX.Events
         }
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.CompareTag("Player"))
+            if (other.CompareTag(Utilities.playerTag))
             {
                 base.UpdateTaskUI();
                 PlayerInventory i = GameEssentials.current.playerInventory;
-                int count = i.playerItems.Count + i.reserveIdentifiers.Count;
+                int count = i.GetItemStatuses().Count + i.Reserves.Count;
                 RuntimeData.instance.TotalItemsCollected = count;
                 RuntimeData.instance.GameTime = TimeCounter.instance.TimeArrayIntToString();
                 FindObjectOfType<GameScene>().LoadFinalCinematic();

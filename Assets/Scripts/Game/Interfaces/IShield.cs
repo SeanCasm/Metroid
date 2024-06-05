@@ -1,7 +1,7 @@
-using MetroidDX.Player.Weapon;
+using MetroidDX.Game.Weapon;
 
 public interface IShield
 {
-    void OnHit(float damage);
-    bool CheckRejection(Projectil projectil);
+    void OnHit(int damage);
+    bool CheckRejection(WeaponBase projectil);
 }

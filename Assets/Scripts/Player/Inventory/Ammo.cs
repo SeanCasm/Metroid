@@ -1,15 +1,20 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+using System;
+
 namespace MetroidDX.Player
 {
-    public class Ammo : Inventory
+    [System.Serializable]
+    public class Ammo
     {
-        public GameObject ammoPrefab { get; set; }
-        public static int ammoSelected;
-        public Ammo(bool selected, int iD, GameObject ammoPrefab) : base(selected, iD)
+        public bool IsSelected { get; protected set; }
+        public string itemName;
+        public Ammo()
         {
-            this.ammoPrefab = ammoPrefab;
+
+        }
+        public Ammo(bool selected, string name)
+        {
+            IsSelected = selected;
+            itemName = name;
         }
     }
 }

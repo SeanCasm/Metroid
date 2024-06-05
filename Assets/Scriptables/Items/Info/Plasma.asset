@@ -9,13 +9,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e0c5637ebf5d714458e06e6a6434bad5, type: 3}
+  m_Script: {fileID: 11500000, guid: 96f675b2f150afc4cb6b626b8cfa5937, type: 3}
   m_Name: Plasma
   m_EditorClassIdentifier: 
+  id: 103
+  category: 1
   icon: {fileID: 5516593411762846696, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
   description: Powerful beam can pass across objects and doing massive damage
   itemName: Plasma beam
+  codeItemName: plasma_beam
   collected: 0
-  id: 10
-  category: 1
-  itemRef: {fileID: 0}
+  selected: 0
+  incompatibilities:
+  - {fileID: 11400000, guid: 7fa7a6c13b2764841865fc543113deb2, type: 2}
+  - {fileID: 11400000, guid: 3cef077ff1f6e9d41bdf6298644dca23, type: 2}
+  prefab: {fileID: 7732796515086214950, guid: b60edd410ce7ff04681e8b4bc1183097, type: 3}
+  chargedPrefab: {fileID: 7732796515086214950, guid: 88d911e554439554899b5923b20af703, type: 3}

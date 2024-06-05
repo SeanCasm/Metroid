@@ -9,16 +9,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e0c5637ebf5d714458e06e6a6434bad5, type: 3}
+  m_Script: {fileID: 11500000, guid: 96f675b2f150afc4cb6b626b8cfa5937, type: 3}
   m_Name: Bomb
   m_EditorClassIdentifier: 
+  id: 104
+  category: 1
   icon: {fileID: -7398723316455001481, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
   description: 'Set bombs while morphball state.
 
     Press the fire button to place
     a bomb in your position.'
   itemName: Bomb
+  codeItemName: bomb
   collected: 0
-  id: 6
-  category: 2
-  itemRef: {fileID: 0}
+  selected: 0
+  incompatibilities:
+  - {fileID: 11400000, guid: 4c30be6fa1eb91541a7a05d5da88b95a, type: 2}
+  prefab: {fileID: 4374123270714136259, guid: ad4b7e519766e1f4995e27561315cb23, type: 3}
+  chargedPrefab: {fileID: 0}

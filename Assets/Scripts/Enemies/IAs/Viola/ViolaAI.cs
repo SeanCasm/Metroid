@@ -13,7 +13,7 @@ namespace MetroidDX.Enemies.AI
             base.Awake();
             CurrentSpeed = speed;
         }
-        protected new void OnEnable()
+        protected virtual void OnEnable()
         {
             base.OnEnable();
         }

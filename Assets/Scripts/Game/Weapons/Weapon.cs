@@ -1,55 +1,88 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using MetroidDX.Game.Weapon;
+using MetroidDX.Game.Scenario;
 using MetroidDX.Game;
 
 namespace MetroidDX.Player.Weapon
 {
-    public class Weapon : WeaponBase<float>, IPlayerWeapon
+    public class Weapon : WeaponBase, IPlayerWeapon
     {
-        public float hotPoints;
-        [SerializeField] protected int iD, tier;
-        [SerializeField] protected WeaponType beamType;
-        public WeaponType BeamType => beamType;
-        protected bool rejected;
-        public int ID { get => iD; }
-
+        [SerializeField] protected int tier;
         public int weaponTier => tier;
-
-        public void TryDoDamage(float damage, Health<float> health, WeaponType beamType)
+        protected bool collided;
+        Collider2D collider;
+        private void Start()
         {
-            switch (beamType)
+            collider = GetComponent<Collider2D>();
+        }
+        protected void OnTriggerEnter2D(Collider2D collision)
+        {
+            if (!collision.CompareTag(Utilities.enemyTag))
             {
-                case WeaponType.Beam:
-                    if (!health.inv.beams) health.Take(damage);
-                    else rejected = true;
-                    break;
-                case WeaponType.Plasma:
-                    if (!health.inv.plasma) health.Take(damage);
-                    else rejected = true;
-                    break;
-                case WeaponType.Missile:
-                    if (!health.inv.missiles) health.Take(damage);
-                    else rejected = true;
-                    break;
-                case WeaponType.SuperMissile:
-                    if (!health.inv.supers) health.Take(damage);
-                    else rejected = true;
-                    break;
-                case WeaponType.Bomb:
-                    if (!health.inv.bombs) health.Take(damage);
-                    break;
-                case WeaponType.PoweBomb:
-                    if (!health.inv.powerBombs) health.Take(damage);
-                    break;
-                case WeaponType.Spazer:
-                    if (!health.inv.spazer) health.Take(damage);
-                    break;
+                CheckCollisions(collision);
+                return;
             }
-            health.SetDide(transform.position.x);
+            collision.TryGetComponent(out Health health);
+            bool hasShield = collision.TryGetComponent(out IShield shield);
+            Vector2 front = transform.position + collider.bounds.extents * transform.right.x;
+            Vector2 impactPoint = collision.ClosestPoint(front);
+            if (hasShield)
+            {
+                rejected = shield.CheckRejection(this);
+                if (!collided && rejected)
+                {
+                    RejectImpact(impactPoint);
+                }
+                else if (!collided)
+                {
+                    InstantiateImpactAndConfig(impactPoint);
+                    BackToGun();
+                }
+            }
+            else if (health == null)
+            {
+                RejectImpact(impactPoint);
+            }
+            else if (health != null)
+            {
+                TryDoDamage(health);
+                if (!collided) InstantiateImpactAndConfig(impactPoint);
+                if (rejected) Reject();
+                BackToGun();
+            }
+
+            void RejectImpact(Vector2 impactPoint)
+            {
+                InstantiateImpactAndConfig(impactPoint);
+                Reject();
+                BackToGun();
+            }
+        }
+        protected void CheckCollisions(Collider2D collision)
+        {
+            Vector2 impactPoint = collision.ClosestPoint(transform.position);
+            if (collision.CompareTag(Utilities.groundTag) && collision.name != "freezed") FloorCollision(impactPoint);
+            else if (collision.CompareTag("Crumble"))
+            {
+                collision.GetComponent<CrumbleBlock>().CheckCollision(gameObject.tag, FloorCollision, impactPoint);
+            }
         }
 
+        public override void FloorCollision(Vector2 impactPoint)
+        {
+            if (!collided) InstantiateImpactAndConfig(impactPoint);
+            BackToGun();
+        }
+        protected void InstantiateImpactAndConfig(Vector2 impactPoint)
+        {
+            var impact = Instantiate(properties.ImpactPrefab, impactPoint, Quaternion.identity, null);
+            var config = impact.GetComponent<ImpactPrefabConfig>();
+            config.Init(properties.ImpactConfig);
+        }
+        public WeaponData GetProperties()
+        {
+            return properties;
+        }
     }
 }
 public enum WeaponType { Missile, SuperMissile, Beam, IceBeam, Plasma, Bomb, PoweBomb, Spazer, All }

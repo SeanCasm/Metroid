@@ -10,6 +10,11 @@ namespace MetroidDX.Game.Interactable
         [SerializeField] float slowApplied = .5f;
         Dictionary<int, ISlowable> slowable = new();
         Dictionary<int, IBurnable> burnable = new();
+        SlowData slowData;
+        private void Start()
+        {
+            slowData = new(SlowType.Enemy, slowApplied);
+        }
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.CompareTag(Utilities.playerTag))
@@ -17,7 +22,7 @@ namespace MetroidDX.Game.Interactable
                 var burnableInterface = other.GetComponentInParent<IBurnable>();
                 var slowableInterface = other.GetComponentInParent<ISlowable>();
 
-                slowableInterface?.ApplySlow(slowApplied);
+                slowableInterface?.ApplySlow(slowData);
                 Burn burn = new(gameObject.GetInstanceID(), BurnType.Laser);
                 burnableInterface?.TakeByBurn(1, rateInSeconds, burn);
 
@@ -30,7 +35,7 @@ namespace MetroidDX.Game.Interactable
                 var burnableInterface = other.GetComponent<IBurnable>();
                 var slowableInterface = other.GetComponent<ISlowable>();
 
-                slowableInterface?.ApplySlow(slowApplied);
+                slowableInterface?.ApplySlow(slowData);
                 Burn burn = new(gameObject.GetInstanceID(), BurnType.Laser);
                 burnableInterface?.TakeByBurn(1, rateInSeconds, burn);
 
@@ -48,7 +53,7 @@ namespace MetroidDX.Game.Interactable
                 if (slowable.ContainsKey(id))
                 {
                     var value = slowable[id];
-                    value?.RevokeSlow();
+                    value?.RevokeSlow(slowData);
                     slowable.Remove(id);
                 }
                 if (burnable.ContainsKey(id))
@@ -61,7 +66,7 @@ namespace MetroidDX.Game.Interactable
         }
         void DisableEffects()
         {
-            slowable.Values.ToList().ForEach(s => s.RevokeSlow());
+            slowable.Values.ToList().ForEach(s => s.RevokeSlow(slowData));
             burnable.Values.ToList().ForEach(b => b.StopBurn(gameObject.GetInstanceID()));
         }
         private void OnDisable()

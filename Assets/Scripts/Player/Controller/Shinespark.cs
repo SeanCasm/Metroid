@@ -12,7 +12,8 @@ namespace MetroidDX.Player
     {
         [Header("Settings")]
         [SerializeField] float triggerTime = 3.5f;
-        [SerializeField] float damage = 999, damageRate = .1f, shinesParkVel;
+        [SerializeField] int damage = 999;
+        [SerializeField] float damageRate = .1f, shinesParkVel;
         [SerializeField] int impactDamage = 20;
         [SerializeField] float fadeSpeed, invokeRate, yOffset;
         [SerializeField] float tailLenght = 4F;

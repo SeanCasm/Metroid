@@ -100,6 +100,8 @@ GameObject:
   - component: {fileID: 3212225609320430776}
   - component: {fileID: 8919238140055046010}
   - component: {fileID: 4076112780006107068}
+  - component: {fileID: 883483852880095511}
+  - component: {fileID: 8988040792089335123}
   m_Layer: 6
   m_Name: Sticky Bomb
   m_TagString: Bomb
@@ -366,14 +368,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cad2febc268becf488259b2fe6d163fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pooleable: 1
-  damage: 6.5
-  lifeTime: 5
-  startSound: {fileID: 0}
-  hotPoints: 15
-  iD: 3
-  tier: 0
+  properties:
+    Speed: 2.65
+    Lifetime: 5
+    Damage: 6
+    RejectPrefab: {fileID: 1269435714947100089, guid: 9e7ee116e94e14b4f8055a62af25d361, type: 3}
+    ImpactPrefab: {fileID: 0}
+    StartSound: {fileID: 0}
+    ImpactConfig: {fileID: 0}
   beamType: 5
+  pooleable: 1
+  tier: 0
   bombExplosion: {fileID: 8300000, guid: 0abb9a5cc2d161e43b874afc79462e61, type: 3}
   bomset: {fileID: 8300000, guid: 9c5f3e07a87305e408bdbf27ba6afe6a, type: 3}
   timeToExplode: 1
@@ -428,3 +433,28 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
+--- !u!114 &883483852880095511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4374123270714136259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2cb8f4517aead5439d01c10ae8f6983, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  heatPoints: 15
+--- !u!114 &8988040792089335123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4374123270714136259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1d08014dcbb5bb41a17e279f67a61c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
