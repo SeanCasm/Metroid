@@ -1,27 +1,26 @@
+using System.Collections;
 using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
-    public class MetroidIA : EnemyBase
+    public class MetroidIA : EnemyBase, IBurnable
     {
         [Header("Configuration")]
+        [SerializeField] BurnEffect burnEffect;
         [SerializeField] float slowAppliedToPlayer = .15f;
-        [SerializeField] float damageRate;
         [SerializeField] float catchRadius;
-        [SerializeField] int drainAmount = 1;
         [SerializeField] Transform catchPlayer;
         [SerializeField] LayerMask playerLayer;
         private bool onPlayer, draining;
         private bool canCheck, slowApplied;
         private Vector2 playerDirection = Vector2.zero;
-        private IBurnable pHealth;
+        Coroutine burnCoroutine;
         ISlowable playerSlowable;
         SlowData slowData;
         private new void Awake()
         {
             base.Awake();
             slowData = new(SlowType.Enemy, slowAppliedToPlayer);
-            pHealth = FindObjectOfType<PlayerHealth>();
             Anim.speed = 0;
             CurrentSpeed = 0;
         }
@@ -33,7 +32,8 @@ namespace MetroidDX.Enemies.AI
         private void OnDisable()
         {
             pDetect.OnDetection -= PlayerDetected;
-            StopBurn();
+            RemoveBurnEffect(burnEffect);
+            RemoveSlow();
         }
         private void Update()
         {
@@ -43,15 +43,17 @@ namespace MetroidDX.Enemies.AI
                 if (onPlayer && !draining)
                 {
                     draining = true;
-                    Damage();
+                    ApplyBurnEffect(burnEffect, pDetect.Health);
                     Anim.SetFloat("animSpeed", 2f);
                 }
                 else if (!onPlayer)
                 {
                     if (draining)
-                        StopBurn();
+                    {
+                        RemoveBurnEffect(burnEffect);
+                        RemoveSlow();
+                    }
                     draining = false;
-                    CancelInvoke(nameof(Damage));
                     Anim.SetFloat("animSpeed", 1f);
                 }
                 Move();
@@ -87,14 +89,14 @@ namespace MetroidDX.Enemies.AI
         {
             canCheck = !freezed;
             if (draining)
-                StopBurn();
+                RemoveBurnEffect(burnEffect);
             draining = onPlayer = false;
             Anim.SetFloat("animSpeed", 0);
         }
         public void Knockout(int time)
         {
             if (draining)
-                StopBurn();
+                RemoveBurnEffect(burnEffect);
             draining = onPlayer = canCheck = false;
             Anim.SetFloat("animSpeed", 1);
             Anim.SetBool("Knockout", true);
@@ -112,24 +114,40 @@ namespace MetroidDX.Enemies.AI
             canCheck = true;
             CurrentSpeed = speed;
         }
-        void StopBurn()
+        void RemoveSlow()
         {
-            pHealth.StopBurn(gameObject.GetInstanceID());
             if (slowApplied)
             {
                 slowApplied = false;
                 playerSlowable?.RevokeSlow(slowData);
             }
         }
-
-        void Damage()
+        public void ApplyBurnEffect(BurnEffect burnEffect, PlayerHealth playerHealth)
         {
-            enemyHealth.Take(-drainAmount / 2);
-            playerSlowable ??= pDetect.Player.GetComponent<ISlowable>();
-            playerSlowable.ApplySlow(slowData);
-            slowApplied = true;
-            Burn burn = new(gameObject.GetInstanceID(), BurnType.Another);
-            pHealth.TakeByBurn(drainAmount, damageRate, burn);
+            bool isEffectApplied = playerHealth.TryApplyBurnEffect(burnEffect.type);
+            if (isEffectApplied)
+            {
+                playerSlowable ??= pDetect.Player.GetComponent<ISlowable>();
+                playerSlowable.ApplySlow(slowData);
+                slowApplied = true;
+                burnCoroutine = StartCoroutine(BurnPlayer(burnEffect, playerHealth));
+            }
+        }
+
+        public void RemoveBurnEffect(BurnEffect burnEffect)
+        {
+            StopCoroutine(burnCoroutine);
+        }
+
+        public IEnumerator BurnPlayer(BurnEffect burnEffect, PlayerHealth playerHealth)
+        {
+            float elapsed = 0;
+            while (elapsed < burnEffect.duration)
+            {
+                playerHealth.Burn(burnEffect.damagePerTick);
+                yield return new WaitForSeconds(burnEffect.damageRate);
+                elapsed += burnEffect.damageRate;
+            }
         }
     }
 }

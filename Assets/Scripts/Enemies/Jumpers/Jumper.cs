@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
@@ -16,33 +15,41 @@ namespace MetroidDX.Enemies.AI
         [SerializeField] protected bool facingRight = true;
         protected Collider2D hurtbox;
         protected float dir;
-        protected bool isGrounded = true;
+        protected bool isGrounded = true, firstGround;
         protected JumpState jumpState = JumpState.None;
         protected void Start()
         {
             dir = facingRight ? 1 : -1;
-            transform.eulerAngles = facingRight ? new Vector2(0, 0) : new Vector2(0, 180);
             hurtbox = transform.Find("HurtBox").GetComponent<Collider2D>();
             StartCoroutine(nameof(Jump));
         }
         protected virtual void JumpAnimation()
         {
             Rigid.gravityScale = 1;
+            base.PlayAttackClip();
             jumpState = JumpState.Jumping;
+            isGrounded = firstGround = false;
+        }
+        protected void Update()
+        {
+            if (jumpState == JumpState.Falling || jumpState == JumpState.None)
+                isGrounded = CheckGround();
+            else
+                isGrounded = false;
         }
         protected virtual void StopJump() => jumpState = JumpState.Falling;
 
-        protected void Flip()
+        protected virtual void Flip()
         {
             facingRight = !facingRight;
             dir *= -1;
-            transform.eulerAngles = facingRight ? new Vector2(0, 0) : new Vector2(0, 180);
         }
-        protected void CheckGround()
+        protected bool CheckGround()
         {
-            Vector2 hurtboxMid = new Vector2(hurtbox.bounds.center.x, hurtbox.bounds.min.y);
+            Vector2 hurtboxOrigin = transform.position + Vector3.one * .01f;
 
-            RaycastHit2D groundHit = Physics2D.BoxCast(hurtboxMid
+            RaycastHit2D groundHit = Physics2D.BoxCast(
+                hurtboxOrigin
                 , new Vector2(hurtbox.bounds.size.x, groundDistance)
                 , 0f
                 , -transform.up
@@ -50,19 +57,26 @@ namespace MetroidDX.Enemies.AI
                 , groundLayer
             );
 #if UNITY_EDITOR
-            Vector2 boxSize = new Vector2(hurtbox.bounds.size.x, groundDistance);
-            Debug.DrawRay(hurtboxMid - boxSize / 2f, Vector2.right * boxSize.x, Color.green);
-            Debug.DrawRay(hurtboxMid + boxSize / 2f, Vector2.left * boxSize.x, Color.green);
-            Debug.DrawRay(hurtboxMid - boxSize / 2f, Vector2.up * boxSize.y, Color.green);
-            Debug.DrawRay(hurtboxMid + boxSize / 2f, Vector2.down * boxSize.y, Color.green);
+            Vector2 boxSize = new(hurtbox.bounds.size.x, groundDistance);
+            Debug.DrawRay(hurtboxOrigin - boxSize / 2f, Vector2.right * boxSize.x, Color.green);
+            Debug.DrawRay(hurtboxOrigin + boxSize / 2f, Vector2.left * boxSize.x, Color.green);
+            Debug.DrawRay(hurtboxOrigin - boxSize / 2f, Vector2.up * boxSize.y, Color.green);
+            Debug.DrawRay(hurtboxOrigin + boxSize / 2f, Vector2.down * boxSize.y, Color.green);
 #endif
+            bool isGrounded = false;
             if (groundHit && groundHit.point.y <= transform.position.y)
                 isGrounded = groundHit.collider != null;
             if (isGrounded)
             {
+                if (!firstGround)
+                {
+                    transform.position = groundHit.point;
+                    firstGround = true;
+                }
                 Rigid.velocity = Vector2.zero;
                 Rigid.gravityScale = 0;
             }
+            return isGrounded;
         }
         protected void CheckWall()
         {
@@ -108,16 +122,6 @@ namespace MetroidDX.Enemies.AI
         protected virtual IEnumerator Jump()
         {
             yield return new WaitForSeconds(idleAfterJump);
-            while (true)
-            {
-                if (isGrounded && !pDetect.IsDetected && base.isVisible)
-                {
-                    jumpState = JumpState.Prepared;
-                    isGrounded = false;
-                    Anim.SetTrigger("Jump");
-                }
-                yield return new WaitForSeconds(idleAfterJump);
-            }
         }
         protected enum JumpState
         {

@@ -12,7 +12,6 @@ using MetroidDX.Game.UI;
 using MetroidDX.Game;
 using System.Linq;
 using MetroidDX.Scriptables;
-using System.Runtime.InteropServices.WindowsRuntime;
 
 namespace MetroidDX.Player
 {
@@ -31,7 +30,6 @@ namespace MetroidDX.Player
         int ammunitionIndex = -1;
         private Ammunition ammunitionSelected = null;
         private string selectedBeamName = "small_beam";
-        private bool spazerActivated = false;
         private Action fire;
         public ShootMode FireMode { get; set; } = ShootMode.None;
         public bool PreparedToShoot { get; private set; }
@@ -42,32 +40,49 @@ namespace MetroidDX.Player
         }
         public void DisableAmmunitionSelectedAndSelectBeam(string newBeam)
         {
-            DeselectCurrentAmmunition();
+            UnselectCurrentAmmunition();
             SelectBeam(newBeam);
         }
-        public void UpdateSpazerMode(bool isSelected)
+        /*
+            Called in UnityEvent from PlayerController.cs
+        */
+        public void PlayerOnMorphball()
         {
-            spazerActivated = isSelected;
-            bool isIceBeamSelected = itemManager.HasItemSelected("ice_beam");
-            if (!spazerActivated)
-            {
-                if (isIceBeamSelected)
-                    DisableAmmunitionSelectedAndSelectBeam("ice_beam");
-                else
-                    DisableAmmunitionSelectedAndSelectBeam("small_beam");
-            }
-            else
-            {
-                if (isIceBeamSelected)
-                    DisableAmmunitionSelectedAndSelectBeam("ice_spazer_beam");
-            }
+            Charge(false);
+            FireMode = ShootMode.None;
+        }
+        public void SetFullCapacity()
+        {
+            foreach (var item in LimitedAmmo)
+                item.Value.SetFullCapacity();
+        }
+        public void CancelOnShinespark()
+        {
+            FireMode = ShootMode.None;
+            CancelInvoke(nameof(SetBeamCharge));
+            Charge(false);
+            PreparedToShoot = false;
         }
         public bool IsAmmunitionFullCapacity(string ammunitionName)
         {
             return LimitedAmmo[ammunitionName].IsFullCapacity;
         }
+        private void SetNormalShoot() => fire = NormalShoot;
+        private void SetChargedShoot() => fire = ChargedShoot;
+        private void SetLimitedShoot() => fire = LimitedShoot;
+        private void SetBeamCharge() => FireMode = ShootMode.Charged;
         public bool AmmunitionIsLocked(string ammunitionName) => LimitedAmmo[ammunitionName].IsLocked;
         public bool AmmunitionExists(string ammunitionName) => LimitedAmmo.ContainsKey(ammunitionName);
+        public void EnableCharge(bool isSelected)
+        {
+            if (isSelected)
+            {
+                GameObject chargedBeam = itemManager.GetBeamPrefab(selectedBeamName, true);
+                pool.InitializeChargedBeamPool(chargedBeam);
+            }
+            else
+                pool.ClearChargeBeams();
+        }
         bool AmmunitionAvailableForSelection(Ammunition ammunition)
         {
             if (ammunition == null)
@@ -105,7 +120,7 @@ namespace MetroidDX.Player
             }
             else
             {
-                DeselectCurrentAmmunition();
+                UnselectCurrentAmmunition();
                 SelectBeam(selectedBeamName);
             }
         }
@@ -115,16 +130,12 @@ namespace MetroidDX.Player
             if (ammunitionName != "power_bomb")
             {
                 SetLimitedShoot();
-                GameObject beam = itemManager.GetAmmunitionPrefab(ammunitionName);
-                pool.InitializeBeamPool(beam);
+                GameObject ammunition = itemManager.GetAmmunitionPrefab(ammunitionName);
+                pool.InitializeBeamPool(ammunition);
             }
         }
-
-        //Reference to ItemInfo
-        public bool MissilesReserveIsFulled()
-        {
-            return LimitedAmmo["missile"].IsFullCapacity;
-        }
+        public void AddCapacityTo(string ammunitionName, int amount) => LimitedAmmo[ammunitionName].AddCapacity(amount);
+        public bool MissilesReserveIsFulled() => LimitedAmmo["missile"].IsFullCapacity;
         public void TakeMissilesFromCrystalFlash()
         {
             LimitedAmmo["missile"].Take(1);
@@ -153,7 +164,6 @@ namespace MetroidDX.Player
         {
             LimitedAmmo["sticky_bomb"].Add(amount);
         }
-        public void AddCapacityTo(string ammunitionName, int amount) => LimitedAmmo[ammunitionName].AddCapacity(amount);
         public void AddNewAmmunition(string ammunitionName, int ammo)
         {
             LimitedAmmo[ammunitionName] = new(false, ammunitionName, ammo);
@@ -165,12 +175,18 @@ namespace MetroidDX.Player
             ChargeConfig c = itemManager.GetBeamPrefab(selectedBeamName).GetComponent<Beam>().ChargeConfig;
             charge.Init(c);
         }
-        public void SetBombToPool()
+        public void SetBombToPool(bool isSelected)
         {
-            if (pool.IsBombPoolInitialized)
-                return;
-            GameObject prefab = itemManager.GetBeamPrefab("bomb");
-            pool.InitializeBombPool(prefab);
+            if (isSelected)
+            {
+                GameObject prefab = itemManager.GetBeamPrefab("bomb");
+                pool.InitializeBombPool(prefab);
+            }
+            else
+            {
+                pool.ClearBombs();
+            }
+
         }
         private void LoadAmmunition(Ammunition limitedAmmo)
         {
@@ -187,7 +203,6 @@ namespace MetroidDX.Player
         {
             pool.ActiveNextPoolObject();
         }
-        void Charged() => FireMode = ShootMode.Charged;
         private IEnumerator CheckIfJumped()
         {
             yield return new WaitUntil(() => jumpController.JumpType != JumpType.None);
@@ -202,7 +217,6 @@ namespace MetroidDX.Player
         private void ChargedShoot()
         {
             pool.ActiveNextChargedPoolObject();
-            SelectBeam(selectedBeamName);
         }
         private void LimitedShoot()
         {
@@ -226,7 +240,7 @@ namespace MetroidDX.Player
         }
         void TrySelectBombs()
         {
-            if (inventory.ItemIsSelected("bomb"))
+            if (inventory.HasItemSelected("bomb"))
                 pool.EnableNextBombPoolObject();
         }
         bool TrySelectPowerBombsInsteadRegularBombs()
@@ -279,56 +293,31 @@ namespace MetroidDX.Player
             if (baseData.ContainsStickyBombs())
                 AddNewAmmunition("sticky_bomb", baseData.stickyBombs);
         }
-        public void SelectBeam(string beamName)
+        private void SelectBeam(string beamName)
         {
             selectedBeamName = beamName;
             SetNormalShoot();
+            InitializeBeamAndChargedBeamPools(beamName);
+        }
+        void InitializeBeamAndChargedBeamPools(string beamName)
+        {
             GameObject gObj = itemManager.GetBeamPrefab(beamName);
             pool.InitializeBeamPool(gObj);
+
+            bool isChargeBeamSelected = itemManager.HasItemSelected("charge_beam");
+
+            if (!isChargeBeamSelected)
+                return;
+
+            GameObject chargedBeam = itemManager.GetBeamPrefab(beamName, true);
+            pool.InitializeChargedBeamPool(chargedBeam);
         }
-        void DeselectCurrentAmmunition()
+        void UnselectCurrentAmmunition()
         {
             ammunitionSelected?.Select(false);
             ammunitionSelected = null;
         }
 
-        /*
-            Called in UnityEvent from PlayerController.cs
-        */
-        public void PlayerOnMorphball()
-        {
-            Charge(false);
-            FireMode = ShootMode.None;
-        }
-        public void SetFullCapacity()
-        {
-            foreach (var item in LimitedAmmo)
-                item.Value.SetFullCapacity();
-        }
-        public void CancelOnShinespark()
-        {
-            FireMode = ShootMode.None;
-            CancelInvoke(nameof(Charged));
-            Charge(false);
-            PreparedToShoot = false;
-        }
-        public void ShootStickyBombWhileMorphJump(InputAction.CallbackContext context)
-        {
-            if (!AmmunitionExists("sticky_bomb"))
-                return;
-            if (!pCont.IsMorphballed)
-                return;
-
-            if (LimitedAmmo["sticky_bomb"].IsSelected)
-            {
-                firePoint.Rotate(new(0, 0, 270));
-                fire();
-                firePoint.Rotate(Vector2.zero);
-            }
-        }
-        public void SetNormalShoot() => fire = NormalShoot;
-        public void SetChargedShoot() => fire = ChargedShoot;
-        public void SetLimitedShoot() => fire = LimitedShoot;
         public void OnFireStart(InputAction.CallbackContext context)
         {
             if (context.interaction is PressInteraction)
@@ -346,7 +335,7 @@ namespace MetroidDX.Player
             FireMode = ShootMode.None;
             StopCoroutine(nameof(CancelFire));
             StartCoroutine(nameof(CancelFire));
-            CancelInvoke(nameof(Charged));
+            CancelInvoke(nameof(SetBeamCharge));
             Charge(false);
         }
 
@@ -374,12 +363,13 @@ namespace MetroidDX.Player
             {
                 PreparedToShoot = true;
                 bool canShootBeams = !pCont.IsMorphballed;
-                if (inventory.ItemIsSelected("charge_beam") && canShootBeams)
+                bool chargeSelected = inventory.HasItemSelected("charge_beam");
+                if (chargeSelected && canShootBeams)
                 {
                     StopCoroutine(nameof(CancelFire));
                     FireMode = ShootMode.Charging;
                     Charge(true);
-                    Invoke(nameof(Charged), 1.5f);
+                    Invoke(nameof(SetBeamCharge), 1.5f);
                 }
             }
         }
@@ -392,7 +382,7 @@ namespace MetroidDX.Player
         {
             if (context.interaction is HoldInteraction)
             {
-                DeselectCurrentAmmunition();
+                UnselectCurrentAmmunition();
                 SelectBeam(selectedBeamName);
             }
         }

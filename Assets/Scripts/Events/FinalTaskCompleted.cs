@@ -5,6 +5,7 @@ using MetroidDX.Game;
 using MetroidDX.Enemies;
 using MetroidDX.Player;
 using MetroidDX.Scriptables;
+using MetroidDX.Player.Weapon;
 
 namespace MetroidDX.Events
 {
@@ -57,7 +58,7 @@ namespace MetroidDX.Events
         private void InstantiatePowerBomb()
         {
             var obj = Instantiate(powerBomb, transform.position, Quaternion.identity);
-            obj.GetComponent<SuperBomb>().MultiplyCurrentDamage(3);
+            obj.GetComponent<PowerBomb>().MultiplyCurrentDamage(3);
             obj.GetComponent<Animator>().SetTrigger("Explode");
             PlayerController p = GameEssentials.current.playerController;
             PlayerKnockBack knockBack = p.GetComponentInChildren<PlayerKnockBack>();

@@ -1,72 +1,78 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using MetroidDX.Player.Weapon;
-public class StickyBomb : Bomb, IEnemyStunner
+public class StickyBomb : Weapon, IEnemyStunner
 {
-    [SerializeField] float speed;
-    private bool poolRemoved, isExploding;
-    Collider2D bombCollider;
+    [SerializeField] Animator animator;
+    private bool isExploding;
     private float currentSpeed;
-    new void Start()
+    protected new void Start()
     {
         base.Start();
-        bombCollider = GetComponent<Collider2D>();
         rigid = GetComponent<Rigidbody2D>();
     }
-    new void OnEnable()
+    protected override void OnEnable()
     {
         base.OnEnable();
-        Pool.OnPoolChanged += PoolChanged;
-        currentSpeed = speed;
-        OnExplosion += BackToGun;
-        Invoke(nameof(Explode), timeToExplode);
+        CancelLifetimeBackToGun();
+        Invoke(nameof(StartExplosion), Lifetime);
+        currentSpeed = Speed;
         Direction = parent.right;
         transform.eulerAngles = parent.eulerAngles;
     }
-    private void OnDisable()
-    {
-        Pool.OnPoolChanged -= PoolChanged;
-        OnExplosion -= BackToGun;
-    }
+
     void FixedUpdate()
     {
         rigid.velocity = Direction.normalized * currentSpeed;
     }
-    new void OnTriggerEnter2D(Collider2D collision)
+    protected override void OnTriggerEnter2D(Collider2D collision)
     {
-        if (isExploding) base.OnTriggerEnter2D(collision);
-        if (collision.CompareTag(Utilities.groundTag) || collision.CompareTag("Crumble"))
+        bool isEnemy = collision.CompareTag(Utilities.enemyTag);
+
+        if (isEnemy)
         {
-            Stop();
-            transform.position = collision.ClosestPoint(transform.position);
+            if (isExploding)
+                base.TryDamageEnemy(collision);
+            else
+            {
+                transform.parent = collision.transform;
+                BackToGun();
+            }
+            return;
         }
-        else if (collision.CompareTag(Utilities.enemyTag))
-        {
-            Stop();
-            transform.parent = collision.transform;
-        }
-        void Stop()
-        {
-            rigid.velocity = Vector2.zero;
-            bombCollider.enabled = false;
-            currentSpeed = 0;
-        }
+
+        CheckForCollisions(collision);
     }
-    void Explode()
+    public override void FloorCollision(Vector2 impactPoint)
+    {
+        CancelLifetimeBackToGun();
+        currentSpeed = 0;
+        rigid.velocity = Vector2.zero;
+        transform.position = impactPoint;
+        BackToGun();
+    }
+    protected override void BackToGun()
+    {
+        Invoke(nameof(StartExplosion), .5f);
+    }
+    private void CancelLifetimeBackToGun()
+    {
+        CancelInvoke(nameof(BackToGun));
+    }
+    private void StartExplosion()
     {
         animator.SetTrigger("Explode");
-        isExploding = true;
-        bombCollider.enabled = true;
-        currentSpeed = 0;
+        collider.enabled = false;
     }
-    private void PoolChanged() => poolRemoved = true;
-    private void BackToGun()
+    private void Explode()
     {
-        if (!pooleable || poolRemoved) Destroy(gameObject);
-        else audioPlayer.clip = null;
-
-        isExploding = false;
+        isExploding = true;
+        collider.enabled = true;
+    }
+    private void ExplosionCompleted()
+    {
+        animator.Rebind();
+        transform.SetParent(null);
+        base.BackToGun();
     }
     public int Stun()
     {

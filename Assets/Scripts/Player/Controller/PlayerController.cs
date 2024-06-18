@@ -48,14 +48,15 @@ namespace MetroidDX.Player
         private bool InTransition => NextState != GroundState.None;
         private bool IsMoonwalking => GroundState == GroundState.MoonWalk && IsMoving;
         public bool CanStickToWall => IsMorphballed && CanStick && !isGrounded;
-        private bool groundOverHead, moonWalkActivated;
+        private bool hasGroundAbove, moonWalkActivated, hasWallInFront;
         public bool CanStick { get; set; } = false;
-        public bool LeftLook { get; private set; }
+        public bool LeftLook => transform.eulerAngles.y != 0;
         public Rigidbody2D Rigid { get; set; }
         public Action Interactions { get; set; }
         Coroutine speedIncrement, speedDecrement;
         private Aim aim;
-        private float moonwalkSpeedDecreaser = 1, xVelocity;
+        private float moonwalkSpeedDecreaser = 1;
+        public float CurrentGravityForce { get; set; } = 1;
         public Vector3 TransformCenter => new(transform.position.x, transform.position.y + spriteRenderer.bounds.extents.y);
         #endregion
         #region Unity methods
@@ -150,30 +151,33 @@ namespace MetroidDX.Player
 
         private void FrameActions()
         {
-            groundOverHead = groundChecker.groundOverHead;
+            hasGroundAbove = groundChecker.groundOverHead;
+            hasWallInFront = groundChecker.CheckWallInFront();
             if (!jumpController.IsJumping)
-                groundChecker.CheckGround(xInput);
-
-            isGrounded = groundChecker.isGrounded;
+                isGrounded = groundChecker.CheckGround();
+            else
+                isGrounded = false;
 
             if (shinespark.SparkState != ShinesparkState.Spark && !isGrounded)
-                jumpController.OnAir();
+                jumpController.OnAir(hasGroundAbove);
         }
         private void CalculatePhysics()
         {
-            xVelocity = GetVelocity();
+            float xVelocity = GetVelocity();
 
-            if (groundChecker.wallInFront)
+            if (isGrounded)
+                Rigid.gravityScale = xVelocity == 0 ? 0 : CurrentGravityForce;
+            else
+                Rigid.gravityScale = CurrentGravityForce;
+
+            if (hasWallInFront)
                 Rigid.velocity = Vector2.up * Rigid.velocity.y;
             else if (isGrounded && !IsLanding)
                 Rigid.velocity = groundChecker.OnGroundMovement(xVelocity);
             else if (!isGrounded && !IsLanding)
                 Rigid.velocity = jumpController.UpdateVelocity(xVelocity);
 
-            if (isGrounded)
-                Rigid.gravityScale = xVelocity == 0 ? 0 : CurrentGravityForce;
-            else
-                Rigid.gravityScale = CurrentGravityForce;
+
         }
         public void CancelMoonWalkingOnJump()
         {
@@ -199,6 +203,23 @@ namespace MetroidDX.Player
         {
             SetGroundStateSave(position);
             anim.speed = 0;
+        }
+        public void OnMorphPipelineIn()
+        {
+            ResetRigidVelocity();
+            Rigid.gravityScale = 0;
+            groundChecker.Disable();
+            enabled = false;
+            PlayerControllerInput.instance.Disable();
+            HandCannonInput.instance.Disable();
+        }
+        public void OnMorphPipelineOut()
+        {
+            groundChecker.Enable();
+            enabled = true;
+            PlayerControllerInput.instance.Enable();
+            HandCannonInput.instance.Enable();
+            Rigid.gravityScale = 1;
         }
         public void OnSave(Vector2 position, float time = 3)
         {
@@ -250,7 +271,7 @@ namespace MetroidDX.Player
                 return;
             }
 
-            if (IsMorphballed || Status == Status.Stun || Status == Status.Hurt)
+            if (Status == Status.Stun || Status == Status.Hurt)
                 return;
 
             if (GroundState == GroundState.Save)
@@ -277,12 +298,9 @@ namespace MetroidDX.Player
         #endregion
         private void AnimStates()
         {
-            if (shinespark.SparkState == ShinesparkState.Spark)
-                return;
-
             anim.SetBool(AnimatorHashes.Param_Morph, IsMorphballed);
             anim.SetBool(AnimatorHashes.Param_Crouch, IsCrouched);
-            anim.SetBool(AnimatorHashes.Param_Idle, !IsMoving || (groundChecker.wallInFront && isGrounded));
+            anim.SetBool(AnimatorHashes.Param_Idle, !IsMoving || (hasGroundAbove && isGrounded));
             anim.SetBool(AnimatorHashes.Param_IsGrounded, isGrounded);
             anim.SetBool(AnimatorHashes.Param_MoonWalk, IsMoonwalking);
             anim.SetBool(AnimatorHashes.Param_Stand, IsStanUp);
@@ -383,11 +401,8 @@ namespace MetroidDX.Player
         }
         public void SetTransformPosition(Vector3 vector, bool ignoreSpriteAnchor = true)
         {
-            transform.position = ignoreSpriteAnchor ? vector : new(vector.x, vector.y - spriteRenderer.bounds.extents.y);
+            Rigid.position = vector;
         }
-        public Vector2 TransformPosition => transform.position;
-
-        public float CurrentGravityForce { get; set; } = 1;
 
         public void RestoreValuesAfterHit()
         {
@@ -519,7 +534,7 @@ namespace MetroidDX.Player
         #region Aim methods
         private void AimUpOnAir()
         {
-            if (groundOverHead)
+            if (hasGroundAbove)
                 return;
 
             if (!IsMorphballed)
@@ -568,13 +583,13 @@ namespace MetroidDX.Player
                         aim.AimUpWhenIdle(IsMoving);
                         break;
                     case GroundState.Crouched:
-                        if (!groundOverHead)
+                        if (!hasGroundAbove)
                         {
                             HandleCrouchAnim(true);
                         }
                         break;
                     case GroundState.Morphball:
-                        if (!groundOverHead)
+                        if (!hasGroundAbove)
                         {
                             HandleCrouchAnim(true);
                             if (!IsMoving)
@@ -585,7 +600,7 @@ namespace MetroidDX.Player
                 return;
             }
 
-            shinespark.TryUpShineSpark(anim);
+            shinespark.TryUpwardsShinespark(anim);
 
             AimUpOnAir();
         }
@@ -594,7 +609,7 @@ namespace MetroidDX.Player
         {
             if (IsMorphballed)
             {
-                if (!groundOverHead)
+                if (!hasGroundAbove)
                 {
                     if (isGrounded)
                         CancelHorizontalDelayed();
@@ -608,7 +623,7 @@ namespace MetroidDX.Player
             else if (v == 1)
             {
                 bool angleAimUp = aim.DoAngleAimUp();
-                if (angleAimUp) shinespark.TryAngleShineSpark(LeftLook, anim);
+                if (angleAimUp) shinespark.TryAngleShinespark(LeftLook, anim);
             }
             else
             {
@@ -626,7 +641,6 @@ namespace MetroidDX.Player
         #endregion
         public void OnLeft(bool value)
         {
-            LeftLook = value;
             transform.eulerAngles = value ? transform.up * 180 : Vector2.zero;
         }
         #endregion
@@ -765,7 +779,7 @@ namespace MetroidDX.Player
         }
         private void HorizontalMovement()
         {
-            if (IsCrouched && groundOverHead)
+            if (IsCrouched && hasGroundAbove)
             {
                 UpdateOrientation();
                 return;
@@ -792,7 +806,7 @@ namespace MetroidDX.Player
             else
                 UpdateOrientation();
 
-            shinespark.TrySetDirection(xInput, anim);
+            shinespark.TryHorizontalShinespark(xInput, anim);
 
         }
         public void OnVerticalStart(InputAction.CallbackContext context)
@@ -908,7 +922,12 @@ namespace MetroidDX.Player
                     CurrentGravityForce += newSlow.AppliedSlow;
                     break;
             }
-            if (slow < 1) slow = 1;
+            if (slow < 1)
+            {
+                anim.SetFloat(AnimatorHashes.Param_AnimSpeed, 1f);
+                slow = 1;
+            }
+
         }
     }
     public enum RunningState

@@ -1,17 +1,19 @@
 using System.Collections;
-using System.Collections.Generic;
+using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
-    public class FuneAI : EnemyBase
+    public class FuneAI : EnemyBase, IBurnable
     {
-        [SerializeField] float checkDistance = .08f, damageRate = .1f;
+        [SerializeField] float checkDistance = .08f;
         [SerializeField] float idleCooldown = 2;
+        [SerializeField] BurnEffect burnEffect;
         [SerializeField] Transform body;
         [SerializeField] SkirtTail[] tail;
         private bool isTargetReached, isGoingBackwards, playerCatched, isMoving;
         Vector3 initialPosition, direction, detectedPlayerPosition;
-        private void Awake()
+        Coroutine burnCoroutine;
+        private new void Awake()
         {
             base.Awake();
             Init();
@@ -199,8 +201,7 @@ namespace MetroidDX.Enemies.AI
         IEnumerator HurtPlayer()
         {
             float time = 3;
-            Burn burn = new(gameObject.GetInstanceID(), BurnType.Another);
-            pDetect.Health.TakeByBurn(1, damageRate, burn, time);
+            ApplyBurnEffect(burnEffect, pDetect.Health);
             yield return new WaitForSeconds(time);
             DropPlayer();
         }
@@ -217,6 +218,28 @@ namespace MetroidDX.Enemies.AI
             for (int i = 0; i < tail.Length; i++)
                 Destroy(tail[i].gameObject);
             Destroy(body.gameObject);
+        }
+
+        public void ApplyBurnEffect(BurnEffect burnEffect, PlayerHealth playerHealth)
+        {
+            bool isEffectApplied = playerHealth.TryApplyBurnEffect(burnEffect.type);
+            if (isEffectApplied)
+                burnCoroutine = StartCoroutine(BurnPlayer(burnEffect, playerHealth));
+        }
+
+        public void RemoveBurnEffect(BurnEffect burnEffect)
+        {
+        }
+
+        public IEnumerator BurnPlayer(BurnEffect burnEffect, PlayerHealth playerHealth)
+        {
+            float elapsed = 0;
+            while (elapsed < burnEffect.duration)
+            {
+                playerHealth.Burn(burnEffect.damagePerTick);
+                yield return new WaitForSeconds(burnEffect.damageRate);
+                elapsed += burnEffect.damageRate;
+            }
         }
     }
 }

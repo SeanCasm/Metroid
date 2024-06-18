@@ -39,7 +39,7 @@ namespace MetroidDX.Game.Scenario.Items
 
         private void ReserveAcquired(Reserve reserve)
         {
-            itemManager.CollectReserve(reserve.itemInfo.CodeItemName, true, false);
+            itemManager.CollectReserve(reserve.ItemInformation.CodeItemName, true, false);
 
             switch (reserve.ItemType)
             {
@@ -56,9 +56,7 @@ namespace MetroidDX.Game.Scenario.Items
                     break;
             }
             playerInventory.AddReserve(reserve.PositionHashCode);
-            audioPlayer.clip = reserveAcquired;
-            audioPlayer.Play();
-            Destroy(reserve.gameObject);
+            PlayAudio(reserveAcquired);
         }
 
         private void SetEnergyReserve(Reserve reserve)
@@ -67,7 +65,7 @@ namespace MetroidDX.Game.Scenario.Items
         }
         private void SetAmmo(Reserve reserve)
         {
-            string itemName = reserve.itemInfo.CodeItemName;
+            string itemName = reserve.ItemInformation.CodeItemName;
             if (gun.AmmunitionIsLocked(itemName))
                 gun.AddNewAmmunition(itemName, reserve.Amount);
             else
@@ -83,19 +81,21 @@ namespace MetroidDX.Game.Scenario.Items
                 GameEvents.instance.SuitPickUp("varia");
 
             playerInventory.AddItem(item.ItemInformation.CodeItemName, true);
-            audioPlayer.clip = itemAcquired;
-            Destroy(item.gameObject);
-            audioPlayer.Play();
+            PlayAudio(itemAcquired);
         }
-        public void HandlePickupItem(Item itemS)
+        public void HandlePickupItem(Collectable itemS)
         {
             SetPickupMessage($"{itemS.ItemInformation.ItemName}", itemS.ItemInformation.Icon);
-            ItemAcquired(itemS);
+            if (itemS is Item)
+                ItemAcquired(itemS as Item);
+            else
+                ReserveAcquired(itemS as Reserve);
+
         }
-        public void HandlePickupReserve(Reserve reserveItem)
+        private void PlayAudio(AudioClip clip)
         {
-            SetPickupMessage($"{reserveItem.itemInfo.ItemName}", reserveItem.itemInfo.Icon);
-            ReserveAcquired(reserveItem);
+            audioPlayer.clip = clip;
+            audioPlayer.Play();
         }
         private void SetPickupMessage(string msg, Sprite itemSprite)
         {

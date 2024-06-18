@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 2842836049416623992}
   - component: {fileID: 4387030561069216596}
   m_Layer: 0
-  m_Name: High jump
+  m_Name: High Jump
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -144,10 +144,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2e7c9931a143df40927f205f64894d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  itemInfo: {fileID: 11400000, guid: 4c30be6fa1eb91541a7a05d5da88b95a, type: 2}
   ActivateEvent:
     m_PersistentCalls:
-      m_Calls: []
-  itemInfo: {fileID: 11400000, guid: 4c30be6fa1eb91541a7a05d5da88b95a, type: 2}
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   itemType: 0
 --- !u!114 &4387030561069216596
 MonoBehaviour:
@@ -161,7 +173,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  frameRate: 2
+  frameRate: 30
   sprites:
   - {fileID: -3389659475421787789, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
   - {fileID: 7891343062849310516, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}

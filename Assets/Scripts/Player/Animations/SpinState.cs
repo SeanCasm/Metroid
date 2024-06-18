@@ -23,6 +23,6 @@ public class SpinState : LoopAnimationState
         if (speed < 1 && audioSource.pitch == 1)
             audioSource.pitch = speed;
         else if (speed == 1 && audioSource.pitch != 1)
-            audioSource.pitch = speed;
+            audioSource.pitch = 1;
     }
 }

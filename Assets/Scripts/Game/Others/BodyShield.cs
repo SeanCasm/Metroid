@@ -1,12 +1,10 @@
-using MetroidDX.Game.Weapon;
-using MetroidDX.Player.Weapon;
 using UnityEngine;
 namespace MetroidDX.Enemies
 {
     public class BodyShield : MonoBehaviour, IShield
     {
         public InvulnerableFields inv;
-        public bool CheckRejection(WeaponBase projectil)
+        public bool CheckRejection(Player.Weapon.Weapon projectil)
         {
             bool rejected = projectil.BeamType switch
             {

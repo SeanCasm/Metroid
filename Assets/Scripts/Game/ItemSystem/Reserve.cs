@@ -1,44 +1,20 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using MetroidDX.Events;
-using MetroidDX.Scriptables;
-using UnityEngine;
+﻿using UnityEngine;
 namespace MetroidDX.Game.Scenario.Items
 {
-    public class Reserve : MonoBehaviour, ICollectable
+    public class Reserve : Collectable
     {
         #region Properties
-        public ItemInfo itemInfo;
         [SerializeField] ReserveType reserveType;
         [SerializeField] int amount;
         public int Amount { get => amount; }
-        public int PositionHashCode => transform.position.GetHashCode();
         #endregion
+        public int PositionHashCode => transform.position.GetHashCode();
         public ReserveType ItemType => reserveType;
-
-        #region Unity Methods
         private void Start()
         {
             bool registered = CollectorManager.instance.ReserveAlreadyCollected(PositionHashCode);
-
-            if (registered)
-            {
-                if (GetComponentInParent<ItemHider>() != null)
-                    Destroy(transform.parent.gameObject);
-                else
-                    Destroy(gameObject);
-            }
+            base.DestroyRegisteredItem(registered);
         }
-        private void OnTriggerEnter2D(Collider2D collision)
-        {
-            if (collision.CompareTag(Utilities.playerTag) && enabled)
-            {
-                GameEvents.instance.ItemPickUp();
-                CollectorManager.instance.HandlePickupReserve(this);
-            }
-        }
-
-        #endregion
     }
 }
 public enum ReserveType

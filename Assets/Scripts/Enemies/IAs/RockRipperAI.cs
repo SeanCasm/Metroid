@@ -8,7 +8,7 @@ namespace MetroidDX.Enemies
         [SerializeField] Collider2D bodyCollider;
         [SerializeField] LayerMask playerLayer;
         PlayerController playerTransform;
-        protected void Update()
+        protected new void Update()
         {
             base.Update();
             if (playerTransform != null && !playerTransform.IsMoving)

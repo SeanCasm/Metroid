@@ -6,13 +6,13 @@ namespace MetroidDX.Player.Weapon
     {
         new void OnTriggerEnter2D(Collider2D collision)
         {
-            if (collision.CompareTag("Enemy"))
+            if (collision.CompareTag(Utilities.enemyTag))
             {
                 EnemyHealth health = collision.GetComponent<EnemyHealth>();
                 if (health == null) Reject();
                 if (health != null)
                 {
-                    TryDoDamage(health);
+                    TryDoDamage(health, beamType);
                     if (rejected) Reject();
                 }
             }

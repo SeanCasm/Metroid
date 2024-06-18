@@ -39,7 +39,7 @@ namespace MetroidDX.Enemies.AI
             SetHideTarget();
             onAttack?.Invoke(false);
             currentState = State.Attack;
-            enemyHealth.collideDamage *= 2;
+            health.collideDamage *= 2;
             base.PlayAttackClip();
         }
         private void Update()

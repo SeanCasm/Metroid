@@ -44,9 +44,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 067ca06f83eb6e34e96dec40825929ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rate: 0.25
-  timePoisoned: 2
-  poison: 2
+  burnEffect:
+    type: 3
+    duration: 3
+    damageRate: 0.2
+    damagePerTick: 1
 --- !u!1 &7655227758275712113
 GameObject:
   m_ObjectHideFlags: 0
@@ -224,10 +226,9 @@ MonoBehaviour:
     Lifetime: 7
     Damage: 8
     RejectPrefab: {fileID: 1269435714947100089, guid: 9e7ee116e94e14b4f8055a62af25d361, type: 3}
-    ImpactPrefab: {fileID: 1445918874815795454, guid: e3371070540864848b55dba04588d5ad, type: 3}
+    ImpactPrefab: {fileID: 0}
     StartSound: {fileID: 0}
     ImpactConfig: {fileID: 0}
-  beamType: 0
   pooleable: 1
   canSurviveBeamImpact: 0
   onPlayerCollision:
@@ -236,7 +237,7 @@ MonoBehaviour:
       - m_Target: {fileID: 4681919153800462501}
         m_TargetAssemblyTypeName: MetroidDX.Enemies.CacatarPoison, Assembly-CSharp
         m_MethodName: OnPlayerCollision
-        m_Mode: 0
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine

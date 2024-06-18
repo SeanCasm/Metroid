@@ -8,28 +8,32 @@ using System;
 
 namespace MetroidDX.Player
 {
-    public class Shinespark : MonoBehaviour
+    public class Shinespark : MonoBehaviour, IBurnable
     {
         [Header("Settings")]
+        [SerializeField] BurnEffect burnEffect;
         [SerializeField] float triggerTime = 3.5f;
         [SerializeField] int damage = 999;
-        [SerializeField] float damageRate = .1f, shinesParkVel;
+        [SerializeField] float shinesParkVel;
         [SerializeField] int impactDamage = 20;
         [SerializeField] float fadeSpeed, invokeRate, yOffset;
-        [SerializeField] float tailLenght = 4F;
-        [SerializeField] float lifeTime, slopeDistanceCheck = .04f;
-        [SerializeField] GameObject ghost;
+        [SerializeField] int tailLenght = 4;
+        [SerializeField] float slopeDistanceCheck = .04f;
+        [SerializeField, Range(.01f, .4f)] float wallDistance;
+        [SerializeField] Ghost ghost;
         [Header("References")]
         [SerializeField] LayerMask groundLayer;
         [SerializeField] PlayerController playerController;
         [SerializeField] Rigidbody2D rb;
-        [SerializeField] GameObject shinesparkGhost;
+        [SerializeField] ShinesparkGhost shinesparkGhost;
         [SerializeField] PlayerHealth health;
         [SerializeField] CapsuleCollider2D capsule;
         [SerializeField] SpriteRenderer spriteRenderer;
         [SerializeField] Material boostMaterial, defaultMaterial;
         [SerializeField] PlayerPowerState powerState;
-        private Queue<GameObject> tail = new();
+        GroundCheck groundCheck = null;
+        Coroutine burnCoroutine;
+        private List<Ghost> tail = new();
         private bool isTailInvoked;
         private Vector2 hyperJumpDir;
         private ShinesparkState sparkSate = ShinesparkState.None;
@@ -48,9 +52,11 @@ namespace MetroidDX.Player
                     case ShinesparkState.None:
                         powerState.currentPower = PowerState.None;
                         CancelTail();
+                        DisableTail();
                         break;
                     case ShinesparkState.Charged:
-                        StartTail();
+                        CancelTail();
+                        DisableTail();
                         CancelInvoke(nameof(AbortHyperJump));
                         Invoke(nameof(AbortHyperJump), triggerTime);
                         break;
@@ -63,17 +69,10 @@ namespace MetroidDX.Player
                 }
             }
         }
-
-        protected void Start()
+        private void Start()
         {
-            for (int i = 0; i < tailLenght; i++)
-            {
-                GameObject gg = Instantiate(ghost, new Vector3(transform.position.x, transform.position.y + yOffset), Quaternion.identity, null);
-                tail.Enqueue(gg);
-                gg.GetComponent<Ghost>().Init(lifeTime, tail, playerController.transform);
-            }
+            Initialize();
         }
-
         private void OnDisable()
         {
             hyperJumpDir = Vector2.zero;
@@ -95,6 +94,7 @@ namespace MetroidDX.Player
         {
             if (isTailInvoked)
             {
+                StopCoroutine(nameof(Tail));
                 isTailInvoked = false;
             }
         }
@@ -124,14 +124,14 @@ namespace MetroidDX.Player
         {
             while (isTailInvoked)
             {
-                yield return new WaitUntil(() => tail.Count > 0);
-                GameObject gg = tail.Dequeue();
-                gg.transform.eulerAngles = transform.parent.eulerAngles;
-                Ghost g = gg.GetComponent<Ghost>();
-                yield return new WaitForEndOfFrame();
-                g.SetSprite(spriteRenderer.sprite, spriteRenderer.flipX);
-                yield return new WaitForSeconds(invokeRate);
-                g.Enable();
+                for (int i = 0; i < tailLenght; i++)
+                {
+                    Ghost gg = tail[i];
+                    gg.UpdatePosition(spriteRenderer.sprite, spriteRenderer.flipX, transform);
+                    gg.Enable();
+                    yield return new WaitForSeconds(invokeRate);
+                    gg.Disable();
+                }
             }
         }
         void OnTriggerEnter2D(Collider2D other)
@@ -156,22 +156,30 @@ namespace MetroidDX.Player
             SparkState = ShinesparkState.None;
             enabled = false;
         }
+        private void DisableTail()
+        {
+            for (int i = 0; i < tailLenght; i++)
+            {
+                Ghost gg = tail[i];
+                gg.Disable();
+            }
+        }
         private void DisableShinespark()
         {
             rb.gravityScale = 1;
             SparkState = ShinesparkState.None;
             playerController.AfterShinespark();
+            PlayerControllerInput.instance.Enable();
             enabled = false;
         }
         private void OnCollision()
         {
             Vector2 perp = Vector2.Perpendicular(hyperJumpDir);
-            ResetShine();
 
             var ghostUpwards = Instantiate(shinesparkGhost, transform.position, transform.rotation, null);
-            ghostUpwards.GetComponent<ShinesparkGhost>().Initialize(perp, spriteRenderer.sprite);
+            ghostUpwards.Initialize(perp, spriteRenderer.sprite);
             var ghostDownwards = Instantiate(shinesparkGhost, transform.position, transform.rotation, null);
-            ghostDownwards.GetComponent<ShinesparkGhost>().Initialize(-perp, spriteRenderer.sprite);
+            ghostDownwards.Initialize(-perp, spriteRenderer.sprite);
 
             enabled = false;
         }
@@ -188,11 +196,11 @@ namespace MetroidDX.Player
             powerState.currentPower = PowerState.Shinespark;
             CancelInvoke(nameof(AbortHyperJump));
             playerController.enabled = false;
+            PlayerControllerInput.instance.Disable();
             rb.gravityScale = 0;
             HandCannonInput.instance.SetFire(false);
             StartTail();
-            Burn burn = new(gameObject.GetInstanceID(), BurnType.Another);
-            health.TakeByBurn(1, damageRate, burn);
+            ApplyBurnEffect(burnEffect, health);
             GameEvents.instance.Shinespark(true);
             StartCoroutine(nameof(StartUpdate));
             StartCoroutine(nameof(StartFixedUpdate));
@@ -206,7 +214,7 @@ namespace MetroidDX.Player
                 CancelTail();
             }
         }
-        public void TryUpShineSpark(Animator animator)
+        public void TryUpwardsShinespark(Animator animator)
         {
             if (SparkState == ShinesparkState.Prepared)
             {
@@ -215,7 +223,7 @@ namespace MetroidDX.Player
             }
         }
 
-        public void TryAngleShineSpark(bool leftLook, Animator animator)
+        public void TryAngleShinespark(bool leftLook, Animator animator)
         {
             if (SparkState == ShinesparkState.Prepared)
             {
@@ -233,7 +241,7 @@ namespace MetroidDX.Player
                 SparkState = ShinesparkState.None;
             }
         }
-        public void TrySetDirection(float xInput, Animator animator)
+        public void TryHorizontalShinespark(float xInput, Animator animator)
         {
             if (SparkState == ShinesparkState.Prepared)
             {
@@ -255,46 +263,26 @@ namespace MetroidDX.Player
             hyperJumpDir = Vector2.up;
             SparkState = ShinesparkState.Spark;
         }
-        private bool HasWallInFront()
+        private void Initialize()
         {
-            Vector2 boxCastOrigin = new(
-                capsule.bounds.center.x + capsule.bounds.extents.x * hyperJumpDir.x
-                , capsule.bounds.center.y
-            );
+            if (groundCheck != null)
+                return;
+            groundCheck = new(capsule, wallDistance, .02f, groundLayer);
 
-            RaycastHit2D wallHit = Physics2D.BoxCast(
-                boxCastOrigin,
-                new Vector2(capsule.bounds.extents.x, capsule.bounds.size.y - .026f),
-                0f,
-                hyperJumpDir,
-                slopeDistanceCheck,
-                groundLayer
-            );
-#if UNITY_EDITOR
-
-            Vector2 topLeft = boxCastOrigin + new Vector2(0, (capsule.bounds.size.y - .026f) * 0.5f);
-            Vector2 bottomLeft = boxCastOrigin - new Vector2(0, (capsule.bounds.size.y - .026f) * 0.5f);
-            Vector2 topRight = topLeft + new Vector2(slopeDistanceCheck * hyperJumpDir.x, 0);
-            Vector2 bottomRight = bottomLeft + new Vector2(slopeDistanceCheck * hyperJumpDir.x, 0);
-
-            Debug.DrawRay(topLeft, topRight - topLeft, Color.red);
-            Debug.DrawRay(topRight, bottomRight - topRight, Color.red);
-            Debug.DrawRay(bottomRight, bottomLeft - bottomRight, Color.red);
-            Debug.DrawRay(bottomLeft, topLeft - bottomLeft, Color.red);
-#endif
-            if (wallHit.collider)
+            for (int i = 0; i < tailLenght; i++)
             {
-                float angle = Vector2.Angle(Vector2.up, wallHit.normal);
-                return 90 - angle <= .1f;
+                var gg = Instantiate(ghost, new Vector3(transform.position.x, transform.position.y + yOffset), Quaternion.identity, null);
+                gg.Init();
+                tail.Add(gg);
             }
-            return false;
+            enabled = false;
         }
         bool IsOnSlope()
         {
             float centerX = capsule.bounds.center.x + capsule.bounds.extents.x * hyperJumpDir.x;
             float minY = capsule.bounds.min.y + .026f;
             Vector2 hurtboxMid = new(centerX, minY);
-            RaycastHit2D middleHit = Physics2D.Raycast(hurtboxMid, Vector2.down, slopeDistanceCheck, groundLayer);
+            RaycastHit2D middleHit = Physics2D.Raycast(hurtboxMid, transform.right, slopeDistanceCheck, groundLayer);
 
 #if UNITY_EDITOR
 
@@ -303,47 +291,81 @@ namespace MetroidDX.Player
 
             if (middleHit.collider)
             {
-                float midGroundAngle = Vector2.Angle(middleHit.normal, Vector2.up);
-                midGroundAngle = Mathf.RoundToInt(midGroundAngle);
-                return Math.Abs(midGroundAngle) != 90;
+                float midGroundAngle = Vector2.SignedAngle(middleHit.normal, Vector2.up);
+                midGroundAngle = Mathf.Abs(Mathf.RoundToInt(midGroundAngle));
+                return midGroundAngle != 90 && midGroundAngle != 0;
             }
             return false;
         }
         IEnumerator StartUpdate()
         {
-            bool isOnSlope = false;
-            bool wallInFront = false;
-            while (!isOnSlope && health.HasEnoughtHealthForShineSpark && !wallInFront)
+            while (true)
             {
-                isOnSlope = IsOnSlope();
-                wallInFront = HasWallInFront();
+                bool isOnSlope = IsOnSlope();
+                if (isOnSlope)
+                {
+                    RemoveBurnEffect(burnEffect);
+                    ResetShine();
+                    DisableShinespark();
+                    SparkState = ShinesparkState.Charged;
+                    playerController.RecoverSpeedBooster();
+                    StartFade();
+                    break;
+                }
+
+                bool wallInFront = groundCheck.CheckWallInFront(transform.right);
+                if (wallInFront)
+                {
+                    Stop();
+                    break;
+                }
+
+                if (!health.HasEnoughtHealthForShineSpark)
+                {
+                    Stop();
+                    break;
+                }
+
                 yield return new WaitForEndOfFrame();
             }
-            if (isOnSlope)
-            {
-                health.StopBurn(gameObject.GetInstanceID());
-                ResetShine();
-                DisableShinespark();
-                SparkState = ShinesparkState.Charged;
-                playerController.RecoverSpeedBooster();
-                StartFade();
-            }
-            else if (!health.HasEnoughtHealthForShineSpark || wallInFront)
-                Stop();
         }
         void Stop()
         {
-            health.StopBurn(gameObject.GetInstanceID());
+            RemoveBurnEffect(burnEffect);
             OnCollision();
-            Invoke(nameof(DisableShinespark), 1.1f);
+            ResetShine();
             health.Take(impactDamage);
+            Invoke(nameof(DisableShinespark), 1f);
         }
         IEnumerator StartFixedUpdate()
         {
             while (sparkSate == ShinesparkState.Spark)
             {
-                rb.velocity = shinesParkVel * hyperJumpDir;
+                rb.velocity = hyperJumpDir * shinesParkVel;
                 yield return new WaitForFixedUpdate();
+            }
+        }
+
+        public void ApplyBurnEffect(BurnEffect burnEffect, PlayerHealth playerHealth)
+        {
+            bool isEffectApplied = playerHealth.TryApplyBurnEffect(burnEffect.type);
+            if (isEffectApplied)
+                burnCoroutine = StartCoroutine(BurnPlayer(burnEffect, playerHealth));
+        }
+
+        public void RemoveBurnEffect(BurnEffect burnEffect)
+        {
+            StopCoroutine(burnCoroutine);
+        }
+
+        public IEnumerator BurnPlayer(BurnEffect burnEffect, PlayerHealth playerHealth)
+        {
+            float elapsed = 0;
+            while (elapsed < burnEffect.duration)
+            {
+                playerHealth.Burn(burnEffect.damagePerTick);
+                yield return new WaitForSeconds(burnEffect.damageRate);
+                elapsed += burnEffect.damageRate;
             }
         }
     }

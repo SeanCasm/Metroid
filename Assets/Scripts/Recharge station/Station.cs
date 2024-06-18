@@ -34,7 +34,7 @@ namespace MetroidDX.Game.Scenario
                 if (pCont == null)
                     pCont = other.GetComponentInParent<PlayerController>();
 
-                if (!groundChecker.isGrounded || !pCont.IsStanUp)
+                if (!groundChecker.IsGrounded || !pCont.IsStanUp)
                     return;
 
                 DisableInputs();
@@ -68,7 +68,7 @@ namespace MetroidDX.Game.Scenario
             StartCoroutine(nameof(WaitForRefillStartCompleted));
         }
         protected bool IsPreparedToInteract
-            => groundChecker.isGrounded && pCont.GroundState == GroundState.Stand;
+            => groundChecker.IsGrounded && pCont.GroundState == GroundState.Stand;
         IEnumerator WaitForRefillStartCompleted()
         {
             yield return new WaitForSeconds(.6f);

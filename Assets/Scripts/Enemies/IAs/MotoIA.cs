@@ -54,14 +54,14 @@ namespace MetroidDX.Enemies.AI
         public void Charged()
         {
             curState = CurrentState.Ramming;
-            enemyHealth.collideDamage *= 2;
+            health.collideDamage *= 2;
             Invoke(nameof(StopRamming), 3f);
         }
         private void StopRamming()
         {
             StartCoroutine(SmoothSpeedUpdate(speed));
             pDetect.Pause = false;
-            enemyHealth.collideDamage /= 2;
+            health.collideDamage /= 2;
             curState = CurrentState.Default;
         }
         IEnumerator SmoothSpeedUpdate(float target)

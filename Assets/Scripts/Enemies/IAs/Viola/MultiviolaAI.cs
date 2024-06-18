@@ -11,13 +11,13 @@ namespace MetroidDX.Enemies.AI
         [SerializeField] int attackRounds;
         [SerializeField] int fireballs;
         [SerializeField] float attackCooldown;
-        protected override void OnEnable()
+        protected new void OnEnable()
         {
             base.OnEnable();
             if (detectPlayer)
                 pDetect.OnDetection += Attack;
         }
-        private new void OnDisable()
+        private void OnDisable()
         {
             if (detectPlayer)
                 pDetect.OnDetection -= Attack;

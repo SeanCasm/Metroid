@@ -11,14 +11,6 @@ namespace MetroidDX.Enemies.AI
             base.Awake();
             pool = GetComponent<Pool>();
         }
-        private new void OnEnable()
-        {
-            base.OnEnable();
-        }
-        private new void OnDisable()
-        {
-            base.OnDisable();
-        }
         protected override void Animation_Attack()
         {
             StartCoroutine(nameof(Burst));

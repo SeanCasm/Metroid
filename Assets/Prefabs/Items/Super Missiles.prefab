@@ -145,6 +145,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemInfo: {fileID: 11400000, guid: 319764682809a234bb50eb9f96d368d7, type: 2}
+  ActivateEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1182662110974753531}
+        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   reserveType: 0
   amount: 5
 --- !u!114 &6234001912657869040
@@ -159,7 +174,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  frameRate: 2
+  frameRate: 30
   sprites:
   - {fileID: 1684338598086712283, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
   - {fileID: -4342040182206855467, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}

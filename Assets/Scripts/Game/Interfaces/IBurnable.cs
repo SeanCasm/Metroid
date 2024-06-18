@@ -1,7 +1,9 @@
 using System.Collections;
+using MetroidDX.Player;
+
 public interface IBurnable
 {
-    IEnumerator HitByBurn(int amount, float rate, int originId, float time = 999);
-    bool TakeByBurn(int amount, float rate, Burn burnClass, float time = 999);
-    void StopBurn(int id);
+    void ApplyBurnEffect(BurnEffect burnEffect, PlayerHealth playerHealth);
+    void RemoveBurnEffect(BurnEffect burnEffect);
+    IEnumerator BurnPlayer(BurnEffect burnEffect, PlayerHealth playerHealth);
 }

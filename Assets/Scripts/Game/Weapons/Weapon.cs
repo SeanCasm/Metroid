@@ -8,81 +8,135 @@ namespace MetroidDX.Player.Weapon
     public class Weapon : WeaponBase, IPlayerWeapon
     {
         [SerializeField] protected int tier;
+        [SerializeField] protected WeaponType beamType;
         public int weaponTier => tier;
         protected bool collided;
-        Collider2D collider;
-        private void Start()
+        protected Collider2D collider;
+        public WeaponType BeamType => beamType;
+        protected void Start()
         {
             collider = GetComponent<Collider2D>();
         }
-        protected void OnTriggerEnter2D(Collider2D collision)
+        protected override void OnEnable()
         {
-            if (!collision.CompareTag(Utilities.enemyTag))
-            {
-                CheckCollisions(collision);
-                return;
-            }
-            collision.TryGetComponent(out Health health);
+            base.OnEnable();
+            collided = false;
+            Invoke(nameof(BackToGun), Lifetime);
+            ConfigParent();
+            Direction = transform.right;
+        }
+
+        protected override void BackToGun()
+        {
+            collided = true;
+            base.BackToGun();
+        }
+        protected virtual void OnTriggerEnter2D(Collider2D collision)
+        {
+            bool isEnemy = collision.CompareTag(Utilities.enemyTag);
+            if (isEnemy)
+                TryDamageEnemy(collision);
+            else
+                CheckForCollisions(collision);
+        }
+
+        protected void TryDamageEnemy(Collider2D collision)
+        {
+            bool hasHealth = collision.TryGetComponent(out Health health);
             bool hasShield = collision.TryGetComponent(out IShield shield);
-            Vector2 front = transform.position + collider.bounds.extents * transform.right.x;
-            Vector2 impactPoint = collision.ClosestPoint(front);
+            Vector2 impactPoint = GetImpactPoint("Hurt");
             if (hasShield)
             {
                 rejected = shield.CheckRejection(this);
-                if (!collided && rejected)
-                {
-                    RejectImpact(impactPoint);
-                }
-                else if (!collided)
-                {
-                    InstantiateImpactAndConfig(impactPoint);
-                    BackToGun();
-                }
-            }
-            else if (health == null)
-            {
-                RejectImpact(impactPoint);
-            }
-            else if (health != null)
-            {
-                TryDoDamage(health);
-                if (!collided) InstantiateImpactAndConfig(impactPoint);
-                if (rejected) Reject();
-                BackToGun();
-            }
+                if (!collided)
+                    CreateImpact(impactPoint);
 
-            void RejectImpact(Vector2 impactPoint)
+                if (rejected)
+                    Reject();
+
+                BackToGun();
+                return;
+            }
+            if (hasHealth)
             {
-                InstantiateImpactAndConfig(impactPoint);
-                Reject();
+                TryDoDamage(health, beamType);
+                if (!collided)
+                    CreateImpact(impactPoint);
+                if (rejected)
+                    Reject();
+
                 BackToGun();
             }
         }
-        protected void CheckCollisions(Collider2D collision)
+        protected void CheckForCollisions(Collider2D collision)
         {
-            Vector2 impactPoint = collision.ClosestPoint(transform.position);
-            if (collision.CompareTag(Utilities.groundTag) && collision.name != "freezed") FloorCollision(impactPoint);
+            Vector2 impactPoint = GetImpactPoint();
+            if (collision.CompareTag(Utilities.groundTag) && collision.name != "freezed")
+                FloorCollision(impactPoint);
             else if (collision.CompareTag("Crumble"))
-            {
                 collision.GetComponent<CrumbleBlock>().CheckCollision(gameObject.tag, FloorCollision, impactPoint);
-            }
         }
 
         public override void FloorCollision(Vector2 impactPoint)
         {
-            if (!collided) InstantiateImpactAndConfig(impactPoint);
+            if (!collided) CreateImpact(impactPoint);
             BackToGun();
         }
-        protected void InstantiateImpactAndConfig(Vector2 impactPoint)
+        protected void CreateImpact(Vector2 impactPoint)
         {
-            var impact = Instantiate(properties.ImpactPrefab, impactPoint, Quaternion.identity, null);
-            var config = impact.GetComponent<ImpactPrefabConfig>();
-            config.Init(properties.ImpactConfig);
+            if (properties.ImpactPrefab)
+            {
+                GameObject impact = Instantiate(properties.ImpactPrefab, impactPoint, Quaternion.identity, null);
+                var config = impact.GetComponent<ImpactPrefabConfig>();
+                config.Init(properties.ImpactConfig);
+            }
+        }
+        public void TryDoDamage(Health health, WeaponType beamType)
+        {
+            switch (beamType)
+            {
+                case WeaponType.Beam:
+                    if (!health.inv.beams) health.Take(Damage);
+                    else rejected = true;
+                    break;
+                case WeaponType.Plasma:
+                    if (!health.inv.plasma) health.Take(Damage);
+                    else rejected = true;
+                    break;
+                case WeaponType.Missile:
+                    if (!health.inv.missiles) health.Take(Damage);
+                    else rejected = true;
+                    break;
+                case WeaponType.SuperMissile:
+                    if (!health.inv.supers) health.Take(Damage);
+                    else rejected = true;
+                    break;
+                case WeaponType.Bomb:
+                    if (!health.inv.bombs) health.Take(Damage);
+                    break;
+                case WeaponType.PoweBomb:
+                    if (!health.inv.powerBombs) health.Take(Damage);
+                    break;
+                case WeaponType.Spazer:
+                    if (!health.inv.spazer) health.Take(Damage);
+                    break;
+            }
+            health.SetDide(transform.position.x);
         }
         public WeaponData GetProperties()
         {
             return properties;
         }
+        protected Vector2 GetImpactPoint(string layerMaskName = "Ground")
+        {
+            return Physics2D.Raycast(collider.bounds.center, Direction, collider.bounds.size.x, LayerMask.GetMask(layerMaskName)).point;
+        }
+        private void ConfigParent()
+        {
+            if (parent != null)
+                transform.eulerAngles = parent.eulerAngles;
+            transform.SetParent(null);
+        }
     }
 }
-public enum WeaponType { Missile, SuperMissile, Beam, IceBeam, Plasma, Bomb, PoweBomb, Spazer, All }
+public enum WeaponType { Missile, SuperMissile, Beam, IceBeam, Plasma, Bomb, PoweBomb, Spazer, Enemy }

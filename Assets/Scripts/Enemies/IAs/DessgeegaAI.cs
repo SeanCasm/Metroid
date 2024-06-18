@@ -1,15 +1,13 @@
 ﻿using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace MetroidDX.Enemies.AI
 {
     public class DessgeegaAI : Jumper
     {
-        private void Update()
+        private new void Update()
         {
-            if (jumpState == JumpState.Falling)
-                base.CheckGround();
+            base.Update();
             if (pDetect.IsDetected && base.isGrounded)
             {
                 if (pDetect.Player.transform.position.x < transform.position.x && facingRight)
@@ -36,7 +34,6 @@ namespace MetroidDX.Enemies.AI
                 if (isGrounded && base.isVisible)
                 {
                     jumpState = JumpState.Prepared;
-                    isGrounded = false;
                     Anim.SetTrigger("Jump");
                 }
                 yield return new WaitForSeconds(idleAfterJump);

@@ -1,33 +1,51 @@
+using System.Collections;
 using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Game.Scenario
 {
-    public class SpikeGrass : GroundElement
+    public class SpikeGrass : GroundElement, IBurnable
     {
-        [SerializeField] int damage;
-        [SerializeField] float rate;
-        IBurnable burnable;
+        Coroutine burnCoroutine;
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.CompareTag(Utilities.playerTag))
             {
-                burnable ??= other.GetComponentInParent<PlayerHealth>();
                 if (!jumpController)
                     jumpController = other.GetComponentInParent<JumpController>();
                 jumpController.CanJump = false;
-                Burn burn = new(gameObject.GetInstanceID(), BurnType.Another);
-                burnable.TakeByBurn(damage, rate, burn);
+                ApplyBurnEffect(burnEffect, other.GetComponentInParent<PlayerHealth>());
             }
         }
         private void OnTriggerExit2D(Collider2D other)
         {
             if (other.CompareTag(Utilities.playerTag))
             {
-                burnable.StopBurn(gameObject.GetInstanceID());
-                burnable = null;
+                RemoveBurnEffect(burnEffect);
                 jumpController.CanJump = true;
-                StopAllCoroutines();
             }
+        }
+        public void ApplyBurnEffect(BurnEffect burnEffect, PlayerHealth playerHealth)
+        {
+            bool isEffectApplied = playerHealth.TryApplyBurnEffect(burnEffect.type);
+            if (isEffectApplied)
+                burnCoroutine = StartCoroutine(BurnPlayer(burnEffect, playerHealth));
+        }
+
+        public IEnumerator BurnPlayer(BurnEffect burnEffect, PlayerHealth playerHealth)
+        {
+            float elapsed = 0;
+            while (elapsed < burnEffect.duration)
+            {
+                playerHealth.Burn(burnEffect.damagePerTick);
+                yield return new WaitForSeconds(burnEffect.damageRate);
+                elapsed += burnEffect.damageRate;
+            }
+        }
+
+        public void RemoveBurnEffect(BurnEffect burnEffect)
+        {
+            StopCoroutine(burnCoroutine);
+
         }
     }
 }

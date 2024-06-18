@@ -8,7 +8,6 @@ namespace MetroidDX.Enemies
         [SerializeField] LayerMask groundLayer, playerLayer;
         public bool Pause { get; set; }
         public bool IsDetected { get; set; }
-        public float CheckRatio => checkerRatio;
         public GameObject Player { get; set; }
         public PlayerHealth Health { get; private set; }
         public PlayerController Controller { get; private set; }

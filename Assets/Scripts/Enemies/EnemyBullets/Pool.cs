@@ -12,6 +12,7 @@ namespace MetroidDX.Enemies
         [SerializeField] AssetReference bulletPrefab;
         [Tooltip("A transform array where the prefab is shooted, can be one or greater.")]
         [SerializeField] Transform[] shootPoint;
+        [Tooltip("How many objects will be pooled into the shootpoints")]
         [SerializeField] int poolSize;
         private int actual = 0;
         public Transform[] ShootPoint => shootPoint;
@@ -20,8 +21,7 @@ namespace MetroidDX.Enemies
         private void Start()
         {
             if (shootPoint.Length == 0) { shootPoint = new Transform[1]; shootPoint[0] = transform; }
-            if (bulletPrefab.Asset != null)
-                bulletPrefab.LoadAssetAsync<GameObject>().Completed += OnLoadDone;
+            bulletPrefab.LoadAssetAsync<GameObject>().Completed += OnLoadDone;
         }
         public void ConfigurePool(Vector2 newPosition, GameObject beam)
         {
@@ -48,7 +48,16 @@ namespace MetroidDX.Enemies
             if (actual == poolSize) actual = 0;
             return PoolList[actual];
         }
-
+        public void EnableShootpointsNextPoolObject()
+        {
+            for (int i = 0; i < shootPoint.Length; i++)
+            {
+                PoolList[actual].SetActive(true);
+                PoolList[actual].transform.SetParent(null);
+                actual++;
+                if (actual == poolSize * shootPoint.Length) actual = 0;
+            }
+        }
         void OnLoadDone(UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle<GameObject> obj)
         {
             for (int i = 0; i < poolSize; i++)

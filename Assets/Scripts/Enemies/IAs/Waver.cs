@@ -4,9 +4,9 @@ namespace MetroidDX.Enemies.AI
 {
     public class Waver : ViolaAI
     {
-        [SerializeField] float amplitude = 2;
-        [SerializeField] float frequency = 1;
-        protected new void Awake()
+        [SerializeField] protected float amplitude = 2;
+        [SerializeField] protected float frequency = 1;
+        protected override void Awake()
         {
             base.Awake();
             direction = transform.right;
@@ -19,7 +19,7 @@ namespace MetroidDX.Enemies.AI
         {
             float newY = Mathf.Sin(Time.time * frequency) * amplitude;
 
-            Vector2 velocity = new Vector2(CurrentSpeed * direction.x, newY);
+            Vector2 velocity = new(CurrentSpeed * direction.x, newY);
             base.SetVelocity(velocity);
         }
 

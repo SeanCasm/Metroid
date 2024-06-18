@@ -27,7 +27,7 @@ namespace MetroidDX.Enemies.AI
         }
         void Update()
         {
-            if (pDetect.IsDetected && !canJump && !resting && !enemyHealth.freezed)
+            if (pDetect.IsDetected && !canJump && !resting && !health.freezed)
             {
                 StartCoroutine(Jump());
                 canJump = true;
@@ -45,7 +45,7 @@ namespace MetroidDX.Enemies.AI
                 base.SetVelocity(new Vector2(0, speed));
                 currentJumpTime -= 0.2f;
                 yield return new WaitForSeconds(0.1f);
-                yield return new WaitWhile(() => enemyHealth.freezed);
+                yield return new WaitWhile(() => health.freezed);
             }
             base.SetVelocity(Vector2.zero);
             currentJumpTime = jumpTime;
@@ -61,7 +61,7 @@ namespace MetroidDX.Enemies.AI
                 t += Time.deltaTime;
                 transform.RotateAround(transform.position, transform.forward, 15);
                 yield return new WaitForFixedUpdate();
-                yield return new WaitWhile(() => enemyHealth.freezed);
+                yield return new WaitWhile(() => health.freezed);
             }
             attacking = false;
             transform.localRotation = Quaternion.Euler(0, 0, 0);
@@ -73,7 +73,7 @@ namespace MetroidDX.Enemies.AI
             {
                 base.SetVelocity(new Vector2(0, -speed / 2));
                 yield return new WaitForSeconds(0.1f);
-                yield return new WaitWhile(() => enemyHealth.freezed);
+                yield return new WaitWhile(() => health.freezed);
             }
             resting = true;
             canJump = false;
@@ -100,7 +100,7 @@ namespace MetroidDX.Enemies.AI
                     bullet.GetComponent<Weapon>().Direction = -transform.up;
                 }
                 yield return new WaitForSeconds(.1f);
-                yield return new WaitWhile(() => enemyHealth.freezed);
+                yield return new WaitWhile(() => health.freezed);
             }
         }
     }

@@ -20,7 +20,12 @@ namespace MetroidDX.Enemies
         GameObject ImpactPrefab { get => properties.ImpactPrefab; set => properties.ImpactPrefab = value; }
         public UnityEvent GroundCollision { get => onGroundCollision; set => onGroundCollision = value; }
         public Vector2 ImpactPoint { get; private set; }
+        protected Collider2D collider;
         protected bool collided;
+        protected void Start()
+        {
+            collider = GetComponent<Collider2D>();
+        }
         protected override void OnEnable()
         {
             base.TryInstantiateSound();
@@ -52,100 +57,61 @@ namespace MetroidDX.Enemies
 
         protected void OnTriggerEnter2D(Collider2D collision)
         {
-            if (!collision.CompareTag(Utilities.playerTag))
+            switch (collision.tag)
             {
-                CheckCollisions(collision);
-                return;
+                case Utilities.groundTag:
+                    Vector2 groundImpactPoint = GetImpactPoint();
+                    if (collision.name != "freezed")
+                        FloorCollision(groundImpactPoint);
+                    return;
+                case Utilities.crumbleTag:
+                    Vector2 crumbleImpactPoint = GetImpactPoint();
+                    collision.GetComponent<CrumbleBlock>().CheckCollision(gameObject.tag, FloorCollision, crumbleImpactPoint);
+                    return;
+                case Utilities.playerTag:
+                    var health = collision.GetComponentInParent<Health>();
+                    ImpactPoint = GetImpactPoint();
+                    if (health != null)
+                    {
+                        onPlayerCollision?.Invoke(collision);
+                        TryHitPlayer(collision);
+                        if (!collided) CreateImpact(ImpactPoint);
+                        if (rejected) Reject();
+                        BackToGun();
+                    }
+                    return;
             }
-            bool isPlayerWeapon = collision.TryGetComponent(out WeaponBase weapon);
-            collision.TryGetComponent(out Health health);
-            bool hasShield = collision.TryGetComponent(out IShield shield);
-            ImpactPoint = collision.ClosestPoint(transform.position);
+
+            bool isPlayerWeapon = collision.TryGetComponent(out Player.Weapon.Weapon weapon);
 
             if (isPlayerWeapon)
             {
                 weapon.FloorCollision(ImpactPoint);
 
-                if (dropeable && !canSurviveBeamImpact)
-                {
+                if (dropeable)
                     DropManager.instance.TryToDrop(transform.position, dropProbs);
-                    BackToGun();
-                    return;
-                }
-
                 if (!canSurviveBeamImpact)
-                {
                     BackToGun();
-                    return;
-                }
+                return;
             }
-            else if (hasShield)
-            {
-                rejected = shield.CheckRejection(this);
-                if (!collided && rejected)
-                {
-                    RejectImpact(ImpactPoint);
-                }
-                else if (!collided)
-                {
-                    InstantiateImpactAndConfig(ImpactPoint);
-                    BackToGun();
-                }
-            }
-            else if (health == null)
-            {
-                RejectImpact(ImpactPoint);
-            }
-            else if (health != null)
-            {
-                TryDoDamage(health);
-                if (!collided) InstantiateImpactAndConfig(ImpactPoint);
-                if (rejected) Reject();
-                BackToGun();
-            }
-
-            switch (collision.tag)
-            {
-                case Utilities.playerTag:
-                    onPlayerCollision?.Invoke(collision);
-                    CreateImpact();
-                    SetCollisionDamage(collision);
-                    break;
-                case Utilities.groundTag:
-                    GroundCollision?.Invoke();
-                    CreateImpact();
-                    BackToGun();
-                    break;
-
-            }
-
         }
-        void RejectImpact(Vector2 impactPoint)
+        private Vector2 GetImpactPoint()
         {
-            InstantiateImpactAndConfig(impactPoint);
-            Reject();
-            BackToGun();
+            return Physics2D.Raycast(collider.bounds.center, Direction, collider.bounds.size.x).point;
         }
-        void CreateImpact()
+        void CreateImpact(Vector2 impactPoint)
         {
             if (ImpactPrefab)
-                Instantiate(ImpactPrefab, ImpactPoint, Quaternion.identity);
+            {
+                GameObject impact = Instantiate(ImpactPrefab, impactPoint, Quaternion.identity, null);
+                var config = impact.GetComponent<ImpactPrefabConfig>();
+                config.Init(properties.ImpactConfig);
+            }
         }
-        protected void SetCollisionDamage(Collider2D collision)
+        protected void TryHitPlayer(Collider2D collision)
         {
             PlayerKnockBack playerKnockBack = collision.GetComponent<PlayerKnockBack>();
             playerKnockBack.TryHitPlayer(Damage, transform.position.x);
-            CreateImpact();
-            BackToGun();
-        }
-        protected void CheckCollisions(Collider2D collision)
-        {
-            Vector2 impactPoint = collision.ClosestPoint(transform.position);
-            if (collision.CompareTag(Utilities.groundTag) && collision.name != "freezed") FloorCollision(impactPoint);
-            else if (collision.CompareTag("Crumble"))
-            {
-                collision.GetComponent<CrumbleBlock>().CheckCollision(gameObject.tag, FloorCollision, impactPoint);
-            }
         }
         protected virtual void FixedUpdate()
         {
@@ -153,15 +119,14 @@ namespace MetroidDX.Enemies
         }
         public override void FloorCollision(Vector2 impactPoint)
         {
-            if (!collided) InstantiateImpactAndConfig(impactPoint);
+            if (!collided)
+            {
+                GroundCollision?.Invoke();
+                CreateImpact(impactPoint);
+            }
             base.BackToGun();
         }
-        void InstantiateImpactAndConfig(Vector2 impactPoint)
-        {
-            var impact = Instantiate(properties.ImpactPrefab, impactPoint, Quaternion.identity, null);
-            var config = impact.GetComponent<ImpactPrefabConfig>();
-            config.Init(properties.ImpactConfig);
-        }
+
         public void ApplyNewProperties(WeaponData weaponData)
         {
             this.properties = weaponData;

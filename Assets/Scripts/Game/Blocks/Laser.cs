@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Game.Scenario
 {
@@ -9,79 +11,62 @@ namespace MetroidDX.Game.Scenario
         [SerializeField] float idleTime = 3, activeTime = 3;
         [SerializeField] ParticleSystem particles;
         [SerializeField] bool permaActive;
+        [SerializeField] Animator animator;
+        [SerializeField] SpriteRenderer spriteRenderer;
+        [SerializeField] BurnEffect burnEffect;
+        [SerializeField] float slowApplied = .5f;
+
         [Tooltip("Loopable pattern list")]
         [SerializeField] List<Position> pattern = new();
-        [SerializeField] BoxCollider2D box;
         [SerializeField] LayerMask groundLayer;
         Position laserPosition;
-        private ParticleSystem.EmissionModule emissionModule;
         private Queue<Position> patternQueue = new();
-        private bool isEnabled = true;
-        public bool IsFiring { get; private set; }
-        float width = .16f;
-        const float height = .08f;
-        float duration = .5f;
-        float particlesInEmission;
+        private bool isEnabled = true, isLocked;
+        bool isPlayerInside;
+        float elapsedTime = 0;
         Transform Parent => transform.parent;
+        SlowData slowData;
+        Coroutine burnCoroutine;
+        ISlowable playerSlow;
         public Vector3 CurrentPos => transform.position;
         private void Start()
         {
-            emissionModule = particles.emission;
-            particlesInEmission = emissionModule.rateOverTime.constant;
+            slowData = new(SlowType.Enemy, slowApplied);
+
             if (pattern.Count > 0)
             {
                 pattern.ForEach(item => patternQueue.Enqueue(item));
                 laserPosition = pattern[0];
             }
-
-            if (!permaActive)
-                StartCoroutine(nameof(SwapPosition));
         }
         void Update()
         {
-            CalculateLaserDistance();
-        }
-        private IEnumerator SwapPosition()
-        {
-            UpdateQueue();
+            if (!isLocked)
+            {
+                CalculateLaserDistance();
+                if (isEnabled)
+                    CheckPlayerPosition();
 
-            yield return new WaitForSeconds(idleTime);
-            while (isEnabled)
-            {
-                StartCoroutine(nameof(Enable));
-                yield return new WaitUntil(() => IsFiring);
-                yield return new WaitForSeconds(activeTime);
-                StartCoroutine(nameof(Disable));
-                UpdateQueue();
-                yield return new WaitUntil(() => !IsFiring);
-                yield return new WaitForSeconds(idleTime);
+                if (!permaActive)
+                {
+                    elapsedTime += Time.deltaTime;
+                    if (elapsedTime > activeTime && isEnabled)
+                    {
+                        elapsedTime = 0;
+                        isEnabled = false;
+                    }
+                    else if (elapsedTime > idleTime && !isEnabled)
+                    {
+                        elapsedTime = 0;
+                        isEnabled = true;
+                        UpdateQueue();
+                    }
+                }
             }
         }
-        IEnumerator Enable()
+        private void LateUpdate()
         {
-            float elapsedTime = 0;
-            while (elapsedTime <= duration)
-            {
-                emissionModule.rateOverTime = Mathf.Lerp(0, particlesInEmission, elapsedTime / duration);
-                yield return null;
-                elapsedTime += Time.deltaTime;
-            }
-            IsFiring = true;
-            box.enabled = true;
-            emissionModule.rateOverTime = particlesInEmission;
-        }
-        IEnumerator Disable()
-        {
-            float elapsedTime = 0;
-            while (elapsedTime <= duration)
-            {
-                emissionModule.rateOverTime = Mathf.Lerp(particlesInEmission, 0, elapsedTime / duration);
-                yield return null;
-                elapsedTime += Time.deltaTime;
-            }
-            IsFiring = false;
-            box.enabled = false;
-            emissionModule.rateOverTime = 0;
+            animator.SetBool("Enabled", isEnabled && !isLocked);
         }
         private void DrawLaser(Vector2 point)
         {
@@ -89,27 +74,22 @@ namespace MetroidDX.Game.Scenario
 #if UNITY_EDITOR
             Debug.DrawRay(CurrentPos, transform.right * distance, Color.green, 1f);
 #endif
-            width = distance;
-            box.size = new Vector2(width, height / 2);
-            box.transform.localPosition = new Vector3(width / 2, 0);
+            spriteRenderer.size = new(distance, .16f);
+            spriteRenderer.transform.localPosition = new Vector3(distance / 2, 0);
         }
-        public void CalculateLaserDistance()
+        private void CalculateLaserDistance()
         {
-            var hit = Physics2D.Raycast(CurrentPos + .01f * transform.right.normalized, transform.right.normalized, 3f, groundLayer);
+            var hit = Physics2D.Raycast(CurrentPos + .01f * transform.right, transform.right, 3f, groundLayer);
             if (hit.collider != null)
                 DrawLaser(hit.point);
-        }
-        public void Rotate(float z)
-        {
-            transform.eulerAngles = new(0, 0, z);
         }
         private void UpdateQueue()
         {
             laserPosition = patternQueue.Dequeue();
-            SetPosition();
+            SetPosition(laserPosition);
             patternQueue.Enqueue(laserPosition);
         }
-        private void SetPosition()
+        private void SetPosition(Position laserPosition)
         {
             switch (laserPosition)
             {
@@ -127,20 +107,61 @@ namespace MetroidDX.Game.Scenario
                     break;
             }
         }
+        void CheckPlayerPosition()
+        {
+            PlayerController player = GameEssentials.current.playerController;
+            bool isPlayerClose = spriteRenderer.bounds.Contains(player.TransformCenter);
+
+            if (!isPlayerInside && isPlayerClose)
+            {
+                playerSlow = player.GetComponent<ISlowable>();
+                var health = player.GetComponent<PlayerHealth>();
+                ApplyBurnEffect(burnEffect, health);
+                playerSlow?.ApplySlow(slowData);
+                isPlayerInside = true;
+            }
+            else if (!isPlayerClose && isPlayerInside)
+            {
+                isPlayerInside = false;
+                playerSlow?.RevokeSlow(slowData);
+                RemoveBurnEffect(burnEffect);
+            }
+        }
+        public void ApplyBurnEffect(BurnEffect burnEffect, PlayerHealth playerHealth)
+        {
+            bool isEffectApplied = playerHealth.TryApplyBurnEffect(burnEffect.type);
+            if (isEffectApplied)
+                burnCoroutine = StartCoroutine(BurnPlayer(burnEffect, playerHealth));
+        }
+
+        public void RemoveBurnEffect(BurnEffect burnEffect)
+        {
+            StopCoroutine(burnCoroutine);
+        }
+
+        public IEnumerator BurnPlayer(BurnEffect burnEffect, PlayerHealth playerHealth)
+        {
+            float elapsed = 0;
+            while (elapsed < burnEffect.duration)
+            {
+                playerHealth.Burn(burnEffect.damagePerTick);
+                yield return new WaitForSeconds(burnEffect.damageRate);
+                elapsed += burnEffect.damageRate;
+            }
+        }
         public void Activate()
         {
-            StartCoroutine(nameof(Enable));
+            isLocked = false;
         }
         public void Interrupt()
         {
-            if (gameObject.activeSelf && Parent.gameObject.activeSelf)
-                StartCoroutine(nameof(Disable));
+            isLocked = true;
         }
         public void UpdateStatus()
         {
             isEnabled = !isEnabled;
             if (isEnabled)
-                Start();
+                Activate();
             else
             {
                 Interrupt();

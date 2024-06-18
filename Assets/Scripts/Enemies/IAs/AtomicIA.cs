@@ -11,12 +11,12 @@ namespace MetroidDX.Enemies.AI
         Vector2 playerDirection;
         float elapsedTime;
         protected Coroutine attackCoroutine;
-        protected override void OnEnable()
+        protected new void OnEnable()
         {
             pDetect.OnDetection += Attack;
             pDetect.OnOut += StopAttack;
         }
-        private new void OnDisable()
+        private void OnDisable()
         {
             pDetect.OnDetection -= Attack;
             pDetect.OnOut -= StopAttack;

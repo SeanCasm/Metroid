@@ -1,6 +1,4 @@
 using System.Collections;
-using MetroidDX.Game.Weapon;
-using MetroidDX.Player.Weapon;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -66,7 +64,7 @@ namespace MetroidDX.Enemies
             charges--;
         }
 
-        public bool CheckRejection(WeaponBase projectil)
+        public bool CheckRejection(Player.Weapon.Weapon projectil)
         {
             bool canHit = projectil.BeamType switch
             {

@@ -8,7 +8,6 @@ namespace MetroidDX.Player
     {
         [SerializeField] CapsuleCollider2D capsule;
         [SerializeField] BoxCollider2D edgeCollider;
-        [SerializeField] PlayerPowerState playerPowerState;
         [Header("Floor config")]
         [SerializeField] LayerMask groundLayer;
         [SerializeField, Range(.01f, .4f)] float overHeadCheck = .01f;
@@ -18,14 +17,12 @@ namespace MetroidDX.Player
         [SerializeField, Range(.01f, .16f)] float frontRayXOrigin = .08f;
         [SerializeField, Range(.01f, 1f)] float frontDownwardsCheck = .1f;
         [SerializeField] PlayerController player;
-        private Rigidbody2D rigid;
+        GroundCheck groundCheck;
         private bool firstAir, firstTouchingGround = true;
         private float curGroundDis;
         private Vector2 slopePerp;
         private bool onSlope;
-        private Vector2 dir;
-        public bool isGrounded { get; private set; } = true;
-        public bool wallInFront { get; private set; }
+        public bool IsGrounded { get; private set; } = true;
         public bool groundOverHead
         {
             get
@@ -56,9 +53,8 @@ namespace MetroidDX.Player
 
         private void Start()
         {
-            rigid = GetComponent<Rigidbody2D>();
             curGroundDis = checkDistance;
-            dir = transform.right;
+            groundCheck = new(capsule, wallDistance, wallEdgeOffset, groundLayer);
         }
         private void OnEnable()
         {
@@ -73,7 +69,7 @@ namespace MetroidDX.Player
         }
         private IEnumerator PutOnGround()
         {
-            while (!isGrounded)
+            while (!IsGrounded)
             {
                 RaycastHit2D midHit = Physics2D.Raycast(
                     transform.position
@@ -84,72 +80,30 @@ namespace MetroidDX.Player
                 if (midHit)
                 {
                     transform.position = midHit.point;
-                    isGrounded = true;
+                    IsGrounded = true;
                 }
                 yield return new WaitForEndOfFrame();
             }
         }
 
-        public void CheckWallInFront()
-        {
-            if (playerPowerState.currentPower == PowerState.Shinespark)
-                return;
 
-            Vector2 boxCastOrigin = new(
-                capsule.bounds.center.x + capsule.bounds.extents.x * dir.x
-                , capsule.bounds.center.y
-            );
-
-            RaycastHit2D wallHit = Physics2D.BoxCast(
-                boxCastOrigin,
-                new Vector2(wallDistance, capsule.bounds.size.y - wallEdgeOffset),
-                0f,
-                dir,
-                wallDistance,
-                groundLayer
-            );
-#if UNITY_EDITOR
-
-            Vector2 topLeft = boxCastOrigin + new Vector2(0, (capsule.bounds.size.y - wallEdgeOffset) * 0.5f);
-            Vector2 bottomLeft = boxCastOrigin - new Vector2(0, (capsule.bounds.size.y - wallEdgeOffset) * 0.5f);
-            Vector2 topRight = topLeft + new Vector2(wallDistance * dir.x, 0);
-            Vector2 bottomRight = bottomLeft + new Vector2(wallDistance * dir.x, 0);
-
-            Debug.DrawRay(topLeft, topRight - topLeft, Color.red);
-            Debug.DrawRay(topRight, bottomRight - topRight, Color.red);
-            Debug.DrawRay(bottomRight, bottomLeft - bottomRight, Color.red);
-            Debug.DrawRay(bottomLeft, topLeft - bottomLeft, Color.red);
-#endif
-            if (wallHit.collider)
-            {
-                float angle = Vector2.Angle(Vector2.up, wallHit.normal);
-                wallInFront = 90 - angle <= .1f;
-                return;
-            }
-            wallInFront = false;
-        }
         public void OnPlayerHurt()
         {
             // isGrounded = firstGround = wallInFront = onSlope = false;
         }
         public void OnAir()
         {
-            isGrounded = wallInFront = onSlope = false;
+            IsGrounded = onSlope = false;
+        }
+        public bool CheckWallInFront()
+        {
+            return groundCheck.CheckWallInFront(transform.right);
         }
 
-        Vector2 GetHurtboxMid()
+        public bool CheckGround()
         {
-            float centerX = capsule.bounds.center.x;
-            float minY = capsule.bounds.min.y + .016f;
-            return new(centerX, minY);
-        }
-        public void CheckGround(float xInput)
-        {
-            if (playerPowerState.currentPower == PowerState.Shinespark)
-                return;
-            SetDirection(xInput);
-            Vector2 hurtboxMid = GetHurtboxMid();
-            Vector2 frontRay = new(capsule.bounds.center.x + frontRayXOrigin * dir.x, capsule.bounds.min.y + .016f);
+            Vector2 hurtboxMid = groundCheck.GetHurtboxMid();
+            Vector2 frontRay = new(capsule.bounds.center.x + frontRayXOrigin * transform.right.x, capsule.bounds.min.y + .016f);
 
             RaycastHit2D frontHit = Physics2D.Raycast(frontRay, -transform.up, frontDownwardsCheck, groundLayer);
             RaycastHit2D middleHit = Physics2D.Raycast(hurtboxMid, -transform.up, curGroundDis, groundLayer);
@@ -173,26 +127,24 @@ namespace MetroidDX.Player
             Debug.DrawRay(hurtboxMid + boxSize / 2f, Vector2.down * boxSize.y, Color.green);
 #endif
 
-            isGrounded = groundHit.collider;
+            IsGrounded = groundHit.collider;
 
-            if (!isGrounded)
+            if (!IsGrounded)
                 firstTouchingGround = groundHit.collider;
 
-            edgeCollider.enabled = isGrounded && !middleHit.collider;
+            edgeCollider.enabled = IsGrounded && !middleHit.collider;
 
-            CheckWallInFront();
-
-            if (isGrounded)
+            if (IsGrounded)
             {
                 float frontGroundAngle = Vector2.SignedAngle(frontHit.normal, Vector2.up);
                 Vector2 frontSlopePerp = Vector2.Perpendicular(frontHit.normal).normalized;
-                if (frontSlopePerp.y * dir.x < 0)
+                if (frontSlopePerp.y * transform.right.x < 0)
                     frontGroundAngle *= -1;
 
 
                 float midGroundAngle = Vector2.SignedAngle(middleHit.normal, Vector2.up);
                 slopePerp = Vector2.Perpendicular(middleHit.normal).normalized;
-                if (slopePerp.y * dir.x < 0)
+                if (slopePerp.y * transform.right.x < 0)
                     midGroundAngle *= -1;
 
                 midGroundAngle = Mathf.RoundToInt(midGroundAngle);
@@ -205,10 +157,12 @@ namespace MetroidDX.Player
                 }
                 FirstGroundTouching(GetHitYPoint(groundHit));
                 onSlope = midGroundAngle != 0;
+                return true;
             }
             else
             {
                 FirstAir();
+                return false;
             }
         }
         float GetHitYPoint(RaycastHit2D hit) => hit.point.y - .016f;
@@ -223,31 +177,31 @@ namespace MetroidDX.Player
             }
             firstAir = false;
         }
+        public void Enable()
+        {
+            enabled = true;
+        }
+        public void Disable()
+        {
+            enabled = false;
+        }
         public Vector2 OnGroundMovement(float currentSpeed)
         {
             if (Mathf.Approximately(0, currentSpeed))
                 return Vector2.zero;
             else if (onSlope)
-                return new Vector2(-currentSpeed * slopePerp.x, -currentSpeed * slopePerp.y);
+                return -currentSpeed * slopePerp;
             else
-                return new Vector2(currentSpeed, 0f);
+                return Vector2.right * currentSpeed;
         }
         public void FirstAir()
         {
             if (!firstAir && enabled)
             {
                 slopePerp = Vector2.zero;
-                rigid.velocity = Vector2.zero;
                 firstAir = true;
                 OnAir();
             }
-        }
-        private void SetDirection(float xInput)
-        {
-            if (xInput == 0 && dir.x == 1) dir.x = 1;
-            else if (xInput == 0 && dir.x == -1) dir.x = -1;
-            if (xInput != 0)
-                dir.x = MathF.Sign(xInput);
         }
     }
 }

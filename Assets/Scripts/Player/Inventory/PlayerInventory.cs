@@ -7,7 +7,6 @@ using MetroidDX.Scriptables;
 
 namespace MetroidDX.Player
 {
-    //TODO: CONTINUE the item update behaviour
     public class PlayerInventory : MonoBehaviour, IDataLoader
     {
 
@@ -17,7 +16,7 @@ namespace MetroidDX.Player
         [SerializeField] PlayerController playerController;
         [SerializeField]
         [Tooltip("Enables UI cooldown gameobject")]
-        UnityEvent<bool> onSpaceJumpPickedUp, onScrewAttackPickedUp, onDashPickedUp, onBootsSelectionChange, onDashSelectionChange;
+        UnityEvent<bool> onSpaceJumpPickedUp, onScrewAttackPickedUp, onBootsSelectionChange, onDashSelectionChange;
         [SerializeField] ItemManager itemManager;
         public List<int> Reserves { get; set; } = new List<int>();
         #endregion
@@ -76,7 +75,7 @@ namespace MetroidDX.Player
                 case "charge_beam": SetCharge(isSelected); break;
                 case "dash": SetDash(isSelected); break;
                 case "hyper_suit": SetAlphaSuit(isSelected); break;
-                case "gravity_beam": SetGravitySuit(isSelected); break;
+                case "gravity_suit": SetGravitySuit(isSelected); break;
                 case "screw_attack": SetScrewAttack(isSelected); break;
                 case "space_jump": SetSpaceJump(isSelected); break;
                 case "speed_booster": SetSpeedBooster(isSelected); break;
@@ -96,22 +95,47 @@ namespace MetroidDX.Player
         }
         public void SetCharge(bool isSelected)
         {
-            if (isSelected)
-                gun.DisableAmmunitionSelectedAndSelectBeam("charge_beam");
+            gun.EnableCharge(isSelected);
         }
         public void SetIce(bool isSelected)
         {
+            bool isSpazerSelected = HasItemSelected("spazer_beam");
             if (isSelected)
-                gun.DisableAmmunitionSelectedAndSelectBeam("ice_beam");
+            {
+                if (isSpazerSelected)
+                    gun.DisableAmmunitionSelectedAndSelectBeam("ice_spazer_beam");
+                else
+                    gun.DisableAmmunitionSelectedAndSelectBeam("ice_beam");
+            }
+            else
+            {
+                if (isSpazerSelected)
+                    gun.DisableAmmunitionSelectedAndSelectBeam("spazer_beam");
+                else
+                    gun.DisableAmmunitionSelectedAndSelectBeam("small_beam");
+            }
         }
         public void SetSpazer(bool isSelected)
         {
-            gun.UpdateSpazerMode(isSelected);
+            bool isIceSelected = HasItemSelected("ice_beam");
+            if (isSelected)
+            {
+                if (isIceSelected)
+                    gun.DisableAmmunitionSelectedAndSelectBeam("ice_spazer_beam");
+                else
+                    gun.DisableAmmunitionSelectedAndSelectBeam("spazer_beam");
+            }
+            else
+            {
+                if (isIceSelected)
+                    gun.DisableAmmunitionSelectedAndSelectBeam("ice_beam");
+                else
+                    gun.DisableAmmunitionSelectedAndSelectBeam("small_beam");
+            }
         }
         void SetBomb(bool isSelected)
         {
-            if (isSelected)
-                gun.SetBombToPool();
+            gun.SetBombToPool(isSelected);
         }
         void SetDash(bool isSelected)
         {
@@ -121,9 +145,9 @@ namespace MetroidDX.Player
         {
             playerController.CanStick = isSelected;
         }
-        public bool ItemIsSelected(string itemName)
+        public bool HasItemSelected(string itemName)
         {
-            return itemManager.HasItemCollected(itemName);
+            return itemManager.HasItemSelected(itemName);
         }
         public void SetGravitySuit(bool isSelected)
         {

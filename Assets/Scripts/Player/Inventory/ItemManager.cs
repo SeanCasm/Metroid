@@ -50,18 +50,13 @@ namespace MetroidDX.Player
             ItemsStatus[reserveName] = item;
             notesMenu.AddItem(item);
         }
-        public void SelectItemByName(string itemName, bool select)
-        {
-            ItemStatusOnInventory status = ItemsStatus[itemName];
-
-            status.Select(select);
-            UpdateItemButtonSelection(itemName, select);
-        }
         public bool SwapSelection(string itemName)
         {
             ItemStatusOnInventory status = ItemsStatus[itemName];
 
             status.Select(!status.IsCurrentlySelected);
+
+            ItemsStatus[itemName] = status;
             UpdateItemButtonSelection(itemName, status.IsCurrentlySelected);
 
             return status.IsCurrentlySelected;

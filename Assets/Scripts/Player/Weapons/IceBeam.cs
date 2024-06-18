@@ -4,38 +4,35 @@ using MetroidDX.Enemies;
 
 public class IceBeam : Beam
 {
+    [SerializeField] GameObject freezed;
     #region Unity Methods
     new void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Enemy"))
+        if (other.CompareTag(Utilities.enemyTag))
         {
-            EnemyHealth health = other.GetComponent<EnemyHealth>();
-            if (health != null)
+            if (other.TryGetComponent<EnemyHealth>(out var health))
             {
                 TryDoFreeze(health);
                 if (!rejected)
                 {
-                    Vector2 impactPoint = other.ClosestPoint(transform.position);
-                    base.InstantiateImpactAndConfig(impactPoint);
+                    Vector2 impactPoint = GetImpactPoint("Hurt");
+                    base.CreateImpact(impactPoint);
                     base.BackToGun();
                 }
                 else Reject();
             }
             return;
         }
-        else base.CheckCollisions(other);
-    }
-    new void OnBecameInvisible()
-    {
-        base.OnBecameInvisible();
+        else base.CheckForCollisions(other);
     }
     #endregion
     private void TryDoFreeze(EnemyHealth health)
     {
         if (!health.inv.freeze)
         {
-            if (health.freezed && !health.unFreezing) health.Take(Damage);
+            if (health.freezed || health.unFreezing) health.Take(Damage);
             health.FreezeMe();
+            Instantiate(freezed);
         }
         else rejected = true;
     }

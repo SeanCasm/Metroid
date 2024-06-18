@@ -9,6 +9,7 @@ public static class Utilities
     public const string musicMixerVolume = "MU volume";
     public const string playerTag = "Player";
     public const string groundTag = "Suelo";
+    public const string crumbleTag = "Crumble";
     public const string enemyTag = "Enemy";
     public const string Monktus = "Monktus";
     public const string Nepture = "Nepture";

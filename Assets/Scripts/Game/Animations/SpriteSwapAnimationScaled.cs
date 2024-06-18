@@ -28,6 +28,7 @@ namespace MetroidDX.Game.Animations
             {
                 while (true)
                 {
+                    yield return new WaitUntil(() => enabled);
                     spriteRenderer.sprite = sprites[index];
                     yield return new WaitForSeconds(1 / frameRate);
                     index++;

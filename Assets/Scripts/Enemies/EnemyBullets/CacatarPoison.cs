@@ -3,18 +3,38 @@ using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Enemies
 {
-    public class CacatarPoison : MonoBehaviour
+    public class CacatarPoison : MonoBehaviour, IBurnable
     {
         [Header("Damage settings")]
-        [SerializeField] float rate = 1.25f;
-        [SerializeField] float timePoisoned = 3;
-        [SerializeField] int poison = 2;
-        public void OnPlayerCollision(Collider2D coll)
+        [SerializeField] BurnEffect burnEffect;
+        Transform parent;
+        public void OnPlayerCollision()
         {
-            IBurnable playerHealth = coll.GetComponentInParent<PlayerHealth>();
-            Burn burn = new(gameObject.GetInstanceID(), BurnType.Another);
-            playerHealth.TakeByBurn(poison, rate, burn, timePoisoned);
+            parent = transform.parent;
+            transform.SetParent(null);
+            var health = GameEssentials.current.playerHealth;
+            ApplyBurnEffect(burnEffect, health);
+        }
+        public void ApplyBurnEffect(BurnEffect burnEffect, PlayerHealth playerHealth)
+        {
+            bool isEffectApplied = playerHealth.TryApplyBurnEffect(burnEffect.type);
+            if (isEffectApplied)
+                StartCoroutine(BurnPlayer(burnEffect, playerHealth));
+        }
+        public void RemoveBurnEffect(BurnEffect burnEffect)
+        {
         }
 
+        public IEnumerator BurnPlayer(BurnEffect burnEffect, PlayerHealth playerHealth)
+        {
+            float elapsed = 0;
+            while (elapsed < burnEffect.duration)
+            {
+                playerHealth.Burn(burnEffect.damagePerTick);
+                yield return new WaitForSeconds(burnEffect.damageRate);
+                elapsed += burnEffect.damageRate;
+            }
+            transform.SetParent(parent);
+        }
     }
 }

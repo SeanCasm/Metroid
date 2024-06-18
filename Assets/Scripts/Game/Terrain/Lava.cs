@@ -1,12 +1,14 @@
+using System.Collections;
+using MetroidDX.Enemies;
 using MetroidDX.Events;
+using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Game.Scenario
 {
-    public class Lava : Fluid
+    public class Lava : Fluid, IBurnable
     {
-        [SerializeField] float damageRate;
-        [SerializeField] int damage;
-        IBurnable burnable;
+        Coroutine burnCoroutine;
+        PlayerHealth playerHealth;
         protected new void OnEnable()
         {
             PlayerEvents.current.OnVariaSelected += PlayerUsingVaria;
@@ -16,32 +18,46 @@ namespace MetroidDX.Game.Scenario
             base.OnTriggerEnter2D(col);
             if (col.CompareTag(Utilities.playerTag))
             {
-                burnable ??= col.GetComponentInParent<IBurnable>();
-                Burn burn = new(gameObject.GetInstanceID(), BurnType.Lava);
-                bool affected = burnable.TakeByBurn(damage, damageRate, burn);
-            }
-            else if (col.CompareTag(Utilities.enemyTag))
-            {
+                playerHealth = col.GetComponentInParent<PlayerHealth>();
+                ApplyBurnEffect(burnEffect, playerHealth);
             }
         }
         new void OnTriggerExit2D(Collider2D col)
         {
             base.OnTriggerExit2D(col);
             if (col.CompareTag(Utilities.playerTag))
-            {
-                burnable.StopBurn(gameObject.GetInstanceID());
-            }
+                RemoveBurnEffect(burnEffect);
         }
         private void PlayerUsingVaria(bool isUsing)
         {
             if (playerInside)
                 if (isUsing)
-                    burnable.StopBurn(gameObject.GetInstanceID());
+                    RemoveBurnEffect(burnEffect);
                 else
-                {
-                    Burn burn = new(gameObject.GetInstanceID(), BurnType.Lava);
-                    burnable.TakeByBurn(damage, damageRate, burn);
-                }
+                    ApplyBurnEffect(burnEffect, playerHealth);
         }
+        public void ApplyBurnEffect(BurnEffect burnEffect, PlayerHealth playerHealth)
+        {
+            bool isEffectApplied = playerHealth.TryApplyBurnEffect(burnEffect.type);
+            if (isEffectApplied)
+                burnCoroutine = StartCoroutine(BurnPlayer(burnEffect, playerHealth));
+        }
+
+        public IEnumerator BurnPlayer(BurnEffect burnEffect, PlayerHealth playerHealth)
+        {
+            float elapsed = 0;
+            while (elapsed < burnEffect.duration)
+            {
+                playerHealth.Burn(burnEffect.damagePerTick);
+                yield return new WaitForSeconds(burnEffect.damageRate);
+                elapsed += burnEffect.damageRate;
+            }
+        }
+
+        public void RemoveBurnEffect(BurnEffect burnEffect)
+        {
+            StopCoroutine(burnCoroutine);
+        }
+
     }
 }

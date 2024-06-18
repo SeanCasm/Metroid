@@ -61,10 +61,10 @@ namespace MetroidDX.Game.Interactable
                     () =>
                     {
                         float xPosition = exit.position.x;
-                        float yPosition = playerController.TransformPosition.y;
+                        float yPosition = playerController.transform.position.y;
                         if (!isHorizontal)
                         {
-                            xPosition = playerController.TransformPosition.x;
+                            xPosition = playerController.transform.position.x;
                             yPosition = exit.position.y + verticalOffset;
                         }
                         Vector2 newPosition = new(xPosition, yPosition);

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using MetroidDX.Data;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 namespace MetroidDX.Game.Interactable
 {
     [RequireComponent(typeof(AudioSource))]
@@ -9,6 +10,7 @@ namespace MetroidDX.Game.Interactable
     {
         [SerializeField] AudioSource audioSource;
         [SerializeField] Transform target;
+        [SerializeField] Light2D doorLight;
         Rigidbody2D rigid;
         private bool activated;
         private int Id => transform.position.GetHashCode();
@@ -19,6 +21,7 @@ namespace MetroidDX.Game.Interactable
             if (RuntimeData.instance.IsInteractableObjectUsed(Id))
             {
                 activated = true;
+                doorLight.color = Color.green;
                 transform.position = target.position;
             }
         }
@@ -27,6 +30,7 @@ namespace MetroidDX.Game.Interactable
             if (!activated)
             {
                 activated = true;
+                doorLight.color = Color.green;
                 audioSource.Play();
                 RuntimeData.instance.UpdateInteractableObject(Id, activated);
 

@@ -6,15 +6,12 @@ namespace MetroidDX.Game.Weapon
     {
         [Header("Weapon settings")]
         [SerializeField] protected WeaponData properties;
-        [SerializeField] protected WeaponType beamType;
         [SerializeField] protected bool pooleable;
         public Vector3 Direction { get; set; } = Vector3.right;
         public int Damage { get => properties.Damage; set => properties.Damage = value; }
         public float Speed { get => properties.Speed; set => properties.Speed = value; }
         public float Lifetime { get => properties.Lifetime; set => properties.Lifetime = value; }
-        public WeaponType BeamType => beamType;
         public Transform Parent { get => parent; set => parent = value; }
-
         protected Transform parent;
         protected bool rejected;
 
@@ -37,43 +34,12 @@ namespace MetroidDX.Game.Weapon
         {
             pooleable = isPooleable;
         }
-
-        public void TryDoDamage(Health health)
-        {
-            switch (beamType)
-            {
-                case WeaponType.Beam:
-                    if (!health.inv.beams) health.Take(Damage);
-                    else rejected = true;
-                    break;
-                case WeaponType.Plasma:
-                    if (!health.inv.plasma) health.Take(Damage);
-                    else rejected = true;
-                    break;
-                case WeaponType.Missile:
-                    if (!health.inv.missiles) health.Take(Damage);
-                    else rejected = true;
-                    break;
-                case WeaponType.SuperMissile:
-                    if (!health.inv.supers) health.Take(Damage);
-                    else rejected = true;
-                    break;
-                case WeaponType.Bomb:
-                    if (!health.inv.bombs) health.Take(Damage);
-                    break;
-                case WeaponType.PoweBomb:
-                    if (!health.inv.powerBombs) health.Take(Damage);
-                    break;
-                case WeaponType.Spazer:
-                    if (!health.inv.spazer) health.Take(Damage);
-                    break;
-            }
-            health.SetDide(transform.position.x);
-        }
         public virtual void Reject()
         {
-            Instantiate(properties.RejectPrefab);
+            if (properties.RejectPrefab)
+                Instantiate(properties.RejectPrefab);
         }
+
         public virtual void FloorCollision(Vector2 impactPoint)
         {
 

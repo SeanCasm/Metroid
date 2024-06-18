@@ -1,5 +1,4 @@
 using MetroidDX.Events;
-using MetroidDX.Player;
 using UnityEngine;
 
 namespace MetroidDX.Game.Scenario

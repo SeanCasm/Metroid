@@ -12,7 +12,6 @@ namespace MetroidDX.Game
                     .transform.parent
                     .TryGetComponent(out SkulteraAI fish);
 
-                print(hasFishScript);
                 if (hasFishScript)
                     fish.StartBackToSpawn();
             }

@@ -5212,14 +5212,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.14398237, g: 0.10866857, b: 0.20754719, a: 1}
-  m_RaycastTarget: 1
+  m_Color: {r: 0.07430993, g: 0, b: 0.14150941, a: 1}
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 0}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6330,8 +6330,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c09512d9b06b634d9e8aabfd8163385, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rejectedAudio: {fileID: 8300000, guid: 68cae3abb4017fe4a8a4ac02ec738383, type: 3}
-  audioSource: {fileID: 387234043}
 --- !u!82 &387234043
 AudioSource:
   m_ObjectHideFlags: 0
@@ -8397,7 +8395,7 @@ AudioSource:
   m_GameObject: {fileID: 541367677}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 24300002, guid: 4d98966d540b3cf46a733ceff99b1cee, type: 2}
+  OutputAudioMixerGroup: {fileID: -2255450904627122113, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
   m_audioClip: {fileID: 8300000, guid: 124f100c7f21b204a9d2b94a7f5773f5, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -8542,8 +8540,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c09512d9b06b634d9e8aabfd8163385, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rejectedAudio: {fileID: 8300000, guid: 68cae3abb4017fe4a8a4ac02ec738383, type: 3}
-  audioSource: {fileID: 0}
 --- !u!1 &546650590
 GameObject:
   m_ObjectHideFlags: 0
@@ -21109,7 +21105,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.14509805, g: 0.10980392, b: 0.20784314, a: 1}
+  m_Color: {r: 0.07430993, g: 0, b: 0.14150941, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -28603,6 +28599,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 210899527, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: onDashSelectionChange.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899527, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
       propertyPath: onDashPickedUp.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1226728343}
@@ -28639,11 +28639,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1583894401}
     - target: {fileID: 210899527, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: onDashSelectionChange.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1226728343}
+    - target: {fileID: 210899527, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
       propertyPath: onScrewAttackPickedUp.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1293546763}
     - target: {fileID: 210899527, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
       propertyPath: onSpaceJumpPickedUp.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899527, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: onDashSelectionChange.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899527, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: onDashSelectionChange.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: SetActive
       objectReference: {fileID: 0}
     - target: {fileID: 210899527, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
@@ -28659,6 +28671,10 @@ PrefabInstance:
       value: MetroidDX.Player.JumpController, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 210899527, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: onDashSelectionChange.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899527, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
       propertyPath: onScrewAttackPickedUp.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: UnityEngine.GameObject, UnityEngine
       objectReference: {fileID: 0}
@@ -28672,6 +28688,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 210899527, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
       propertyPath: onDashPickedUp.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899527, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: onDashSelectionChange.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}

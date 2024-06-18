@@ -1,23 +1,24 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
     public class HornadIA : Jumper
     {
         public GameObject bulletPrefab;
         public Transform _firePoint;
-        private
-        void Update()
+        private new void Start()
         {
-            if (jumpState == JumpState.Falling)
-                base.CheckGround();
+            base.Start();
+            transform.eulerAngles = facingRight ? new Vector2(0, 0) : new Vector2(0, 180);
+        }
+        private new void Update()
+        {
+            base.Update();
             if (pDetect.IsDetected && base.isGrounded)
             {
                 if (pDetect.Player.transform.position.x < transform.position.x && facingRight)
-                    base.Flip();
+                    Flip();
                 else if (pDetect.Player.transform.position.x > transform.position.x && !facingRight)
-                    base.Flip();
+                    Flip();
             }
 
             if (base.isGrounded)
@@ -31,7 +32,11 @@ namespace MetroidDX.Enemies.AI
             Anim.SetBool("isGrounded", base.isGrounded && jumpState == JumpState.None);
             Anim.SetBool("Attack", pDetect.IsDetected);
         }
-
+        protected override void Flip()
+        {
+            base.Flip();
+            transform.eulerAngles = facingRight ? new Vector2(0, 0) : new Vector2(0, 180);
+        }
         public void Shoot()
         {
             GameObject myBullet = Instantiate(bulletPrefab, _firePoint.position, Quaternion.identity) as GameObject;

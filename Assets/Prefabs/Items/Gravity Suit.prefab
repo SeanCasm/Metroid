@@ -233,7 +233,7 @@ GameObject:
   - component: {fileID: 428533680062387975}
   - component: {fileID: -1978671471489707894}
   m_Layer: 0
-  m_Name: Gravity suit
+  m_Name: Gravity Suit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -364,10 +364,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2e7c9931a143df40927f205f64894d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  itemInfo: {fileID: 11400000, guid: b9291098d6ec710498f7a8f3e9d42d2e, type: 2}
   ActivateEvent:
     m_PersistentCalls:
-      m_Calls: []
-  itemInfo: {fileID: 11400000, guid: b9291098d6ec710498f7a8f3e9d42d2e, type: 2}
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   itemType: 1
 --- !u!114 &-1978671471489707894
 MonoBehaviour:
@@ -381,7 +393,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  frameRate: 2
+  frameRate: 30
   sprites:
   - {fileID: 206847514, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}
   - {fileID: -523917165, guid: ea64d8a6ebfb268458ebdf9a2dc29cb7, type: 3}

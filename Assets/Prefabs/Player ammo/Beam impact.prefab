@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 4207959806700948904}
   - component: {fileID: 2518729587658236866}
   - component: {fileID: 7425510049068529929}
+  - component: {fileID: 437264458559535516}
+  - component: {fileID: 8798253845194185949}
   m_Layer: 0
   m_Name: Beam impact
   m_TagString: Untagged
@@ -33,8 +35,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 0}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 8754336119621632283}
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &533888227271944451
@@ -266,47 +267,14 @@ MonoBehaviour:
   - {fileID: 9145266545989686736, guid: 6405cd0c116285e4f9565ffb7f2eac88, type: 3}
   - {fileID: -80318886806724026, guid: 6405cd0c116285e4f9565ffb7f2eac88, type: 3}
   killObject: 1
---- !u!1 &8159775981023005611
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8754336119621632283}
-  - component: {fileID: 7315475971143331050}
-  - component: {fileID: 7691042371856496028}
-  m_Layer: 0
-  m_Name: particles
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8754336119621632283
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8159775981023005611}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2382879659759967096}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!199 &7315475971143331050
+--- !u!199 &437264458559535516
 ParticleSystemRenderer:
   serializedVersion: 6
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8159775981023005611}
+  m_GameObject: {fileID: 4592220869597079597}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -373,13 +341,13 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
---- !u!198 &7691042371856496028
+--- !u!198 &8798253845194185949
 ParticleSystem:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8159775981023005611}
+  m_GameObject: {fileID: 4592220869597079597}
   serializedVersion: 8
   lengthInSec: 0.3
   simulationSpeed: 1

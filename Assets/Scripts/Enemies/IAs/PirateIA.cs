@@ -11,9 +11,7 @@ namespace MetroidDX.Enemies.AI
         [SerializeField] protected Pool bulletsPool;
         [SerializeField] Transform centerReference;
         [Header("Pirate behaviour config")]
-        [SerializeField] bool isWard;
         [SerializeField] float attackCooldown = 1;
-        [SerializeField] bool toCrouchDown;
         private bool isAttacking;
         float elapsedPatrollingTime;
         int[] idleTimers;
@@ -28,28 +26,23 @@ namespace MetroidDX.Enemies.AI
         protected new void OnEnable()
         {
             base.OnEnable();
-            enemyHealth.OnSideDamage += OnDamage;
+            health.OnSideDamage += OnDamage;
             pDetect.OnDetection += Attack;
         }
         protected void OnDisable()
         {
-            enemyHealth.OnSideDamage -= OnDamage;
+            health.OnSideDamage -= OnDamage;
             pDetect.OnDetection -= Attack;
         }
         protected void Update()
         {
-            if (isWard)
-                CurrentSpeed = 0;
-            else
+            if (!isAttacking)
             {
-                if (!isAttacking)
-                {
-                    elapsedPatrollingTime += Time.deltaTime;
-                    if (elapsedPatrollingTime >= idleTimers[patrolIndex] && IsMoving)
-                        Warning();
-                }
-                UpdateCheck();
+                elapsedPatrollingTime += Time.deltaTime;
+                if (elapsedPatrollingTime >= idleTimers[patrolIndex] && IsMoving)
+                    Warning();
             }
+            UpdateCheck();
         }
         void ClampPatrolIndex()
         {
@@ -73,7 +66,7 @@ namespace MetroidDX.Enemies.AI
         {
             if (pDetect.IsDetected)
                 Attack();
-            else if (!pDetect.IsDetected && !isWard)
+            else if (!pDetect.IsDetected)
                 Move();
         }
         void Warning()
@@ -154,8 +147,7 @@ namespace MetroidDX.Enemies.AI
         {
             base.PlayAttackClip();
 
-            foreach (Transform element in bulletsPool.ShootPoint)
-                bulletsPool.EnableNextPoolObject();
+            bulletsPool.EnableShootpointsNextPoolObject();
         }
     }
 }

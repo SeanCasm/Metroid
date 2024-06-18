@@ -187,10 +187,9 @@ MonoBehaviour:
     Lifetime: 5
     Damage: 18
     RejectPrefab: {fileID: 1269435714947100089, guid: 9e7ee116e94e14b4f8055a62af25d361, type: 3}
-    ImpactPrefab: {fileID: 1445918874815795454, guid: e3371070540864848b55dba04588d5ad, type: 3}
+    ImpactPrefab: {fileID: 0}
     StartSound: {fileID: 0}
     ImpactConfig: {fileID: 0}
-  beamType: 0
   pooleable: 0
   canSurviveBeamImpact: 1
   onPlayerCollision:
@@ -495,7 +494,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.02
+      scalar: 0.01
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -1078,7 +1077,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 20
+      scalar: 5
       minScalar: 10
       maxCurve:
         serializedVersion: 2

@@ -1,16 +1,13 @@
-using UnityEngine;
-public class Burn
+
+[System.Serializable]
+public struct BurnEffect
 {
-    public readonly int originId;
-    public Coroutine BurnCoroutineAssociated { get; set; }
-    public readonly BurnType burnType;
-    public Burn(int originId, BurnType burnType)
-    {
-        this.originId = originId;
-        this.burnType = burnType;
-    }
+    public BurnType type;
+    public float duration;
+    public float damageRate;
+    public int damagePerTick;
 }
 public enum BurnType
 {
-    Lava, Laser, Another
+    Lava, Laser, Gas, Poison, Drain, Another
 }

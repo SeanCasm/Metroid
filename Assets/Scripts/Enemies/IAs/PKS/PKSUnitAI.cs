@@ -1,26 +1,24 @@
-using MetroidDX.Game;
 using UnityEngine;
 
 namespace MetroidDX.Enemies.AI
 {
-    [RequireComponent(typeof(PlatformComplement))]
     public class PKSUnitAI : EnemyBase
     {
-        [SerializeField] protected float distanceToAttack;
+        [SerializeField] protected float distanceToAttack, timeForAcceleration;
+        [SerializeField] protected float wallDistance, chasingSpeed;
+        [SerializeField] protected LayerMask groundLayer;
+        [SerializeField] protected AnimationCurve animationCurve;
         protected Vector3 direction, initialPoint;
         protected State currentState = State.Patrol;
-        protected Vector2 PlayerDirection =>
-            pDetect.GetPlayerTransformCenter() - transform.position;
         protected float PlayerDistance =>
             Vector2.Distance(transform.position, pDetect.GetPlayerTransformCenter());
-        private PlatformComplement platform;
         private bool isAttacking;
-        protected void Awake()
+        float elapsedAccelerationTime, elapsedPlayerDirectionTime;
+        protected new void Awake()
         {
             base.Awake();
-            platform = GetComponent<PlatformComplement>();
+            direction = transform.right;
             initialPoint = transform.position;
-            direction = platform.Init(speed);
         }
         protected new void OnEnable()
         {
@@ -35,15 +33,34 @@ namespace MetroidDX.Enemies.AI
             switch (currentState)
             {
                 case State.Patrol:
-                    platform.CheckUpdate();
+                    if (CurrentSpeed != speed)
+                        CurrentSpeed = Accelerate(speed);
+
+                    var hit = Physics2D.Raycast(transform.position, direction, wallDistance, groundLayer);
+                    if (hit.collider != null)
+                    {
+                        Flip();
+                    }
                     break;
                 case State.Follow:
+
+                    if (CurrentSpeed != chasingSpeed)
+                        CurrentSpeed = Accelerate(chasingSpeed);
+
+                    elapsedPlayerDirectionTime += Time.deltaTime;
+                    if (elapsedPlayerDirectionTime >= .3f)
+                    {
+                        elapsedPlayerDirectionTime = 0;
+                        direction = pDetect.PlayerDirection(transform.position);
+                    }
+
                     if (PlayerDistance <= distanceToAttack)
                         currentState = State.Attack;
                     break;
                 case State.Attack:
-                    if (PlayerDistance > distanceToAttack && !isAttacking)
-                        currentState = State.Follow;
+                    if (CurrentSpeed != 0)
+                        CurrentSpeed = Accelerate(0);
+
                     break;
             }
         }
@@ -58,25 +75,27 @@ namespace MetroidDX.Enemies.AI
             currentState = State.Follow;
             OnPlayerDetected();
         }
+
+        void Flip()
+        {
+            direction *= -1;
+        }
         protected virtual void OnPlayerDetected()
         {
             currentState = PlayerDistance <= distanceToAttack ? State.Attack : State.Follow;
         }
-        protected void FixedUpdate()
+        protected virtual void FixedUpdate()
         {
             switch (currentState)
             {
                 case State.Patrol:
-                    CurrentSpeed = speed;
-                    base.SetVelocity(platform.GetVelocity);
+                    base.SetVelocity(direction * CurrentSpeed);
                     break;
                 case State.Attack:
-                    CurrentSpeed = 0;
                     base.SetVelocity(Vector2.zero);
                     break;
                 case State.Follow:
-                    CurrentSpeed = speed * 1.3f;
-                    base.SetVelocity(CurrentSpeed * PlayerDirection);
+                    base.SetVelocity(CurrentSpeed * direction);
                     break;
             }
         }
@@ -87,10 +106,31 @@ namespace MetroidDX.Enemies.AI
         protected virtual void Animation_Attack()
         {
             isAttacking = false;
+            if (PlayerDistance > distanceToAttack)
+            {
+                elapsedPlayerDirectionTime = 0;
+                elapsedAccelerationTime = 0;
+                direction = transform.right;
+                currentState = State.Patrol;
+            }
         }
         protected virtual void Animation_StartAttack()
         {
             isAttacking = true;
+        }
+        protected float Accelerate(float targetSpeed)
+        {
+            elapsedAccelerationTime += Time.deltaTime;
+            if (elapsedAccelerationTime < timeForAcceleration)
+            {
+                float speed = Mathf.Lerp(CurrentSpeed, targetSpeed, animationCurve.Evaluate(elapsedAccelerationTime / timeForAcceleration));
+                return speed;
+            }
+            else
+            {
+                elapsedAccelerationTime = 0;
+                return 0;
+            }
         }
 
         protected enum State

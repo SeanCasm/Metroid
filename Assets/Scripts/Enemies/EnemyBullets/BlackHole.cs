@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using MetroidDX.Player;
 namespace MetroidDX.Enemies
@@ -9,13 +7,12 @@ namespace MetroidDX.Enemies
         [SerializeField] CircleCollider2D circleCollider;
         private Animator anim;
         private Vector3 playerPos;
-        private bool collided;
         protected new void OnEnable()
         {
             playerPos = GameEssentials.current.playerController.TransformCenter;
-            Invoke("Anim", 5f);
+            Invoke(nameof(Anim), 5f);
         }
-        void Awake()
+        new void Awake()
         {
             anim = GetComponent<Animator>();
             transform.SetParent(null);

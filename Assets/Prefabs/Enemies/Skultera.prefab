@@ -45,6 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   checkerRatio: 0.64
+  timeout: 0
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -252,13 +253,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76d35e64b24a0e347a6fc323ff913987, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  waterSlowAffected: 1
+  waterSlowAffected: 0
   detectPlayer: 1
-  speed: 0.32
+  speed: 0.4
   attack: {fileID: 0}
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
+  groundDistance: 0.08
+  direction: {x: 1, y: 1}
+  amplitude: 0.32
+  frequency: 2
   hurtbox: {fileID: 3543774546474638948}
 --- !u!50 &6739581542521701535
 Rigidbody2D:

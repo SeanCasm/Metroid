@@ -9,14 +9,13 @@ namespace MetroidDX.Player.Weapon
         private new void OnEnable()
         {
             base.OnEnable();
-            if (transform.childCount == 1)
+            if (transform.childCount > 0)
                 InstantiateChilds();
         }
         private void InstantiateChilds()
         {
             var c1 = Instantiate(childSpazerBeam.gameObject, transform.position + transform.up * .1f, transform.rotation, null);
             var c2 = Instantiate(childSpazerBeam.gameObject, transform.position + transform.up * -.1f, transform.rotation, null);
-            c2.transform.eulerAngles = transform.eulerAngles;
             c1.SetActive(true);
             c2.SetActive(true);
             c1.GetComponent<Weapon>().Direction = transform.right;

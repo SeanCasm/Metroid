@@ -1,64 +1,61 @@
 ﻿using UnityEngine;
-using MetroidDX.Enemies;
 
 namespace MetroidDX.Player.Weapon
 {
     public class Bomb : Weapon, IEnemyStunner
     {
-        [SerializeField] protected AudioClip bombExplosion, bomset;
-        [SerializeField] protected float timeToExplode;
-        protected Animator animator;
-        protected AudioSource audioPlayer;
-        protected System.Action OnExplosion;
+        [SerializeField] protected AudioClip bombExplosion, bombset;
+        [SerializeField] protected Animator animator;
+        [SerializeField] AudioSource audioPlayer;
         #region Unity methods
-        protected new void OnEnable()
-        {
-            Invoke(nameof(Explode), timeToExplode);
-            transform.SetParent(null);
-            audioPlayer = GetComponent<AudioSource>();
-
-            audioPlayer.Play();
-        }
         protected new void Start()
         {
+            base.Start();
             animator = GetComponent<Animator>();
         }
-        protected void OnTriggerEnter2D(Collider2D col)
+        protected override void OnEnable()
         {
-            if (col.CompareTag(Utilities.enemyTag))
-            {
-                if (col.TryGetComponent<EnemyHealth>(out var health))
-                    TryDoDamage(health);
-            }
+            base.OnEnable();
+            if (!audioPlayer)
+                audioPlayer = GetComponent<AudioSource>();
+
+            audioPlayer.clip = bombset;
+
+            audioPlayer.Play();
+            Invoke(nameof(StartExplosion), 1);
+        }
+        protected override void OnTriggerEnter2D(Collider2D col)
+        {
+            bool isEnemy = col.CompareTag(Utilities.enemyTag);
+            if (isEnemy)
+                base.TryDamageEnemy(col);
         }
         #endregion
-        private void Explode() => animator.SetTrigger("Explode");
-        #region Public methods
-        public void PlayExplosion()
+        protected virtual void StartExplosion()
         {
+            animator.SetTrigger("Explode");
+            collider.enabled = false;
+        }
+        protected override void BackToGun()
+        {
+
+        }
+        #region Public methods
+        protected virtual void Explode()
+        {
+            collider.enabled = true;
             audioPlayer.clip = bombExplosion;
             audioPlayer.Play();
         }
-        private void Destroy()
+        private void ExplosionCompleted()
         {
-            OnExplosion?.Invoke();
-            transform.SetParent(parent);
             animator.Rebind();
-            transform.position = parent.position;
-            gameObject.SetActive(false);
-            audioPlayer.clip = bomset;
+            base.BackToGun();
         }
-
         public virtual int Stun()
         {
             return 1;
         }
-
-        public void SetPooleable(bool pooleable)
-        {
-
-        }
-
         #endregion
     }
 }

@@ -12,7 +12,7 @@ namespace MetroidDX.Enemies
         [SerializeField] protected AudioClip attack;
         public Animator Anim { get; set; }
         public Rigidbody2D Rigid { get; set; }
-        protected EnemyHealth enemyHealth;
+        protected EnemyHealth health;
         protected PlayerDetector pDetect;
         protected bool isVisible;
         protected bool IsUsingAnimator { get; private set; }
@@ -23,12 +23,12 @@ namespace MetroidDX.Enemies
 
         protected float slow = 1;
         private AudioSource audioSource;
-        protected void Awake()
+        protected virtual void Awake()
         {
             if (detectPlayer) pDetect = GetComponentInChildren<PlayerDetector>();
             ConfigAudioListener();
             ConfigAnimator();
-            enemyHealth = GetComponentInChildren<EnemyHealth>();
+            health = GetComponentInChildren<EnemyHealth>();
             Rigid = GetComponent<Rigidbody2D>();
             CurrentSpeed = speed;
         }

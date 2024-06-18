@@ -12,14 +12,12 @@ namespace MetroidDX.GameInput
         JumpController jumpController;
         InputActionMap playerActions;
         PlayerController playerController;
-        HandCannon handCannon;
         private Dictionary<byte, Action> canceledUnscaledActions = new();
         private void Awake()
         {
             instance = this;
             playerController = GameEssentials.current.playerController;
             jumpController = GameEssentials.current.playerController.GetComponent<JumpController>();
-            handCannon = GameEssentials.current.handCannon;
             playerActions = BaseGameInput.current.GetActionMap("Player");
             Disable();
         }
@@ -33,7 +31,6 @@ namespace MetroidDX.GameInput
             playerActions.FindAction("Run").started += playerController.OnRun;
             playerActions.FindAction("Run").canceled += playerController.OnRunCanceled;
             playerActions.FindAction("Jump").started += jumpController.OnJumpStart;
-            playerActions.FindAction("Jump").started += handCannon.ShootStickyBombWhileMorphJump;
             playerActions.FindAction("Jump").canceled += jumpController.OnJumpCancel;
             playerActions.FindAction("AngleAimUp").performed += playerController.OnAngleAimUpStart;
             playerActions.FindAction("AngleAimUp").canceled += playerController.OnAngleAimUpCancel;
@@ -53,7 +50,6 @@ namespace MetroidDX.GameInput
             playerActions.FindAction("Run").started -= playerController.OnRun;
             playerActions.FindAction("Run").canceled -= playerController.OnRunCanceled;
             playerActions.FindAction("Jump").started -= jumpController.OnJumpStart;
-            playerActions.FindAction("Jump").started -= handCannon.ShootStickyBombWhileMorphJump;
             playerActions.FindAction("Jump").canceled -= jumpController.OnJumpCancel;
             playerActions.FindAction("AngleAimUp").started -= playerController.OnAngleAimUpStart;
             playerActions.FindAction("AngleAimUp").canceled -= playerController.OnAngleAimUpCancel;
