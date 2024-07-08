@@ -1,26 +1,22 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 namespace MetroidDX.Enemies
 {
-    public class Fireball : AimToPlayer
+    public class Fireball : Weapon
     {
         [SerializeField] private GameObject groundFireBall;
-        [SerializeField] float groundFireBallTime;
 
         new void OnTriggerEnter2D(Collider2D collision)
         {
-            base.OnTriggerEnter2D(collision);
-            if (collision.CompareTag("Suelo"))
+            if (collision.CompareTag(Utilities.groundTag))
             {
-                Vector2 pos = collision.ClosestPoint(transform.position);
+                Vector2 pos = base.GetImpactPoint();
                 GameObject gF = Instantiate(groundFireBall, pos, Quaternion.identity, null);
                 gF.transform.localScale = transform.localScale;
-                Destroy(gF, groundFireBallTime);
-                transform.SetParent(gF.transform);
-                gameObject.SetActive(false);
             }
+            base.OnTriggerEnter2D(collision);
         }
-
+        protected new void OnBecameInvisible()
+        {
+        }
     }
 }

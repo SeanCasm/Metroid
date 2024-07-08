@@ -27,8 +27,7 @@ namespace MetroidDX.Player
         private PlayerController player;
         public AudioClip damageClip;
         public bool Invulnerable { get; set; }
-        public bool freezed { get; set; }
-        private bool freezeInvulnerablility;
+        public bool IsFreezed { get; set; }
         private Coroutine healingCoroutine, reserveFill;
         public bool IsFullHealth => HealthRounds * MyHealth == HealthRounds * maxHealth;
         public bool unFreezing { get; set; }
@@ -54,15 +53,15 @@ namespace MetroidDX.Player
         #region Public Methods
         public void FreezeMe()
         {
-            if (!freezeInvulnerablility)
+            if (!IsFreezed)
             {
-                CancelInvoke(nameof(Unfreeze));
                 StopAllCoroutines();
+                StartCoroutine(FreezeVisualFeedBack());
                 Invoke(nameof(Unfreeze), 4f);
+                Invulnerable = false;
                 _renderer.material = freeze;
                 player.Freeze(true);
-                freezed = freezeInvulnerablility = true;
-                StartCoroutine(FreezeVisualFeedBack());
+                IsFreezed = true;
                 PlayerEvents.current.Freezed(true);
             }
         }
@@ -74,10 +73,9 @@ namespace MetroidDX.Player
         }
         public void Unfreeze()
         {
-            Invoke(nameof(CanBeFreezed), 2.5f);
             _renderer.material = defaultMaterial;
             player.Freeze(false);
-            freezed = false;
+            IsFreezed = false;
             PlayerEvents.current.Freezed(false);
         }
         public void AddEnergyReserve(int amount)
@@ -149,14 +147,20 @@ namespace MetroidDX.Player
             GameEvents.instance.UpdateHealth(MyHealth, CurrentETanks, HealthRounds);
         }
         /// <summary>
-        /// Sets damage to the player
+        /// Sets damage to the player. If player is freezed, the player will receive the damage avoiding the invulnerable status.
         /// </summary>
         /// <param name="amount">amount of damage received</param>
         public override void Take(int amount)
         {
+            if (IsFreezed)
+            {
+                SetDamage(amount);
+                return;
+            }
             if (!Invulnerable)
             {
                 Invulnerable = true;
+                StartInvulnerableFeedback();
                 SetDamage(amount);
             }
         }
@@ -167,6 +171,7 @@ namespace MetroidDX.Player
         public void Burn(int amount)
         {
             SetDamage(amount);
+            StartInvulnerableFeedback();
         }
         public bool TryApplyBurnEffect(BurnType burnEffect)
         {
@@ -203,6 +208,10 @@ namespace MetroidDX.Player
         }
         #endregion
         #region Private Methods
+        private void StartInvulnerableFeedback()
+        {
+            StartCoroutine(nameof(InvulnerableFeedback));
+        }
         private bool CrystalFlashHealth() => MyHealth <= 50 && CurrentETanks == 0;
         private IEnumerator InvulnerableFeedback()
         {
@@ -225,12 +234,11 @@ namespace MetroidDX.Player
             }
             _renderer.material.SetFloat("_Fade", 0);
         }
-        private void CanBeFreezed() => freezeInvulnerablility = false;
         public IEnumerator FreezeVisualFeedBack()
         {
             _renderer.color = _renderer.color.Default();
             yield return new WaitForSeconds(2f);
-            while (freezed)
+            while (IsFreezed)
             {
                 for (float i = 1; i >= 0.5f; i -= .5f)
                 {
@@ -250,7 +258,6 @@ namespace MetroidDX.Player
         private void SetDamage(int amount)
         {
             Damage(amount, false);
-            StartCoroutine(nameof(InvulnerableFeedback));
 
             if (!audioSource.isPlaying)
             {

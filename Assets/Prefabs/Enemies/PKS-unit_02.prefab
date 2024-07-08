@@ -4958,7 +4958,6 @@ GameObject:
   - component: {fileID: 8013423558243089308}
   - component: {fileID: 8013423558243089311}
   - component: {fileID: 6862201916230906614}
-  - component: {fileID: 5905817271301797387}
   - component: {fileID: 5538371199146040608}
   m_Layer: 0
   m_Name: PKS-unit_02
@@ -5007,7 +5006,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: f4aa3df6f0420c64fbb9f9bd98117e80, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5087,41 +5086,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!58 &5905817271301797387
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8013423558243089310}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  serializedVersion: 2
-  m_Radius: 0.11
 --- !u!114 &5538371199146040608
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5142,9 +5106,6 @@ MonoBehaviour:
   timeForAcceleration: 2
   wallDistance: 0.24
   chasingSpeed: 2.5
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 8
   animationCurve:
     serializedVersion: 2
     m_Curve:
@@ -5220,12 +5181,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   checkerRatio: 1.28
   timeout: 0
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 256
 --- !u!1001 &2033485140808811222
 PrefabInstance:
   m_ObjectHideFlags: 0

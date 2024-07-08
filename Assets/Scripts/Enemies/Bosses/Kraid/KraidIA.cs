@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using MetroidDX.Data;
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
@@ -19,7 +20,8 @@ namespace MetroidDX.Enemies.AI
         new void Start()
         {
             base.Start();
-            StartCoroutine(InstantiateHoleClaw());
+            if (!RuntimeData.instance.HasBoss(id))
+                StartCoroutine(InstantiateHoleClaw());
         }
         public void OnDamage()
         {

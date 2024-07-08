@@ -12,7 +12,7 @@ namespace MetroidDX.Enemies.AI
         [SerializeField] Transform centerReference;
         [Header("Pirate behaviour config")]
         [SerializeField] float attackCooldown = 1;
-        private bool isAttacking;
+        protected bool isAttacking, isCooldownActivated;
         float elapsedPatrollingTime;
         int[] idleTimers;
         int patrolIndex;
@@ -26,12 +26,12 @@ namespace MetroidDX.Enemies.AI
         protected new void OnEnable()
         {
             base.OnEnable();
-            health.OnSideDamage += OnDamage;
+            myHealth.OnSideDamage += OnDamage;
             pDetect.OnDetection += Attack;
         }
         protected void OnDisable()
         {
-            health.OnSideDamage -= OnDamage;
+            myHealth.OnSideDamage -= OnDamage;
             pDetect.OnDetection -= Attack;
         }
         protected void Update()
@@ -60,6 +60,7 @@ namespace MetroidDX.Enemies.AI
         private void Anim_StopAttack()
         {
             isAttacking = false;
+            isCooldownActivated = true;
             Invoke(nameof(Cooldown), attackCooldown);
         }
         void Cooldown()
@@ -78,12 +79,15 @@ namespace MetroidDX.Enemies.AI
         {
             if (!isAttacking)
             {
+                isCooldownActivated = false;
+                elapsedPatrollingTime = 0;
                 PlayerPositionCheck();
                 AttackCheck();
             }
         }
         void Move()
         {
+            isCooldownActivated = false;
             CurrentSpeed = speed;
             isAttacking = false;
             patrolIndex++;
@@ -123,7 +127,7 @@ namespace MetroidDX.Enemies.AI
         protected void LateUpdate()
         {
             Anim.SetBool("Attack", isAttacking);
-            Anim.SetBool("Idle", !pDetect.IsDetected && !isAttacking && !IsMoving);
+            Anim.SetBool("Idle", (!pDetect.IsDetected && !isAttacking && !IsMoving) || isCooldownActivated);
             // Anim.SetBool("Crouch", toCrouchDown && !isAttacking && !IsMoving);
         }
         protected void FixedUpdate()

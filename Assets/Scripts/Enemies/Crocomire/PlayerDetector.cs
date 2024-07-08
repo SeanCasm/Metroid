@@ -5,7 +5,6 @@ namespace MetroidDX.Enemies
     public class PlayerDetector : MonoBehaviour
     {
         [SerializeField] float checkerRatio, timeout;
-        [SerializeField] LayerMask groundLayer, playerLayer;
         public bool Pause { get; set; }
         public bool IsDetected { get; set; }
         public GameObject Player { get; set; }
@@ -13,7 +12,7 @@ namespace MetroidDX.Enemies
         public PlayerController Controller { get; private set; }
         public ISelectableWeapon SelectableWeapon { get; private set; }
         public float Timeout { get => timeout; }
-        public LayerMask PlayerLayerMask => playerLayer;
+        int layerMask = 0;
         public Vector3 GetPlayerTransformCenter()
         {
             return Controller.TransformCenter;
@@ -22,51 +21,51 @@ namespace MetroidDX.Enemies
         private void Start()
         {
             Controller = GameEssentials.current.playerController;
+            layerMask = (1 << LayerMask.NameToLayer("Ground")) | (1 << LayerMask.NameToLayer("Player"));
         }
         private void Update()
         {
             if (!Pause)
             {
-                Vector3 playerDirection = PlayerDirection(transform.position);
-                float playerDistance = 0;
-                float groundDistance = 0;
-                Vector3 currentPosition = transform.position;
-                var groundHit = Physics2D.Raycast(currentPosition, playerDirection, checkerRatio, groundLayer);
-                var playerHit = Physics2D.Raycast(currentPosition, playerDirection, checkerRatio, playerLayer);
-
-                if (playerHit.collider)
-                    playerDistance = Vector2.Distance(playerHit.point, currentPosition);
-                if (groundHit.collider)
-                    groundDistance = Vector2.Distance(groundHit.point, currentPosition);
-
-                if (groundHit.collider != null && playerHit.collider != null && playerDistance < groundDistance)
-                    IsDetected = true;
-                else if (groundHit.collider == null && playerHit.collider != null)
-                    IsDetected = true;
-                else
-                    IsDetected = false;
-
-                if (IsDetected)
+                if (Vector2.Distance(Controller.TransformCenter, transform.position) <= checkerRatio)
                 {
-                    if (Player == null)
+                    Vector3 playerDirection = PlayerDirection(transform.position);
+                    Vector3 currentPosition = transform.position;
+                    var hit = Physics2D.Raycast(currentPosition, playerDirection, checkerRatio, layerMask);
+                    if (hit.collider != null)
                     {
-                        GetPlayerComponents(playerHit.collider);
-                        OnDetection?.Invoke();
+                        IsDetected = CheckForPlayerHit(hit);
                     }
-                    Debug.DrawRay(currentPosition, playerDirection * checkerRatio, Color.green);
-                }
-                else
-                {
-                    Debug.DrawRay(currentPosition, playerDirection * checkerRatio, Color.red);
+                    else
+                        IsDetected = false;
 
-                    if (Player != null)
-                        OnPlayerOut();
+                    if (IsDetected)
+                    {
+                        if (Player == null)
+                        {
+                            GetPlayerComponents(hit.collider);
+                            OnDetection?.Invoke();
+                        }
+                        Debug.DrawRay(currentPosition, playerDirection * checkerRatio, Color.green);
+                    }
+                    else
+                    {
+                        Debug.DrawRay(currentPosition, playerDirection * checkerRatio, Color.red);
+
+                        if (Player != null)
+                            OnPlayerOut();
+                    }
                 }
             }
         }
         public Vector3 PlayerDirection(Vector3 originPoint)
         {
             return (Controller.TransformCenter - originPoint).normalized;
+        }
+        bool CheckForPlayerHit(RaycastHit2D hit)
+        {
+            bool isPlayer = hit.collider.gameObject.layer == LayerMask.NameToLayer(Utilities.playerTag);
+            return isPlayer;
         }
         void GetPlayerComponents(Collider2D playerBox)
         {

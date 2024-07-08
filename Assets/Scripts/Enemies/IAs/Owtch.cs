@@ -19,7 +19,7 @@ namespace MetroidDX.Enemies.AI
         {
             base.Awake();
             CurrentSpeed = speed;
-            health.OnDamage = Hide;
+            myHealth.OnDamage = Hide;
         }
         private void Update()
         {
@@ -40,7 +40,7 @@ namespace MetroidDX.Enemies.AI
         }
         void Hide()
         {
-            if (health.MyHealth > 0)
+            if (myHealth.MyHealth > 0)
                 StartCoroutine(HideMe());
         }
         void BackToNormalSpeed()

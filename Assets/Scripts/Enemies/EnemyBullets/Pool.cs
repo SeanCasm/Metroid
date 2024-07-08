@@ -1,6 +1,4 @@
-using System.Collections;
 using System.Collections.Generic;
-using MetroidDX.Game.Weapon;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
@@ -16,7 +14,7 @@ namespace MetroidDX.Enemies
         [SerializeField] int poolSize;
         private int actual = 0;
         public Transform[] ShootPoint => shootPoint;
-        public List<GameObject> PoolList { get; private set; } = new();
+        public List<Weapon> PoolList { get; private set; } = new();
         public bool HasAnyBulletIntoPool => PoolList.Count > 0;
         private void Start()
         {
@@ -33,17 +31,26 @@ namespace MetroidDX.Enemies
             for (int i = 0; i < poolSize; i++)
             {
                 GameObject gObj = Instantiate(beam, shootPoint[0].position, Quaternion.identity, shootPoint[0]);
-                var weapon = gObj.GetComponent<WeaponBase>();
+                var weapon = gObj.GetComponent<Weapon>();
                 weapon.Parent = shootPoint[0];
                 weapon.SetPooleable(true);
-                PoolList.Add(gObj);
+                PoolList.Add(weapon);
                 gObj.SetActive(false);
             }
         }
-        public GameObject EnableNextPoolObject()
+        public Weapon EnableNextPoolObject()
         {
-            PoolList[actual].SetActive(true);
+            PoolList[actual].gameObject.SetActive(true);
             PoolList[actual].transform.SetParent(null);
+            actual++;
+            if (actual == poolSize) actual = 0;
+            return PoolList[actual];
+        }
+        public Weapon EnableNextPoolObject(Vector3 direction)
+        {
+            PoolList[actual].gameObject.SetActive(true);
+            PoolList[actual].transform.SetParent(null);
+            PoolList[actual].SetRotationAndApplyDirection(direction);
             actual++;
             if (actual == poolSize) actual = 0;
             return PoolList[actual];
@@ -52,7 +59,7 @@ namespace MetroidDX.Enemies
         {
             for (int i = 0; i < shootPoint.Length; i++)
             {
-                PoolList[actual].SetActive(true);
+                PoolList[actual].gameObject.SetActive(true);
                 PoolList[actual].transform.SetParent(null);
                 actual++;
                 if (actual == poolSize * shootPoint.Length) actual = 0;
@@ -65,10 +72,10 @@ namespace MetroidDX.Enemies
                 foreach (Transform item in shootPoint)
                 {
                     GameObject gObj = Instantiate(obj.Result, item.position, Quaternion.identity, item);
-                    var weapon = gObj.GetComponent<WeaponBase>();
+                    var weapon = gObj.GetComponent<Weapon>();
                     weapon.Parent = item;
                     weapon.SetPooleable(true);
-                    PoolList.Add(gObj);
+                    PoolList.Add(weapon);
                     gObj.SetActive(false);
                 }
             }

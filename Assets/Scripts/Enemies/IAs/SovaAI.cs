@@ -66,7 +66,7 @@ namespace MetroidDX.Enemies.AI
                 RaycastHit2D groundHit = Physics2D.Raycast(groundUnder.position, -transform.up, floorAware, groundLayer);
                 if (groundHit)
                 {
-                    GameObject bullet = bulletPool.EnableNextPoolObject();
+                    var bullet = bulletPool.EnableNextPoolObject();
                     bullet.transform.position = groundHit.point;
                     bullet.transform.localScale = new Vector3(.5f, .5f);
                 }

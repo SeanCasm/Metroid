@@ -30,7 +30,7 @@ public class IceBeam : Beam
     {
         if (!health.inv.freeze)
         {
-            if (health.freezed || health.unFreezing) health.Take(Damage);
+            if (health.IsFreezed || health.unFreezing) health.Take(Damage);
             health.FreezeMe();
             Instantiate(freezed);
         }

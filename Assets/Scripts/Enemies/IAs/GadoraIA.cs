@@ -15,7 +15,7 @@ namespace MetroidDX.Enemies.AI
         new void Awake()
         {
             base.Awake();
-            health = GetComponentInChildren<EnemyHealth>();
+            myHealth = GetComponentInChildren<EnemyHealth>();
         }
         private new void OnEnable()
         {
@@ -28,11 +28,11 @@ namespace MetroidDX.Enemies.AI
 
             base.OnEnable();
             doorCollider.enabled = false;
-            health.OnDamage += OnDamage;
+            myHealth.OnDamage += OnDamage;
         }
         private void OnDisable()
         {
-            health.OnDamage -= OnDamage;
+            myHealth.OnDamage -= OnDamage;
         }
         private void LateUpdate()
         {
@@ -41,7 +41,7 @@ namespace MetroidDX.Enemies.AI
         private void OnDamage()
         {
             onDamage?.Invoke();
-            if (health.MyHealth <= 0)
+            if (myHealth.MyHealth <= 0)
             {
                 doorCollider.enabled = true;
                 RuntimeData.instance.AddEnemy(id);

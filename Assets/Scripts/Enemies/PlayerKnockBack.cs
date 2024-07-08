@@ -67,6 +67,8 @@ namespace MetroidDX.Player
         {
             audioSource.Stop();
             health.Take(damage);
+            if (health.IsFreezed)
+                return;
             if (!health.HasHealth)
                 return;
 

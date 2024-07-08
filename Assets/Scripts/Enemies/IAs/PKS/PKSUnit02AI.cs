@@ -12,28 +12,25 @@ namespace MetroidDX.Enemies.AI
         [SerializeField] float kamikazeSpeed = 1.2f;
         [SerializeField] SpriteRenderer spriteRenderer;
         [SerializeField] Material explosionMaterial;
-        private bool isExploding;
+        public bool IsExploding { get; private set; }
         float elapsedExplodingTime = 0;
         protected override void OnPlayerDetected()
         {
-            if (PlayerDistance <= distanceToAttack)
+            currentState = State.Follow;
+            if (!IsExploding)
             {
-                currentState = State.Follow;
-                if (!isExploding)
-                {
-                    isExploding = true;
-                    direction = pDetect.PlayerDirection(transform.position);
-                    StartCoroutine(nameof(Explode));
-                }
+                IsExploding = true;
+                direction = pDetect.PlayerDirection(transform.position);
+                StartCoroutine(nameof(Explode));
             }
         }
         private new void Update()
         {
-            if (isExploding)
+            if (IsExploding)
             {
                 elapsedExplodingTime += Time.deltaTime;
                 if (elapsedExplodingTime >= timeToExplode)
-                    health.Take(999);
+                    myHealth.Take(999);
                 else
                     CurrentSpeed = base.Accelerate(chasingSpeed);
             }
@@ -43,7 +40,7 @@ namespace MetroidDX.Enemies.AI
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.CompareTag(Utilities.groundTag) || other.CompareTag(Utilities.playerTag))
-                health.Take(999);
+                myHealth.Take(999);
         }
         protected override void FixedUpdate()
         {

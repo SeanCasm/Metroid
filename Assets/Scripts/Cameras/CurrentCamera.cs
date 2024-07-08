@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using Cinemachine;
+using MetroidDX.GameInput;
 
 public class CurrentCamera : MonoBehaviour
 {
@@ -26,8 +27,37 @@ public class CurrentCamera : MonoBehaviour
             framingTransposer = componentBase as CinemachineFramingTransposer;
             aux = framingTransposer.m_DeadZoneHeight;
             framingTransposer.m_DeadZoneHeight = 0;
-            StartCoroutine("SetDeadZoneHeight");
+            StartCoroutine(nameof(SetDeadZoneHeight));
         }
+    }
+    public void CenterCameraBetweenPoints(Vector3 pointA, float waitTime = 2f)
+    {
+        PlayerControllerInput.instance.Disable();
+        StartCoroutine(StartCenterCameraBetweenPoints(pointA, waitTime));
+    }
+    IEnumerator StartCenterCameraBetweenPoints(Vector3 target, float waitTime)
+    {
+        float elapsedTime = 0;
+        Transform player = virtualCam.Follow;
+        virtualCam.Follow = null;
+        Vector3 initialPosition = transform.position;
+        while (elapsedTime <= .5f)
+        {
+            virtualCam.transform.position = Vector3.Lerp(initialPosition, target, elapsedTime / .5f);
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+        yield return new WaitForSeconds(waitTime);
+        elapsedTime = 0;
+        while (elapsedTime <= .25f)
+        {
+            Vector3 newTarget = player.position + Vector3.forward * -10;
+            virtualCam.transform.position = Vector3.Lerp(target, newTarget, elapsedTime / .25f);
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+        virtualCam.Follow = player;
+        PlayerControllerInput.instance.Enable();
     }
     IEnumerator SetDeadZoneHeight()
     {

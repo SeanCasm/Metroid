@@ -6,13 +6,12 @@ namespace MetroidDX.Enemies.AI
     {
         [SerializeField] protected float distanceToAttack, timeForAcceleration;
         [SerializeField] protected float wallDistance, chasingSpeed;
-        [SerializeField] protected LayerMask groundLayer;
         [SerializeField] protected AnimationCurve animationCurve;
-        protected Vector3 direction, initialPoint;
+        LayerMask GroundMask => LayerMask.GetMask("Ground");
+        protected Vector3 direction, initialPoint, currentPlayerDirection, currentDirection;
         protected State currentState = State.Patrol;
         protected float PlayerDistance =>
             Vector2.Distance(transform.position, pDetect.GetPlayerTransformCenter());
-        private bool isAttacking;
         float elapsedAccelerationTime, elapsedPlayerDirectionTime;
         protected new void Awake()
         {
@@ -36,7 +35,7 @@ namespace MetroidDX.Enemies.AI
                     if (CurrentSpeed != speed)
                         CurrentSpeed = Accelerate(speed);
 
-                    var hit = Physics2D.Raycast(transform.position, direction, wallDistance, groundLayer);
+                    var hit = Physics2D.Raycast(transform.position, direction, wallDistance, GroundMask);
                     if (hit.collider != null)
                     {
                         Flip();
@@ -47,12 +46,8 @@ namespace MetroidDX.Enemies.AI
                     if (CurrentSpeed != chasingSpeed)
                         CurrentSpeed = Accelerate(chasingSpeed);
 
+                    elapsedPlayerDirectionTime = UpdateDirection(elapsedPlayerDirectionTime);
                     elapsedPlayerDirectionTime += Time.deltaTime;
-                    if (elapsedPlayerDirectionTime >= .3f)
-                    {
-                        elapsedPlayerDirectionTime = 0;
-                        direction = pDetect.PlayerDirection(transform.position);
-                    }
 
                     if (PlayerDistance <= distanceToAttack)
                         currentState = State.Attack;
@@ -69,6 +64,17 @@ namespace MetroidDX.Enemies.AI
         {
             Gizmos.color = Color.black;
             Gizmos.DrawWireSphere(transform.position, distanceToAttack);
+        }
+        float UpdateDirection(float elapsedTime)
+        {
+            direction = Vector2.Lerp(currentDirection, currentPlayerDirection, elapsedTime / .15f);
+            if (elapsedTime >= .15f)
+            {
+                currentDirection = direction;
+                currentPlayerDirection = pDetect.PlayerDirection(transform.position);
+                elapsedTime = 0;
+            }
+            return elapsedTime;
         }
         private void StartFollow()
         {
@@ -105,7 +111,6 @@ namespace MetroidDX.Enemies.AI
         }
         protected virtual void Animation_Attack()
         {
-            isAttacking = false;
             if (PlayerDistance > distanceToAttack)
             {
                 elapsedPlayerDirectionTime = 0;
@@ -116,7 +121,6 @@ namespace MetroidDX.Enemies.AI
         }
         protected virtual void Animation_StartAttack()
         {
-            isAttacking = true;
         }
         protected float Accelerate(float targetSpeed)
         {

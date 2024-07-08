@@ -4,7 +4,7 @@ namespace MetroidDX.Enemies.AI
     public class CacatacAI : EnemyGrounded
     {
         [SerializeField] float cooldownTime = 2.5f;
-        [SerializeField] int projectils = 5;
+        [SerializeField] int projectiles = 5;
         [SerializeField] Pool bulletPool;
         private bool canAttack = true;
         new void Awake()
@@ -66,14 +66,14 @@ namespace MetroidDX.Enemies.AI
         public void Shoot()
         {
             base.PlayAttackClip();
-            int angle = 45;
-            for (int i = 0; i < projectils; i++)
-            {
-                var bullet = bulletPool.EnableNextPoolObject();
-                bullet.GetComponent<Weapon>().SetRotationAndApplyDirection(angle);
-                angle += 45 * upsideDown;
-            }
+            int currentAngle = 0;
 
+            for (int i = 0; i < projectiles; i++)
+            {
+                Vector2 direction = Quaternion.Euler(0, 0, currentAngle) * transform.right;
+                bulletPool.EnableNextPoolObject(direction);
+                currentAngle += 45;
+            }
         }
     }
 }

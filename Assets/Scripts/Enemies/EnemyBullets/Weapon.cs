@@ -49,10 +49,12 @@ namespace MetroidDX.Enemies
             transform.SetParent(Parent);
             gameObject.SetActive(false);
         }
-        public void SetRotationAndApplyDirection(float angle)
+        public void SetRotationAndApplyDirection(Vector3 direction)
         {
-            transform.eulerAngles = new Vector3(0, 0, angle);
-            Direction = transform.right;
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
+            transform.localScale = Vector2.one;
+            Direction = direction;
         }
 
         protected void OnTriggerEnter2D(Collider2D collision)
@@ -95,9 +97,9 @@ namespace MetroidDX.Enemies
                 return;
             }
         }
-        private Vector2 GetImpactPoint()
+        protected Vector2 GetImpactPoint()
         {
-            return Physics2D.Raycast(collider.bounds.center, Direction, collider.bounds.size.x).point;
+            return Physics2D.Raycast(collider.bounds.center, Direction, collider.bounds.size.x * 2).point;
         }
         void CreateImpact(Vector2 impactPoint)
         {

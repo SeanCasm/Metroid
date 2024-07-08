@@ -30,7 +30,7 @@ namespace MetroidDX.Enemies
         protected Material dissolve;
         private int id;
         public bool unFreezing { get; set; }
-        public bool freezed { get; set; }
+        public bool IsFreezed { get; set; }
         private Dictionary<string, bool> defaultInv = new();
         private bool isInside;
         private Collider2D playerBox;
@@ -65,7 +65,7 @@ namespace MetroidDX.Enemies
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.CompareTag(Utilities.playerTag) && !freezed)
+            if (other.CompareTag(Utilities.playerTag) && !IsFreezed)
             {
                 if (collideDamage > 0)
                 {
@@ -78,7 +78,7 @@ namespace MetroidDX.Enemies
         }
         private void OnTriggerExit2D(Collider2D other)
         {
-            if (other.CompareTag("Player") && !freezed)
+            if (other.CompareTag("Player") && !IsFreezed)
             {
                 playerBox = null;
                 isInside = false;
@@ -121,7 +121,7 @@ namespace MetroidDX.Enemies
         }
         public void FreezeMe()
         {
-            if (health <= 0 || (freezed && !unFreezing))
+            if (health <= 0 || (IsFreezed && !unFreezing))
             {
                 return;
             }
@@ -131,7 +131,7 @@ namespace MetroidDX.Enemies
             SetFreezedInv();
             _renderer.color.SetColorRGB(1);
             if (rigidCol) rigidCol.enabled = false;
-            freezed = true;
+            IsFreezed = true;
             unFreezing = false;
             _renderer.material = freeze;
             rb2d.constraints = RigidbodyConstraints2D.FreezeAll;
@@ -150,7 +150,7 @@ namespace MetroidDX.Enemies
             rb2d.constraints = RigidbodyConstraints2D.None;
             rb2d.constraints = RigidbodyConstraints2D.FreezeRotation;
             Physics2D.IgnoreLayerCollision(8, 9, true);
-            unFreezing = freezed = false;
+            unFreezing = IsFreezed = false;
             hurtbox.enabled = true;
             SetDefaultInvulnerabilities();
         }
@@ -241,7 +241,7 @@ namespace MetroidDX.Enemies
 
         public override void SetDide(float side)
         {
-            if (!freezed)
+            if (!IsFreezed)
             {
                 OnSideDamage?.Invoke(side);
                 side = 0;

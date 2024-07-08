@@ -1,16 +1,10 @@
-using System.Collections;
-using System.Collections.Generic;
 using MetroidDX.Events;
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
     public class IcePirateIA : PirateIA
     {
-        bool playerIsFreezed, waitAfterFreeze;
-        private new void Awake()
-        {
-            base.Awake();
-        }
+        bool waitAfterFreeze;
         private new void OnEnable()
         {
             base.OnEnable();
@@ -25,34 +19,35 @@ namespace MetroidDX.Enemies.AI
         {
             if (!waitAfterFreeze)
                 base.Update();
-            if (Time.timeScale > 0 && pDetect.IsDetected)
+
+            if (waitAfterFreeze)
             {
-                if (!playerIsFreezed && !waitAfterFreeze)
-                {
-                    CurrentSpeed = 0;
-                    waitAfterFreeze = true;
-                    UpdateCheck();
-                }
-                else if (!playerIsFreezed && waitAfterFreeze)
-                {
-                    CurrentSpeed = speed;
-                    waitAfterFreeze = false;
-                }
+                base.isAttacking = false;
+                CurrentSpeed = 0;
             }
         }
         void ListenForPlayerFreeze(bool isFreezed)
         {
-            playerIsFreezed = isFreezed;
-        }
-        private new void FixedUpdate()
-        {
-            base.FixedUpdate();
+            if (!isFreezed)
+                Invoke(nameof(StartAttack), 3);
+            else
+            {
+                pDetect.Pause = true;
+                waitAfterFreeze = true;
+            }
         }
         private new void LateUpdate()
         {
-            Anim.SetBool("Idle", playerIsFreezed && waitAfterFreeze);
+            Anim.SetBool("Idle", waitAfterFreeze);
             if (!waitAfterFreeze)
                 base.LateUpdate();
+            else
+                Anim.SetBool("Attack", isAttacking && !waitAfterFreeze);
+        }
+        void StartAttack()
+        {
+            pDetect.Pause = false;
+            waitAfterFreeze = false;
         }
     }
 }

@@ -1,18 +1,16 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Game.Scenario
 {
     public class Laser : MonoBehaviour, IInteractable
     {
-        [SerializeField] float resizeTime;
-        [SerializeField] float idleTime = 3, activeTime = 3;
-        [SerializeField] ParticleSystem particles;
+        [SerializeField] float activeTime = 3;
         [SerializeField] bool permaActive;
         [SerializeField] Animator animator;
         [SerializeField] SpriteRenderer spriteRenderer;
+        [SerializeField] BoxCollider2D box;
         [SerializeField] BurnEffect burnEffect;
         [SerializeField] float slowApplied = .5f;
 
@@ -20,11 +18,9 @@ namespace MetroidDX.Game.Scenario
         [SerializeField] List<Position> pattern = new();
         [SerializeField] LayerMask groundLayer;
         Position laserPosition;
-        private Queue<Position> patternQueue = new();
-        private bool isEnabled = true, isLocked;
-        bool isPlayerInside;
-        float elapsedTime = 0;
-        Transform Parent => transform.parent;
+        private bool isEnabled = true, isLocked, isRotating;
+        float elapsedActivatedTime = 0;
+        int patternIndex = 0;
         SlowData slowData;
         Coroutine burnCoroutine;
         ISlowable playerSlow;
@@ -35,7 +31,7 @@ namespace MetroidDX.Game.Scenario
 
             if (pattern.Count > 0)
             {
-                pattern.ForEach(item => patternQueue.Enqueue(item));
+                InitPosition(pattern[0]);
                 laserPosition = pattern[0];
             }
         }
@@ -44,24 +40,33 @@ namespace MetroidDX.Game.Scenario
             if (!isLocked)
             {
                 CalculateLaserDistance();
-                if (isEnabled)
-                    CheckPlayerPosition();
-
-                if (!permaActive)
+                if (!permaActive && !isRotating && isEnabled)
                 {
-                    elapsedTime += Time.deltaTime;
-                    if (elapsedTime > activeTime && isEnabled)
+                    elapsedActivatedTime += Time.deltaTime;
+                    if (elapsedActivatedTime > activeTime)
                     {
-                        elapsedTime = 0;
+                        elapsedActivatedTime = 0;
                         isEnabled = false;
                     }
-                    else if (elapsedTime > idleTime && !isEnabled)
-                    {
-                        elapsedTime = 0;
-                        isEnabled = true;
-                        UpdateQueue();
-                    }
                 }
+            }
+        }
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (other.CompareTag(Utilities.playerTag))
+            {
+                playerSlow = other.GetComponentInParent<ISlowable>();
+                var health = other.GetComponentInParent<PlayerHealth>();
+                ApplyBurnEffect(burnEffect, health);
+                playerSlow?.ApplySlow(slowData);
+            }
+        }
+        private void OnTriggerExit2D(Collider2D other)
+        {
+            if (other.CompareTag(Utilities.playerTag))
+            {
+                playerSlow?.RevokeSlow(slowData);
+                RemoveBurnEffect(burnEffect);
             }
         }
         private void LateUpdate()
@@ -74,8 +79,11 @@ namespace MetroidDX.Game.Scenario
 #if UNITY_EDITOR
             Debug.DrawRay(CurrentPos, transform.right * distance, Color.green, 1f);
 #endif
+            box.size = new(distance, .08f);
             spriteRenderer.size = new(distance, .16f);
-            spriteRenderer.transform.localPosition = new Vector3(distance / 2, 0);
+            Vector2 position = new(distance / 2, 0);
+            spriteRenderer.transform.localPosition = position;
+            box.transform.localPosition = position;
         }
         private void CalculateLaserDistance()
         {
@@ -83,49 +91,78 @@ namespace MetroidDX.Game.Scenario
             if (hit.collider != null)
                 DrawLaser(hit.point);
         }
+        void Animation_StartRotation()
+        {
+            elapsedActivatedTime = 0;
+            isRotating = true;
+            UpdateQueue();
+        }
+        void Animation_Enable()
+        {
+            isEnabled = true;
+            animator.SetBool("Enabled", true);
+            isRotating = false;
+        }
         private void UpdateQueue()
         {
-            laserPosition = patternQueue.Dequeue();
+            patternIndex++;
+            if (patternIndex == pattern.Count)
+                patternIndex = 0;
+
+            laserPosition = pattern[patternIndex];
             SetPosition(laserPosition);
-            patternQueue.Enqueue(laserPosition);
         }
         private void SetPosition(Position laserPosition)
         {
             switch (laserPosition)
             {
                 case Position.Top:
-                    Parent.eulerAngles = new Vector3(0, 0, 90);
+                    StartCoroutine(SmoothRotation(90));
                     break;
                 case Position.Right:
-                    Parent.eulerAngles = Vector3.zero;
+                    StartCoroutine(SmoothRotation(0));
                     break;
                 case Position.Down:
-                    Parent.eulerAngles = new Vector3(0, 0, -90);
+                    StartCoroutine(SmoothRotation(-90));
                     break;
                 case Position.Left:
-                    Parent.eulerAngles = new Vector3(0, 0, 180);
+                    StartCoroutine(SmoothRotation(180));
                     break;
             }
         }
-        void CheckPlayerPosition()
+        private void InitPosition(Position laserPosition)
         {
-            PlayerController player = GameEssentials.current.playerController;
-            bool isPlayerClose = spriteRenderer.bounds.Contains(player.TransformCenter);
-
-            if (!isPlayerInside && isPlayerClose)
+            switch (laserPosition)
             {
-                playerSlow = player.GetComponent<ISlowable>();
-                var health = player.GetComponent<PlayerHealth>();
-                ApplyBurnEffect(burnEffect, health);
-                playerSlow?.ApplySlow(slowData);
-                isPlayerInside = true;
+                case Position.Top:
+                    transform.eulerAngles = Vector3.forward * 90;
+                    break;
+                case Position.Right:
+                    transform.eulerAngles = Vector2.zero;
+                    break;
+                case Position.Down:
+                    transform.eulerAngles = Vector3.forward * -90;
+                    break;
+                case Position.Left:
+                    transform.eulerAngles = Vector3.forward * 180;
+                    break;
             }
-            else if (!isPlayerClose && isPlayerInside)
+        }
+        IEnumerator SmoothRotation(float rotationTarget)
+        {
+            float elapsedTime = 0;
+            float currentAngle = transform.eulerAngles.z;
+            while (elapsedTime < .25f)
             {
-                isPlayerInside = false;
-                playerSlow?.RevokeSlow(slowData);
-                RemoveBurnEffect(burnEffect);
+                this.elapsedActivatedTime = 0;
+                float newAngle = Mathf.Lerp(currentAngle, rotationTarget, elapsedTime / .25f);
+                transform.eulerAngles = Vector3.forward * newAngle;
+                yield return null;
+                elapsedTime += Time.deltaTime;
             }
+            transform.eulerAngles = Vector3.forward * rotationTarget;
+            isRotating = false;
+            animator.SetTrigger("Cooldown");
         }
         public void ApplyBurnEffect(BurnEffect burnEffect, PlayerHealth playerHealth)
         {

@@ -181,7 +181,7 @@ namespace MetroidDX.Enemies.AI
         }
         bool IsPlayerInsideCatchRadious()
         {
-            Collider2D hit = Physics2D.OverlapCircle(transform.position, checkDistance, pDetect.PlayerLayerMask);
+            Collider2D hit = Physics2D.OverlapCircle(transform.position, checkDistance, LayerMask.GetMask(Utilities.playerTag));
             return hit != null;
         }
 

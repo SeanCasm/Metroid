@@ -6,10 +6,15 @@ namespace MetroidDX.Game.Animations
     public class SpriteSwapAnimationScaled : SpriteSwapAnimation
     {
         private SpriteRenderer spriteRenderer;
-        private new void Start()
+        private void OnEnable()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
-            base.Start();
+            StartCoroutine(nameof(StartAnimation));
+        }
+        private void OnDisable()
+        {
+            if (!killObject)
+                StopAllCoroutines();
         }
         protected override IEnumerator StartAnimation()
         {

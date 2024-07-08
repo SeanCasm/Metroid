@@ -1,137 +1,224 @@
 ﻿using System.Collections;
 using UnityEngine;
 using MetroidDX.Game.Interactable;
+using MetroidDX.Data;
+using System;
+using System.Collections.Generic;
+using UnityEngine.Events;
 
 namespace MetroidDX.Enemies.AI
 {
     public class RidleyIA : Boss
     {
-        [SerializeField] BossHealth health;
-        [SerializeField] Animator animHead, animNeck, animTail, animMain;
-        [SerializeField] GameObject fireBall, firePoint, blackHole;
-        [SerializeField] Transform fireballAttackTransform, fireballAttackTransform2;
-        [SerializeField] float speed = 1, idleTime = 2;
-        [SerializeField] AnimationCurve upwardsCurve;
-        [SerializeField] RidleyTail ridleyTail;
-        [SerializeField] WallAheadChecker wallAheadChecker;
+        [SerializeField] float speed = 1, fireRate = .3f;
+        [SerializeField] Pool pool;
+        [SerializeField] Transform rightSideFireAttackSpot, leftSideFireAttackSpot;
+        [SerializeField] Animator animHead, animNeck, animTail, animBody, animRoot;
+        [SerializeField] UnityEvent<bool> onGroundHit;
         Transform player;
-        State state = State.None;
-        float currentSpeed, timeElapsed;
-        bool targetReached;
-        bool IsIdle => state == State.FireballAttack;
-        Vector2 upwardsStartPos, movingStartPos, targetPosition;
-        AttackPatern attackPatern = new();
-
+        AttackState currentAttack = AttackState.Fire;
+        int patternIndex = 0, attackCount = 0;
+        float currentSpeed, elapsedTime = 0;
+        string currentFireballDirection = "Mid";
+        bool isTargetReached, isInitialized, isAbleToAttack, isPreparingGroundhit, isGroundReached;
+        Vector2 targetPosition;
+        Tuple<AttackState, int>[] attackPattern = new Tuple<AttackState, int>[6];
         new void Start()
         {
             base.Start();
-            upwardsStartPos = transform.position;
-            currentSpeed = speed;
-            bool agressive = Random.Range(0, 2) == 0;
-            attackPatern = new(agressive);
-            player = GameEssentials.current.playerController.transform;
-            StartCoroutine(nameof(FlyUpwards));
+            if (!RuntimeData.instance.HasBoss(id))
+            {
+                currentSpeed = speed;
+                player = GameEssentials.current.playerController.transform;
+                attackPattern = InitPattern();
+            }
         }
 
         void Update()
         {
             Actions();
-            var wallInfo = wallAheadChecker.Check(-transform.localScale);
-            Rotation();
-
-            if (wallInfo.wallAhead && !attackPatern.isTailAttack)
-            {
-                GoBack();
-            }
         }
         private void LateUpdate()
         {
-            animHead.SetBool("Attack", IsIdle && !attackPatern.isTailAttack);
-            animNeck.SetBool("Attack", IsIdle && !attackPatern.isTailAttack);
-            animTail.SetBool("Attack", attackPatern.isTailAttack);
-        }
-        void GoBack()
-        {
-            if (currentSpeed != 0)
-            {
-                StartCoroutine(nameof(MoveToFireballAttackPosition));
-            }
-            currentSpeed = 0;
-        }
-        void Rotation()
-        {
-            transform.localScale = player.position.x > transform.position.x ? new Vector3(-1, 1) : new Vector3(1, 1);
+            bool isFiring = currentAttack == AttackState.Fire && isTargetReached;
+            bool isGroundAttack = currentAttack == AttackState.GroundHit && isPreparingGroundhit;
+
+            animRoot.SetBool("Fire", isFiring);
+            animRoot.SetBool("Ground", isGroundAttack);
+            animTail.SetBool("Attack", isGroundAttack);
+
+            bool isAttacking = isFiring || isGroundAttack;
+
+            animHead.SetBool("Attack", isAttacking);
+            animNeck.SetBool("Attack", isAttacking);
         }
         void Actions()
         {
-            Vector2 newPos;
-            switch (state)
+            if (!isInitialized)
+                return;
+            switch (currentAttack)
             {
-                case State.Upwards:
-                    timeElapsed += Time.deltaTime;
-                    targetPosition = upwardsStartPos + (.16f * 6 * Vector2.up);
-                    newPos = Vector2.Lerp(upwardsStartPos, targetPosition, upwardsCurve.Evaluate(timeElapsed / 1));
-                    transform.position = newPos;
-                    if (timeElapsed >= 1)
+                case AttackState.Fire:
+                    if (!isTargetReached)
+                        transform.position = Vector2.MoveTowards(transform.position, targetPosition, currentSpeed * Time.deltaTime);
+                    if (Vector2.Distance(transform.position, targetPosition) < .001f)
+                        isTargetReached = true;
+                    if (isTargetReached && isAbleToAttack)
                     {
-                        movingStartPos = targetPosition;
-                        timeElapsed = 0;
-                        transform.position = targetPosition;
-                        UpdateAttackCoroutines();
-                    }
-                    break;
-                case State.TailAttack:
-                    targetPosition = player.position + .16f * 6 * Vector3.up;
-                    transform.position = Vector2.MoveTowards(transform.position, targetPosition, currentSpeed * Time.deltaTime);
-                    float distance = Vector2.Distance(transform.position, targetPosition);
-                    if (distance <= .5f || currentSpeed <= speed / 2 && !targetReached)
-                    {
-                        targetReached = true;
-                        currentSpeed = 0;
-                        StartCoroutine(nameof(WaitBeforeFollowPlayer));
-                    }
-                    break;
-                case State.FireballAttack:
-                    break;
-            }
-        }
-        IEnumerator MoveToFireballAttackPosition()
-        {
-            float currentSpeedAux = currentSpeed;
-            float distanceToPoint = Vector2.Distance(transform.position, fireballAttackTransform.position);
-            float distanceToPoint_2 = Vector2.Distance(transform.position, fireballAttackTransform2.position);
-            Vector2 target = distanceToPoint <= distanceToPoint_2
-            ? fireballAttackTransform.position
-            : fireballAttackTransform2.position;
-            float distanceToTarget;
-            do
-            {
-                transform.position = Vector2.MoveTowards(transform.position, target, currentSpeedAux * Time.deltaTime);
-                distanceToTarget = Vector2.Distance(transform.position, target);
-                yield return null;
-            } while (distanceToTarget >= .08f);
+                        elapsedTime += Time.deltaTime;
+                        if (elapsedTime >= fireRate && attackCount > 0)
+                        {
+                            Vector2 direction = GetWeaponTarget().normalized;
+                            pool.EnableNextPoolObject(direction);
+                            attackCount--;
+                            elapsedTime = 0;
+                        }
 
-        }
-        IEnumerator WaitBeforeFollowPlayer()
-        {
-            yield return new WaitForSeconds(2f);
-            targetReached = false;
-            float timeElapsed = 0;
-            currentSpeed = 0;
-            while (currentSpeed < speed)
-            {
-                currentSpeed = Mathf.Lerp(0, speed, timeElapsed / 1);
-                timeElapsed += Time.deltaTime;
+                        if (attackCount == 0)
+                            ChangePattern();
+                    }
+                    break;
+                case AttackState.GroundHit:
+                    if (!isAbleToAttack)
+                    {
+                        if (!isTargetReached)
+                            transform.position = Vector2.MoveTowards(transform.position, targetPosition, currentSpeed * Time.deltaTime);
+
+                        if (Vector2.Distance(transform.position, targetPosition) < .01f)
+                        {
+                            isTargetReached = true;
+                            isPreparingGroundhit = true;
+                        }
+                    }
+                    else
+                    {
+                        if (!isTargetReached)
+                            transform.position = Vector2.MoveTowards(transform.position, targetPosition, currentSpeed * 3 * Time.deltaTime);
+                        else
+                        {
+                            onGroundHit?.Invoke(true);
+                            isGroundReached = true;
+                        }
+                        if (elapsedTime >= .1f && isGroundReached)
+                        {
+                            onGroundHit?.Invoke(false);
+                            isGroundReached = false;
+                        }
+
+                        if (Vector2.Distance(transform.position, targetPosition) < .01f)
+                        {
+                            isTargetReached = true;
+                            elapsedTime += Time.deltaTime;
+                            if (elapsedTime >= 1)
+                            {
+                                elapsedTime = 0;
+                                animRoot.enabled = true;
+                                isPreparingGroundhit = isTargetReached = isAbleToAttack = false;
+                                attackCount--;
+                                targetPosition = new(player.position.x, rightSideFireAttackSpot.position.y);
+                            }
+                        }
+
+                        if (attackCount == 0)
+                            ChangePattern();
+                    }
+                    break;
             }
-            currentSpeed = speed;
         }
-        void UpdateAttackCoroutines()
+        void Animation_UpdateGroundAttack()
         {
-            attackPatern.UpdateAttack();
-            if (attackPatern.isTailAttack)
-                StartCoroutine(nameof(TailAttack));
+            attackCount--;
+        }
+        void Animation_InitFireAttack()
+        {
+            isAbleToAttack = true;
+        }
+        void Animation_GroundHit()
+        {
+            isAbleToAttack = true;
+            isTargetReached = false;
+            targetPosition = new(transform.position.x, 7.4f);
+            animRoot.enabled = false;
+        }
+        void ChangePattern()
+        {
+            elapsedTime = 0;
+            patternIndex++;
+            if (patternIndex == attackPattern.Length)
+                patternIndex = 0;
+            isTargetReached = isAbleToAttack = false;
+            currentAttack = attackPattern[patternIndex].Item1;
+            attackCount = attackPattern[patternIndex].Item2;
+            if (currentAttack == AttackState.GroundHit)
+            {
+                targetPosition = new(player.position.x, rightSideFireAttackSpot.position.y);
+            }
             else
-                StartCoroutine(nameof(FireBallAttack));
+            {
+                bool leftSide = UnityEngine.Random.Range(0, 2) == 0;
+                targetPosition = leftSide ? leftSideFireAttackSpot.position : rightSideFireAttackSpot.position;
+                animRoot.SetBool("Left", leftSide);
+            }
+        }
+        Vector2 GetWeaponTarget()
+        {
+            switch (currentFireballDirection)
+            {
+                case "Top":
+                    currentFireballDirection = "Bottom";
+                    return player.position + Vector3.up * 1f - transform.position;
+                case "Mid":
+                    currentFireballDirection = "Top";
+                    return player.position + Vector3.up * .16f - transform.position;
+                case "Bottom":
+                    currentFireballDirection = "Mid";
+                    return player.position - Vector3.up * .6f - transform.position;
+                default:
+                    return player.position + Vector3.up * .16f - transform.position;
+            }
+        }
+        Tuple<AttackState, int>[] InitPattern()
+        {
+            int arrayLength = this.attackPattern.Length;
+            Tuple<AttackState, int>[] attackArray = new Tuple<AttackState, int>[arrayLength];
+            int countFire = UnityEngine.Random.Range(12, 16);
+            this.attackCount = countFire;
+            attackArray[0] = Tuple.Create(AttackState.Fire, countFire);
+
+            Array states = Enum.GetValues(typeof(AttackState));
+            int stateIndex = 0;
+
+            for (int i = 1; i < 6; i++)
+            {
+                AttackState attack = (AttackState)states.GetValue(stateIndex);
+                int attackCount = 0;
+
+                switch (attack)
+                {
+                    case AttackState.Fire:
+                        attackCount = UnityEngine.Random.Range(12, 17);
+                        break;
+                    case AttackState.GroundHit:
+                        attackCount = UnityEngine.Random.Range(3, 4);
+                        break;
+                }
+                attackArray[i] = Tuple.Create(attack, attackCount);
+                stateIndex++;
+                if (stateIndex >= states.Length)
+                    stateIndex = 0;
+            }
+            return attackArray;
+        }
+        void Animation_InitFireRight()
+        {
+            targetPosition = rightSideFireAttackSpot.position;
+            animRoot.SetBool("Left", false);
+            isInitialized = true;
+            currentAttack = AttackState.Fire;
+        }
+        void Animation_InitFly()
+        {
+            animBody.SetBool("Fly", true);
         }
         public override void OnDeath()
         {
@@ -142,103 +229,10 @@ namespace MetroidDX.Enemies.AI
             animNeck.SetBool("Attack", true);
             base.OnDeath();
         }
-        IEnumerator FlyUpwards()
+
+        private enum AttackState
         {
-            yield return new WaitForSeconds(idleTime);
-            animMain.SetTrigger("Fly");
-            yield return new WaitForSeconds(.45f);
-            state = State.Upwards;
-        }
-        IEnumerator TailAttack()
-        {
-            state = State.TailAttack;
-            targetReached = false;
-            int count = 0;
-            ridleyTail.OnAttack(true);
-            while (attackPatern.isTailAttack)
-            {
-                yield return new WaitForSeconds(3f);
-                count++;
-                if (count >= attackPatern.tailAttackAmount)
-                {
-                    attackPatern.UpdateAttack();
-                    if (!attackPatern.isTailAttack)
-                    {
-                        StartCoroutine(nameof(FireBallAttack));
-                        break;
-                    }
-                    count = 0;
-                }
-            }
-        }
-        IEnumerator FireBallAttack()
-        {
-            int count = 0;
-            state = State.FireballAttack;
-            timeElapsed = 0;
-            ridleyTail.OnAttack(false);
-            while (health.MyHealth > 0 && !attackPatern.isTailAttack)
-            {
-                Instantiate(fireBall, firePoint.transform.position, Quaternion.identity, null);
-                yield return new WaitForSeconds(attackPatern.fireBallAttackRate);
-                count++;
-                if (count >= attackPatern.fireBallsAmount)
-                {
-                    count = 0;
-                    yield return new WaitForSeconds(idleTime);
-                    attackPatern.UpdateAttack();
-                }
-                if (attackPatern.isTailAttack)
-                {
-                    StartCoroutine(nameof(TailAttack));
-                    break;
-                }
-            }
-        }
-        private enum State
-        {
-            Upwards, TailAttack, FireballAttack, None
-        }
-        private struct AttackPatern
-        {
-            public bool agressive;
-            public bool isTailAttack;
-            public readonly int tailAttackAmount, fireBallsAmount;
-            public readonly float fireBallAttackRate;
-            public readonly bool[] tailAttacks;
-            private int currentAttackIndex;
-            public AttackPatern(bool agressive)
-            {
-                this.agressive = agressive;
-                if (agressive)
-                {
-                    fireBallAttackRate = .45f;
-                    fireBallsAmount = 11;
-                    tailAttackAmount = 3;
-                }
-                else
-                {
-                    fireBallAttackRate = .65f;
-                    fireBallsAmount = 7;
-                    tailAttackAmount = 2;
-                }
-                tailAttacks = new bool[8];
-                for (int i = 0; i < tailAttacks.Length; i++)
-                {
-                    int n = Random.Range(0, 2);
-                    tailAttacks[i] = n == 0;
-                }
-                currentAttackIndex = 0;
-                isTailAttack = tailAttacks[currentAttackIndex];
-            }
-            public void UpdateAttack()
-            {
-                currentAttackIndex++;
-                if (currentAttackIndex > tailAttacks.Length - 1)
-                    currentAttackIndex = 0;
-                isTailAttack = tailAttacks[currentAttackIndex];
-            }
+            Fire, GroundHit
         }
     }
-
 }
