@@ -13,14 +13,12 @@ namespace MetroidDX.Player
         [Header("Settings")]
         [SerializeField] BurnEffect burnEffect;
         [SerializeField] float triggerTime = 3.5f;
-        [SerializeField] int damage = 999;
         [SerializeField] float shinesParkVel;
         [SerializeField] int impactDamage = 20;
-        [SerializeField] float fadeSpeed, invokeRate, yOffset;
-        [SerializeField] int tailLenght = 4;
+        [SerializeField] float fadeSpeed;
         [SerializeField] float slopeDistanceCheck = .04f;
         [SerializeField, Range(.01f, .4f)] float wallDistance;
-        [SerializeField] Ghost ghost;
+        [SerializeField] GameObject ghostPrefab;
         [Header("References")]
         [SerializeField] LayerMask groundLayer;
         [SerializeField] PlayerController playerController;
@@ -33,7 +31,7 @@ namespace MetroidDX.Player
         [SerializeField] PlayerPowerState powerState;
         GroundCheck groundCheck = null;
         Coroutine burnCoroutine;
-        private List<Ghost> tail = new();
+        Ghost ghost;
         private bool isTailInvoked;
         private Vector2 hyperJumpDir;
         private ShinesparkState sparkSate = ShinesparkState.None;
@@ -79,7 +77,10 @@ namespace MetroidDX.Player
             isTailInvoked = false;
             GameEvents.instance.Shinespark(false);
         }
-
+        private void OnDestroy()
+        {
+            Destroy(ghost.gameObject);
+        }
         private void StartTail()
         {
             if (!isTailInvoked)
@@ -122,16 +123,11 @@ namespace MetroidDX.Player
         }
         private IEnumerator Tail()
         {
+            ghost.Enable();
             while (isTailInvoked)
             {
-                for (int i = 0; i < tailLenght; i++)
-                {
-                    Ghost gg = tail[i];
-                    gg.UpdatePosition(spriteRenderer.sprite, spriteRenderer.flipX, transform);
-                    gg.Enable();
-                    yield return new WaitForSeconds(invokeRate);
-                    gg.Disable();
-                }
+                ghost.UpdatePosition(spriteRenderer.sprite, spriteRenderer.flipX, transform);
+                yield return null;
             }
         }
         void OnTriggerEnter2D(Collider2D other)
@@ -142,7 +138,7 @@ namespace MetroidDX.Player
             {
                 EnemyHealth enemy = other.GetComponent<EnemyHealth>();
                 if (!enemy.inv.shinespark)
-                    enemy.Take(damage);
+                    enemy.Take(999);
                 else
                     DisableAfterEnemy();
             }
@@ -158,11 +154,7 @@ namespace MetroidDX.Player
         }
         private void DisableTail()
         {
-            for (int i = 0; i < tailLenght; i++)
-            {
-                Ghost gg = tail[i];
-                gg.Disable();
-            }
+            ghost.Disable();
         }
         private void DisableShinespark()
         {
@@ -268,13 +260,8 @@ namespace MetroidDX.Player
             if (groundCheck != null)
                 return;
             groundCheck = new(capsule, wallDistance, .02f, groundLayer);
-
-            for (int i = 0; i < tailLenght; i++)
-            {
-                var gg = Instantiate(ghost, new Vector3(transform.position.x, transform.position.y + yOffset), Quaternion.identity, null);
-                gg.Init();
-                tail.Add(gg);
-            }
+            ghost = Instantiate(ghostPrefab, transform.position, Quaternion.identity, null).GetComponent<Ghost>();
+            ghost.Init(5);
             enabled = false;
         }
         bool IsOnSlope()

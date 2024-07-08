@@ -23,6 +23,7 @@ namespace MetroidDX.Player
         [SerializeField] float timeForRunning = 1.3f;
         [SerializeField] float timeForStopRunning = .25f;
         [Header("References")]
+        [SerializeField] GameObject ghostPrefab;
         [SerializeField] JumpController jumpController;
         [SerializeField] Shinespark shinespark;
         [SerializeField] HandCannon handCannon;
@@ -51,6 +52,7 @@ namespace MetroidDX.Player
         private bool hasGroundAbove, moonWalkActivated, hasWallInFront;
         public bool CanStick { get; set; } = false;
         public bool LeftLook => transform.eulerAngles.y != 0;
+        Ghost ghost;
         public Rigidbody2D Rigid { get; set; }
         public Action Interactions { get; set; }
         Coroutine speedIncrement, speedDecrement;
@@ -67,6 +69,7 @@ namespace MetroidDX.Player
             maxSpeed = regularSpeed;
 
             aim = new Aim(CheckAimUp);
+            InitGhost();
         }
         private void OnEnable()
         {
@@ -75,6 +78,10 @@ namespace MetroidDX.Player
         private void OnDisable()
         {
             PlayerEvents.current.OnDownflash -= CheckDownKey;
+        }
+        private void OnDestroy()
+        {
+            Destroy(ghost);
         }
         void Update()
         {
@@ -160,6 +167,18 @@ namespace MetroidDX.Player
 
             if (shinespark.SparkState != ShinesparkState.Spark && !isGrounded)
                 jumpController.OnAir(hasGroundAbove);
+
+            if (jumpController.IsSpinJumping || jumpController.IsDashing)
+                UpdateGhost();
+            else
+                ghost.Disable();
+        }
+        void UpdateGhost()
+        {
+            if (!ghost.gameObject.activeSelf)
+                ghost.UpdatePositionImmediately(spriteRenderer.sprite, false, transform);
+            else
+                ghost.UpdatePosition(spriteRenderer.sprite, false, transform);
         }
         private void CalculatePhysics()
         {
@@ -176,13 +195,16 @@ namespace MetroidDX.Player
                 Rigid.velocity = groundChecker.OnGroundMovement(xVelocity);
             else if (!isGrounded && !IsLanding)
                 Rigid.velocity = jumpController.UpdateVelocity(xVelocity);
-
-
         }
         public void CancelMoonWalkingOnJump()
         {
             if (IsMoonwalking)
                 CancelMoonwalk();
+        }
+        void InitGhost()
+        {
+            ghost = Instantiate(ghostPrefab, transform.position, Quaternion.identity, null).GetComponent<Ghost>();
+            ghost.Init(8);
         }
         public void ElevatorExit()
         {

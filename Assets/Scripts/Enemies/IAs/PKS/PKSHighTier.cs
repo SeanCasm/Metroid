@@ -11,6 +11,8 @@ namespace MetroidDX.Enemies.AI
         [SerializeField] AnimationCurve animationCurve;
         [SerializeField] PKSFactory unitsFactory;
         [SerializeField] Transform roomMidPoint;
+        [SerializeField] SpriteRenderer spriteRenderer;
+        [SerializeField] GameObject ghostPrefab;
         [SerializeField] UnityEvent<bool> onLaserAttackStart;
         float currentSpeed, elapsedTime, targetSpeed;
         int patternIndex = 0, attackCount = 0, direction = 0;
@@ -18,6 +20,7 @@ namespace MetroidDX.Enemies.AI
         Vector2 targetPosition, startPosition;
         Animator animator;
         Transform player;
+        Ghost ghost;
         Tuple<AttackState, int>[] attackPattern = new Tuple<AttackState, int>[6];
         private new void Start()
         {
@@ -31,6 +34,7 @@ namespace MetroidDX.Enemies.AI
                 ShufflePatternArray(attackPattern);
                 startPosition = transform.position;
                 player = GameEssentials.current.playerController.transform;
+                InitGhost();
             }
         }
         private void Update()
@@ -61,6 +65,13 @@ namespace MetroidDX.Enemies.AI
             animator.SetBool("Laser", isFiring && !isCooldown);
             animator.SetBool("SlowLaser", isSlowLaserAttack && !isCooldown);
             animator.SetBool("Factory", isUsingFactory && !isCooldown);
+
+            UpdateGhost();
+        }
+        void UpdateGhost()
+        {
+            if (Time.frameCount % 5 == 0)
+                ghost.UpdatePosition(spriteRenderer.sprite, false, transform);
         }
         void OnFactoryAttack()
         {
@@ -206,6 +217,11 @@ namespace MetroidDX.Enemies.AI
         {
             return new(player.position.x, roomMidPoint.position.y);
         }
+        void InitGhost()
+        {
+            ghost = Instantiate(ghostPrefab, transform.position, Quaternion.identity, null).GetComponent<Ghost>();
+            ghost.Init(5, true);
+        }
         void IncreaseElapsedTime()
         {
             elapsedTime += Time.deltaTime;
@@ -267,6 +283,10 @@ namespace MetroidDX.Enemies.AI
             animator.enabled = false;
             currentSpeed = 0;
             base.OnDeath();
+        }
+        private void OnDestroy()
+        {
+            Destroy(ghost.gameObject);
         }
         private enum AttackState
         {

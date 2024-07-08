@@ -37,8 +37,9 @@ namespace MetroidDX.Player
         private float currentJumpTime;
         private Rigidbody2D rb;
         private Animator anim;
-        private bool IsSpinJumping => JumpType == JumpType.Moving;
         private bool firstAir;
+        public bool IsDashing => JumpType == JumpType.Dash;
+        public bool IsSpinJumping => JumpType == JumpType.Moving;
         public bool IsAirShooting { get; set; }
         public bool Sticky { get; private set; }
         public bool IsFalling { get; set; }
