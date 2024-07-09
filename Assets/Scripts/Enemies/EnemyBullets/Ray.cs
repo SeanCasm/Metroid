@@ -1,8 +1,6 @@
-using System.Collections;
-using System.Collections.Generic;
 namespace MetroidDX.Enemies
 {
-    public class Ray : AimToPlayer
+    public class Ray : Weapon
     {
 
     }

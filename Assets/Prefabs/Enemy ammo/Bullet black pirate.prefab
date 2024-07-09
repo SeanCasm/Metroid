@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 7850892007866917484}
   - component: {fileID: 611970273770673783}
   - component: {fileID: 871590976663888570}
-  - component: {fileID: 2830983331644734376}
   - component: {fileID: 8699378895514309821}
   - component: {fileID: 6622121390101865639}
+  - component: {fileID: 8674352286597216871}
   m_Layer: 6
   m_Name: Bullet black pirate
   m_TagString: EnemyBeam
@@ -97,14 +97,14 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7850892007866917487}
-  m_BodyType: 1
+  m_BodyType: 0
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 1
+  m_AngularDrag: 0
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -115,7 +115,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 1
-  m_Constraints: 4
+  m_Constraints: 0
 --- !u!61 &871590976663888570
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -161,43 +161,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.26, y: 0.02}
   m_EdgeRadius: 0
---- !u!114 &2830983331644734376
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7850892007866917487}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c6836d83673f62a42b2ba85a54c2310f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  properties:
-    Speed: 2
-    Lifetime: 6
-    Damage: 22
-    RejectPrefab: {fileID: 1269435714947100089, guid: 9e7ee116e94e14b4f8055a62af25d361, type: 3}
-    ImpactPrefab: {fileID: 1445918874815795454, guid: e3371070540864848b55dba04588d5ad, type: 3}
-    StartSound: {fileID: 0}
-    ImpactConfig: {fileID: 11400000, guid: ae5405bf937fea842a9301a0b67569c6, type: 2}
-  pooleable: 1
-  canSurviveBeamImpact: 1
-  onPlayerCollision:
-    m_PersistentCalls:
-      m_Calls: []
-  onGroundCollision:
-    m_PersistentCalls:
-      m_Calls: []
-  dropeable: 0
-  dropProbs:
-    missilePrb: 0
-    superPrb: 0
-    bombPrb: 0
-    stickyPrb: 0
-    healthPrb: 0
-    bigHealthPrb: 0
-    refull: 0
 --- !u!199 &8699378895514309821
 ParticleSystemRenderer:
   serializedVersion: 6
@@ -4995,3 +4958,40 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
+--- !u!114 &8674352286597216871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7850892007866917487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6e367a2100fac644b9e9b8728ab82ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  properties:
+    Speed: 2.3
+    Lifetime: 4
+    Damage: 20
+    RejectPrefab: {fileID: 1269435714947100089, guid: 9e7ee116e94e14b4f8055a62af25d361, type: 3}
+    ImpactPrefab: {fileID: 1445918874815795454, guid: e3371070540864848b55dba04588d5ad, type: 3}
+    StartSound: {fileID: 0}
+    ImpactConfig: {fileID: 11400000, guid: ed1cefa6e1b3b6e4aaf5fc8882483d1a, type: 2}
+  pooleable: 1
+  canSurviveBeamImpact: 1
+  onPlayerCollision:
+    m_PersistentCalls:
+      m_Calls: []
+  onGroundCollision:
+    m_PersistentCalls:
+      m_Calls: []
+  dropeable: 0
+  dropProbs:
+    missilePrb: 0
+    superPrb: 0
+    bombPrb: 0
+    stickyPrb: 0
+    healthPrb: 0
+    bigHealthPrb: 0
+    refull: 0

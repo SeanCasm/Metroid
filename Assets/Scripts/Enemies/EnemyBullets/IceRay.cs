@@ -1,20 +1,17 @@
-using System.Collections;
-using System.Collections.Generic;
-using MetroidDX.Game;
 using UnityEngine;
 namespace MetroidDX.Enemies
 {
-    public class IceRay : AimToPlayer
+    public class IceRay : Weapon
     {
-        new private void OnTriggerEnter2D(Collider2D other)
+        new private void OnCollisionEnter2D(Collision2D other)
         {
-            if (other.CompareTag("Player"))
+            if (other.collider.CompareTag("Player"))
             {
-                IFreezeable ifreezeable = other.GetComponentInParent<IFreezeable>();
+                IFreezeable ifreezeable = other.gameObject.GetComponentInParent<IFreezeable>();
                 ifreezeable.FreezeMe();
                 BackToGun();
             }
-            else if (other.CompareTag("Suelo"))
+            else if (other.collider.CompareTag("Suelo"))
             {
                 BackToGun();
             }

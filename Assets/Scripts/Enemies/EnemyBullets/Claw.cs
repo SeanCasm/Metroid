@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace MetroidDX.Enemies
 {
-    public class Claw : AimToPlayer
+    public class Claw : Weapon
     {
         [SerializeField] float groundDistance = .16f;
         [SerializeField] LayerMask groundLayer;
@@ -24,10 +24,6 @@ namespace MetroidDX.Enemies
             );
             if (r.collider != null && Speed != 0)
                 ChangeDirection(r.normal);
-        }
-        new void OnTriggerEnter2D(Collider2D collision)
-        {
-            base.OnTriggerEnter2D(collision);
         }
         private void ChangeDirection(Vector2 normal)
         {

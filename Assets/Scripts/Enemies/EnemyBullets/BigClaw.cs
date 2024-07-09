@@ -1,6 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
-using System;
 using UnityEngine;
 using UnityEngine.Events;
 namespace MetroidDX.Enemies
@@ -19,9 +17,9 @@ namespace MetroidDX.Enemies
         {
             base.FixedUpdate();
         }
-        new void OnTriggerEnter2D(Collider2D other)
+        new void OnCollisionEnter2D(Collision2D other)
         {
-            if (other.CompareTag(Utilities.groundTag))
+            if (other.collider.CompareTag(Utilities.groundTag))
             {
                 base.Speed = 0;
                 onGroundCollision?.Invoke();

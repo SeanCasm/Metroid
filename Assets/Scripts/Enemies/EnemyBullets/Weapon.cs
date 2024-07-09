@@ -57,26 +57,27 @@ namespace MetroidDX.Enemies
             Direction = direction;
         }
 
-        protected void OnTriggerEnter2D(Collider2D collision)
+        protected void OnCollisionEnter2D(Collision2D collision)
         {
-            switch (collision.tag)
+            GameObject collisionGameObject = collision.gameObject;
+            switch (collision.gameObject.tag)
             {
                 case Utilities.groundTag:
-                    Vector2 groundImpactPoint = GetImpactPoint();
-                    if (collision.name != "freezed")
+                    Vector2 groundImpactPoint = collision.GetContact(0).point;
+                    if (collisionGameObject.name != "freezed")
                         FloorCollision(groundImpactPoint);
                     return;
                 case Utilities.crumbleTag:
-                    Vector2 crumbleImpactPoint = GetImpactPoint();
-                    collision.GetComponent<CrumbleBlock>().CheckCollision(gameObject.tag, FloorCollision, crumbleImpactPoint);
+                    Vector2 crumbleImpactPoint = collision.GetContact(0).point;
+                    collisionGameObject.GetComponent<CrumbleBlock>().CheckCollision(gameObject.tag, FloorCollision, crumbleImpactPoint);
                     return;
                 case Utilities.playerTag:
-                    var health = collision.GetComponentInParent<Health>();
-                    ImpactPoint = GetImpactPoint();
+                    var health = collisionGameObject.GetComponentInParent<Health>();
+                    ImpactPoint = collision.GetContact(0).point;
                     if (health != null)
                     {
-                        onPlayerCollision?.Invoke(collision);
-                        TryHitPlayer(collision);
+                        onPlayerCollision?.Invoke(collision.collider);
+                        TryHitPlayer(collision.collider);
                         if (!collided) CreateImpact(ImpactPoint);
                         if (rejected) Reject();
                         BackToGun();
@@ -84,7 +85,7 @@ namespace MetroidDX.Enemies
                     return;
             }
 
-            bool isPlayerWeapon = collision.TryGetComponent(out Player.Weapon.Weapon weapon);
+            bool isPlayerWeapon = collisionGameObject.TryGetComponent(out Player.Weapon.Weapon weapon);
 
             if (isPlayerWeapon)
             {
@@ -96,10 +97,6 @@ namespace MetroidDX.Enemies
                     BackToGun();
                 return;
             }
-        }
-        protected Vector2 GetImpactPoint()
-        {
-            return Physics2D.Raycast(collider.bounds.center, Direction, collider.bounds.size.x * 2).point;
         }
         void CreateImpact(Vector2 impactPoint)
         {
