@@ -380,7 +380,7 @@ namespace MetroidDX.Player
         }
         public void OnTabPerform(InputAction.CallbackContext context)
         {
-            if (context.interaction is HoldInteraction)
+            if (context.interaction is HoldInteraction && ammunitionSelected != null)
             {
                 UnselectCurrentAmmunition();
                 SelectBeam(selectedBeamName);
@@ -395,6 +395,7 @@ namespace MetroidDX.Player
 
         public void LoadFromSaveFileData(PersistentData data)
         {
+            SelectBeam("small_beam");
             LimitedAmmo.Clear();
             InitializeAmmunition();
             foreach (var item in data.ammunition)

@@ -18,6 +18,7 @@ namespace MetroidDX.Game.Animations
         [Tooltip("Amount of time to write a letter")]
         [SerializeField] float writingRate = .05f;
         [SerializeField] bool writeOnStart = true;
+        [Range(0, 10)]
         [SerializeField] bool scaledTime;
         [SerializeField] SelectionKeys nextTextMessage;
         [SerializeField] UnityEvent onWritingCompleted;
@@ -52,28 +53,33 @@ namespace MetroidDX.Game.Animations
         {
             int index = 0;
             int count = 0;
+            if (audioSource.clip != null)
+                audioSource.Play();
             while (count < orderedText.Length)
             {
                 textComponent.text += "_";
                 yield return new WaitForSecondsRealtime(underscoreTime);
                 textComponent.text = textComponent.text.Remove(textComponent.text.Length - 1);
                 textComponent.text += orderedText[count][index];
-                if (audioSource.clip != null)
-                    audioSource.Play();
+
                 yield return new WaitForSecondsRealtime(writingRate - underscoreTime);
                 index++;
                 switch (textState)
                 {
                     case TextState.Stopped:
+                        audioSource.Stop();
                         textComponent.text = orderedText[count];
                         BeforeNextText();
                         yield return new WaitUntil(() => textState == TextState.Writing);
                         AfterNextText();
                         break;
                     case TextState.Writing:
+                        if (!audioSource.isPlaying)
+                            audioSource.Play();
                         if (index == orderedText[count].Length)
                         {
                             BeforeNextText();
+                            audioSource.Stop();
                             yield return new WaitUntil(() => textState == TextState.Writing);
                             AfterNextText();
                         }

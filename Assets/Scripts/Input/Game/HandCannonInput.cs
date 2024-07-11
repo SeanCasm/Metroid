@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using MetroidDX.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -33,7 +31,7 @@ namespace MetroidDX.GameInput
             am.FindAction("Fire").started += handCannon.OnFireStart;
             am.FindAction("Fire").performed += handCannon.OnFirePerform;
             am.FindAction("Fire").canceled += handCannon.OnFireCancel;
-            am.Enable();
+            Enable();
         }
         public void SetFire(bool enable)
         {

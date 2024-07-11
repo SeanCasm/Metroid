@@ -56,6 +56,11 @@ namespace MetroidDX.Enemies.AI
                     Debug.DrawRay(floorCorner.position, -movementDir * floorAware, Color.yellow);
                     if (groundHit.collider)
                         StartCoroutine(SmoothRotation(-90, groundHit.point));
+                    else
+                    {
+                        walkBehaviour = WalkBehaviour.OnWalk;
+                        Fall();
+                    }
                 }
                 else
                 if (IsWalking && edgeHit.collider)

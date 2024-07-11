@@ -54,26 +54,29 @@ namespace MetroidDX.Game.Interactable
                 sounds.audioMixer.GetFloat(Utilities.volumeMixerName, out volume);
                 sounds.audioMixer.SetFloat(Utilities.volumeMixerName, -80);
                 playerController = other.GetComponentInParent<PlayerController>();
-                playerController.OnWarpEnter();
+                var newPosition = TeleportPlayer();
+                playerController.OnWarpEnter(newPosition);
                 Pause.current.Disable();
                 Time.timeScale = 0;
                 FadeAnimationWorld.instance.StartFadeIn(
                     () =>
                     {
-                        float xPosition = exit.position.x;
-                        float yPosition = playerController.transform.position.y;
-                        if (!isHorizontal)
-                        {
-                            xPosition = playerController.transform.position.x;
-                            yPosition = exit.position.y + verticalOffset;
-                        }
-                        Vector2 newPosition = new(xPosition, yPosition);
-                        playerController.SetTransformPosition(newPosition);
                         nextzone.InstantiateAsync().Completed += (AsyncOperationHandle<GameObject> g) => { SetCurrentScenario(g); };
                         GameEvents.instance.DoorEnter(camSlide.position, FadeOut, isHorizontal);
                     }
                 );
             }
+        }
+        Vector2 TeleportPlayer()
+        {
+            float xPosition = exit.position.x;
+            float yPosition = playerController.transform.position.y;
+            if (!isHorizontal)
+            {
+                xPosition = playerController.transform.position.x;
+                yPosition = exit.position.y + verticalOffset;
+            }
+            return new(xPosition, yPosition);
         }
         private void FadeOut()
         {

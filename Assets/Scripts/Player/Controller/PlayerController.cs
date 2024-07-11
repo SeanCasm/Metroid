@@ -23,6 +23,7 @@ namespace MetroidDX.Player
         [SerializeField] float timeForRunning = 1.3f;
         [SerializeField] float timeForStopRunning = .25f;
         [Header("References")]
+        [SerializeField] AudioSource effectsSource;
         [SerializeField] GameObject ghostPrefab;
         [SerializeField] JumpController jumpController;
         [SerializeField] Shinespark shinespark;
@@ -81,7 +82,7 @@ namespace MetroidDX.Player
         }
         private void OnDestroy()
         {
-            Destroy(ghost);
+            Destroy(ghost.gameObject);
         }
         void Update()
         {
@@ -229,6 +230,7 @@ namespace MetroidDX.Player
         public void OnMorphPipelineIn()
         {
             ResetRigidVelocity();
+            GetComponentInChildren<Collider2D>().enabled = false;
             Rigid.gravityScale = 0;
             groundChecker.Disable();
             enabled = false;
@@ -242,15 +244,18 @@ namespace MetroidDX.Player
             PlayerControllerInput.instance.Enable();
             HandCannonInput.instance.Enable();
             Rigid.gravityScale = 1;
+            GetComponentInChildren<Collider2D>().enabled = true;
         }
         public void OnSave(Vector2 position, float time = 3)
         {
             SetGroundStateSave(position);
             Invoke(nameof(StopAnimation), time);
         }
-        public void OnWarpEnter()
+        public void OnWarpEnter(Vector2 position)
         {
             CurrentGravityForce = slow = 1;
+            SetTransformPosition(position);
+            print(position);
             enabled = false;
         }
         public void OnWarpExit()
@@ -421,9 +426,9 @@ namespace MetroidDX.Player
             AnimStates();
             anim.SetFloat(AnimatorHashes.Param_AnimSpeed, 1);
         }
-        public void SetTransformPosition(Vector3 vector, bool ignoreSpriteAnchor = true)
+        public void SetTransformPosition(Vector2 vector, bool ignoreSpriteAnchor = true)
         {
-            Rigid.position = vector;
+            transform.position = ignoreSpriteAnchor ? vector : vector - Vector2.up * spriteRenderer.bounds.extents.y;
         }
 
         public void RestoreValuesAfterHit()
@@ -918,16 +923,18 @@ namespace MetroidDX.Player
         public void ApplySlow(SlowData newSlow)
         {
             slow += newSlow.AppliedSlow;
-
+            if (slow > 1)
+            {
+                effectsSource.pitch = .65f;
+                anim.SetFloat(AnimatorHashes.Param_AnimSpeed, .65f);
+            }
             switch (newSlow.slowType)
             {
                 case SlowType.Enemy:
                     CurrentGravityForce += newSlow.AppliedSlow;
-                    anim.SetFloat(AnimatorHashes.Param_AnimSpeed, .75f);
                     break;
                 case SlowType.Liquid:
                     CurrentGravityForce -= newSlow.AppliedSlow;
-                    anim.SetFloat(AnimatorHashes.Param_AnimSpeed, .65f);
                     break;
             }
         }
@@ -944,9 +951,10 @@ namespace MetroidDX.Player
                     CurrentGravityForce += newSlow.AppliedSlow;
                     break;
             }
-            if (slow < 1)
+            if (slow <= 1)
             {
                 anim.SetFloat(AnimatorHashes.Param_AnimSpeed, 1f);
+                effectsSource.pitch = 1;
                 slow = 1;
             }
 

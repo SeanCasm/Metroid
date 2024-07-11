@@ -9,8 +9,6 @@ namespace MetroidDX.Enemies.AI
     public class PKSUnit02AI : PKSUnitAI
     {
         [SerializeField] float fadeSpeed, timeToExplode = .5f;
-        [SerializeField] float kamikazeSpeed = 1.2f;
-        [SerializeField] SpriteRenderer spriteRenderer;
         [SerializeField] Material explosionMaterial;
         public bool IsExploding { get; private set; }
         float elapsedExplodingTime = 0;

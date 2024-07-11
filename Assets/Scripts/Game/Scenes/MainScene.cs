@@ -18,7 +18,7 @@ namespace MetroidDX.Game.Scenes
             inputModule.enabled = false;
             FadeAnimationCanvas.instance.StartFadeIn(() =>
             {
-                AsyncOperation operation = SceneManager.LoadSceneAsync(3, LoadSceneMode.Single);
+                AsyncOperation operation = SceneManager.LoadSceneAsync(4, LoadSceneMode.Single);
             });
         }
     }

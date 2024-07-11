@@ -10778,7 +10778,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8898891342960035921}
   - component: {fileID: 8898891342960035913}
-  - component: {fileID: 8898891342960035912}
   - component: {fileID: 9101013206072337508}
   - component: {fileID: 5876600726841306740}
   - component: {fileID: 210899527}
@@ -10834,108 +10833,13 @@ MonoBehaviour:
   maxSpeed: 1.75
   timeForRunning: 1
   timeForStopRunning: 0.2
+  effectsSource: {fileID: 4616773723644404712}
   ghostPrefab: {fileID: 4464123086143944863, guid: 14008fda0b146c047b0ada5d900e02e0, type: 3}
   jumpController: {fileID: 1086071677}
   shinespark: {fileID: 4939871578084194796}
   handCannon: {fileID: 1086071670}
   spriteRenderer: {fileID: 4423377101258200405}
   groundChecker: {fileID: 210899528}
---- !u!82 &8898891342960035912
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8898891342960035920}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: -2255450904627122113, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
-  m_audioClip: {fileID: 0}
-  m_PlayOnAwake: 0
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 0
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!50 &9101013206072337508
 Rigidbody2D:
   serializedVersion: 4
@@ -11401,7 +11305,6 @@ MonoBehaviour:
     damageRate: 0.05
     damagePerTick: 1
   triggerTime: 3
-  damage: 1
   shinesParkVel: 5.5
   impactDamage: 15
   fadeSpeed: 0.03

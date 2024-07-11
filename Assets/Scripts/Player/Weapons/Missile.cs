@@ -9,11 +9,11 @@ namespace MetroidDX.Player.Weapon
         #region Unity methods
         new void OnTriggerEnter2D(Collider2D collision)
         {
-            base.OnTriggerEnter2D(collision);
             if (collision.CompareTag(Utilities.groundTag) && beamType == WeaponType.SuperMissile)
             {
                 GameEvents.instance.MissileImpact(transform.position);
             }
+            base.OnTriggerEnter2D(collision);
         }
 
         #endregion

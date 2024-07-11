@@ -16,6 +16,10 @@ namespace MetroidDX.Audio
                 else
                     GameplayMusic.current.PlayBossTrack();
             }
+            else
+            {
+                PlayNormalTrack();
+            }
         }
         public void PlayNormalTrack()
         {

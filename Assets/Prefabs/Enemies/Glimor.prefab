@@ -134,7 +134,7 @@ MonoBehaviour:
   waterSlowAffected: 0
   detectPlayer: 1
   speed: 1
-  attack: {fileID: 8300000, guid: 202b7c29f90680b44a53907f1dc71bac, type: 3}
+  attack: {fileID: 8300000, guid: 17723d71c4378ad4ea1ca6fd45c85464, type: 3}
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -289,7 +289,7 @@ MonoBehaviour:
   - {fileID: 2996014002603272443}
   - {fileID: 765522567109397344}
   - {fileID: 1098370612968733196}
-  poolSize: 2
+  poolSize: 6
 --- !u!1 &2531876741910346114
 GameObject:
   m_ObjectHideFlags: 0
@@ -458,6 +458,8 @@ MonoBehaviour:
     shinespark: 1
     speedBooster: 1
     laser: 0
+    drain: 0
+    poison: 0
 --- !u!61 &7662577463243834109
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -577,6 +579,8 @@ MonoBehaviour:
     shinespark: 1
     speedBooster: 1
     laser: 0
+    drain: 0
+    poison: 0
 --- !u!61 &907214300671560734
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -696,6 +700,8 @@ MonoBehaviour:
     shinespark: 1
     speedBooster: 1
     laser: 0
+    drain: 0
+    poison: 0
 --- !u!61 &1119297383287820280
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -832,12 +838,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   checkerRatio: 1.12
   timeout: 0
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 256
 --- !u!1 &7234351296650104814
 GameObject:
   m_ObjectHideFlags: 0

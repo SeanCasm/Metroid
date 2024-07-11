@@ -10,6 +10,7 @@ namespace MetroidDX.Game.Scenario
         [SerializeField, Range(0, .16f)] float distance = .03f;
         [SerializeField, Range(0, 10)] float time = .5f;
         private LinearInterpolation linearInerpolation;
+        ISlowable playerSlowable;
         protected bool playerInside;
         protected new void Start()
         {
@@ -27,6 +28,7 @@ namespace MetroidDX.Game.Scenario
         protected void OnDisable()
         {
             PlayerEvents.current.OnGravitySelected -= PlayerUsingGravity;
+            RevokeSlow(playerSlowable);
         }
         private void StartWaves()
         {
@@ -50,14 +52,14 @@ namespace MetroidDX.Game.Scenario
         {
             if (col.CompareTag(Utilities.playerTag))
             {
-                var slowComponent = col.GetComponentInParent<ISlowable>();
-                RevokeSlow(slowComponent);
+                playerSlowable = col.GetComponentInParent<ISlowable>();
+                RevokeSlow(playerSlowable);
                 playerInside = false;
             }
             else if (col.CompareTag(Utilities.enemyTag))
             {
-                var slowComponent = col.GetComponentInParent<ISlowable>();
-                RevokeSlow(slowComponent);
+                playerSlowable = col.GetComponentInParent<ISlowable>();
+                RevokeSlow(playerSlowable);
             }
         }
         private void PlayerUsingGravity(bool isUsing, ISlowable coll)

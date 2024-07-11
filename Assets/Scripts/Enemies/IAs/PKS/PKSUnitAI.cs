@@ -7,9 +7,12 @@ namespace MetroidDX.Enemies.AI
         [SerializeField] protected float distanceToAttack, timeForAcceleration;
         [SerializeField] protected float wallDistance, chasingSpeed;
         [SerializeField] protected AnimationCurve animationCurve;
+        [SerializeField] protected SpriteRenderer spriteRenderer;
+        [SerializeField] GameObject ghostPrefab;
         LayerMask GroundMask => LayerMask.GetMask("Ground");
         protected Vector3 direction, initialPoint, currentPlayerDirection, currentDirection;
         protected State currentState = State.Patrol;
+        Ghost ghost;
         protected float PlayerDistance =>
             Vector2.Distance(transform.position, pDetect.GetPlayerTransformCenter());
         float elapsedAccelerationTime, elapsedPlayerDirectionTime;
@@ -18,6 +21,7 @@ namespace MetroidDX.Enemies.AI
             base.Awake();
             direction = transform.right;
             initialPoint = transform.position;
+            InitGhost();
         }
         protected new void OnEnable()
         {
@@ -27,8 +31,13 @@ namespace MetroidDX.Enemies.AI
         {
             pDetect.OnDetection -= StartFollow;
         }
+        private void OnDestroy()
+        {
+            Destroy(ghost.gameObject);
+        }
         protected void Update()
         {
+            UpdateGhost();
             switch (currentState)
             {
                 case State.Patrol:
@@ -65,6 +74,11 @@ namespace MetroidDX.Enemies.AI
             Gizmos.color = Color.black;
             Gizmos.DrawWireSphere(transform.position, distanceToAttack);
         }
+        void InitGhost()
+        {
+            ghost = Instantiate(ghostPrefab, transform.position, Quaternion.identity, null).GetComponent<Ghost>();
+            ghost.Init(8);
+        }
         float UpdateDirection(float elapsedTime)
         {
             direction = Vector2.Lerp(currentDirection, currentPlayerDirection, elapsedTime / .15f);
@@ -85,6 +99,12 @@ namespace MetroidDX.Enemies.AI
         void Flip()
         {
             direction *= -1;
+        }
+
+        void UpdateGhost()
+        {
+            if (Time.frameCount % 5 == 0)
+                ghost.UpdatePosition(spriteRenderer.sprite, false, transform);
         }
         protected virtual void OnPlayerDetected()
         {

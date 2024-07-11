@@ -721,9 +721,6 @@ MonoBehaviour:
   timeForAcceleration: 2
   wallDistance: 0.24
   chasingSpeed: 1
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 8
   animationCurve:
     serializedVersion: 2
     m_Curve:
@@ -757,6 +754,8 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  spriteRenderer: {fileID: 8013423558243089308}
+  ghostPrefab: {fileID: 4464123086143944863, guid: 14008fda0b146c047b0ada5d900e02e0, type: 3}
 --- !u!82 &3858920094746219991
 AudioSource:
   m_ObjectHideFlags: 0
@@ -899,12 +898,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   checkerRatio: 1.28
   timeout: 0
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 256
 --- !u!1001 &2033485140808811222
 PrefabInstance:
   m_ObjectHideFlags: 0

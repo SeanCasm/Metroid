@@ -85,7 +85,6 @@ namespace MetroidDX.Game.Interactable
             animator.SetTrigger("Detect");
             SetNewDoor();
             GameEvents.instance.DoorOpened(transform.position, tileSide);
-            GameEvents.instance.MissileImpact(transform.position);
             isAlreadyOpened = true;
         }
         protected void ShowHint()

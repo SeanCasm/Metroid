@@ -30,7 +30,6 @@ namespace MetroidDX.Game
            {
                SceneManager.LoadSceneAsync(index, LoadSceneMode.Single);
            });
-
         }
         protected IEnumerator GameDelay(AsyncOperationHandle<GameObject> obj)
         {

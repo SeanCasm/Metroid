@@ -5,10 +5,11 @@ namespace MetroidDX.Game.Interactable
 {
     public class MorphPipeline : MonoBehaviour
     {
-        [SerializeField] float speed;
-        [Tooltip("Pipeline waypoints to move player through the pipeline, must be in order.")]
-        [SerializeField] Transform[] pipelineWaypoints;
-
+        [SerializeField] Vector2 expelDirection = Vector2.up;
+        [SerializeField] Transform target, entrance;
+        [SerializeField] AnimationCurve animationCurve;
+        const float expelTime = .3f;
+        const float attractTime = .2f;
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.CompareTag(Utilities.playerTag))
@@ -26,29 +27,26 @@ namespace MetroidDX.Game.Interactable
             player.OnMorphPipelineIn();
             health.Invulnerable = true;
         }
-
         IEnumerator MovePlayer(PlayerController player, PlayerHealth health)
         {
-            int waypointIndex = 0;
-            Transform playerTransform = player.transform;
-            Vector2 currentWayPoint = pipelineWaypoints[waypointIndex].position;
-            while (true)
+            float elapsedTime = 0;
+            Vector2 playerPosition = player.TransformCenter;
+            while (elapsedTime < attractTime)
             {
-                //To avoid unexpected behaviour if player got damaged before enter the pipeline
-                health.Invulnerable = true;
-
-                Vector2 newPosition = Vector2.MoveTowards(playerTransform.position, currentWayPoint, speed * Time.deltaTime);
-                player.SetTransformPosition(newPosition, false);
+                Vector2 position = Vector2.Lerp(playerPosition, (Vector2)entrance.position, animationCurve.Evaluate(elapsedTime / attractTime));
+                player.SetTransformPosition(position, false);
                 yield return null;
-                if (Vector2.Distance(playerTransform.position, currentWayPoint) <= .01f)
-                {
-                    waypointIndex++;
-
-                    if (waypointIndex == pipelineWaypoints.Length)
-                        break;
-
-                    currentWayPoint = pipelineWaypoints[waypointIndex].position;
-                }
+                elapsedTime += Time.deltaTime;
+            }
+            elapsedTime = 0;
+            yield return new WaitForSeconds(1);
+            player.SetTransformPosition(target.position);
+            while (elapsedTime < expelTime)
+            {
+                Vector2 position = Vector2.Lerp(target.position, (Vector2)target.position + (expelDirection * .16f), animationCurve.Evaluate(elapsedTime / expelTime));
+                player.SetTransformPosition(position);
+                yield return null;
+                elapsedTime += Time.deltaTime;
             }
             health.Invulnerable = false;
             player.OnMorphPipelineOut();

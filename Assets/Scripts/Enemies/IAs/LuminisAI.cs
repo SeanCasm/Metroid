@@ -5,8 +5,10 @@ namespace MetroidDX.Enemies.AI
     {
         [SerializeField] float distance = .02f;
         [SerializeField] float movementTime = .5f;
+        [SerializeField] float lightIntensity = .15f;
         [SerializeField] MovementPattern movementPattern = MovementPattern.DownTop;
         [SerializeField] AnimationCurve animationCurve;
+        [SerializeField] SpriteRenderer scenarioBlackscreen;
         bool isGoingBackwards = false;
         float elapsedTime;
         Vector2 startPosition, endPosition, currentTarget, currentStarPosition;
@@ -62,6 +64,11 @@ namespace MetroidDX.Enemies.AI
         Vector2 UpdatePosition(Vector2 initialPosition, Vector2 currentTarget, float elapsedTime)
         {
             return Vector2.Lerp(initialPosition, currentTarget, animationCurve.Evaluate(elapsedTime / movementTime));
+        }
+        public void OnDeath()
+        {
+            float alpha = Mathf.Clamp(scenarioBlackscreen.color.a + lightIntensity, 0, .8f);
+            scenarioBlackscreen.color = new Color(0, 0, 0, alpha);
         }
         public enum MovementPattern
         {
