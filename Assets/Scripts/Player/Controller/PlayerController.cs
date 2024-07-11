@@ -159,8 +159,9 @@ namespace MetroidDX.Player
 
         private void FrameActions()
         {
-            hasGroundAbove = groundChecker.groundOverHead;
+            hasGroundAbove = groundChecker.HasGroundOverHead();
             hasWallInFront = groundChecker.CheckWallInFront();
+
             if (!jumpController.IsJumping)
                 isGrounded = groundChecker.CheckGround();
             else
@@ -184,7 +185,6 @@ namespace MetroidDX.Player
         private void CalculatePhysics()
         {
             float xVelocity = GetVelocity();
-
             if (isGrounded)
                 Rigid.gravityScale = xVelocity == 0 ? 0 : CurrentGravityForce;
             else
@@ -192,10 +192,10 @@ namespace MetroidDX.Player
 
             if (hasWallInFront)
                 Rigid.velocity = Vector2.up * Rigid.velocity.y;
-            else if (isGrounded && !IsLanding)
+            if (isGrounded && !IsLanding)
                 Rigid.velocity = groundChecker.OnGroundMovement(xVelocity);
             else if (!isGrounded && !IsLanding)
-                Rigid.velocity = jumpController.UpdateVelocity(xVelocity);
+                jumpController.UpdateVelocity(xVelocity);
         }
         public void CancelMoonWalkingOnJump()
         {
@@ -251,17 +251,26 @@ namespace MetroidDX.Player
             SetGroundStateSave(position);
             Invoke(nameof(StopAnimation), time);
         }
-        public void OnWarpEnter(Vector2 position)
+        public void OnWarpEnter(Vector2 position, bool isHorizontal, bool isLookingDown)
         {
+            Rigid.Sleep();
             CurrentGravityForce = slow = 1;
-            SetTransformPosition(position);
-            print(position);
+            if (!isHorizontal && !isLookingDown)
+            {
+                position.y -= spriteRenderer.size.y / 2;
+                SetTransformPosition(position);
+            }
+            else
+            {
+                SetTransformPosition(position);
+            }
             enabled = false;
         }
         public void OnWarpExit()
         {
             if (shinespark.SparkState != ShinesparkState.Spark && !enabled)
                 enabled = true;
+            Rigid.WakeUp();
         }
         private void FrontIdle(Vector2 position)
         {
@@ -447,7 +456,8 @@ namespace MetroidDX.Player
             ResetRigidVelocity();
             PlayAnimationByHash(AnimatorHashes.Anim_Stun);
             yield return new WaitForSeconds(2);
-            if (groundChecker.groundOverHead)
+            bool hasGroundOverHead = groundChecker.HasGroundOverHead();
+            if (hasGroundOverHead)
             {
                 PlayAnimationByHash(AnimatorHashes.Anim_Crouched);
                 GroundState = GroundState.Crouched;

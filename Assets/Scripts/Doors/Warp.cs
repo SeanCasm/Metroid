@@ -17,7 +17,7 @@ namespace MetroidDX.Game.Interactable
         [SerializeField] Transform exit, camSlide;
         [SerializeField] GameObject backCollider;
         private PlayerController playerController;
-        private float volume, verticalOffset;
+        private float volume;
         private bool isHorizontal;
         private void Start()
         {
@@ -39,13 +39,8 @@ namespace MetroidDX.Game.Interactable
         {
             float zRotation = transform.parent.eulerAngles.z;
             isHorizontal = zRotation == 0 || zRotation == 180;
-            bool isLookingDown = zRotation == -90;
-
             if (zRotation == -90 || zRotation == 90)
                 isHorizontal = false;
-
-            if (!isHorizontal)
-                verticalOffset = isLookingDown ? .32f : -.16f;
         }
         private void OnTriggerEnter2D(Collider2D other)
         {
@@ -55,7 +50,8 @@ namespace MetroidDX.Game.Interactable
                 sounds.audioMixer.SetFloat(Utilities.volumeMixerName, -80);
                 playerController = other.GetComponentInParent<PlayerController>();
                 var newPosition = TeleportPlayer();
-                playerController.OnWarpEnter(newPosition);
+                bool isLookingDown = transform.parent.eulerAngles.z == -90;
+                playerController.OnWarpEnter(newPosition, isHorizontal, isLookingDown);
                 Pause.current.Disable();
                 Time.timeScale = 0;
                 FadeAnimationWorld.instance.StartFadeIn(
@@ -74,7 +70,7 @@ namespace MetroidDX.Game.Interactable
             if (!isHorizontal)
             {
                 xPosition = playerController.transform.position.x;
-                yPosition = exit.position.y + verticalOffset;
+                yPosition = exit.position.y;
             }
             return new(xPosition, yPosition);
         }

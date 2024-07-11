@@ -65,6 +65,17 @@ namespace MetroidDX.Enemies
                 if (actual == poolSize * shootPoint.Length) actual = 0;
             }
         }
+        public void EnableShootpointsNextPoolObject(Vector3 direction)
+        {
+            for (int i = 0; i < shootPoint.Length; i++)
+            {
+                PoolList[actual].gameObject.SetActive(true);
+                PoolList[actual].transform.SetParent(null);
+                PoolList[actual].SetRotationAndApplyDirection(direction);
+                actual++;
+                if (actual == poolSize * shootPoint.Length) actual = 0;
+            }
+        }
         void OnLoadDone(UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle<GameObject> obj)
         {
             for (int i = 0; i < poolSize; i++)

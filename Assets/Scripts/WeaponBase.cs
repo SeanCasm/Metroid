@@ -48,7 +48,7 @@ namespace MetroidDX.Game.Weapon
         {
             rejected = false;
 
-            if (!pooleable)
+            if (!pooleable || !parent)
             {
                 Destroy(gameObject);
                 return;

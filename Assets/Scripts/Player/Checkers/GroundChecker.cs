@@ -23,32 +23,29 @@ namespace MetroidDX.Player
         private Vector2 slopePerp;
         private bool onSlope;
         public bool IsGrounded { get; private set; } = true;
-        public bool groundOverHead
+        public bool HasGroundOverHead()
         {
-            get
-            {
-                Vector2 topSide = new(capsule.bounds.center.x, capsule.bounds.max.y + .01f);
-                Vector2 size = new(capsule.size.x - .04f, overHeadCheck);
+            Vector2 topSide = new(capsule.bounds.center.x, capsule.bounds.max.y + .01f);
+            Vector2 size = new(capsule.size.x - .04f, overHeadCheck);
 #if UNITY_EDITOR
 
-                Vector2 topLeft = topSide + new Vector2(-size.x / 2f, 0);
-                Vector2 topRight = topSide + new Vector2(size.x / 2f, 0);
-                Vector2 bottomLeft = topLeft + new Vector2(0, -size.y);
-                Vector2 bottomRight = topRight + new Vector2(0, -size.y);
+            Vector2 topLeft = topSide + new Vector2(-size.x / 2f, 0);
+            Vector2 topRight = topSide + new Vector2(size.x / 2f, 0);
+            Vector2 bottomLeft = topLeft + new Vector2(0, -size.y);
+            Vector2 bottomRight = topRight + new Vector2(0, -size.y);
 
-                Debug.DrawLine(topLeft, topRight, Color.red);
-                Debug.DrawLine(topRight, bottomRight, Color.red);
-                Debug.DrawLine(bottomRight, bottomLeft, Color.red);
-                Debug.DrawLine(bottomLeft, topLeft, Color.red);
+            Debug.DrawLine(topLeft, topRight, Color.red);
+            Debug.DrawLine(topRight, bottomRight, Color.red);
+            Debug.DrawLine(bottomRight, bottomLeft, Color.red);
+            Debug.DrawLine(bottomLeft, topLeft, Color.red);
 #endif
-                return Physics2D.BoxCast(topSide
-                    , size
-                    , 0
-                    , Vector2.up
-                    , 0
-                    , groundLayer
-                );
-            }
+            return Physics2D.BoxCast(topSide
+                , size
+                , 0
+                , Vector2.up
+                , 0
+                , groundLayer
+            );
         }
 
         private void Start()
@@ -109,7 +106,7 @@ namespace MetroidDX.Player
             RaycastHit2D middleHit = Physics2D.Raycast(hurtboxMid, -transform.up, curGroundDis, groundLayer);
 
             RaycastHit2D groundHit = Physics2D.BoxCast(hurtboxMid
-                , new Vector2(capsule.bounds.size.x, curGroundDis)
+                , new Vector2(capsule.bounds.size.x - .02f, curGroundDis)
                 , 0f
                 , -transform.up
                 , 0
@@ -126,7 +123,6 @@ namespace MetroidDX.Player
             Debug.DrawRay(hurtboxMid - boxSize / 2f, Vector2.up * boxSize.y, Color.green);
             Debug.DrawRay(hurtboxMid + boxSize / 2f, Vector2.down * boxSize.y, Color.green);
 #endif
-
             IsGrounded = groundHit.collider;
 
             if (!IsGrounded)

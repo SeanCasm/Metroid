@@ -56,6 +56,10 @@ namespace MetroidDX.Enemies
                             OnPlayerOut();
                     }
                 }
+                else
+                {
+                    IsDetected = false;
+                }
             }
         }
         public Vector3 PlayerDirection(Vector3 originPoint)

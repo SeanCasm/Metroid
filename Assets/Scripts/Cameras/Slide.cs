@@ -47,7 +47,7 @@ namespace MetroidDX.Game.Animations
             float elapsedTime = 0;
             Vector3 start = transform.position;
             target = new(start.x, target.y, -10);
-            Vector3 aligned = new(start.x, target.y, target.z);
+            Vector3 aligned = new(start.x, start.y, target.z);
             //Slide
             while (elapsedTime < time)
             {

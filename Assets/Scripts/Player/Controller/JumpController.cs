@@ -54,7 +54,6 @@ namespace MetroidDX.Player
         public void SetSpaceJump() => OnJump = OnSpaceJump;
         public void SetNormalJump() => OnJump = OnNormalJump;
         private Action OnJump = delegate { };
-        private Coroutine jumpRoutine;
         private readonly int spin = Animator.StringToHash("Spin");
         private readonly int walljump = Animator.StringToHash("Walljump");
         private readonly int idleJump = Animator.StringToHash("IdleJump");
@@ -85,8 +84,7 @@ namespace MetroidDX.Player
         public void SetJump(JumpType jumpType)
         {
             this.JumpType = jumpType;
-            if (jumpRoutine != null)
-                StopCoroutine(jumpRoutine);
+            StopJump();
             switch (jumpType)
             {
                 case JumpType.Moving:
@@ -139,7 +137,6 @@ namespace MetroidDX.Player
             }
             groundChecker.FirstAir();
             IsJumping = true;
-            jumpRoutine = StartCoroutine(StartJump());
         }
         public void SetSpaceFromAnimatorState(bool enable)
         {
@@ -181,6 +178,7 @@ namespace MetroidDX.Player
         }
         public void OnLandGround()
         {
+            StopJump();
             SetGround();
             controllerAudio.PlayLand();
         }
@@ -215,17 +213,6 @@ namespace MetroidDX.Player
 
             if (context.canceled && !playerController.IsCrouched)
                 StartCoroutine(nameof(CancelJumpDelay));
-        }
-        private IEnumerator StartJump()
-        {
-            float elapsedTime = 0;
-            while (elapsedTime < currentJumpTime && IsJumping)
-            {
-                rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
-                elapsedTime += Time.deltaTime;
-                yield return null;
-            }
-            StopJump();
         }
         private IEnumerator CancelJumpDelay()
         {
@@ -379,18 +366,16 @@ namespace MetroidDX.Player
         public void StopJump()
         {
             IsJumping = false;
-            if (jumpRoutine != null)
-                StopCoroutine(jumpRoutine);
-            jumpRoutine = null;
+            elapsedTime = 0;
         }
         private void OnShinesparkFull()
         {
             IsJumping = false;
             SetJump(JumpType.None);
         }
-        public void OnAir(bool groundOverHead)
+        public void OnAir(bool hasGroundOverHead)
         {
-            if (groundOverHead && !IsFalling)
+            if (hasGroundOverHead && !IsFalling)
             {
                 StopJump();
                 StopAllCoroutines();
@@ -422,13 +407,26 @@ namespace MetroidDX.Player
             }
             rb.gravityScale = playerController.CurrentGravityForce;
         }
-
-        public Vector2 UpdateVelocity(float xVelocity)
+        float elapsedTime = 0;
+        public void UpdateVelocity(float xVelocity)
         {
+            Vector2 velocity = new(xVelocity, rb.velocity.y);
             if (JumpType == JumpType.Dash)
-                return 12 * jumpForce * transform.right;
-
-            return new(xVelocity * .85f, rb.velocity.y);
+            {
+                velocity = new(12 * jumpForce * transform.right.x, 0);
+            }
+            else
+            if (elapsedTime < currentJumpTime && IsJumping)
+            {
+                rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+                velocity.y = rb.velocity.y;
+                elapsedTime += Time.fixedDeltaTime;
+            }
+            else
+            {
+                StopJump();
+            }
+            rb.velocity = velocity;
         }
     }
     public enum JumpType

@@ -150,8 +150,7 @@ namespace MetroidDX.Enemies.AI
         public void ShootEvent()
         {
             base.PlayAttackClip();
-
-            bulletsPool.EnableShootpointsNextPoolObject();
+            bulletsPool.EnableShootpointsNextPoolObject(pDetect.PlayerDirection(centerReference.position));
         }
     }
 }
