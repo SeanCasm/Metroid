@@ -17,9 +17,9 @@ namespace MetroidDX.Enemies
         {
             base.FixedUpdate();
         }
-        new void OnCollisionEnter2D(Collision2D other)
+        new void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.collider.CompareTag(Utilities.groundTag))
+            if (other.CompareTag(Utilities.groundTag))
             {
                 base.Speed = 0;
                 onGroundCollision?.Invoke();

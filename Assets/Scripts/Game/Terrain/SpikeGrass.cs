@@ -5,14 +5,14 @@ namespace MetroidDX.Game.Scenario
 {
     public class SpikeGrass : GroundElement, IBurnable
     {
+        [SerializeField] protected BurnEffect burnEffect;
         Coroutine burnCoroutine;
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.CompareTag(Utilities.playerTag))
             {
-                if (!jumpController)
-                    jumpController = other.GetComponentInParent<JumpController>();
-                jumpController.CanJump = false;
+                var slowableComponents = other.GetComponentsInParent<ISlowable>();
+                slowData.ApplySlow(slowableComponents);
                 ApplyBurnEffect(burnEffect, other.GetComponentInParent<PlayerHealth>());
             }
         }
@@ -21,7 +21,8 @@ namespace MetroidDX.Game.Scenario
             if (other.CompareTag(Utilities.playerTag))
             {
                 RemoveBurnEffect(burnEffect);
-                jumpController.CanJump = true;
+                var slowableComponents = other.GetComponentsInParent<ISlowable>();
+                slowData.RevokeSlow(slowableComponents);
             }
         }
         public void ApplyBurnEffect(BurnEffect burnEffect, PlayerHealth playerHealth)

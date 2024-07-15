@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 966858256966560919}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.16, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -44,13 +44,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7dad78ba38f70fa45a8110efd4e7c79b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  checkerRatio: 0.32
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 256
+  checkerRatio: 1.32
+  timeout: 0
 --- !u!1 &3436970683597474137
 GameObject:
   m_ObjectHideFlags: 0
@@ -111,6 +106,8 @@ MonoBehaviour:
     shinespark: 0
     speedBooster: 0
     laser: 0
+    drain: 0
+    poison: 0
 --- !u!61 &5391667587614105460
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -305,7 +302,7 @@ Animator:
   m_Controller: {fileID: 22100000, guid: 9a6b2c52ec758294c9ed5dfedfe81e56, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
-  m_ApplyRootMotion: 0
+  m_ApplyRootMotion: 1
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_WarningMessage: 
@@ -327,7 +324,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   waterSlowAffected: 1
   detectPlayer: 1
-  speed: 1.75
+  speed: 2.4
   attack: {fileID: 8300000, guid: 40bc80b0284ed1e4e80e6eff1246d4c0, type: 3}
   onAttack:
     m_PersistentCalls:
@@ -540,6 +537,8 @@ MonoBehaviour:
     shinespark: 0
     speedBooster: 0
     laser: 0
+    drain: 0
+    poison: 0
 --- !u!61 &6858771929435849733
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -675,6 +674,8 @@ MonoBehaviour:
     shinespark: 0
     speedBooster: 0
     laser: 0
+    drain: 0
+    poison: 0
 --- !u!61 &1182360276384264515
 BoxCollider2D:
   m_ObjectHideFlags: 0

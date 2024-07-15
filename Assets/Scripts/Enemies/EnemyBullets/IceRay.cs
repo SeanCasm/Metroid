@@ -3,15 +3,15 @@ namespace MetroidDX.Enemies
 {
     public class IceRay : Weapon
     {
-        new private void OnCollisionEnter2D(Collision2D other)
+        new private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.collider.CompareTag("Player"))
+            if (other.CompareTag(Utilities.playerTag))
             {
                 IFreezeable ifreezeable = other.gameObject.GetComponentInParent<IFreezeable>();
                 ifreezeable.FreezeMe();
                 BackToGun();
             }
-            else if (other.collider.CompareTag("Suelo"))
+            else if (other.CompareTag(Utilities.groundTag))
             {
                 BackToGun();
             }

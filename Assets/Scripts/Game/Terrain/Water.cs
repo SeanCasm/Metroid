@@ -1,6 +1,6 @@
 ﻿namespace MetroidDX.Game.Scenario
 {
-    public class Water : Fluid
+    public class Water : Liquid
     {
     }
 }

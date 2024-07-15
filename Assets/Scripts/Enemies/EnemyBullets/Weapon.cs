@@ -57,27 +57,27 @@ namespace MetroidDX.Enemies
             Direction = direction;
         }
 
-        protected void OnCollisionEnter2D(Collision2D collision)
+        protected void OnTriggerEnter2D(Collider2D collision)
         {
             GameObject collisionGameObject = collision.gameObject;
-            switch (collision.gameObject.tag)
+            switch (collision.tag)
             {
                 case Utilities.groundTag:
-                    Vector2 groundImpactPoint = collision.GetContact(0).point;
+                    Vector2 groundImpactPoint = GetImpactPoint();
                     if (collisionGameObject.name != "freezed")
                         FloorCollision(groundImpactPoint);
                     return;
                 case Utilities.crumbleTag:
-                    Vector2 crumbleImpactPoint = collision.GetContact(0).point;
+                    Vector2 crumbleImpactPoint = GetImpactPoint();
                     collisionGameObject.GetComponent<CrumbleBlock>().CheckCollision(gameObject.tag, FloorCollision, crumbleImpactPoint);
                     return;
                 case Utilities.playerTag:
                     var health = collisionGameObject.GetComponentInParent<Health>();
-                    ImpactPoint = collision.GetContact(0).point;
+                    ImpactPoint = GetImpactPoint("Player");
                     if (health != null)
                     {
-                        onPlayerCollision?.Invoke(collision.collider);
-                        TryHitPlayer(collision.collider);
+                        onPlayerCollision?.Invoke(collision);
+                        TryHitPlayer(collision);
                         if (!collided) CreateImpact(ImpactPoint);
                         if (rejected) Reject();
                         BackToGun();
@@ -97,6 +97,10 @@ namespace MetroidDX.Enemies
                     BackToGun();
                 return;
             }
+        }
+        protected Vector2 GetImpactPoint(string layerMaskName = "Ground")
+        {
+            return Physics2D.BoxCast(collider.bounds.center, collider.bounds.size, 0, Direction, collider.bounds.size.x, LayerMask.GetMask(layerMaskName)).point;
         }
         void CreateImpact(Vector2 impactPoint)
         {

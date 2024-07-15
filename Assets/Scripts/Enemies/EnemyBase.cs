@@ -20,6 +20,7 @@ namespace MetroidDX.Enemies
         protected bool IsMoving => CurrentSpeed != 0;
 
         public float CurrentGravityForce { get; set; } = 1;
+        public int EnemyBodiesOver { get => throw new System.NotImplementedException(); set => throw new System.NotImplementedException(); }
 
         protected float slow = 1;
         private AudioSource audioSource;
@@ -66,7 +67,7 @@ namespace MetroidDX.Enemies
         {
             if (waterSlowAffected && newSlow.IsLiquidSlowType)
             {
-                float slow = newSlow.AppliedSlow;
+                float slow = newSlow.MovementSlow;
                 if (IsUsingAnimator)
                     Anim.speed -= slow;
                 this.slow -= slow;
@@ -94,7 +95,7 @@ namespace MetroidDX.Enemies
             {
                 if (IsUsingAnimator)
                     Anim.speed = 1;
-                CurrentGravityForce = slow.AppliedSlow = 1;
+                CurrentGravityForce = slow.MovementSlow = 1;
             }
         }
     }

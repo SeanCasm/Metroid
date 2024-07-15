@@ -12,23 +12,19 @@ namespace MetroidDX.Game.Scenario
         [SerializeField] SpriteRenderer spriteRenderer;
         [SerializeField] BoxCollider2D box;
         [SerializeField] BurnEffect burnEffect;
-        [SerializeField] float slowApplied = .5f;
-
         [Tooltip("Loopable pattern list")]
         [SerializeField] List<Position> pattern = new();
         [SerializeField] LayerMask groundLayer;
+        [SerializeField] SlowData slowData;
         Position laserPosition;
         private bool isEnabled = true, isLocked, isRotating;
         float elapsedActivatedTime = 0;
         int patternIndex = 0;
-        SlowData slowData;
         Coroutine burnCoroutine;
-        ISlowable playerSlow;
+        ISlowable[] playerSlowComponents;
         public Vector3 CurrentPos => transform.position;
         private void Start()
         {
-            slowData = new(SlowType.Enemy, slowApplied);
-
             if (pattern.Count > 0)
             {
                 InitPosition(pattern[0]);
@@ -55,17 +51,17 @@ namespace MetroidDX.Game.Scenario
         {
             if (other.CompareTag(Utilities.playerTag))
             {
-                playerSlow = other.GetComponentInParent<ISlowable>();
+                playerSlowComponents ??= other.GetComponentsInParent<ISlowable>();
                 var health = other.GetComponentInParent<PlayerHealth>();
                 ApplyBurnEffect(burnEffect, health);
-                playerSlow?.ApplySlow(slowData);
+                slowData.ApplySlow(playerSlowComponents);
             }
         }
         private void OnTriggerExit2D(Collider2D other)
         {
             if (other.CompareTag(Utilities.playerTag))
             {
-                playerSlow?.RevokeSlow(slowData);
+                slowData.RevokeSlow(playerSlowComponents);
                 RemoveBurnEffect(burnEffect);
             }
         }

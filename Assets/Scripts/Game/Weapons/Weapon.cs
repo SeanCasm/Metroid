@@ -129,7 +129,7 @@ namespace MetroidDX.Player.Weapon
         }
         protected Vector2 GetImpactPoint(string layerMaskName = "Ground")
         {
-            return Physics2D.Raycast(collider.bounds.center, Direction, collider.bounds.size.x, LayerMask.GetMask(layerMaskName)).point;
+            return Physics2D.BoxCast(collider.bounds.center, collider.bounds.size, 0, Direction, collider.bounds.size.x, LayerMask.GetMask(layerMaskName)).point;
         }
         private void ConfigParent()
         {

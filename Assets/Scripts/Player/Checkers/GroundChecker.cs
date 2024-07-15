@@ -97,7 +97,7 @@ namespace MetroidDX.Player
             return groundCheck.CheckWallInFront(transform.right);
         }
 
-        public bool CheckGround()
+        public bool CheckGround(float yVelocity)
         {
             Vector2 hurtboxMid = groundCheck.GetHurtboxMid();
             Vector2 frontRay = new(capsule.bounds.center.x + frontRayXOrigin * transform.right.x, capsule.bounds.min.y + .016f);
@@ -123,11 +123,11 @@ namespace MetroidDX.Player
             Debug.DrawRay(hurtboxMid - boxSize / 2f, Vector2.up * boxSize.y, Color.green);
             Debug.DrawRay(hurtboxMid + boxSize / 2f, Vector2.down * boxSize.y, Color.green);
 #endif
-            IsGrounded = groundHit.collider;
+            bool isTouchingGround = groundHit.collider && yVelocity < .01f;
+            if (!isTouchingGround)
+                firstTouchingGround = false;
 
-            if (!IsGrounded)
-                firstTouchingGround = groundHit.collider;
-
+            IsGrounded = isTouchingGround;
             edgeCollider.enabled = IsGrounded && !middleHit.collider;
 
             if (IsGrounded)

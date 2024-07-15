@@ -10,6 +10,7 @@ namespace MetroidDX.Enemies.AI
         [SerializeField] protected LayerMask layerMask;
         [SerializeField] protected float groundAware;
         private int dir = 1;
+        bool isAttacking = false;
         protected void Start() => CurrentSpeed = speed;
         protected virtual void Update()
         {
@@ -27,6 +28,10 @@ namespace MetroidDX.Enemies.AI
             if (Physics2D.Raycast(transform.position, Vector2.up * dir, groundAware, layerMask))
                 dir *= -1;
         }
+        private void LateUpdate()
+        {
+            Anim.SetBool("Attack", isAttacking);
+        }
         protected void FixedUpdate() => base.SetVelocity(new Vector2(0f, CurrentSpeed * dir));
         protected new void OnEnable()
         {
@@ -42,12 +47,12 @@ namespace MetroidDX.Enemies.AI
         protected void Attack()
         {
             CurrentSpeed = 0;
-            Anim.SetBool("Attack", true);
+            isAttacking = true;
         }
         protected virtual void OnPlayerExit()
         {
             CurrentSpeed = speed;
-            Anim.SetBool("Attack", false);
+            isAttacking = false;
         }
         public virtual void Animation_Shoot()
         {

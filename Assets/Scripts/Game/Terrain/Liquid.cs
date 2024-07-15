@@ -1,20 +1,20 @@
 using MetroidDX.Events;
+using MetroidDX.Player;
 using UnityEngine;
 
 namespace MetroidDX.Game.Scenario
 {
     [RequireComponent(typeof(LinearInterpolation))]
-    public class Fluid : GroundElement, Ix
+    public class Liquid : GroundElement, Ix
     {
         [SerializeField] bool waves;
         [SerializeField, Range(0, .16f)] float distance = .03f;
         [SerializeField, Range(0, 10)] float time = .5f;
         private LinearInterpolation linearInerpolation;
-        ISlowable playerSlowable;
+        ISlowable[] slowableComponents;
         protected bool playerInside;
-        protected new void Start()
+        protected void Start()
         {
-            base.Start();
             if (waves)
             {
                 linearInerpolation = GetComponent<LinearInterpolation>();
@@ -28,7 +28,7 @@ namespace MetroidDX.Game.Scenario
         protected void OnDisable()
         {
             PlayerEvents.current.OnGravitySelected -= PlayerUsingGravity;
-            RevokeSlow(playerSlowable);
+            RevokeSlow(slowableComponents);
         }
         private void StartWaves()
         {
@@ -41,28 +41,32 @@ namespace MetroidDX.Game.Scenario
             if (col.CompareTag(Utilities.playerTag))
             {
                 playerInside = true;
-                ApplySlow(col.GetComponentInParent<ISlowable>());
+                var playerSkin = col.GetComponentInParent<SkinSwapper>();
+                if (playerSkin.IsUsingGravity)
+                    return;
+
+                ApplySlow(col.GetComponentsInParent<ISlowable>());
             }
             else if (col.CompareTag(Utilities.enemyTag))
             {
-                ApplySlow(col.GetComponentInParent<ISlowable>());
+                ApplySlow(col.GetComponentsInParent<ISlowable>());
             }
         }
         protected void OnTriggerExit2D(Collider2D col)
         {
             if (col.CompareTag(Utilities.playerTag))
             {
-                playerSlowable = col.GetComponentInParent<ISlowable>();
-                RevokeSlow(playerSlowable);
+                slowableComponents = col.GetComponentsInParent<ISlowable>();
+                RevokeSlow(slowableComponents);
                 playerInside = false;
             }
             else if (col.CompareTag(Utilities.enemyTag))
             {
-                playerSlowable = col.GetComponentInParent<ISlowable>();
-                RevokeSlow(playerSlowable);
+                slowableComponents = col.GetComponentsInParent<ISlowable>();
+                RevokeSlow(slowableComponents);
             }
         }
-        private void PlayerUsingGravity(bool isUsing, ISlowable coll)
+        private void PlayerUsingGravity(bool isUsing, ISlowable[] coll)
         {
             if (playerInside)
                 if (isUsing)
@@ -70,14 +74,13 @@ namespace MetroidDX.Game.Scenario
                 else
                     ApplySlow(coll);
         }
-        protected void RevokeSlow(ISlowable coll)
+        protected void RevokeSlow(ISlowable[] col)
         {
-
-            coll?.RevokeSlow(slowData);
+            slowData.RevokeSlow(col);
         }
-        protected void ApplySlow(ISlowable col)
+        protected void ApplySlow(ISlowable[] col)
         {
-            col?.ApplySlow(slowData);
+            slowData.ApplySlow(col);
         }
 
         public void InterpolationCompleted()

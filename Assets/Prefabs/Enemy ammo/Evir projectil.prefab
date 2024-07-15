@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 1973178595714906044}
   - component: {fileID: 7357004068748927520}
   - component: {fileID: 5112088776179527738}
-  - component: {fileID: 8809784176790771343}
   - component: {fileID: 2190255297830948415}
+  - component: {fileID: 2807806152095388416}
   m_Layer: 6
   m_Name: Evir projectil
   m_TagString: EnemyBeam
@@ -150,44 +150,6 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.06
---- !u!114 &8809784176790771343
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6590577412675561554}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c6836d83673f62a42b2ba85a54c2310f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  properties:
-    Speed: 2
-    Lifetime: 5
-    Damage: 15
-    RejectPrefab: {fileID: 1269435714947100089, guid: 9e7ee116e94e14b4f8055a62af25d361, type: 3}
-    ImpactPrefab: {fileID: 1445918874815795454, guid: e3371070540864848b55dba04588d5ad, type: 3}
-    StartSound: {fileID: 0}
-    ImpactConfig: {fileID: 0}
-  beamType: 0
-  pooleable: 1
-  canSurviveBeamImpact: 1
-  onPlayerCollision:
-    m_PersistentCalls:
-      m_Calls: []
-  onGroundCollision:
-    m_PersistentCalls:
-      m_Calls: []
-  dropeable: 0
-  dropProbs:
-    missilePrb: 0
-    superPrb: 0
-    bombPrb: 0
-    stickyPrb: 0
-    healthPrb: 0
-    bigHealthPrb: 0
-    refull: 0
 --- !u!114 &2190255297830948415
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -207,3 +169,40 @@ MonoBehaviour:
   - {fileID: 734501716, guid: 646699ef90376e140a2f536feab43893, type: 3}
   - {fileID: 60030599, guid: 646699ef90376e140a2f536feab43893, type: 3}
   killObject: 0
+--- !u!114 &2807806152095388416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6590577412675561554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6e367a2100fac644b9e9b8728ab82ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  properties:
+    Speed: 1.85
+    Lifetime: 4
+    Damage: 15
+    RejectPrefab: {fileID: 1269435714947100089, guid: 9e7ee116e94e14b4f8055a62af25d361, type: 3}
+    ImpactPrefab: {fileID: 0}
+    StartSound: {fileID: 0}
+    ImpactConfig: {fileID: 0}
+  pooleable: 1
+  canSurviveBeamImpact: 0
+  onPlayerCollision:
+    m_PersistentCalls:
+      m_Calls: []
+  onGroundCollision:
+    m_PersistentCalls:
+      m_Calls: []
+  dropeable: 0
+  dropProbs:
+    missilePrb: 0.3
+    superPrb: 0.1
+    bombPrb: 0.1
+    stickyPrb: 0.1
+    healthPrb: 0.3
+    bigHealthPrb: 0.1
+    refull: 0

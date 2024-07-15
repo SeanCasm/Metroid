@@ -5152,7 +5152,7 @@ Rigidbody2D:
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDrag: 0
-  m_AngularDrag: 0
+  m_AngularDrag: 0.05
   m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -5164,7 +5164,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 4
+  m_Constraints: 0
 --- !u!114 &8919238140055046010
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5185,9 +5185,9 @@ MonoBehaviour:
     ImpactPrefab: {fileID: 1269435714947100089, guid: e864dacfd75d2414b9b4fc8b583f6159, type: 3}
     StartSound: {fileID: 1897502723465890230, guid: 942609e8d3a45a247b79839dae17ca0d, type: 3}
     ImpactConfig: {fileID: 0}
-  beamType: 5
   pooleable: 1
   tier: 0
+  beamType: 5
   animator: {fileID: 5540940185404766966}
 --- !u!114 &4076112780006107068
 MonoBehaviour:
@@ -5283,10 +5283,10 @@ CircleCollider2D:
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 0
   m_ForceReceiveLayers:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 0
   m_ContactCaptureLayers:
     serializedVersion: 2
     m_Bits: 4294967295

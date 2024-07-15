@@ -5,15 +5,15 @@ namespace MetroidDX.Enemies
     {
         [SerializeField] private GameObject groundFireBall;
 
-        new void OnCollisionEnter2D(Collision2D collision)
+        new void OnTriggerEnter2D(Collider2D collision)
         {
-            if (collision.collider.CompareTag(Utilities.groundTag))
+            if (collision.CompareTag(Utilities.groundTag))
             {
-                Vector2 pos = collision.GetContact(0).point;
+                Vector2 pos = base.GetImpactPoint();
                 GameObject gF = Instantiate(groundFireBall, pos, Quaternion.identity, null);
                 gF.transform.localScale = transform.localScale;
             }
-            base.OnCollisionEnter2D(collision);
+            base.OnTriggerEnter2D(collision);
         }
         protected new void OnBecameInvisible()
         {

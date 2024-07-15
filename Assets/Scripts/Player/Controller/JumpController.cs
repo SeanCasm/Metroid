@@ -11,7 +11,7 @@ namespace MetroidDX.Player
     [RequireComponent(typeof(LinearInterpolation))]
     [RequireComponent(typeof(SpaceJump))]
     [RequireComponent(typeof(Dash))]
-    public class JumpController : MonoBehaviour, Ix
+    public class JumpController : MonoBehaviour, Ix, ISlowable
     {
         [Header("Sticky bomb settings")]
         [SerializeField] float checkRadius;
@@ -47,8 +47,8 @@ namespace MetroidDX.Player
         public bool IsScrewLocked { get; set; }
         public bool IsSpaceLocked { get; set; }
         public bool IsDashLocked { get; set; }
-        public bool CanJump { get; set; } = true;
         public bool IsJumping { get; set; }
+        public int EnemyBodiesOver { get; set; }
         private bool screwEnable, spaceEnable, dashEnable;
         public JumpType JumpType { get; private set; } = JumpType.None;
         public void SetSpaceJump() => OnJump = OnSpaceJump;
@@ -60,6 +60,7 @@ namespace MetroidDX.Player
         private readonly int fall = Animator.StringToHash("Fall");
         private readonly int space = Animator.StringToHash("SpaceJump");
         private readonly int screw = Animator.StringToHash("Screw");
+        private float jumpForceDivider = 1;
         private (bool canWalljump, Vector2 direction) HasWallBehind
         {
             get
@@ -81,6 +82,8 @@ namespace MetroidDX.Player
                 return (wallHit && Mathf.Round(Vector2.Angle(wallHit.normal, Vector2.up)) == 90, Vector2.right * -transform.right.x);
             }
         }
+
+
         public void SetJump(JumpType jumpType)
         {
             this.JumpType = jumpType;
@@ -170,13 +173,13 @@ namespace MetroidDX.Player
         public void AnimStates(Animator anim, bool isAiming, bool onMorphball)
         {
             anim.SetBool(walljump, JumpType == JumpType.WallJump);
-            anim.SetBool(spin, IsSpinJumping && !spaceEnable);
+            anim.SetBool(spin, IsSpinJumping && !spaceEnable && !onMorphball);
             anim.SetBool(idleJump, JumpType == JumpType.Default);
-            anim.SetBool(space, IsSpinJumping && spaceEnable && !screwEnable);
+            anim.SetBool(space, IsSpinJumping && spaceEnable && !screwEnable && !onMorphball);
             anim.SetBool(screw, IsSpinJumping && screwEnable && !IsScrewLocked && !IsAirShooting && !isAiming && !onMorphball);
             anim.SetBool(fall, IsFalling);
         }
-        public void OnLandGround()
+        public void LandOnGround()
         {
             StopJump();
             SetGround();
@@ -195,9 +198,6 @@ namespace MetroidDX.Player
         }
         public void OnJumpStart(InputAction.CallbackContext context)
         {
-            if (!CanJump)
-                return;
-
             if (context.started)
             {
                 playerController.CancelMoonWalkingOnJump();
@@ -208,9 +208,6 @@ namespace MetroidDX.Player
         }
         public void OnJumpCancel(InputAction.CallbackContext context)
         {
-            if (!CanJump)
-                return;
-
             if (context.canceled && !playerController.IsCrouched)
                 StartCoroutine(nameof(CancelJumpDelay));
         }
@@ -324,7 +321,7 @@ namespace MetroidDX.Player
             );
             if (raycastHit2D && !Sticky)
             {
-                OnLandGround();
+                LandOnGround();
                 rb.velocity = Vector2.zero;
                 rb.constraints |= RigidbodyConstraints2D.FreezePositionY;
                 Sticky = true;
@@ -352,7 +349,13 @@ namespace MetroidDX.Player
             }
         }
 
-
+        public void MorphWhileJumping()
+        {
+            if (IsJumping)
+            {
+                JumpType = JumpType.Moving;
+            }
+        }
         public void JumpByBomb(Vector3 target)
         {
             if (playerController.IsMorphballed)
@@ -413,12 +416,12 @@ namespace MetroidDX.Player
             Vector2 velocity = new(xVelocity, rb.velocity.y);
             if (JumpType == JumpType.Dash)
             {
-                velocity = new(12 * jumpForce * transform.right.x, 0);
+                velocity = new(12 * (jumpForce / jumpForceDivider) * transform.right.x, 0);
             }
             else
             if (elapsedTime < currentJumpTime && IsJumping)
             {
-                rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+                rb.AddForce(Vector2.up * (jumpForce / jumpForceDivider), ForceMode2D.Impulse);
                 velocity.y = rb.velocity.y;
                 elapsedTime += Time.fixedDeltaTime;
             }
@@ -427,6 +430,24 @@ namespace MetroidDX.Player
                 StopJump();
             }
             rb.velocity = velocity;
+        }
+
+        public void ApplySlow(SlowData newSlow)
+        {
+            jumpForceDivider = newSlow.JumpForceSlow;
+            if (newSlow.slowType == SlowType.Enemy)
+                EnemyBodiesOver++;
+        }
+
+        public void RevokeSlow(SlowData slow)
+        {
+            if (slow.slowType == SlowType.Enemy)
+                EnemyBodiesOver--;
+
+            if (EnemyBodiesOver == 0)
+            {
+                jumpForceDivider = 1;
+            }
         }
     }
     public enum JumpType

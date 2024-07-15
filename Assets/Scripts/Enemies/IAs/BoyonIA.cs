@@ -4,30 +4,32 @@ namespace MetroidDX.Enemies.AI
     public class BoyonIA : EnemyBase
     {
         [SerializeField] float idleTime;
-        [SerializeField] Transform target;
-        private Vector2 spawn, curTarget;
-        private float curIdleTime;
+        [SerializeField] Vector2 targetDistance;
+        [SerializeField] AnimationCurve animationCurve;
+        private Vector2 pointA, pointB;
+        private float curIdleTime, elapsedTime;
         private void Start()
         {
-            target.SetParent(null);
             CurrentSpeed = speed;
-            curTarget = target.position;
+            pointB = (Vector2)transform.position + targetDistance;
             curIdleTime = idleTime;
-            spawn = transform.position;
+            pointA = transform.position;
         }
         private void Update()
         {
-            if (Vector2.Distance(transform.position, curTarget) > 0.005f)
+            if (Vector2.Distance(transform.position, pointB) > 0.005f)
             {
-                transform.position = Vector2.MoveTowards(transform.position, curTarget, CurrentSpeed * Time.deltaTime);
+                transform.position = Vector2.Lerp(pointA, pointB, animationCurve.Evaluate(elapsedTime / .3f));
                 curIdleTime = idleTime;
+                elapsedTime += Time.deltaTime;
             }
             else
             {
                 curIdleTime -= Time.deltaTime;
                 if (curIdleTime <= 0)
                 {
-                    curTarget = Vector2.Distance(transform.position, spawn) < 0.01f ? (Vector2)target.position : spawn;
+                    elapsedTime = 0;
+                    (pointA, pointB) = (pointB, pointA);
                 }
             }
         }

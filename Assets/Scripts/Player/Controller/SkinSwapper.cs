@@ -18,6 +18,7 @@ namespace MetroidDX.Player
         private List<Sprite> suitRight = new();
         private List<Suit> suitsSelected = new();
         public Suit CurrentSuit { get; private set; }
+        ISlowable[] slowableComponents;
         public bool IsUsingVaria => UsingSomeSuit("Varia");
         public bool IsUsingGravity => UsingSomeSuit("Gravity");
         public bool IsUsingAlpha => UsingSomeSuit("Alpha");
@@ -25,6 +26,7 @@ namespace MetroidDX.Player
         {
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
             pCont = GetComponent<PlayerController>();
+            slowableComponents = GetComponents<ISlowable>();
             suitsSelected.Add(power);
             suitsSelected.Add(gravity);
             suitsSelected.Add(alpha);
@@ -59,7 +61,7 @@ namespace MetroidDX.Player
         public void SetGravitySuit(bool equip)
         {
             gravity.equipped = equip;
-            PlayerEvents.current.GravitySelected(equip, pCont);
+            PlayerEvents.current.GravitySelected(equip, slowableComponents);
             if (equip)
                 EquipSuit(gravity);
             else

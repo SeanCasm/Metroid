@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1210169421751577543
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7804116209344327945}
+  m_Layer: 9
+  m_Name: groundunder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7804116209344327945
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1210169421751577543}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.030030001, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2775370865536261731}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1353539403060690742
 GameObject:
   m_ObjectHideFlags: 0
@@ -153,12 +184,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   checkerRatio: 1.12
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 256
+  timeout: 0
 --- !u!1 &6761028164690014024
 GameObject:
   m_ObjectHideFlags: 0
@@ -228,6 +254,7 @@ Transform:
   - {fileID: 6355246825849175320}
   - {fileID: 1351216050516055915}
   - {fileID: 441554134021954612}
+  - {fileID: 7804116209344327945}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1125959557177263514
@@ -346,7 +373,6 @@ MonoBehaviour:
   detectPlayer: 1
   speed: 0.24
   attack: {fileID: 0}
-  useAnimator: 1
   wallDistance: 0.16
   wallEdgeOffset: 0
   groundLayer:
@@ -355,6 +381,7 @@ MonoBehaviour:
   checkDistance: 0.125
   sideMargin: 0.016
   frontDownwardsCheck: 0.158
+  groundCheckerOrigin: {fileID: 7804116209344327945}
   canFlip: 0
   scizerBulltet: {fileID: 2604744191709347511, guid: d34c768be95c87946b32272ee608c2b3, type: 3}
   shootPoints:

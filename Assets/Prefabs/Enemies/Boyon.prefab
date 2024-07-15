@@ -113,7 +113,6 @@ Transform:
   m_Children:
   - {fileID: 4164561026159729846}
   - {fileID: 8718704108778843390}
-  - {fileID: 3391217243929241629}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &4198735328432074725
@@ -182,11 +181,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   waterSlowAffected: 1
   detectPlayer: 0
-  speed: 1.5
+  speed: 2.5
   attack: {fileID: 0}
-  useAnimator: 0
   idleTime: 2
-  target: {fileID: 3391217243929241629}
+  targetDistance: {x: 0, y: 0.64}
+  animationCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!50 &4688461662764444235
 Rigidbody2D:
   serializedVersion: 4
@@ -269,37 +291,6 @@ MonoBehaviour:
   - {fileID: 8528322031812462975, guid: 9ce6d137f4166574abe0e24fd023bef0, type: 3}
   - {fileID: 4258306833664281502, guid: 9ce6d137f4166574abe0e24fd023bef0, type: 3}
   killObject: 0
---- !u!1 &6731541626603986594
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3391217243929241629}
-  m_Layer: 9
-  m_Name: target
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3391217243929241629
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6731541626603986594}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4198735328432074724}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &3385138272659051090
 PrefabInstance:
   m_ObjectHideFlags: 0

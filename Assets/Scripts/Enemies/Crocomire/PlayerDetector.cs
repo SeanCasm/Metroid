@@ -51,13 +51,14 @@ namespace MetroidDX.Enemies
                     else
                     {
                         Debug.DrawRay(currentPosition, playerDirection * checkerRatio, Color.red);
-
                         if (Player != null)
                             OnPlayerOut();
                     }
                 }
                 else
                 {
+                    if (Player != null)
+                        OnPlayerOut();
                     IsDetected = false;
                 }
             }

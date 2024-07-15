@@ -101,7 +101,7 @@ Rigidbody2D:
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDrag: 0
-  m_AngularDrag: 0.05
+  m_AngularDrag: 0
   m_GravityScale: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -112,7 +112,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 0
 --- !u!58 &8389197191560062863
 CircleCollider2D:
@@ -169,7 +169,6 @@ MonoBehaviour:
     ImpactPrefab: {fileID: 1445918874815795454, guid: e3371070540864848b55dba04588d5ad, type: 3}
     StartSound: {fileID: 0}
     ImpactConfig: {fileID: 11400000, guid: ae5405bf937fea842a9301a0b67569c6, type: 2}
-  beamType: 0
   pooleable: 0
   canSurviveBeamImpact: 1
   onPlayerCollision:

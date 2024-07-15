@@ -6,21 +6,19 @@ namespace MetroidDX.Enemies.AI
     public class MetroidIA : EnemyBase, IBurnable
     {
         [Header("Configuration")]
-        [SerializeField] BurnEffect burnEffect;
-        [SerializeField] float slowAppliedToPlayer = .15f;
         [SerializeField] float catchRadius;
+        [SerializeField] BurnEffect burnEffect;
+        [SerializeField] SlowData slowData;
         [SerializeField] Transform catchPlayer;
         [SerializeField] LayerMask playerLayer;
         private bool onPlayer, draining;
         private bool canCheck, slowApplied;
         private Vector2 playerDirection = Vector2.zero;
         Coroutine burnCoroutine;
-        ISlowable playerSlowable;
-        SlowData slowData;
+        ISlowable[] playerSlowable;
         private new void Awake()
         {
             base.Awake();
-            slowData = new(SlowType.Enemy, slowAppliedToPlayer);
             Anim.speed = 0;
             CurrentSpeed = 0;
         }
@@ -119,7 +117,7 @@ namespace MetroidDX.Enemies.AI
             if (slowApplied)
             {
                 slowApplied = false;
-                playerSlowable?.RevokeSlow(slowData);
+                slowData.RevokeSlow(playerSlowable);
             }
         }
         public void ApplyBurnEffect(BurnEffect burnEffect, PlayerHealth playerHealth)
@@ -127,8 +125,8 @@ namespace MetroidDX.Enemies.AI
             bool isEffectApplied = playerHealth.TryApplyBurnEffect(burnEffect.type);
             if (isEffectApplied)
             {
-                playerSlowable ??= pDetect.Player.GetComponent<ISlowable>();
-                playerSlowable.ApplySlow(slowData);
+                playerSlowable ??= pDetect.Player.GetComponents<ISlowable>();
+                slowData.ApplySlow(playerSlowable);
                 slowApplied = true;
                 burnCoroutine = StartCoroutine(BurnPlayer(burnEffect, playerHealth));
             }

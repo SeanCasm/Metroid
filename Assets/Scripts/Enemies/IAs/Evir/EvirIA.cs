@@ -5,7 +5,8 @@ namespace MetroidDX.Enemies.AI
     {
         public override void Animation_Shoot()
         {
-            bulletsPool.EnableNextPoolObject();
+            Vector2 direction = pDetect.PlayerDirection(bulletsPool.ShootPoint[0].position);
+            bulletsPool.EnableNextPoolObject(direction);
         }
     }
 }

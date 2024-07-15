@@ -1,12 +1,12 @@
 using System.Collections;
-using MetroidDX.Enemies;
 using MetroidDX.Events;
 using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Game.Scenario
 {
-    public class Lava : Fluid, IBurnable
+    public class Lava : Liquid, IBurnable
     {
+        [SerializeField] protected BurnEffect burnEffect;
         Coroutine burnCoroutine;
         PlayerHealth playerHealth;
         protected new void OnEnable()

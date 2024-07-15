@@ -32,9 +32,11 @@ namespace MetroidDX.Enemies.AI
         IEnumerator ShootBurst()
         {
             int count = 3;
+            Vector2 direction = pDetect.PlayerDirection(bulletsPool.ShootPoint[0].position);
+            bulletsPool.EnableNextPoolObject(direction);
             while (count > 0)
             {
-                bulletsPool.EnableNextPoolObject();
+                bulletsPool.EnableNextPoolObject(direction);
                 yield return new WaitForSeconds(.25f);
                 count--;
             }

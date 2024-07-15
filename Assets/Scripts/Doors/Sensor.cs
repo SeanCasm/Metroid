@@ -60,7 +60,7 @@ namespace MetroidDX.Game.Interactable
             if (bossDoor)
                 return;
 
-            bool hasPlayerWeapon = collision.TryGetComponent(out IPlayerWeapon pWeapon);
+            bool hasPlayerWeapon = collision.gameObject.TryGetComponent(out IPlayerWeapon pWeapon);
             if (hasPlayerWeapon)
             {
                 if (pWeapon.weaponTier == weaponTierToUnlock)
@@ -75,7 +75,7 @@ namespace MetroidDX.Game.Interactable
             var player = GameEssentials.current.playerController;
             Vector2 playerPos = player.TransformCenter;
             float playerDis = Vector2.Distance(playerPos, transform.position);
-            if (playerDis < 1)
+            if (playerDis < .3f)
             {
                 Close();
             }
@@ -101,7 +101,7 @@ namespace MetroidDX.Game.Interactable
         }
         public void SetNewDoorColor()
         {
-            sRen.color = blueDoorColor;
+            // sRen.color = blueDoorColor;
         }
         public void LockDoor()
         {
@@ -119,6 +119,10 @@ namespace MetroidDX.Game.Interactable
         {
             openEvent.Invoke();
             audioSource.PlayOneShot(clip);
+        }
+        void UnlockDoorAtOpenning()
+        {
+            sRen.color = blueDoorColor;
         }
         private void Close()
         {
