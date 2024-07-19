@@ -10,11 +10,12 @@ namespace MetroidDX.Player.Weapon
         [SerializeField] protected int tier;
 
         public int weaponTier => tier;
-        protected bool collided;
+        protected bool collided, isVisible = true;
         protected Collider2D collider;
         public WeaponType BeamType => beamType;
         protected void Start()
         {
+            isVisible = true;
             collider = GetComponent<Collider2D>();
         }
         protected override void OnEnable()
@@ -28,6 +29,8 @@ namespace MetroidDX.Player.Weapon
 
         protected override void BackToGun()
         {
+            if (!collided && isVisible)
+                CreateImpact(transform.position);
             collided = true;
             base.BackToGun();
         }
@@ -86,6 +89,7 @@ namespace MetroidDX.Player.Weapon
         {
             if (properties.ImpactPrefab)
             {
+                collided = true;
                 GameObject impact = Instantiate(properties.ImpactPrefab, impactPoint, Quaternion.identity, null);
                 var config = impact.GetComponent<ImpactPrefabConfig>();
                 config.Init(properties.ImpactConfig);

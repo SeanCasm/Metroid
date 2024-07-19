@@ -31,6 +31,7 @@ namespace MetroidDX.Player
         private Ammunition ammunitionSelected = null;
         private string selectedBeamName = "small_beam";
         private Action fire;
+        public static bool HasAquaPiercer = false;
         public ShootMode FireMode { get; set; } = ShootMode.None;
         public bool PreparedToShoot { get; private set; }
         public Dictionary<string, Ammunition> LimitedAmmo { get; private set; } = new();
@@ -53,7 +54,7 @@ namespace MetroidDX.Player
         }
         public void ApplyAquaPiercer(bool removeEffect)
         {
-            pool.UpdateAquaPiercerEffect(removeEffect);
+            HasAquaPiercer = removeEffect;
         }
         public void SetFullCapacity()
         {

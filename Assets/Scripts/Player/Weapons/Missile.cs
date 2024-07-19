@@ -4,22 +4,31 @@ namespace MetroidDX.Player.Weapon
 {
     public class Missile : Projectil, IRejectable, IEnemyStunner
     {
+        bool isApplyingGravityForce = false;
         protected override void OnEnable()
         {
             base.OnEnable();
-            onWaterInteraction = StartGravityForce;
+            underwaterAction = StartGravityForce;
+            if (!HandCannon.HasAquaPiercer && isUnderwater)
+                StartGravityForce(true);
         }
         protected override void BackToGun()
         {
             base.ResetSpeed();
             base.BackToGun();
         }
-        void StartGravityForce(bool applyGravity)
+        void StartGravityForce(bool isUnderwater)
         {
-            if (applyGravity && gameObject.activeSelf)
+            if (gameObject.activeSelf && isUnderwater && !isApplyingGravityForce)
+            {
+                isApplyingGravityForce = true;
                 StartCoroutine(nameof(SetGravity));
-            else
+            }
+            if (!isUnderwater)
+            {
+                isApplyingGravityForce = false;
                 StopCoroutine(nameof(SetGravity));
+            }
         }
         IEnumerator SetGravity()
         {

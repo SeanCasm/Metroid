@@ -1,4 +1,3 @@
-
 using System;
 
 namespace MetroidDX.Player.Weapon
@@ -7,26 +6,9 @@ namespace MetroidDX.Player.Weapon
     {
 
         float slow = 1;
-        protected bool isAffectedUnderwater = true;
-        protected Action<bool> onWaterInteraction;
-        public bool SlowUnderwater
-        {
-            get
-            {
-                return isAffectedUnderwater;
-            }
-            set
-            {
-                isAffectedUnderwater = !value;
-                onWaterInteraction?.Invoke(isAffectedUnderwater);
-                if (!isAffectedUnderwater)
-                {
-                    onWaterInteraction = null;
-                    this.slow = 1f;
-                }
-            }
-        }
+        protected Action<bool> underwaterAction;
         public int EnemyBodiesOver { get => throw new System.NotImplementedException(); set => throw new System.NotImplementedException(); }
+        protected bool isUnderwater = false;
         #region Unity methods
 
         protected void FixedUpdate()
@@ -36,6 +18,7 @@ namespace MetroidDX.Player.Weapon
 
         protected void OnBecameInvisible()
         {
+            isVisible = false;
             if (!collided) BackToGun();
         }
         #endregion
@@ -47,16 +30,18 @@ namespace MetroidDX.Player.Weapon
 
         public void ApplySlow(SlowData newSlow)
         {
-            if (isAffectedUnderwater)
+            isUnderwater = true;
+            if (!HandCannon.HasAquaPiercer)
             {
-                onWaterInteraction?.Invoke(true);
+                underwaterAction?.Invoke(true);
                 slow = newSlow.MovementSlow;
             }
         }
 
         public void RevokeSlow(SlowData slow)
         {
-            onWaterInteraction?.Invoke(false);
+            isUnderwater = false;
+            underwaterAction?.Invoke(false);
             this.slow = 1f;
         }
     }
