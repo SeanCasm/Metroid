@@ -8,6 +8,7 @@ namespace MetroidDX.Enemies
         private Animator anim;
         private PlayerDetector pDetect;
         [SerializeField] bool permaActive;
+        [SerializeField] AudioSource audioSource;
         void Awake()
         {
             pDetect = GetComponentInChildren<PlayerDetector>();
@@ -35,6 +36,7 @@ namespace MetroidDX.Enemies
             while (pDetect.IsDetected)
             {
                 anim.SetTrigger("Open");
+                audioSource.Play();
                 yield return new WaitForSeconds(3.5f);
             }
         }

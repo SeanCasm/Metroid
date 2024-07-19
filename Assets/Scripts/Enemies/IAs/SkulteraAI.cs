@@ -1,87 +1,97 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
     public class SkulteraAI : Waver
     {
         [SerializeField] Collider2D hurtbox;
-        private Vector3 spawnPoint, playerPosition;
+        private Vector3 spawnPoint;
         private bool flip, playerPositionLocated, isReturning;
+        Action onFlipAnimationCompleted;
         new void Awake()
         {
             base.Awake();
+            direction = transform.right;
             spawnPoint = transform.position;
+        }
+        private new void OnEnable()
+        {
+            pDetect.OnDetection += OnPlayerDetected;
+        }
+        private void OnDisable()
+        {
+            pDetect.OnDetection -= OnPlayerDetected;
         }
 
         new void Update()
         {
-            if (pDetect.IsDetected)
+            if (!isReturning && !flip)
             {
-                if (!playerPositionLocated)
-                    AttackPlayer();
-
-                if (!pDetect.Pause)
-                {
-                    float playerX = playerPosition.x;
-                    HandleFlip(playerX);
-
-                    pDetect.Pause = true;
-                }
-                float distance = Vector2.Distance(transform.position, playerPosition);
-                if (distance <= 0.01f)
-                    ResetPlayerLocation();
+                Vector2 originPoint = new(hurtbox.bounds.center.x + hurtbox.bounds.extents.x * direction.x, hurtbox.bounds.center.y);
+                RaycastHit2D hit = GetRaycastHit(originPoint);
+                if (hit.collider)
+                    StartFlip();
             }
-            else
-            {
-                if (!isReturning)
-                {
-                    playerPositionLocated = false;
-                    direction = transform.right;
-                    Vector2 originPoint = GetOriginPoint();
-                    RaycastHit2D hit = GetRaycastHit(originPoint);
-                    if (!flip && hit.collider)
-                        StartFlip();
-                }
-            }
+
         }
-        Vector2 GetOriginPoint()
+        void OnPlayerDetected()
         {
-            return new Vector2(
-                    hurtbox.bounds.center.x + hurtbox.bounds.extents.x * transform.right.x
-                    , hurtbox.bounds.center.y
-                );
+            pDetect.Pause = true;
+            Vector2 playerPosition = pDetect.GetPlayerTransformCenter();
+            float playerX = playerPosition.x;
+            bool haveToWait = HandleFlip(playerX);
+            if (haveToWait)
+                onFlipAnimationCompleted = Charge;
+            else
+                Charge();
+        }
+        void Charge()
+        {
+            Anim.SetFloat("AnimSpeed", 2);
+            CurrentSpeed = 0;
+            playerPositionLocated = true;
+            Invoke(nameof(AttackPlayer), 1.5f);
         }
         void AttackPlayer()
         {
-            CurrentSpeed = speed * 1.5f;
-            playerPosition = pDetect.GetPlayerTransformCenter();
+            base.PlayAttackClip();
+            CurrentSpeed = speed * 3f;
             direction = pDetect.PlayerDirection(transform.position);
-            playerPositionLocated = true;
+            Invoke(nameof(BackToRegularBehaviour), 1);
         }
-        void ResetPlayerLocation()
+        void BackToRegularBehaviour()
         {
+            CurrentSpeed = speed;
+            Anim.SetFloat("AnimSpeed", 1);
+
             pDetect.IsDetected = false;
             playerPositionLocated = false;
             pDetect.Pause = false;
-            playerPosition = Vector2.zero;
+            onFlipAnimationCompleted = null;
         }
         void StopFlip()
         {
-            flip = false;
             Flip();
         }
         void StartFlip()
         {
             Anim.SetTrigger("Flip");
             flip = true;
-            CurrentSpeed = 0;
+            base.Stop();
         }
 
         private new void FixedUpdate()
         {
-            if (flip) base.SetVelocity(Vector2.zero);
+            if (playerPositionLocated)
+            {
+                base.SetVelocity(direction * CurrentSpeed);
+            }
             else
-                base.FixedUpdate();
+            {
+                if (flip) base.SetVelocity(Vector2.zero);
+                else base.FixedUpdate();
+            }
         }
         public void StartBackToSpawn()
         {
@@ -102,22 +112,30 @@ namespace MetroidDX.Enemies.AI
             }
             isReturning = pDetect.Pause = false;
         }
-        bool IsFacingRight => transform.eulerAngles.x == 0;
-        void HandleFlip(float xPosition)
+        bool IsFacingRight => transform.eulerAngles.y == 0;
+        bool HandleFlip(float xPosition)
         {
+            print(IsFacingRight);
             if (IsFacingRight && xPosition < transform.position.x)
+            {
                 StartFlip();
+                return true;
+            }
             else if (!IsFacingRight && xPosition > transform.position.x)
+            {
                 StartFlip();
+                return true;
+            }
+            return false;
         }
         private void Flip()
         {
             transform.Rotate(new(0, 180, 0));
-            base.Stop();
-            Vector3 rotation = new(0, 180, 0);
-            transform.Rotate(rotation);
             CurrentSpeed = speed;
             direction = transform.right;
+            flip = false;
+
+            onFlipAnimationCompleted?.Invoke();
         }
     }
 }

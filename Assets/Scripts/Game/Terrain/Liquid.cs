@@ -1,5 +1,6 @@
 using MetroidDX.Events;
 using MetroidDX.Player;
+using MetroidDX.Player.Weapon;
 using UnityEngine;
 
 namespace MetroidDX.Game.Scenario
@@ -10,11 +11,14 @@ namespace MetroidDX.Game.Scenario
         [SerializeField] bool waves;
         [SerializeField, Range(0, .16f)] float distance = .03f;
         [SerializeField, Range(0, 10)] float time = .5f;
+        [SerializeField] GameObject liquidSplash;
+        [SerializeField] AudioSource audioSource;
         private LinearInterpolation linearInerpolation;
-        ISlowable[] slowableComponents;
         protected bool playerInside;
+        float startTime;
         protected void Start()
         {
+            startTime = Time.time;
             if (waves)
             {
                 linearInerpolation = GetComponent<LinearInterpolation>();
@@ -28,7 +32,6 @@ namespace MetroidDX.Game.Scenario
         protected void OnDisable()
         {
             PlayerEvents.current.OnGravitySelected -= PlayerUsingGravity;
-            RevokeSlow(slowableComponents);
         }
         private void StartWaves()
         {
@@ -38,10 +41,26 @@ namespace MetroidDX.Game.Scenario
         }
         protected void OnTriggerEnter2D(Collider2D col)
         {
-            if (col.CompareTag(Utilities.playerTag))
+            if (col.TryGetComponent(out Projectil weapon))
+            {
+                ApplySlow(col.GetComponents<ISlowable>());
+                if (Time.timeScale > 0)
+                {
+                    CreateSplashIn(col);
+                }
+            }
+            else if (col.CompareTag(Utilities.playerTag))
             {
                 playerInside = true;
                 var playerSkin = col.GetComponentInParent<SkinSwapper>();
+                if (Time.timeScale > 0)
+                {
+                    CreateSplashIn(col);
+                }
+
+                var playerBubbles = col.GetComponent<UnderwaterBubbles>();
+                playerBubbles.StartBreathe();
+
                 if (playerSkin.IsUsingGravity)
                     return;
 
@@ -50,21 +69,60 @@ namespace MetroidDX.Game.Scenario
             else if (col.CompareTag(Utilities.enemyTag))
             {
                 ApplySlow(col.GetComponentsInParent<ISlowable>());
+                CreateSplashIn(col);
             }
         }
         protected void OnTriggerExit2D(Collider2D col)
         {
+            if (col.TryGetComponent(out Projectil weapon))
+            {
+                var slowableComponents = col.GetComponents<ISlowable>();
+                RevokeSlow(slowableComponents);
+                if (weapon.gameObject.activeSelf)
+                    CreateSplashOut(col);
+            }
             if (col.CompareTag(Utilities.playerTag))
             {
-                slowableComponents = col.GetComponentsInParent<ISlowable>();
+                var slowableComponents = col.GetComponentsInParent<ISlowable>();
+                var playerBubbles = col.GetComponent<UnderwaterBubbles>();
+                playerBubbles.StopBreathe();
                 RevokeSlow(slowableComponents);
                 playerInside = false;
+                if (Time.timeScale > 0)
+                {
+                    CreateSplashOut(col);
+                }
             }
             else if (col.CompareTag(Utilities.enemyTag))
             {
-                slowableComponents = col.GetComponentsInParent<ISlowable>();
+                var slowableComponents = col.GetComponentsInParent<ISlowable>();
                 RevokeSlow(slowableComponents);
+                CreateSplashOut(col);
             }
+        }
+        void CreateSplashOut(Collider2D collider2D)
+        {
+            float y = liquidSplash.transform.position.y;
+            if (collider2D.transform.position.y >= y)
+            {
+                audioSource.Play();
+                InstantiateSplash(collider2D.transform.position.x, y);
+            }
+        }
+        void CreateSplashIn(Collider2D collider2D)
+        {
+            float y = liquidSplash.transform.position.y;
+            if (y <= .1 && collider2D.transform.position.y >= y)
+            {
+                audioSource.Play();
+                InstantiateSplash(collider2D.transform.position.x, y);
+            }
+        }
+        void InstantiateSplash(float xPosition, float yPosition)
+        {
+            Vector2 position = new(xPosition, yPosition);
+            var splash = Instantiate(liquidSplash, position, Quaternion.identity, null);
+            splash.SetActive(true);
         }
         private void PlayerUsingGravity(bool isUsing, ISlowable[] coll)
         {

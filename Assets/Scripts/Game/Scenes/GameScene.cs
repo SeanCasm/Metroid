@@ -36,7 +36,7 @@ namespace MetroidDX.Game.Scenes
         public void LoadRetryScene()
         {
             inputModule.enabled = false;
-            AsyncOperation operation = SceneManager.LoadSceneAsync(4, LoadSceneMode.Single);
+            AsyncOperation operation = SceneManager.LoadSceneAsync(5, LoadSceneMode.Single);
         }
         private void LoadRoom(string roomPrefabPath)
         {
@@ -47,7 +47,7 @@ namespace MetroidDX.Game.Scenes
         {
             FadeAnimationCanvas.instance.StartFadeIn(() =>
             {
-                AsyncOperation operation = SceneManager.LoadSceneAsync(5, LoadSceneMode.Single);
+                AsyncOperation operation = SceneManager.LoadSceneAsync(6, LoadSceneMode.Single);
             });
         }
         private IEnumerator WaitFor()

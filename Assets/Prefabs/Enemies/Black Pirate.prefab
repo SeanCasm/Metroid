@@ -366,9 +366,7 @@ MonoBehaviour:
   minAltitude: 0.32
   bulletsPool: {fileID: 8950548213099278661}
   centerReference: {fileID: 6726278828629599563}
-  isWard: 0
   attackCooldown: 1
-  toCrouchDown: 0
 --- !u!1 &2542759771964458624
 GameObject:
   m_ObjectHideFlags: 0
@@ -477,12 +475,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   checkerRatio: 1.12
   timeout: 0
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 256
+  avoidGround: 0
 --- !u!1 &8919402515029845381
 GameObject:
   m_ObjectHideFlags: 0
@@ -758,6 +751,10 @@ PrefabInstance:
       propertyPath: onFreeze.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 6190888855320611656, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: m_audioClip
+      value: 
+      objectReference: {fileID: 8300000, guid: fb9cd897f4aef844c99e29e11068341d, type: 3}
     m_RemovedComponents:
     - {fileID: 3596199957748888741, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
     - {fileID: 9159481578032313437, guid: 270d2a303514dae408b1fc32378c6829, type: 3}

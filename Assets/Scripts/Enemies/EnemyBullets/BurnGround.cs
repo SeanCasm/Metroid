@@ -14,7 +14,7 @@ namespace MetroidDX.Enemies.AI
         {
             var obj = Instantiate(bullet, transform.position, Quaternion.identity, null);
             bulletWeaponRef = obj.GetComponent<Weapon>();
-            bulletWeaponRef.GroundCollision.AddListener(OnCollision);
+            bulletWeaponRef.AddGroundCollisionListener(OnCollision);
             bulletWeaponRef.Direction = Vector2.down;
         }
         void OnCollision()

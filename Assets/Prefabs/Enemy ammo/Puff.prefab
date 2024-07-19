@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8635625821862292934}
   - component: {fileID: 6982011439773935607}
   - component: {fileID: 7305605610286130743}
+  - component: {fileID: 5289405822873286242}
   m_Layer: 6
   m_Name: Puff
   m_TagString: Untagged
@@ -180,9 +181,42 @@ MonoBehaviour:
     StartSound: {fileID: 0}
     ImpactConfig: {fileID: 0}
   pooleable: 1
+  canSurviveBeamImpact: 1
+  onPlayerCollision:
+    m_PersistentCalls:
+      m_Calls: []
+  onGroundCollision:
+    m_PersistentCalls:
+      m_Calls: []
+  dropeable: 0
+  dropProbs:
+    missilePrb: 0
+    superPrb: 0
+    bombPrb: 0
+    stickyPrb: 0
+    healthPrb: 0
+    bigHealthPrb: 0
+    refull: 0
   burnEffect:
     type: 0
     duration: 999
     damageRate: 0.15
     damagePerTick: 1
   spriteRenderer: {fileID: 1549246282044568975}
+--- !u!114 &5289405822873286242
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2419283943396570953}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 6
+  sprites:
+  - {fileID: 1923979601, guid: 964c9d3971d6655479fae6c7f0a3918f, type: 3}
+  - {fileID: 47399098, guid: 964c9d3971d6655479fae6c7f0a3918f, type: 3}
+  killObject: 0

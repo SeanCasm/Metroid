@@ -14,9 +14,9 @@ namespace MetroidDX.Player
         [SerializeField] HandCannon gun;
         [SerializeField] SkinSwapper skin;
         [SerializeField] PlayerController playerController;
-        [SerializeField]
-        [Tooltip("Enables UI cooldown gameobject")]
-        UnityEvent<bool> onSpaceJumpPickedUp, onScrewAttackPickedUp, onBootsSelectionChange, onDashSelectionChange;
+
+        [SerializeField] UnityEvent<bool> onAquaPiercerPickedUp;
+        [SerializeField] UnityEvent<bool> onSpaceJumpPickedUp, onScrewAttackPickedUp, onBootsSelectionChange, onDashSelectionChange;
         [SerializeField] ItemManager itemManager;
         public List<int> Reserves { get; set; } = new List<int>();
         #endregion
@@ -81,6 +81,7 @@ namespace MetroidDX.Player
                 case "speed_booster": SetSpeedBooster(isSelected); break;
                 case "sticky_ball": SetStickyBall(isSelected); break;
                 case "varia_suit": SetVariaSuit(isSelected); break;
+                case "aqua_piercer": SetAquaPiercer(isSelected); break;
 
                 case "ice_beam": SetIce(isSelected); break;
                 case "spazer_beam": SetSpazer(isSelected); break;
@@ -160,6 +161,10 @@ namespace MetroidDX.Player
         public void SetVariaSuit(bool isSelected)
         {
             skin.SetVariaSuit(isSelected);
+        }
+        public void SetAquaPiercer(bool isSelected)
+        {
+            onAquaPiercerPickedUp?.Invoke(isSelected);
         }
         public void SetSpaceJump(bool isSelected)
         {

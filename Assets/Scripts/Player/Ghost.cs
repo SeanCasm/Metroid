@@ -16,8 +16,10 @@ public class Ghost : MonoBehaviour
     }
     public void Disable()
     {
-        gameObject.SetActive(false);
+        if (IsActive)
+            gameObject.SetActive(false);
     }
+    public bool IsActive => gameObject.activeSelf;
     public void UpdatePositionImmediately(Sprite sprite, bool flipX, Transform playerTransform)
     {
         sRen.sprite = sprite;

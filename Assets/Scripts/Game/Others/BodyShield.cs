@@ -13,7 +13,7 @@ namespace MetroidDX.Enemies
                 WeaponType.Missile => inv.missiles,
                 WeaponType.SuperMissile => inv.supers,
                 WeaponType.Bomb => inv.bombs,
-                WeaponType.PoweBomb => inv.powerBombs,
+                WeaponType.PowerBomb => inv.powerBombs,
                 WeaponType.Spazer => inv.spazer,
                 _ => false,
             };

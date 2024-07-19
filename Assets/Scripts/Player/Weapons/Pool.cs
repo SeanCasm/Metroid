@@ -16,6 +16,11 @@ namespace MetroidDX.Player.Weapon
         private List<GameObject> pool = new();
         private List<GameObject> bombPool = new();
         private List<GameObject> chargedPool = new();
+        public void UpdateAquaPiercerEffect(bool removeEffect)
+        {
+            pool.ForEach(p => p.GetComponent<Projectil>().SlowUnderwater = removeEffect);
+            chargedPool.ForEach(p => p.GetComponent<Projectil>().SlowUnderwater = removeEffect);
+        }
         public void InitializeBeamPool(GameObject beamPrefab)
         {
             ClearBeams();

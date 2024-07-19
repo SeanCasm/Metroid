@@ -8,7 +8,7 @@ namespace MetroidDX.Player.Weapon
     public class Weapon : WeaponBase, IPlayerWeapon
     {
         [SerializeField] protected int tier;
-        [SerializeField] protected WeaponType beamType;
+
         public int weaponTier => tier;
         protected bool collided;
         protected Collider2D collider;
@@ -74,7 +74,7 @@ namespace MetroidDX.Player.Weapon
             if (collision.CompareTag(Utilities.groundTag) && collision.name != "freezed")
                 FloorCollision(impactPoint);
             else if (collision.CompareTag("Crumble"))
-                collision.GetComponent<CrumbleBlock>().CheckCollision(gameObject.tag, FloorCollision, impactPoint);
+                collision.GetComponent<CrumbleBlock>().Break(beamType, FloorCollision, impactPoint);
         }
 
         public override void FloorCollision(Vector2 impactPoint)
@@ -114,7 +114,7 @@ namespace MetroidDX.Player.Weapon
                 case WeaponType.Bomb:
                     if (!health.inv.bombs) health.Take(Damage);
                     break;
-                case WeaponType.PoweBomb:
+                case WeaponType.PowerBomb:
                     if (!health.inv.powerBombs) health.Take(Damage);
                     break;
                 case WeaponType.Spazer:
@@ -139,4 +139,4 @@ namespace MetroidDX.Player.Weapon
         }
     }
 }
-public enum WeaponType { Missile, SuperMissile, Beam, IceBeam, Plasma, Bomb, PoweBomb, Spazer, Enemy }
+public enum WeaponType { Missile, SuperMissile, Beam, IceBeam, Plasma, Bomb, PowerBomb, Spazer, Screw, Speed }

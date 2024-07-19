@@ -4,7 +4,7 @@ using MetroidDX.Events;
 using UnityEngine;
 namespace MetroidDX.Player.Weapon
 {
-    public class SuperMissile : Projectil, IRejectable, IEnemyStunner
+    public class SuperMissile : Missile, IRejectable, IEnemyStunner
     {
         new void OnTriggerEnter2D(Collider2D collision)
         {
@@ -14,7 +14,8 @@ namespace MetroidDX.Player.Weapon
                 GameEvents.instance.MissileImpact(transform.position);
             }
         }
-        public int Stun()
+
+        public new int Stun()
         {
             return 3;
         }

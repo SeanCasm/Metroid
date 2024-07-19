@@ -28,18 +28,22 @@ namespace MetroidDX.Player
         public UnityEvent<bool> onScrew;
         [SerializeField] UnityEvent<bool> onSticky;
         [Header("References")]
+        [SerializeField] SpriteRenderer spriteRenderer;
+        [SerializeField] GameObject ghostPrefab;
         [SerializeField] PlayerController playerController;
         [SerializeField] Shinespark shineSpark;
         [SerializeField] ControllerAudio controllerAudio;
         [SerializeField] SpaceJump spaceJump;
         [SerializeField] Dash dash;
+        [SerializeField] PlayerPowerState powerState;
+        Ghost ghost;
         private LinearInterpolation linearInerpolation;
         private float currentJumpTime;
         private Rigidbody2D rb;
         private Animator anim;
         private bool firstAir;
-        public bool IsDashing => JumpType == JumpType.Dash;
-        public bool IsSpinJumping => JumpType == JumpType.Moving;
+        private bool IsSpinJumping => JumpType == JumpType.Moving;
+        private bool IsDashing => JumpType == JumpType.Dash;
         public bool IsAirShooting { get; set; }
         public bool Sticky { get; private set; }
         public bool IsFalling { get; set; }
@@ -116,6 +120,11 @@ namespace MetroidDX.Player
             rb = GetComponent<Rigidbody2D>();
             anim = GetComponentInChildren<Animator>();
             linearInerpolation = GetComponent<LinearInterpolation>();
+            InitGhost();
+        }
+        private void OnDestroy()
+        {
+            Destroy(ghost.gameObject);
         }
         private void OnWallJump()
         {
@@ -158,7 +167,6 @@ namespace MetroidDX.Player
         public void UpdateScrewSelection(bool isSelected)
         {
             screwEnable = isSelected;
-            onScrew?.Invoke(isSelected);
         }
         public void UpdateBootsSelection(bool selected)
         {
@@ -181,6 +189,7 @@ namespace MetroidDX.Player
         }
         public void LandOnGround()
         {
+            powerState.GetOutScrewAttack();
             StopJump();
             SetGround();
             controllerAudio.PlayLand();
@@ -258,7 +267,12 @@ namespace MetroidDX.Player
             }
 
             void OnIdle() => SetJump(JumpType.Default);
-            void OnMoving() => SetJump(JumpType.Moving);
+            void OnMoving()
+            {
+                SetJump(JumpType.Moving);
+                if (screwEnable)
+                    onScrew?.Invoke(true);
+            }
         }
         private void OnDash()
         {
@@ -376,18 +390,39 @@ namespace MetroidDX.Player
             IsJumping = false;
             SetJump(JumpType.None);
         }
-        public void OnAir(bool hasGroundOverHead)
+        public void OnAir(bool hasGroundOverHead, bool isGrounded)
         {
+            if (isGrounded)
+            {
+                ghost.Disable();
+                return;
+            }
             if (hasGroundOverHead && !IsFalling)
             {
                 StopJump();
                 StopAllCoroutines();
             }
+            if (IsSpinJumping || IsDashing)
+                UpdateGhost();
+            else
+                ghost.Disable();
 
             if (JumpType == JumpType.None && !playerController.IsMorphballed)
                 IsFalling = true;
 
             if (IsAirShooting) IsFalling = false;
+        }
+        void InitGhost()
+        {
+            ghost = Instantiate(ghostPrefab, transform.position, Quaternion.identity, null).GetComponent<Ghost>();
+            ghost.Init(8);
+        }
+        void UpdateGhost()
+        {
+            if (!ghost.gameObject.activeSelf)
+                ghost.UpdatePositionImmediately(spriteRenderer.sprite, false, transform);
+            else
+                ghost.UpdatePosition(spriteRenderer.sprite, false, transform);
         }
 
         public void InterpolationCompleted()

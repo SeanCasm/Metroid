@@ -15,8 +15,8 @@ namespace MetroidDX.Enemies.AI
         }
         protected virtual void Update()
         {
-            Vector2 originPoint = new(groundDistance, groundDistance / 2);
-            RaycastHit2D hit = GetRaycastHit(originPoint);
+
+            RaycastHit2D hit = GetRaycastHit(transform.position);
 
             if (hit.collider != null && CurrentSpeed != 0)
                 ChangeDirection(hit.normal);
@@ -25,10 +25,11 @@ namespace MetroidDX.Enemies.AI
         {
             base.SetVelocity(direction * CurrentSpeed);
         }
-        protected virtual RaycastHit2D GetRaycastHit(Vector2 originPoint)
+        protected virtual RaycastHit2D GetRaycastHit(Vector2 origin)
         {
-            RaycastHit2D r = Physics2D.BoxCast(transform.position,
-                originPoint,
+            Vector2 size = Vector2.one * groundDistance;
+            RaycastHit2D r = Physics2D.BoxCast(origin,
+                size,
                 0,
                 transform.right,
                 0,

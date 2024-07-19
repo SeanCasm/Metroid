@@ -60,6 +60,8 @@ MonoBehaviour:
     shinespark: 1
     speedBooster: 1
     laser: 1
+    drain: 0
+    poison: 0
 --- !u!61 &3838641171617271482
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -344,7 +346,6 @@ MonoBehaviour:
   detectPlayer: 1
   speed: 0
   attack: {fileID: 0}
-  useAnimator: 1
   gadoraBlast: {fileID: 1843530356404384999, guid: 8558d56c18a1fa145ac9337cad46db36, type: 3}
   shootPoint: {fileID: 5087077402712921751}
   onDamage:
@@ -576,6 +577,9 @@ MonoBehaviour:
   OnDeath:
     m_PersistentCalls:
       m_Calls: []
+  OnDeathLate:
+    m_PersistentCalls:
+      m_Calls: []
   inv:
     missiles: 0
     supers: 0
@@ -590,6 +594,8 @@ MonoBehaviour:
     shinespark: 1
     speedBooster: 1
     laser: 0
+    drain: 0
+    poison: 0
   invOnFreeze:
     missiles: 0
     supers: 0
@@ -604,6 +610,9 @@ MonoBehaviour:
     shinespark: 0
     speedBooster: 0
     laser: 0
+    drain: 0
+    poison: 0
+  respawn: 1
   dropeable: 1
   dropProbs:
     missilePrb: 0.25
@@ -630,7 +639,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -2255450904627122113, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
-  m_audioClip: {fileID: 8300000, guid: 202b7c29f90680b44a53907f1dc71bac, type: 3}
+  m_audioClip: {fileID: 8300000, guid: be49aea811141f64c936ec24abdb6920, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1

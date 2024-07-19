@@ -25,11 +25,11 @@ namespace MetroidDX.Enemies
             if (health == maxHealth)
                 OnFirstImpact?.Invoke();
             health -= damage;
-            audioSource.Play();
             if (health <= 0)
             {
                 hitbox.enabled = false;
                 _renderer.enabled = false;
+                audioSource.Play();
                 OnDeath?.Invoke();
             }
 

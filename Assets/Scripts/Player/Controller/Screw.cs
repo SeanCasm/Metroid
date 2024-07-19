@@ -1,4 +1,5 @@
 using MetroidDX.Enemies;
+using MetroidDX.Game.Scenario;
 using UnityEngine;
 
 namespace MetroidDX.Player.Habilities
@@ -7,18 +8,24 @@ namespace MetroidDX.Player.Habilities
     {
         [SerializeField] PlayerPowerState powerState;
         void OnDisable() => powerState.currentPower = PowerState.None;
-        private void OnTriggerEnter2D(Collider2D col)
+        private void OnCollisionEnter2D(Collision2D col)
         {
             if (jumpController.IsScrewLocked)
                 return;
-            if (col.CompareTag("Enemy") && powerState.currentPower == PowerState.ScrewAttack)
+            if (powerState.currentPower != PowerState.ScrewAttack)
+                return;
+            if (col.collider.CompareTag(Utilities.enemyTag))
             {
-                EnemyHealth enemy = col.GetComponent<EnemyHealth>();
+                EnemyHealth enemy = col.collider.GetComponent<EnemyHealth>();
                 if (enemy.inv.screw)
                     return;
 
                 enemy.Take(999);
                 base.StartCooldown();
+            }
+            else if (col.collider.CompareTag(Utilities.crumbleTag) && col.collider.TryGetComponent(out ScrewBlock block))
+            {
+                block.Break();
             }
         }
         protected override void OnCooldownCompleted()

@@ -21,7 +21,10 @@ namespace MetroidDX.Enemies.AI
         {
             base.Start();
             if (!RuntimeData.instance.HasBoss(id))
+            {
+                StartRoar();
                 StartCoroutine(InstantiateHoleClaw());
+            }
         }
         public void OnDamage()
         {

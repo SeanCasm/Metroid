@@ -1,19 +1,20 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
     public class HornadIA : Jumper
     {
         public GameObject bulletPrefab;
         public Transform _firePoint;
-        private new void Start()
+        protected new void Start()
         {
             base.Start();
             transform.eulerAngles = facingRight ? new Vector2(0, 0) : new Vector2(0, 180);
         }
-        private new void Update()
+        protected new void Update()
         {
             base.Update();
-            if (pDetect.IsDetected && base.isGrounded)
+            if (pDetect.IsDetected && base.isGrounded && jumpState == JumpState.None)
             {
                 if (pDetect.Player.transform.position.x < transform.position.x && facingRight)
                     Flip();
@@ -21,13 +22,9 @@ namespace MetroidDX.Enemies.AI
                     Flip();
             }
 
-            if (base.isGrounded)
-                jumpState = JumpState.None;
-
-            if (!pDetect.IsDetected && base.isGrounded)
-                base.CheckWall();
+            base.CheckWall();
         }
-        void LateUpdate()
+        protected void LateUpdate()
         {
             Anim.SetBool("isGrounded", base.isGrounded && jumpState == JumpState.None);
             Anim.SetBool("Attack", pDetect.IsDetected);
@@ -37,6 +34,7 @@ namespace MetroidDX.Enemies.AI
             base.Flip();
             transform.eulerAngles = facingRight ? new Vector2(0, 0) : new Vector2(0, 180);
         }
+
         public void Shoot()
         {
             GameObject myBullet = Instantiate(bulletPrefab, _firePoint.position, Quaternion.identity) as GameObject;
@@ -44,6 +42,10 @@ namespace MetroidDX.Enemies.AI
             Vector2 target = new(pDetect.GetPlayerTransformCenter().x, _firePoint.position.y);
             bulletComponent.ThrowPrefab(_firePoint, target);
         }
-
+        protected override void Jump()
+        {
+            jumpState = JumpState.Prepared;
+            Anim.SetTrigger("Jump");
+        }
     }
 }

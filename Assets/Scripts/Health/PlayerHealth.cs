@@ -170,7 +170,7 @@ namespace MetroidDX.Player
         /// <param name="amount">amount of damage received</param>
         public void Burn(int amount)
         {
-            SetDamage(amount);
+            SetBurnDamage(amount);
             StartInvulnerableFeedback();
         }
         public bool TryApplyBurnEffect(BurnType burnEffect)
@@ -254,10 +254,9 @@ namespace MetroidDX.Player
                 }
             }
         }
-
-        private void SetDamage(int amount)
+        private void SetBurnDamage(int amount)
         {
-            Damage(amount, false);
+            ApplyDamage(amount, true);
 
             if (!audioSource.isPlaying)
             {
@@ -266,7 +265,18 @@ namespace MetroidDX.Player
                 audioSource.Play();
             }
         }
-        private void Damage(int amount, bool burnDamage = true)
+        private void SetDamage(int amount)
+        {
+            ApplyDamage(amount, false);
+
+            if (!audioSource.isPlaying)
+            {
+                audioSource.loop = false;
+                audioSource.clip = damageClip;
+                audioSource.Play();
+            }
+        }
+        private void ApplyDamage(int amount, bool burnDamage = true)
         {
             if (!burnDamage)
                 amount = (int)(amount - (float)amount * skinSwapper.CurrentDefense);

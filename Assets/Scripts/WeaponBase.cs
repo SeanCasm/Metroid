@@ -6,11 +6,13 @@ namespace MetroidDX.Game.Weapon
     {
         [Header("Weapon settings")]
         [SerializeField] protected WeaponData properties;
+        [SerializeField] protected WeaponType beamType;
         [SerializeField] protected bool pooleable;
-        public Vector3 Direction { get; set; } = Vector3.right;
+        public Vector2 Direction { get; set; } = Vector2.right;
         public int Damage { get => properties.Damage; set => properties.Damage = value; }
         public float Speed { get => properties.Speed; set => properties.Speed = value; }
         public float Lifetime { get => properties.Lifetime; set => properties.Lifetime = value; }
+
         public Transform Parent { get => parent; set => parent = value; }
         protected Transform parent;
         protected bool rejected;
@@ -29,6 +31,10 @@ namespace MetroidDX.Game.Weapon
             GameObject startSound = properties.StartSound;
             if (startSound != null)
                 Instantiate(startSound);
+        }
+        protected void ResetSpeed()
+        {
+            Speed = properties.Speed;
         }
         public void SetPooleable(bool isPooleable)
         {

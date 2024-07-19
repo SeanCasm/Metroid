@@ -194,6 +194,7 @@ namespace MetroidDX.Player
         {
             if (!firstAir && enabled)
             {
+                curGroundDis = checkDistance / 2;
                 slopePerp = Vector2.zero;
                 firstAir = true;
                 OnAir();

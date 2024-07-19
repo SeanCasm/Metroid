@@ -23,7 +23,6 @@ namespace MetroidDX.Player
         [SerializeField] float timeForStopRunning = .25f;
         [Header("References")]
         [SerializeField] AudioSource effectsSource;
-        [SerializeField] GameObject ghostPrefab;
         [SerializeField] JumpController jumpController;
         [SerializeField] Shinespark shinespark;
         [SerializeField] HandCannon handCannon;
@@ -40,7 +39,7 @@ namespace MetroidDX.Player
         public GroundState GroundState { get; set; } = GroundState.Stand;
         private GroundState NextState = GroundState.None;
         public Status Status { get; set; } = Status.Normal;
-        public bool IsMoving => xInput != 0;
+        public bool IsMoving => xInput != 0 && currentSpeed != 0;
         public bool IsCrouched => GroundState == GroundState.Crouched;
         public bool IsMorphballed => GroundState == GroundState.Morphball;
         public bool IsStanUp => GroundState == GroundState.Stand;
@@ -51,14 +50,12 @@ namespace MetroidDX.Player
         private bool hasGroundAbove, moonWalkActivated, hasWallInFront;
         public bool CanStick { get; set; } = false;
         public bool LeftLook => transform.eulerAngles.y != 0;
-        Ghost ghost;
         public Rigidbody2D Rigid { get; set; }
         public Action Interactions { get; set; }
         private Aim aim;
         private float moonwalkSpeedDecreaser = 1;
         public float CurrentGravityForce { get; set; } = 1;
         public Vector3 TransformCenter => new(transform.position.x, transform.position.y + spriteRenderer.bounds.extents.y);
-
         public int EnemyBodiesOver { get; set; }
         #endregion
         #region Unity methods
@@ -69,7 +66,6 @@ namespace MetroidDX.Player
             maxSpeed = regularSpeed;
 
             aim = new Aim(CheckAimUp);
-            InitGhost();
         }
         private void OnEnable()
         {
@@ -79,10 +75,7 @@ namespace MetroidDX.Player
         {
             PlayerEvents.current.OnDownflash -= CheckDownKey;
         }
-        private void OnDestroy()
-        {
-            Destroy(ghost.gameObject);
-        }
+
         void Update()
         {
             if (Time.timeScale > 0)
@@ -161,38 +154,20 @@ namespace MetroidDX.Player
             hasWallInFront = groundChecker.CheckWallInFront();
 
             isGrounded = groundChecker.CheckGround(Rigid.velocity.y);
-            if (!isGrounded)
-            {
-                if (IsMoving)
-                    currentSpeed = maxSpeed;
-                else
-                    currentSpeed = 0;
-            }
-            else if (!IsCrouched && IsMoving && isGrounded)
+
+            if (!IsCrouched && IsMoving)
             {
                 IncreaseRunningSpeed(targetSpeed);
                 SetRunningState(currentSpeed);
             }
-            else if (!IsCrouched && (!IsMoving || !IsRunning) && isGrounded)
+            else if (!IsCrouched && (!IsMoving || !IsRunning))
             {
                 DecreaseRunningSpeed(targetSpeed);
                 SetRunningState(currentSpeed);
             }
 
-            if (shinespark.SparkState != ShinesparkState.Spark && !isGrounded)
-                jumpController.OnAir(hasGroundAbove);
-
-            if (jumpController.IsSpinJumping || jumpController.IsDashing)
-                UpdateGhost();
-            else
-                ghost.Disable();
-        }
-        void UpdateGhost()
-        {
-            if (!ghost.gameObject.activeSelf)
-                ghost.UpdatePositionImmediately(spriteRenderer.sprite, false, transform);
-            else
-                ghost.UpdatePosition(spriteRenderer.sprite, false, transform);
+            if (shinespark.SparkState != ShinesparkState.Spark)
+                jumpController.OnAir(hasGroundAbove, isGrounded);
         }
         private void CalculatePhysics()
         {
@@ -213,11 +188,6 @@ namespace MetroidDX.Player
         {
             if (IsMoonwalking)
                 CancelMoonwalk();
-        }
-        void InitGhost()
-        {
-            ghost = Instantiate(ghostPrefab, transform.position, Quaternion.identity, null).GetComponent<Ghost>();
-            ghost.Init(8);
         }
         public void ElevatorExit()
         {
@@ -545,13 +515,7 @@ namespace MetroidDX.Player
             Rigid.bodyType = RigidbodyType2D.Dynamic;
             PlayerControllerInput.instance.Enable();
         }
-        public void StopRun()
-        {
-            if (IsMoving)
-                targetSpeed = regularSpeed;
-            else
-                targetSpeed = 0;
-        }
+        public void StopRun() => targetSpeed = IsMoving ? regularSpeed : 0;
         private void Stun() => StartCoroutine(nameof(WaitForLandOnGroundAfterHurt));
 
         private float GetVelocity() => lastXInput * currentSpeed * moonwalkSpeedDecreaser / movementSlow;
@@ -578,6 +542,10 @@ namespace MetroidDX.Player
                 currentSpeed = Mathf.Lerp(currentSpeed, maxSpeed, elapsedRunningTime / timeForRunning);
                 elapsedRunningTime += Time.deltaTime;
             }
+            else
+            {
+                currentSpeed = maxSpeed;
+            }
         }
         void DecreaseRunningSpeed(float targetSpeed)
         {
@@ -585,6 +553,10 @@ namespace MetroidDX.Player
             {
                 currentSpeed = Mathf.Lerp(currentSpeed, targetSpeed, elapsedRunningTime / timeForStopRunning);
                 elapsedRunningTime += Time.deltaTime;
+            }
+            else
+            {
+                currentSpeed = targetSpeed;
             }
         }
         public void OnRun(InputAction.CallbackContext context)
@@ -715,7 +687,7 @@ namespace MetroidDX.Player
             int value = (int)context.ReadValue<float>();
             xInput = value;
             lastXInput = value;
-            targetSpeed = maxSpeed;
+            targetSpeed = regularSpeed;
             elapsedRunningTime = 0;
             if (Time.timeScale > 0) HorizontalMovement();
             else PlayerControllerInput.instance.AddToUnscaledActions(2, HorizontalMovement);

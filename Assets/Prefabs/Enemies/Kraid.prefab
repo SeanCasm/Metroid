@@ -106,6 +106,8 @@ MonoBehaviour:
     shinespark: 1
     speedBooster: 1
     laser: 1
+    drain: 0
+    poison: 0
 --- !u!1 &219372878814750858
 GameObject:
   m_ObjectHideFlags: 0
@@ -859,6 +861,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6ed7ed16cbea204c90785fb01fdad14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pointToStartCameraSlide: {fileID: 0}
   roomDoors: []
   id: 0
   head: {fileID: 8647211676604036731}
@@ -1476,6 +1479,7 @@ GameObject:
   - component: {fileID: 2959775107807558497}
   - component: {fileID: 8932077309292246495}
   - component: {fileID: 5797161033466010507}
+  - component: {fileID: 7219403464360686019}
   m_Layer: 0
   m_Name: Legs
   m_TagString: Untagged
@@ -1537,7 +1541,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7985c3277c00e1b45865e26ecf1cc7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  claw: {fileID: 5138500866198495872, guid: df765a444e6455f45acd791894730e9a, type: 3}
+  claw: {fileID: 5003932158134971474, guid: df765a444e6455f45acd791894730e9a, type: 3}
+  playerDetector: {fileID: 7219403464360686019}
   shootpointFront1: {fileID: 4663374151987763041}
   shootpointFront2: {fileID: 5446869920219623001}
   shootpointBehind1: {fileID: 4416797980942482954}
@@ -1638,6 +1643,21 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &7219403464360686019
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5826830015350594886}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dad78ba38f70fa45a8110efd4e7c79b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  checkerRatio: 2
+  timeout: 0
+  avoidGround: 1
 --- !u!1 &5826830015491289822
 GameObject:
   m_ObjectHideFlags: 0
@@ -1844,7 +1864,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6cd375daced980349b2a9d32a0cec6cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: 225
+  health: 300
   OnDeath:
     m_PersistentCalls:
       m_Calls:
@@ -1889,6 +1909,8 @@ MonoBehaviour:
     shinespark: 1
     speedBooster: 1
     laser: 0
+    drain: 0
+    poison: 0
   sprites:
   - {fileID: 8204309767945019667}
   - {fileID: 8689653712435404403}

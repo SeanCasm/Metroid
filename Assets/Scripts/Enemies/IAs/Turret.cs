@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
@@ -7,10 +6,9 @@ namespace MetroidDX.Enemies.AI
     public class Turret : MonoBehaviour
     {
         [SerializeField] Transform shooter;
-        Transform player;
+        [SerializeField] PlayerDetector playerDetector;
         Animator animator;
         AudioSource audioSource;
-        Vector2 direction;
         Pool pool;
         void Start()
         {
@@ -18,50 +16,52 @@ namespace MetroidDX.Enemies.AI
             pool = GetComponent<Pool>();
             audioSource = GetComponent<AudioSource>();
         }
-        private void OnTriggerEnter2D(Collider2D other)
+        private void OnEnable()
         {
-            if (other.CompareTag("Player"))
-            {
-                player = other.transform;
-                StartCoroutine(FollowPlayer());
-            }
+            playerDetector.OnDetection += OnPlayerDetected;
+            playerDetector.OnOut += OnPlayerOut;
         }
-        private void OnTriggerExit2D(Collider2D other)
+        private void OnDisable()
         {
-            if (other.CompareTag("Player"))
-            {
-                player = null;
-                StopAllCoroutines();
-            }
+            playerDetector.OnDetection -= OnPlayerDetected;
+            playerDetector.OnOut -= OnPlayerOut;
         }
-        IEnumerator FollowPlayer()
+        void OnPlayerDetected()
         {
-            StartCoroutine(Attack());
-            while (player != null)
+            Vector2 direction = playerDetector.PlayerDirection(transform.position);
+            StartCoroutine(FollowPlayer(direction));
+            StartCoroutine(Attack(direction));
+        }
+        void OnPlayerOut()
+        {
+            StopAllCoroutines();
+        }
+        IEnumerator FollowPlayer(Vector2 direction)
+        {
+            while (playerDetector.IsDetected)
             {
-                direction = player.position - shooter.position;
                 float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
                 Quaternion rotation = Quaternion.AngleAxis(angle, Vector3.forward);
                 shooter.rotation = Quaternion.Slerp(shooter.rotation, rotation, 0.44f);
                 yield return new WaitForSeconds(0.1f);
             }
         }
-        IEnumerator Attack()
+        IEnumerator Attack(Vector2 direction)
         {
-            while (player != null)
+            while (playerDetector.IsDetected)
             {
                 yield return new WaitForSeconds(1);
                 animator.speed = 4;
                 yield return new WaitForSeconds(1);
                 animator.speed = 1;
-                Shoot();
+                Shoot(direction);
             }
             animator.speed = 1;
         }
-        private void Shoot()
+        private void Shoot(Vector2 direction)
         {
             audioSource.Play();
-            pool.EnableNextPoolObject().GetComponent<Weapon>().Direction = direction;
+            pool.EnableNextPoolObject(direction);
         }
     }
 }

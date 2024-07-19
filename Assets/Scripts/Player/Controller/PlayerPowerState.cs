@@ -9,6 +9,11 @@ namespace MetroidDX.Player
         {
             currentPower = PowerState.SpeedBooster;
         }
+        public void GetOutScrewAttack()
+        {
+            if (currentPower == PowerState.ScrewAttack)
+                currentPower = PowerState.None;
+        }
     }
     public enum PowerState
     {

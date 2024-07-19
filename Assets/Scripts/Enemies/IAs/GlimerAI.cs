@@ -7,6 +7,7 @@ namespace MetroidDX.Enemies.AI
         [SerializeField] Pool pool;
         private new void Update()
         {
+
             base.Update();
 
             if (pDetect.IsDetected && base.isGrounded)
@@ -17,36 +18,24 @@ namespace MetroidDX.Enemies.AI
                     base.Flip();
             }
 
-            if (base.isGrounded && jumpState == JumpState.Falling)
+            if (pDetect.IsDetected && base.isGrounded && jumpState == JumpState.Falling)
                 Attack();
 
-            if (base.isGrounded)
-                jumpState = JumpState.None;
-
-            if (!pDetect.IsDetected && base.isGrounded)
-                base.CheckWall();
-
+            base.CheckWall();
+            if (jumpState == JumpState.Jumping && elapsedTime >= .3f)
+            {
+                StopJump();
+                elapsedTime = 0;
+            }
         }
         private void Attack()
         {
             pool.EnableShootpointsNextPoolObject();
         }
-        protected override IEnumerator Jump()
+        protected override void Jump()
         {
-            yield return new WaitForSeconds(idleAfterJump);
-            while (true)
-            {
-                if (firstGround && base.isVisible)
-                {
-                    jumpState = JumpState.Prepared;
-                    yield return new WaitForSeconds(.1f);
-                    base.JumpAnimation();
-                    yield return new WaitForSeconds(.1f);
-                    base.StopJump();
-                }
-                yield return new WaitForSeconds(idleAfterJump);
-                base.StopJump();
-            }
+            jumpState = JumpState.Prepared;
+            JumpAnimation();
         }
     }
 }

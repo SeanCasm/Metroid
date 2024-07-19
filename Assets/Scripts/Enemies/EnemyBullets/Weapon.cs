@@ -18,7 +18,6 @@ namespace MetroidDX.Enemies
         [SerializeField] bool dropeable;
         [SerializeField] DropProbs dropProbs;
         GameObject ImpactPrefab { get => properties.ImpactPrefab; set => properties.ImpactPrefab = value; }
-        public UnityEvent GroundCollision { get => onGroundCollision; set => onGroundCollision = value; }
         public Vector2 ImpactPoint { get; private set; }
         protected Collider2D collider;
         protected bool collided;
@@ -49,6 +48,10 @@ namespace MetroidDX.Enemies
             transform.SetParent(Parent);
             gameObject.SetActive(false);
         }
+        public void AddGroundCollisionListener(UnityAction call)
+        {
+            onGroundCollision.AddListener(call);
+        }
         public void SetRotationAndApplyDirection(Vector3 direction)
         {
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
@@ -69,7 +72,7 @@ namespace MetroidDX.Enemies
                     return;
                 case Utilities.crumbleTag:
                     Vector2 crumbleImpactPoint = GetImpactPoint();
-                    collisionGameObject.GetComponent<CrumbleBlock>().CheckCollision(gameObject.tag, FloorCollision, crumbleImpactPoint);
+                    collisionGameObject.GetComponent<CrumbleBlock>().Break(beamType, FloorCollision, crumbleImpactPoint);
                     return;
                 case Utilities.playerTag:
                     var health = collisionGameObject.GetComponentInParent<Health>();
@@ -124,7 +127,7 @@ namespace MetroidDX.Enemies
         {
             if (!collided)
             {
-                GroundCollision?.Invoke();
+                onGroundCollision?.Invoke();
                 CreateImpact(impactPoint);
             }
             base.BackToGun();

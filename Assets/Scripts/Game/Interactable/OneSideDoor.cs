@@ -5,7 +5,6 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 namespace MetroidDX.Game.Interactable
 {
-    [RequireComponent(typeof(AudioSource))]
     public class OneSideDoor : MonoBehaviour, IInteractable
     {
         [SerializeField] AudioSource audioSource;

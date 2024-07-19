@@ -518,12 +518,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   checkerRatio: 0.32
   timeout: 0
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 256
+  avoidGround: 0
 --- !u!1 &8549007660614956873
 GameObject:
   m_ObjectHideFlags: 0
@@ -581,34 +576,14 @@ MonoBehaviour:
   waterSlowAffected: 1
   detectPlayer: 1
   speed: 0.8
-  attack: {fileID: 0}
+  attack: {fileID: 8300000, guid: cb02964b54c3f8c4ea15652dd7ab24a5, type: 3}
   checkDistance: 0.08
-  damageRate: 0.1
   idleCooldown: 2
-  animationCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 1
-      outSlope: 1
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 1
-      outSlope: 1
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  burnEffect:
+    type: 0
+    duration: 0
+    damageRate: 0
+    damagePerTick: 0
   body: {fileID: 3696549503625762872}
   tail:
   - {fileID: 5165127180630622420}

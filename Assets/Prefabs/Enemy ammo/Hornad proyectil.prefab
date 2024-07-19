@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 3114208148307041605}
   - component: {fileID: 5498820071888639719}
   - component: {fileID: 9154046463297135193}
+  - component: {fileID: 7178768001744552464}
+  - component: {fileID: 2755438003946589244}
   m_Layer: 6
   m_Name: Hornad proyectil
   m_TagString: EnemyBeam
@@ -130,14 +132,14 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3114208148307041601}
-  m_BodyType: 1
+  m_BodyType: 0
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDrag: 0
   m_AngularDrag: 0
-  m_GravityScale: 0
+  m_GravityScale: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -189,3 +191,33 @@ MonoBehaviour:
   timeTillHit: 0.65
   maxTravelDistance: 1.12
   maxAltitude: 0.64
+--- !u!114 &7178768001744552464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3114208148307041601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: 8807432171012179193, guid: 12b787167f766d646a7b7ef0e900527f, type: 3}
+  - {fileID: -4705088488737842112, guid: 12b787167f766d646a7b7ef0e900527f, type: 3}
+  killObject: 0
+--- !u!114 &2755438003946589244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3114208148307041601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6767ced6cbe2a3641aa71ed87642e4da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  impactPrefab: {fileID: 2419283943396570953, guid: 21fe1fefaa742af47b2392a0b0e2db9c, type: 3}

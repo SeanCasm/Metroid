@@ -51,6 +51,10 @@ namespace MetroidDX.Player
             Charge(false);
             FireMode = ShootMode.None;
         }
+        public void ApplyAquaPiercer(bool removeEffect)
+        {
+            pool.UpdateAquaPiercerEffect(removeEffect);
+        }
         public void SetFullCapacity()
         {
             foreach (var item in LimitedAmmo)

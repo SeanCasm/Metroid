@@ -5,6 +5,7 @@ namespace MetroidDX.Enemies
     public class PlayerDetector : MonoBehaviour
     {
         [SerializeField] float checkerRatio, timeout;
+        [SerializeField] bool avoidGround;
         public bool Pause { get; set; }
         public bool IsDetected { get; set; }
         public GameObject Player { get; set; }
@@ -21,7 +22,14 @@ namespace MetroidDX.Enemies
         private void Start()
         {
             Controller = GameEssentials.current.playerController;
-            layerMask = (1 << LayerMask.NameToLayer("Ground")) | (1 << LayerMask.NameToLayer("Player"));
+            if (avoidGround)
+            {
+                layerMask = 1 << LayerMask.NameToLayer("Player");
+            }
+            else
+            {
+                layerMask = (1 << LayerMask.NameToLayer("Ground")) | (1 << LayerMask.NameToLayer("Player"));
+            }
         }
         private void Update()
         {

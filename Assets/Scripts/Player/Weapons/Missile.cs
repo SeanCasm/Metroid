@@ -1,22 +1,42 @@
 using System.Collections;
-using System.Collections.Generic;
-using MetroidDX.Events;
 using UnityEngine;
 namespace MetroidDX.Player.Weapon
 {
     public class Missile : Projectil, IRejectable, IEnemyStunner
     {
-        #region Unity methods
-        new void OnTriggerEnter2D(Collider2D collision)
+        protected override void OnEnable()
         {
-            if (collision.CompareTag(Utilities.groundTag) && beamType == WeaponType.SuperMissile)
-            {
-                GameEvents.instance.MissileImpact(transform.position);
-            }
-            base.OnTriggerEnter2D(collision);
+            base.OnEnable();
+            onWaterInteraction = StartGravityForce;
         }
+        protected override void BackToGun()
+        {
+            base.ResetSpeed();
+            base.BackToGun();
+        }
+        void StartGravityForce(bool applyGravity)
+        {
+            if (applyGravity && gameObject.activeSelf)
+                StartCoroutine(nameof(SetGravity));
+            else
+                StopCoroutine(nameof(SetGravity));
+        }
+        IEnumerator SetGravity()
+        {
+            float timeElapsed = 0;
+            float time = 2;
+            Vector2 initialDirection = Direction;
+            Vector2 targetDirection = Vector2.down;
+            while (timeElapsed < time)
+            {
+                Vector2 newDirection = Vector2.Lerp(initialDirection, targetDirection, timeElapsed / time);
 
-        #endregion
+                Direction = newDirection;
+                yield return null;
+                timeElapsed += Time.deltaTime;
+            }
+            Direction = Vector2.down;
+        }
         public int Stun()
         {
             return 2;

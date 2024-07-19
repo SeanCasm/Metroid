@@ -73,7 +73,7 @@ namespace MetroidDX.Enemies
                 WeaponType.Missile => hittableBy.missiles,
                 WeaponType.SuperMissile => hittableBy.supers,
                 WeaponType.Bomb => hittableBy.bombs,
-                WeaponType.PoweBomb => hittableBy.powerBombs,
+                WeaponType.PowerBomb => hittableBy.powerBombs,
                 WeaponType.Spazer => hittableBy.spazer,
                 _ => false,
             };

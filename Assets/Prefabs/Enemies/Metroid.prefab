@@ -128,10 +128,17 @@ MonoBehaviour:
   detectPlayer: 1
   speed: 1.2
   attack: {fileID: 0}
-  slowAppliedToPlayer: 0.2
-  damageRate: 0.15
   catchRadius: 0.04
-  drainAmount: 2
+  burnEffect:
+    type: 0
+    duration: 0
+    damageRate: 0
+    damagePerTick: 0
+  slowData:
+    slowType: 0
+    MovementSlow: 0.1
+    JumpForceSlow: 2
+    NewGravityForce: 1
   catchPlayer: {fileID: 6805212620810295620}
   playerLayer:
     serializedVersion: 2
@@ -317,12 +324,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   checkerRatio: 1.92
   timeout: 0
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 256
+  avoidGround: 0
 --- !u!1001 &646238331898953985
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -482,7 +484,7 @@ PrefabInstance:
     - target: {fileID: 6190888855320611656, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: m_audioClip
       value: 
-      objectReference: {fileID: 8300000, guid: 202b7c29f90680b44a53907f1dc71bac, type: 3}
+      objectReference: {fileID: 8300000, guid: 2eb45132dfc080b4ea4fec117a1cff88, type: 3}
     - target: {fileID: 9159481578032313437, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: m_Size.x
       value: 0.31

@@ -16,7 +16,6 @@ namespace MetroidDX.Game.Scenario
         }
         void OnTriggerEnter2D(Collider2D other)
         {
-            base.CheckCollisionTag(other.gameObject.tag);
             if (other.gameObject.CompareTag(Utilities.playerTag) && isWaitingForShinesparkCollision)
                 DestroyAfterCollision();
         }

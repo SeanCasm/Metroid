@@ -108,12 +108,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   checkerRatio: 1.12
   timeout: 3
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 256
+  avoidGround: 0
 --- !u!1 &8476584908738832578
 GameObject:
   m_ObjectHideFlags: 0
@@ -281,10 +276,11 @@ MonoBehaviour:
   waterSlowAffected: 1
   detectPlayer: 1
   speed: 0.17
-  attack: {fileID: 0}
+  attack: {fileID: 8300000, guid: 8f22b4586393704458ac20d491ae1e7b, type: 3}
   floorAware: 0.08
   wallAware: 0.045
   fallAware: 0.067
+  rotationTime: 0.1
   groundLayer:
     serializedVersion: 2
     m_Bits: 8

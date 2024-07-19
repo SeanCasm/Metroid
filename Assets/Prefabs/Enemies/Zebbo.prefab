@@ -28,6 +28,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 793589495977094489}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -17.047558, y: -1.1955338, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 0}
@@ -36,7 +37,6 @@ Transform:
   - {fileID: 3121007783968516360}
   - {fileID: 360876474173266884}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1935275639019389975
 SpriteRenderer:
@@ -106,7 +106,6 @@ MonoBehaviour:
   detectPlayer: 0
   speed: 0.64
   attack: {fileID: 0}
-  useAnimator: 0
 --- !u!50 &4543910461388653139
 Rigidbody2D:
   serializedVersion: 4
@@ -277,13 +276,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5301704394361407519}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 407641767222165040}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &7128419840325159585
 BoxCollider2D:
@@ -340,7 +339,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 24300002, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
-  m_audioClip: {fileID: 8300000, guid: 202b7c29f90680b44a53907f1dc71bac, type: 3}
+  m_audioClip: {fileID: 8300000, guid: 58350809538204f45a17f497ae3bf77a, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -442,6 +441,9 @@ MonoBehaviour:
   OnDeath:
     m_PersistentCalls:
       m_Calls: []
+  OnDeathLate:
+    m_PersistentCalls:
+      m_Calls: []
   inv:
     missiles: 0
     supers: 0
@@ -456,6 +458,8 @@ MonoBehaviour:
     shinespark: 0
     speedBooster: 0
     laser: 0
+    drain: 0
+    poison: 0
   invOnFreeze:
     missiles: 0
     supers: 0
@@ -470,6 +474,9 @@ MonoBehaviour:
     shinespark: 0
     speedBooster: 0
     laser: 0
+    drain: 0
+    poison: 0
+  respawn: 1
   dropeable: 1
   dropProbs:
     missilePrb: 0.2
@@ -522,13 +529,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8002042709845723290}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 407641767222165040}
-  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &5357968049858661700
 BoxCollider2D:
