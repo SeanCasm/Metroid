@@ -180,6 +180,7 @@ namespace MetroidDX.Enemies
         }
         protected virtual void DeathAction()
         {
+            OnDeath?.Invoke();
             StartCoroutine(nameof(Dissolve));
         }
 
@@ -187,14 +188,13 @@ namespace MetroidDX.Enemies
         {
             float fade = 1;
             _renderer.material = dissolve;
-            Drop();
             Utilities.SetBehaviours(components, false);
             while (fade > 0)
             {
                 dissolve.SetFloat("_Fade", fade -= Time.deltaTime);
                 yield return null;
             }
-            OnDeath?.Invoke();
+            Drop();
             DestroyOnDeath();
         }
         protected void Drop()

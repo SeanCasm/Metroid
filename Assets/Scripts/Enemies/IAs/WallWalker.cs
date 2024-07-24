@@ -101,12 +101,12 @@ namespace MetroidDX.Enemies.AI
             if (isFalling)
                 return;
 
-            if (transform.eulerAngles.z != 0 && isVisible)
+            if (transform.eulerAngles.z != 0 && IsVisible)
                 Fall();
         }
         private void ReactToCrumbleBlock(Vector2 pos)
         {
-            if (isVisible) Fall();
+            if (IsVisible) Fall();
         }
         private void Fall()
         {

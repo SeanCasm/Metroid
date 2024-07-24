@@ -5,7 +5,7 @@ using MetroidDX.Events;
 
 namespace MetroidDX.Game.Interactable
 {
-    public class Sensor : MonoBehaviour
+    public class Sensor : MonoBehaviour, IVisibleObject
     {
         public bool bossDoor;
         [SerializeField] UnityEvent openEvent, closeEvent;
@@ -36,6 +36,8 @@ namespace MetroidDX.Game.Interactable
                 return "";
             }
         }
+
+        public bool IsVisible { get; set; }
         #region Unity Methods
         protected void Start()
         {
@@ -118,7 +120,8 @@ namespace MetroidDX.Game.Interactable
         public void Open()
         {
             openEvent.Invoke();
-            audioSource.PlayOneShot(clip);
+            if (IsVisible)
+                audioSource.PlayOneShot(clip);
         }
         void UnlockDoorAtOpenning()
         {
@@ -133,7 +136,8 @@ namespace MetroidDX.Game.Interactable
         }
         void PlayClosingAudioDelayed()
         {
-            audioSource.PlayOneShot(clip2);
+            if (IsVisible)
+                audioSource.PlayOneShot(clip2);
         }
         void Closed()
         {
@@ -142,6 +146,14 @@ namespace MetroidDX.Game.Interactable
         {
             if (weaponHint)
                 Destroy(weaponHint.gameObject);
+        }
+        private void OnBecameVisible()
+        {
+            IsVisible = true;
+        }
+        private void OnBecameInvisible()
+        {
+            IsVisible = false;
         }
     }
 }

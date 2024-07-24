@@ -33,7 +33,7 @@ namespace MetroidDX.Enemies
         }
         private void Update()
         {
-            if (!Pause)
+            if (!Pause && Controller != null)
             {
                 if (Vector2.Distance(Controller.TransformCenter, transform.position) <= checkerRatio)
                 {

@@ -356,6 +356,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6aabb4fe0ab73e40a81e1540b8d30db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  supplyText: {fileID: 0}
+  audioSource: {fileID: 0}
 --- !u!114 &36190887
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13619,7 +13621,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 100/100
+  m_text: 50/50
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e0bc7316b831895409af05f5b6d1fe8a, type: 2}
   m_sharedMaterial: {fileID: -2505632746982689885, guid: e0bc7316b831895409af05f5b6d1fe8a, type: 2}
@@ -17321,6 +17323,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6aabb4fe0ab73e40a81e1540b8d30db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  supplyText: {fileID: 885079051}
+  audioSource: {fileID: 1144712880}
 --- !u!114 &1144712873
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17514,7 +17518,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 24300002, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
-  m_audioClip: {fileID: 8300000, guid: 0b678a875ea4f8f4abd4c2daca321006, type: 3}
+  m_audioClip: {fileID: 8300000, guid: 18f76b215a5681f4d8a62a581a7bd348, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -27245,6 +27249,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6aabb4fe0ab73e40a81e1540b8d30db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  supplyText: {fileID: 0}
+  audioSource: {fileID: 0}
 --- !u!114 &2004866395
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28659,10 +28665,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
-        m_MethodName: Play
-        m_Mode: 1
+      - m_Target: {fileID: 1728978596}
+        m_TargetAssemblyTypeName: MetroidDX.Game.UI.NotesMenu, Assembly-CSharp
+        m_MethodName: UpdatePanel
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -29133,11 +29139,23 @@ PrefabInstance:
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: supplyTextUpdate.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
       propertyPath: enableHealthReserve.m_PersistentCalls.m_Calls.Array.size
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: onceSupplyTextUpdate.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
       propertyPath: supplyTextChange.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1144712872}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: supplyTextUpdate.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1144712872}
     - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
@@ -29157,6 +29175,18 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 541367679}
     - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: supplyTextUpdate.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: onceSupplyTextUpdate.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1144712872}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: supplyTextUpdate.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: UpdateText
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
       propertyPath: enableHealthReserve.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
@@ -29171,6 +29201,18 @@ PrefabInstance:
     - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
       propertyPath: enableHealthReserve.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: SetButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: onceSupplyTextUpdate.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: onceSupplyTextUpdate.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TextUpdate
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: supplyTextUpdate.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MetroidDX.Game.UI.Supply, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
       propertyPath: enableHealthReserve.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -29189,8 +29231,16 @@ PrefabInstance:
       value: 105
       objectReference: {fileID: 0}
     - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: onceSupplyTextUpdate.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MetroidDX.Game.UI.Supply, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
       propertyPath: enableHealthReserve.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: supplyTextUpdate.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
       propertyPath: enableHealthReserve.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -29198,6 +29248,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
       propertyPath: enableHealthReserve.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 210899530, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}
+      propertyPath: onceSupplyTextUpdate.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 1086071663, guid: ff0dfbd5da8619a49bc4f9b08a3622da, type: 3}

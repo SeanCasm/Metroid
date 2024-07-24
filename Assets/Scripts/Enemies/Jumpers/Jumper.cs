@@ -1,57 +1,118 @@
-using System.Collections;
+using System;
+using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
     public class Jumper : EnemyBase
     {
-        [SerializeField] LayerMask groundLayer;
 
         [SerializeField] protected float wallDistance;
         [SerializeField] protected float groundDistance;
         [SerializeField] protected float groundCheckWidth;
         [SerializeField] float wallEdgeOffset;
-        [SerializeField] protected float jumpForce = 2f;
+        [SerializeField] float jumpHeight = 0.16f;
+        [SerializeField] float jumpDistance = 0.32f;
+        [SerializeField] float jumpDuration = 1f;
         [SerializeField] protected float idleAfterJump = 3f;
         [SerializeField] protected bool facingRight = true;
+        [SerializeField] LayerMask groundLayer;
+        [SerializeField] protected Transform fallCheckPoint;
         protected Collider2D hurtbox;
-        protected float dir, elapsedTime;
-        protected bool isGrounded = true, firstGround;
+        protected float direction, elapsedTime;
+        protected bool isGrounded = true, firstGroundTouch;
+        private Vector2 startPosition;
         protected JumpState jumpState = JumpState.None;
+        protected Action onFirstGroundTouching;
         protected void Start()
         {
-            dir = facingRight ? 1 : -1;
+            direction = facingRight ? 1 : -1;
             hurtbox = transform.Find("HurtBox").GetComponent<Collider2D>();
         }
         protected virtual void JumpAnimation()
         {
-            Rigid.gravityScale = 1;
+            startPosition = Rigid.position;
             base.PlayAttackClip();
             jumpState = JumpState.Jumping;
-            isGrounded = firstGround = false;
         }
         protected void Update()
         {
-            if (jumpState == JumpState.Falling || jumpState == JumpState.None)
-                isGrounded = CheckGround();
+            CheckWall();
+            switch (jumpState)
+            {
+                case JumpState.None:
+                    isGrounded = CheckGround();
+                    elapsedTime += Time.deltaTime;
+                    if (elapsedTime >= idleAfterJump && IsVisible && isGrounded)
+                        Jump();
+                    break;
+                case JumpState.Prepared:
+                    firstGroundTouch = isGrounded = false;
+                    break;
+                case JumpState.Jumping:
+                    firstGroundTouch = isGrounded = false;
+                    PerformJump();
+                    break;
+                case JumpState.Falling:
+                    PerformFall();
+                    break;
+            }
+        }
+        protected void LateUpdate()
+        {
+            Anim.SetBool("isGrounded", isGrounded && jumpState == JumpState.None);
+        }
+        void PerformFall()
+        {
+            (bool hasFloorBelow, float yPoint) = GetGroundOnFall(fallCheckPoint.position);
+            isGrounded = hasFloorBelow;
+            if (hasFloorBelow)
+            {
+                Rigid.velocity = Vector2.zero;
+                Rigid.bodyType = RigidbodyType2D.Kinematic;
+                transform.position = new(transform.position.x, yPoint);
+                jumpState = JumpState.None;
+            }
             else
-                isGrounded = false;
+            {
+                Rigid.gravityScale = CurrentGravityForce;
+                Rigid.bodyType = RigidbodyType2D.Dynamic;
+            }
 
+        }
+        void PerformJump()
+        {
             elapsedTime += Time.deltaTime;
-            if (elapsedTime >= idleAfterJump && isVisible && isGrounded)
-                Jump();
-            if (elapsedTime >= idleAfterJump)
-                elapsedTime = 0;
+            float t = elapsedTime / jumpDuration;
+            if (t >= 1)
+            {
+                t = 1;
+                StopJump();
+                return;
+            }
+            float x = Mathf.Lerp(0, jumpDistance, t);
+            float y = jumpHeight * 4 * t * (1 - t);
+            Rigid.MovePosition(new Vector2(startPosition.x + x * direction, startPosition.y + y));
         }
         protected virtual void Jump()
         {
-
+            Anim.SetTrigger("Jump");
+            jumpState = JumpState.Prepared;
+            elapsedTime = 0;
         }
-        protected virtual void StopJump() => jumpState = JumpState.Falling;
+        protected virtual void StopJump()
+        {
+            jumpState = JumpState.Falling;
+            elapsedTime = 0;
+        }
         protected virtual void Flip()
         {
             facingRight = !facingRight;
-            dir *= -1;
-            CurrentSpeed = speed;
+            direction *= -1;
+        }
+        (bool, float) GetGroundOnFall(Vector2 targetPosition)
+        {
+            var hit = Physics2D.Raycast(targetPosition, Vector2.down, .04f, groundLayer);
+            return (hit.collider != null, hit.point.y);
         }
         protected bool CheckGround()
         {
@@ -76,21 +137,21 @@ namespace MetroidDX.Enemies.AI
             isGrounded = groundHit.collider != null;
             if (isGrounded)
             {
-                if (!firstGround)
+                if (!firstGroundTouch)
                 {
                     transform.position = groundHit.point;
-                    firstGround = true;
+                    firstGroundTouch = true;
+                    onFirstGroundTouching?.Invoke();
                     jumpState = JumpState.None;
                 }
                 Rigid.velocity = Vector2.zero;
-                Rigid.gravityScale = 0;
             }
             return isGrounded;
         }
-        protected void CheckWall()
+        bool CheckWall()
         {
             Vector2 boxCastOrigin = new Vector2(
-                hurtbox.bounds.center.x + hurtbox.bounds.extents.x * dir
+                hurtbox.bounds.center.x + hurtbox.bounds.extents.x * direction
                 , hurtbox.bounds.center.y
             );
 
@@ -98,7 +159,7 @@ namespace MetroidDX.Enemies.AI
                 boxCastOrigin,
                 new Vector2(wallDistance, hurtbox.bounds.size.y - wallEdgeOffset),
                 0f,
-                new Vector2(dir, 0),
+                new Vector2(direction, 0),
                 wallDistance,
                 groundLayer
             );
@@ -106,34 +167,27 @@ namespace MetroidDX.Enemies.AI
             float wallAngle = Vector2.Angle(wallHit.normal, Vector2.up);
             bool wallInFront = wallHit && Mathf.RoundToInt(wallAngle) == 90 && wallHit.point.y > boxCastOrigin.y - wallDistance;
             if (wallInFront)
-            {
-                CurrentSpeed = 0;
-                Flip();
-            }
-
+                if (isGrounded)
+                    Flip();
+                else
+                    StopJump();
 #if UNITY_EDITOR
 
             Vector2 topLeft = boxCastOrigin + new Vector2(0, (hurtbox.bounds.size.y - wallEdgeOffset) * 0.5f);
             Vector2 bottomLeft = boxCastOrigin - new Vector2(0, (hurtbox.bounds.size.y - wallEdgeOffset) * 0.5f);
-            Vector2 topRight = topLeft + new Vector2(wallDistance * dir, 0);
-            Vector2 bottomRight = bottomLeft + new Vector2(wallDistance * dir, 0);
+            Vector2 topRight = topLeft + new Vector2(wallDistance * direction, 0);
+            Vector2 bottomRight = bottomLeft + new Vector2(wallDistance * direction, 0);
 
             Debug.DrawRay(topLeft, topRight - topLeft, Color.red);
             Debug.DrawRay(topRight, bottomRight - topRight, Color.red);
             Debug.DrawRay(bottomRight, bottomLeft - bottomRight, Color.red);
             Debug.DrawRay(bottomLeft, topLeft - bottomLeft, Color.red);
 #endif
-        }
-        protected void FixedUpdate()
-        {
-            if (jumpState == JumpState.Jumping)
-                base.SetVelocity(new Vector2(CurrentSpeed * dir * slow, jumpForce * slow));
-            else if (isGrounded && jumpState == JumpState.None)
-                base.SetVelocity(Vector2.zero);
+            return wallInFront;
         }
         protected enum JumpState
         {
-            Jumping, Falling, Prepared, None
+            Jumping, Prepared, Falling, None
         }
     }
 }

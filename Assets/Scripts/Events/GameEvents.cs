@@ -4,6 +4,7 @@ using UnityEngine;
 using System;
 using MetroidDX.Game.Map;
 using MetroidDX.Data;
+using MetroidDX.Player;
 
 namespace MetroidDX.Events
 {
@@ -28,7 +29,7 @@ namespace MetroidDX.Events
         public event Action OnItemPickUp;
         public event Action<bool> OnShinespark;
         public event Action<string, int, int> OnUpdateAmmo;
-        public event Action<int, int, int> OnUpdateHealth;
+        public event Action<int, HealthStats> OnUpdateHealth;
         public event Action<string, bool> OnUpdateAmmoSelection;
         public event Action<MiniMap> OnMapUpdate;
         public event Action<CurrentZone> OnRoomChange;
@@ -90,9 +91,9 @@ namespace MetroidDX.Events
         {
             OnUpdateAmmo?.Invoke(ammunitionName, amount, maxAmmo);
         }
-        public void UpdateHealth(int health, int rounds, int healthRound)
+        public void UpdateHealth(int health, HealthStats playerHealthStats)
         {
-            OnUpdateHealth?.Invoke(health, rounds, healthRound);
+            OnUpdateHealth?.Invoke(health, playerHealthStats);
         }
         public void Shinespark(bool enabled)
         {

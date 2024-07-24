@@ -1,7 +1,7 @@
 using UnityEngine;
 namespace MetroidDX.Enemies
 {
-    public class EnemyBase : MonoBehaviour, ISlowable
+    public class EnemyBase : MonoBehaviour, ISlowable, IVisibleObject
     {
         [Header("Enemy behaviour")]
         [SerializeField] protected bool waterSlowAffected = true;
@@ -14,7 +14,7 @@ namespace MetroidDX.Enemies
         public Rigidbody2D Rigid { get; set; }
         protected EnemyHealth myHealth;
         protected PlayerDetector pDetect;
-        protected bool isVisible;
+        public bool IsVisible { get; set; }
         protected bool IsUsingAnimator { get; private set; }
         protected float CurrentSpeed { get; set; }
         protected bool IsMoving => CurrentSpeed != 0;
@@ -22,7 +22,7 @@ namespace MetroidDX.Enemies
         public float CurrentGravityForce { get; set; } = 1;
         public int EnemyBodiesOver { get => throw new System.NotImplementedException(); set => throw new System.NotImplementedException(); }
 
-        protected float slow = 1;
+        protected float movementSlow = 1;
         private AudioSource audioSource;
         protected virtual void Awake()
         {
@@ -39,13 +39,13 @@ namespace MetroidDX.Enemies
         }
         protected void OnBecameVisible()
         {
-            isVisible = true;
+            IsVisible = true;
             if (IsUsingAnimator)
-                Anim.speed = slow;
+                Anim.speed = movementSlow;
         }
         protected void OnBecameInvisible()
         {
-            isVisible = false;
+            IsVisible = false;
             if (IsUsingAnimator)
                 Anim.speed = 0;
         }
@@ -67,13 +67,11 @@ namespace MetroidDX.Enemies
         {
             if (waterSlowAffected && newSlow.IsLiquidSlowType)
             {
-                float slow = newSlow.MovementSlow;
-                if (IsUsingAnimator)
-                    Anim.speed -= slow;
-                this.slow -= slow;
-                CurrentGravityForce -= slow;
-                if (this.slow < 1) this.slow = 1;
-                if (CurrentGravityForce < 1) CurrentGravityForce = 1;
+                movementSlow += newSlow.MovementSlow;
+                if (movementSlow > 1 && IsUsingAnimator)
+                    Anim.speed = .65f;
+
+                CurrentGravityForce = newSlow.NewGravityForce;
             }
         }
         protected void SetVelocity(Vector2 newSpeed)
@@ -93,9 +91,15 @@ namespace MetroidDX.Enemies
         {
             if (waterSlowAffected && slow.IsLiquidSlowType)
             {
-                if (IsUsingAnimator)
-                    Anim.speed = 1;
-                CurrentGravityForce = slow.MovementSlow = 1;
+                movementSlow -= slow.MovementSlow;
+
+                CurrentGravityForce = 1;
+                if (movementSlow <= 1)
+                {
+                    if (IsUsingAnimator)
+                        Anim.speed = 1;
+                    movementSlow = 1;
+                }
             }
         }
     }

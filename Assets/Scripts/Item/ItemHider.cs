@@ -14,7 +14,6 @@ namespace MetroidDX.Game.Scenario.Items
         private void Start()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
-            ShowItem(false);
         }
         private void OnTriggerEnter2D(Collider2D other)
         {

@@ -9,10 +9,10 @@ namespace MetroidDX.Game.Scenario
         private PlayerHealth playerHealth;
         new void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.CompareTag("Player"))
+            if (other.CompareTag(Utilities.playerTag))
             {
                 bool hasHealth = other.transform.root.TryGetComponent(out playerHealth);
-                if (!hasHealth || playerHealth.HasMaxHealth)
+                if (!hasHealth || playerHealth.stats.HasMaxHealth())
                     return;
 
                 base.OnTriggerEnter2D(other);
@@ -29,9 +29,9 @@ namespace MetroidDX.Game.Scenario
             yield return new WaitForSeconds(StartAudioLenght);
             while (true)
             {
-                playerHealth.Add(1);
+                bool hasMaxHealth = playerHealth.Add(1);
                 yield return new WaitForSeconds(.025f);
-                if (playerHealth.HasMaxHealth)
+                if (hasMaxHealth)
                     break;
             }
             yield return new WaitForSeconds(.25f);

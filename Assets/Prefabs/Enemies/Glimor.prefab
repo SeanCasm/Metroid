@@ -10,11 +10,11 @@ GameObject:
   m_Component:
   - component: {fileID: 4739451304565047195}
   - component: {fileID: 4898421282547232307}
-  - component: {fileID: 8364670523109072443}
   - component: {fileID: 7625970908505850953}
   - component: {fileID: 1499643599034437265}
   - component: {fileID: 9203089193683811289}
   - component: {fileID: 1998136085163635228}
+  - component: {fileID: 8494139567161530445}
   m_Layer: 9
   m_Name: Glimor
   m_TagString: Untagged
@@ -44,6 +44,7 @@ Transform:
   - {fileID: 2996014002603272443}
   - {fileID: 765522567109397344}
   - {fileID: 1098370612968733196}
+  - {fileID: 3514014148037595255}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &4898421282547232307
@@ -98,27 +99,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &8364670523109072443
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1442054621592579581}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  frameRate: 6
-  sprites:
-  - {fileID: 972372387, guid: 964c9d3971d6655479fae6c7f0a3918f, type: 3}
-  - {fileID: -386649475, guid: 964c9d3971d6655479fae6c7f0a3918f, type: 3}
-  - {fileID: -1576168910, guid: 964c9d3971d6655479fae6c7f0a3918f, type: 3}
-  - {fileID: 330029617, guid: 964c9d3971d6655479fae6c7f0a3918f, type: 3}
-  - {fileID: -144945540, guid: 964c9d3971d6655479fae6c7f0a3918f, type: 3}
-  - {fileID: 205639829, guid: 964c9d3971d6655479fae6c7f0a3918f, type: 3}
-  killObject: 0
 --- !u!114 &7625970908505850953
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -135,16 +115,19 @@ MonoBehaviour:
   detectPlayer: 1
   speed: 1
   attack: {fileID: 8300000, guid: 17723d71c4378ad4ea1ca6fd45c85464, type: 3}
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  wallDistance: 0.15
+  wallDistance: 0.08
   groundDistance: 0.08
   groundCheckWidth: 0
   wallEdgeOffset: 0.04
-  jumpForce: 1.25
+  jumpHeight: 0.48
+  jumpDistance: 0.64
+  jumpDuration: 1
   idleAfterJump: 2
   facingRight: 1
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  fallCheckPoint: {fileID: 3514014148037595255}
   pool: {fileID: 1998136085163635228}
 --- !u!50 &1499643599034437265
 Rigidbody2D:
@@ -154,14 +137,14 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1442054621592579581}
-  m_BodyType: 0
+  m_BodyType: 1
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDrag: 0
   m_AngularDrag: 0
-  m_GravityScale: 0
+  m_GravityScale: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -291,6 +274,27 @@ MonoBehaviour:
   - {fileID: 765522567109397344}
   - {fileID: 1098370612968733196}
   poolSize: 6
+--- !u!95 &8494139567161530445
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1442054621592579581}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 0d7deb00060377d40adf73dd0b1a2e87, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2531876741910346114
 GameObject:
   m_ObjectHideFlags: 0
@@ -520,6 +524,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   damage: 30
   stunProb: 0.2
+--- !u!1 &3756844546672654697
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3514014148037595255}
+  m_Layer: 9
+  m_Name: groundcheck
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3514014148037595255
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3756844546672654697}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.08, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4739451304565047195}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4973094155124325348
 GameObject:
   m_ObjectHideFlags: 0
@@ -1052,17 +1087,37 @@ PrefabInstance:
       value: 0.19
       objectReference: {fileID: 0}
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: OnDeath.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: onFreeze.m_PersistentCalls.m_Calls.Array.size
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: OnDeath.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: onFreeze.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: OnDeath.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1499643599034437265}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: onFreeze.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 2781545699610675976}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: OnDeath.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: OnDeath.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: set_simulated
+      objectReference: {fileID: 0}
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: onFreeze.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -1072,8 +1127,16 @@ PrefabInstance:
       value: SetActive
       objectReference: {fileID: 0}
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: OnDeath.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UnityEngine.Rigidbody2D, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: onFreeze.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
+      propertyPath: OnDeath.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 5999238706005282191, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       propertyPath: onFreeze.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName

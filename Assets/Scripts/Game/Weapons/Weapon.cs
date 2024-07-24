@@ -10,12 +10,11 @@ namespace MetroidDX.Player.Weapon
         [SerializeField] protected int tier;
 
         public int weaponTier => tier;
-        protected bool collided, isVisible = true;
+        protected bool collided;
         protected Collider2D collider;
         public WeaponType BeamType => beamType;
         protected void Start()
         {
-            isVisible = true;
             collider = GetComponent<Collider2D>();
         }
         protected override void OnEnable()
@@ -29,7 +28,7 @@ namespace MetroidDX.Player.Weapon
 
         protected override void BackToGun()
         {
-            if (!collided && isVisible)
+            if (!collided && IsVisible)
                 CreateImpact(transform.position);
             collided = true;
             base.BackToGun();
@@ -140,6 +139,15 @@ namespace MetroidDX.Player.Weapon
             if (parent != null)
                 transform.eulerAngles = parent.eulerAngles;
             transform.SetParent(null);
+        }
+        protected void OnBecameVisible()
+        {
+            IsVisible = true;
+        }
+        protected void OnBecameInvisible()
+        {
+            IsVisible = false;
+            if (!collided) BackToGun();
         }
     }
 }

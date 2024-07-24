@@ -6,19 +6,20 @@ using UnityEngine;
 namespace MetroidDX.Game.Scenario
 {
     [RequireComponent(typeof(LinearInterpolation))]
-    public class Liquid : GroundElement, Ix
+    public class Liquid : GroundElement, Ix, IVisibleObject
     {
         [SerializeField] bool waves;
         [SerializeField, Range(0, .16f)] float distance = .03f;
         [SerializeField, Range(0, 10)] float time = .5f;
         [SerializeField] GameObject liquidSplash;
-        [SerializeField] AudioSource audioSource;
+        [SerializeField] AudioSource splashAudioSource, liquidAudioSource;
         private LinearInterpolation linearInerpolation;
         protected bool playerInside;
-        float startTime;
+
+        public bool IsVisible { get; set; }
+
         protected void Start()
         {
-            startTime = Time.time;
             if (waves)
             {
                 linearInerpolation = GetComponent<LinearInterpolation>();
@@ -102,20 +103,21 @@ namespace MetroidDX.Game.Scenario
         }
         void CreateSplashOut(Collider2D collider2D)
         {
+            if (!IsVisible)
+                return;
             float y = liquidSplash.transform.position.y;
-            if (collider2D.transform.position.y >= y)
-            {
-                audioSource.Play();
-                InstantiateSplash(collider2D.transform.position.x, y);
-            }
+            splashAudioSource.Play();
+            InstantiateSplash(collider2D.transform.position.x, y);
         }
         void CreateSplashIn(Collider2D collider2D)
         {
-            float y = liquidSplash.transform.position.y;
-            if (y <= .1 && collider2D.transform.position.y >= y)
+            if (!IsVisible)
+                return;
+            float yVelocity = collider2D.attachedRigidbody.velocity.y;
+            if (yVelocity <= -1f)
             {
-                audioSource.Play();
-                InstantiateSplash(collider2D.transform.position.x, y);
+                splashAudioSource.Play();
+                InstantiateSplash(collider2D.transform.position.x, liquidSplash.transform.position.y);
             }
         }
         void InstantiateSplash(float xPosition, float yPosition)
@@ -146,6 +148,16 @@ namespace MetroidDX.Game.Scenario
             Vector2 initial = transform.position;
             Vector2 target = transform.position + Vector3.up * distance;
             linearInerpolation.StartTransformInterpolation(initial, target, time, StartWaves);
+        }
+        protected void OnBecameVisible()
+        {
+            IsVisible = true;
+            liquidAudioSource.mute = false;
+        }
+        protected void OnBecameInvisible()
+        {
+            IsVisible = false;
+            liquidAudioSource.mute = true;
         }
     }
 }

@@ -28,35 +28,35 @@ namespace MetroidDX.Enemies.AI
         }
         void OnPlayerDetected()
         {
-            Vector2 direction = playerDetector.PlayerDirection(transform.position);
-            StartCoroutine(FollowPlayer(direction));
-            StartCoroutine(Attack(direction));
+            StartCoroutine(FollowPlayer());
         }
         void OnPlayerOut()
         {
             StopAllCoroutines();
         }
-        IEnumerator FollowPlayer(Vector2 direction)
+        IEnumerator FollowPlayer()
         {
+            float elapsedTime = 0;
             while (playerDetector.IsDetected)
             {
+                Vector2 direction = playerDetector.PlayerDirection(transform.position);
                 float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
                 Quaternion rotation = Quaternion.AngleAxis(angle, Vector3.forward);
                 shooter.rotation = Quaternion.Slerp(shooter.rotation, rotation, 0.44f);
                 yield return new WaitForSeconds(0.1f);
+                elapsedTime += .1f;
+                if (elapsedTime >= 2)
+                {
+                    animator.speed = 1;
+                    Shoot(direction);
+                    elapsedTime = 0;
+                }
+                else
+                if (elapsedTime >= 1)
+                {
+                    animator.speed = 4;
+                }
             }
-        }
-        IEnumerator Attack(Vector2 direction)
-        {
-            while (playerDetector.IsDetected)
-            {
-                yield return new WaitForSeconds(1);
-                animator.speed = 4;
-                yield return new WaitForSeconds(1);
-                animator.speed = 1;
-                Shoot(direction);
-            }
-            animator.speed = 1;
         }
         private void Shoot(Vector2 direction)
         {

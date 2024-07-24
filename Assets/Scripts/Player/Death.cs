@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using MetroidDX.Events;
 using MetroidDX.Game.UI;
 using MetroidDX.Game.UI.Animations;
@@ -11,23 +10,11 @@ namespace MetroidDX.Player
 {
     public class Death : MonoBehaviour
     {
-        public static Death current;
         [SerializeField] float startAnimationTime = 3f;
         [SerializeField] SkinSwapper skinSwappper;
         [SerializeField] MetroidDX.Game.Scenes.GameScene gameScene;
-        [SerializeField] UnityEvent deathStart, deathEnd;
-        private int deathS = Animator.StringToHash("Death_start");
-        private int deathE = Animator.StringToHash("Death_end");
-        private Animator anim;
-        private Suit currentSuitClone;
-        private SpriteRenderer spriteRenderer;
-
-        private void Start()
-        {
-            current = this;
-            spriteRenderer = GetComponent<SpriteRenderer>();
-            anim = GetComponent<Animator>();
-        }
+        [SerializeField] UnityEvent deathStart;
+        [SerializeField] AudioClip deathClip;
         private void OnEnable()
         {
             PlayerEvents.current.OnPlayerDeathStart += StartAnimation;
@@ -36,17 +23,8 @@ namespace MetroidDX.Player
         {
             PlayerEvents.current.OnPlayerDeathStart -= StartAnimation;
         }
-        void LateUpdate()
-        {
-            if (currentSuitClone != null)
-            {
-                int index = int.Parse(spriteRenderer.sprite.name);
-                spriteRenderer.sprite = currentSuitClone.deathSprites[index];
-            }
-        }
         private void StartAnimation()
         {
-            currentSuitClone = Instantiate(skinSwappper.CurrentSuit);
             PlayerControllerInput.instance.Disable();
             Pause.current.Disable();
             HandCannonInput.instance.Disable();
@@ -55,22 +33,60 @@ namespace MetroidDX.Player
             Vector3 newPos = parent.transform.position;
             transform.SetParent(null);
             transform.localPosition = newPos;
-            Destroy(parent);
-
+            for (int i = 0; i < transform.childCount; i++)
+                Destroy(transform.GetChild(i).gameObject);
 
             deathStart?.Invoke();
             FadeAnimationWorld.instance.StartFadeIn();
-            anim.Rebind();
-            anim.speed = 1;
-            anim.updateMode = AnimatorUpdateMode.UnscaledTime;
-            anim.Play(deathS, 0, 0);
+            SetupAudioSource();
+            var currentAnimator = SetupAnimator();
+            var (spriteRenderer, currentSuit) = SetupAnimation();
+            StartCoroutine(StartDeathAnimation(currentAnimator));
+            StartCoroutine(RunAnimation(spriteRenderer, currentSuit));
+            Destroy(parent);
             Time.timeScale = 0;
-            StartCoroutine(nameof(StartDeathEndAnimation));
         }
-        IEnumerator StartDeathEndAnimation()
+        void SetupAudioSource()
         {
+            var source = GetComponent<AudioSource>();
+            source.Stop();
+            source.loop = false;
+            source.clip = deathClip;
+
+            source.Play();
+        }
+        (SpriteRenderer, Suit) SetupAnimation()
+        {
+            Suit currentSuitClone = Instantiate(skinSwappper.CurrentSuit);
+            var renderer = GetComponent<SpriteRenderer>();
+            return (renderer, currentSuitClone);
+        }
+        Animator SetupAnimator()
+        {
+            var currentAnimator = GetComponent<Animator>();
+            currentAnimator.Rebind();
+            currentAnimator.SetTrigger("Hitted");
+            currentAnimator.updateMode = AnimatorUpdateMode.UnscaledTime;
+            return currentAnimator;
+        }
+        IEnumerator RunAnimation(SpriteRenderer spriteRenderer, Suit currentSuit)
+        {
+            while (true)
+            {
+                int index = int.Parse(spriteRenderer.sprite.name);
+                spriteRenderer.sprite = currentSuit.deathSprites[index];
+                yield return null;
+            }
+        }
+        IEnumerator StartDeathAnimation(Animator animator)
+        {
+            yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= .9f);
+            animator.speed = 0;
+            animator.Play("Death_start", 0, 0);
+            animator.speed = 1;
             yield return new WaitForSecondsRealtime(startAnimationTime);
-            anim.Play(deathE);
+            animator.speed = 1;
+            animator.Play("Death_end", 0, 0);
         }
         private void Animation_Finished()
         {
@@ -80,7 +96,6 @@ namespace MetroidDX.Player
         {
             var audio = GetComponent<AudioSource>();
             yield return new WaitUntil(() => !audio.isPlaying);
-            deathEnd?.Invoke();
             gameScene.LoadRetryScene();
         }
     }

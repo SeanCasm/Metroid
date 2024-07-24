@@ -97,7 +97,7 @@ namespace MetroidDX.Player
             return groundCheck.CheckWallInFront(transform.right);
         }
 
-        public bool CheckGround(float yVelocity)
+        public bool CheckGround(Rigidbody2D rigid)
         {
             Vector2 hurtboxMid = groundCheck.GetHurtboxMid();
             Vector2 frontRay = new(capsule.bounds.center.x + frontRayXOrigin * transform.right.x, capsule.bounds.min.y + .016f);
@@ -123,7 +123,7 @@ namespace MetroidDX.Player
             Debug.DrawRay(hurtboxMid - boxSize / 2f, Vector2.up * boxSize.y, Color.green);
             Debug.DrawRay(hurtboxMid + boxSize / 2f, Vector2.down * boxSize.y, Color.green);
 #endif
-            bool isTouchingGround = groundHit.collider && yVelocity < .01f;
+            bool isTouchingGround = groundHit.collider;
             if (!isTouchingGround)
                 firstTouchingGround = false;
 
@@ -149,7 +149,8 @@ namespace MetroidDX.Player
                 if (frontGroundAngle != midGroundAngle && middleHit.collider && frontHit.collider)
                 {
                     slopePerp = frontSlopePerp;
-                    FirstGroundTouching(GetHitYPoint(frontHit));
+                    rigid.velocity = new(rigid.velocity.x, 0);
+                    transform.position = new Vector3(transform.position.x, frontHit.point.y);
                 }
                 FirstGroundTouching(GetHitYPoint(groundHit));
                 onSlope = midGroundAngle != 0;

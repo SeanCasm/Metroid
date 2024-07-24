@@ -9,6 +9,7 @@ namespace MetroidDX.Game.Interactable
     public class SaveStation : MonoBehaviour
     {
         [SerializeField] Transform spawn;
+        [SerializeField] AudioClip saveClip, loopClip;
         private AudioSource audioSource;
         private Animator anim;
         private string sectorName;
@@ -32,7 +33,10 @@ namespace MetroidDX.Game.Interactable
                 PlayerController p = col.GetComponentInParent<PlayerController>();
                 if (!p.IsMorphballed)
                 {
+                    Time.timeScale = 0;
                     isAvailable = false;
+                    audioSource.loop = false;
+                    audioSource.clip = saveClip;
                     p.OnSave(spawn.position, audioSource.clip.length);
                     StartCoroutine(OnSaveStation(p));
                 }
@@ -57,6 +61,9 @@ namespace MetroidDX.Game.Interactable
                 GameEssentials.current.handCannon
             );
             yield return new WaitWhile(() => audioSource.isPlaying);
+            audioSource.clip = loopClip;
+            audioSource.loop = true;
+            audioSource.Play();
             anim.SetTrigger("End");
         }
         #region Private methods

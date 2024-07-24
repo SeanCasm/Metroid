@@ -4,18 +4,20 @@ using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Game.Scenario
 {
-    public class Laser : MonoBehaviour, IInteractable
+    public class Laser : MonoBehaviour, IInteractable, IVisibleObject
     {
         [SerializeField] float activeTime = 3;
         [SerializeField] bool permaActive;
         [SerializeField] Animator animator;
         [SerializeField] SpriteRenderer spriteRenderer;
         [SerializeField] BoxCollider2D box;
+        [SerializeField] AudioSource audioSource;
         [SerializeField] BurnEffect burnEffect;
         [Tooltip("Loopable pattern list")]
         [SerializeField] List<Position> pattern = new();
         [SerializeField] LayerMask groundLayer;
         [SerializeField] SlowData slowData;
+        [SerializeField] AudioClip chargeClip, laserActivatedClip;
         Position laserPosition;
         private bool isEnabled = true, isLocked, isRotating;
         float elapsedActivatedTime = 0;
@@ -23,6 +25,9 @@ namespace MetroidDX.Game.Scenario
         Coroutine burnCoroutine;
         ISlowable[] playerSlowComponents;
         public Vector3 CurrentPos => transform.position;
+
+        public bool IsVisible { get; set; }
+
         private void Start()
         {
             if (pattern.Count > 0)
@@ -43,6 +48,7 @@ namespace MetroidDX.Game.Scenario
                     {
                         elapsedActivatedTime = 0;
                         isEnabled = false;
+                        audioSource.Stop();
                     }
                 }
             }
@@ -68,6 +74,7 @@ namespace MetroidDX.Game.Scenario
         private void LateUpdate()
         {
             animator.SetBool("Enabled", isEnabled && !isLocked);
+            animator.SetBool("IsLocked", isLocked);
         }
         private void DrawLaser(Vector2 point)
         {
@@ -85,17 +92,23 @@ namespace MetroidDX.Game.Scenario
         {
             var hit = Physics2D.Raycast(CurrentPos + .01f * transform.right, transform.right, 3f, groundLayer);
             if (hit.collider != null)
+            {
                 DrawLaser(hit.point);
+            }
         }
         void Animation_StartRotation()
         {
             elapsedActivatedTime = 0;
+            if (isLocked)
+                return;
             isRotating = true;
             UpdateQueue();
         }
         void Animation_Enable()
         {
             isEnabled = true;
+            if (!audioSource.isPlaying && IsVisible)
+                audioSource.Play();
             animator.SetBool("Enabled", true);
             isRotating = false;
         }
@@ -186,9 +199,38 @@ namespace MetroidDX.Game.Scenario
         {
             isLocked = false;
         }
+        void PlayChargeClip()
+        {
+            audioSource.loop = false;
+            audioSource.clip = chargeClip;
+            audioSource.Play();
+        }
+        void PlayLaserClip()
+        {
+            audioSource.loop = true;
+            audioSource.clip = laserActivatedClip;
+            audioSource.Play();
+        }
         public void Interrupt()
         {
             isLocked = true;
+            if (!isRotating)
+                StopAllCoroutines();
+            audioSource.Stop();
+        }
+        private void OnBecameVisible()
+        {
+            IsVisible = true;
+            audioSource.mute = false;
+            if (!audioSource.isPlaying && isEnabled && !isLocked)
+            {
+                audioSource.Play();
+            }
+        }
+        private void OnBecameInvisible()
+        {
+            IsVisible = false;
+            audioSource.mute = true;
         }
         public void UpdateStatus()
         {

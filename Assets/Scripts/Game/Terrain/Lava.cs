@@ -58,6 +58,5 @@ namespace MetroidDX.Game.Scenario
         {
             StopCoroutine(burnCoroutine);
         }
-
     }
 }

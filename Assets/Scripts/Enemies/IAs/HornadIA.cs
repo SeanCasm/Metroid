@@ -21,12 +21,10 @@ namespace MetroidDX.Enemies.AI
                 else if (pDetect.Player.transform.position.x > transform.position.x && !facingRight)
                     Flip();
             }
-
-            base.CheckWall();
         }
-        protected void LateUpdate()
+        protected new void LateUpdate()
         {
-            Anim.SetBool("isGrounded", base.isGrounded && jumpState == JumpState.None);
+            base.LateUpdate();
             Anim.SetBool("Attack", pDetect.IsDetected);
         }
         protected override void Flip()
@@ -41,11 +39,6 @@ namespace MetroidDX.Enemies.AI
             Throw bulletComponent = myBullet.GetComponent<Throw>();
             Vector2 target = new(pDetect.GetPlayerTransformCenter().x, _firePoint.position.y);
             bulletComponent.ThrowPrefab(_firePoint, target);
-        }
-        protected override void Jump()
-        {
-            jumpState = JumpState.Prepared;
-            Anim.SetTrigger("Jump");
         }
     }
 }

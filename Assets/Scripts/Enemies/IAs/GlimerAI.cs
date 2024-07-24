@@ -1,15 +1,17 @@
-using System.Collections;
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
     public class GlimerAI : Jumper
     {
         [SerializeField] Pool pool;
+        private new void Start()
+        {
+            base.Start();
+            onFirstGroundTouching = Attack;
+        }
         private new void Update()
         {
-
             base.Update();
-
             if (pDetect.IsDetected && base.isGrounded)
             {
                 if (pDetect.Player.transform.position.x < transform.position.x && facingRight)
@@ -17,25 +19,16 @@ namespace MetroidDX.Enemies.AI
                 else if (pDetect.Player.transform.position.x > transform.position.x && !facingRight)
                     base.Flip();
             }
-
-            if (pDetect.IsDetected && base.isGrounded && jumpState == JumpState.Falling)
-                Attack();
-
-            base.CheckWall();
-            if (jumpState == JumpState.Jumping && elapsedTime >= .3f)
-            {
-                StopJump();
-                elapsedTime = 0;
-            }
         }
         private void Attack()
         {
-            pool.EnableShootpointsNextPoolObject();
+            if (pDetect.IsDetected)
+                pool.EnableShootpointsNextPoolObject();
         }
-        protected override void Jump()
+        protected override void Flip()
         {
-            jumpState = JumpState.Prepared;
-            JumpAnimation();
+            base.Flip();
+            fallCheckPoint.localPosition *= -1;
         }
     }
 }

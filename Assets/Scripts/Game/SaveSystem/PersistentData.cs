@@ -1,15 +1,12 @@
 ﻿using System.Collections.Generic;
 using MetroidDX.Game.Map;
 using MetroidDX.Player;
-using System.Linq;
 
 namespace MetroidDX.Data
 {
     [System.Serializable]
     public class PersistentData
     {
-        public int totalETanks, currentETanks, health, maxHealth;
-        public int eReserves, eMaxReserves;
         public float[] position = new float[2];
         public string actualRoom;
         public List<int> reserves = new();
@@ -20,6 +17,8 @@ namespace MetroidDX.Data
         public List<int> bossesList = new();
         public List<int> enemiesList = new();
         public List<int> mapTerminals = new();
+        public HealthStats healthStats = null;
+        public EnergyReserves energyReserves = null;
         public Dictionary<int, TileMapData> tilesData = new();
         public List<int> doorsUnlocked = new();
         public string timeString;
@@ -39,12 +38,8 @@ namespace MetroidDX.Data
 
             reserves = new(inventory.Reserves);
             items = inventory.GetItemStatuses();
-            totalETanks = health.ETanks;
-            currentETanks = health.CurrentETanks;
-            this.health = health.MyHealth;
-            eReserves = health.EReserves;
-            eMaxReserves = health.EMaxReserves;
-            maxHealth = health.maxHealth;
+            healthStats = health.stats;
+            energyReserves = health.energyReserves;
 
             interactableObjects = new(RuntimeData.instance.InteractableObjects);
             enemiesList = new(RuntimeData.instance.Gadoras);

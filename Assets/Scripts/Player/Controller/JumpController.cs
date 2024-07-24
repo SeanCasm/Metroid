@@ -390,11 +390,15 @@ namespace MetroidDX.Player
             IsJumping = false;
             SetJump(JumpType.None);
         }
+        public void DisableGhost()
+        {
+            ghost.Disable();
+        }
         public void OnAir(bool hasGroundOverHead, bool isGrounded)
         {
             if (isGrounded)
             {
-                ghost.Disable();
+                DisableGhost();
                 return;
             }
             if (hasGroundOverHead && !IsFalling)

@@ -33,6 +33,11 @@ namespace MetroidDX.Game.Scenario.Items
                 else
                     Destroy(gameObject);
             }
+            else
+            {
+                if (GetComponentInParent<ItemHider>() != null)
+                    gameObject.SetActive(false);
+            }
         }
         #endregion
         IEnumerator FadeOut()

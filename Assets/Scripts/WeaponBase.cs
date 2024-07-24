@@ -2,7 +2,7 @@ using MetroidDX.Player.Weapon;
 using UnityEngine;
 namespace MetroidDX.Game.Weapon
 {
-    public class WeaponBase : MonoBehaviour, IPooleable, IRejectable
+    public class WeaponBase : MonoBehaviour, IPooleable, IRejectable, IVisibleObject
     {
         [Header("Weapon settings")]
         [SerializeField] protected WeaponData properties;
@@ -14,6 +14,8 @@ namespace MetroidDX.Game.Weapon
         public float Lifetime { get => properties.Lifetime; set => properties.Lifetime = value; }
 
         public Transform Parent { get => parent; set => parent = value; }
+        public bool IsVisible { get; set; }
+
         protected Transform parent;
         protected bool rejected;
 

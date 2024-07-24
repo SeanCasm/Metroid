@@ -1,4 +1,5 @@
 using System.Collections;
+using MetroidDX.Audio;
 using MetroidDX.Game;
 using UnityEngine;
 using UnityEngine.Events;
@@ -13,6 +14,7 @@ namespace MetroidDX.Enemies
         private void Awake()
         {
             rb2d = GetComponentInParent<Rigidbody2D>();
+            audioSource = GetComponent<AudioSource>();
             maxHealth = health;
         }
         public override void Take(int damage)
@@ -21,6 +23,8 @@ namespace MetroidDX.Enemies
             {
                 OnDamage?.Invoke();
                 health -= damage;
+                if (!audioSource.isPlaying)
+                    audioSource.Play();
                 StartCoroutine(nameof(VisualFeedBack));
                 if (health <= 0)
                 {

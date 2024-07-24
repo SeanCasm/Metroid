@@ -7,6 +7,14 @@ namespace MetroidDX.Game.Interactable
     public class KeycardSensor : Sensor
     {
         [SerializeField] ItemInfo keycardItem;
+        private void OnEnable()
+        {
+            bool containsKeycard = GameEssentials.current.playerInventory.ContainsItem(keycardItem.CodeItemName);
+            if (containsKeycard)
+            {
+                base.OpenDoor();
+            }
+        }
         void OnTriggerEnter2D(Collider2D collision)
         {
             if (bossDoor)
@@ -17,12 +25,6 @@ namespace MetroidDX.Game.Interactable
                 return;
             if (isAlreadyOpened)
                 base.OpenDoor();
-            else
-            {
-                bool containsKeycard = collision.GetComponentInParent<PlayerInventory>().ContainsItem(keycardItem.ItemName);
-                if (containsKeycard)
-                    base.OpenDoor();
-            }
         }
     }
 }

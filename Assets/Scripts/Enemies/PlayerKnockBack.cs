@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using MetroidDX.Enemies;
+using MetroidDX.Events;
 using UnityEngine;
 using UnityEngine.Events;
 namespace MetroidDX.Player
@@ -12,25 +13,25 @@ namespace MetroidDX.Player
 
         [SerializeField] PlayerHealth health;
         [SerializeField] UnityEvent OnPlayerHurt;
-        private PlayerController player;
-        private AudioSource audioSource;
-        private PlayerPowerState powerState;
-        #endregion
-        #region Unity Methods
-        private void Start()
-        {
-            audioSource = GetComponentInParent<AudioSource>();
-            player = GetComponentInParent<PlayerController>();
-            powerState = GetComponentInParent<PlayerPowerState>();
-        }
+        [SerializeField] PlayerController player;
         #endregion
         #region Private Methods
         public void PowerBombHit(float xPosition)
         {
             ApplyKnockBack(xPosition, 0, true);
         }
+        private void OnEnable()
+        {
+            PlayerEvents.current.OnPlayerDeathStart += OnDeath;
+        }
+        private void OnDisable()
+        {
+            PlayerEvents.current.OnPlayerDeathStart -= OnDeath;
+        }
         public void TryHitPlayer(int damage, float xPosition, InvulnerableFields inv, float stunProb = 0)
         {
+            var powerState = GetComponentInParent<PlayerPowerState>();
+
             bool onScrew = powerState.currentPower == PowerState.ScrewAttack;
             bool onShinespark = powerState.currentPower == PowerState.Shinespark;
             bool onSpeedBooster = powerState.currentPower == PowerState.SpeedBooster;
@@ -51,6 +52,8 @@ namespace MetroidDX.Player
 
         public void TryHitPlayer(int damage, float xPosition, float stunProb = 0)
         {
+            var powerState = GetComponentInParent<PlayerPowerState>();
+
             bool onShinespark = powerState.currentPower == PowerState.Shinespark;
             bool onSpeedBooster = powerState.currentPower == PowerState.SpeedBooster;
 
@@ -63,13 +66,19 @@ namespace MetroidDX.Player
             bool stunned = prob <= stunProb;
             ApplyKnockBack(xPosition, damage, stunned);
         }
+        void OnDeath()
+        {
+            Destroy(this);
+        }
         private void ApplyKnockBack(float collisionX, int damage, bool stunned = false)
         {
-            audioSource.Stop();
+            GetComponentInParent<AudioSource>().Stop();
             health.Take(damage);
+
             if (health.IsFreezed)
                 return;
-            if (!health.HasHealth)
+
+            if (!health.stats.HasHealth())
                 return;
 
             if (!player.enabled)
@@ -93,7 +102,7 @@ namespace MetroidDX.Player
             Vector2 target = new(initialPosition.x + (0.16f * knockbackInfo.direction), initialPosition.y);
             float gravityScale = player.Rigid.gravityScale;
             float elapsedTime = 0;
-
+            player.SetTransformPosition(initialPosition + Vector2.up * .1f);
             while (elapsedTime <= time)
             {
                 player.Rigid.gravityScale = 0;

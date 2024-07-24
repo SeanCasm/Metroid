@@ -7,6 +7,7 @@ using UnityEngine.UI;
 using UnityEngine.Events;
 using System;
 using System.Linq;
+using MetroidDX.Player;
 
 namespace MetroidDX.Game.UI
 {
@@ -55,12 +56,12 @@ namespace MetroidDX.Game.UI
         {
             UpdateSize("dash", elapsedTime);
         }
-        public void UpdateHealth(int amount, int tanks, int healthRound)
+        public void UpdateHealth(int amount, HealthStats playerHealthStats)
         {
             health.text = amount.ToString();
             int maxEnergyTanks = Utilities.maxEnergyTanks;
-            healthStack1.rectTransform.sizeDelta = new Vector2(Mathf.Clamp(tanks * energySizeX, 0, energySizeX * maxEnergyTanks), 10);
-            healthShadowStack1.rectTransform.sizeDelta = new Vector2(Mathf.Clamp((healthRound - 1) * energySizeX, 0, energySizeX * maxEnergyTanks), 10);
+            healthStack1.rectTransform.sizeDelta = new Vector2(Mathf.Clamp(playerHealthStats.CurrentETanks * energySizeX, 0, energySizeX * maxEnergyTanks), 10);
+            healthShadowStack1.rectTransform.sizeDelta = new Vector2(Mathf.Clamp((playerHealthStats.HealthRounds - 1) * energySizeX, 0, energySizeX * maxEnergyTanks), 10);
         }
 
     }

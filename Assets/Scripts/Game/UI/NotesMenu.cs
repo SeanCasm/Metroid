@@ -27,8 +27,7 @@ namespace MetroidDX.Game.UI
         private void Init()
         {
             PopulateItemListPage();
-            SetListCategoryContent();
-
+            var currentItem = SetListCategoryContent();
             sampleItemSelectableOnScene.gameObject.SetActive(false);
         }
 
@@ -47,13 +46,12 @@ namespace MetroidDX.Game.UI
                 }
             }
         }
-        void SetListCategoryContent()
+        ItemSelectable SetListCategoryContent()
         {
             currentCategory = currentGroupedItems.Keys.ToList()[0];
             ItemSelectable currentItem = GetFirstInteractable(currentCategory);
             ShowContent();
-            if (currentItem != null)
-                UpdateEventSystemtSelectedGameObject(currentItem.gameObject);
+            return currentItem;
         }
         void UpdateButton(ItemStatusOnInventory item)
         {
@@ -94,7 +92,7 @@ namespace MetroidDX.Game.UI
                                 .ForEach(l => l.gameObject.SetActive(false)));
             }
         }
-        private void UpdatePanel(int dir)
+        public void UpdatePanel(int dir)
         {
             currentCategory = UpdateCategory(currentCategory, dir);
             ItemSelectable currentItem = GetFirstInteractable(currentCategory);
@@ -105,7 +103,9 @@ namespace MetroidDX.Game.UI
         void UpdateEventSystemtSelectedGameObject(GameObject selected)
         {
             if (selected != null)
+            {
                 EventSystem.current.SetSelectedGameObject(selected);
+            }
         }
         void ShowContent()
         {

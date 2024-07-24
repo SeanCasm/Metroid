@@ -66,7 +66,7 @@ namespace MetroidDX.Player
         }
         private IEnumerator Flash()
         {
-            while (!playerHealth.HasMaxHealth)
+            while (!playerHealth.stats.HasMaxHealth())
             {
                 playerHealth.Add(1);
                 yield return new WaitForSeconds(.01f);

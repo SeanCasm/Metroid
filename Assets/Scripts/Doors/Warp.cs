@@ -49,14 +49,15 @@ namespace MetroidDX.Game.Interactable
                 sounds.audioMixer.GetFloat(Utilities.volumeMixerName, out volume);
                 sounds.audioMixer.SetFloat(Utilities.volumeMixerName, -80);
                 playerController = other.GetComponentInParent<PlayerController>();
-                var newPosition = TeleportPlayer();
-                bool isLookingDown = transform.parent.eulerAngles.z == -90;
-                playerController.OnWarpEnter(newPosition, isHorizontal, isLookingDown);
+
                 Pause.current.Disable();
                 Time.timeScale = 0;
                 FadeAnimationWorld.instance.StartFadeIn(
                     () =>
                     {
+                        var newPosition = TeleportPlayer();
+                        bool isLookingDown = transform.parent.eulerAngles.z == -90;
+                        playerController.OnWarpEnter(newPosition, isHorizontal, isLookingDown);
                         nextzone.InstantiateAsync().Completed += (AsyncOperationHandle<GameObject> g) => { SetCurrentScenario(g); };
                         GameEvents.instance.DoorEnter(camSlide.position, FadeOut, isHorizontal);
                     }

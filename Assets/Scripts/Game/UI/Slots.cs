@@ -45,7 +45,7 @@ namespace MetroidDX.Game.UI
             ShowAmmunitionData("sticky_bomb", index, data, stickySlots);
 
             times[index].text = data.timeString;
-            EnableEnergy(data, index);
+            EnableEnergy(data.healthStats, index);
         }
         void ShowAmmunitionData(string ammunitionName, int dataSlotIndex, PersistentData data, GameObject[] slots)
         {
@@ -94,13 +94,13 @@ namespace MetroidDX.Game.UI
             supply[index].GetComponentInChildren<TextMeshProUGUI>().text = $"{max}";
         }
 
-        void EnableEnergy(PersistentData data, int index)
+        void EnableEnergy(HealthStats data, int index)
         {
             energySlots[index].SetActive(true);
-            energySlots[index].GetComponent<TextMeshProUGUI>().text = $"Energy: {data.health}";
+            energySlots[index].GetComponent<TextMeshProUGUI>().text = $"Energy: {data.CurrentHealth}";
 
             int sizeXETanks = Utilities.energyTanksUISizeX;
-            energyTanksStack1[index].sizeDelta = new(Mathf.Clamp(data.currentETanks * sizeXETanks, 0, sizeXETanks * Utilities.maxEnergyTanks), 10);
+            energyTanksStack1[index].sizeDelta = new(Mathf.Clamp(data.CurrentETanks * sizeXETanks, 0, sizeXETanks * Utilities.maxEnergyTanks), 10);
             healthShadowsStack1[index].sizeDelta = energyTanksStack1[index].sizeDelta;
         }
     }

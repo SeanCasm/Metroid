@@ -307,7 +307,7 @@ namespace MetroidDX.Player
                     break;
                 }
 
-                if (!health.HasEnoughtHealthForShineSpark)
+                if (!health.stats.HasEnoughtHealthForShineSpark())
                 {
                     Stop();
                     break;

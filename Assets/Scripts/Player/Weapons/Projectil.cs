@@ -15,12 +15,6 @@ namespace MetroidDX.Player.Weapon
         {
             if (!rejected) rigid.velocity = properties.Speed * slow * Direction;
         }
-
-        protected void OnBecameInvisible()
-        {
-            isVisible = false;
-            if (!collided) BackToGun();
-        }
         #endregion
         public override void Reject()
         {

@@ -28,8 +28,7 @@ namespace MetroidDX.Game
         Bounds CreateDropBounds(Transform bossTransform) => new(bossTransform.position, dropBoundsSize);
         void DropItems(Bounds bounds)
         {
-            if (!health.IsFullHealth)
-                DropHealth(bounds);
+            DropHealth(bounds);
             DropAmmo(bounds);
         }
         void DropHealth(Bounds bounds)

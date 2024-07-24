@@ -5,7 +5,6 @@ using TMPro;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using MetroidDX.Data;
-using Unity.Services.Analytics.Platform;
 using MetroidDX.Scriptables;
 
 namespace MetroidDX.Game

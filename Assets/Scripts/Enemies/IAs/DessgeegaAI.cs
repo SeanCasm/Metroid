@@ -14,8 +14,6 @@
                     base.Flip();
             }
 
-
-            base.CheckWall();
         }
         void LateUpdate()
         {
