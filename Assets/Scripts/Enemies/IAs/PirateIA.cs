@@ -13,7 +13,7 @@ namespace MetroidDX.Enemies.AI
         [Header("Pirate behaviour config")]
         [SerializeField] float attackCooldown = 1;
         protected bool isAttacking, isCooldownActivated;
-        float elapsedPatrollingTime;
+        float elapsedPatrollingTime, elapsedJumpTime;
         int[] idleTimers;
         int patrolIndex;
         #endregion
@@ -67,7 +67,7 @@ namespace MetroidDX.Enemies.AI
         {
             if (pDetect.IsDetected)
                 Attack();
-            else if (!pDetect.IsDetected)
+            else
                 Move();
         }
         void Warning()
@@ -84,6 +84,10 @@ namespace MetroidDX.Enemies.AI
                 PlayerPositionCheck();
                 AttackCheck();
             }
+        }
+        protected virtual void StopJump()
+        {
+            elapsedJumpTime = 0;
         }
         void Move()
         {
@@ -120,15 +124,20 @@ namespace MetroidDX.Enemies.AI
             float playerX = pDetect.GetPlayerTransformCenter().x;
             float selfX = transform.position.x;
             if (playerX < selfX && IsFacingRight)
-                Flip();
+                FlipStart();
             else if (playerX > selfX && !IsFacingRight)
-                Flip();
+                FlipStart();
+        }
+        protected override void FlipEnd()
+        {
+            base.FlipEnd();
+            Cooldown();
         }
         protected void LateUpdate()
         {
-            Anim.SetBool("Attack", isAttacking);
-            Anim.SetBool("Idle", (!pDetect.IsDetected && !isAttacking && !IsMoving) || isCooldownActivated);
-            // Anim.SetBool("Crouch", toCrouchDown && !isAttacking && !IsMoving);
+            Anim.SetBool("Attack", isAttacking && !isChangingDirection);
+            Anim.SetBool("Idle", (!pDetect.IsDetected && !isAttacking && !IsMoving && !isChangingDirection) || isCooldownActivated);
+            Anim.SetBool("Flip", isChangingDirection);
         }
         protected void FixedUpdate()
         {
@@ -142,9 +151,9 @@ namespace MetroidDX.Enemies.AI
                 return;
 
             if (side < transform.position.x && IsFacingRight)
-                Flip();
+                FlipStart();
             else if (side > transform.position.x && !IsFacingRight)
-                Flip();
+                FlipStart();
         }
 
         public void ShootEvent()

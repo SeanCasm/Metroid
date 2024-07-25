@@ -1,18 +1,19 @@
-﻿using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 using MetroidDX.Player;
-using MetroidDX.Enemies.AI;
 
 public class PoolSpawner : MonoBehaviour
 {
-    [SerializeField] GameObject enemyPrefab;
+    [SerializeField] PoolEnemies enemiesPool;
+    [SerializeField] int enemiesPerInvoke = 1;
+    [SerializeField] float enemiesApearenceRate = 0;
+    [SerializeField] float spawnRate = 2;
     PlayerController playerPos;
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag(Utilities.playerTag))
         {
             playerPos = other.GetComponentInParent<PlayerController>();
-            InvokeRepeating(nameof(Activate), 2f, 3f);
+            InvokeRepeating(nameof(Activate), spawnRate, spawnRate);
         }
     }
     void OnTriggerExit2D(Collider2D col)
@@ -22,10 +23,6 @@ public class PoolSpawner : MonoBehaviour
     }
     void Activate()
     {
-        var e = Instantiate(enemyPrefab, transform.position, Quaternion.identity, null);
-        AvispaIA enemy = e.GetComponent<AvispaIA>();
-        Vector2 pos = playerPos.TransformCenter;
-        e.transform.eulerAngles = transform.position.x > pos.x ? transform.up * 180 : Vector2.zero;
-        enemy.y = pos.y;
+        enemiesPool.EnableNextPoolObject(enemiesPerInvoke, enemiesApearenceRate, playerPos.TransformCenter);
     }
 }

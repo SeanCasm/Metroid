@@ -1,5 +1,4 @@
 using MetroidDX.Events;
-using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
     public class IcePirateIA : PirateIA
@@ -19,35 +18,36 @@ namespace MetroidDX.Enemies.AI
         {
             if (!waitAfterFreeze)
                 base.Update();
-
-            if (waitAfterFreeze)
-            {
-                base.isAttacking = false;
-                CurrentSpeed = 0;
-            }
         }
         void ListenForPlayerFreeze(bool isFreezed)
         {
-            if (!isFreezed)
-                Invoke(nameof(StartAttack), 3);
-            else
+            if (isFreezed && IsVisible)
             {
-                pDetect.Pause = true;
                 waitAfterFreeze = true;
+                isAttacking = false;
+                CurrentSpeed = 0;
+            }
+            else if (!isFreezed)
+            {
+                Invoke(nameof(StartAttack), 2);
             }
         }
         private new void LateUpdate()
         {
-            Anim.SetBool("Idle", waitAfterFreeze);
-            if (!waitAfterFreeze)
-                base.LateUpdate();
-            else
-                Anim.SetBool("Attack", isAttacking && !waitAfterFreeze);
+            Anim.SetBool("Attack", isAttacking && !isChangingDirection && !waitAfterFreeze);
+            Anim.SetBool("Idle", (!pDetect.IsDetected && !isAttacking && !IsMoving && !isChangingDirection) || isCooldownActivated || waitAfterFreeze);
+            Anim.SetBool("Flip", isChangingDirection && !waitAfterFreeze);
         }
         void StartAttack()
         {
-            pDetect.Pause = false;
-            waitAfterFreeze = false;
+            if (pDetect.IsDetected)
+            {
+                waitAfterFreeze = false;
+            }
+            else
+            {
+                isAttacking = false;
+            }
         }
     }
 }

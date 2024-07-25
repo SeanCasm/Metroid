@@ -1,25 +1,22 @@
-using System.Collections;
 using UnityEngine;
 
 namespace MetroidDX.Enemies.AI
 {
     public class AtomicIA : ViolaAI
     {
-        [SerializeField] protected float cooldownTime;
         [SerializeField] protected Pool pool;
+        [SerializeField] protected Transform shootPoint;
+
+        protected Vector2 playerDirection;
         bool isChangingDirection;
-        Vector2 playerDirection;
         float elapsedTime;
-        protected Coroutine attackCoroutine;
         protected new void OnEnable()
         {
-            pDetect.OnDetection += Attack;
-            pDetect.OnOut += StopAttack;
+            pDetect.OnDetection += StartAttack;
         }
         private void OnDisable()
         {
-            pDetect.OnDetection -= Attack;
-            pDetect.OnOut -= StopAttack;
+            pDetect.OnDetection -= StartAttack;
         }
         protected override void Update()
         {
@@ -41,26 +38,29 @@ namespace MetroidDX.Enemies.AI
             else
                 base.Update();
         }
-        protected virtual void Attack()
+        protected virtual void Animation_Attack()
         {
-            CurrentSpeed = speed / 2;
-            attackCoroutine = StartCoroutine(StartAttacking());
-            Anim.SetBool("Attack", true);
+            SetShootpointPosition();
+            pool.EnableNextPoolObject(playerDirection);
+            base.PlayAttackClip();
         }
-
-        void StopAttack()
+        protected void StopAttack()
         {
             CurrentSpeed = speed;
-            StopCoroutine(attackCoroutine);
             Anim.SetBool("Attack", false);
         }
-        protected virtual IEnumerator StartAttacking()
+        protected virtual void StartAttack()
         {
-            while (pDetect.IsDetected)
-            {
-                yield return new WaitForSeconds(cooldownTime);
-                pool.EnableNextPoolObject();
-            }
+            CurrentSpeed = speed / 2;
+            Anim.SetBool("Attack", true);
+        }
+        Vector2 SetShootpointPosition()
+        {
+            Vector3 target = pDetect.GetPlayerTransformCenter();
+            Vector3 direction = target - shootPoint.position;
+            shootPoint.position = transform.position + direction.normalized * .08f;
+
+            return shootPoint.position;
         }
     }
 }

@@ -17,10 +17,12 @@ namespace MetroidDX.Enemies
         [SerializeField] Transform groundCheckerOrigin;
         [SerializeField] bool canFlip;
         private Collider2D hurtbox;
-        private bool wallInFront, onSlope, positionFix;
+        protected bool wallInFront;
+        private bool onSlope, positionFix;
+        protected bool isChangingDirection;
         public bool IsFacingRight => dir == 1;
         protected int upsideDown = 1;
-        private float dir;
+        protected float dir;
         private Vector2 slopePerp;
 
         protected new void Awake()
@@ -37,6 +39,16 @@ namespace MetroidDX.Enemies
                 return;
             CheckGround();
             CheckWall();
+        }
+        protected void FlipStart()
+        {
+            CurrentSpeed = 0;
+            isChangingDirection = true;
+        }
+        protected void Animation_Flip()
+        {
+            isChangingDirection = false;
+            FlipEnd();
         }
         protected void CheckWall()
         {
@@ -58,7 +70,7 @@ namespace MetroidDX.Enemies
                 float wallAngle = Vector2.Angle(wallHit.normal, Vector2.up);
                 wallInFront = Mathf.RoundToInt(wallAngle) == 90 && wallHit.point.y > boxCastOrigin.y - wallDistance;
                 if (wallInFront)
-                    Flip();
+                    FlipStart();
             }
 
 #if UNITY_EDITOR
@@ -74,7 +86,7 @@ namespace MetroidDX.Enemies
             Debug.DrawRay(bottomLeft, topLeft - bottomLeft, Color.red);
 #endif
         }
-        protected void Flip()
+        protected virtual void FlipEnd()
         {
             base.SetVelocity(Vector2.zero);
             dir *= -1;
@@ -110,7 +122,7 @@ namespace MetroidDX.Enemies
 
             if (!frontHit.collider)
             {
-                Flip();
+                FlipStart();
                 transform.position = middleHit.point;
             }
 

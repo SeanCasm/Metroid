@@ -1,4 +1,3 @@
-using System.Collections;
 using MetroidDX.Player;
 using MetroidDX.Player.Weapon;
 using UnityEngine;
@@ -7,26 +6,12 @@ namespace MetroidDX.Enemies.AI
 {
     public class MimicAI : AtomicIA
     {
-        [SerializeField] float shootPointOffset = .08f;
-        [SerializeField] CircleCollider2D circle;
-        [SerializeField] Transform shootPoint;
-        protected override void Attack()
+        protected override void Animation_Attack()
         {
             CurrentSpeed = 0;
-            if (attackCoroutine != null)
-                StopCoroutine(attackCoroutine);
-            attackCoroutine = StartCoroutine(StartAttacking());
-            Anim.SetBool("Attack", true);
-        }
-        protected override IEnumerator StartAttacking()
-        {
-            while (pDetect.IsDetected)
-            {
-                Enemies.Weapon projectil = GetBeam();
-                yield return new WaitForSeconds(cooldownTime);
-                LookAtPlayer();
-                Fire(projectil);
-            }
+            var shootPointNewPosition = SetShootpointPosition();
+            Enemies.Weapon projectil = GetBeam(shootPointNewPosition);
+            Fire(projectil);
         }
         void Fire(Enemies.Weapon projectil)
         {
@@ -35,11 +20,10 @@ namespace MetroidDX.Enemies.AI
             projectil.Direction = shootPoint.right;
             projectil.transform.rotation = shootPoint.rotation;
         }
-        Enemies.Weapon GetBeam()
+        Enemies.Weapon GetBeam(Vector2 spawnPosition)
         {
             GameObject currentWeapon = pDetect.SelectableWeapon.GetSelectedBeam();
-            Vector2 position = transform.position + pDetect.PlayerDirection(transform.position) * (circle.radius + shootPointOffset);
-            GameObject weaponClone = Instantiate(currentWeapon, position, Quaternion.identity, shootPoint);
+            GameObject weaponClone = Instantiate(currentWeapon, spawnPosition, Quaternion.identity, shootPoint);
 
             WeaponRobber newWeapon = new();
             Enemies.Weapon weapon = newWeapon.ConfigWeapon(weaponClone);
@@ -54,12 +38,15 @@ namespace MetroidDX.Enemies.AI
 
             return weapon;
         }
-        void LookAtPlayer()
+        Vector2 SetShootpointPosition()
         {
             Vector3 target = pDetect.GetPlayerTransformCenter();
             Vector3 direction = target - shootPoint.position;
+            shootPoint.position = transform.position + direction.normalized * .08f;
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             shootPoint.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
+
+            return shootPoint.position;
         }
     }
 }

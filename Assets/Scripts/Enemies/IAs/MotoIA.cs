@@ -10,19 +10,19 @@ namespace MetroidDX.Enemies.AI
         private CurrentState curState = CurrentState.Default;
         private enum CurrentState
         {
-            Charging, Ramming, Default
+            Charging, Attacking, Default
         }
         #endregion
         #region Unity Methods
         new void Awake()
         {
             base.Awake();
-            pDetect.OnDetection += OnCharge;
+            pDetect.OnDetection += StartCharge;
             CurrentSpeed = speed;
         }
         private void OnDisable()
         {
-            pDetect.OnDetection -= OnCharge;
+            pDetect.OnDetection -= StartCharge;
         }
         private void Update()
         {
@@ -40,11 +40,12 @@ namespace MetroidDX.Enemies.AI
         }
         private void LateUpdate()
         {
-            Anim.SetBool("Attack", curState == CurrentState.Ramming);
+            Anim.SetBool("Attack", curState == CurrentState.Attacking);
             Anim.SetBool("Charge", curState == CurrentState.Charging);
+            Anim.SetBool("Flip", isChangingDirection);
         }
         #endregion
-        private void OnCharge()
+        private void StartCharge()
         {
             if (curState != CurrentState.Default)
                 return;
@@ -53,15 +54,20 @@ namespace MetroidDX.Enemies.AI
         }
         public void Charged()
         {
-            curState = CurrentState.Ramming;
-            myHealth.collideDamage *= 2;
-            Invoke(nameof(StopRamming), 3f);
+            curState = CurrentState.Attacking;
+            Invoke(nameof(StopAttack), 3f);
         }
-        private void StopRamming()
+        new void Animation_Flip()
+        {
+            base.Animation_Flip();
+            StopAllCoroutines();
+
+            StopAttack();
+        }
+        private void StopAttack()
         {
             StartCoroutine(SmoothSpeedUpdate(speed));
             pDetect.Pause = false;
-            myHealth.collideDamage /= 2;
             curState = CurrentState.Default;
         }
         IEnumerator SmoothSpeedUpdate(float target)

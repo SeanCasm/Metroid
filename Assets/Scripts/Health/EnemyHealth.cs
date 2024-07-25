@@ -10,10 +10,10 @@ using MetroidDX.Data;
 
 namespace MetroidDX.Enemies
 {
-    public class EnemyHealth : Health, IFreezeable, IInvulnerable
+    public class EnemyHealth : Health, IFreezeable, IInvulnerable, IResettable
     {
         [SerializeField] InvulnerableFields invOnFreeze;
-        [SerializeField] bool respawn = true;
+        [SerializeField] bool respawn = true, invokable = false;
         [Header("Drop settings")]
         [SerializeField] bool dropeable = true;
         [SerializeField] DropProbs dropProbs;
@@ -40,12 +40,20 @@ namespace MetroidDX.Enemies
         {
             id = transform.parent.GetHashCode();
             if (RuntimeData.instance.HasEnemy(id))
+            {
                 Destroy(gameObject);
-
-            audioSource = GetComponent<AudioSource>();
-            components = transform.parent.gameObject.GetComponents<Behaviour>();
-            maxHealth = health;
-            AddDefaultInv2Dictionary();
+            }
+            else
+            {
+                _renderer = GetComponentInParent<SpriteRenderer>();
+                dissolve = _renderer.material;
+                rb2d = GetComponentInParent<Rigidbody2D>();
+                hurtbox = GetComponent<Collider2D>();
+                audioSource = GetComponent<AudioSource>();
+                components = transform.parent.gameObject.GetComponents<Behaviour>();
+                maxHealth = health;
+                AddDefaultInv2Dictionary();
+            }
         }
         private void OnEnable()
         {
@@ -55,14 +63,6 @@ namespace MetroidDX.Enemies
         {
             PlayerEvents.current.OnVulnerable -= CheckIfCollided;
         }
-        private void Awake()
-        {
-            _renderer = GetComponentInParent<SpriteRenderer>();
-            dissolve = _renderer.material;
-            rb2d = GetComponentInParent<Rigidbody2D>();
-            hurtbox = GetComponent<Collider2D>();
-        }
-
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.CompareTag(Utilities.playerTag) && !IsFreezed)
@@ -204,9 +204,16 @@ namespace MetroidDX.Enemies
         }
         private void DestroyOnDeath()
         {
-            if (!respawn)
-                RuntimeData.instance.AddEnemy(id);
-            Destroy(gameObject.GetParent());
+            if (invokable)
+            {
+                ResetStats();
+            }
+            else
+            {
+                if (!respawn)
+                    RuntimeData.instance.AddEnemy(id);
+                Destroy(gameObject.GetParent());
+            }
         }
         private IEnumerator VisualFeedBack()
         {
@@ -247,6 +254,15 @@ namespace MetroidDX.Enemies
                 OnSideDamage?.Invoke(side);
                 side = 0;
             }
+        }
+
+        public void ResetStats()
+        {
+            transform.parent.gameObject.SetActive(false);
+            health = maxHealth;
+            hurtbox.enabled = true;
+            Utilities.SetBehaviours(components, true);
+            dissolve.SetFloat("_Fade", 1);
         }
         #endregion
     }

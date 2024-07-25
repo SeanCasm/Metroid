@@ -81,7 +81,7 @@ namespace MetroidDX.Enemies
         }
         protected void PlayAttackClip()
         {
-            if (audioSource != null && attack != null)
+            if (audioSource != null && attack != null && IsVisible)
             {
                 audioSource.clip = attack;
                 audioSource.Play();

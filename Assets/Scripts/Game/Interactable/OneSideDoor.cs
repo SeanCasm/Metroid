@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using MetroidDX.Data;
 using UnityEngine;
@@ -41,9 +40,10 @@ namespace MetroidDX.Game.Interactable
         {
             float timeElapsed = 0;
             rigid.bodyType = RigidbodyType2D.Dynamic;
+            Vector2 start = transform.position;
             while (timeElapsed < 2)
             {
-                Vector3 s = Vector3.Lerp(transform.position, target.position, timeElapsed / 2);
+                Vector3 s = Vector3.Lerp(start, target.position, timeElapsed / 1.5f);
                 rigid.MovePosition(s);
                 timeElapsed += Time.deltaTime;
                 yield return null;
