@@ -8,7 +8,7 @@ using System;
 
 namespace MetroidDX.Player
 {
-    public class Shinespark : MonoBehaviour, IBurnable
+    public class Shinespark : MonoBehaviour, IBurner
     {
         [Header("Settings")]
         [SerializeField] BurnEffect burnEffect;

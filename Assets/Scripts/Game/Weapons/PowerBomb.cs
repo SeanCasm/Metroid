@@ -32,6 +32,8 @@ namespace MetroidDX.Player.Weapon
         private new void Explode()
         {
             animator.SetTrigger("Explode");
+            audioPlayer.clip = bombExplosion;
+            audioPlayer.Play();
             InvokeRepeating(nameof(RepeatingDamage), damageRate, damageRate);
         }
         #region Public methods

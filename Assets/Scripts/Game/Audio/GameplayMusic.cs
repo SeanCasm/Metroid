@@ -13,16 +13,6 @@ namespace MetroidDX.Audio
         {
             current = this;
         }
-        private void OnEnable()
-        {
-            if (PlayerEvents.current != null)
-                PlayerEvents.current.OnPlayerDeathStart += DeathMusic;
-        }
-        private void OnDisable()
-        {
-            if (PlayerEvents.current != null)
-                PlayerEvents.current.OnPlayerDeathStart -= DeathMusic;
-        }
         public void HalfVolume()
         {
             if (!halfVolume)
@@ -31,13 +21,6 @@ namespace MetroidDX.Audio
                 audioSource.volume = currentVol / 2;
                 halfVolume = true;
             }
-        }
-        public void DeathMusic()
-        {
-            Stop();
-            audioSource.loop = false;
-            audioSource.clip = deathMusic;
-            audioSource.Play();
         }
         public void RestoreVolume()
         {

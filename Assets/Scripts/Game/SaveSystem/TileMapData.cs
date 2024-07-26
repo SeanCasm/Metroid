@@ -10,14 +10,14 @@ namespace MetroidDX.Game.Map
         public string AreaColorTileName { get; private set; }
         public string BoundsTileName { get; private set; } = null;
         public List<DoorData> Doors { get; private set; } = new();
-        public int AreaType { get; private set; }
+        public AreaType AreaType { get; private set; }
         public bool IsExplored { get; set; }
         public bool HasItemGathered { get; set; }
         readonly int posX;
         readonly int posY;
         public string AreaName { get; set; }
 
-        public TileMapData(string areaColorTileName, int areaType, bool explored, Vector3Int pos, List<DoorData> doors, string areaName)
+        public TileMapData(string areaColorTileName, AreaType areaType, bool explored, Vector3Int pos, List<DoorData> doors, string areaName)
         {
             AreaColorTileName = areaColorTileName;
             AreaType = areaType;
@@ -29,7 +29,7 @@ namespace MetroidDX.Game.Map
 
             BoundsTileName = null;
         }
-        public TileMapData(string areaColorTileName, string tileName, int areaType, bool explored, Vector3Int pos, List<DoorData> doors, string areaName)
+        public TileMapData(string areaColorTileName, string tileName, AreaType areaType, bool explored, Vector3Int pos, List<DoorData> doors, string areaName)
         {
             AreaColorTileName = areaColorTileName;
             BoundsTileName = tileName;

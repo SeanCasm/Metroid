@@ -18,9 +18,10 @@ namespace MetroidDX.Game.Scenario
         [SerializeField] LayerMask groundLayer;
         [SerializeField] SlowData slowData;
         [SerializeField] AudioClip chargeClip, laserActivatedClip;
+        [SerializeField] Transform lightEffect, impactParticles;
         Position laserPosition;
-        private bool isEnabled = true, isLocked, isRotating;
-        float elapsedActivatedTime = 0;
+        private bool isEnabled = true, isLocked, isRotating, isGroundLocated;
+        float elapsedActivatedTime = 0, distanceAmount;
         int patternIndex = 0;
         Coroutine burnCoroutine;
         ISlowable[] playerSlowComponents;
@@ -40,14 +41,18 @@ namespace MetroidDX.Game.Scenario
         {
             if (!isLocked)
             {
-                CalculateLaserDistance();
+                if (!isGroundLocated && isEnabled)
+                    distanceAmount = DrawLaser();
+                if (isGroundLocated)
+                    UpdateLightEffectPosition(distanceAmount);
+
                 if (!permaActive && !isRotating && isEnabled)
                 {
                     elapsedActivatedTime += Time.deltaTime;
                     if (elapsedActivatedTime > activeTime)
                     {
-                        elapsedActivatedTime = 0;
-                        isEnabled = false;
+                        distanceAmount = elapsedActivatedTime = 0;
+                        isGroundLocated = isEnabled = false;
                         audioSource.Stop();
                     }
                 }
@@ -76,9 +81,20 @@ namespace MetroidDX.Game.Scenario
             animator.SetBool("Enabled", isEnabled && !isLocked);
             animator.SetBool("IsLocked", isLocked);
         }
-        private void DrawLaser(Vector2 point)
+        void UpdateLightEffectPosition(float distanceAmount)
         {
-            float distance = Vector2.Distance(CurrentPos, point);
+            float x = lightEffect.localPosition.x + Time.deltaTime * 8;
+            if (x >= distanceAmount)
+                x = 0;
+            lightEffect.localPosition = new(x, 0);
+        }
+        private float DrawLaser()
+        {
+            var hit = Physics2D.Raycast(CurrentPos + .01f * transform.right, transform.right, 3f, groundLayer);
+            if (hit.collider == null)
+                return 0;
+
+            float distance = Vector2.Distance(CurrentPos, hit.point);
 #if UNITY_EDITOR
             Debug.DrawRay(CurrentPos, transform.right * distance, Color.green, 1f);
 #endif
@@ -87,14 +103,10 @@ namespace MetroidDX.Game.Scenario
             Vector2 position = new(distance / 2, 0);
             spriteRenderer.transform.localPosition = position;
             box.transform.localPosition = position;
-        }
-        private void CalculateLaserDistance()
-        {
-            var hit = Physics2D.Raycast(CurrentPos + .01f * transform.right, transform.right, 3f, groundLayer);
-            if (hit.collider != null)
-            {
-                DrawLaser(hit.point);
-            }
+            impactParticles.gameObject.SetActive(true);
+            impactParticles.localPosition = new(distance, 0);
+            isGroundLocated = true;
+            return distance;
         }
         void Animation_StartRotation()
         {

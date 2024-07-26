@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 8699378895514309821}
   - component: {fileID: 6622121390101865639}
   - component: {fileID: 8674352286597216871}
+  - component: {fileID: 1659399032629776139}
   m_Layer: 6
   m_Name: Bullet black pirate
   m_TagString: EnemyBeam
@@ -78,7 +79,7 @@ SpriteRenderer:
   m_SortingLayerID: 2181901
   m_SortingLayer: 2
   m_SortingOrder: 6
-  m_Sprite: {fileID: -592393788446764408, guid: 02ac32b88a231044ca82eee86e4494a5, type: 3}
+  m_Sprite: {fileID: 778935208, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -151,7 +152,7 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
+    pivot: {x: 0, y: 0.5}
     oldSize: {x: 0.3, y: 0.07}
     newSize: {x: 0.34, y: 0.45}
     adaptiveTilingThreshold: 0.5
@@ -4978,6 +4979,7 @@ MonoBehaviour:
     ImpactPrefab: {fileID: 1445918874815795454, guid: e3371070540864848b55dba04588d5ad, type: 3}
     StartSound: {fileID: 0}
     ImpactConfig: {fileID: 11400000, guid: ed1cefa6e1b3b6e4aaf5fc8882483d1a, type: 2}
+  beamType: 0
   pooleable: 1
   canSurviveBeamImpact: 1
   onPlayerCollision:
@@ -4995,3 +4997,21 @@ MonoBehaviour:
     healthPrb: 0
     bigHealthPrb: 0
     refull: 0
+--- !u!114 &1659399032629776139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7850892007866917487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameRate: 12
+  sprites:
+  - {fileID: 778935208, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  - {fileID: 1831284273, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  - {fileID: 1037466545, guid: f63baa0c70e446545a21122af2802dc2, type: 3}
+  killObject: 0

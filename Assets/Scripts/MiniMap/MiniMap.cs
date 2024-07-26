@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using MetroidDX.Events;
 using UnityEngine;
@@ -73,10 +74,10 @@ namespace MetroidDX.Game.Map
 
     }
 
-
+    [Serializable]
     public enum AreaType
     {
-        Default = 0, Item = 1, Save = 2, MapStation, RechargeStation, Elevator
+        Default, Item, Save, MapStation, RechargeStation, Elevator
     }
     public enum DoorType
     {

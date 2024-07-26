@@ -258,8 +258,8 @@ namespace MetroidDX.Player
             if (!ammunitionSelected.IsSelected)
                 return false;
 
-            GameObject beam = itemManager.GetAmmunitionPrefab(selectedBeamName);
-            Instantiate(beam, firePoint.position, Quaternion.identity);
+            GameObject powerBomb = itemManager.GetAmmunitionPrefab("power_bomb");
+            Instantiate(powerBomb, firePoint.position, Quaternion.identity);
             LimitedAmmo.TryGetValue("missile", out Ammunition lAmmo);
             LimitedAmmo.TryGetValue("super_missile", out Ammunition lAmmoSuperM);
             LimitedAmmo.TryGetValue("power_bomb", out Ammunition lAmmoSuperB);

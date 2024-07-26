@@ -1,7 +1,7 @@
 using System.Collections;
 using MetroidDX.Player;
 
-public interface IBurnable
+public interface IBurner
 {
     void ApplyBurnEffect(BurnEffect burnEffect, PlayerHealth playerHealth);
     void RemoveBurnEffect(BurnEffect burnEffect);

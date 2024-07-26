@@ -3,7 +3,7 @@ using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Game.Weapon
 {
-    public class PoisonousGas : MetroidDX.Enemies.Weapon, IBurnable
+    public class PoisonousGas : MetroidDX.Enemies.Weapon, IBurner
     {
         [SerializeField] BurnEffect burnEffect;
         [SerializeField] SpriteRenderer spriteRenderer;

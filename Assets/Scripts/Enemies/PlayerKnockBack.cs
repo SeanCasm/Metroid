@@ -93,16 +93,17 @@ namespace MetroidDX.Player
                 isStunned = stunned
             };
             StartCoroutine(nameof(ApplyKnockBackCurve), knockbackInfo);
-            player.SetDamageState(knockbackInfo);
         }
         private IEnumerator ApplyKnockBackCurve(PlayerDamageInfo knockbackInfo)
         {
             float time = .25f;
+
+            player.ApplyDamageState(knockbackInfo);
+
             Vector2 initialPosition = transform.position;
             Vector2 target = new(initialPosition.x + (0.16f * knockbackInfo.direction), initialPosition.y);
-            float gravityScale = player.Rigid.gravityScale;
             float elapsedTime = 0;
-            player.SetTransformPosition(initialPosition + Vector2.up * .1f);
+            player.Rigid.MovePosition(initialPosition + Vector2.up * .1f);
             while (elapsedTime <= time)
             {
                 player.Rigid.gravityScale = 0;
@@ -116,10 +117,11 @@ namespace MetroidDX.Player
                 yield return new WaitForFixedUpdate();
                 elapsedTime += Time.fixedDeltaTime;
             }
-
-            player.Rigid.gravityScale = gravityScale;
+            if (knockbackInfo.isStunned)
+                player.ApplyStun();
+            else
+                player.RestoreValuesAfterHit();
         }
-
         #endregion
     }
     public struct PlayerDamageInfo

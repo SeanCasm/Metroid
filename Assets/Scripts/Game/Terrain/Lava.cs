@@ -4,7 +4,7 @@ using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Game.Scenario
 {
-    public class Lava : Liquid, IBurnable
+    public class Lava : Liquid, IBurner
     {
         [SerializeField] protected BurnEffect burnEffect;
         Coroutine burnCoroutine;

@@ -3,7 +3,7 @@ using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Enemies
 {
-    public class CacatarPoison : MonoBehaviour, IBurnable
+    public class CacatarPoison : MonoBehaviour, IBurner
     {
         [Header("Damage settings")]
         [SerializeField] BurnEffect burnEffect;

@@ -3,7 +3,7 @@ using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Game.Scenario
 {
-    public class SpikeGrass : GroundElement, IBurnable
+    public class SpikeGrass : GroundElement, IBurner
     {
         [SerializeField] protected BurnEffect burnEffect;
         Coroutine burnCoroutine;

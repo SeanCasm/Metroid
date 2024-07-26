@@ -47,6 +47,7 @@ namespace MetroidDX.Player
         private bool InTransition => NextState != GroundState.None;
         private bool IsMoonwalking => GroundState == GroundState.MoonWalk && IsMoving;
         public bool CanStickToWall => IsMorphballed && CanStick && !isGrounded;
+        public int EnemiesOver { get; set; }
         private bool hasGroundAbove, moonWalkActivated, hasWallInFront;
         public bool CanStick { get; set; } = false;
         public bool LeftLook => transform.eulerAngles.y != 0;
@@ -338,6 +339,7 @@ namespace MetroidDX.Player
             anim.SetBool(AnimatorHashes.Param_MoonWalk, IsMoonwalking);
             anim.SetBool(AnimatorHashes.Param_Stand, IsStanUp);
             anim.SetBool(AnimatorHashes.Param_Save, GroundState == GroundState.Save);
+            anim.SetBool("Hitted", Status == Status.Hurt);
 
             anim.SetBool(AnimatorHashes.Param_Shoot, handCannon.PreparedToShoot || jumpController.IsAirShooting);
 
@@ -364,7 +366,7 @@ namespace MetroidDX.Player
 
         }
 
-        public void SetDamageState(PlayerDamageInfo knockbackInfo)
+        public void ApplyDamageState(PlayerDamageInfo knockbackInfo)
         {
             PlayerControllerInput.instance.Disable();
             handCannon.DisableInputWhilePlayerHurt();
@@ -378,15 +380,9 @@ namespace MetroidDX.Player
             if (!IsMorphballed)
             {
                 GroundState = GroundState.Stand;
-                anim.SetTrigger("Hitted");
             }
             if (IsMorphballed)
                 GroundState = GroundState.Morphball;
-
-            if (knockbackInfo.isStunned)
-                Stun();
-            else
-                Invoke(nameof(RestoreValuesAfterHit), 0.33f);
         }
         void OnDeath()
         {
@@ -411,7 +407,7 @@ namespace MetroidDX.Player
         }
         public void ResetState()
         {
-            CancelInvoke();
+
             StopAllCoroutines();
             ResetCurrentSpeed();
             xInput = yInput = 0;
@@ -438,10 +434,10 @@ namespace MetroidDX.Player
             PlayerControllerInput.instance.Enable();
             handCannon.TryResetAfterPlayerHurt();
             enabled = true;
+            Rigid.gravityScale = CurrentGravityForce;
         }
         private IEnumerator WaitForLandOnGroundAfterHurt()
         {
-            yield return new WaitForSeconds(.25f);
             Status = Status.Stun;
             yield return new WaitUntil(() => isGrounded);
             jumpController.LandOnGround();
@@ -527,7 +523,7 @@ namespace MetroidDX.Player
             PlayerControllerInput.instance.Enable();
         }
         public void StopRun() => targetSpeed = IsMoving ? regularSpeed : 0;
-        private void Stun() => StartCoroutine(nameof(WaitForLandOnGroundAfterHurt));
+        public void ApplyStun() => StartCoroutine(nameof(WaitForLandOnGroundAfterHurt));
 
         private float GetVelocity() => lastXInput * currentSpeed * moonwalkSpeedDecreaser / movementSlow;
         public void SetSpeedToDefault() => maxSpeed = runningSpeed;
@@ -914,7 +910,11 @@ namespace MetroidDX.Player
                     CurrentGravityForce = newSlow.NewGravityForce;
                     break;
                 case SlowType.Enemy:
-                    EnemyBodiesOver++;
+                    break;
+                case SlowType.Laser:
+                    CurrentGravityForce = newSlow.NewGravityForce;
+                    Rigid.gravityScale = CurrentGravityForce;
+                    ApplyDamageState(new PlayerDamageInfo { isStunned = true, direction = 1 });
                     break;
             }
         }
@@ -928,7 +928,10 @@ namespace MetroidDX.Player
                     CurrentGravityForce = 1;
                     break;
                 case SlowType.Enemy:
-                    EnemyBodiesOver--;
+                    break;
+                case SlowType.Laser:
+                    CurrentGravityForce = 1;
+                    Status = Status.Normal;
                     break;
             }
             if (movementSlow <= 1)

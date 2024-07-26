@@ -292,8 +292,11 @@ namespace MetroidDX.Player
         {
             stats = data.healthStats;
             MyHealth = stats.CurrentHealth;
-            energyReserves = data.energyReserves;
-            StartCoroutine(FillReserve(energyReserves));
+            if (data.energyReserves != null)
+            {
+                energyReserves = data.energyReserves;
+                StartCoroutine(FillReserve(energyReserves));
+            }
             GameEvents.instance.UpdateHealth(MyHealth, stats);
         }
 

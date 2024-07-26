@@ -20,7 +20,7 @@ namespace MetroidDX.Enemies
         protected bool IsMoving => CurrentSpeed != 0;
 
         public float CurrentGravityForce { get; set; } = 1;
-        public int EnemyBodiesOver { get => throw new System.NotImplementedException(); set => throw new System.NotImplementedException(); }
+        public int EnemiesOver { get => throw new System.NotImplementedException(); set => throw new System.NotImplementedException(); }
 
         protected float movementSlow = 1;
         private AudioSource audioSource;
@@ -76,7 +76,6 @@ namespace MetroidDX.Enemies
         }
         protected void SetVelocity(Vector2 newSpeed)
         {
-            Rigid.gravityScale = CurrentGravityForce;
             Rigid.velocity = newSpeed;
         }
         protected void PlayAttackClip()

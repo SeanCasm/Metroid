@@ -3,7 +3,7 @@ using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
-    public class MetroidIA : EnemyBase, IBurnable
+    public class MetroidIA : EnemyBase, IBurner
     {
         [Header("Configuration")]
         [SerializeField] float catchRadius;
@@ -60,7 +60,7 @@ namespace MetroidDX.Enemies.AI
         bool IsPlayerInsideCatchRadious()
         {
             Collider2D hit = Physics2D.OverlapCircle(catchPlayer.position, catchRadius, playerLayer);
-            return hit != null && Vector2.Distance(catchPlayer.position, hit.bounds.center) < .04f;
+            return hit != null;
         }
         void Move()
         {

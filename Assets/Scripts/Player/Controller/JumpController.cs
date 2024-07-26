@@ -52,7 +52,6 @@ namespace MetroidDX.Player
         public bool IsSpaceLocked { get; set; }
         public bool IsDashLocked { get; set; }
         public bool IsJumping { get; set; }
-        public int EnemyBodiesOver { get; set; }
         private bool screwEnable, spaceEnable, dashEnable;
         public JumpType JumpType { get; private set; } = JumpType.None;
         public void SetSpaceJump() => OnJump = OnSpaceJump;
@@ -64,7 +63,8 @@ namespace MetroidDX.Player
         private readonly int fall = Animator.StringToHash("Fall");
         private readonly int space = Animator.StringToHash("SpaceJump");
         private readonly int screw = Animator.StringToHash("Screw");
-        private float jumpForceDivider = 1;
+        private float jumpForceFactor = 1;
+        public int EnemiesOver { get; set; }
         private (bool canWalljump, Vector2 direction) HasWallBehind
         {
             get
@@ -455,12 +455,12 @@ namespace MetroidDX.Player
             Vector2 velocity = new(xVelocity, rb.velocity.y);
             if (JumpType == JumpType.Dash)
             {
-                velocity = new(12 * (jumpForce / jumpForceDivider) * transform.right.x, 0);
+                velocity = new(12 * (jumpForce * jumpForceFactor) * transform.right.x, 0);
             }
             else
             if (elapsedTime < currentJumpTime && IsJumping)
             {
-                rb.AddForce(Vector2.up * (jumpForce / jumpForceDivider), ForceMode2D.Impulse);
+                rb.AddForce(Vector2.up * (jumpForce * jumpForceFactor), ForceMode2D.Impulse);
                 velocity.y = rb.velocity.y;
                 elapsedTime += Time.fixedDeltaTime;
             }
@@ -473,19 +473,28 @@ namespace MetroidDX.Player
 
         public void ApplySlow(SlowData newSlow)
         {
-            jumpForceDivider = newSlow.JumpForceSlow;
-            if (newSlow.slowType == SlowType.Enemy)
-                EnemyBodiesOver++;
+            if (jumpForceFactor >= newSlow.JumpForceSlow)
+                jumpForceFactor = newSlow.JumpForceSlow;
+
+            switch (newSlow.slowType)
+            {
+                case SlowType.Enemy:
+                    EnemiesOver++;
+                    break;
+                case SlowType.Laser:
+                    StopJump();
+                    break;
+            }
         }
 
         public void RevokeSlow(SlowData slow)
         {
             if (slow.slowType == SlowType.Enemy)
-                EnemyBodiesOver--;
+                EnemiesOver--;
 
-            if (EnemyBodiesOver == 0)
+            if (EnemiesOver == 0)
             {
-                jumpForceDivider = 1;
+                jumpForceFactor = 1;
             }
         }
     }

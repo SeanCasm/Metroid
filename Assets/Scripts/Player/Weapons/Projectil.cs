@@ -7,7 +7,7 @@ namespace MetroidDX.Player.Weapon
 
         float slow = 1;
         protected Action<bool> underwaterAction;
-        public int EnemyBodiesOver { get => throw new System.NotImplementedException(); set => throw new System.NotImplementedException(); }
+        public int EnemiesOver { get; set; }
         protected bool isUnderwater = false;
         #region Unity methods
 

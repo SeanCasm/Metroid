@@ -164,7 +164,7 @@ namespace MetroidDX.Game.Map
                 return new TileMapData(
                     areaColorName,
                     tileName,
-                    (int)miniMap.areaType,
+                    miniMap.areaType,
                     explored,
                     cellPosition,
                     miniMap.Doors,
@@ -174,7 +174,7 @@ namespace MetroidDX.Game.Map
 
             return new TileMapData(
                 areaColorName,
-                (int)miniMap.areaType,
+                miniMap.areaType,
                 explored,
                 cellPosition,
                 miniMap.Doors,
@@ -270,12 +270,26 @@ namespace MetroidDX.Game.Map
         }
         void LoadAreaTypes(TileMapData item)
         {
-            if (item.AreaType == 1)
-                LoadItemTile(item);
-            else if (item.AreaType == 2)
-                LoadSaveTile(item);
+            switch (item.AreaType)
+            {
+                case AreaType.Item:
+                    LoadItemTile(item);
+                    break;
+                case AreaType.Save:
+                    LoadAreaTile("save", item);
+                    break;
+                case AreaType.MapStation:
+                    LoadAreaTile("map", item);
+                    break;
+                case AreaType.Elevator:
+                    LoadAreaTile("elevator", item);
+                    break;
+                case AreaType.RechargeStation:
+                    LoadAreaTile("recharge", item);
+                    break;
+            }
         }
-        void LoadTilesDoors(TileMapData tile)
+        void LoadDoorTiles(TileMapData tile)
         {
             if (tile.Doors != null && tile.Doors.Count > 0)
             {
@@ -293,10 +307,10 @@ namespace MetroidDX.Game.Map
             Tile tileColored = item.IsExplored ? LoadTileColor(item.AreaName) : unexplored;
             areaColorTilemap.SetTile(item.Position, tileColored);
         }
-        private void LoadSaveTile(TileMapData item)
+        private void LoadAreaTile(string tileName, TileMapData item)
         {
             Addressables.LoadAssetAsync<Sprite>(
-                 $"Assets/Sprites/Tiles/misc.png[save]"
+                 $"Assets/Sprites/Tiles/misc.png[{tileName}]"
             ).Completed += (AsyncOperationHandle<Sprite> obj) =>
             {
                 Tile tile = ScriptableObject.CreateInstance<Tile>();
@@ -331,7 +345,7 @@ namespace MetroidDX.Game.Map
 
                 LoadAreaTypes(tileData);
                 LoadColoredAreaTile(tileData);
-                LoadTilesDoors(tileData);
+                LoadDoorTiles(tileData);
                 if (tileData.BoundsTileName != null)
                 {
                     string tileName = tileData.BoundsTileName;

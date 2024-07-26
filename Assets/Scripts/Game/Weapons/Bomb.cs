@@ -6,7 +6,7 @@ namespace MetroidDX.Player.Weapon
     {
         [SerializeField] protected AudioClip bombExplosion, bombset;
         [SerializeField] protected Animator animator;
-        [SerializeField] AudioSource audioPlayer;
+        [SerializeField] protected AudioSource audioPlayer;
         #region Unity methods
         protected new void Start()
         {

@@ -9,7 +9,6 @@ namespace MetroidDX.Scriptables
         public bool equipped;
         public Sprite portait;
         public Sprite[] suitLeft, suitRight;
-        public Sprite[] deathSprites;
         public int priority;
         [Range(0, 1)]
         public float defense = 0;
