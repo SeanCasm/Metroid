@@ -23380,6 +23380,7 @@ GameObject:
   - component: {fileID: 1697063254}
   - component: {fileID: 1697063253}
   - component: {fileID: 1697063256}
+  - component: {fileID: 1697063257}
   m_Layer: 5
   m_Name: Notes
   m_TagString: Untagged
@@ -23456,6 +23457,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fde1848164eab1a4da7ca3d95dbb1224, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  notesMenu: {fileID: 1728978596}
+--- !u!114 &1697063257
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1697063251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc26cb1908cbc19428806801572b03b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   notesMenu: {fileID: 1728978596}
@@ -23843,7 +23857,6 @@ MonoBehaviour:
           m_BoolArgument: 1
         m_CallState: 2
   buttonEssentials: {fileID: 541367679}
-  messageHandler: {fileID: 1917935792}
   gameScene: {fileID: 416288723}
   settingsMenu: {fileID: 475433529}
 --- !u!114 &1728978589
@@ -26218,6 +26231,7 @@ MonoBehaviour:
   infoMsg: {fileID: 601397043}
   grabImage: {fileID: 660304586}
   charSpeed: 0.05
+  notesMenu: {fileID: 1728978596}
 --- !u!1 &1925278108
 GameObject:
   m_ObjectHideFlags: 0

@@ -20,7 +20,6 @@ namespace MetroidDX.Game.UI
         [SerializeField] UnityEvent minimapPress, inventoryPress, notesPress, missionPress;
         [SerializeField] UnityEvent backFromMenu, backFromItemMenu, backFromNotes, backFromTasks;
         [SerializeField] ItemMenu buttonEssentials;
-        [SerializeField] MessageHandler messageHandler;
         [SerializeField] MetroidDX.Game.Scenes.GameScene gameScene;
         [SerializeField] SettingsMenu settingsMenu;
         public CurrentMenu currentMenu { get; set; } = CurrentMenu.None;
@@ -39,7 +38,6 @@ namespace MetroidDX.Game.UI
             pauseActions.FindAction("Cancel").started += OnCancel;
             pauseActions.FindAction("Navigation").started += OnNavigation;
             pauseActions.FindAction("Menu").started += OnMenu;
-            pauseActions.FindAction("Submit").started += OnSubmit;
         }
         private void OnDisable()
         {
@@ -47,24 +45,9 @@ namespace MetroidDX.Game.UI
             pauseActions.FindAction("Cancel").started -= OnCancel;
             pauseActions.FindAction("Navigation").started -= OnNavigation;
             pauseActions.FindAction("Menu").started -= OnMenu;
-            pauseActions.FindAction("Submit").started -= OnSubmit;
         }
         #endregion
-        void OnSubmit(InputAction.CallbackContext context)
-        {
-            if (Time.timeScale == 1 && messageHandler.infoAvailable)
-                OpenMoreInfo();
-        }
-        private void OpenMoreInfo()
-        {
-            pauseType = PauseType.Menu;
-            Time.timeScale = 0;
-            PlayerControllerInput.instance.Disable();
-            HandCannonInput.instance.Disable();
-            GameplayMusic.current.HalfVolume();
-            currentMenu = CurrentMenu.Notes;
-            notesPress?.Invoke();
-        }
+
         #region Main pause
         void OnPause(InputAction.CallbackContext context)
         {
@@ -73,7 +56,7 @@ namespace MetroidDX.Game.UI
                 if (Time.timeScale == 0 && MenuHandler.current.NavigationMenu == NavigationMenu.Pause)
                     Resume();
                 else if (MenuHandler.current.NavigationMenu == NavigationMenu.None && currentMenu == CurrentMenu.None)
-                    SetPause();
+                    PauseGameDefault();
             }
         }
         public void SetActivePause(bool active)
@@ -91,12 +74,16 @@ namespace MetroidDX.Game.UI
         {
             pauseActions.Enable();
         }
-        private void SetPause()
+        private void PauseGameDefault()
         {
-            Time.timeScale = 0;
-            pauseType = PauseType.Main;
             MenuHandler.current.NavigationMenu = NavigationMenu.Pause;
             onPause.Invoke(true);
+            PauseGame(PauseType.Main);
+        }
+        public void PauseGame(PauseType pauseType)
+        {
+            this.pauseType = pauseType;
+            Time.timeScale = 0;
             GameplayMusic.current.HalfVolume();
             GlobalSounds.current.Mute();
             HandCannonInput.instance.Disable();
@@ -131,6 +118,11 @@ namespace MetroidDX.Game.UI
             GlobalSounds.current.Unmute();
             HandCannonInput.instance.Enable();
             pauseType = PauseType.None;
+        }
+        public void OpenNotes()
+        {
+            currentMenu = CurrentMenu.Notes;
+            notesPress?.Invoke();
         }
         public void Options()
         {
@@ -226,14 +218,9 @@ namespace MetroidDX.Game.UI
             if (context.started)
             {
                 if (Time.timeScale == 1 && currentMenu == CurrentMenu.None)
-                {
-                    pauseType = PauseType.Menu;
                     OpenSelection();
-                }
                 else if (Time.timeScale == 0 && currentMenu == CurrentMenu.Selection)
-                {
                     ResumeFromMenu();
-                }
             }
 
         }
@@ -241,10 +228,7 @@ namespace MetroidDX.Game.UI
         {
             currentMenu = CurrentMenu.Selection;
             onPlayerMenuPause?.Invoke(true);
-            Time.timeScale = 0;
-            PlayerControllerInput.instance.Disable();
-            HandCannonInput.instance.Disable();
-            GameplayMusic.current.HalfVolume();
+            PauseGame(PauseType.Menu);
         }
         private void ResumeFromMenu()
         {

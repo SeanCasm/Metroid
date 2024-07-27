@@ -10,7 +10,7 @@ namespace MetroidDX.Game.Map
         public string PrefabPath => prefabAddress;
         void OnEnable()
         {
-            MessageHandler.instance.SetMessage(AreaNameString, 5f, null, false);
+            MessageHandler.instance.SetMessage(AreaNameString, null, showInfoInput: false);
         }
     }
 }

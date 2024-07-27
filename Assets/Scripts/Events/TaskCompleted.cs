@@ -13,7 +13,7 @@ namespace MetroidDX.Events
         public void UpdateTaskUI()
         {
             TaskMenu.instance.UpdateTask(relatedTask);
-            MessageHandler.instance.SetMessage($"Mission {relatedTask.missionName} completed", sprite: relatedTask.icon, showInfoInput: false);
+            MessageHandler.instance.SetMessage($"Mission {relatedTask.missionName} completed", relatedTask.icon, showInfoInput: false);
             RuntimeData.instance.AddTask(relatedTask.id);
         }
     }

@@ -4,6 +4,9 @@ using UnityEngine;
 using TMPro;
 using MetroidDX.Events;
 using UnityEngine.UI;
+using MetroidDX.Scriptables;
+using UnityEngine.InputSystem;
+using MetroidDX.GameInput;
 
 namespace MetroidDX.Game.UI
 {
@@ -17,30 +20,65 @@ namespace MetroidDX.Game.UI
         [SerializeField] GameObject infoMsg, grabImage;
         [Tooltip("Amount of speed for characters to be printed in UI message")]
         [SerializeField] float charSpeed;
+        [SerializeField] NotesMenu notesMenu;
+        InputActionMap messageInputAction;
         private Animator animator;
-        public bool infoAvailable { get; private set; }
-        public string itemName { get; private set; }
+        ItemInfo itemCollected;
+        bool infoAvailable;
         private Coroutine currentMessage;
         private void OnEnable()
         {
             PlayerEvents.current.OnPlayerDeathStart += HideMessage;
+            messageInputAction = BaseGameInput.current.GetActionMap("Message");
+            messageInputAction.FindAction("Submit").started += OnSubmit;
+            messageInputAction.Enable();
         }
         private void OnDisable()
         {
             PlayerEvents.current.OnPlayerDeathStart -= HideMessage;
+            messageInputAction.FindAction("Submit").started -= OnSubmit;
+            messageInputAction.Disable();
         }
         private void Start()
         {
             instance = this;
             animator = GetComponent<Animator>();
         }
-
-        public void SetMessage(string msg, float hideIn = 5f, Sprite sprite = null, bool showInfoInput = true)
+        void OnSubmit(InputAction.CallbackContext context)
         {
-            if (!sprite)
-                sprite = defaultIcon;
+            if (Time.timeScale == 1 && infoAvailable)
+                OpenMoreInfo(itemCollected);
+        }
+        public void SetMessage(string msg, float hideIn = 5f, bool showInfoInput = true)
+        {
+            SetupPanel(showInfoInput);
+            currentMessage = StartCoroutine(ShowMessage(msg, hideIn));
+        }
+        public void SetMessage(string msg, Sprite icon, float hideIn = 5f, bool showInfoInput = true)
+        {
+            if (!icon)
+                icon = defaultIcon;
+            SetupPanel(showInfoInput);
+            currentMessage = StartCoroutine(ShowMessage(msg, icon, hideIn));
+        }
+        public void SetMessage(ItemInfo item, float hideIn = 5f, bool showInfoInput = true)
+        {
+            itemCollected = item;
+            SetupPanel(showInfoInput);
+            currentMessage = StartCoroutine(ShowMessage(item.ItemName, item.Icon, hideIn));
+        }
+        void OpenMoreInfo(ItemInfo item)
+        {
+            infoAvailable = false;
+            Pause.current.PauseGame(PauseType.Menu);
+            Pause.current.OpenNotes();
+            notesMenu.ShowItem(item);
+            animator.Rebind();
+            StopAllCoroutines();
+        }
+        void SetupPanel(bool showInfoInput)
+        {
             infoAvailable = showInfoInput;
-            itemName = msg;
             grabImage.SetActive(showInfoInput);
             infoMsg.SetActive(showInfoInput);
             itemIcon.sprite = null;
@@ -48,12 +86,11 @@ namespace MetroidDX.Game.UI
             animator.Rebind();
             if (currentMessage != null)
                 StopCoroutine(currentMessage);
-            currentMessage = StartCoroutine(ShowMessage(msg, hideIn, sprite));
         }
-        IEnumerator ShowMessage(string msg, float hideIn, Sprite sprite)
+        IEnumerator ShowMessage(string msg, Sprite icon, float hideIn)
         {
             animator.SetTrigger("Start");
-            itemIcon.sprite = sprite;
+            itemIcon.sprite = icon;
             while (panelText.text != msg)
             {
                 for (int i = 0; i < msg.Length; i++)
@@ -66,9 +103,25 @@ namespace MetroidDX.Game.UI
             animator.SetTrigger("End");
             infoAvailable = false;
         }
+        IEnumerator ShowMessage(string msg, float hideIn)
+        {
+            animator.SetTrigger("Start");
+            while (panelText.text != msg)
+            {
+                for (int i = 0; i < msg.Length; i++)
+                {
+                    panelText.text += msg[i];
+                    yield return new WaitForSecondsRealtime(charSpeed);
+                }
+            }
+            yield return new WaitForSecondsRealtime(hideIn);
+            animator.SetTrigger("End");
+            infoAvailable = false;
+            itemCollected = null;
+        }
         public void HideMessage()
         {
-            animator.SetTrigger("End");
+            Destroy(animator.gameObject);
         }
     }
 }

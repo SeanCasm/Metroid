@@ -2,6 +2,7 @@
 using MetroidDX.Player;
 using MetroidDX.Events;
 using MetroidDX.Game.UI;
+using MetroidDX.Scriptables;
 
 namespace MetroidDX.Game.Scenario.Items
 {
@@ -85,7 +86,7 @@ namespace MetroidDX.Game.Scenario.Items
         }
         public void HandlePickupItem(Collectable itemS)
         {
-            SetPickupMessage($"{itemS.ItemInformation.ItemName}", itemS.ItemInformation.Icon);
+            MessageHandler.instance.SetMessage(itemS.ItemInformation, 5.5f);
             if (itemS is Item)
                 ItemAcquired(itemS as Item);
             else
@@ -96,10 +97,6 @@ namespace MetroidDX.Game.Scenario.Items
         {
             audioPlayer.clip = clip;
             audioPlayer.Play();
-        }
-        private void SetPickupMessage(string msg, Sprite itemSprite)
-        {
-            MessageHandler.instance.SetMessage(msg, 5.5f, itemSprite);
         }
         #endregion
     }
