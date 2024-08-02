@@ -49,8 +49,7 @@ namespace MetroidDX.Events
         private void DestroyRoom()
         {
             RuntimeData.instance.IsFinalMissionCompleted = true;
-            GameEssentials.current?.playerHealth.HugeHit();
-
+            FindObjectOfType<PlayerHealth>().HugeHit();
             InstantiatePowerBomb();
             StartCoroutine(nameof(DestroyObjects));
 
@@ -60,12 +59,13 @@ namespace MetroidDX.Events
             var obj = Instantiate(powerBomb, transform.position, Quaternion.identity);
             obj.GetComponent<PowerBomb>().MultiplyCurrentDamage(3);
             obj.GetComponent<Animator>().SetTrigger("Explode");
-            PlayerController p = GameEssentials.current.playerController;
-            PlayerKnockBack knockBack = p.GetComponentInChildren<PlayerKnockBack>();
+            var knockBack = FindObjectOfType<PlayerKnockBack>();
             knockBack.PowerBombHit(obj.transform.position.x);
         }
         private IEnumerator DestroyObjects()
         {
+            base.UpdateTaskUI();
+
             for (int i = 0; i < objectsToDestroy.Length; i++)
             {
                 objectsToDestroy[i].OnDeathDestroyed();
@@ -75,7 +75,6 @@ namespace MetroidDX.Events
                     Destroy(objectsToDestroy[i].gameObject);
                 yield return new WaitForSeconds(.1f);
             }
-            base.UpdateTaskUI();
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using MetroidDX.Game.Scenario;
+using UnityEngine;
 
 namespace MetroidDX.Player.Weapon
 {
@@ -27,8 +28,11 @@ namespace MetroidDX.Player.Weapon
         protected override void OnTriggerEnter2D(Collider2D col)
         {
             bool isEnemy = col.CompareTag(Utilities.enemyTag);
+            bool isCrumble = col.CompareTag(Utilities.crumbleTag);
             if (isEnemy)
                 base.TryDamageEnemy(col);
+            if (isCrumble)
+                col.GetComponent<CrumbleBlock>().Break(beamType, FloorCollision, col.bounds.center);
         }
         #endregion
         protected virtual void StartExplosion()

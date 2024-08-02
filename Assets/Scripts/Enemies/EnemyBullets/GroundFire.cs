@@ -1,43 +1,62 @@
 using System.Collections;
-using System.Collections.Generic;
 using MetroidDX.Game.Weapon;
 using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Enemies
 {
-    public class GroundFire : WeaponBase
+    public class GroundFire : StaticWeapon, IBurner
     {
-        private new void OnEnable()
+        [SerializeField] BurnEffect burnEffect;
+        Coroutine burnCoroutine;
+        protected override void BackToGun()
         {
-            StartCoroutine(nameof(Vanish));
-        }
-        private void BackToShootPoint()
-        {
-            transform.position = parent.position;
-            transform.SetParent(parent);
-            gameObject.SetActive(false);
-            transform.localScale = Vector2.one;
+            StartCoroutine(Vanish());
         }
         private IEnumerator Vanish()
         {
-            yield return new WaitForSeconds(Lifetime);
             float count = transform.localScale.x;
+            SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
             while (count > 0)
             {
                 transform.localScale = new Vector3(count, count);
+                spriteRenderer.color = new(1, 1, 1, count);
                 count -= Time.deltaTime;
+                yield return null;
             }
             if (pooleable)
-                BackToShootPoint();
+                base.BackToGun();
             else
                 Destroy(gameObject);
         }
-        private void OnTriggerEnter2D(Collider2D other)
+        protected override void TryHitPlayer(Collider2D collision)
         {
-            if (other.CompareTag(Utilities.playerTag))
+            ApplyBurnEffect(burnEffect, collision.GetComponentInParent<PlayerHealth>());
+        }
+        protected override void StopHittingPlayer(Collider2D collision)
+        {
+            RemoveBurnEffect(burnEffect);
+        }
+
+        public void ApplyBurnEffect(BurnEffect burnEffect, PlayerHealth playerHealth)
+        {
+            bool isEffectApplied = playerHealth.TryApplyBurnEffect(burnEffect.type);
+            if (isEffectApplied)
+                burnCoroutine = StartCoroutine(BurnPlayer(burnEffect, playerHealth));
+        }
+
+        public void RemoveBurnEffect(BurnEffect burnEffect)
+        {
+            StopCoroutine(burnCoroutine);
+        }
+
+        public IEnumerator BurnPlayer(BurnEffect burnEffect, PlayerHealth playerHealth)
+        {
+            float elapsed = 0;
+            while (elapsed < burnEffect.duration)
             {
-                PlayerKnockBack playerKnockBack = other.GetComponent<PlayerKnockBack>();
-                playerKnockBack.TryHitPlayer(Damage, transform.position.x);
+                playerHealth.Burn(burnEffect.damagePerTick);
+                yield return new WaitForSeconds(burnEffect.damageRate);
+                elapsed += burnEffect.damageRate;
             }
         }
     }

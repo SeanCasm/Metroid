@@ -1,6 +1,7 @@
 using System.Collections;
 using MetroidDX.Game.UI;
 using MetroidDX.GameInput;
+using MetroidDX.Player;
 using UnityEngine;
 
 namespace MetroidDX.Events
@@ -32,14 +33,17 @@ namespace MetroidDX.Events
             {
                 spriteRenderer.enabled = true;
                 transform.SetParent(null);
-                GameEssentials.current.playerController.OnSave(transform.position, timeAnimation);
-                GameEssentials.current.playerHealth.Invulnerable = true;
+                var playerController = FindObjectOfType<PlayerController>();
+                playerController.OnSave(transform.position, timeAnimation);
+
+                var playerHealth = playerController.GetComponent<PlayerHealth>();
+                playerHealth.Invulnerable = true;
                 HandCannonInput.instance.Disable();
                 Pause.current.Disable();
-                StartCoroutine(nameof(StartAnimation));
+                StartCoroutine(StartAnimation(playerHealth));
             }
         }
-        IEnumerator StartAnimation()
+        IEnumerator StartAnimation(PlayerHealth playerHealth)
         {
             audioSource.Play();
             float splitTime = timeAnimation / 2;
@@ -64,8 +68,7 @@ namespace MetroidDX.Events
                 yield return new WaitForEndOfFrame();
                 elapsedTime += Time.deltaTime;
             }
-
-            GameEssentials.current.playerHealth.Invulnerable = false;
+            playerHealth.Invulnerable = false;
             Destroy(gameObject);
         }
     }

@@ -19,26 +19,10 @@ public class PoolEnemies : MonoBehaviour
             enemyInstantiated.SetActive(false);
         }
     }
-    public void EnableNextPoolObject(int total, float rate, Vector2 playerPosition)
+    public void EnableNextPoolObject(Vector2 playerPosition)
     {
-        if (total == 0)
-            for (int i = 0; i < total; i++)
-            {
-                PoolList[actual].Enable(playerPosition, spawnPoint.position);
-                actual++;
-                if (actual == poolSize) actual = 0;
-            }
-        else
-            StartCoroutine(EnableEnemy(total, rate, playerPosition));
-    }
-    IEnumerator EnableEnemy(int total, float rate, Vector2 playerPosition)
-    {
-        for (int i = 0; i < total; i++)
-        {
-            PoolList[actual].Enable(playerPosition, spawnPoint.position);
-            actual++;
-            if (actual == poolSize) actual = 0;
-            yield return new WaitForSeconds(rate);
-        }
+        PoolList[actual].Enable(playerPosition, spawnPoint.position);
+        actual++;
+        if (actual == poolSize) actual = 0;
     }
 }

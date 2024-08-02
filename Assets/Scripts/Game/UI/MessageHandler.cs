@@ -121,7 +121,7 @@ namespace MetroidDX.Game.UI
         }
         public void HideMessage()
         {
-            Destroy(animator.gameObject);
+            // Destroy(animator.gameObject);
         }
     }
 }

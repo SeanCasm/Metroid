@@ -19,10 +19,10 @@ namespace MetroidDX.Events
             if (other.CompareTag(Utilities.playerTag))
             {
                 base.UpdateTaskUI();
-                PlayerInventory i = GameEssentials.current.playerInventory;
-                int count = i.GetItemStatuses().Count + i.Reserves.Count;
+                PlayerInventory i = other.GetComponentInParent<PlayerInventory>();
+                int count = i.GetCollectedItemsCount() + i.Reserves.Count;
                 RuntimeData.instance.TotalItemsCollected = count;
-                RuntimeData.instance.GameTime = TimeCounter.instance.TimeArrayIntToString();
+                RuntimeData.instance.GameTime = TimeCounter.TimeArrayIntToString();
                 FindObjectOfType<GameScene>().LoadFinalCinematic();
             }
         }

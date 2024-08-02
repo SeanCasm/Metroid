@@ -7,7 +7,6 @@ namespace MetroidDX.Enemies
 {
     public class Boss : MonoBehaviour
     {
-        [SerializeField] Transform pointToStartCameraSlide;
         public List<Sensor> roomDoors = new();
         public int id;
         protected void Start()
@@ -19,7 +18,6 @@ namespace MetroidDX.Enemies
             }
             else
             {
-                CurrentCamera.current.CenterCameraBetweenPoints(pointToStartCameraSlide.position);
                 DisableDoors();
             }
         }

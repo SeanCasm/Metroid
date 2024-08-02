@@ -218,7 +218,9 @@ namespace MetroidDX.Player
         public void OnJumpCancel(InputAction.CallbackContext context)
         {
             if (context.canceled && !playerController.IsCrouched)
+            {
                 StartCoroutine(nameof(CancelJumpDelay));
+            }
         }
         private IEnumerator CancelJumpDelay()
         {
@@ -303,13 +305,9 @@ namespace MetroidDX.Player
         private void Jump()
         {
             bool onMorph = playerController.IsMorphballed;
-            bool canStickyToWall = playerController.CanStickToWall;
 
             if (IsSpinJumping && !onMorph && !IsDashLocked && dashEnable && !HasWallBehind.canWalljump)
                 SetJump(JumpType.Dash);
-
-            if (canStickyToWall)
-                CheckForWallsToStick();
 
             StopCoroutine(nameof(WaitWallJumpSecuence));
 
@@ -321,27 +319,6 @@ namespace MetroidDX.Player
         private void StartSpinjumpAfterWalljump()
         {
             SetJump(JumpType.Moving);
-        }
-        private void CheckForWallsToStick()
-        {
-            if (Sticky)
-            {
-                CancelStickyMorph();
-                return;
-            }
-
-            RaycastHit2D raycastHit2D = Physics2D.CircleCast(
-                playerController.TransformCenter, checkRadius, Vector2.zero, 0, groundLayer
-            );
-            if (raycastHit2D && !Sticky)
-            {
-                LandOnGround();
-                rb.velocity = Vector2.zero;
-                rb.constraints |= RigidbodyConstraints2D.FreezePositionY;
-                Sticky = true;
-                playerController.OnStickyToWall(false);
-                onSticky.Invoke(true);
-            }
         }
         private void CancelStickyMorph()
         {

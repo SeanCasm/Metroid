@@ -12,7 +12,6 @@ namespace MetroidDX.Game.Weapon
         public int Damage { get => properties.Damage; set => properties.Damage = value; }
         public float Speed { get => properties.Speed; set => properties.Speed = value; }
         public float Lifetime { get => properties.Lifetime; set => properties.Lifetime = value; }
-
         public Transform Parent { get => parent; set => parent = value; }
         public bool IsVisible { get; set; }
 

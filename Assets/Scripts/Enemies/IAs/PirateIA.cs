@@ -12,20 +12,20 @@ namespace MetroidDX.Enemies.AI
         [SerializeField] Transform centerReference;
         [Header("Pirate behaviour config")]
         [SerializeField] float attackCooldown = 1;
+        Vector2 playerDirection;
         protected bool isAttacking, isCooldownActivated;
         float elapsedPatrollingTime, elapsedJumpTime;
-        int[] idleTimers;
-        int patrolIndex;
+        int idleTime;
         #endregion
         #region Unity Methods
         protected new void Awake()
         {
             base.Awake();
-            GeneratePatrolPause();
         }
         protected new void OnEnable()
         {
             base.OnEnable();
+            idleTime = Random.Range(3, 6);
             myHealth.OnSideDamage += OnDamage;
             pDetect.OnDetection += Attack;
         }
@@ -36,26 +36,13 @@ namespace MetroidDX.Enemies.AI
         }
         protected void Update()
         {
-            if (!isAttacking)
+            if (!isAttacking && IsMoving)
             {
                 elapsedPatrollingTime += Time.deltaTime;
-                if (elapsedPatrollingTime >= idleTimers[patrolIndex] && IsMoving)
+                if (elapsedPatrollingTime >= idleTime)
                     Warning();
             }
             UpdateCheck();
-        }
-        void ClampPatrolIndex()
-        {
-            if (patrolIndex >= idleTimers.Length)
-                patrolIndex = 0;
-        }
-        void GeneratePatrolPause()
-        {
-            idleTimers = new int[2] { GenerateIdleTimes(), GenerateIdleTimes() };
-        }
-        int GenerateIdleTimes()
-        {
-            return Random.Range(3, 6);
         }
         private void Anim_StopAttack()
         {
@@ -65,6 +52,7 @@ namespace MetroidDX.Enemies.AI
         }
         void Cooldown()
         {
+            isCooldownActivated = false;
             if (pDetect.IsDetected)
                 Attack();
             else
@@ -73,16 +61,19 @@ namespace MetroidDX.Enemies.AI
         void Warning()
         {
             CurrentSpeed = 0;
-            Invoke(nameof(MoveAfterIdlePatrol), 3);
+            idleTime = Random.Range(3, 6);
+            Invoke(nameof(Move), 3);
         }
-        void Attack()
+        protected void Attack()
         {
-            if (!isAttacking)
+            if (!isAttacking && !isCooldownActivated)
             {
-                isCooldownActivated = false;
-                elapsedPatrollingTime = 0;
-                PlayerPositionCheck();
-                AttackCheck();
+                CurrentSpeed = 0;
+                CancelInvoke(nameof(Move));
+                isAttacking = true;
+                bool isRotating = PlayerPositionCheck();
+                if (!isRotating)
+                    AttackCheck();
             }
         }
         protected virtual void StopJump()
@@ -91,19 +82,8 @@ namespace MetroidDX.Enemies.AI
         }
         void Move()
         {
-            isCooldownActivated = false;
             CurrentSpeed = speed;
-            isAttacking = false;
-            patrolIndex++;
-            ClampPatrolIndex();
-        }
-        void MoveAfterIdlePatrol()
-        {
-            CurrentSpeed = speed;
-            isAttacking = false;
             elapsedPatrollingTime = 0;
-            patrolIndex++;
-            ClampPatrolIndex();
         }
         private void AttackCheck()
         {
@@ -116,22 +96,35 @@ namespace MetroidDX.Enemies.AI
 
             else Anim.SetTrigger("Shoot");
 
-            CurrentSpeed = 0;
-            isAttacking = true;
+            playerDirection = pDetect.PlayerDirection(centerReference.position);
         }
-        private void PlayerPositionCheck()
+        private bool PlayerPositionCheck()
         {
             float playerX = pDetect.GetPlayerTransformCenter().x;
             float selfX = transform.position.x;
             if (playerX < selfX && IsFacingRight)
+            {
                 FlipStart();
+                return true;
+            }
             else if (playerX > selfX && !IsFacingRight)
+            {
                 FlipStart();
+                return true;
+            }
+
+            return false;
         }
         protected override void FlipEnd()
         {
             base.FlipEnd();
-            Cooldown();
+            if (pDetect.IsDetected)
+            {
+                isAttacking = false;
+                Attack();
+            }
+            else
+                Move();
         }
         protected void LateUpdate()
         {
@@ -147,9 +140,8 @@ namespace MetroidDX.Enemies.AI
         #endregion
         protected void OnDamage(float side)
         {
-            if (pDetect.IsDetected)
+            if (isChangingDirection || isAttacking)
                 return;
-
             if (side < transform.position.x && IsFacingRight)
                 FlipStart();
             else if (side > transform.position.x && !IsFacingRight)
@@ -159,7 +151,7 @@ namespace MetroidDX.Enemies.AI
         public void ShootEvent()
         {
             base.PlayAttackClip();
-            bulletsPool.EnableShootpointsNextPoolObject(pDetect.PlayerDirection(centerReference.position));
+            bulletsPool.EnableShootpointsNextPoolObject(playerDirection);
         }
     }
 }

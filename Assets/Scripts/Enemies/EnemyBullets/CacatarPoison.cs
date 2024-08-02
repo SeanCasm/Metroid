@@ -12,7 +12,7 @@ namespace MetroidDX.Enemies
         {
             parent = transform.parent;
             transform.SetParent(null);
-            var health = GameEssentials.current.playerHealth;
+            var health = FindObjectOfType<PlayerHealth>();
             ApplyBurnEffect(burnEffect, health);
         }
         public void ApplyBurnEffect(BurnEffect burnEffect, PlayerHealth playerHealth)

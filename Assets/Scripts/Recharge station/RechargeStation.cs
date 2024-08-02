@@ -35,7 +35,7 @@ namespace MetroidDX.Game.Scenario
                     break;
             }
             yield return new WaitForSeconds(.25f);
-            base.Completed("Health fully reloaded");
+            base.Completed("Health fully restored");
         }
 
     }

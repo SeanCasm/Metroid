@@ -21,7 +21,7 @@ namespace MetroidDX.Enemies
         public event System.Action OnDetection, OnOut;
         private void Start()
         {
-            Controller = GameEssentials.current.playerController;
+            Controller = FindObjectOfType<PlayerController>();
             if (avoidGround)
             {
                 layerMask = 1 << LayerMask.NameToLayer("Player");

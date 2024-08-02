@@ -24,7 +24,16 @@ namespace MetroidDX.Enemies.AI
         private void Update()
         {
             if (!isHiding)
+            {
                 base.UpdateCheck();
+                if (wallInFront)
+                    Animation_Flip();
+            }
+        }
+        protected override void FlipEnd()
+        {
+            BackToNormalSpeed();
+            base.FlipEnd();
         }
         private void FixedUpdate()
         {

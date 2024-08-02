@@ -64,7 +64,6 @@ namespace MetroidDX.Game.Config
         }
         void DefaultQuality()
         {
-            print("DEFAULT");
             QualitySettings.SetQualityLevel(2);
             QualitySettings.renderPipeline = qualityLevels[2];
             qualitySlider.value = 2;

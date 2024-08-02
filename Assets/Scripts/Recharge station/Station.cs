@@ -58,7 +58,7 @@ namespace MetroidDX.Game.Scenario
         protected void Completed(string msg)
         {
             StopAllCoroutines();
-            MessageHandler.instance.SetMessage($"{msg}", 2f, icon);
+            MessageHandler.instance.SetMessage($"{msg}", icon, 2f, false);
             StartCoroutine(nameof(WaitForRefillEndCompleted));
 
         }

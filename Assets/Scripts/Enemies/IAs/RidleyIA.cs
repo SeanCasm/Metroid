@@ -1,10 +1,8 @@
-﻿using System.Collections;
-using UnityEngine;
-using MetroidDX.Game.Interactable;
+﻿using UnityEngine;
 using MetroidDX.Data;
 using System;
-using System.Collections.Generic;
 using UnityEngine.Events;
+using MetroidDX.Player;
 
 namespace MetroidDX.Enemies.AI
 {
@@ -15,6 +13,7 @@ namespace MetroidDX.Enemies.AI
         [SerializeField] Transform rightSideFireAttackSpot, leftSideFireAttackSpot;
         [SerializeField] Animator animHead, animNeck, animTail, animBody, animRoot;
         [SerializeField] UnityEvent<bool> onGroundHit;
+        [SerializeField] AudioSource attackAudioSource;
         Transform player;
         AttackState currentAttack = AttackState.Fire;
         int patternIndex = 0, attackCount = 0;
@@ -29,7 +28,7 @@ namespace MetroidDX.Enemies.AI
             if (!RuntimeData.instance.HasBoss(id))
             {
                 currentSpeed = speed;
-                player = GameEssentials.current.playerController.transform;
+                player = FindObjectOfType<PlayerController>().transform;
                 attackPattern = InitPattern();
             }
         }
@@ -48,7 +47,6 @@ namespace MetroidDX.Enemies.AI
             animTail.SetBool("Attack", isGroundAttack);
 
             bool isAttacking = isFiring || isGroundAttack;
-
             animHead.SetBool("Attack", isAttacking);
             animNeck.SetBool("Attack", isAttacking);
         }
@@ -70,6 +68,8 @@ namespace MetroidDX.Enemies.AI
                         {
                             Vector2 direction = GetWeaponTarget().normalized;
                             pool.EnableNextPoolObject(direction);
+                            if (!attackAudioSource.isPlaying)
+                                attackAudioSource.Play();
                             attackCount--;
                             elapsedTime = 0;
                         }

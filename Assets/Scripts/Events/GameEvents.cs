@@ -38,6 +38,8 @@ namespace MetroidDX.Events
         public event Action OnCameraSlideCompleted;
         public event Action<Vector2> OnMissileImpact;
         public event Action<Vector2> OnCrumble;
+        public event Action<float> OverheatIndicatorUpdate;
+
         public void CameraSlideCompleted()
         {
             OnCameraSlideCompleted?.Invoke();
@@ -54,13 +56,16 @@ namespace MetroidDX.Events
         {
             OnDoorEnter?.Invoke(target, callback, isHorizontal);
         }
+        public void OverheatUpdate(float amount)
+        {
+            OverheatIndicatorUpdate?.Invoke(amount);
+        }
         public void ItemPickUp()
         {
             OnItemPickUp?.Invoke();
         }
         public void SuitPickUp(string suitName)
         {
-
             OnSuitPickUp?.Invoke(suitName);
         }
         public void DoorOpened(Vector3 pos, string tileSide)

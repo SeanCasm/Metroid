@@ -1,5 +1,6 @@
 using System;
 using MetroidDX.Data;
+using MetroidDX.Player;
 using UnityEngine;
 using UnityEngine.Events;
 namespace MetroidDX.Enemies.AI
@@ -33,7 +34,7 @@ namespace MetroidDX.Enemies.AI
                 attackPattern = InitPatternArray();
                 ShufflePatternArray(attackPattern);
                 startPosition = transform.position;
-                player = GameEssentials.current.playerController.transform;
+                player = FindObjectOfType<PlayerController>().transform;
                 InitGhost();
             }
         }

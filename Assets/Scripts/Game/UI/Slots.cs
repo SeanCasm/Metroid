@@ -44,7 +44,7 @@ namespace MetroidDX.Game.UI
             ShowAmmunitionData("power_bomb", index, data, superBombSlots);
             ShowAmmunitionData("sticky_bomb", index, data, stickySlots);
 
-            times[index].text = data.timeString;
+            times[index].text = TimeCounter.TimeArrayIntToString(data.time);
             EnableEnergy(data.healthStats, index);
         }
         void ShowAmmunitionData(string ammunitionName, int dataSlotIndex, PersistentData data, GameObject[] slots)
@@ -69,7 +69,12 @@ namespace MetroidDX.Game.UI
             healthShadowsStack1[slotToDelete].sizeDelta = Vector2.zero;
             energySlots[slotToDelete].SetActive(false);
         }
-
+        public void PlayFromNewGame()
+        {
+            MenuHandler.current.NavigationMenu = NavigationMenu.None;
+            onChooseDifficult?.Invoke(slotIndex);
+            RuntimeData.instance.NewData(slotIndex);
+        }
         public void Play()
         {
             MenuHandler.current.NavigationMenu = NavigationMenu.None;
@@ -77,9 +82,7 @@ namespace MetroidDX.Game.UI
             if (SaveSystem.FileExists(slotIndex))
             {
                 //load game data
-                RuntimeData.newGame = false;
-                RuntimeData.instance.GameData = data[slotIndex];
-                RuntimeData.instance.CurrentSlot = slotIndex;
+                RuntimeData.instance.LoadData(slotIndex);
                 mainScene.LoadFromSaveGame();
             }
             else

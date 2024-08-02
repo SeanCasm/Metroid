@@ -90,7 +90,7 @@ namespace MetroidDX.Game.Scenario
         }
         private float DrawLaser()
         {
-            var hit = Physics2D.Raycast(CurrentPos + .01f * transform.right, transform.right, 3f, groundLayer);
+            var hit = Physics2D.Raycast(CurrentPos + .01f * transform.right, transform.right, 10f, groundLayer);
             if (hit.collider == null)
                 return 0;
 
@@ -113,6 +113,11 @@ namespace MetroidDX.Game.Scenario
             elapsedActivatedTime = 0;
             if (isLocked)
                 return;
+            if (pattern.Count == 1)
+            {
+                animator.SetTrigger("Cooldown");
+                return;
+            }
             isRotating = true;
             UpdateQueue();
         }

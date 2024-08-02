@@ -1,32 +1,24 @@
 using System.Collections;
 using MetroidDX.Data;
+using MetroidDX.Game.UI;
 using MetroidDX.Game.UI.Animations;
+using MetroidDX.Player;
 using UnityEngine;
-using UnityEngine.AddressableAssets;
 using UnityEngine.Events;
-using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.SceneManagement;
 
 namespace MetroidDX.Game.Scenes
 {
+    /// <summary>
+    /// Attached in "Game" scene
+    /// </summary>
     public class GameScene : SceneHandler
     {
-        private string roomPath = "Assets/Prefabs/Scenarios/T5 rooms/mountain_1.prefab";
-        public readonly static Vector2 spawn = new(-14.4f, 12.64f);
         [SerializeField] UnityEvent onSceneEnabled;
         private new void Awake()
         {
             base.Awake();
             inputModule.enabled = false;
-            if (RuntimeData.newGame)
-            {
-                StartCoroutine(WaitFor());
-            }
-            else
-            {
-                this.roomPath = RuntimeData.instance.GameData.actualRoom;
-                StartCoroutine(WaitFor());
-            }
         }
         public void BackToMainMenu()
         {
@@ -38,11 +30,6 @@ namespace MetroidDX.Game.Scenes
             inputModule.enabled = false;
             AsyncOperation operation = SceneManager.LoadSceneAsync(5, LoadSceneMode.Single);
         }
-        private void LoadRoom(string roomPrefabPath)
-        {
-            this.roomPath = roomPrefabPath;
-            StartCoroutine(nameof(WaitFor));
-        }
         public void LoadFinalCinematic()
         {
             FadeAnimationCanvas.instance.StartFadeIn(() =>
@@ -50,15 +37,23 @@ namespace MetroidDX.Game.Scenes
                 AsyncOperation operation = SceneManager.LoadSceneAsync(6, LoadSceneMode.Single);
             });
         }
-        private IEnumerator WaitFor()
+        public void OnRoomLoadCompleted()
         {
-            yield return new WaitUntil(() => GameEssentials.current != null);
-            Addressables.InstantiateAsync(roomPath).Completed += OnLoadCompleted;
-        }
-        private void OnLoadCompleted(AsyncOperationHandle<GameObject> obj)
-        {
-            StartCoroutine(base.GameDelay(obj));
+            var playerPosition = RuntimeData.instance.GetPosition();
+            FadeAnimationCanvas.instance.StartFadeOut();
+            StartCoroutine(GameDelay(playerPosition));
             onSceneEnabled?.Invoke();
+        }
+        IEnumerator GameDelay(Vector2 playerPosition)
+        {
+            var player = FindObjectOfType<PlayerController>();
+            player.SetTransformPosition(playerPosition);
+
+            yield return new WaitUntil(() => FadeAnimationCanvas.instance.IsFadeOutCompleted);
+            player.EnableAfterMainScene();
+            Time.timeScale = 1f;
+            inputModule.enabled = true;
+            Pause.current.Enable();
         }
     }
 }

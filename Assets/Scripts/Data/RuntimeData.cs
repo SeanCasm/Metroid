@@ -1,6 +1,6 @@
 using System.Collections.Generic;
+using MetroidDX.Events;
 using MetroidDX.Game.Map;
-using MetroidDX.Game.Scenes;
 using MetroidDX.Scriptables;
 using UnityEngine;
 
@@ -11,9 +11,7 @@ namespace MetroidDX.Data
         public static RuntimeData instance;
         public BaseData SelectedData { get; set; }
         public static bool newGame, recentlyLoadedGame;
-        public int CurrentSlot { get; set; }
-        public PersistentData GameData { get; set; }
-        public GameObject CurrentScenario { get; private set; }
+        public int CurrentSlot { get; private set; }
         public CurrentZone Scenario { get; set; }
         public Vector2 Position { get; set; }
         public List<int> Tasks { get; private set; } = new();
@@ -23,8 +21,12 @@ namespace MetroidDX.Data
         public List<int> OpenedDoors { get; private set; } = new();
         public List<int> Gadoras { get; private set; } = new();
         public bool IsFinalMissionCompleted { get; set; }
+        public static Vector2 Spawnpoint { get; private set; } = new(-14.4f, 12.64f);
+
+        #region Final mission properties
         public int TotalItemsCollected { get; set; } = 0;
         public string GameTime { get; set; } = "23:59.99";
+        #endregion
         public void UpdateInteractableObject(int id, bool activated)
         {
             if (InteractableObjects.ContainsKey(id))
@@ -55,50 +57,72 @@ namespace MetroidDX.Data
         public void AddMapTerminal(int id) => MapStations.Add(id);
         private void Awake()
         {
-            instance = this;
-        }
-        private void LoadStoragedData()
-        {
-            GameEssentials.current.ComponentsForDataLoad.ForEach(component => component.LoadFromSaveFileData(GameData));
-            GameEssentials.current.playerController.transform.position = new Vector3(GameData.position[0], GameData.position[1], 0);
-        }
-        private void LoadToGameSession()
-        {
-            InitBossList(GameData.bossesList);
-            InitGadoraList(GameData.enemiesList);
-            InitMapTerminalsList(GameData.mapTerminals);
-            InitDoorsList(GameData.doorsUnlocked);
-            InteractableObjects = GameData.interactableObjects;
-            Tasks = GameData.tasks;
-        }
-        public void UnloadScenario()
-        {
-            Destroy(CurrentScenario);
-        }
-        public CurrentZone LoadScenarioToRuntimeData(GameObject scenario)
-        {
-            CurrentScenario = scenario;
-            ScenarioInfo scn = CurrentScenario.GetComponent<ScenarioInfo>();
-            string prefabPath = scn.PrefabPath;
-            Scenario = new CurrentZone(prefabPath, scn.AreaNameString);
-            return Scenario;
-        }
-        public void LoadData()
-        {
-            if (newGame)
+            if (instance == null)
             {
-                recentlyLoadedGame = false;
-                GameEssentials.current.ComponentsForDataLoad.ForEach(component => component.LoadDefaultData(SelectedData));
+                instance = this;
+                DontDestroyOnLoad(this);
             }
             else
             {
-                LoadStoragedData();
-                LoadToGameSession();
-                TimeCounter.instance.time = GameData.time;
-                recentlyLoadedGame = true;
+                Destroy(this);
             }
         }
-        public Vector2 GetSpawnPosition() => newGame ? GameScene.spawn : new(GameData.position[0], GameData.position[1]);
+        private void OnEnable()
+        {
+            PlayerEvents.current.OnPlayerDeathStart += Reset;
+        }
+        private void OnDisable()
+        {
+            PlayerEvents.current.OnPlayerDeathStart -= Reset;
+        }
+        void Reset()
+        {
+            LoadData(CurrentSlot);
+        }
+        private void LoadToGameSession(PersistentData gameData)
+        {
+            InitBossList(gameData.bossesList);
+            InitGadoraList(gameData.enemiesList);
+            InitMapTerminalsList(gameData.mapTerminals);
+            InitDoorsList(gameData.doorsUnlocked);
+            InteractableObjects = gameData.interactableObjects;
+            Tasks = gameData.tasks;
+            IsFinalMissionCompleted = gameData.IsFinalMission;
+            Position = new Vector2(gameData.position[0], gameData.position[1]);
+        }
+        public Vector2 GetPosition()
+        {
+            return newGame ? Spawnpoint : Position;
+        }
+        public void LoadDataForCurrentSession(IDataLoader[] dataLoaderCollection)
+        {
+            if (newGame)
+            {
+                foreach (var d in dataLoaderCollection)
+                    d.LoadDefaultData(SelectedData);
+            }
+            else
+            {
+                var data = SaveSystem.LoadPlayerSlot(CurrentSlot);
+                foreach (var d in dataLoaderCollection)
+                    d.LoadFromSaveFileData(data);
+            }
+        }
+        public void NewData(int slot)
+        {
+            newGame = true;
+            CurrentSlot = slot;
+            recentlyLoadedGame = false;
+        }
+        public void LoadData(int slot)
+        {
+            newGame = false;
+            CurrentSlot = slot;
+            var gameData = SaveSystem.LoadPlayerSlot(slot);
+
+            LoadToGameSession(gameData);
+            recentlyLoadedGame = true;
+        }
     }
 
     public struct CurrentZone

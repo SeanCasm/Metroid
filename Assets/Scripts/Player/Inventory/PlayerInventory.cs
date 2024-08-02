@@ -17,6 +17,7 @@ namespace MetroidDX.Player
 
         [SerializeField] UnityEvent<bool> onAquaPiercerPickedUp;
         [SerializeField] UnityEvent<bool> onSpaceJumpPickedUp, onScrewAttackPickedUp, onBootsSelectionChange, onDashSelectionChange;
+        [SerializeField] UnityEvent<bool> onMorphShieldChange;
         [SerializeField] ItemManager itemManager;
         public List<int> Reserves { get; set; } = new List<int>();
         #endregion
@@ -35,6 +36,7 @@ namespace MetroidDX.Player
         {
             return itemManager.ItemsStatus;
         }
+        public int GetCollectedItemsCount() => itemManager.GetCollectedItemsCount();
         public bool ContainsReserve(int positionHash) => Reserves.Contains(positionHash);
         public bool ContainsItem(string itemName) => itemManager.HasItemCollected(itemName);
         public void AddReserve(int positionHash) => Reserves.Add(positionHash);
@@ -79,7 +81,7 @@ namespace MetroidDX.Player
                 case "screw_attack": SetScrewAttack(isSelected); break;
                 case "space_jump": SetSpaceJump(isSelected); break;
                 case "speed_booster": SetSpeedBooster(isSelected); break;
-                case "sticky_ball": SetStickyBall(isSelected); break;
+                case "morph_shield": SetMorphShield(isSelected); break;
                 case "varia_suit": SetVariaSuit(isSelected); break;
                 case "aqua_piercer": SetAquaPiercer(isSelected); break;
 
@@ -142,9 +144,9 @@ namespace MetroidDX.Player
         {
             onDashSelectionChange?.Invoke(isSelected);
         }
-        public void SetStickyBall(bool isSelected)
+        public void SetMorphShield(bool isSelected)
         {
-            playerController.CanStick = isSelected;
+            onMorphShieldChange?.Invoke(isSelected);
         }
         public bool HasItemSelected(string itemName)
         {

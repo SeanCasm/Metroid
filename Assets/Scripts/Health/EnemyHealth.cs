@@ -32,7 +32,7 @@ namespace MetroidDX.Enemies
         public bool unFreezing { get; set; }
         public bool IsFreezed { get; set; }
         private Dictionary<string, bool> defaultInv = new();
-        private bool isInside;
+        private bool isPlayerInsideBounds;
         private Collider2D playerBox;
 
         #region Unity methods
@@ -74,16 +74,21 @@ namespace MetroidDX.Enemies
                         playerKnockBack.TryHitPlayer(collideDamage, transform.position.x, inv, stunProb);
                 }
                 playerBox = other;
-                isInside = true;
+                isPlayerInsideBounds = true;
             }
         }
         private void OnTriggerExit2D(Collider2D other)
         {
-            if (other.CompareTag("Player") && !IsFreezed)
+            if (other.CompareTag("Player"))
             {
                 playerBox = null;
-                isInside = false;
+                isPlayerInsideBounds = false;
             }
+        }
+        IEnumerator WaitForPlayerOut()
+        {
+            yield return new WaitUntil(() => !isPlayerInsideBounds);
+            onFreeze.Invoke(true);
         }
         #endregion
 
@@ -120,16 +125,19 @@ namespace MetroidDX.Enemies
             inv.supers = defaultInv[nameof(inv.supers)];
             inv.bombs = defaultInv[nameof(inv.bombs)];
         }
-        public void FreezeMe()
+        public bool FreezeMe(int damage)
         {
-            if (health <= 0 || (IsFreezed && !unFreezing))
-            {
-                return;
-            }
-            onFreeze.Invoke(true);
+            bool freezeApplied = false;
+            if (health <= 0 || (IsFreezed && !unFreezing) || inv.freeze)
+                return freezeApplied;
+
+            if (IsFreezed)
+                Take(damage);
+
             CancelInvoke();
             StopAllCoroutines();
             SetFreezedInv();
+            StartCoroutine(WaitForPlayerOut());
             _renderer.color.SetColorRGB(1);
             if (rigidCol) rigidCol.enabled = false;
             IsFreezed = true;
@@ -139,10 +147,13 @@ namespace MetroidDX.Enemies
             Utilities.SetBehaviours(components, false);
             Physics2D.IgnoreLayerCollision(8, 9, false);
             StartCoroutine(nameof(FreezeVisualFeedBack));
+
+            return freezeApplied = true;
         }
 
         public void Unfreeze()
         {
+            StopCoroutine(WaitForPlayerOut());
             onFreeze?.Invoke(false);
             if (rigidCol) rigidCol.enabled = true;
             hurtbox.enabled = false;
@@ -175,7 +186,7 @@ namespace MetroidDX.Enemies
         #region Private methods
         private void CheckIfCollided()
         {
-            if (isInside)
+            if (isPlayerInsideBounds)
                 OnTriggerEnter2D(playerBox);
         }
         protected virtual void DeathAction()

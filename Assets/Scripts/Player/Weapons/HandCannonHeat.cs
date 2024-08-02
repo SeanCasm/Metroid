@@ -1,4 +1,4 @@
-using MetroidDX.Game.UI;
+using MetroidDX.Events;
 using UnityEngine;
 
 namespace MetroidDX.Player
@@ -8,12 +8,7 @@ namespace MetroidDX.Player
         [SerializeField] float heatPoints;
         private void OnEnable()
         {
-            ApplyHotPoints();
-        }
-        private void ApplyHotPoints()
-        {
-            if (heatPoints > 0)
-                OverHeatBar.onFire?.Invoke(heatPoints);
+            GameEvents.instance.OverheatUpdate(heatPoints);
         }
     }
 }

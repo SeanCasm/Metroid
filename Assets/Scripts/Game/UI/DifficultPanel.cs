@@ -7,21 +7,18 @@ namespace MetroidDX.Game.UI
     {
         [SerializeField] BaseData defaultKit, expertKit;
         [SerializeField] MetroidDX.Game.Scenes.MainScene mainScene;
-        public int slotIndex { get; set; }
         private void OnEnable()
         {
             MenuHandler.current.NavigationMenu = NavigationMenu.ChooseDifficult;
         }
         public void ChooseDefault()
         {
-            RuntimeData.instance.CurrentSlot = slotIndex;
             mainScene.LoadIntroNewGame();
             MenuHandler.current.NavigationMenu = NavigationMenu.None;
             RuntimeData.instance.SelectedData = defaultKit;
         }
         public void ChooseExpert()
         {
-            RuntimeData.instance.CurrentSlot = slotIndex;
             mainScene.LoadIntroNewGame();
             MenuHandler.current.NavigationMenu = NavigationMenu.None;
             RuntimeData.instance.SelectedData = expertKit;

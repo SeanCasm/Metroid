@@ -13,7 +13,7 @@ namespace MetroidDX.Events
         public event Func<bool> OnHealthFlash;
         public event Action<bool> OnVariaSelected;
         public event Action<bool, ISlowable[]> OnGravitySelected;
-        private void Start()
+        private void Awake()
         {
             current = this;
         }

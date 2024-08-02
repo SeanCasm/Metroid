@@ -23,6 +23,7 @@ namespace MetroidDX.Player
         {
             MapItems();
         }
+        public int GetCollectedItemsCount() => ItemsStatus.Where(i => i.Value.IsOnPlayerInventory).Count();
         public void CollectItemFirstTime(string itemName, bool select)
         {
             ItemStatusOnInventory item = ItemsStatus[itemName];

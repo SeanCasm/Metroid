@@ -5,6 +5,7 @@ using MetroidDX.GameInput;
 using MetroidDX.Enemies;
 using MetroidDX.Events;
 using System;
+using UnityEngine.Events;
 
 namespace MetroidDX.Player
 {
@@ -25,10 +26,12 @@ namespace MetroidDX.Player
         [SerializeField] Rigidbody2D rb;
         [SerializeField] ShinesparkGhost shinesparkGhost;
         [SerializeField] PlayerHealth health;
-        [SerializeField] CapsuleCollider2D capsule;
         [SerializeField] SpriteRenderer spriteRenderer;
         [SerializeField] Material boostMaterial, defaultMaterial;
         [SerializeField] PlayerPowerState powerState;
+        [SerializeField] PlayerRunningController runningController;
+        [SerializeField] GameObject impactSoundPrefab;
+        [SerializeField] UnityEvent onShinesparkActivated;
         GroundCheck groundCheck = null;
         Coroutine burnCoroutine;
         Ghost ghost;
@@ -53,12 +56,14 @@ namespace MetroidDX.Player
                         DisableTail();
                         break;
                     case ShinesparkState.Charged:
+                        runningController.StartLoop();
                         CancelTail();
                         DisableTail();
                         CancelInvoke(nameof(AbortHyperJump));
                         Invoke(nameof(AbortHyperJump), triggerTime);
                         break;
                     case ShinesparkState.Prepared:
+                        runningController.StartExecution();
                         break;
                     case ShinesparkState.SpeedBooster:
                         StartTail();
@@ -77,6 +82,7 @@ namespace MetroidDX.Player
             isTailInvoked = false;
             GameEvents.instance.Shinespark(false);
         }
+
         private void OnDestroy()
         {
             Destroy(ghost.gameObject);
@@ -190,7 +196,7 @@ namespace MetroidDX.Player
             playerController.enabled = false;
             PlayerControllerInput.instance.Disable();
             rb.gravityScale = 0;
-            HandCannonInput.instance.SetFire(false);
+            onShinesparkActivated?.Invoke();
             StartTail();
             ApplyBurnEffect(burnEffect, health);
             GameEvents.instance.Shinespark(true);
@@ -227,6 +233,7 @@ namespace MetroidDX.Player
         {
             if (SparkState != ShinesparkState.None)
             {
+                runningController.Stop();
                 StopAllCoroutines();
                 CancelFade();
                 CancelTail();
@@ -257,17 +264,18 @@ namespace MetroidDX.Player
         }
         private void Initialize()
         {
+            var capsule = GetComponentInChildren<CapsuleCollider2D>();
             if (groundCheck != null)
                 return;
-            groundCheck = new(capsule, wallDistance, .02f, groundLayer);
+            groundCheck = new(capsule, wallDistance, .02f, .02f, groundLayer);
             ghost = Instantiate(ghostPrefab, transform.position, Quaternion.identity, null).GetComponent<Ghost>();
             ghost.Init(5);
             enabled = false;
         }
         bool IsOnSlope()
         {
-            float centerX = capsule.bounds.center.x + capsule.bounds.extents.x * hyperJumpDir.x;
-            float minY = capsule.bounds.min.y + .026f;
+            float centerX = groundCheck.Capsule.bounds.center.x + groundCheck.Capsule.bounds.extents.x * hyperJumpDir.x;
+            float minY = groundCheck.Capsule.bounds.min.y + .026f;
             Vector2 hurtboxMid = new(centerX, minY);
             RaycastHit2D middleHit = Physics2D.Raycast(hurtboxMid, transform.right, slopeDistanceCheck, groundLayer);
 
@@ -301,14 +309,11 @@ namespace MetroidDX.Player
                 }
 
                 bool wallInFront = groundCheck.CheckWallInFront(transform.right);
-                if (wallInFront)
-                {
-                    Stop();
-                    break;
-                }
+                bool hasGroundOverHead = groundCheck.HasGroundOverHead();
 
-                if (!health.stats.HasEnoughtHealthForShineSpark())
+                if (wallInFront || hasGroundOverHead)
                 {
+                    Instantiate(impactSoundPrefab);
                     Stop();
                     break;
                 }
@@ -318,6 +323,7 @@ namespace MetroidDX.Player
         }
         void Stop()
         {
+            runningController.Stop();
             RemoveBurnEffect(burnEffect);
             OnCollision();
             ResetShine();
@@ -353,6 +359,13 @@ namespace MetroidDX.Player
                 playerHealth.Burn(burnEffect.damagePerTick);
                 yield return new WaitForSeconds(burnEffect.damageRate);
                 elapsed += burnEffect.damageRate;
+                if (!health.stats.HasEnoughtHealthForShineSpark())
+                {
+                    Stop();
+                    StopAllCoroutines();
+                    break;
+                }
+
             }
         }
     }

@@ -54,6 +54,9 @@ namespace MetroidDX.Player
         {
             var powerState = GetComponentInParent<PlayerPowerState>();
 
+            if (powerState.currentPower == PowerState.MorphShield)
+                return;
+
             bool onShinespark = powerState.currentPower == PowerState.Shinespark;
             bool onSpeedBooster = powerState.currentPower == PowerState.SpeedBooster;
 

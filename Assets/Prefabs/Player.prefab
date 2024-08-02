@@ -5327,7 +5327,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 067b0d42103401248aa784dcb4ae57de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  startAnimationTime: 2
   skinSwappper: {fileID: 5876600726841306740}
   gameScene: {fileID: 0}
   deathStart:
@@ -5369,6 +5368,7 @@ GameObject:
   - component: {fileID: 1795949630295298642}
   - component: {fileID: 8439385913806473302}
   - component: {fileID: 3090183319918085908}
+  - component: {fileID: 5763009484149968875}
   m_Layer: 8
   m_Name: CF_energy_circle
   m_TagString: Untagged
@@ -5464,6 +5464,102 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!82 &5763009484149968875
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6436884087972911931}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: -2255450904627122113, guid: 1cb8508d9c02e1e47a453e37ea200dfd, type: 2}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &8006405514972158241
 GameObject:
   m_ObjectHideFlags: 0
@@ -5476,7 +5572,7 @@ GameObject:
   - component: {fileID: 3743823722123366744}
   - component: {fileID: 2031443116452196909}
   - component: {fileID: 5744227806541714110}
-  - component: {fileID: 6680337155834403581}
+  - component: {fileID: 1969970727790979266}
   m_Layer: 8
   m_Name: StickyBall
   m_TagString: Untagged
@@ -5508,7 +5604,7 @@ ParticleSystem:
   m_GameObject: {fileID: 8006405514972158241}
   serializedVersion: 8
   lengthInSec: 0.1
-  simulationSpeed: 0.3
+  simulationSpeed: 1
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -5582,7 +5678,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.025
+      scalar: 0.1
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -5911,7 +6007,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startRotationX:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 0
       minScalar: 0
       maxCurve:
@@ -5964,7 +6060,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startRotationY:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 0
       minScalar: 0
       maxCurve:
@@ -6017,9 +6113,9 @@ ParticleSystem:
         m_RotationOrder: 4
     startRotation:
       serializedVersion: 2
-      minMaxState: 0
-      scalar: 0
-      minScalar: 0
+      minMaxState: 3
+      scalar: 1.4835298
+      minScalar: 0.2617994
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -6275,7 +6371,7 @@ ParticleSystem:
           m_RotationOrder: 4
     arc:
       value: 360
-      mode: 1
+      mode: 0
       spread: 0
       speed:
         serializedVersion: 2
@@ -10335,7 +10431,7 @@ MonoBehaviour:
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.025
-  m_PointLightOuterRadius: 0.08
+  m_PointLightOuterRadius: 0.17
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -10346,27 +10442,19 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
---- !u!95 &6680337155834403581
-Animator:
-  serializedVersion: 5
+--- !u!114 &1969970727790979266
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8006405514972158241}
-  m_Enabled: 0
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 67b497b0fc53766458d1443df8656d8d, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18e9ce15ee50a064cbdd0556c70c543d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  powerState: {fileID: 8824198060313677728}
 --- !u!1 &8199000337012693979
 GameObject:
   m_ObjectHideFlags: 0
@@ -10483,6 +10571,18 @@ MonoBehaviour:
       - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: MetroidDX.Player.Shinespark, Assembly-CSharp
         m_MethodName: AbortHyperJump
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1969970727790979266}
+        m_TargetAssemblyTypeName: MetroidDX.Player.MorphShield, Assembly-CSharp
+        m_MethodName: Disable
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -10785,6 +10885,7 @@ GameObject:
   - component: {fileID: 784731830142605216}
   - component: {fileID: 4939871578084194796}
   - component: {fileID: 2640435295784204089}
+  - component: {fileID: 4358302221431023680}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -10820,17 +10921,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96939387ec6514d689034d4f0e4a907a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  regularSpeed: 1.45
-  runningSpeed: 1.95
-  speedBooster: 2.35
-  timeForRunning: 1
-  timeForStopRunning: 0.1
+  regularSpeed: 1.25
+  runningSpeed: 1.7
+  speedBooster: 3
   effectsSource: {fileID: 4616773723644404712}
   jumpController: {fileID: 1086071677}
   shinespark: {fileID: 4939871578084194796}
   handCannon: {fileID: 1086071670}
   spriteRenderer: {fileID: 4423377101258200405}
   groundChecker: {fileID: 210899528}
+  speedbooster: {fileID: 4358302221431023680}
+  morphShield: {fileID: 1969970727790979266}
 --- !u!50 &9101013206072337508
 Rigidbody2D:
   serializedVersion: 4
@@ -10989,6 +11090,21 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  onMorphShieldChange:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1969970727790979266}
+        m_TargetAssemblyTypeName: MetroidDX.Player.MorphShield, Assembly-CSharp
+        m_MethodName: UnlockItem
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   itemManager: {fileID: 0}
 --- !u!114 &3881644217251450263
 MonoBehaviour:
@@ -11093,6 +11209,12 @@ MonoBehaviour:
   inventory: {fileID: 210899527}
   timeRunAiming: 2
   audioSource: {fileID: 2259055733872770862}
+  onMorphStackSelected:
+    m_PersistentCalls:
+      m_Calls: []
+  onRegularStackSelected:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &1086071677
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11306,6 +11428,23 @@ MonoBehaviour:
   boostMaterial: {fileID: 2100000, guid: d98ee5717d605db4fabba644f8a7bea8, type: 2}
   defaultMaterial: {fileID: 2100000, guid: 08ac29a42fe0f8f44820a092db157626, type: 2}
   powerState: {fileID: 8824198060313677728}
+  runningController: {fileID: 4358302221431023680}
+  impactSoundPrefab: {fileID: 4461508904645531800, guid: bacb2f2e6c3c1774b9b40983e720b572, type: 3}
+  onShinesparkActivated:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1086071670}
+        m_TargetAssemblyTypeName: MetroidDX.Player.HandCannon, Assembly-CSharp
+        m_MethodName: CancelOnShinespark
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!82 &2640435295784204089
 AudioSource:
   m_ObjectHideFlags: 0
@@ -11402,6 +11541,25 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &4358302221431023680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8898891342960035920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbe8e3d7718997e44b9ecfe153b46bfd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  timeForRunning: 1
+  timeForStopRunning: 0.1
+  audioSource: {fileID: 5763009484149968875}
+  speedStart: {fileID: 8300000, guid: 66eee32f054e9cb4f9bcd66dfa87f085, type: 3}
+  speedLoop: {fileID: 8300000, guid: c777bc593431cb144a92fca16e62f232, type: 3}
+  speedExecuted: {fileID: 8300000, guid: 6d0ee9e68b2b31648930e502e1691c81, type: 3}
+  shinespark: {fileID: 4939871578084194796}
 --- !u!1001 &2001887999255364951
 PrefabInstance:
   m_ObjectHideFlags: 0

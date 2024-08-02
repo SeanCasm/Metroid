@@ -1,18 +1,19 @@
 using MetroidDX.Game.Config;
 using UnityEngine;
-using UnityEngine.UI;
-
 namespace MetroidDX.Game.UI
 {
     public class DefaultSettings : MonoBehaviour
     {
-        [SerializeField]
-        Button resetButton;
         [SerializeField] Settings audioSettings, video;
+        [SerializeField] UISettings uiSettings;
         [SerializeField]
         RebindKey[] keyboardRebinds, gamepadRebinds;
         System.Action ResetBindingAction;
         #region UI
+        public void SetMapScaleReset()
+        {
+            ResetBindingAction = uiSettings.Reset;
+        }
         public void SetKeyboardBindingReset()
         {
             ResetBindingAction = ResetKeyboardBindings;
@@ -33,12 +34,7 @@ namespace MetroidDX.Game.UI
         {
             ResetBindingAction?.Invoke();
         }
-        public void SetSelectOnUp(Selectable selectable)
-        {
-            Navigation buttonNav = resetButton.navigation;
-            buttonNav.selectOnUp = selectable;
-            resetButton.navigation = buttonNav;
-        }
+
         #endregion
 
         private void ResetKeyboardBindings()

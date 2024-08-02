@@ -36,14 +36,12 @@ namespace MetroidDX.Game.UI
             pauseActions = BaseGameInput.current.GetActionMap("Pause");
             pauseActions.FindAction("Pause").started += OnPause;
             pauseActions.FindAction("Cancel").started += OnCancel;
-            pauseActions.FindAction("Navigation").started += OnNavigation;
             pauseActions.FindAction("Menu").started += OnMenu;
         }
         private void OnDisable()
         {
             pauseActions.FindAction("Pause").started -= OnPause;
             pauseActions.FindAction("Cancel").started -= OnCancel;
-            pauseActions.FindAction("Navigation").started -= OnNavigation;
             pauseActions.FindAction("Menu").started -= OnMenu;
         }
         #endregion
@@ -108,16 +106,16 @@ namespace MetroidDX.Game.UI
         /// </summary>
         public void Resume()
         {
+            currentMenu = CurrentMenu.None;
+            pauseType = PauseType.None;
             Time.timeScale = 1;
             MenuHandler.current.NavigationMenu = NavigationMenu.None;
-            pauseType = PauseType.None;
             AudioListener.pause = false;
             onPause.Invoke(false);
             PlayerControllerInput.instance.InvokeUnscaledActions();
             GameplayMusic.current.RestoreVolume();
             GlobalSounds.current.Unmute();
             HandCannonInput.instance.Enable();
-            pauseType = PauseType.None;
         }
         public void OpenNotes()
         {
@@ -195,23 +193,6 @@ namespace MetroidDX.Game.UI
                     break;
             }
         }
-        public void OnNavigation(InputAction.CallbackContext context)
-        {
-            if (currentMenu != CurrentMenu.Selection)
-                return;
-            if (!context.started)
-                return;
-
-            Vector2 dir = context.ReadValue<Vector2>();
-            if (dir.x > 0)
-                EnableMinimap();
-            else if (dir.x < 0)
-                EnableInventory();
-            if (dir.y > 0)
-                EnableNotes();
-            else if (dir.y < 0)
-                EnableMission();
-        }
 
         public void OnMenu(InputAction.CallbackContext context)
         {
@@ -233,12 +214,7 @@ namespace MetroidDX.Game.UI
         private void ResumeFromMenu()
         {
             onPlayerMenuPause.Invoke(false);
-            Time.timeScale = 1;
-            PlayerControllerInput.instance.Enable();
-            HandCannonInput.instance.Enable();
-            GameplayMusic.current.RestoreVolume();
-            currentMenu = CurrentMenu.None;
-            pauseType = PauseType.None;
+            Resume();
         }
         public void FirstSelectItemNote()
         {

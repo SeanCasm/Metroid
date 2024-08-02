@@ -79,7 +79,7 @@ namespace MetroidDX.Player
         }
         public bool HasEnoughtHealthForShineSpark()
         {
-            return CurrentHealth * (CurrentETanks + 1) > 20;
+            return (CurrentHealth > 20 && CurrentETanks == 0) || CurrentETanks > 0;
         }
         bool HasReachedRoundLimit()
         {

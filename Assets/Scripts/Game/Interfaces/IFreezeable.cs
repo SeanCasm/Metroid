@@ -4,7 +4,7 @@ public interface IFreezeable
 {
     bool unFreezing { get; set; }
     bool IsFreezed { get; set; }
-    void FreezeMe();
+    bool FreezeMe(int damage);
     void Unfreeze();
     IEnumerator FreezeVisualFeedBack();
 }

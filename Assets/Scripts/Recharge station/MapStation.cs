@@ -54,6 +54,7 @@ namespace MetroidDX.Game.Scenario
         {
             PlayRefillEnd();
             yield return new WaitUntil(() => !audioSource.isPlaying);
+            EnableInputs();
             animator.SetBool("Activate", false);
         }
         private void TransitionToMinimap()
@@ -64,10 +65,6 @@ namespace MetroidDX.Game.Scenario
                     GameEvents.instance.MapTerminal(label);
                     Time.timeScale = 0;
                     FadeAnimationCanvas.instance.StartFadeOut();
-
-                    PlayerControllerInput.instance.Disable();
-                    Pause.current.Disable();
-                    HandCannonInput.instance.Disable();
                 }
             );
         }

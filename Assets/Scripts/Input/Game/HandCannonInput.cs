@@ -9,6 +9,7 @@ namespace MetroidDX.GameInput
         public static HandCannonInput instance;
         InputActionMap am;
         HandCannon handCannon;
+        bool fireIsLocked;
         private void OnEnable()
         {
             instance = this;
@@ -38,10 +39,9 @@ namespace MetroidDX.GameInput
             if (enable)
                 am.FindAction("Fire").Enable();
             else
-            {
-                handCannon.CancelOnShinespark();
                 am.FindAction("Fire").Disable();
-            }
+
+            fireIsLocked = !enable;
         }
         public void Disable()
         {
@@ -50,6 +50,8 @@ namespace MetroidDX.GameInput
         public void Enable()
         {
             am.Enable();
+            if (fireIsLocked)
+                am.FindAction("Fire").Disable();
         }
     }
 }

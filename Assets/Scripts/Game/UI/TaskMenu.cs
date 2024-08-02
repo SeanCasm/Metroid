@@ -9,7 +9,10 @@ using MetroidDX.Scriptables;
 
 namespace MetroidDX.Game
 {
-    public class TaskMenu : MonoBehaviour
+    /// <summary>
+    /// Attached in the main canvas gamobject
+    /// </summary>
+    public class TaskMenu : MonoBehaviour, IDataLoader
     {
         public static TaskMenu instance;
         [SerializeField] List<Task> tasks = new();
@@ -21,11 +24,6 @@ namespace MetroidDX.Game
         {
             instance = this;
             tasks = tasks.OrderBy(t => t.listOrder).ToList();
-            RuntimeData.instance.Tasks?.ForEach(t =>
-            {
-                Task loadedTask = tasks.First(task => task.id == t);
-                loadedTask.completed = true;
-            });
             for (int i = 0; i < tasks.Count; i++)
             {
                 int index = i;
@@ -72,9 +70,22 @@ namespace MetroidDX.Game
             Task t = tasks.First(x => x.missionName == missionName);
             t.completed = true;
 
-            Task next = tasks.First(x => x.dependsOf?.missionName == missionName);
+            Task next = tasks.First(x => x.dependsOf != null && x.dependsOf.missionName == missionName);
             next.current = true;
             UnlockTask(next);
+        }
+
+        public void LoadDefaultData(BaseData baseData)
+        {
+        }
+
+        public void LoadFromSaveFileData(PersistentData data)
+        {
+            data.tasks?.ForEach(t =>
+           {
+               Task loadedTask = tasks.First(task => task.id == t);
+               UpdateTask(loadedTask);
+           });
         }
     }
 }

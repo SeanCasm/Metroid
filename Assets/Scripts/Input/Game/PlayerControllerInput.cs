@@ -16,8 +16,8 @@ namespace MetroidDX.GameInput
         private void Awake()
         {
             instance = this;
-            playerController = GameEssentials.current.playerController;
-            jumpController = GameEssentials.current.playerController.GetComponent<JumpController>();
+            playerController = FindObjectOfType<PlayerController>();
+            jumpController = playerController.GetComponent<JumpController>();
             playerActions = BaseGameInput.current.GetActionMap("Player");
             Disable();
         }

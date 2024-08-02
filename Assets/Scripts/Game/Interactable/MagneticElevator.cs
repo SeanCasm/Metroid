@@ -15,9 +15,8 @@ namespace MetroidDX.Game.Interactable
         Transform initialParent;
         private void Start()
         {
-            playerController = GameEssentials.current.playerController;
+            playerController = FindObjectOfType<PlayerController>();
             initialParent = transform.parent.parent;
-            audioSource.loop = true;
             ConfigElevator();
         }
         void ConfigElevator()
@@ -64,6 +63,7 @@ namespace MetroidDX.Game.Interactable
             playerController.ElevatorExit();
             rigid.velocity = Vector2.zero;
             rigid.bodyType = RigidbodyType2D.Static;
+            audioSource.Stop();
         }
         IEnumerator Travel()
         {

@@ -11,8 +11,10 @@ namespace MetroidDX.Enemies.AI
         [SerializeField] SlowData slowData;
         [SerializeField] Transform catchPlayer;
         [SerializeField] LayerMask playerLayer;
-        private bool onPlayer, draining;
+        [SerializeField] AudioClip knockoutClip;
+        private bool isPlayerInside, isDraining;
         private bool canCheck, slowApplied;
+        float movementRate;
         private Vector2 playerDirection = Vector2.zero;
         Coroutine burnCoroutine;
         ISlowable[] playerSlowable;
@@ -37,24 +39,24 @@ namespace MetroidDX.Enemies.AI
         {
             if (canCheck && Time.timeScale > 0)
             {
-                onPlayer = IsPlayerInsideCatchRadious();
-                if (onPlayer && !draining)
+                isPlayerInside = IsPlayerInsideCatchRadious();
+                if (isPlayerInside && !isDraining)
                 {
-                    draining = true;
+                    isDraining = true;
                     ApplyBurnEffect(burnEffect, pDetect.Health);
                     Anim.SetFloat("animSpeed", 2f);
                 }
-                else if (!onPlayer)
+                else if (!isPlayerInside)
                 {
-                    if (draining)
+                    if (isDraining)
                     {
                         RemoveBurnEffect(burnEffect);
                         RemoveSlow();
                     }
-                    draining = false;
+                    isDraining = false;
                     Anim.SetFloat("animSpeed", 1f);
+                    Move();
                 }
-                Move();
             }
         }
         bool IsPlayerInsideCatchRadious()
@@ -64,15 +66,24 @@ namespace MetroidDX.Enemies.AI
         }
         void Move()
         {
-            if (pDetect.IsDetected)
+            movementRate += Time.deltaTime;
+            if (pDetect.IsDetected && movementRate >= .1f)
+            {
                 playerDirection = pDetect.PlayerDirection(catchPlayer.position);
+                movementRate = 0;
+            }
         }
         private void FixedUpdate()
         {
-            if (pDetect.IsDetected && !onPlayer)
-                base.SetVelocity(CurrentSpeed * playerDirection);
-            else if (onPlayer)
-                base.SetVelocity(pDetect.Controller.Rigid.velocity);
+            if (canCheck)
+            {
+                if (pDetect.IsDetected && !isPlayerInside)
+                    base.SetVelocity(CurrentSpeed * playerDirection);
+                else if (isPlayerInside)
+                    base.SetVelocity(pDetect.Controller.Rigid.velocity);
+            }
+            else
+                base.SetVelocity(Vector2.zero);
         }
         private void PlayerDetected()
         {
@@ -80,26 +91,33 @@ namespace MetroidDX.Enemies.AI
         }
         private void Attack()
         {
+            base.PlayAttackClip();
             canCheck = true;
             CurrentSpeed = speed;
         }
         public void OnFreeze(bool freezed)
         {
             canCheck = !freezed;
-            if (draining)
+            if (isDraining)
                 RemoveBurnEffect(burnEffect);
-            draining = onPlayer = false;
+            RemoveSlow();
+            isDraining = isPlayerInside = false;
+            playerDirection = Vector2.zero;
             Anim.SetFloat("animSpeed", 0);
         }
         public void Knockout(int time)
         {
-            if (draining)
+            if (isDraining)
                 RemoveBurnEffect(burnEffect);
-            draining = onPlayer = canCheck = false;
+            RemoveSlow();
+            isDraining = isPlayerInside = canCheck = false;
             Anim.SetFloat("animSpeed", 1);
+            playerDirection = Vector2.zero;
             Anim.SetBool("Knockout", true);
             CurrentSpeed = 0;
             Anim.speed = 1;
+            audioSource.clip = knockoutClip;
+            audioSource.Play();
             Invoke(nameof(StopKnockout), time);
         }
         void StopKnockout()
@@ -134,7 +152,8 @@ namespace MetroidDX.Enemies.AI
 
         public void RemoveBurnEffect(BurnEffect burnEffect)
         {
-            StopCoroutine(burnCoroutine);
+            if (burnCoroutine != null)
+                StopCoroutine(burnCoroutine);
         }
 
         public IEnumerator BurnPlayer(BurnEffect burnEffect, PlayerHealth playerHealth)

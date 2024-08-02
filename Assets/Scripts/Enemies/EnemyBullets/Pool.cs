@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using MetroidDX.Data;
+using MetroidDX.Events;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
@@ -15,28 +17,19 @@ namespace MetroidDX.Enemies
         private int actual = 0;
         public Transform[] ShootPoint => shootPoint;
         public List<Weapon> PoolList { get; private set; } = new();
-        public bool HasAnyBulletIntoPool => PoolList.Count > 0;
+        private void OnEnable()
+        {
+            GameEvents.instance.OnRoomChange += DestroyPoolOnRoomChange;
+        }
+        private void OnDisable()
+        {
+            GameEvents.instance.OnRoomChange -= DestroyPoolOnRoomChange;
+
+        }
         private void Start()
         {
             if (shootPoint.Length == 0) { shootPoint = new Transform[1]; shootPoint[0] = transform; }
             bulletPrefab.LoadAssetAsync<GameObject>().Completed += OnLoadDone;
-        }
-        public void ConfigurePool(Vector2 newPosition, GameObject beam)
-        {
-            shootPoint[0].position = newPosition;
-            actual = 0;
-            if (HasAnyBulletIntoPool)
-                DestroyPool();
-
-            for (int i = 0; i < poolSize; i++)
-            {
-                GameObject gObj = Instantiate(beam, shootPoint[0].position, Quaternion.identity, shootPoint[0]);
-                var weapon = gObj.GetComponent<Weapon>();
-                weapon.Parent = shootPoint[0];
-                weapon.SetPooleable(true);
-                PoolList.Add(weapon);
-                gObj.SetActive(false);
-            }
         }
         public Weapon EnableNextPoolObject()
         {
@@ -93,7 +86,18 @@ namespace MetroidDX.Enemies
         }
         private void DestroyPool()
         {
-            PoolList.ForEach(item => { Destroy(item); });
+            PoolList.ForEach(item =>
+            {
+                if (!item.gameObject.activeSelf) Destroy(item.gameObject);
+            });
+            PoolList = new();
+        }
+        private void DestroyPoolOnRoomChange(CurrentZone currentZone)
+        {
+            PoolList.ForEach(item =>
+            {
+                Destroy(item.gameObject);
+            });
             PoolList = new();
         }
         private void OnDestroy()

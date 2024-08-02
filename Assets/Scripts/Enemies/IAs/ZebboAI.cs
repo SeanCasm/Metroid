@@ -9,6 +9,7 @@ namespace MetroidDX.Enemies.AI
         public Vector2 PlayerPosition { get; set; }
         protected bool targetReached = false;
         protected Vector2 direction;
+
         protected void OnDisable()
         {
             targetReached = false;
@@ -20,8 +21,7 @@ namespace MetroidDX.Enemies.AI
                 float distanceToTarget = Mathf.Abs(Mathf.Abs(transform.position.y) - Mathf.Abs(PlayerPosition.y));
                 if (distanceToTarget < .05f)
                 {
-                    direction = (PlayerPosition - (Vector2)transform.position).normalized;
-                    direction.y = 0;
+                    direction = transform.right;
                     targetReached = true;
                 }
             }
@@ -41,6 +41,9 @@ namespace MetroidDX.Enemies.AI
             transform.position = spawn;
             PlayerPosition = playerPosition;
             direction = Vector2.up;
+
+            if (PlayerPosition.x < transform.position.x)
+                transform.eulerAngles = new Vector3(0, 180, 0);
         }
     }
 }

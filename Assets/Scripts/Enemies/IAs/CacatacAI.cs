@@ -30,6 +30,13 @@ namespace MetroidDX.Enemies.AI
         private void Update()
         {
             UpdateCheck();
+            if (wallInFront)
+                Animation_Flip();
+        }
+        protected override void FlipEnd()
+        {
+            CurrentSpeed = speed;
+            base.FlipEnd();
         }
         private void FixedUpdate()
         {

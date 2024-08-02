@@ -4,6 +4,9 @@ using UnityEngine;
 
 namespace MetroidDX.Game.UI
 {
+    /// <summary>
+    /// Attached in each ammunition HUD element
+    /// </summary>
     public class AmmunitionUpdate : MonoBehaviour
     {
         [SerializeField] string ammunitionName;

@@ -2,11 +2,11 @@
 using MetroidDX.Events;
 using MetroidDX.Game.UI;
 using MetroidDX.Game.UI.Animations;
+using MetroidDX.GameInput;
 using MetroidDX.Player;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.Audio;
-using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace MetroidDX.Game.Interactable
 {
@@ -49,16 +49,16 @@ namespace MetroidDX.Game.Interactable
                 sounds.audioMixer.GetFloat(Utilities.volumeMixerName, out volume);
                 sounds.audioMixer.SetFloat(Utilities.volumeMixerName, -80);
                 playerController = other.GetComponentInParent<PlayerController>();
-
                 Pause.current.Disable();
+                HandCannonInput.instance.Disable();
                 Time.timeScale = 0;
+                var newPosition = TeleportPlayer();
+                bool isLookingDown = transform.parent.eulerAngles.z == -90;
+                playerController.OnWarpEnter(newPosition, isHorizontal, isLookingDown);
                 FadeAnimationWorld.instance.StartFadeIn(
                     () =>
                     {
-                        var newPosition = TeleportPlayer();
-                        bool isLookingDown = transform.parent.eulerAngles.z == -90;
-                        playerController.OnWarpEnter(newPosition, isHorizontal, isLookingDown);
-                        nextzone.InstantiateAsync().Completed += (AsyncOperationHandle<GameObject> g) => { SetCurrentScenario(g); };
+                        FindObjectOfType<ScenarioInstantiator>().LoadScenario(nextzone);
                         GameEvents.instance.DoorEnter(camSlide.position, FadeOut, isHorizontal);
                     }
                 );
@@ -83,16 +83,11 @@ namespace MetroidDX.Game.Interactable
                     Time.timeScale = 1;
                     sounds.audioMixer.SetFloat(Utilities.volumeMixerName, volume);
                     Pause.current.Enable();
+                    HandCannonInput.instance.Enable();
                     playerController.OnWarpExit();
                     GameEvents.instance.CameraSlideCompleted();
                 }
             );
-        }
-        private void SetCurrentScenario(AsyncOperationHandle<GameObject> g)
-        {
-            RuntimeData.instance.UnloadScenario();
-            CurrentZone c = RuntimeData.instance.LoadScenarioToRuntimeData(g.Result);
-            GameEvents.instance.RoomChange(c);
         }
     }
 }

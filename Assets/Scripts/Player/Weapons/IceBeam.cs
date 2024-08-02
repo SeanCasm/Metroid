@@ -10,9 +10,9 @@ public class IceBeam : Beam
     {
         if (other.CompareTag(Utilities.enemyTag))
         {
-            if (other.TryGetComponent<EnemyHealth>(out var health))
+            if (other.TryGetComponent<IFreezeable>(out var freeze))
             {
-                TryDoFreeze(health);
+                TryDoFreeze(freeze);
                 if (!rejected)
                 {
                     Vector2 impactPoint = GetImpactPoint("Hurt");
@@ -23,17 +23,27 @@ public class IceBeam : Beam
             }
             return;
         }
+        else if (other.CompareTag(Utilities.crumbleTag))
+        {
+            bool componentLocated = other.TryGetComponent<IFreezeable>(out var freeze);
+            if (componentLocated)
+            {
+                TryDoFreeze(freeze);
+                Vector2 impactPoint = GetImpactPoint("Crumble");
+                base.CreateImpact(impactPoint);
+                base.BackToGun();
+            }
+            else base.CheckForCollisions(other);
+        }
         else base.CheckForCollisions(other);
     }
     #endregion
-    private void TryDoFreeze(EnemyHealth health)
+    private void TryDoFreeze(IFreezeable freeze)
     {
-        if (!health.inv.freeze)
-        {
-            if (health.IsFreezed || health.unFreezing) health.Take(Damage);
-            health.FreezeMe();
+        bool isFreezed = freeze.FreezeMe(Damage);
+        if (isFreezed)
             Instantiate(freezed);
-        }
-        else rejected = true;
+        else
+            rejected = true;
     }
 }

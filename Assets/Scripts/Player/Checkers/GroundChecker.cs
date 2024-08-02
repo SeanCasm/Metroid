@@ -23,35 +23,11 @@ namespace MetroidDX.Player
         private Vector2 slopePerp;
         private bool onSlope;
         public bool IsGrounded { get; private set; } = true;
-        public bool HasGroundOverHead()
-        {
-            Vector2 topSide = new(capsule.bounds.center.x, capsule.bounds.max.y + .01f);
-            Vector2 size = new(capsule.size.x - .04f, overHeadCheck);
-#if UNITY_EDITOR
-
-            Vector2 topLeft = topSide + new Vector2(-size.x / 2f, 0);
-            Vector2 topRight = topSide + new Vector2(size.x / 2f, 0);
-            Vector2 bottomLeft = topLeft + new Vector2(0, -size.y);
-            Vector2 bottomRight = topRight + new Vector2(0, -size.y);
-
-            Debug.DrawLine(topLeft, topRight, Color.red);
-            Debug.DrawLine(topRight, bottomRight, Color.red);
-            Debug.DrawLine(bottomRight, bottomLeft, Color.red);
-            Debug.DrawLine(bottomLeft, topLeft, Color.red);
-#endif
-            return Physics2D.BoxCast(topSide
-                , size
-                , 0
-                , Vector2.up
-                , 0
-                , groundLayer
-            );
-        }
 
         private void Start()
         {
             curGroundDis = checkDistance;
-            groundCheck = new(capsule, wallDistance, wallEdgeOffset, groundLayer);
+            groundCheck = new(capsule, wallDistance, wallEdgeOffset, overHeadCheck, groundLayer);
         }
         private void OnEnable()
         {
@@ -95,6 +71,10 @@ namespace MetroidDX.Player
         public bool CheckWallInFront()
         {
             return groundCheck.CheckWallInFront(transform.right);
+        }
+        public bool CheckGroundOverHead()
+        {
+            return groundCheck.HasGroundOverHead();
         }
 
         public bool CheckGround(Rigidbody2D rigid)

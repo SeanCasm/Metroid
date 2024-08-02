@@ -6,8 +6,8 @@ namespace MetroidDX.Game.UI
 {
     public class SelectionKeys : MonoBehaviour
     {
-        [SerializeField] TextMeshProUGUI backTextComponent, selectTextComponent;
-        [SerializeField] InputActionReference select, back;
+        [SerializeField] TextMeshProUGUI backTextComponent, selectTextComponent, markerTextComponent;
+        [SerializeField] InputActionReference select, back, marker;
         [SerializeField] string customInputMessage = "Select";
         public void UpdateCustomMessageForSelect(string newMessage)
         {
@@ -46,11 +46,21 @@ namespace MetroidDX.Game.UI
                 b = GetKey(b);
                 SetInputKeyBack(b);
             }
+            if (marker != null)
+            {
+                string b = InputControlPath.ToHumanReadableString(marker.action.bindings[i].effectivePath);
+                b = GetKey(b);
+                SetInputKeyMarker(b);
+            }
         }
         private string GetKey(string s)
         {
             int lastSpace = s.LastIndexOf(" ");
             return s.Remove(lastSpace, s.Length - lastSpace);
+        }
+        public void SetInputKeyMarker(string inputText)
+        {
+            markerTextComponent.text = "[" + inputText + "] Enable/Place marker\n [HOLD " + inputText + "] Disable marker";
         }
         public void SetInputKeyBack(string inputText)
         {

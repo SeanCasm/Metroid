@@ -115,7 +115,6 @@ namespace MetroidDX.Enemies.AI
         bool IsFacingRight => transform.eulerAngles.y == 0;
         bool HandleFlip(float xPosition)
         {
-            print(IsFacingRight);
             if (IsFacingRight && xPosition < transform.position.x)
             {
                 StartFlip();

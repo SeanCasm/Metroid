@@ -20,6 +20,7 @@ public class Map : MonoBehaviour
     [SerializeField] Image upArrow, rightArrow, downArrow, leftArrow;
     [SerializeField] TextMeshProUGUI zoneNameField;
     [SerializeField] Tilemap mapTilemap;
+    [SerializeField] Transform marker;
     [Header("Cameras")]
     [SerializeField] CinemachineVirtualCamera mapVCAM;
     [SerializeField] Camera mapMainCam;
@@ -31,6 +32,7 @@ public class Map : MonoBehaviour
     private AudioSource audioSource;
     private InputActionMap am;
     private Vector3 cameraWorldBoundsMax, cameraWorldBoundsMin;
+    bool isPlacingTheMarker, isMarkerPlacerFirstTime;
     private void Start()
     {
         audioSource = GetComponent<AudioSource>();
@@ -49,6 +51,7 @@ public class Map : MonoBehaviour
     {
         GameEvents.instance.OnMapTerminalCompleted -= Button_Enable;
         DisableActions();
+        isPlacingTheMarker = false;
     }
     void DisableActions()
     {
@@ -57,6 +60,8 @@ public class Map : MonoBehaviour
         am.FindAction("WS").started -= OnWSStarted;
         am.FindAction("WS").canceled -= OnWSCanceled;
         am.FindAction("Submit").started -= OnSubmit;
+        am.FindAction("Marker").started -= OnMarkerStarted;
+        am.FindAction("Marker").performed -= OnMarkerPerformed;
         am.FindAction("Cancel").started -= OnCancel;
     }
     void EnableActions()
@@ -66,6 +71,8 @@ public class Map : MonoBehaviour
         am.FindAction("WS").started += OnWSStarted;
         am.FindAction("WS").canceled += OnWSCanceled;
         am.FindAction("Submit").started += OnSubmit;
+        am.FindAction("Marker").started += OnMarkerStarted;
+        am.FindAction("Marker").performed += OnMarkerPerformed;
         am.FindAction("Cancel").started += OnCancel;
     }
     void ConfigParams()
@@ -100,6 +107,7 @@ public class Map : MonoBehaviour
     public void Button_Disable()
     {
         StopAllCoroutines();
+        isPlacingTheMarker = false;
         mapVCAM.Follow = pointer;
         mapMainCam.targetTexture = mainCamRenderTex;
         mapVCAM.m_Lens.OrthographicSize = defaultOrthoSize;
@@ -133,7 +141,28 @@ public class Map : MonoBehaviour
         if (context.canceled)
             StopCoroutine(nameof(MoveAD));
     }
-
+    public void OnMarkerStarted(InputAction.CallbackContext context)
+    {
+        if (context.started)
+        {
+            if (!isMarkerPlacerFirstTime)
+            {
+                marker.position = pointer.position;
+                isMarkerPlacerFirstTime = true;
+            }
+            isPlacingTheMarker = !isPlacingTheMarker;
+            marker.gameObject.SetActive(true);
+        }
+    }
+    public void OnMarkerPerformed(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            marker.gameObject.SetActive(false);
+            isMarkerPlacerFirstTime = isPlacingTheMarker = false;
+            marker.position = pointer.position;
+        }
+    }
     public void OnSubmit(InputAction.CallbackContext context)
     {
         if (context.started)
@@ -189,13 +218,29 @@ public class Map : MonoBehaviour
             PlayClip();
             float xMinLimit = cameraWorldBoundsMin.x;
             float xMaxLimit = cameraWorldBoundsMax.x;
-            virtualCamParent.position = new Vector3(
-                Mathf.Clamp(virtualCamParent.position.x + (movementSpeed * x), xMinLimit, xMaxLimit),
-                virtualCamParent.position.y,
-                0f
-            );
-            UpdateHorizontalArrows(xMinLimit, xMaxLimit);
-            yield return new WaitForEndOfFrame();
+            if (isPlacingTheMarker)
+            {
+                marker.position += 2.5f * x * Vector3.right;
+                marker.position = new Vector3(
+                   Mathf.Clamp(marker.position.x, xMinLimit + 1.25f, xMaxLimit - 1.25f),
+                   marker.position.y,
+                   0f
+                );
+                yield return new WaitForSecondsRealtime(.15f);
+            }
+            else
+            {
+
+                virtualCamParent.position = new Vector3(
+                    Mathf.Clamp(virtualCamParent.position.x + (movementSpeed * x), xMinLimit, xMaxLimit),
+                    virtualCamParent.position.y,
+                    0f
+                );
+
+                UpdateHorizontalArrows(xMinLimit, xMaxLimit);
+                yield return new WaitForEndOfFrame();
+            }
+
         }
     }
     IEnumerator MoveWS(float y)
@@ -205,13 +250,28 @@ public class Map : MonoBehaviour
             PlayClip();
             float yMinLimit = cameraWorldBoundsMin.y;
             float yMaxLimit = cameraWorldBoundsMax.y;
-            virtualCamParent.position = new Vector3(
-                virtualCamParent.position.x,
-                Mathf.Clamp(virtualCamParent.position.y + (movementSpeed * y), yMinLimit, yMaxLimit),
-                0f
-            );
-            UpdateVerticalArrows(yMinLimit, yMaxLimit);
-            yield return new WaitForEndOfFrame();
+            if (isPlacingTheMarker)
+            {
+                marker.position += 2.5f * y * Vector3.up;
+                marker.position = new Vector3(
+                   marker.position.x,
+                   Mathf.Clamp(marker.position.y, yMinLimit + 1.25f, yMaxLimit - 1.25f),
+                   0f
+                );
+                yield return new WaitForSecondsRealtime(.15f);
+            }
+            else
+            {
+
+                virtualCamParent.position = new Vector3(
+                    virtualCamParent.position.x,
+                    Mathf.Clamp(virtualCamParent.position.y + (movementSpeed * y), yMinLimit, yMaxLimit),
+                    0f
+                );
+                UpdateVerticalArrows(yMinLimit, yMaxLimit);
+                yield return new WaitForEndOfFrame();
+            }
+
         }
     }
 }

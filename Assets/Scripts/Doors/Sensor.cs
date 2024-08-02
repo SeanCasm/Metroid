@@ -2,6 +2,7 @@
 using UnityEngine.Events;
 using MetroidDX.Data;
 using MetroidDX.Events;
+using MetroidDX.Player;
 
 namespace MetroidDX.Game.Interactable
 {
@@ -16,11 +17,11 @@ namespace MetroidDX.Game.Interactable
         [SerializeField] protected Animator animator;
         [SerializeField] SpriteRenderer sRen;
         public AudioClip clip, clip2;
-        protected bool isAlreadyOpened, isLockedByGadora;
-        private int Id => transform.position.GetHashCode();
+        protected bool isAlreadyOpened;
+        protected int Id => transform.position.GetHashCode();
         private Color originalColor;
 
-        private string tileSide
+        protected string tileSide
         {
             get
             {
@@ -39,9 +40,8 @@ namespace MetroidDX.Game.Interactable
 
         public bool IsVisible { get; set; }
         #region Unity Methods
-        protected void Start()
+        void Start()
         {
-            isLockedByGadora = transform.Find("Gadora") != null;
             originalColor = sRen.color;
             CloseAtRoomChange();
 
@@ -74,7 +74,7 @@ namespace MetroidDX.Game.Interactable
         #endregion
         protected void CloseAtRoomChange()
         {
-            var player = GameEssentials.current.playerController;
+            var player = FindObjectOfType<PlayerController>();
             Vector2 playerPos = player.TransformCenter;
             float playerDis = Vector2.Distance(playerPos, transform.position);
             if (playerDis < .3f)

@@ -8,7 +8,7 @@ namespace MetroidDX.Enemies
             if (other.CompareTag(Utilities.playerTag))
             {
                 IFreezeable ifreezeable = other.gameObject.GetComponentInParent<IFreezeable>();
-                ifreezeable.FreezeMe();
+                ifreezeable.FreezeMe(Damage);
                 BackToGun();
             }
             else if (other.CompareTag(Utilities.groundTag))

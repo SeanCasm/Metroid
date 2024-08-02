@@ -7,23 +7,22 @@ namespace MetroidDX.Data
     [System.Serializable]
     public class PersistentData
     {
-        public float[] position = new float[2];
-        public string actualRoom;
-        public List<int> reserves = new();
-        public List<int> tasks = new();
-        public Dictionary<string, Ammunition> ammunition = new();
-        public Dictionary<string, ItemStatusOnInventory> items = new();
-        public Dictionary<int, bool> interactableObjects = new();
-        public List<int> bossesList = new();
-        public List<int> enemiesList = new();
-        public List<int> mapTerminals = new();
-        public HealthStats healthStats = null;
-        public EnergyReserves energyReserves = null;
-        public Dictionary<int, TileMapData> tilesData = new();
-        public List<int> doorsUnlocked = new();
-        public string timeString;
-        public float time;
-        public bool IsFinalMission;
+        public readonly float[] position = new float[2];
+        public readonly string actualRoom;
+        public readonly List<int> reserves = new();
+        public readonly List<int> tasks = new();
+        public readonly Dictionary<string, Ammunition> ammunition = new();
+        public readonly Dictionary<string, ItemStatusOnInventory> items = new();
+        public readonly Dictionary<int, bool> interactableObjects = new();
+        public readonly List<int> bossesList = new();
+        public readonly List<int> enemiesList = new();
+        public readonly List<int> mapTerminals = new();
+        public readonly HealthStats healthStats = null;
+        public readonly EnergyReserves energyReserves = null;
+        public readonly Dictionary<int, TileMapData> tilesData = new();
+        public readonly List<int> doorsUnlocked = new();
+        public readonly float time;
+        public readonly bool IsFinalMission;
         public PersistentData(PlayerInventory inventory, PlayerHealth health, GameMapData map, HandCannon gun)
         {
             IsFinalMission = RuntimeData.instance.IsFinalMissionCompleted;
@@ -33,8 +32,7 @@ namespace MetroidDX.Data
             ammunition = gun.LimitedAmmo;
             tilesData = map.BoundariesTiles;
 
-            timeString = TimeCounter.instance.TimeArrayIntToString();
-            time = TimeCounter.instance.time;
+            time = TimeCounter.time;
 
             reserves = new(inventory.Reserves);
             items = inventory.GetItemStatuses();

@@ -15,7 +15,7 @@ namespace MetroidDX.Player
         [SerializeField] SkinSwapper skinSwapper;
         [SerializeField] Material freeze, defaultMaterial;
         [SerializeField] UnityEvent<int, int> supplyTextUpdate;
-        private PlayerController player;
+        private PlayerRunningController runningController;
         public EnergyReserves energyReserves { get; private set; } = null;
         public HealthStats stats { get; private set; } = null;
         public AudioClip damageClip;
@@ -27,9 +27,8 @@ namespace MetroidDX.Player
         #region Unity Methods
         private void Start()
         {
-            rb2d = GetComponent<Rigidbody2D>();
+            runningController = GetComponent<PlayerRunningController>();
             audioSource = GetComponent<AudioSource>();
-            player = GetComponent<PlayerController>();
             _renderer = GetComponentInChildren<SpriteRenderer>();
         }
         private void OnEnable()
@@ -42,19 +41,21 @@ namespace MetroidDX.Player
         }
         #endregion
         #region Public Methods
-        public void FreezeMe()
+        public bool FreezeMe(int damage)
         {
             if (!IsFreezed)
             {
+                Take(damage);
                 StopAllCoroutines();
                 StartCoroutine(FreezeVisualFeedBack());
                 Invoke(nameof(Unfreeze), 4f);
                 Invulnerable = false;
                 _renderer.material = freeze;
-                player.Freeze(true);
+                GetComponent<PlayerController>().Freeze(true);
                 IsFreezed = true;
                 PlayerEvents.current.Freezed(true);
             }
+            return IsFreezed;
         }
         public void LoadDefaultData(BaseData baseData)
         {
@@ -66,7 +67,7 @@ namespace MetroidDX.Player
         public void Unfreeze()
         {
             _renderer.material = defaultMaterial;
-            player.Freeze(false);
+            GetComponent<PlayerController>().Freeze(false);
             IsFreezed = false;
             PlayerEvents.current.Freezed(false);
         }
@@ -74,8 +75,8 @@ namespace MetroidDX.Player
         {
             if (energyReserves == null)
             {
-                StartCoroutine(FillReserve(energyReserves));
                 energyReserves = new(amount);
+                StartCoroutine(FillReserve(energyReserves));
             }
             else
                 energyReserves.AddEnergyReservesAmount(amount);
@@ -98,7 +99,7 @@ namespace MetroidDX.Player
                 bool hasHealth = other.TryGetComponent(out EnemyHealth enemyHealth);
                 if (!hasHealth)
                     return;
-                if (!enemyHealth.inv.speedBooster && player.IsSpeedBoosterActivated)
+                if (!enemyHealth.inv.speedBooster && runningController.IsSpeedBoosterActivated)
                     enemyHealth.Take(999);
             }
         }
@@ -120,7 +121,6 @@ namespace MetroidDX.Player
             int maxEnergy = energyReserves.MaxEnergyReserves;
             while (energyReserves.TotalEnergyReserves > 0 && !stats.HasMaxHealth())
             {
-                print(energyReserves.TotalEnergyReserves);
                 Add(1);
                 int energy = energyReserves.TotalEnergyReserves--;
                 supplyTextUpdate?.Invoke(energy, maxEnergy);
@@ -272,7 +272,9 @@ namespace MetroidDX.Player
         }
         private new void OnDeath()
         {
+            Unfreeze();
             PlayerEvents.current.PlayerDeathStart();
+
             CancelInvoke();
             StopAllCoroutines();
             Destroy(this);
@@ -280,6 +282,7 @@ namespace MetroidDX.Player
         public void SetFullCapacity()
         {
             MyHealth = maxHealth;
+            print(MyHealth);
             stats.SetMaxEnergyTankCapacity();
             GameEvents.instance.UpdateHealth(MyHealth, stats);
         }
@@ -291,6 +294,7 @@ namespace MetroidDX.Player
         public void LoadFromSaveFileData(PersistentData data)
         {
             stats = data.healthStats;
+            maxHealth = stats.MaxHealth;
             MyHealth = stats.CurrentHealth;
             if (data.energyReserves != null)
             {

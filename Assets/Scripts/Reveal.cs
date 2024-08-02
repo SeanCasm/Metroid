@@ -5,16 +5,12 @@ using UnityEngine.Tilemaps;
 
 public class Reveal : MonoBehaviour
 {
-    [SerializeField] Collider2D confiner;
     [SerializeField] Tilemap tilemap;
     private Color tempColor;
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
         {
-            if (confiner != null)
-                CurrentCamera.current.CamHideConfiner(confiner);
-
             StartCoroutine(FadeOut(tilemap.color));
         }
     }
@@ -22,9 +18,6 @@ public class Reveal : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            if (confiner != null)
-                CurrentCamera.current.SetDefaultConfiner();
-
             StartCoroutine(FadeIn(tilemap.color));
         }
     }

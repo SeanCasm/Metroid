@@ -1,11 +1,25 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UI;
 namespace MetroidDX.Game.UI
 {
     public class SettingsMenu : MonoBehaviour
     {
         [SerializeField] UnityEvent OnBackButtonPressed;
         [SerializeField] GameObject optionsMenu, audioPanel;
+        [SerializeField] Button resetButton, backButton;
+        public void UpdateBackButtonSelectionOnDown(Button newButton)
+        {
+            Navigation buttonNav = backButton.navigation;
+            buttonNav.selectOnDown = newButton;
+            backButton.navigation = buttonNav;
+        }
+        public void UpdateResetButtonSelectionOnUp(Selectable selectable)
+        {
+            Navigation buttonNav = resetButton.navigation;
+            buttonNav.selectOnUp = selectable;
+            resetButton.navigation = buttonNav;
+        }
         public void BackToDefaultMenu()
         {
             OnBackButtonPressed?.Invoke();

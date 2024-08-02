@@ -5,10 +5,10 @@ namespace MetroidDX.Enemies.AI
     public class SovaAI : WallWalker
     {
         [SerializeField] float fireRate = 1.1f;
-        private Pool bulletPool;
+        private StaticWeaponsPool bulletPool;
         private void Start()
         {
-            bulletPool = GetComponent<Pool>();
+            bulletPool = GetComponent<StaticWeaponsPool>();
         }
         private new void OnEnable()
         {
@@ -30,26 +30,13 @@ namespace MetroidDX.Enemies.AI
         void OnPlayerDetection()
         {
             pDetect.Pause = true;
-            print("DETECTED");
             StartCoroutine(nameof(FireTail));
             Invoke(nameof(StartCheckDetection), pDetect.Timeout);
 
             CurrentSpeed = speed * 2;
-            Vector3 playerPos = pDetect.GetPlayerTransformCenter();
-            if (playerPos.x < transform.position.x && transform.eulerAngles.y != 180)
-            {
-                transform.eulerAngles = new Vector3(0, 180, 0);
-                CurrentSpeed *= -1;
-            }
-            else if (playerPos.x > transform.position.x && transform.eulerAngles.y != 0)
-            {
-                transform.eulerAngles = new Vector3(0, 0, 0);
-            }
-
         }
         void OnPlayerOut()
         {
-            print("NOT DETECTED");
             CurrentSpeed = speed;
             StopCoroutine(nameof(FireTail));
         }

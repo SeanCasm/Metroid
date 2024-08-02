@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using MetroidDX.Data;
+using MetroidDX.Game.Map;
 using MetroidDX.Game.UI;
 using MetroidDX.Player;
 using UnityEngine;
@@ -52,13 +53,12 @@ namespace MetroidDX.Game.Interactable
             if (audioSource.clip != null)
                 audioSource.Play();
             Pause.current.Disable();
-            MessageHandler.instance.SetMessage("Game has been saved", showInfoInput: false);
             RuntimeData.instance.Position = (Vector2)spawn.position;
             SaveSystem.SavePlayerSlot(
-                GameEssentials.current.playerInventory,
-                GameEssentials.current.playerHealth,
-                GameEssentials.current.gameMapData,
-                GameEssentials.current.handCannon
+                p.GetComponent<PlayerInventory>(),
+                p.GetComponent<PlayerHealth>(),
+                FindObjectOfType<GameMapData>(),
+                p.GetComponent<HandCannon>()
             );
             yield return new WaitWhile(() => audioSource.isPlaying);
             audioSource.clip = loopClip;
@@ -67,7 +67,10 @@ namespace MetroidDX.Game.Interactable
             anim.SetTrigger("End");
         }
         #region Private methods
-
+        void Animation_Completed()
+        {
+            MessageHandler.instance.SetMessage("Game has been saved", null, showInfoInput: false);
+        }
         #endregion
     }
 }

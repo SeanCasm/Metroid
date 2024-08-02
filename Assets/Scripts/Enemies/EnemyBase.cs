@@ -23,7 +23,7 @@ namespace MetroidDX.Enemies
         public int EnemiesOver { get => throw new System.NotImplementedException(); set => throw new System.NotImplementedException(); }
 
         protected float movementSlow = 1;
-        private AudioSource audioSource;
+        protected AudioSource audioSource;
         protected virtual void Awake()
         {
             if (detectPlayer) pDetect = GetComponentInChildren<PlayerDetector>();

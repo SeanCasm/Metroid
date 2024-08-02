@@ -5,6 +5,14 @@ namespace MetroidDX.Player
     public class PlayerPowerState : MonoBehaviour
     {
         public PowerState currentPower = PowerState.None;
+        public void EnableMorphShield()
+        {
+            currentPower = PowerState.MorphShield;
+        }
+        public void DisableMorphShield()
+        {
+            currentPower = PowerState.MorphShield;
+        }
         public void SetSpeedBooster()
         {
             currentPower = PowerState.SpeedBooster;
@@ -17,6 +25,6 @@ namespace MetroidDX.Player
     }
     public enum PowerState
     {
-        None, SpeedBooster, Shinespark, ScrewAttack
+        None, SpeedBooster, Shinespark, ScrewAttack, MorphShield
     }
 }

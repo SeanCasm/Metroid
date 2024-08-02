@@ -4964,15 +4964,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0520a7fec66dcd4abb3fdbcf8aa20d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  properties:
-    Speed: 0
-    Lifetime: 3
-    Damage: 15
-    RejectPrefab: {fileID: 0}
-    ImpactPrefab: {fileID: 0}
-    StartSound: {fileID: 0}
-    ImpactConfig: {fileID: 0}
+  lifefime: 2
   pooleable: 0
+  burnEffect:
+    type: 0
+    duration: 999
+    damageRate: 0.02
+    damagePerTick: 2
 --- !u!50 &9106272749457668293
 Rigidbody2D:
   serializedVersion: 4
