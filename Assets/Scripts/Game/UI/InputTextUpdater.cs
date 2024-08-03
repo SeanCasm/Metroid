@@ -4,10 +4,13 @@ using UnityEngine.InputSystem;
 
 namespace MetroidDX.Game.UI
 {
-    public class SelectionKeys : MonoBehaviour
+    /// <summary>
+    /// Attached in every canvas from input keys to update the text components after a key rebind event
+    /// </summary>
+    public class InputTextUpdater : MonoBehaviour
     {
-        [SerializeField] TextMeshProUGUI backTextComponent, selectTextComponent, markerTextComponent;
-        [SerializeField] InputActionReference select, back, marker;
+        [SerializeField] TextMeshProUGUI backTextComponent, selectTextComponent, markerTextComponent, mapZoomTextComponent;
+        [SerializeField] InputActionReference select, back, marker, mapZoom;
         [SerializeField] string customInputMessage = "Select";
         public void UpdateCustomMessageForSelect(string newMessage)
         {
@@ -52,15 +55,27 @@ namespace MetroidDX.Game.UI
                 b = GetKey(b);
                 SetInputKeyMarker(b);
             }
+            if (mapZoom != null)
+            {
+                string positive = InputControlPath.ToHumanReadableString(mapZoom.action.bindings[i + 1].effectivePath);
+                string negative = InputControlPath.ToHumanReadableString(mapZoom.action.bindings[i + 2].effectivePath);
+                positive = GetKey(positive);
+                negative = GetKey(negative);
+                SetInputKeyMapZoom(positive, negative);
+            }
         }
         private string GetKey(string s)
         {
             int lastSpace = s.LastIndexOf(" ");
             return s.Remove(lastSpace, s.Length - lastSpace);
         }
+        public void SetInputKeyMapZoom(string positiveText, string negativeText)
+        {
+            mapZoomTextComponent.text = $"[{positiveText}/{negativeText}] Zoom in/out";
+        }
         public void SetInputKeyMarker(string inputText)
         {
-            markerTextComponent.text = "[" + inputText + "] Enable/Place marker\n [HOLD " + inputText + "] Disable marker";
+            markerTextComponent.text = "[" + inputText + "] Toggle marker";
         }
         public void SetInputKeyBack(string inputText)
         {

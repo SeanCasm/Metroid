@@ -11,7 +11,7 @@ namespace MetroidDX.Enemies.AI
         [SerializeField] AttackState currentAttack = AttackState.Factory;
         [SerializeField] AnimationCurve animationCurve;
         [SerializeField] PKSFactory unitsFactory;
-        [SerializeField] Transform roomMidPoint;
+        [SerializeField] Transform roomMidPoint, shield2;
         [SerializeField] SpriteRenderer spriteRenderer;
         [SerializeField] GameObject ghostPrefab;
         [SerializeField] UnityEvent<bool> onLaserAttackStart;
@@ -43,17 +43,19 @@ namespace MetroidDX.Enemies.AI
             if (!isInitialized || isCooldown)
                 return;
             isCooldown = attackCount == 0;
-
             switch (currentAttack)
             {
                 case AttackState.Laser:
                     OnLaserAttack();
+                    RotateShield(1);
                     break;
                 case AttackState.SlowLaser:
                     OnSlowLaserAttack();
+                    RotateShield(15);
                     break;
                 case AttackState.Factory:
                     OnFactoryAttack();
+                    RotateShield(1);
                     break;
             }
         }
@@ -69,6 +71,11 @@ namespace MetroidDX.Enemies.AI
 
             UpdateGhost();
         }
+        void RotateShield(float anglesPerFrame)
+        {
+            if (Time.timeScale > 0)
+                shield2.Rotate(new(0, 0, anglesPerFrame));
+        }
         void UpdateGhost()
         {
             if (Time.frameCount % 5 == 0)
@@ -78,7 +85,10 @@ namespace MetroidDX.Enemies.AI
         {
             IncreaseElapsedTime();
             if (!isTargetReached)
-                transform.position = Vector2.Lerp(startPosition, targetPosition, animationCurve.Evaluate(elapsedTime / .5f));
+            {
+                float xPosition = Mathf.Lerp(startPosition.x, targetPosition.x, animationCurve.Evaluate(elapsedTime / .5f));
+                transform.position = Vector2.right * xPosition + Vector2.up * transform.position.y;
+            }
 
             if (Vector2.Distance(transform.position, targetPosition) < .01f)
             {
@@ -135,7 +145,8 @@ namespace MetroidDX.Enemies.AI
                 if (!isTargetReached)
                 {
                     IncreaseElapsedTime();
-                    transform.position = Vector2.Lerp(startPosition, targetPosition, animationCurve.Evaluate(elapsedTime / .5f));
+                    float xPosition = Mathf.Lerp(startPosition.x, targetPosition.x, animationCurve.Evaluate(elapsedTime / .5f));
+                    transform.position = Vector2.right * xPosition + Vector2.up * transform.position.y;
                 }
 
                 if (Vector2.Distance(transform.position, targetPosition) < .01f)
@@ -216,7 +227,7 @@ namespace MetroidDX.Enemies.AI
         }
         Vector3 GetLaserAttackPosition()
         {
-            return new(player.position.x, roomMidPoint.position.y);
+            return new(player.position.x, transform.position.y);
         }
         void InitGhost()
         {

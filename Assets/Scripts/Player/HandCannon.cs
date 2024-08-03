@@ -36,7 +36,7 @@ namespace MetroidDX.Player
         public static bool HasAquaPiercer = false;
         public ShootMode FireMode { get; set; } = ShootMode.None;
         public bool PreparedToShoot { get; private set; }
-        int ammunitionIndex;
+        int ammunitionIndex = -1;
         private string[] ammunitionKeysStack, morphAmmunitionKeysStack;
         public Dictionary<string, Ammunition> LimitedAmmo { get; private set; } = new();
         private void OnEnable()
@@ -113,6 +113,7 @@ namespace MetroidDX.Player
             Ammunition prevSelected = this.ammunitionSelected;
             if (prevSelected == null)
             {
+                ammunitionIndex = 0;
                 ammunitionIndex = Array.FindIndex(ammunitionKeysStack, 0, ammunitionKeysStack.Length, AmmunitionAvailableForSelection);
             }
             else
@@ -413,7 +414,10 @@ namespace MetroidDX.Player
                 {
                     SetChargedShoot();
                     fire();
-                    SetNormalShoot();
+                    if (ammunitionIndex >= 0)
+                        SetLimitedShoot();
+                    else
+                        SetNormalShoot();
                 }
                 FireCanceled();
             }

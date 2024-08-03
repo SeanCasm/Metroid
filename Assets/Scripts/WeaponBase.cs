@@ -60,7 +60,6 @@ namespace MetroidDX.Game.Weapon
                 Destroy(gameObject);
                 return;
             }
-            transform.SetParent(parent);
             transform.position = parent.position;
             gameObject.SetActive(false);
         }

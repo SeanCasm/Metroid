@@ -17,6 +17,7 @@ public class Map : MonoBehaviour
     [SerializeField] float movementSpeed, newOrthoSize = 29;
     [SerializeField] float timeToResetCameraPosition = .25f;
     [SerializeField] UnityEvent back, enable;
+    [SerializeField] UnityEvent<bool> disablingInterface;
     [SerializeField] Image upArrow, rightArrow, downArrow, leftArrow;
     [SerializeField] TextMeshProUGUI zoneNameField;
     [SerializeField] Tilemap mapTilemap;
@@ -32,7 +33,7 @@ public class Map : MonoBehaviour
     private AudioSource audioSource;
     private InputActionMap am;
     private Vector3 cameraWorldBoundsMax, cameraWorldBoundsMin;
-    bool isPlacingTheMarker, isMarkerPlacerFirstTime;
+    bool isPlacingTheMarker, isMarkerPlacerFirstTime, isInterfaceEnabled = true;
     private void Start()
     {
         audioSource = GetComponent<AudioSource>();
@@ -61,8 +62,9 @@ public class Map : MonoBehaviour
         am.FindAction("WS").canceled -= OnWSCanceled;
         am.FindAction("Submit").started -= OnSubmit;
         am.FindAction("Marker").started -= OnMarkerStarted;
-        am.FindAction("Marker").performed -= OnMarkerPerformed;
         am.FindAction("Cancel").started -= OnCancel;
+        am.FindAction("Toggle").started -= OnToggle;
+        am.FindAction("Zoom").started -= OnZoom;
     }
     void EnableActions()
     {
@@ -72,8 +74,9 @@ public class Map : MonoBehaviour
         am.FindAction("WS").canceled += OnWSCanceled;
         am.FindAction("Submit").started += OnSubmit;
         am.FindAction("Marker").started += OnMarkerStarted;
-        am.FindAction("Marker").performed += OnMarkerPerformed;
         am.FindAction("Cancel").started += OnCancel;
+        am.FindAction("Toggle").started += OnToggle;
+        am.FindAction("Zoom").started += OnZoom;
     }
     void ConfigParams()
     {
@@ -151,24 +154,22 @@ public class Map : MonoBehaviour
                 isMarkerPlacerFirstTime = true;
             }
             isPlacingTheMarker = !isPlacingTheMarker;
-            marker.gameObject.SetActive(true);
-        }
-    }
-    public void OnMarkerPerformed(InputAction.CallbackContext context)
-    {
-        if (context.performed)
-        {
-            marker.gameObject.SetActive(false);
-            isMarkerPlacerFirstTime = isPlacingTheMarker = false;
-            marker.position = pointer.position;
+            marker.gameObject.SetActive(isPlacingTheMarker);
         }
     }
     public void OnSubmit(InputAction.CallbackContext context)
     {
         if (context.started)
         {
-            StopAllCoroutines();
-            StartCoroutine(MoveSmoothly(pointer.position));
+            if (isPlacingTheMarker)
+            {
+                isPlacingTheMarker = false;
+            }
+            else
+            {
+                StopAllCoroutines();
+                StartCoroutine(MoveSmoothly(pointer.position));
+            }
         }
     }
 
@@ -176,6 +177,19 @@ public class Map : MonoBehaviour
     {
         if (context.started)
             Button_Disable();
+    }
+    public void OnToggle(InputAction.CallbackContext context)
+    {
+        isInterfaceEnabled = !isInterfaceEnabled;
+        disablingInterface?.Invoke(isInterfaceEnabled);
+    }
+    public void OnZoom(InputAction.CallbackContext context)
+    {
+        var value = context.ReadValue<float>();
+        float minValue = 15;
+        float maxValue = 35;
+        mapVCAM.m_Lens.OrthographicSize -= value * 2;
+        mapVCAM.m_Lens.OrthographicSize = Mathf.Clamp(mapVCAM.m_Lens.OrthographicSize, minValue, maxValue);
     }
     private void PlayClip()
     {

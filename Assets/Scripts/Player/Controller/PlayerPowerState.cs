@@ -11,7 +11,7 @@ namespace MetroidDX.Player
         }
         public void DisableMorphShield()
         {
-            currentPower = PowerState.MorphShield;
+            currentPower = PowerState.None;
         }
         public void SetSpeedBooster()
         {

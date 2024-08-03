@@ -21,7 +21,7 @@ namespace MetroidDX.Player.Weapon
             ClearBeams();
             for (int i = 0; i < beamPoolSize; i++)
             {
-                var gObj = Instantiate(beamPrefab, shootPoint.position, Quaternion.identity, shootPoint);
+                var gObj = Instantiate(beamPrefab, shootPoint.position, Quaternion.identity, null);
                 gObj.GetComponent<IPooleable>().Parent = shootPoint;
 
                 pool.Add(gObj);
@@ -33,7 +33,7 @@ namespace MetroidDX.Player.Weapon
             ClearBombs();
             for (int i = 0; i < bombPoolSize; i++)
             {
-                var gObj = Instantiate(prefab, shootPoint.position, Quaternion.identity, shootPoint);
+                var gObj = Instantiate(prefab, shootPoint.position, Quaternion.identity, null);
                 gObj.GetComponent<IPooleable>().Parent = shootPoint;
                 bombPool.Add(gObj);
                 gObj.SetActive(false);
@@ -44,7 +44,7 @@ namespace MetroidDX.Player.Weapon
             ClearChargeBeams();
             for (int i = 0; i < chargePoolSize; i++)
             {
-                var gObj = Instantiate(beamPrefab, shootPoint.position, Quaternion.identity, shootPoint);
+                var gObj = Instantiate(beamPrefab, shootPoint.position, Quaternion.identity, null);
                 gObj.GetComponent<IPooleable>().Parent = shootPoint;
                 chargedPool.Add(gObj);
                 gObj.SetActive(false);

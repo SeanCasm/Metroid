@@ -5,14 +5,15 @@ using TMPro;
 using UnityEngine.Events;
 using MetroidDX.Data;
 using MetroidDX.Player;
+using UnityEngine.UI;
 
 namespace MetroidDX.Game.UI
 {
     public class Slots : MonoBehaviour
     {
         [SerializeField] GameObject[] energySlots, missileSlots, superMissileSlots, superBombSlots, stickySlots;
-        [SerializeField] RectTransform[] energyTanksStack1;
-        [SerializeField] RectTransform[] healthShadowsStack1;
+        [SerializeField] Image[] energyTanks;
+        [SerializeField] Image[] energyTanksShadow;
         [SerializeField] UnityEvent<int> onChooseDifficult;
         [SerializeField] MetroidDX.Game.Scenes.MainScene mainScene;
         [Tooltip("Array of play time in order: slot-1,slot-2,slot-3")]
@@ -65,8 +66,8 @@ namespace MetroidDX.Game.UI
             superMissileSlots[slotToDelete].SetActive(false);
             superBombSlots[slotToDelete].SetActive(false);
             stickySlots[slotToDelete].SetActive(false);
-            energyTanksStack1[slotToDelete].sizeDelta = Vector2.zero;
-            healthShadowsStack1[slotToDelete].sizeDelta = Vector2.zero;
+            energyTanks[slotToDelete].fillAmount = 0;
+            energyTanksShadow[slotToDelete].fillAmount = 0;
             energySlots[slotToDelete].SetActive(false);
         }
         public void PlayFromNewGame()
@@ -100,11 +101,10 @@ namespace MetroidDX.Game.UI
         void EnableEnergy(HealthStats data, int index)
         {
             energySlots[index].SetActive(true);
-            energySlots[index].GetComponent<TextMeshProUGUI>().text = $"Energy: {data.CurrentHealth}";
+            energySlots[index].GetComponent<TextMeshProUGUI>().text = $"{data.CurrentHealth}";
 
-            int sizeXETanks = Utilities.energyTanksUISizeX;
-            energyTanksStack1[index].sizeDelta = new(Mathf.Clamp(data.CurrentETanks * sizeXETanks, 0, sizeXETanks * Utilities.maxEnergyTanks), 10);
-            healthShadowsStack1[index].sizeDelta = energyTanksStack1[index].sizeDelta;
+            energyTanks[index].fillAmount = data.CurrentETanks * .165f;
+            energyTanksShadow[index].fillAmount = data.TotalEnergyTanks * .165f;
         }
     }
 }

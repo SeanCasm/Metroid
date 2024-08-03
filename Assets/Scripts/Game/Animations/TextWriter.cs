@@ -20,7 +20,7 @@ namespace MetroidDX.Game.Animations
         [SerializeField] bool writeOnStart = true;
         [Range(0, 10)]
         [SerializeField] bool scaledTime;
-        [SerializeField] SelectionKeys nextTextMessage;
+        [SerializeField] InputTextUpdater nextTextMessage;
         [SerializeField] UnityEvent onWritingCompleted;
         private AudioSource audioSource;
         private TextState textState = TextState.Writing;

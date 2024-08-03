@@ -514,7 +514,6 @@ GameObject:
   - component: {fileID: 8013423558243089311}
   - component: {fileID: 2544243578712560091}
   - component: {fileID: 6862201916230906614}
-  - component: {fileID: 5905817271301797387}
   - component: {fileID: 4138040869425814615}
   - component: {fileID: 3858920094746219991}
   m_Layer: 0
@@ -666,41 +665,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!58 &5905817271301797387
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8013423558243089310}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  serializedVersion: 2
-  m_Radius: 0.11
 --- !u!114 &4138040869425814615
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1235,6 +1199,7 @@ MonoBehaviour:
     drain: 0
     poison: 0
   respawn: 1
+  invokable: 0
   dropeable: 1
   dropProbs:
     missilePrb: 0.35
