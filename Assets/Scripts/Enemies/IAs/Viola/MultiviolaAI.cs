@@ -67,6 +67,11 @@ namespace MetroidDX.Enemies.AI
             yield return new WaitForSeconds(attackCooldown);
             pDetect.Pause = false;
         }
-
+        protected override void OnDeath()
+        {
+            StopAllCoroutines();
+            CurrentSpeed = 0;
+            base.SetVelocity(Vector2.zero);
+        }
     }
 }

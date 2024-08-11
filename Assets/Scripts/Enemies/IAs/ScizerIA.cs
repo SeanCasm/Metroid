@@ -1,14 +1,10 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
 
     public class ScizerIA : EnemyGrounded
     {
-        [SerializeField] GameObject scizerBulltet;
-        [SerializeField] Transform[] shootPoints;
-        private Throw pF;
+        [SerializeField] Pool pool;
         private bool isAttacking;
         private new void OnEnable()
         {
@@ -24,12 +20,11 @@ namespace MetroidDX.Enemies.AI
             if (!isAttacking)
             {
                 base.UpdateCheck();
-                if (wallInFront)
-                    Animation_Flip();
             }
         }
-        protected override void FlipEnd()
+        protected override void FlipStart()
         {
+            isChangingDirection = true;
             CurrentSpeed = speed;
             base.FlipEnd();
         }
@@ -53,9 +48,8 @@ namespace MetroidDX.Enemies.AI
         }
         private void ThrowPrefab(int shootPoint)
         {
-            GameObject mb = Instantiate(scizerBulltet, shootPoints[shootPoint].position, Quaternion.identity) as GameObject;
-            pF = mb.GetComponent<Throw>();
-            pF.ThrowPrefab(shootPoints[shootPoint], pDetect.GetPlayerTransformCenter());
+            var direction = pDetect.GetPlayerDirection();
+            pool.EnableShootpointNextPoolObjectByIndex(shootPoint, direction);
         }
         private void SetAttack()
         {

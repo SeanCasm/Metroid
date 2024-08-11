@@ -16,7 +16,7 @@ namespace MetroidDX.Game.Scenario
         private new void Awake()
         {
             base.Awake();
-            bool registered = RuntimeData.instance.MapTerminalIsUsed(id);
+            bool registered = RuntimeData.instance.HasElementDestroyed(id);
             if (registered)
                 Disable();
         }
@@ -47,14 +47,13 @@ namespace MetroidDX.Game.Scenario
         public void Completed()
         {
             base.Completed("Map update completed");
-            RuntimeData.instance.AddMapTerminal(id);
+            RuntimeData.instance.AddElementDestroyed(id);
             Invoke(nameof(TransitionToMinimap), 1.5f);
         }
         protected override IEnumerator WaitForRefillEndCompleted()
         {
             PlayRefillEnd();
             yield return new WaitUntil(() => !audioSource.isPlaying);
-            EnableInputs();
             animator.SetBool("Activate", false);
         }
         private void TransitionToMinimap()
@@ -62,6 +61,7 @@ namespace MetroidDX.Game.Scenario
             FadeAnimationCanvas.instance.StartFadeIn(
                 () =>
                 {
+                    EnableInputs();
                     GameEvents.instance.MapTerminal(label);
                     Time.timeScale = 0;
                     FadeAnimationCanvas.instance.StartFadeOut();

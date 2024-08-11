@@ -2,19 +2,21 @@
 using UnityEngine.Events;
 namespace MetroidDX.Enemies.AI
 {
-    public class SkreeAI : EnemyBase
+    public class SkreeAI : EnemyBase<PlayerTriggerDetector>
     {
         [SerializeField] UnityEvent<bool> onAttack;
-        [SerializeField] Transform target;
-        [SerializeField] LayerMask groundLayer;
         [SerializeField] float hideSpeed = -.25f;
+        SpriteRenderer spriteRenderer;
+        bool isLookingForGround;
         private State currentState = State.Idle;
-        private Vector3 hideTarget;
-        private float halfHeight;
+        private Vector3 target, firstPlayerPosition;
+        private float spriteHeight;
         // Start is called before the first frame update
         new void Awake()
         {
-            halfHeight = GetComponent<SpriteRenderer>().size.y / 2;
+            target = transform.position;
+            spriteRenderer = GetComponent<SpriteRenderer>();
+            spriteHeight = spriteRenderer.size.y / 2;
             base.Awake();
         }
         private new void OnEnable()
@@ -25,18 +27,11 @@ namespace MetroidDX.Enemies.AI
         private void OnDisable()
         {
             pDetect.OnDetection -= PlayerDetected;
-            Destroy(target.gameObject);
-        }
-        private void SetHideTarget()
-        {
-            Vector3 direction = (target.position - transform.position).normalized;
-            hideTarget = target.position + (direction * halfHeight);
         }
         private void PlayerDetected()
         {
-            AdjustTarget();
-
-            SetHideTarget();
+            isLookingForGround = true;
+            firstPlayerPosition = pDetect.GetPlayerTransformCenter();
             onAttack?.Invoke(false);
             currentState = State.Attack;
             myHealth.collideDamage *= 2;
@@ -50,9 +45,18 @@ namespace MetroidDX.Enemies.AI
                     CurrentSpeed = 0;
                     break;
                 case State.Attack:
+                    if (isLookingForGround)
+                    {
+                        var rayHit = Physics2D.Raycast(firstPlayerPosition, Vector2.down, 2, Utilities.GetGroundLayerIndex());
+                        if (rayHit.collider != null)
+                        {
+                            isLookingForGround = false;
+                            target = new(firstPlayerPosition.x, rayHit.point.y);
+                        }
+                    }
                     CurrentSpeed = speed;
-                    transform.position = Vector2.MoveTowards(transform.position, target.position, CurrentSpeed * Time.deltaTime);
-                    if (Vector2.Distance(transform.position, target.position) <= .04f)
+                    transform.position = Vector2.MoveTowards(transform.position, target, CurrentSpeed * Time.deltaTime);
+                    if (Vector2.Distance(transform.position, target) <= .04f)
                     {
                         CurrentSpeed = 0;
                         currentState = State.Hide;
@@ -61,23 +65,16 @@ namespace MetroidDX.Enemies.AI
                     break;
                 case State.Hide:
                     if (CurrentSpeed != 0)
-                        transform.position = Vector2.MoveTowards(transform.position, hideTarget, CurrentSpeed * Time.deltaTime);
-                    float distance = Vector2.Distance(transform.position, hideTarget);
-                    if (distance <= .002f)
+                        transform.position = Vector2.MoveTowards(transform.position, target, CurrentSpeed * Time.deltaTime);
+                    if (Vector2.Distance(transform.position, target) <= .01f)
                         Destroy(gameObject);
                     break;
             }
         }
-        void AdjustTarget()
-        {
-            target.SetParent(null);
-            target.position = pDetect.GetPlayerTransformCenter();
-            var rayHit = Physics2D.Raycast(target.position, -transform.up, 2, groundLayer);
-            target.position = rayHit.point;
-        }
         private void Hide()
         {
             CurrentSpeed = hideSpeed;
+            target += Vector3.down * spriteHeight;
         }
         private void LateUpdate()
         {

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 namespace MetroidDX.Enemies
 {
-    public class EnemyGrounded : EnemyBase
+    public class EnemyGrounded : EnemyBase<PlayerDetector>
     {
         [Header("Settings")]
         [SerializeField] float wallDistance;
@@ -40,7 +40,7 @@ namespace MetroidDX.Enemies
             CheckGround();
             CheckWall();
         }
-        protected void FlipStart()
+        protected virtual void FlipStart()
         {
             CurrentSpeed = 0;
             isChangingDirection = true;

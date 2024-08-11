@@ -45,7 +45,8 @@ namespace MetroidDX.Game.Scenario
 
         public void RemoveBurnEffect(BurnEffect burnEffect)
         {
-            StopCoroutine(burnCoroutine);
+            if (burnCoroutine != null)
+                StopCoroutine(burnCoroutine);
 
         }
     }

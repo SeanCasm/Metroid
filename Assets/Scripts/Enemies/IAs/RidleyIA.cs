@@ -25,7 +25,7 @@ namespace MetroidDX.Enemies.AI
         new void Start()
         {
             base.Start();
-            if (!RuntimeData.instance.HasBoss(id))
+            if (!RuntimeData.instance.HasElementDestroyed(id))
             {
                 currentSpeed = speed;
                 player = FindObjectOfType<PlayerController>().transform;

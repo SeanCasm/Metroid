@@ -10,10 +10,20 @@ namespace MetroidDX.GameInput
         InputActionMap am;
         HandCannon handCannon;
         bool fireIsLocked;
-        private void OnEnable()
+        private void Awake()
         {
             instance = this;
             am = BaseGameInput.current.GetActionMap("HandCannon");
+            handCannon = FindObjectOfType<HandCannon>();
+            Disable();
+        }
+        private void OnEnable()
+        {
+            am.FindAction("Tab").started += handCannon.OnTabStart;
+            am.FindAction("Tab").performed += handCannon.OnTabPerform;
+            am.FindAction("Fire").started += handCannon.OnFireStart;
+            am.FindAction("Fire").performed += handCannon.OnFirePerform;
+            am.FindAction("Fire").canceled += handCannon.OnFireCancel;
         }
         private void OnDisable()
         {
@@ -22,17 +32,6 @@ namespace MetroidDX.GameInput
             am.FindAction("Fire").started -= handCannon.OnFireStart;
             am.FindAction("Fire").performed -= handCannon.OnFirePerform;
             am.FindAction("Fire").canceled -= handCannon.OnFireCancel;
-        }
-        public void EnableAndSetCallbacks(HandCannon handCannon)
-        {
-            this.handCannon = handCannon;
-
-            am.FindAction("Tab").started += handCannon.OnTabStart;
-            am.FindAction("Tab").performed += handCannon.OnTabPerform;
-            am.FindAction("Fire").started += handCannon.OnFireStart;
-            am.FindAction("Fire").performed += handCannon.OnFirePerform;
-            am.FindAction("Fire").canceled += handCannon.OnFireCancel;
-            Enable();
         }
         public void SetFire(bool enable)
         {

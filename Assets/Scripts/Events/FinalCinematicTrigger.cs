@@ -1,5 +1,7 @@
+using System.Collections;
 using MetroidDX.Data;
 using MetroidDX.Game.Scenes;
+using MetroidDX.Game.UI;
 using MetroidDX.Player;
 using UnityEngine;
 
@@ -19,12 +21,21 @@ namespace MetroidDX.Events
             if (other.CompareTag(Utilities.playerTag))
             {
                 base.UpdateTaskUI();
-                PlayerInventory i = other.GetComponentInParent<PlayerInventory>();
-                int count = i.GetCollectedItemsCount() + i.Reserves.Count;
+                Pause.current.PauseInputs();
+                var i = other.GetComponentInParent<PlayerInventory>();
+                var h = other.GetComponentInParent<HandCannon>();
+                int count = i.GetCollectedItemsCount() + i.Reserves.Count - h.InitialAmmunitionsSelected;
+                if (count <= 0)
+                    count = 0;
                 RuntimeData.instance.TotalItemsCollected = count;
                 RuntimeData.instance.GameTime = TimeCounter.TimeArrayIntToString();
-                FindObjectOfType<GameScene>().LoadFinalCinematic();
+                StartCoroutine(WaitForPlayerLanding(i.GetComponent<GroundChecker>()));
             }
+        }
+        IEnumerator WaitForPlayerLanding(GroundChecker p)
+        {
+            yield return new WaitUntil(() => p.IsGrounded);
+            FindObjectOfType<GameScene>().LoadFinalCinematic();
         }
     }
 }

@@ -98,7 +98,9 @@ namespace MetroidDX.Game.UI
             currentCategory = UpdateCategory(currentCategory, dir);
             ItemSelectable currentItem = GetFirstInteractable(currentCategory);
             ShowContent();
-            UpdateEventSystemtSelectedGameObject(currentItem.gameObject);
+
+            if (currentItem != null)
+                UpdateEventSystemtSelectedGameObject(currentItem.gameObject);
         }
         void UpdateEventSystemtSelectedGameObject(GameObject selected)
         {

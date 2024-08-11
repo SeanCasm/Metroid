@@ -13,7 +13,7 @@ namespace MetroidDX.Player
         [SerializeField] ItemInfo[] items;
         [SerializeField] ItemMenu panelItemMenu;
         [SerializeField] NotesMenu notesMenu;
-
+        int defaultItems = 4;
         public SortedDictionary<ItemInfo.Group, List<ItemStatusOnInventory>> GroupedItems { get; private set; } = new();
         public Dictionary<string, ItemInfo> AllItemsInfo { get; private set; } = new();
         public Dictionary<string, AmmoInfo> AmmunitionInfo { get; private set; } = new();
@@ -23,7 +23,7 @@ namespace MetroidDX.Player
         {
             MapItems();
         }
-        public int GetCollectedItemsCount() => ItemsStatus.Where(i => i.Value.IsOnPlayerInventory).Count();
+        public int GetCollectedItemsCount() => ItemsStatus.Count(i => i.Value.IsOnPlayerInventory) - defaultItems;
         public void CollectItemFirstTime(string itemName, bool select)
         {
             ItemStatusOnInventory item = ItemsStatus[itemName];
@@ -126,7 +126,7 @@ namespace MetroidDX.Player
                 .ToDictionary(x => x.Key, z => (BeamInfo)z.Value);
 
             ItemsStatus.GroupBy(x => x.Value.scriptableObjectRef.Category);
-
+            defaultItems = items.Count(x => x.Collected);
             GroupItems();
         }
         void GroupItems()

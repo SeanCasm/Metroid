@@ -1,9 +1,11 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace MetroidDX.Player
 {
     public class PlayerPowerState : MonoBehaviour
     {
+        public UnityEvent<bool> onScrew;
         public PowerState currentPower = PowerState.None;
         public void EnableMorphShield()
         {
@@ -17,10 +19,19 @@ namespace MetroidDX.Player
         {
             currentPower = PowerState.SpeedBooster;
         }
+        public void EnableScrew()
+        {
+            print("XD");
+            onScrew?.Invoke(true);
+            currentPower = PowerState.ScrewAttack;
+        }
         public void GetOutScrewAttack()
         {
             if (currentPower == PowerState.ScrewAttack)
+            {
+                onScrew?.Invoke(false);
                 currentPower = PowerState.None;
+            }
         }
     }
     public enum PowerState

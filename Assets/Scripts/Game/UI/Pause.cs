@@ -86,6 +86,12 @@ namespace MetroidDX.Game.UI
             GlobalSounds.current.Mute();
             HandCannonInput.instance.Disable();
         }
+        public void PauseInputs()
+        {
+            PlayerControllerInput.instance.Disable();
+            HandCannonInput.instance.Disable();
+            Disable();
+        }
 
         public void BackToMainMenu()
         {

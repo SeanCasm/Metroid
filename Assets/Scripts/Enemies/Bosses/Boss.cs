@@ -11,7 +11,7 @@ namespace MetroidDX.Enemies
         public int id;
         protected void Start()
         {
-            if (RuntimeData.instance.HasBoss(id))
+            if (RuntimeData.instance.HasElementDestroyed(id))
             {
                 EnableDoors();
                 Destroy(gameObject);
@@ -33,7 +33,7 @@ namespace MetroidDX.Enemies
         }
         public virtual void OnDeath()
         {
-            RuntimeData.instance.AddBoss(id);
+            RuntimeData.instance.AddElementDestroyed(id);
             EnableDoors();
             StopAllCoroutines();
         }

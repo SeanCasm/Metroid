@@ -40,12 +40,15 @@ namespace MetroidDX.Game.Interactable
 
         public bool IsVisible { get; set; }
         #region Unity Methods
-        void Start()
+        private void Awake()
         {
             originalColor = sRen.color;
+        }
+        void Start()
+        {
             CloseAtRoomChange();
 
-            if (RuntimeData.instance.DoorExist(Id))
+            if (RuntimeData.instance.HasElementDestroyed(Id))
             {
                 weaponTierToUnlock = 0;
                 sRen.color = blueDoorColor;
@@ -53,7 +56,7 @@ namespace MetroidDX.Game.Interactable
                 bossDoor = false;
                 GameEvents.instance.DoorOpened(transform.position, tileSide);
             }
-            if (bossDoor && !RuntimeData.instance.DoorExist(Id))
+            if (bossDoor && !RuntimeData.instance.HasElementDestroyed(Id))
                 LockDoor();
 
         }
@@ -95,9 +98,9 @@ namespace MetroidDX.Game.Interactable
         }
         private void SetNewDoor()
         {
-            if (!RuntimeData.instance.DoorExist(Id))
+            if (!RuntimeData.instance.HasElementDestroyed(Id))
             {
-                RuntimeData.instance.AddDoor(Id);
+                RuntimeData.instance.AddElementDestroyed(Id);
                 weaponTierToUnlock = 0;
             }
         }
@@ -114,6 +117,7 @@ namespace MetroidDX.Game.Interactable
         public void EnableDoor()
         {
             sRen.color = originalColor;
+            print(originalColor);
             animator.enabled = true;
             bossDoor = false;
         }

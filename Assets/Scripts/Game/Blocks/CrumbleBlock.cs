@@ -1,5 +1,6 @@
 using MetroidDX.Events;
 using UnityEngine;
+using UnityEngine.Events;
 namespace MetroidDX.Game.Scenario
 {
     public class CrumbleBlock : MonoBehaviour
@@ -7,6 +8,7 @@ namespace MetroidDX.Game.Scenario
         #region Properties
         [SerializeField] protected WeaponType weaponThatBreak;
         [SerializeField] protected Animator anim;
+        [SerializeField] UnityEvent onDisabling;
         #endregion
         #region Unity methods
         #endregion
@@ -33,6 +35,7 @@ namespace MetroidDX.Game.Scenario
         {
             GameEvents.instance.Crumble(transform.position);
             TryGetComponent(out AudioSource audio);
+            onDisabling?.Invoke();
             if (audio)
                 audio.Play();
         }

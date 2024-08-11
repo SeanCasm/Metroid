@@ -1,6 +1,5 @@
 using System.Collections;
 using MetroidDX.Data;
-using MetroidDX.Game.UI;
 using MetroidDX.Game.UI.Animations;
 using MetroidDX.Player;
 using UnityEngine;
@@ -15,6 +14,7 @@ namespace MetroidDX.Game.Scenes
     public class GameScene : SceneHandler
     {
         [SerializeField] UnityEvent onSceneEnabled;
+        [SerializeField] UnityEvent<bool> onSceneEnabledFromSavegame;
         private new void Awake()
         {
             base.Awake();
@@ -42,18 +42,26 @@ namespace MetroidDX.Game.Scenes
             var playerPosition = RuntimeData.instance.GetPosition();
             FadeAnimationCanvas.instance.StartFadeOut();
             StartCoroutine(GameDelay(playerPosition));
-            onSceneEnabled?.Invoke();
         }
         IEnumerator GameDelay(Vector2 playerPosition)
         {
             var player = FindObjectOfType<PlayerController>();
             player.SetTransformPosition(playerPosition);
-
-            yield return new WaitUntil(() => FadeAnimationCanvas.instance.IsFadeOutCompleted);
-            player.EnableAfterMainScene();
-            Time.timeScale = 1f;
+            if (RuntimeData.newGame)
+            {
+                player.EnableAfterMainScene(true, 2);
+            }
+            else
+            {
+                player.EnableAfterMainScene(false, 6);
+                onSceneEnabledFromSavegame?.Invoke(true);
+            }
+            Time.timeScale = 1;
+            yield return new WaitUntil(() => player.GroundState == GroundState.Stand);
+            if (!RuntimeData.newGame)
+                onSceneEnabledFromSavegame?.Invoke(false);
+            onSceneEnabled?.Invoke();
             inputModule.enabled = true;
-            Pause.current.Enable();
         }
     }
 }

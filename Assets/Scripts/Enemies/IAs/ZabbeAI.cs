@@ -1,7 +1,7 @@
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
-    public class ZabbeAI : ZebboAI, ISpawnable
+    public class ZabbeAI : ZebboAI
     {
         [SerializeField] protected float amplitude = 2;
         [SerializeField] protected float frequency = 1;

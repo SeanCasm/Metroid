@@ -9,6 +9,7 @@ namespace MetroidDX.Scriptables
         public Sprite icon;
         public bool current;
         public bool completed;
+        public bool final;
         public string missionName;
         [Multiline(5)]
         public string description;

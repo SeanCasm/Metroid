@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
-    public class LyIA : EnemyBase
+    public class LyIA : EnemyBase<PlayerDetector>
     {
         [SerializeField] Vector2 direction;
         Vector2 lastVelocity;

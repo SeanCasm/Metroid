@@ -8,9 +8,9 @@ namespace MetroidDX.Player
 {
     public class CrystalFlash : MonoBehaviour
     {
+        [SerializeField] CapsuleCollider2D capsuleHitbox;
         [SerializeField] HandCannon handCannon;
         [SerializeField] PlayerHealth playerHealth;
-        [SerializeField] GroundChecker groundChecker;
         [SerializeField] PlayerController playerController;
         [SerializeField] Animator playerAnimator;
         [SerializeField] UnityEvent crystalFlashStart;
@@ -31,33 +31,32 @@ namespace MetroidDX.Player
             if (!criticalHealth)
                 return;
 
-            StartCoroutine(nameof(Wait));
+            StartCoroutine(nameof(WaitConditions));
         }
-        private IEnumerator Wait()
+        private IEnumerator WaitConditions()
         {
             float time = 1.5f;
             bool downPressed = true;
+            GroundCheck groundCheck;
+            groundCheck = new(capsuleHitbox, 0, 0, .24f);
+            bool groundOverhead = false;
             while (time > 0)
             {
+                groundOverhead = groundCheck.HasGroundOverHead();
                 downPressed = PlayerEvents.current.Downflash();
-                // print(downPressed);
                 yield return null;
-                if (!downPressed)
-                    break;
-
                 time -= Time.deltaTime;
             }
-            if (downPressed)
+            if (downPressed && !groundOverhead)
                 StartCrystalFlash();
 
         }
         private void StartCrystalFlash()
         {
-            PlayerControllerInput.instance.Disable();
             HandCannonInput.instance.Disable();
-            playerController.Status = Status.CrystalFlash;
-            playerHealth.Invulnerable = true;
             crystalFlashStart?.Invoke();
+            playerController.OnCrystalFlash();
+            playerHealth.Invulnerable = true;
             playerAnimator.SetBool(crystal, true);
         }
         private void Animation_StartCrystalFlashLoop()
@@ -66,35 +65,26 @@ namespace MetroidDX.Player
         }
         private IEnumerator Flash()
         {
+            float elapsedTime = 0;
             while (!playerHealth.stats.HasMaxHealth())
             {
                 playerHealth.Add(1);
                 yield return new WaitForSeconds(.01f);
             }
-            float m = 1, sm = 1, sb = 1;
-            while (m > 0)
+            handCannon.TakeMissilesFromCrystalFlash();
+            handCannon.TakeSuperMissilesFromCrystalFlash();
+            int ammunition = handCannon.GetPowerBombs();
+            while (elapsedTime < .5f)
             {
-                handCannon.TakeMissilesFromCrystalFlash();
-                m--;
-                yield return new WaitForSeconds(.01f);
-            }
-            while (sm > 0)
-            {
-                handCannon.TakeSuperMissilesFromCrystalFlash();
-                sm--;
-                yield return new WaitForSeconds(.01f);
-            }
-            while (sb > 0)
-            {
-                handCannon.TakePowerBombsFromCrystalFlash();
-                sb--;
-                yield return new WaitForSeconds(.01f);
+                ammunition = (int)Mathf.Lerp(ammunition, 0, elapsedTime / .5f);
+                handCannon.SetNewPowerbombsAmount(ammunition);
+                elapsedTime += Time.deltaTime;
+                yield return null;
             }
             yield return new WaitForSeconds(1f);
-
-            playerController.AfterCrystalFlash();
             PlayerControllerInput.instance.Enable();
             HandCannonInput.instance.Enable();
+            playerController.AfterCrystalFlash();
             crystalFlashEnd?.Invoke();
             playerHealth.Invulnerable = false;
             playerAnimator.SetBool(crystal, false);

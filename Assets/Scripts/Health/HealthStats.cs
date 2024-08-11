@@ -27,7 +27,7 @@ namespace MetroidDX.Player
         public int AddEnergyTankCapacity(int energyTanks)
         {
             TotalEnergyTanks += energyTanks;
-            int currentHealth = AddHealth(100 * energyTanks);
+            int currentHealth = AddHealth(MaxHealth * energyTanks);
             return currentHealth;
         }
         public (int, bool) TakeHealth(int amount)
@@ -51,7 +51,7 @@ namespace MetroidDX.Player
         {
             CurrentHealth += amount;
             if (CurrentHealth + amount >= MaxHealth)
-                CurrentHealth = 100;
+                CurrentHealth = MaxHealth;
 
             if (HasReachedRoundLimit())
             {
@@ -61,9 +61,11 @@ namespace MetroidDX.Player
             }
             return CurrentHealth;
         }
-        public int SetMaxEnergyTankCapacity()
+        public int RefillHealth()
         {
-            return CurrentETanks = TotalEnergyTanks;
+            CurrentETanks = TotalEnergyTanks;
+            CurrentHealth = MaxHealth;
+            return CurrentHealth;
         }
         public bool HasMaxHealth()
         {
@@ -83,7 +85,7 @@ namespace MetroidDX.Player
         }
         bool HasReachedRoundLimit()
         {
-            return CurrentHealth == 100 && (CurrentETanks < TotalEnergyTanks);
+            return CurrentHealth == MaxHealth && (CurrentETanks < TotalEnergyTanks);
         }
     }
 }

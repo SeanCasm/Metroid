@@ -19,6 +19,7 @@ namespace MetroidDX.Player
             else
                 Enable();
         }
+        public bool IsShieldActivated => powerState.currentPower == PowerState.MorphShield;
         void Enable()
         {
             powerState.EnableMorphShield();

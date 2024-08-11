@@ -1,7 +1,7 @@
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
-    public class BoyonIA : EnemyBase
+    public class BoyonIA : EnemyBase<PlayerDetector>
     {
         [SerializeField] float idleTime;
         [SerializeField] Vector2 targetDistance;

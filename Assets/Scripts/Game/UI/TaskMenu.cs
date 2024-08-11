@@ -70,6 +70,9 @@ namespace MetroidDX.Game
             Task t = tasks.First(x => x.missionName == missionName);
             t.completed = true;
 
+            if (task.final)
+                return;
+
             Task next = tasks.First(x => x.dependsOf != null && x.dependsOf.missionName == missionName);
             next.current = true;
             UnlockTask(next);

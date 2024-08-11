@@ -23,7 +23,6 @@ namespace MetroidDX.Player.Weapon
             collided = false;
             Invoke(nameof(BackToGun), Lifetime);
             ConfigParent();
-            transform.position = parent.position;
             Direction = transform.right;
         }
 
@@ -138,7 +137,10 @@ namespace MetroidDX.Player.Weapon
         private void ConfigParent()
         {
             if (parent != null)
+            {
+                transform.position = parent.position;
                 transform.eulerAngles = parent.eulerAngles;
+            }
         }
         protected void OnBecameVisible()
         {

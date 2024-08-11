@@ -30,20 +30,19 @@ namespace MetroidDX.Player
         [SerializeField] AudioSource audioSource;
         [SerializeField] UnityEvent onMorphStackSelected, onRegularStackSelected;
         private Ammunition ammunitionSelected = null;
-        private string selectedBeamName = "small_beam";
+        public string SelectedBeamName { get; private set; } = "small_beam";
         private Action fire;
         Action currentStackSelection;
         public static bool HasAquaPiercer = false;
+        bool isChargedAvailable;
         public ShootMode FireMode { get; set; } = ShootMode.None;
         public bool PreparedToShoot { get; private set; }
         int ammunitionIndex = -1;
+        public int InitialAmmunitionsSelected { get; set; }
         private string[] ammunitionKeysStack, morphAmmunitionKeysStack;
         public Dictionary<string, Ammunition> LimitedAmmo { get; private set; } = new();
-        private void OnEnable()
-        {
-            HandCannonInput.instance.EnableAndSetCallbacks(this);
-        }
-        public void DisableAmmunitionSelectedAndSelectBeam(string newBeam)
+
+        void DisableAmmunitionSelectedAndSelectBeam(string newBeam)
         {
             UnselectCurrentAmmunition();
             SelectBeam(newBeam);
@@ -63,10 +62,7 @@ namespace MetroidDX.Player
         public void SetFullCapacity()
         {
             foreach (var item in LimitedAmmo)
-            {
-                if (!item.Value.IsLocked)
-                    item.Value.SetFullCapacity();
-            }
+                item.Value.SetFullCapacity();
         }
         public void CancelOnShinespark()
         {
@@ -84,23 +80,14 @@ namespace MetroidDX.Player
         private void SetChargedShoot() => fire = ChargedShoot;
         private void SetLimitedShoot() => fire = LimitedShoot;
         private void SetBeamCharge() => FireMode = ShootMode.Charged;
-        public bool AmmunitionIsLocked(string ammunitionName) => LimitedAmmo[ammunitionName].IsLocked;
         public bool AmmunitionExists(string ammunitionName) => LimitedAmmo.ContainsKey(ammunitionName);
         public void EnableCharge(bool isSelected)
         {
-            if (isSelected)
-            {
-                GameObject chargedBeam = itemManager.GetBeamPrefab(selectedBeamName, true);
-                pool.InitializeChargedBeamPool(chargedBeam);
-            }
-            else
-                pool.ClearChargeBeams();
+            isChargedAvailable = isSelected;
         }
         bool AmmunitionAvailableForSelection(string ammunitionKey)
         {
             if (!LimitedAmmo.ContainsKey(ammunitionKey))
-                return false;
-            if (LimitedAmmo[ammunitionKey].IsLocked)
                 return false;
             if (LimitedAmmo[ammunitionKey].HasAmmunition && !LimitedAmmo[ammunitionKey].IsSelected)
                 return true;
@@ -108,11 +95,11 @@ namespace MetroidDX.Player
         }
         private void SelectRegularAmmunition()
         {
-            audioSource.Play();
 
             Ammunition prevSelected = this.ammunitionSelected;
             if (prevSelected == null)
             {
+
                 ammunitionIndex = 0;
                 ammunitionIndex = Array.FindIndex(ammunitionKeysStack, 0, ammunitionKeysStack.Length, AmmunitionAvailableForSelection);
             }
@@ -123,6 +110,8 @@ namespace MetroidDX.Player
             }
             if (ammunitionIndex != -1)
             {
+                audioSource.Play();
+
                 prevSelected?.Select(false);
 
                 ammunitionSelected = LimitedAmmo[ammunitionKeysStack[ammunitionIndex]];
@@ -135,7 +124,7 @@ namespace MetroidDX.Player
             {
                 ammunitionIndex = 0;
                 UnselectCurrentAmmunition();
-                SelectBeam(selectedBeamName);
+                SelectBeam(SelectedBeamName);
             }
         }
         private void SelectMorphAmmunition()
@@ -162,46 +151,41 @@ namespace MetroidDX.Player
                 UnselectCurrentAmmunition();
             }
         }
-
-        public void AddCapacityTo(string ammunitionName, int amount) => LimitedAmmo[ammunitionName].AddCapacity(amount);
+        void AddCapacityTo(string ammunitionName, int amount)
+        {
+            LimitedAmmo[ammunitionName].AddCapacity(amount);
+        }
+        void AddNewAmmunition(string ammunitionName, int ammo)
+        {
+            if (!LimitedAmmo.ContainsKey(ammunitionName))
+            {
+                InitialAmmunitionsSelected++;
+                itemManager.CollectItemFirstTime(ammunitionName, false);
+                var missiles = new Ammunition(false, ammunitionName, ammo);
+                LimitedAmmo.Add(ammunitionName, missiles);
+                GameEvents.instance.UpdateAmmo(ammunitionName, ammo, ammo);
+            }
+        }
         public bool MissilesReserveIsFulled() => LimitedAmmo["missile"].IsFullCapacity;
-        public void TakeMissilesFromCrystalFlash()
+        public void TakeMissilesFromCrystalFlash() => LimitedAmmo["missile"].Take(20);
+        public void TakeSuperMissilesFromCrystalFlash() => LimitedAmmo["super_missile"].Take(15);
+        public void UpdateMissiles(int amount) => LimitedAmmo["missile"].Add(amount);
+        public void UpdateSupers(int amount) => LimitedAmmo["super_missile"].Add(amount);
+        public void UpdateSuperBombs(int amount) => LimitedAmmo["power_bomb"].Add(amount);
+        public void UpdateStickyBombs(int amount) => LimitedAmmo["sticky_bomb"].Add(amount);
+        public int GetPowerBombs() => LimitedAmmo["power_bomb"].actualAmmo;
+        public void SetNewPowerbombsAmount(int amount) => LimitedAmmo["power_bomb"].Replace(amount);
+        public void AmmunnitionPickupHandler(string itemName, int amount)
         {
-            LimitedAmmo["missile"].Take(1);
-        }
-        public void TakeSuperMissilesFromCrystalFlash()
-        {
-            LimitedAmmo["super_missile"].Take(1);
-        }
-        public void TakePowerBombsFromCrystalFlash()
-        {
-            LimitedAmmo["power_bomb"].Take(1);
-        }
-        public void UpdateMissiles(int amount)
-        {
-            LimitedAmmo["missile"].Add(amount);
-        }
-        public void UpdateSupers(int amount)
-        {
-            LimitedAmmo["super_missile"].Add(amount);
-        }
-        public void UpdateSuperBombs(int amount)
-        {
-            LimitedAmmo["power_bomb"].Add(amount);
-        }
-        public void UpdateStickyBombs(int amount)
-        {
-            LimitedAmmo["sticky_bomb"].Add(amount);
-        }
-        public void AddNewAmmunition(string ammunitionName, int ammo)
-        {
-            LimitedAmmo[ammunitionName] = new(false, ammunitionName, ammo);
-            GameEvents.instance.UpdateAmmo(ammunitionName, ammo, ammo);
+            if (!AmmunitionExists(itemName))
+                AddNewAmmunition(itemName, amount);
+            else
+                AddCapacityTo(itemName, amount);
         }
         public void Charge(bool value)
         {
             charge.gameObject.SetActive(value);
-            ChargeConfig c = itemManager.GetBeamPrefab(selectedBeamName).GetComponent<Beam>().ChargeConfig;
+            ChargeConfig c = itemManager.GetBeamPrefab(SelectedBeamName).GetComponent<Beam>().ChargeConfig;
             charge.Init(c);
         }
         public void SetBombToPool(bool isSelected)
@@ -220,17 +204,14 @@ namespace MetroidDX.Player
         private void LoadAmmunition(Ammunition limitedAmmo)
         {
             string itemName = limitedAmmo.itemName;
-            bool isLocked = limitedAmmo.IsLocked;
-            itemManager.CollectReserve(itemName, limitedAmmo.IsSelected, isLocked);
-
-            LimitedAmmo[itemName] = limitedAmmo;
-
-            if (!isLocked)
-                GameEvents.instance.UpdateAmmo(itemName, limitedAmmo.actualAmmo, limitedAmmo.maxAmmo);
+            limitedAmmo.Select(false);
+            itemManager.CollectItemFirstTime(itemName, false);
+            LimitedAmmo.Add(itemName, limitedAmmo);
+            GameEvents.instance.UpdateAmmo(itemName, limitedAmmo.actualAmmo, limitedAmmo.maxAmmo);
         }
         private void NormalShoot()
         {
-            pool.ActiveNextPoolObject();
+            pool.EnableNextPoolObject();
         }
         private IEnumerator CheckIfJumped()
         {
@@ -245,13 +226,14 @@ namespace MetroidDX.Player
         }
         private void ChargedShoot()
         {
-            pool.ActiveNextChargedPoolObject();
+            var chargedBeam = itemManager.GetBeamPrefab(SelectedBeamName, true);
+            pool.EnableChargedBeam(chargedBeam);
         }
         private void LimitedShoot()
         {
-            pool.ActiveNextPoolObject();
+            pool.EnableNextPoolObject();
             bool hasAmmunition = ammunitionSelected.Take(1);
-            if (!hasAmmunition) DisableAmmunitionSelectedAndSelectBeam(selectedBeamName);
+            if (!hasAmmunition) DisableAmmunitionSelectedAndSelectBeam(SelectedBeamName);
         }
         private void SetBomb()
         {
@@ -259,18 +241,6 @@ namespace MetroidDX.Player
 
             if (!powerBombSelected)
                 TrySelectBombs();
-        }
-        private void InitializeAmmunition()
-        {
-            var missiles = new Ammunition(false, "missile");
-            var supers = new Ammunition(false, "super_missile");
-            var powerBombs = new Ammunition(false, "power_bomb");
-            var stickyBombs = new Ammunition(false, "sticky_bomb");
-
-            LimitedAmmo.Add("missile", missiles);
-            LimitedAmmo.Add("super_missile", supers);
-            LimitedAmmo.Add("power_bomb", powerBombs);
-            LimitedAmmo.Add("sticky_bomb", stickyBombs);
         }
         void TrySelectBombs()
         {
@@ -292,14 +262,58 @@ namespace MetroidDX.Player
             LimitedAmmo.TryGetValue("missile", out Ammunition lAmmo);
             LimitedAmmo.TryGetValue("super_missile", out Ammunition lAmmoSuperM);
             LimitedAmmo.TryGetValue("power_bomb", out Ammunition lAmmoSuperB);
-            if (lAmmo?.actualAmmo >= 15 &&
-                lAmmoSuperM?.actualAmmo >= 10 &&
-                lAmmoSuperB?.actualAmmo >= 3)
+            if (lAmmo?.actualAmmo >= 20 &&
+                lAmmoSuperM?.actualAmmo >= 15 &&
+                lAmmoSuperB?.actualAmmo >= 5)
             {
                 PlayerEvents.current.CrystalFlash();
             }
             ammunitionSelected.Take(1);
             return true;
+        }
+        public void HandleBeamSelection(string beamName, bool isSelected)
+        {
+            switch (beamName)
+            {
+                case "ice_beam":
+                    bool isSpazerSelected = itemManager.HasItemSelected("spazer_beam");
+                    if (isSelected)
+                    {
+                        if (isSpazerSelected)
+                            DisableAmmunitionSelectedAndSelectBeam("ice_spazer_beam");
+                        else
+                            DisableAmmunitionSelectedAndSelectBeam("ice_beam");
+                    }
+                    else
+                    {
+                        if (isSpazerSelected)
+                            DisableAmmunitionSelectedAndSelectBeam("spazer_beam");
+                        else
+                            DisableAmmunitionSelectedAndSelectBeam("small_beam");
+                    }
+                    break;
+                case "spazer_beam":
+                    bool isIceSelected = itemManager.HasItemSelected("ice_beam");
+                    if (isSelected)
+                    {
+                        if (isIceSelected)
+                            DisableAmmunitionSelectedAndSelectBeam("ice_spazer_beam");
+                        else
+                            DisableAmmunitionSelectedAndSelectBeam("spazer_beam");
+                    }
+                    else
+                    {
+                        if (isIceSelected)
+                            DisableAmmunitionSelectedAndSelectBeam("ice_beam");
+                        else
+                            DisableAmmunitionSelectedAndSelectBeam("small_beam");
+                    }
+                    break;
+                case "plasma_beam":
+                    if (isSelected)
+                        DisableAmmunitionSelectedAndSelectBeam("plasma_beam");
+                    break;
+            }
         }
         public void SwitchAmmunitionStack(bool onMorpball)
         {
@@ -308,7 +322,7 @@ namespace MetroidDX.Player
             if (!onMorpball && currentStackSelection == SelectRegularAmmunition)
                 return;
             UnselectCurrentAmmunition();
-            SelectBeam(selectedBeamName);
+            SelectBeam(SelectedBeamName);
             if (onMorpball)
             {
                 currentStackSelection = SelectMorphAmmunition;
@@ -332,21 +346,33 @@ namespace MetroidDX.Player
         public void LoadDefaultData(BaseData baseData)
         {
             SelectBeam("small_beam");
-            InitializeAmmunition();
 
             if (baseData.ContainsMissiles())
+            {
+                InitialAmmunitionsSelected++;
                 AddNewAmmunition("missile", baseData.missiles);
+            }
 
             if (baseData.ContainsSupers())
+            {
+                InitialAmmunitionsSelected++;
                 AddNewAmmunition("super_missile", baseData.superMissiles);
+            }
 
             if (baseData.ContainsPowerBombs())
+            {
+                InitialAmmunitionsSelected++;
                 AddNewAmmunition("power_bomb", baseData.powerBombs);
+            }
 
             if (baseData.ContainsStickyBombs())
+            {
+                InitialAmmunitionsSelected++;
                 AddNewAmmunition("sticky_bomb", baseData.stickyBombs);
+            }
 
             InitStacks();
+
             currentStackSelection = SelectRegularAmmunition;
         }
         void InitStacks()
@@ -360,22 +386,10 @@ namespace MetroidDX.Player
         }
         private void SelectBeam(string beamName)
         {
-            selectedBeamName = beamName;
+            SelectedBeamName = beamName;
             SetNormalShoot();
-            InitializeBeamAndChargedBeamPools(beamName);
-        }
-        void InitializeBeamAndChargedBeamPools(string beamName)
-        {
             GameObject gObj = itemManager.GetBeamPrefab(beamName);
             pool.InitializeBeamPool(gObj);
-
-            bool isChargeBeamSelected = itemManager.HasItemSelected("charge_beam");
-
-            if (!isChargeBeamSelected)
-                return;
-
-            GameObject chargedBeam = itemManager.GetBeamPrefab(beamName, true);
-            pool.InitializeChargedBeamPool(chargedBeam);
         }
         void UnselectCurrentAmmunition()
         {
@@ -431,8 +445,7 @@ namespace MetroidDX.Player
             {
                 PreparedToShoot = true;
                 bool canShootBeams = !pCont.IsMorphballed;
-                bool chargeSelected = inventory.HasItemSelected("charge_beam");
-                if (chargeSelected && canShootBeams)
+                if (isChargedAvailable && canShootBeams)
                 {
                     StopCoroutine(nameof(CancelFire));
                     FireMode = ShootMode.Charging;
@@ -451,26 +464,24 @@ namespace MetroidDX.Player
             if (context.interaction is HoldInteraction && ammunitionSelected != null)
             {
                 UnselectCurrentAmmunition();
-                SelectBeam(selectedBeamName);
+                SelectBeam(SelectedBeamName);
             }
         }
 
         public GameObject GetSelectedBeam()
         {
-            return itemManager.GetBeamPrefab(selectedBeamName);
+            return itemManager.GetBeamPrefab(SelectedBeamName);
         }
 
 
         public void LoadFromSaveFileData(PersistentData data)
         {
-            SelectBeam("small_beam");
-            LimitedAmmo.Clear();
-            InitializeAmmunition();
+            SelectBeam(data.selectedBeam);
             currentStackSelection = SelectRegularAmmunition;
+            InitStacks();
+            InitialAmmunitionsSelected = data.initialAmmunitionsSelected;
             foreach (var item in data.ammunition)
                 LoadAmmunition(item.Value);
-
-            InitStacks();
         }
     }
 }

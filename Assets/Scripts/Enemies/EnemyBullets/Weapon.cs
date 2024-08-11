@@ -29,6 +29,8 @@ namespace MetroidDX.Enemies
         {
             base.TryInstantiateSound();
             collided = false;
+            if (Parent != null)
+                transform.position = Parent.position;
             Invoke(nameof(BackToGun), Lifetime);
         }
         protected void OnBecameInvisible()
@@ -45,7 +47,6 @@ namespace MetroidDX.Enemies
             }
 
             transform.position = Parent.position;
-            transform.SetParent(Parent);
             gameObject.SetActive(false);
         }
         public void AddGroundCollisionListener(UnityAction call)
@@ -136,6 +137,7 @@ namespace MetroidDX.Enemies
         public void ApplyNewProperties(WeaponData weaponData)
         {
             this.properties = weaponData;
+            rigid = GetComponent<Rigidbody2D>();
         }
     }
 }

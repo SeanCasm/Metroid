@@ -14,13 +14,18 @@ namespace MetroidDX.Game.Interactable
         private AudioSource audioSource;
         private Animator anim;
         private string sectorName;
-        private bool isAvailable = true;
+        private bool isAvailable = true, activated;
         private void Start()
         {
             audioSource = GetComponent<AudioSource>();
             anim = GetComponent<Animator>();
             if (RuntimeData.recentlyLoadedGame)
+            {
+                anim.SetTrigger("Start");
+                anim.Play("Save", 0, 0);
                 isAvailable = false;
+                activated = true;
+            }
 
             sectorName = transform.parent.name;
             if (sectorName.EndsWith("(Clone)"))
@@ -35,12 +40,22 @@ namespace MetroidDX.Game.Interactable
                 if (!p.IsMorphballed)
                 {
                     Time.timeScale = 0;
+                    activated = true;
                     isAvailable = false;
                     audioSource.loop = false;
                     audioSource.clip = saveClip;
                     p.OnSave(spawn.position, audioSource.clip.length);
                     StartCoroutine(OnSaveStation(p));
                 }
+            }
+        }
+        private void OnTriggerExit2D(Collider2D other)
+        {
+            if (other.CompareTag("Player") && activated)
+            {
+                anim.Play("End", 0, 0);
+                anim.ResetTrigger("Start");
+                activated = false;
             }
         }
         private void OnDestroy()
@@ -64,11 +79,13 @@ namespace MetroidDX.Game.Interactable
             audioSource.clip = loopClip;
             audioSource.loop = true;
             audioSource.Play();
-            anim.SetTrigger("End");
         }
         #region Private methods
         void Animation_Completed()
         {
+            if (RuntimeData.recentlyLoadedGame)
+                return;
+
             MessageHandler.instance.SetMessage("Game has been saved", null, showInfoInput: false);
         }
         #endregion

@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace MetroidDX.Enemies.AI
 {
-    public class Evir : EnemyBase
+    public class Evir : EnemyBase<PlayerDetector>
     {
         [SerializeField] protected Pool bulletsPool;
         [SerializeField] protected LayerMask layerMask;

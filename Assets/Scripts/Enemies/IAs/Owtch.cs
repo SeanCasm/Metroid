@@ -26,12 +26,11 @@ namespace MetroidDX.Enemies.AI
             if (!isHiding)
             {
                 base.UpdateCheck();
-                if (wallInFront)
-                    Animation_Flip();
             }
         }
-        protected override void FlipEnd()
+        protected override void FlipStart()
         {
+            isChangingDirection = true;
             BackToNormalSpeed();
             base.FlipEnd();
         }

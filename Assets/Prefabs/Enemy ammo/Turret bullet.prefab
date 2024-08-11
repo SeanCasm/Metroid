@@ -22,7 +22,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &29168715530883719
 Transform:
   m_ObjectHideFlags: 0
@@ -137,7 +137,9 @@ MonoBehaviour:
     ImpactPrefab: {fileID: 1445918874815795454, guid: e3371070540864848b55dba04588d5ad, type: 3}
     StartSound: {fileID: 0}
     ImpactConfig: {fileID: 11400000, guid: 53df656281d665c4ba6a69fa957d7030, type: 2}
+  beamType: 0
   pooleable: 1
+  rigid: {fileID: 2757069017147216401}
   canSurviveBeamImpact: 1
   onPlayerCollision:
     m_PersistentCalls:
@@ -201,12 +203,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fbacc34fb62755429f6b49009dc22bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  frameRate: 12
+  frameRate: 24
   sprites:
   - {fileID: -825756849, guid: 7690294b63212534cb5fa7c2d7699f16, type: 3}
   - {fileID: -1323007185, guid: 7690294b63212534cb5fa7c2d7699f16, type: 3}
   - {fileID: 2096266153, guid: 7690294b63212534cb5fa7c2d7699f16, type: 3}
-  - {fileID: 82548017, guid: 7690294b63212534cb5fa7c2d7699f16, type: 3}
   killObject: 0
 --- !u!199 &8340356972395665045
 ParticleSystemRenderer:

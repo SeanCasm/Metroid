@@ -40,12 +40,19 @@ namespace MetroidDX.Player
         public bool ContainsReserve(int positionHash) => Reserves.Contains(positionHash);
         public bool ContainsItem(string itemName) => itemManager.HasItemCollected(itemName);
         public void AddReserve(int positionHash) => Reserves.Add(positionHash);
+        public void LoadItem(string itemName, bool selected)
+        {
+            itemManager.CollectItemFirstTime(itemName, selected);
+            string[] unselectedItems = itemManager.UnselectIncompatibleItems(itemName, selected);
+            HandleUnselectedItems(unselectedItems);
+            HandleItemStatusFromLoad(itemName, selected);
+        }
         public void AddItem(string itemName, bool selected)
         {
             itemManager.CollectItemFirstTime(itemName, selected);
             string[] unselectedItems = itemManager.UnselectIncompatibleItems(itemName, selected);
             HandleUnselectedItems(unselectedItems);
-            HandleItemStatusUpdate(itemName, selected);
+            HandleItemUIStatusUpdate(itemName, selected);
         }
         /// <summary>
         /// Called from items menu UI
@@ -56,7 +63,7 @@ namespace MetroidDX.Player
             bool isSelected = itemManager.SwapSelection(itemName);
             string[] unselectedItems = itemManager.UnselectIncompatibleItems(itemName, isSelected);
             HandleUnselectedItems(unselectedItems);
-            HandleItemStatusUpdate(itemName, isSelected);
+            HandleItemUIStatusUpdate(itemName, isSelected);
         }
         void HandleUnselectedItems(string[] unselectedItems)
         {
@@ -69,7 +76,7 @@ namespace MetroidDX.Player
                     onSpaceJumpPickedUp?.Invoke(false);
             }
         }
-        void HandleItemStatusUpdate(string itemName, bool isSelected)
+        void HandleItemStatusFromLoad(string itemName, bool isSelected)
         {
             switch (itemName)
             {
@@ -84,17 +91,34 @@ namespace MetroidDX.Player
                 case "morph_shield": SetMorphShield(isSelected); break;
                 case "varia_suit": SetVariaSuit(isSelected); break;
                 case "aqua_piercer": SetAquaPiercer(isSelected); break;
+                case "bomb": SetBomb(isSelected); break;
+            }
+        }
+        void HandleItemUIStatusUpdate(string itemName, bool isSelected)
+        {
+            switch (itemName)
+            {
+                case "high_jump": ChangeJumpForce(isSelected); break;
+                case "charge_beam": SetCharge(isSelected); break;
+                case "dash": SetDash(isSelected); break;
+                case "hyper_suit": SetAlphaSuit(isSelected); break;
+                case "gravity_suit": SetGravitySuit(isSelected); break;
+                case "screw_attack": SetScrewAttack(isSelected); break;
+                case "space_jump": SetSpaceJump(isSelected); break;
+                case "speed_booster": SetSpeedBooster(isSelected); break;
+                case "morph_shield": SetMorphShield(isSelected); break;
+                case "varia_suit": SetVariaSuit(isSelected); break;
+                case "aqua_piercer": SetAquaPiercer(isSelected); break;
+                case "bomb": SetBomb(isSelected); break;
 
                 case "ice_beam": SetIce(isSelected); break;
                 case "spazer_beam": SetSpazer(isSelected); break;
                 case "plasma_beam": SetPlasma(isSelected); break;
-                case "bomb": SetBomb(isSelected); break;
             }
         }
         public void SetPlasma(bool isSelected)
         {
-            if (isSelected)
-                gun.DisableAmmunitionSelectedAndSelectBeam("plasma_beam");
+            gun.HandleBeamSelection("plasma_beam", isSelected);
         }
         public void SetCharge(bool isSelected)
         {
@@ -102,39 +126,11 @@ namespace MetroidDX.Player
         }
         public void SetIce(bool isSelected)
         {
-            bool isSpazerSelected = HasItemSelected("spazer_beam");
-            if (isSelected)
-            {
-                if (isSpazerSelected)
-                    gun.DisableAmmunitionSelectedAndSelectBeam("ice_spazer_beam");
-                else
-                    gun.DisableAmmunitionSelectedAndSelectBeam("ice_beam");
-            }
-            else
-            {
-                if (isSpazerSelected)
-                    gun.DisableAmmunitionSelectedAndSelectBeam("spazer_beam");
-                else
-                    gun.DisableAmmunitionSelectedAndSelectBeam("small_beam");
-            }
+            gun.HandleBeamSelection("ice_beam", isSelected);
         }
         public void SetSpazer(bool isSelected)
         {
-            bool isIceSelected = HasItemSelected("ice_beam");
-            if (isSelected)
-            {
-                if (isIceSelected)
-                    gun.DisableAmmunitionSelectedAndSelectBeam("ice_spazer_beam");
-                else
-                    gun.DisableAmmunitionSelectedAndSelectBeam("spazer_beam");
-            }
-            else
-            {
-                if (isIceSelected)
-                    gun.DisableAmmunitionSelectedAndSelectBeam("ice_beam");
-                else
-                    gun.DisableAmmunitionSelectedAndSelectBeam("small_beam");
-            }
+            gun.HandleBeamSelection("spazer_beam", isSelected);
         }
         void SetBomb(bool isSelected)
         {
@@ -195,6 +191,7 @@ namespace MetroidDX.Player
 
             foreach (var item in itemInfos)
                 AddItem(item.CodeItemName, true);
+
         }
 
         public void LoadFromSaveFileData(PersistentData data)
@@ -204,7 +201,7 @@ namespace MetroidDX.Player
             {
                 if (item.Value.IsOnPlayerInventory)
                 {
-                    AddItem(item.Key, item.Value.IsCurrentlySelected);
+                    LoadItem(item.Key, item.Value.IsCurrentlySelected);
                 }
             }
         }

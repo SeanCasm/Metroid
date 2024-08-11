@@ -77,12 +77,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   checkerRatio: 1.12
   timeout: 0
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 256
+  avoidGround: 0
 --- !u!1 &4945947894278461148
 GameObject:
   m_ObjectHideFlags: 0
@@ -256,7 +251,7 @@ MonoBehaviour:
   groundCheckerOrigin: {fileID: 2957328556390772536}
   canFlip: 0
   cooldownTime: 2.5
-  projectils: 5
+  projectiles: 5
   bulletPool: {fileID: -3236755956423578381}
 --- !u!50 &8536013034009556836
 Rigidbody2D:
@@ -304,7 +299,7 @@ MonoBehaviour:
     m_EditorAssetChanged: 0
   shootPoint:
   - {fileID: 1552649046995557182}
-  poolSize: 20
+  poolSize: 15
 --- !u!82 &459509343140211780
 AudioSource:
   m_ObjectHideFlags: 0

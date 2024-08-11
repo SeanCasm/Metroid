@@ -1,24 +1,32 @@
-﻿using System.Collections;
-using UnityEngine;
+﻿using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
     public class HornadIA : Jumper
     {
-        public GameObject bulletPrefab;
-        public Transform _firePoint;
+        [SerializeField] Pool pool;
         protected new void Start()
         {
             base.Start();
-            transform.eulerAngles = facingRight ? new Vector2(0, 0) : new Vector2(0, 180);
+            transform.eulerAngles = facingRight ? Vector2.zero : Vector2.up * 180;
         }
-        protected new void Update()
+        new void Update()
         {
-            base.Update();
+            base.CheckWall();
+            if (pDetect.IsDetected && isGrounded)
+            {
+                elapsedTime = 0;
+                jumpState = JumpState.None;
+            }
+            else
+            {
+                base.JumpHandler();
+            }
             if (pDetect.IsDetected && base.isGrounded && jumpState == JumpState.None)
             {
-                if (pDetect.Player.transform.position.x < transform.position.x && facingRight)
+                var playerPosition = pDetect.GetPlayerTransformCenter();
+                if (playerPosition.x < transform.position.x && facingRight)
                     Flip();
-                else if (pDetect.Player.transform.position.x > transform.position.x && !facingRight)
+                else if (playerPosition.x > transform.position.x && !facingRight)
                     Flip();
             }
         }
@@ -35,10 +43,7 @@ namespace MetroidDX.Enemies.AI
 
         public void Shoot()
         {
-            GameObject myBullet = Instantiate(bulletPrefab, _firePoint.position, Quaternion.identity) as GameObject;
-            Throw bulletComponent = myBullet.GetComponent<Throw>();
-            Vector2 target = new(pDetect.GetPlayerTransformCenter().x, _firePoint.position.y);
-            bulletComponent.ThrowPrefab(_firePoint, target);
+            pool.EnableNextPoolObject(pDetect.PlayerDirection(pool.ShootPoint[0].position));
         }
     }
 }

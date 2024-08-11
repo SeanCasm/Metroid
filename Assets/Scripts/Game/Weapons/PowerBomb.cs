@@ -18,7 +18,13 @@ namespace MetroidDX.Player.Weapon
         }
         new private void OnEnable()
         {
-            base.OnEnable();
+            if (!audioPlayer)
+                audioPlayer = GetComponent<AudioSource>();
+
+            audioPlayer.clip = bombset;
+
+            audioPlayer.Play();
+            Invoke(nameof(StartExplosion), 1);
         }
         new void OnTriggerEnter2D(Collider2D col)
         {
@@ -29,6 +35,10 @@ namespace MetroidDX.Player.Weapon
             }
         }
         #endregion
+        protected override void BackToGun()
+        {
+
+        }
         private new void Explode()
         {
             animator.SetTrigger("Explode");
@@ -52,7 +62,7 @@ namespace MetroidDX.Player.Weapon
         }
         public int Stun()
         {
-            return 2;
+            return 3;
         }
     }
 }

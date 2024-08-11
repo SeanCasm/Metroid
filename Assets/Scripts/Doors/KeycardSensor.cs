@@ -10,7 +10,7 @@ namespace MetroidDX.Game.Interactable
         [SerializeField] ItemInfo keycardItem;
         private void Start()
         {
-            if (bossDoor && !RuntimeData.instance.DoorExist(Id))
+            if (bossDoor && !RuntimeData.instance.HasElementDestroyed(Id))
             {
                 LockDoor();
                 return;

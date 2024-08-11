@@ -8,8 +8,6 @@ public class LegsAnimEvent : MonoBehaviour
     [SerializeField] Claw claw;
     [SerializeField] PlayerDetector playerDetector;
     [SerializeField] Transform shootpointFront1, shootpointFront2;
-    [SerializeField] Transform shootpointBehind1, shootpointBehind2;
-
     public void ShootClawFront()
     {
         var playerDirection = playerDetector.PlayerDirection(shootpointFront1.position);

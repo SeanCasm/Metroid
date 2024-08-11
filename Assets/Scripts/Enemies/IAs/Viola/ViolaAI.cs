@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace MetroidDX.Enemies.AI
 {
-    public class ViolaAI : EnemyBase
+    public class ViolaAI : EnemyBase<PlayerDetector>
     {
         [SerializeField] protected LayerMask groundLayer;
         [SerializeField] protected float groundDistance = .08f;

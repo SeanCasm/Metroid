@@ -14,33 +14,40 @@ namespace MetroidDX.Enemies.AI
         float elapsedExplodingTime = 0;
         protected override void OnPlayerDetected()
         {
-            currentState = State.Follow;
-            if (!IsExploding)
-            {
-                IsExploding = true;
-                direction = pDetect.PlayerDirection(transform.position);
-                StartCoroutine(nameof(Explode));
-            }
+            pDetect.Pause = true;
+            IsExploding = true;
+            direction = pDetect.PlayerDirection(transform.position);
+            StartCoroutine(nameof(Explode));
+            currentState = State.Attack;
         }
+
         private new void Update()
         {
-            if (IsExploding)
+            base.Update();
+            switch (currentState)
             {
-                elapsedExplodingTime += Time.deltaTime;
-                if (elapsedExplodingTime >= timeToExplode)
-                    myHealth.Take(999);
-                else
-                    CurrentSpeed = base.Accelerate(chasingSpeed);
+                case State.Patrol:
+                    CurrentSpeed = 0;
+                    break;
+                case State.Follow:
+
+                    break;
+                case State.Attack:
+                    elapsedExplodingTime += Time.deltaTime;
+                    if (elapsedExplodingTime >= timeToExplode)
+                        myHealth.Take(999);
+                    if (CurrentSpeed != chasingSpeed)
+                        CurrentSpeed = Accelerate(chasingSpeed);
+
+                    break;
             }
-            else
-                base.Update();
         }
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.CompareTag(Utilities.groundTag) || other.CompareTag(Utilities.playerTag))
                 myHealth.Take(999);
         }
-        protected override void FixedUpdate()
+        void FixedUpdate()
         {
             switch (currentState)
             {
@@ -48,6 +55,9 @@ namespace MetroidDX.Enemies.AI
                     base.SetVelocity(CurrentSpeed * direction);
                     break;
                 case State.Follow:
+                    base.SetVelocity(CurrentSpeed * direction);
+                    break;
+                case State.Attack:
                     base.SetVelocity(CurrentSpeed * direction);
                     break;
             }

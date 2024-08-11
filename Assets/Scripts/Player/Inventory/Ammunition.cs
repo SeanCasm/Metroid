@@ -8,7 +8,6 @@ namespace MetroidDX.Player
         #region Properties
         public int maxAmmo;
         public int actualAmmo;
-        public bool IsLocked = true;
         public bool IsFullCapacity { get => maxAmmo == actualAmmo; }
         public bool HasAmmunition { get => actualAmmo > 0; }
         #endregion
@@ -23,15 +22,6 @@ namespace MetroidDX.Player
         {
             this.actualAmmo = actualAmmo;
             this.maxAmmo = actualAmmo;
-            IsLocked = false;
-        }
-        /// <summary>
-        /// Initialized and locks the ammunition.
-        /// </summary>
-        /// <param name="name"></param>
-        public Ammunition(bool selected, string name) : base(selected, name)
-        {
-            IsLocked = true;
         }
         #region Public methods
         public void AddCapacity(int amount)
@@ -50,6 +40,19 @@ namespace MetroidDX.Player
         public bool Take(int amount)
         {
             actualAmmo -= amount;
+            GameEvents.instance.UpdateAmmo(itemName, actualAmmo, maxAmmo);
+
+            if (actualAmmo <= 0)
+            {
+                actualAmmo = 0;
+                Select(false);
+                return false;
+            }
+            return true;
+        }
+        public bool Replace(int amount)
+        {
+            actualAmmo = amount;
             GameEvents.instance.UpdateAmmo(itemName, actualAmmo, maxAmmo);
 
             if (actualAmmo <= 0)

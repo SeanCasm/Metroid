@@ -6,19 +6,21 @@ namespace MetroidDX.Game.Weapon
     public class PoisonousGas : MetroidDX.Enemies.Weapon, IBurner
     {
         [SerializeField] BurnEffect burnEffect;
-        [SerializeField] SpriteRenderer spriteRenderer;
+        [SerializeField] SpriteRenderer[] spriteRenderer;
         Coroutine burnCoroutine;
         float elapsedTime = 0;
         private new void OnEnable()
         {
             base.OnEnable();
-            spriteRenderer.color = Color.white;
+            for (int i = 0; i < spriteRenderer.Length; i++)
+                spriteRenderer[i].color = Color.white;
             Invoke(nameof(BackToGun), Lifetime);
         }
         private void Update()
         {
             float alpha = Mathf.Lerp(1, 0, elapsedTime / Lifetime);
-            spriteRenderer.color = new(1, 1, 1, alpha);
+            for (int i = 0; i < spriteRenderer.Length; i++)
+                spriteRenderer[i].color = new(1, 1, 1, alpha);
             elapsedTime += Time.deltaTime;
         }
         private void FixedUpdate()

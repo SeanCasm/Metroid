@@ -11,7 +11,7 @@ namespace MetroidDX.Enemies.AI
         [SerializeField] AttackState currentAttack = AttackState.Factory;
         [SerializeField] AnimationCurve animationCurve;
         [SerializeField] PKSFactory unitsFactory;
-        [SerializeField] Transform roomMidPoint, shield2;
+        [SerializeField] Transform roomMidPoint;
         [SerializeField] SpriteRenderer spriteRenderer;
         [SerializeField] GameObject ghostPrefab;
         [SerializeField] UnityEvent<bool> onLaserAttackStart;
@@ -26,7 +26,7 @@ namespace MetroidDX.Enemies.AI
         private new void Start()
         {
             base.Start();
-            if (!RuntimeData.instance.HasBoss(id))
+            if (!RuntimeData.instance.HasElementDestroyed(id))
             {
                 animator = GetComponent<Animator>();
                 currentSpeed = speed;
@@ -47,15 +47,12 @@ namespace MetroidDX.Enemies.AI
             {
                 case AttackState.Laser:
                     OnLaserAttack();
-                    RotateShield(1);
                     break;
                 case AttackState.SlowLaser:
                     OnSlowLaserAttack();
-                    RotateShield(15);
                     break;
                 case AttackState.Factory:
                     OnFactoryAttack();
-                    RotateShield(1);
                     break;
             }
         }
@@ -70,11 +67,6 @@ namespace MetroidDX.Enemies.AI
             animator.SetBool("Factory", isUsingFactory && !isCooldown);
 
             UpdateGhost();
-        }
-        void RotateShield(float anglesPerFrame)
-        {
-            if (Time.timeScale > 0)
-                shield2.Rotate(new(0, 0, anglesPerFrame));
         }
         void UpdateGhost()
         {
@@ -294,11 +286,8 @@ namespace MetroidDX.Enemies.AI
         {
             animator.enabled = false;
             currentSpeed = 0;
-            base.OnDeath();
-        }
-        private void OnDestroy()
-        {
             Destroy(ghost.gameObject);
+            base.OnDeath();
         }
         private enum AttackState
         {

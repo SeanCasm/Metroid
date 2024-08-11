@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Game.Scenario
 {
@@ -12,11 +11,9 @@ namespace MetroidDX.Game.Scenario
         [SerializeField] SpriteRenderer spriteRenderer;
         [SerializeField] BoxCollider2D box;
         [SerializeField] AudioSource audioSource;
-        [SerializeField] BurnEffect burnEffect;
         [Tooltip("Loopable pattern list")]
         [SerializeField] List<Position> pattern = new();
         [SerializeField] LayerMask groundLayer;
-        [SerializeField] SlowData slowData;
         [SerializeField] AudioClip chargeClip, laserActivatedClip;
         [SerializeField] Transform lightEffect, impactParticles;
         Position laserPosition;
@@ -24,7 +21,6 @@ namespace MetroidDX.Game.Scenario
         float elapsedActivatedTime = 0, distanceAmount;
         int patternIndex = 0;
         Coroutine burnCoroutine;
-        ISlowable[] playerSlowComponents;
         public Vector3 CurrentPos => transform.position;
 
         public bool IsVisible { get; set; }
@@ -56,24 +52,6 @@ namespace MetroidDX.Game.Scenario
                         audioSource.Stop();
                     }
                 }
-            }
-        }
-        private void OnTriggerEnter2D(Collider2D other)
-        {
-            if (other.CompareTag(Utilities.playerTag))
-            {
-                playerSlowComponents ??= other.GetComponentsInParent<ISlowable>();
-                var health = other.GetComponentInParent<PlayerHealth>();
-                ApplyBurnEffect(burnEffect, health);
-                slowData.ApplySlow(playerSlowComponents);
-            }
-        }
-        private void OnTriggerExit2D(Collider2D other)
-        {
-            if (other.CompareTag(Utilities.playerTag))
-            {
-                slowData.RevokeSlow(playerSlowComponents);
-                RemoveBurnEffect(burnEffect);
             }
         }
         private void LateUpdate()
@@ -189,28 +167,6 @@ namespace MetroidDX.Game.Scenario
             transform.eulerAngles = Vector3.forward * rotationTarget;
             isRotating = false;
             animator.SetTrigger("Cooldown");
-        }
-        public void ApplyBurnEffect(BurnEffect burnEffect, PlayerHealth playerHealth)
-        {
-            bool isEffectApplied = playerHealth.TryApplyBurnEffect(burnEffect.type);
-            if (isEffectApplied)
-                burnCoroutine = StartCoroutine(BurnPlayer(burnEffect, playerHealth));
-        }
-
-        public void RemoveBurnEffect(BurnEffect burnEffect)
-        {
-            StopCoroutine(burnCoroutine);
-        }
-
-        public IEnumerator BurnPlayer(BurnEffect burnEffect, PlayerHealth playerHealth)
-        {
-            float elapsed = 0;
-            while (elapsed < burnEffect.duration)
-            {
-                playerHealth.Burn(burnEffect.damagePerTick);
-                yield return new WaitForSeconds(burnEffect.damageRate);
-                elapsed += burnEffect.damageRate;
-            }
         }
         public void Activate()
         {

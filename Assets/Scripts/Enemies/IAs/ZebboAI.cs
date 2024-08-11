@@ -4,7 +4,7 @@ namespace MetroidDX.Enemies.AI
     /// <summary>
     /// Enemy instantiated in the pool of enemies.
     /// </summary>
-    public class ZebboAI : EnemyBase, ISpawnable
+    public class ZebboAI : EnemyBase<PlayerDetector>, ISpawnable
     {
         public Vector2 PlayerPosition { get; set; }
         protected bool targetReached = false;
@@ -44,6 +44,11 @@ namespace MetroidDX.Enemies.AI
 
             if (PlayerPosition.x < transform.position.x)
                 transform.eulerAngles = new Vector3(0, 180, 0);
+        }
+
+        public void Destroy()
+        {
+            Destroy(gameObject);
         }
     }
 }

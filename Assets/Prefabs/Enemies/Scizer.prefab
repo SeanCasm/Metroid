@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 1210169421751577543}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.030030001, z: 0}
+  m_LocalPosition: {x: 0, y: 0.02, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -185,6 +185,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   checkerRatio: 1.12
   timeout: 0
+  avoidGround: 0
 --- !u!1 &6761028164690014024
 GameObject:
   m_ObjectHideFlags: 0
@@ -229,6 +230,7 @@ GameObject:
   - component: {fileID: 4165269250544351963}
   - component: {fileID: 6508352632883495193}
   - component: {fileID: 832765022750713564}
+  - component: {fileID: 2190101822640488409}
   m_Layer: 9
   m_Name: Scizer
   m_TagString: Untagged
@@ -383,10 +385,28 @@ MonoBehaviour:
   frontDownwardsCheck: 0.158
   groundCheckerOrigin: {fileID: 7804116209344327945}
   canFlip: 0
-  scizerBulltet: {fileID: 2604744191709347511, guid: d34c768be95c87946b32272ee608c2b3, type: 3}
-  shootPoints:
+  pool: {fileID: 2190101822640488409}
+--- !u!114 &2190101822640488409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8403556570265012511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf4cd2113123a1044a4c2cec9cec952f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bulletPrefab:
+    m_AssetGUID: d34c768be95c87946b32272ee608c2b3
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  shootPoint:
   - {fileID: 6355246825849175320}
   - {fileID: 1351216050516055915}
+  poolSize: 4
 --- !u!1001 &221265109106624293
 PrefabInstance:
   m_ObjectHideFlags: 0

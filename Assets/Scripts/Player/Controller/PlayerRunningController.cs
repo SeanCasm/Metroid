@@ -27,25 +27,31 @@ namespace MetroidDX.Player
         public void ResetTimer()
         {
         }
-        public void SetRunningState(float speed, float regularSpeed, float speedBooster)
+        public void SetRunningState(float speed, float regularSpeed, float speedBooster, bool isSlowApplied, Animator animator)
         {
-            if (audioSource.isPlaying && shinespark.SparkState != ShinesparkState.Prepared && shinespark.SparkState != ShinesparkState.Charged)
+            if (audioSource.isPlaying && speed <= regularSpeed && !shinespark.IsCharged)
                 Stop();
+
             if (speed <= regularSpeed)
             {
                 shinespark.SpeedBoosterCancel();
                 runningState = RunningState.Default;
+                if (!isSlowApplied)
+                    animator.SetFloat(AnimatorHashes.Param_AnimSpeed, 1);
             }
             else if (speed > regularSpeed && speed < speedBooster)
             {
                 shinespark.SpeedBoosterCancel();
-                runningState = RunningState.Running;
-            }
-            else if (speed >= speedBooster)
-            {
                 StartSpeedSecuence();
+                runningState = RunningState.Running;
+                if (!isSlowApplied)
+                    animator.SetFloat(AnimatorHashes.Param_AnimSpeed, 1.25f);
+            }
+            else if (speed >= speedBooster && !isSlowApplied)
+            {
                 runningState = RunningState.SpeedBooster;
                 shinespark.SparkState = ShinesparkState.SpeedBooster;
+                animator.SetFloat(AnimatorHashes.Param_AnimSpeed, 1.7f);
             }
         }
         public void Stop()

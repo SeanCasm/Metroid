@@ -48,6 +48,7 @@ namespace MetroidDX.Player
                 switch (sparkSate)
                 {
                     case ShinesparkState.Spark:
+                        runningController.StartExecution();
                         StartShineSpark();
                         break;
                     case ShinesparkState.None:
@@ -63,7 +64,6 @@ namespace MetroidDX.Player
                         Invoke(nameof(AbortHyperJump), triggerTime);
                         break;
                     case ShinesparkState.Prepared:
-                        runningController.StartExecution();
                         break;
                     case ShinesparkState.SpeedBooster:
                         StartTail();
@@ -152,7 +152,6 @@ namespace MetroidDX.Player
         private void DisableAfterEnemy()
         {
             rb.velocity = Vector2.zero;
-            rb.gravityScale = 1;
             playerController.enabled = true;
             StopAllCoroutines();
             SparkState = ShinesparkState.None;
@@ -164,12 +163,12 @@ namespace MetroidDX.Player
         }
         private void DisableShinespark()
         {
-            rb.gravityScale = 1;
             SparkState = ShinesparkState.None;
-            playerController.AfterShinespark();
             PlayerControllerInput.instance.Enable();
+            playerController.AfterShinespark();
             enabled = false;
         }
+
         private void OnCollision()
         {
             Vector2 perp = Vector2.Perpendicular(hyperJumpDir);
@@ -267,15 +266,15 @@ namespace MetroidDX.Player
             var capsule = GetComponentInChildren<CapsuleCollider2D>();
             if (groundCheck != null)
                 return;
-            groundCheck = new(capsule, wallDistance, .02f, .02f, groundLayer);
+            groundCheck = new(capsule, wallDistance, .02f, .02f);
             ghost = Instantiate(ghostPrefab, transform.position, Quaternion.identity, null).GetComponent<Ghost>();
             ghost.Init(5);
             enabled = false;
         }
         bool IsOnSlope()
         {
-            float centerX = groundCheck.Capsule.bounds.center.x + groundCheck.Capsule.bounds.extents.x * hyperJumpDir.x;
-            float minY = groundCheck.Capsule.bounds.min.y + .026f;
+            float centerX = groundCheck.Collider.bounds.center.x + groundCheck.Collider.bounds.extents.x * hyperJumpDir.x;
+            float minY = groundCheck.Collider.bounds.min.y + .026f;
             Vector2 hurtboxMid = new(centerX, minY);
             RaycastHit2D middleHit = Physics2D.Raycast(hurtboxMid, transform.right, slopeDistanceCheck, groundLayer);
 

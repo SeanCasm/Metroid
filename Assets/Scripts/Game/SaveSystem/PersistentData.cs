@@ -8,29 +8,29 @@ namespace MetroidDX.Data
     public class PersistentData
     {
         public readonly float[] position = new float[2];
-        public readonly string actualRoom;
+        public readonly string actualRoom, selectedBeam = "small_beam";
         public readonly List<int> reserves = new();
         public readonly List<int> tasks = new();
         public readonly Dictionary<string, Ammunition> ammunition = new();
         public readonly Dictionary<string, ItemStatusOnInventory> items = new();
         public readonly Dictionary<int, bool> interactableObjects = new();
-        public readonly List<int> bossesList = new();
-        public readonly List<int> enemiesList = new();
-        public readonly List<int> mapTerminals = new();
+        public readonly List<int> destroyables = new();
         public readonly HealthStats healthStats = null;
         public readonly EnergyReserves energyReserves = null;
         public readonly Dictionary<int, TileMapData> tilesData = new();
-        public readonly List<int> doorsUnlocked = new();
         public readonly float time;
         public readonly bool IsFinalMission;
+        public readonly int initialAmmunitionsSelected = 0;
         public PersistentData(PlayerInventory inventory, PlayerHealth health, GameMapData map, HandCannon gun)
         {
             IsFinalMission = RuntimeData.instance.IsFinalMissionCompleted;
 
             actualRoom = RuntimeData.instance.Scenario.prefabPath;
 
+            selectedBeam = gun.SelectedBeamName;
             ammunition = gun.LimitedAmmo;
             tilesData = map.BoundariesTiles;
+            initialAmmunitionsSelected = gun.InitialAmmunitionsSelected;
 
             time = TimeCounter.time;
 
@@ -40,14 +40,10 @@ namespace MetroidDX.Data
             energyReserves = health.energyReserves;
 
             interactableObjects = new(RuntimeData.instance.InteractableObjects);
-            enemiesList = new(RuntimeData.instance.Gadoras);
-            bossesList = new(RuntimeData.instance.DefeatedBosess);
-            doorsUnlocked = new(RuntimeData.instance.OpenedDoors);
+            destroyables = new(RuntimeData.instance.Destroyables);
 
             position[0] = RuntimeData.instance.Position.x;
             position[1] = RuntimeData.instance.Position.y;
-
-            mapTerminals = new(RuntimeData.instance.MapStations);
 
             tasks = RuntimeData.instance.Tasks;
         }

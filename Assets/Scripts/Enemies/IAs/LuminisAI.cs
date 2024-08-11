@@ -1,7 +1,7 @@
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
-    public class LuminisAI : EnemyBase
+    public class LuminisAI : EnemyBase<PlayerDetector>
     {
         [SerializeField] float distance = .02f;
         [SerializeField] float movementTime = .5f;
@@ -67,8 +67,11 @@ namespace MetroidDX.Enemies.AI
         }
         public void OnDeath()
         {
-            float alpha = Mathf.Clamp(scenarioBlackscreen.color.a + lightIntensity, 0, .8f);
-            scenarioBlackscreen.color = new Color(0, 0, 0, alpha);
+            if (scenarioBlackscreen != null)
+            {
+                float alpha = Mathf.Clamp(scenarioBlackscreen.color.a + lightIntensity, 0, .8f);
+                scenarioBlackscreen.color = new Color(0, 0, 0, alpha);
+            }
         }
         public enum MovementPattern
         {

@@ -20,7 +20,7 @@ namespace MetroidDX.Enemies.AI
         new void Start()
         {
             base.Start();
-            if (!RuntimeData.instance.HasBoss(id))
+            if (!RuntimeData.instance.HasElementDestroyed(id))
             {
                 StartRoar();
                 StartCoroutine(InstantiateHoleClaw());
@@ -55,7 +55,11 @@ namespace MetroidDX.Enemies.AI
         public override void OnDeath()
         {
             StopAllCoroutines();
+            var animators = GetComponentsInChildren<Animator>();
+            foreach (var item in animators)
+                item.enabled = false;
 
+            head.enabled = true;
             if (audioPlayer.isPlaying)
                 audioPlayer.Stop();
 
@@ -75,6 +79,7 @@ namespace MetroidDX.Enemies.AI
         }
         private void Roar()
         {
+            audioPlayer.clip = roarClip;
             audioPlayer.Play();
         }
     }

@@ -8,21 +8,17 @@ namespace MetroidDX.Game.Weapon
         [SerializeField] protected WeaponData properties;
         [SerializeField] protected WeaponType beamType;
         [SerializeField] protected bool pooleable;
+        [SerializeField] protected Rigidbody2D rigid;
+
         public Vector2 Direction { get; set; } = Vector2.right;
         public int Damage { get => properties.Damage; set => properties.Damage = value; }
         public float Speed { get => properties.Speed; set => properties.Speed = value; }
         public float Lifetime { get => properties.Lifetime; set => properties.Lifetime = value; }
         public Transform Parent { get => parent; set => parent = value; }
         public bool IsVisible { get; set; }
-
         protected Transform parent;
         protected bool rejected;
 
-        protected Rigidbody2D rigid;
-        protected void Awake()
-        {
-            rigid = GetComponent<Rigidbody2D>();
-        }
         protected virtual void OnEnable()
         {
             TryInstantiateSound();
@@ -60,7 +56,6 @@ namespace MetroidDX.Game.Weapon
                 Destroy(gameObject);
                 return;
             }
-            transform.position = parent.position;
             gameObject.SetActive(false);
         }
     }

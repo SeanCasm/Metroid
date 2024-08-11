@@ -257,19 +257,20 @@ MonoBehaviour:
   properties:
     Speed: 0
     Lifetime: 0
-    Damage: 1
+    Damage: 3
     RejectPrefab: {fileID: 0}
     ImpactPrefab: {fileID: 0}
     StartSound: {fileID: 0}
     ImpactConfig: {fileID: 0}
   beamType: 6
   pooleable: 0
+  rigid: {fileID: 4487372320911903881}
   tier: 3
   bombExplosion: {fileID: 8300000, guid: a5fcc67bbe32086469c936411da3c7e4, type: 3}
   bombset: {fileID: 8300000, guid: 9c5f3e07a87305e408bdbf27ba6afe6a, type: 3}
   animator: {fileID: 351056426103883311}
   audioPlayer: {fileID: 7840002916660580489}
-  damageRate: 0.2
+  damageRate: 0.1
 --- !u!50 &4487372320911903881
 Rigidbody2D:
   serializedVersion: 4
@@ -309,4 +310,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2cb8f4517aead5439d01c10ae8f6983, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  heatPoints: 152
+  heatPoints: 80

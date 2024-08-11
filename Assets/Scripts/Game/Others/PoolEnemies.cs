@@ -9,13 +9,14 @@ public class PoolEnemies : MonoBehaviour
     [SerializeField] Transform spawnPoint;
     [SerializeField] int poolSize;
     private int actual = 0;
-    public List<ISpawnable> PoolList { get; private set; } = new();
+    public ISpawnable[] PoolList { get; private set; }
     private void Start()
     {
+        PoolList = new ISpawnable[poolSize];
         for (int i = 0; i < poolSize; i++)
         {
             var enemyInstantiated = Instantiate(enemy, spawnPoint.position, Quaternion.identity, transform);
-            PoolList.Add(enemyInstantiated.GetComponent<ISpawnable>());
+            PoolList[i] = enemyInstantiated.GetComponent<ISpawnable>();
             enemyInstantiated.SetActive(false);
         }
     }
@@ -24,5 +25,10 @@ public class PoolEnemies : MonoBehaviour
         PoolList[actual].Enable(playerPosition, spawnPoint.position);
         actual++;
         if (actual == poolSize) actual = 0;
+    }
+    private void OnDestroy()
+    {
+        for (int i = 0; i < PoolList.Length; i++)
+            PoolList[i].Destroy();
     }
 }

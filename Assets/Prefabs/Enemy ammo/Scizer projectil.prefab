@@ -19,7 +19,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2604744191709347509
 Transform:
   m_ObjectHideFlags: 0
@@ -95,7 +95,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2604744191709347511}
-  m_BodyType: 0
+  m_BodyType: 1
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -162,14 +162,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   properties:
-    Speed: 1
-    Lifetime: 5
+    Speed: 2
+    Lifetime: 3
     Damage: 15
     RejectPrefab: {fileID: 1269435714947100089, guid: 9e7ee116e94e14b4f8055a62af25d361, type: 3}
     ImpactPrefab: {fileID: 1445918874815795454, guid: e3371070540864848b55dba04588d5ad, type: 3}
     StartSound: {fileID: 0}
     ImpactConfig: {fileID: 11400000, guid: ae5405bf937fea842a9301a0b67569c6, type: 2}
+  beamType: 0
   pooleable: 0
+  rigid: {fileID: 4588563539238940485}
   canSurviveBeamImpact: 1
   onPlayerCollision:
     m_PersistentCalls:

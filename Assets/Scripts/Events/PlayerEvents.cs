@@ -7,7 +7,7 @@ namespace MetroidDX.Events
         public static PlayerEvents current;
         public event Action OnPlayerDeathStart, OnVulnerable;
         public event Action<string> OnItemSwapSelection;
-        public event Func<bool> OnDownflash;
+        public event Func<bool> OnKeyDown;
         public event Action OnCrystalFlash;
         public event Action<bool> OnFreezed;
         public event Func<bool> OnHealthFlash;
@@ -35,8 +35,8 @@ namespace MetroidDX.Events
         }
         public bool Downflash()
         {
-            if (OnDownflash != null)
-                return OnDownflash();
+            if (OnKeyDown != null)
+                return OnKeyDown();
             return false;
         }
         public void Freezed(bool freeze)

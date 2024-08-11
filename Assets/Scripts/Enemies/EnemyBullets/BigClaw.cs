@@ -9,7 +9,6 @@ namespace MetroidDX.Enemies
         private SpriteRenderer spriteRenderer;
         private new void Awake()
         {
-            base.Awake();
             spriteRenderer = GetComponent<SpriteRenderer>();
             Direction = Vector2.left;
         }

@@ -1,5 +1,4 @@
 using System.Collections;
-using MetroidDX.Audio;
 using MetroidDX.Game;
 using UnityEngine;
 using UnityEngine.Events;
@@ -10,11 +9,12 @@ namespace MetroidDX.Enemies
         [SerializeField] SpriteRenderer[] sprites;
         [SerializeField] Transform dropReference;
         [SerializeField] UnityEvent OnDamage;
+        [SerializeField] AudioClip damageClip;
         bool isDead;
         private void Awake()
         {
             rb2d = GetComponentInParent<Rigidbody2D>();
-            audioSource = GetComponent<AudioSource>();
+            audioSource = GetComponentInParent<AudioSource>();
             maxHealth = health;
         }
         public override void Take(int damage)
@@ -24,7 +24,10 @@ namespace MetroidDX.Enemies
                 OnDamage?.Invoke();
                 health -= damage;
                 if (!audioSource.isPlaying)
+                {
+                    audioSource.clip = damageClip;
                     audioSource.Play();
+                }
                 StartCoroutine(nameof(VisualFeedBack));
                 if (health <= 0)
                 {

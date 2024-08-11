@@ -2,7 +2,7 @@
 using UnityEngine;
 namespace MetroidDX.Enemies
 {
-    public class RipperAI : EnemyBase
+    public class RipperAI : EnemyBase<PlayerDetector>
     {
         [SerializeField] float wallAware = 0.5f;
         [SerializeField] LayerMask groundLayer;

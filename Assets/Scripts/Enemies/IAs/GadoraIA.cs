@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Events;
 namespace MetroidDX.Enemies.AI
 {
-    public class GadoraIA : EnemyBase
+    public class GadoraIA : EnemyBase<PlayerDetector>
     {
         [SerializeField] GameObject gadoraBlast;
         [SerializeField] Transform shootPoint;
@@ -19,7 +19,7 @@ namespace MetroidDX.Enemies.AI
         }
         private new void OnEnable()
         {
-            if (RuntimeData.instance.HasEnemy(id))
+            if (RuntimeData.instance.HasElementDestroyed(id))
             {
                 doorCollider.enabled = true;
                 Destroy(gameObject);
@@ -44,7 +44,7 @@ namespace MetroidDX.Enemies.AI
             if (myHealth.MyHealth <= 0)
             {
                 doorCollider.enabled = true;
-                RuntimeData.instance.AddEnemy(id);
+                RuntimeData.instance.AddElementDestroyed(id);
             }
 
             isAttacking = true;

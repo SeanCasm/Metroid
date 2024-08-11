@@ -146,6 +146,7 @@ GameObject:
   - component: {fileID: 6935740458669186752}
   - component: {fileID: 5454022836454259827}
   - component: {fileID: 573282804811922502}
+  - component: {fileID: 8456511769209116888}
   m_Layer: 7
   m_Name: coll
   m_TagString: Untagged
@@ -265,6 +266,25 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.16, y: 0.08}
   m_EdgeRadius: 0
+--- !u!114 &8456511769209116888
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4134858841580621474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd839f990aa241647bfb8612ad960701, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  burnEffect:
+    type: 1
+    duration: 999
+    damageRate: 0.02
+    damagePerTick: 1
+  slowData:
+    slowType: 3
 --- !u!1 &6451419867732539504
 GameObject:
   m_ObjectHideFlags: 0
@@ -396,20 +416,10 @@ MonoBehaviour:
   spriteRenderer: {fileID: 5454022836454259827}
   box: {fileID: 573282804811922502}
   audioSource: {fileID: 4305411764972203307}
-  burnEffect:
-    type: 1
-    duration: 999
-    damageRate: 0.05
-    damagePerTick: 2
   pattern: 000000000100000003000000
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
-  slowData:
-    slowType: 3
-    MovementSlow: 0.4
-    JumpForceSlow: 1
-    NewGravityForce: 0.2
   chargeClip: {fileID: 8300000, guid: 66eee32f054e9cb4f9bcd66dfa87f085, type: 3}
   laserActivatedClip: {fileID: 8300000, guid: 638ff414166b11c4ead36fbb2680534d, type: 3}
   lightEffect: {fileID: 6088551375484458377}

@@ -1,12 +1,12 @@
 Summary:6 Energy tank
-        1 Super missile_reserve
-        7 Super missile
+        8 Super missile
         12 Missiles
         5 Sticky bomb
-        4 Super bomb
+        4 Power bomb
         2 Energy_reserve
+        16 Special items
 
-
+------------------T1 ROOMS------------------
 Room: s_0
 Energy tank
 Energy tank
@@ -15,18 +15,24 @@ Missiles
 Room: s_1
 #Spazer
 
+Room: s_2
+Super missile
+Missiles
+
+Room: space
+#Space jump
+------------------------------------------------------
+
+------------------T2 ROOMS------------------
 Room: c_0
 Super missile
 
-Room: Ice
-Sticky bomb
-#Ice beam
+Room: power_bomb
+Power bomb
 
-Room: lw_1
-Super missile
-Super missile
-Missiles
-Super bomb
+------------------------------------------------------
+
+------------------T3 ROOMS------------------
 
 Room: c_2
 Energy tank
@@ -36,88 +42,101 @@ Missiles
 Room: charge_beam
 #Charge beam
 
-Room: dash
-#Dash
+Room: keycard_red
+#Keycard red
 
 Room: kraid
-#StickyBall
+#Morphshield
 #High jump
 Energy tank
-
-Room: lw_0
-Energy_reserve
-
-Room: s_2
-Super missile
-Missiles
-
-Room: superbomb
-Super bomb
 
 Room: w_0
 Sticky bomb
 Super missile
 Energy tank
-Aqua Piercer
+#Aqua Piercer
 
 Room: w_1
-#Gravity suit
+Super missile
 Missiles
+#Gravity suit
 
 Room: w_2
 Missiles
 Sticky bomb
+------------------------------------------------------
+
+------------------T4 ROOMS------------------
+
+Room: Ice
+Sticky bomb
+#Ice beam
+
+Room: lw_0
+Energy_reserve
+
+Room: lw_1
+Super missile
+Super missile
+Missiles
+Power bomb
+
 
 Room: lw_3
 Super missile
 
 Room: lw_varia
 #Varia suit
-#Super bomb
+Power bomb
+------------------------------------------------------
+
+------------------T5 ROOMS------------------
+
+Room: bomb
+#Bombs
 
 Room: cave_tunel_1
 Energy_reserve
 
-Room: Room: cave_tunel_2
-#Red keycard
+Room: cave_tunel_3
+Missiles
+
+Room: cave_tunel_4
+Super missile
+
+Room: dash
+#Dash
 
 Room: mountain_1
 Missiles
 Missiles
 Missiles
 
-Room: bomb
-#Bombs
-
-Room: space
-#Space jump
-
-Room: cave_tunel_3
-Missiles
-
-Room: keycard_red
-#Keycard red
-
-Room: sticky
+Room: mountain_cave
 Sticky bomb
 
-Room: super_missile
-Super missile
+------------------------------------------------------
 
-Room: core_4
+------------------T6 ROOMS------------------
+
+Room: core_2
+#Plasma
+
+Room: core_3
 Missiles
 
 Room: core_4
-Super bomb
+Power bomb
 
 Room: core_5
 Sticky bomb
 
-Room: core_alpha
-#Alpha suit
-
 Room: core_6
 Energy tank
 
+Room: core_alpha
+#DX suit
+
 Room: core_final
 #screw
+------------------------------------------------------

@@ -18,6 +18,7 @@ namespace MetroidDX.Player
         [Tooltip("Speed Booster max speed")]
         [SerializeField] float speedBooster = 140;
         [Header("References")]
+        [SerializeField] Animator anim;
         [SerializeField] AudioSource effectsSource;
         [SerializeField] JumpController jumpController;
         [SerializeField] Shinespark shinespark;
@@ -30,7 +31,6 @@ namespace MetroidDX.Player
         private float yInput = 0, xInput = 0, lastXInput;
         private float movementSlow = 1;
         private bool isGrounded = true;
-        private Animator anim;
         public GroundState GroundState { get; set; } = GroundState.Stand;
         private GroundState NextState = GroundState.None;
         public Status Status { get; set; } = Status.Normal;
@@ -41,7 +41,6 @@ namespace MetroidDX.Player
         public bool IsLanding => GroundState == GroundState.Land;
         private bool InTransition => NextState != GroundState.None;
         private bool IsMoonwalking => GroundState == GroundState.MoonWalk && IsMoving;
-        public int EnemiesOver { get; set; }
         private bool hasGroundAbove, moonWalkActivated, hasWallInFront;
         public bool LeftLook => transform.eulerAngles.y != 0;
         public Rigidbody2D Rigid { get; set; }
@@ -50,31 +49,30 @@ namespace MetroidDX.Player
         private float moonwalkSpeedDecreaser = 1;
         public float CurrentGravityForce { get; set; } = 1;
         public Vector3 TransformCenter => new(transform.position.x, transform.position.y + spriteRenderer.bounds.extents.y);
-        public int EnemyBodiesOver { get; set; }
+        public float FallingSpeedLimiter { get; set; }
         #endregion
         #region Unity methods
         void Start()
         {
             Rigid = GetComponent<Rigidbody2D>();
-            anim = GetComponentInChildren<Animator>();
             maxSpeed = regularSpeed;
 
             aim = new Aim(CheckAimUp);
         }
         private void OnEnable()
         {
-            PlayerEvents.current.OnDownflash += CheckDownKey;
+            PlayerEvents.current.OnKeyDown += CheckCrystalFlashConditions;
             PlayerEvents.current.OnPlayerDeathStart += OnDeath;
         }
         private void OnDisable()
         {
-            PlayerEvents.current.OnDownflash -= CheckDownKey;
+            PlayerEvents.current.OnKeyDown -= CheckCrystalFlashConditions;
             PlayerEvents.current.OnPlayerDeathStart -= OnDeath;
         }
 
         void Update()
         {
-            if (Time.timeScale > 0)
+            if (Time.timeScale > 0 && Status != Status.CrystalFlash)
                 FrameActions();
         }
 
@@ -90,7 +88,10 @@ namespace MetroidDX.Player
         }
 
         #endregion
-        private bool CheckDownKey() => yInput < 0;
+        private bool CheckCrystalFlashConditions()
+        {
+            return yInput < 0 && isGrounded && !IsMoving;
+        }
         public void SetNextStateAfterTransition()
         {
             if (IsLanding)
@@ -148,8 +149,10 @@ namespace MetroidDX.Player
         {
             hasGroundAbove = groundChecker.CheckGroundOverHead();
             hasWallInFront = groundChecker.CheckWallInFront();
-
             isGrounded = groundChecker.CheckGround(Rigid);
+
+            if ((!isGrounded || hasWallInFront) && speedbooster.IsRunning)
+                StopRun();
 
             if (IsMorphballed)
                 handCannon.SwitchAmmunitionStack(true);
@@ -159,20 +162,15 @@ namespace MetroidDX.Player
             if (!IsCrouched)
             {
                 if (currentSpeed < targetSpeed && xInput != 0)
-                {
-                    currentSpeed += Time.deltaTime * 2;
-                }
+                    currentSpeed += Time.deltaTime * 2 * movementSlow;
                 else if (currentSpeed > targetSpeed && xInput == 0)
-                {
                     currentSpeed -= Time.deltaTime * 2;
-                }
+
                 currentSpeed = Mathf.Clamp(currentSpeed, 0, targetSpeed);
-                speedbooster.SetRunningState(currentSpeed, regularSpeed, speedBooster);
+                speedbooster.SetRunningState(currentSpeed, regularSpeed, speedBooster, movementSlow < 1, anim);
             }
             else
-            {
                 currentSpeed = 0;
-            }
 
             if (shinespark.SparkState != ShinesparkState.Spark)
                 jumpController.OnAir(hasGroundAbove, isGrounded);
@@ -186,7 +184,9 @@ namespace MetroidDX.Player
                 Rigid.gravityScale = CurrentGravityForce;
 
             if (hasWallInFront)
+            {
                 Rigid.velocity = Vector2.up * Rigid.velocity.y;
+            }
             if (isGrounded && !IsLanding)
                 Rigid.velocity = groundChecker.OnGroundMovement(xVelocity);
             else if (!isGrounded && !IsLanding)
@@ -244,11 +244,15 @@ namespace MetroidDX.Player
             SetGroundStateSave(position);
             StartCoroutine(StopSaveAnimation(time));
         }
-        public void OnWarpEnter(Vector2 position, bool isHorizontal, bool isLookingDown)
+        public void OnWarpEnter()
         {
             ResetRigidVelocity();
             Rigid.bodyType = RigidbodyType2D.Static;
             CurrentGravityForce = movementSlow = 1;
+            enabled = false;
+        }
+        public void OnWarpFadeCompleted(Vector2 position, bool isHorizontal, bool isLookingDown)
+        {
             if (!isHorizontal && !isLookingDown)
             {
                 position.y -= spriteRenderer.size.y / 2;
@@ -258,7 +262,6 @@ namespace MetroidDX.Player
             {
                 SetTransformPosition(position);
             }
-            enabled = false;
         }
         public void OnWarpExit()
         {
@@ -269,7 +272,7 @@ namespace MetroidDX.Player
         private void FrontIdle(Vector2 position)
         {
             jumpController.StopJump();
-            jumpController.ResetState();
+            jumpController.SetGround();
             ResetState();
             SetTransformPosition(position);
             PlayerControllerInput.instance.Disable();
@@ -277,11 +280,27 @@ namespace MetroidDX.Player
         }
         public void AfterShinespark()
         {
-            // ResetState();
+            Status = Status.Normal;
             GroundState = GroundState.Stand;
+            aim.ResetAim();
+            ResetRigidVelocity();
             anim.Rebind();
             AnimStates();
-            RestoreValuesAfterHit();
+            handCannon.TryResetAfterPlayerHurt();
+            StartCoroutine(InputListenerAfterShinespark());
+        }
+        IEnumerator InputListenerAfterShinespark()
+        {
+            float elapsed = 0;
+            while (elapsed < 1)
+            {
+                Rigid.gravityScale = CurrentGravityForce / 3;
+                float xVelocity = xInput * (regularSpeed / 2) * movementSlow;
+                Rigid.velocity = new(xVelocity, Rigid.velocity.y);
+                yield return null;
+                elapsed += Time.fixedDeltaTime;
+            }
+            enabled = true;
         }
         IEnumerator StopSaveAnimation(float time)
         {
@@ -379,6 +398,7 @@ namespace MetroidDX.Player
             Status = Status.Hurt;
             ResetRigidVelocity();
             ResetCurrentSpeed();
+            jumpController.OnPlayerHurt();
 
             bool lookToLeft = knockbackInfo.direction == 1;
             OnLeft(lookToLeft);
@@ -395,25 +415,26 @@ namespace MetroidDX.Player
             Destroy(this);
             Destroy(handCannon);
         }
-        public void OnStickyToWall(bool enabled)
+        public void OnCrystalFlash()
         {
-            PlayerControllerInput.instance.SetActiveHorizontal(enabled);
-            ResetCurrentSpeed();
-            if (!enabled)
-                xInput = 0;
+            PlayerControllerInput.instance.Disable();
+
+            Status = Status.CrystalFlash;
+            transform.position += Vector3.up * .2f;
         }
         public void AfterCrystalFlash()
         {
-            ResetState();
-            GroundState = GroundState.Stand;
-            anim.Rebind();
-            groundChecker.FirstAir();
-            jumpController.IsFalling = true;
-            AnimStates();
+            Status = Status.Normal;
+            if (hasGroundAbove)
+                GroundState = GroundState.Morphball;
+
+            if (isGrounded && hasGroundAbove)
+                GroundState = GroundState.Crouched;
+            else if (isGrounded && !hasGroundAbove)
+                GroundState = GroundState.Stand;
         }
         public void ResetState()
         {
-
             StopAllCoroutines();
             ResetCurrentSpeed();
             xInput = yInput = 0;
@@ -445,9 +466,9 @@ namespace MetroidDX.Player
         private IEnumerator WaitForLandOnGroundAfterHurt()
         {
             Status = Status.Stun;
+            ResetRigidVelocity();
             yield return new WaitUntil(() => isGrounded);
             jumpController.LandOnGround();
-            ResetRigidVelocity();
             PlayAnimationByHash(AnimatorHashes.Anim_Stun);
             yield return new WaitForSeconds(2);
             bool hasGroundOverHead = groundChecker.CheckGroundOverHead();
@@ -521,15 +542,19 @@ namespace MetroidDX.Player
             PlayMidAnimationByHash(AnimatorHashes.Anim_ToMorph, false);
             jumpController.MorphWhileJumping();
         }
-        public void EnableAfterMainScene()
+        public void EnableAfterMainScene(bool newGame, float appearenceClipDuration)
         {
-            PlayAnimationByHash(AnimatorHashes.Anim_Quiet);
+            groundChecker.enabled = false;
+            GroundState = GroundState.Save;
+            anim.SetBool(AnimatorHashes.Param_Save, true);
+            string animation = newGame ? "Saved" : "Save";
+            anim.Play(animation, 0, 0);
             Rigid.bodyType = RigidbodyType2D.Dynamic;
-            PlayerControllerInput.instance.Enable();
+            StartCoroutine(StopSaveAnimation(appearenceClipDuration));
         }
         public void StopRun() => targetSpeed = IsMoving ? regularSpeed : 0;
         public void ApplyStun() => StartCoroutine(nameof(WaitForLandOnGroundAfterHurt));
-        private float GetVelocity() => lastXInput * currentSpeed * moonwalkSpeedDecreaser / movementSlow;
+        private float GetVelocity() => lastXInput * currentSpeed * moonwalkSpeedDecreaser * movementSlow;
         public void SetSpeedToDefault() => maxSpeed = runningSpeed;
         public void SetSpeedToBooster() => maxSpeed = speedBooster;
         private void Run()
@@ -552,7 +577,7 @@ namespace MetroidDX.Player
         }
         public void OnRunCanceled(InputAction.CallbackContext context)
         {
-            if (IsStanUp && speedbooster.IsRunning)
+            if (IsStanUp && currentSpeed > regularSpeed)
                 StopRun();
         }
 
@@ -777,7 +802,7 @@ namespace MetroidDX.Player
         public void OnVerticalStart(InputAction.CallbackContext context)
         {
             yInput = (int)context.ReadValue<float>();
-            if (jumpController.Sticky)
+            if (morphShield.IsShieldActivated)
                 return;
 
             if (Time.timeScale > 0) StartedAction();
@@ -813,7 +838,7 @@ namespace MetroidDX.Player
         }
         public void OnAngleAimUpStart(InputAction.CallbackContext context)
         {
-            if (jumpController.Sticky && IsLanding)
+            if (morphShield.IsShieldActivated || IsLanding)
                 return;
             DoAngleAim(1);
         }
@@ -823,7 +848,7 @@ namespace MetroidDX.Player
         }
         public void OnAngleAimDownStart(InputAction.CallbackContext context)
         {
-            if (jumpController.Sticky && IsLanding)
+            if (morphShield.IsShieldActivated || IsLanding)
                 return;
             DoAngleAim(-1);
         }
@@ -863,49 +888,60 @@ namespace MetroidDX.Player
         }
         public void ApplySlow(SlowData newSlow)
         {
-            movementSlow += newSlow.MovementSlow;
-            if (movementSlow > 1)
-            {
-                effectsSource.pitch = .9f;
-                anim.SetFloat(AnimatorHashes.Param_AnimSpeed, .65f);
-            }
             switch (newSlow.slowType)
             {
-                case SlowType.Liquid:
-                    CurrentGravityForce = newSlow.NewGravityForce;
-                    break;
                 case SlowType.Enemy:
+                    movementSlow -= .3f;
+                    break;
+                case SlowType.Liquid:
+                    movementSlow -= .5f;
+                    ApplyRelantization();
                     break;
                 case SlowType.Laser:
-                    CurrentGravityForce = newSlow.NewGravityForce;
-                    Rigid.gravityScale = CurrentGravityForce;
-                    ApplyDamageState(new PlayerDamageInfo { isStunned = true, direction = 1 });
+                    movementSlow -= .7f;
+                    ApplyRelantization();
                     break;
+            }
+            if (movementSlow < .3f)
+                movementSlow = .3f;
+            void ApplyRelantization()
+            {
+                if (movementSlow < .8f)
+                {
+                    effectsSource.pitch = .9f;
+                    anim.SetFloat(AnimatorHashes.Param_AnimSpeed, .65f);
+                }
             }
         }
 
         public void RevokeSlow(SlowData newSlow)
         {
-            movementSlow -= newSlow.MovementSlow;
             switch (newSlow.slowType)
             {
-                case SlowType.Liquid:
-                    CurrentGravityForce = 1;
-                    break;
                 case SlowType.Enemy:
+                    movementSlow += .3f;
+                    break;
+                case SlowType.Liquid:
+                    movementSlow += .5f;
+                    RevokeRelantization();
                     break;
                 case SlowType.Laser:
-                    CurrentGravityForce = 1;
+                    movementSlow += .7f;
+                    RevokeRelantization();
                     Status = Status.Normal;
                     break;
             }
-            if (movementSlow <= 1)
-            {
-                anim.SetFloat(AnimatorHashes.Param_AnimSpeed, 1f);
-                effectsSource.pitch = 1;
+            if (movementSlow > 1)
                 movementSlow = 1;
+            void RevokeRelantization()
+            {
+                if (movementSlow >= .8f)
+                {
+                    anim.SetFloat(AnimatorHashes.Param_AnimSpeed, 1f);
+                    effectsSource.pitch = 1;
+                    movementSlow = 1;
+                }
             }
-
         }
     }
 

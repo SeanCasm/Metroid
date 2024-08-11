@@ -27,7 +27,7 @@ namespace MetroidDX.Player
         private void Start()
         {
             curGroundDis = checkDistance;
-            groundCheck = new(capsule, wallDistance, wallEdgeOffset, overHeadCheck, groundLayer);
+            groundCheck = new(capsule, wallDistance, wallEdgeOffset, overHeadCheck);
         }
         private void OnEnable()
         {

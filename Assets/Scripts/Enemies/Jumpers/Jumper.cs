@@ -1,9 +1,8 @@
 using System;
-using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
-    public class Jumper : EnemyBase
+    public class Jumper : EnemyBase<PlayerDetector>
     {
 
         [SerializeField] protected float wallDistance;
@@ -16,7 +15,6 @@ namespace MetroidDX.Enemies.AI
         [SerializeField] protected float idleAfterJump = 3f;
         [SerializeField] protected bool facingRight = true;
         [SerializeField] LayerMask groundLayer;
-        [SerializeField] protected Transform fallCheckPoint;
         protected Collider2D hurtbox;
         protected float direction, elapsedTime;
         protected bool isGrounded = true, firstGroundTouch;
@@ -37,6 +35,17 @@ namespace MetroidDX.Enemies.AI
         protected void Update()
         {
             CheckWall();
+            if (pDetect.IsDetected && isGrounded && jumpState == JumpState.None)
+            {
+                var playerPosition = pDetect.GetPlayerTransformCenter();
+                if (playerPosition.x < transform.position.x && facingRight)
+                    Flip();
+                else if (playerPosition.x > transform.position.x && !facingRight)
+                    Flip();
+            }
+        }
+        protected void JumpHandler()
+        {
             switch (jumpState)
             {
                 case JumpState.None:
@@ -63,24 +72,15 @@ namespace MetroidDX.Enemies.AI
         }
         void PerformFall()
         {
-            (bool hasFloorBelow, float yPoint) = GetGroundOnFall(fallCheckPoint.position);
+            (bool hasFloorBelow, float yPoint) = GetGroundOnFall();
             isGrounded = hasFloorBelow;
             if (hasFloorBelow)
-            {
-                Rigid.velocity = Vector2.zero;
-                Rigid.bodyType = RigidbodyType2D.Kinematic;
-                transform.position = new(transform.position.x, yPoint);
                 jumpState = JumpState.None;
-            }
-            else
-            {
-                Rigid.gravityScale = CurrentGravityForce;
-                Rigid.bodyType = RigidbodyType2D.Dynamic;
-            }
-
         }
         void PerformJump()
         {
+            if (elapsedTime == 0)
+                Rigid.MovePosition(new Vector2(Rigid.position.x, Rigid.position.y + groundDistance + .2f));
             elapsedTime += Time.deltaTime;
             float t = elapsedTime / jumpDuration;
             if (t >= 1)
@@ -109,23 +109,15 @@ namespace MetroidDX.Enemies.AI
             facingRight = !facingRight;
             direction *= -1;
         }
-        (bool, float) GetGroundOnFall(Vector2 targetPosition)
+        (bool, float) GetGroundOnFall()
         {
-            var hit = Physics2D.Raycast(targetPosition, Vector2.down, .04f, groundLayer);
+            var hit = GetGroundHit();
             return (hit.collider != null, hit.point.y);
         }
-        protected bool CheckGround()
+        RaycastHit2D GetGroundHit()
         {
             Vector2 hurtboxOrigin = transform.position + Vector3.one * .01f;
             float width = hurtbox.bounds.size.x + groundCheckWidth;
-            RaycastHit2D groundHit = Physics2D.BoxCast(
-                hurtboxOrigin
-                , new Vector2(width, groundDistance)
-                , 0f
-                , -transform.up
-                , 0
-                , groundLayer
-            );
 #if UNITY_EDITOR
             Vector2 boxSize = new(width, groundDistance);
             Debug.DrawRay(hurtboxOrigin - boxSize / 2f, Vector2.right * boxSize.x, Color.green);
@@ -133,22 +125,31 @@ namespace MetroidDX.Enemies.AI
             Debug.DrawRay(hurtboxOrigin - boxSize / 2f, Vector2.up * boxSize.y, Color.green);
             Debug.DrawRay(hurtboxOrigin + boxSize / 2f, Vector2.down * boxSize.y, Color.green);
 #endif
-            bool isGrounded = false;
-            isGrounded = groundHit.collider != null;
+            return Physics2D.BoxCast(
+                hurtboxOrigin
+                , new Vector2(width, groundDistance)
+                , 0f
+                , -transform.up
+                , 0
+                , groundLayer
+            );
+        }
+        protected bool CheckGround()
+        {
+            var groundHit = GetGroundHit();
+            bool isGrounded = groundHit.collider != null;
             if (isGrounded)
             {
                 if (!firstGroundTouch)
                 {
-                    transform.position = groundHit.point;
                     firstGroundTouch = true;
                     onFirstGroundTouching?.Invoke();
                     jumpState = JumpState.None;
                 }
-                Rigid.velocity = Vector2.zero;
             }
             return isGrounded;
         }
-        bool CheckWall()
+        protected bool CheckWall()
         {
             Vector2 boxCastOrigin = new Vector2(
                 hurtbox.bounds.center.x + hurtbox.bounds.extents.x * direction
@@ -165,7 +166,7 @@ namespace MetroidDX.Enemies.AI
             );
 
             float wallAngle = Vector2.Angle(wallHit.normal, Vector2.up);
-            bool wallInFront = wallHit && Mathf.RoundToInt(wallAngle) == 90 && wallHit.point.y > boxCastOrigin.y - wallDistance;
+            bool wallInFront = wallHit && Mathf.RoundToInt(wallAngle) != 0 && wallHit.point.y > boxCastOrigin.y - wallDistance;
             if (wallInFront)
                 if (isGrounded)
                     Flip();

@@ -53,8 +53,7 @@ namespace MetroidDX.Game.UI
             if (data.ammunition.ContainsKey(ammunitionName))
             {
                 Ammunition ammunition = data.ammunition[ammunitionName];
-                if (!ammunition.IsLocked)
-                    EnableSupply(slots, dataSlotIndex, ammunition.maxAmmo);
+                EnableSupply(slots, dataSlotIndex, ammunition.maxAmmo);
             }
         }
         //Called in the delete save panel

@@ -4,10 +4,10 @@ namespace MetroidDX.Player.Weapon
 {
     public class Projectil : Weapon, ISlowable
     {
-
         float slow = 1;
         protected Action<bool> underwaterAction;
-        public int EnemiesOver { get; set; }
+        public float FallingSpeedLimiter { get; set; }
+
         protected bool isUnderwater = false;
         #region Unity methods
 
@@ -28,7 +28,7 @@ namespace MetroidDX.Player.Weapon
             if (!HandCannon.HasAquaPiercer)
             {
                 underwaterAction?.Invoke(true);
-                slow = newSlow.MovementSlow;
+                slow = .2f;
             }
         }
 

@@ -4,25 +4,8 @@
     {
         private new void Update()
         {
-
             base.Update();
-            if (pDetect.IsDetected && base.isGrounded && jumpState == JumpState.None)
-            {
-                if (pDetect.Player.transform.position.x < transform.position.x && facingRight)
-                    base.Flip();
-                else if (pDetect.Player.transform.position.x > transform.position.x && !facingRight)
-                    base.Flip();
-            }
-
-        }
-        void LateUpdate()
-        {
-            Anim.SetBool("isGrounded", base.isGrounded && jumpState == JumpState.None);
-        }
-        protected override void Jump()
-        {
-            jumpState = JumpState.Prepared;
-            Anim.SetTrigger("Jump");
+            base.JumpHandler();
         }
     }
 }

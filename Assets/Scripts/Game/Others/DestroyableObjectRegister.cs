@@ -8,12 +8,12 @@ namespace MetroidDX.Enemies
         private void OnEnable()
         {
             id = transform.position.GetHashCode();
-            if (RuntimeData.instance.HasEnemy(id))
+            if (RuntimeData.instance.HasElementDestroyed(id))
                 Destroy(gameObject);
         }
         public void OnDeathDestroyed()
         {
-            RuntimeData.instance.AddEnemy(id);
+            RuntimeData.instance.AddElementDestroyed(id);
         }
     }
 }

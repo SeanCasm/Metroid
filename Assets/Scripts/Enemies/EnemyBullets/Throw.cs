@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 namespace MetroidDX.Enemies
 {
@@ -7,41 +5,33 @@ namespace MetroidDX.Enemies
     {
         [SerializeField] float timeTillHit = .65f;
         [SerializeField] float maxTravelDistance = 1.2f, maxAltitude = 1f;
-        new void OnEnable()
+        bool gravityEnabled;
+        private new void OnEnable()
         {
             base.OnEnable();
-            Invoke(nameof(BackToGun), Lifetime);
+            Invoke(nameof(EnableGravity), .32f);
         }
-        new void OnBecameInvisible()
+        private void OnDisable()
         {
-            base.OnBecameInvisible();
+            gravityEnabled = false;
+            CancelInvoke(nameof(EnableGravity));
         }
-        void Update()
+        private new void FixedUpdate()
         {
-
+            if (gravityEnabled)
+            {
+                if (Direction.y > -1)
+                    Direction += Vector2.down * .15f;
+                base.FixedUpdate();
+            }
+            else
+            {
+                base.FixedUpdate();
+            }
         }
-        protected override void FixedUpdate()
+        void EnableGravity()
         {
-        }
-        public void ThrowPrefab(Transform throwPoint, Vector3 target)
-        {
-            float xDistance = target.x - throwPoint.position.x;
-            xDistance = Mathf.Clamp(Mathf.Abs(xDistance), 0.02f, maxTravelDistance) * Mathf.Sign(xDistance);
-
-            float yDistance = target.y - throwPoint.position.y;
-            yDistance = Mathf.Clamp(yDistance, 0.02f, maxAltitude);
-
-            float gravity = Mathf.Abs(Physics2D.gravity.y);
-            float throwAngle = Mathf.Atan((yDistance + (0.5f * gravity * Mathf.Pow(timeTillHit, 2))) / xDistance);
-
-            float totalVelocity = xDistance / (Mathf.Cos(throwAngle) * timeTillHit);
-
-            float xVelocity = totalVelocity * Mathf.Cos(throwAngle);
-            float yVelocity = totalVelocity * Mathf.Sin(throwAngle);
-
-            rigid = GetComponent<Rigidbody2D>();
-
-            rigid.velocity = new Vector2(xVelocity, yVelocity);
+            gravityEnabled = true;
         }
     }
 }

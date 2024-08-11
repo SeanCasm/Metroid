@@ -46,20 +46,23 @@ namespace MetroidDX.Game.Interactable
         {
             if (other.CompareTag(Utilities.playerTag))
             {
+                playerController = other.GetComponentInParent<PlayerController>();
+                if (playerController == null)
+                    return;
                 sounds.audioMixer.GetFloat(Utilities.volumeMixerName, out volume);
                 sounds.audioMixer.SetFloat(Utilities.volumeMixerName, -80);
-                playerController = other.GetComponentInParent<PlayerController>();
                 Pause.current.Disable();
                 HandCannonInput.instance.Disable();
                 Time.timeScale = 0;
                 var newPosition = TeleportPlayer();
                 bool isLookingDown = transform.parent.eulerAngles.z == -90;
-                playerController.OnWarpEnter(newPosition, isHorizontal, isLookingDown);
+                playerController.OnWarpEnter();
                 FadeAnimationWorld.instance.StartFadeIn(
                     () =>
                     {
                         FindObjectOfType<ScenarioInstantiator>().LoadScenario(nextzone);
                         GameEvents.instance.DoorEnter(camSlide.position, FadeOut, isHorizontal);
+                        playerController.OnWarpFadeCompleted(newPosition, isHorizontal, isLookingDown);
                     }
                 );
             }

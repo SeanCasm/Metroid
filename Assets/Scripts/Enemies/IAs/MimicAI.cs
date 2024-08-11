@@ -22,7 +22,7 @@ namespace MetroidDX.Enemies.AI
         }
         Enemies.Weapon GetBeam(Vector2 spawnPosition)
         {
-            GameObject currentWeapon = pDetect.SelectableWeapon.GetSelectedBeam();
+            GameObject currentWeapon = pDetect.Controller.GetComponent<ISelectableWeapon>().GetSelectedBeam();
             GameObject weaponClone = Instantiate(currentWeapon, spawnPosition, Quaternion.identity, shootPoint);
 
             WeaponRobber newWeapon = new();

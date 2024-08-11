@@ -11,7 +11,7 @@ namespace MetroidDX.Audio
             if (bossComponent != null)
             {
                 int id = bossComponent.id;
-                if (Data.RuntimeData.instance.HasBoss(id))
+                if (Data.RuntimeData.instance.HasElementDestroyed(id))
                     PlayNormalTrack();
                 else
                     GameplayMusic.current.PlayBossTrack();

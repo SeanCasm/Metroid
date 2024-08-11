@@ -74,4 +74,8 @@ public static class Utilities
 
         return new(x, y);
     }
+    public static int GetGroundLayerIndex()
+    {
+        return 1 << LayerMask.NameToLayer("Ground");
+    }
 }

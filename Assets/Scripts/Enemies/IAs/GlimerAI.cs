@@ -12,13 +12,7 @@ namespace MetroidDX.Enemies.AI
         private new void Update()
         {
             base.Update();
-            if (pDetect.IsDetected && base.isGrounded)
-            {
-                if (pDetect.Player.transform.position.x < transform.position.x && facingRight)
-                    base.Flip();
-                else if (pDetect.Player.transform.position.x > transform.position.x && !facingRight)
-                    base.Flip();
-            }
+            base.JumpHandler();
         }
         private void Attack()
         {
@@ -28,7 +22,6 @@ namespace MetroidDX.Enemies.AI
         protected override void Flip()
         {
             base.Flip();
-            fallCheckPoint.localPosition *= -1;
         }
     }
 }

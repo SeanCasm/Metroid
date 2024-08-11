@@ -1,42 +1,28 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
 
-    public class PowampIA : EnemyBase
+    public class PowampIA : EnemyBase<PlayerDetector>
     {
-        [SerializeField] private LayerMask ground;
         [SerializeField] private float groundDistance, swimVelocity;
-        [SerializeField] private GameObject bulletPrefab;
-        private PlayerDetector pD;
+        [SerializeField] Pool pool;
         private bool facingUp, ignoring;
-        // Start is called before the first frame update
-        new void Awake()
-        {
-            base.Awake();
-            pD = GetComponentInChildren<PlayerDetector>();
-        }
+        int groundLayerIndex;
         void Start()
         {
+            groundLayerIndex = Utilities.GetGroundLayerIndex();
             facingUp = true;
         }
         Vector2 direction;
         private void Update()
         {
             if (facingUp)
-            {
                 direction = Vector2.up;
-            }
             else
-            {
                 direction = Vector2.down;
-            }
 
-            if (Physics2D.Raycast(transform.position, direction, groundDistance, ground))
-            {
+            if (Physics2D.Raycast(transform.position, direction, groundDistance, groundLayerIndex))
                 facingUp = !facingUp;
-            }
         }
         private void FixedUpdate()
         {
@@ -51,21 +37,21 @@ namespace MetroidDX.Enemies.AI
         }
         private void LateUpdate()
         {
-            Anim.SetBool("detected", pD.IsDetected && !ignoring);
+            Anim.SetBool("detected", pDetect.IsDetected && !ignoring);
         }
         public void Shoot()
         {
             int degrees = 45;
+            Vector2[] directions = new Vector2[8];
             for (int i = 0; i < 8; i++)
             {
-                var b = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
-                var w = b.GetComponent<Weapon>();
-                w.Direction = Quaternion.Euler(0, 0, degrees) * Vector2.right;
-                w.transform.eulerAngles = new Vector3(0, 0, degrees);
+                directions[i] = Quaternion.Euler(0, 0, degrees) * Vector2.right;
                 degrees += 45;
             }
+            pool.EnableNextPoolObjects(8, directions);
+
             ignoring = true;
-            Invoke("StopIgnore", 2.5f);
+            Invoke(nameof(StopIgnore), 2.5f);
         }
     }
 }

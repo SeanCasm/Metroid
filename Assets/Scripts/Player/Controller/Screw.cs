@@ -8,22 +8,22 @@ namespace MetroidDX.Player.Habilities
     {
         [SerializeField] PlayerPowerState powerState;
         void OnDisable() => powerState.currentPower = PowerState.None;
-        private void OnCollisionEnter2D(Collision2D col)
+        private void OnTriggerEnter2D(Collider2D col)
         {
             if (jumpController.IsScrewLocked)
                 return;
             if (powerState.currentPower != PowerState.ScrewAttack)
                 return;
-            if (col.collider.CompareTag(Utilities.enemyTag))
+            if (col.CompareTag(Utilities.enemyTag))
             {
-                EnemyHealth enemy = col.collider.GetComponent<EnemyHealth>();
+                EnemyHealth enemy = col.GetComponent<EnemyHealth>();
                 if (enemy.inv.screw)
                     return;
 
                 enemy.Take(999);
                 base.StartCooldown();
             }
-            else if (col.collider.CompareTag(Utilities.crumbleTag) && col.collider.TryGetComponent(out ScrewBlock block))
+            else if (col.CompareTag(Utilities.crumbleTag) && col.transform.parent.TryGetComponent(out ScrewBlock block))
             {
                 block.Break();
             }
@@ -35,7 +35,7 @@ namespace MetroidDX.Player.Habilities
         protected override void OnCooldownStart()
         {
             jumpController.IsScrewLocked = true;
-            powerState.currentPower = PowerState.None;
+            powerState.GetOutScrewAttack();
         }
     }
 }

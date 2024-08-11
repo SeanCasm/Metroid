@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
-    public class ChootIA : EnemyBase
+    public class ChootIA : EnemyBase<PlayerDetector>
     {
         #region Properties
         [SerializeField] GameObject bulletPrefab;

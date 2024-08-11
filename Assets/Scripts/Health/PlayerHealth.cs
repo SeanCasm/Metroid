@@ -15,6 +15,7 @@ namespace MetroidDX.Player
         [SerializeField] SkinSwapper skinSwapper;
         [SerializeField] Material freeze, defaultMaterial;
         [SerializeField] UnityEvent<int, int> supplyTextUpdate;
+        [SerializeField] UnityEvent activateEnergyReserves;
         private PlayerRunningController runningController;
         public EnergyReserves energyReserves { get; private set; } = null;
         public HealthStats stats { get; private set; } = null;
@@ -73,13 +74,18 @@ namespace MetroidDX.Player
         }
         public void AddEnergyReserve(int amount)
         {
+
             if (energyReserves == null)
             {
+                activateEnergyReserves?.Invoke();
                 energyReserves = new(amount);
                 StartCoroutine(FillReserve(energyReserves));
             }
             else
+            {
                 energyReserves.AddEnergyReservesAmount(amount);
+            }
+            supplyTextUpdate?.Invoke(energyReserves.TotalEnergyReserves, energyReserves.MaxEnergyReserves);
         }
         public void ReserveHealing()
         {
@@ -281,9 +287,7 @@ namespace MetroidDX.Player
         }
         public void SetFullCapacity()
         {
-            MyHealth = maxHealth;
-            print(MyHealth);
-            stats.SetMaxEnergyTankCapacity();
+            MyHealth = stats.RefillHealth();
             GameEvents.instance.UpdateHealth(MyHealth, stats);
         }
 
@@ -298,6 +302,7 @@ namespace MetroidDX.Player
             MyHealth = stats.CurrentHealth;
             if (data.energyReserves != null)
             {
+                activateEnergyReserves?.Invoke();
                 energyReserves = data.energyReserves;
                 StartCoroutine(FillReserve(energyReserves));
             }

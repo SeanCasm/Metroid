@@ -8,14 +8,18 @@ namespace MetroidDX.Player.Weapon
         [Header("General configuration")]
         [Tooltip("A transform array where the prefab is shooted.")]
         [SerializeField] Transform shootPoint;
-        [SerializeField] int bombPoolSize, beamPoolSize, chargePoolSize;
+        [SerializeField] int bombPoolSize, beamPoolSize;
         private int actual = 0;
-        private int actualCP = 0;
         private int actualBP = 0;
         public static System.Action OnPoolChanged, OnBombPoolChanged;
         private List<GameObject> pool = new();
         private List<GameObject> bombPool = new();
-        private List<GameObject> chargedPool = new();
+        public void EnableChargedBeam(GameObject chargedBeamPrefab)
+        {
+            var beam = Instantiate(chargedBeamPrefab, shootPoint.position, Quaternion.identity, null);
+            beam.GetComponent<IPooleable>().Parent = shootPoint;
+            beam.SetActive(true);
+        }
         public void InitializeBeamPool(GameObject beamPrefab)
         {
             ClearBeams();
@@ -38,26 +42,6 @@ namespace MetroidDX.Player.Weapon
                 bombPool.Add(gObj);
                 gObj.SetActive(false);
             }
-        }
-        public void InitializeChargedBeamPool(GameObject beamPrefab)
-        {
-            ClearChargeBeams();
-            for (int i = 0; i < chargePoolSize; i++)
-            {
-                var gObj = Instantiate(beamPrefab, shootPoint.position, Quaternion.identity, null);
-                gObj.GetComponent<IPooleable>().Parent = shootPoint;
-                chargedPool.Add(gObj);
-                gObj.SetActive(false);
-            }
-        }
-        public void ClearChargeBeams()
-        {
-            OnPoolChanged?.Invoke();
-            chargedPool.ForEach(item =>
-            {
-                if (!item.activeSelf) Destroy(item);
-            });
-            chargedPool.Clear();
         }
         public void ClearBombs()
         {
@@ -84,25 +68,14 @@ namespace MetroidDX.Player.Weapon
 
             if (actualBP == bombPoolSize) actualBP = 0;
             bombPool[actualBP].SetActive(true);
-            bombPool[actualBP].transform.SetParent(null);
             actualBP++;
         }
-        public void ActiveNextChargedPoolObject()
-        {
-            if (shootPoint.childCount == 0)
-                return;
-            if (actualCP == chargePoolSize) actualCP = 0;
-            chargedPool[actualCP].SetActive(true);
-            chargedPool[actualCP].transform.SetParent(null);
-            actualCP++;
-        }
-        public void ActiveNextPoolObject()
+        public void EnableNextPoolObject()
         {
             if (shootPoint.childCount == 0)
                 return;
             if (actual == beamPoolSize) actual = 0;
             pool[actual].SetActive(true);
-            pool[actual].transform.SetParent(null);
             actual++;
         }
     }

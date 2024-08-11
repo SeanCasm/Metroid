@@ -3,7 +3,7 @@ using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
-    public class MetroidIA : EnemyBase, IBurner
+    public class MetroidIA : EnemyBase<PlayerDetector>, IBurner
     {
         [Header("Configuration")]
         [SerializeField] float catchRadius;
@@ -42,6 +42,7 @@ namespace MetroidDX.Enemies.AI
                 isPlayerInside = IsPlayerInsideCatchRadious();
                 if (isPlayerInside && !isDraining)
                 {
+                    transform.position = pDetect.GetPlayerTransformCenter();
                     isDraining = true;
                     ApplyBurnEffect(burnEffect, pDetect.Health);
                     Anim.SetFloat("animSpeed", 2f);

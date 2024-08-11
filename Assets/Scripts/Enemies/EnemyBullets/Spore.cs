@@ -9,7 +9,6 @@ namespace MetroidDX.Enemies
         private float initialX;
         private new void Awake()
         {
-            base.Awake();
             initialX = transform.position.x;
             dir = Random.Range(0, 2) == 0 ? -1 : 1;
         }

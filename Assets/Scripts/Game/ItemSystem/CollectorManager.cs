@@ -2,7 +2,6 @@
 using MetroidDX.Player;
 using MetroidDX.Events;
 using MetroidDX.Game.UI;
-using MetroidDX.Scriptables;
 
 namespace MetroidDX.Game.Scenario.Items
 {
@@ -40,37 +39,27 @@ namespace MetroidDX.Game.Scenario.Items
 
         private void ReserveAcquired(Reserve reserve)
         {
-            itemManager.CollectReserve(reserve.ItemInformation.CodeItemName, true, false);
-
+            string itemName = reserve.ItemInformation.CodeItemName;
             switch (reserve.ItemType)
             {
                 case ReserveType.Ammunition:
-                    SetAmmo(reserve);
+
+                    int amount = reserve.Amount;
+                    gun.AmmunnitionPickupHandler(itemName, amount);
                     break;
                 case ReserveType.Energy:
+                    itemManager.CollectReserve(itemName, true, false);
                     playerHealth.FillHealth(1);
                     break;
                 case ReserveType.Special:
                     break;
                 case ReserveType.ReserveTank:
-                    SetEnergyReserve(reserve);
+                    itemManager.CollectReserve(itemName, true, false);
+                    playerHealth.AddEnergyReserve(reserve.Amount);
                     break;
             }
             playerInventory.AddReserve(reserve.PositionHashCode);
             PlayAudio(reserveAcquired);
-        }
-
-        private void SetEnergyReserve(Reserve reserve)
-        {
-            playerHealth.AddEnergyReserve(reserve.Amount);
-        }
-        private void SetAmmo(Reserve reserve)
-        {
-            string itemName = reserve.ItemInformation.CodeItemName;
-            if (gun.AmmunitionIsLocked(itemName))
-                gun.AddNewAmmunition(itemName, reserve.Amount);
-            else
-                gun.AddCapacityTo(itemName, reserve.Amount);
         }
         private void ItemAcquired(Item item)
         {

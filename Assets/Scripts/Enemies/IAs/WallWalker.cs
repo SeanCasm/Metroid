@@ -4,7 +4,7 @@ using MetroidDX.Events;
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
-    public class WallWalker : EnemyBase
+    public class WallWalker : EnemyBase<PlayerDetector>
     {
         #region Properties
         [SerializeField] protected float floorAware, wallAware, fallAware;

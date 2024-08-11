@@ -34,6 +34,7 @@ namespace MetroidDX.Game.Interactable
         private void WaitForInteraction()
         {
             interact?.Invoke();
+            GetComponent<AudioSource>().Play();
         }
 
     }

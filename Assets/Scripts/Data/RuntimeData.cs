@@ -16,10 +16,7 @@ namespace MetroidDX.Data
         public Vector2 Position { get; set; }
         public List<int> Tasks { get; private set; } = new();
         public Dictionary<int, bool> InteractableObjects { get; private set; } = new();
-        public List<int> DefeatedBosess { get; private set; } = new();
-        public List<int> MapStations { get; private set; } = new();
-        public List<int> OpenedDoors { get; private set; } = new();
-        public List<int> Gadoras { get; private set; } = new();
+        public List<int> Destroyables { get; private set; } = new();
         public bool IsFinalMissionCompleted { get; set; }
         public static Vector2 Spawnpoint { get; private set; } = new(-14.4f, 12.64f);
 
@@ -43,18 +40,8 @@ namespace MetroidDX.Data
             return false;
         }
         public void AddTask(int taskId) => Tasks.Add(taskId);
-        public bool HasBoss(int id) => DefeatedBosess.Contains(id);
-        public void AddEnemy(int id) => Gadoras.Add(id);
-        public void AddBoss(int id) => DefeatedBosess.Add(id);
-        public void AddDoor(int id) => OpenedDoors.Add(id);
-        public bool MapTerminalIsUsed(int id) => MapStations.Contains(id);
-        public bool HasEnemy(int id) => Gadoras.Contains(id);
-        public bool DoorExist(int id) => OpenedDoors.Contains(id);
-        public void InitDoorsList(List<int> newList) => OpenedDoors = newList;
-        public void InitGadoraList(List<int> newList) => Gadoras = newList;
-        public void InitBossList(List<int> newList) => DefeatedBosess = newList;
-        public void InitMapTerminalsList(List<int> newList) => MapStations = newList;
-        public void AddMapTerminal(int id) => MapStations.Add(id);
+        public void AddElementDestroyed(int id) => Destroyables.Add(id);
+        public bool HasElementDestroyed(int id) => Destroyables.Contains(id);
         private void Awake()
         {
             if (instance == null)
@@ -81,10 +68,7 @@ namespace MetroidDX.Data
         }
         private void LoadToGameSession(PersistentData gameData)
         {
-            InitBossList(gameData.bossesList);
-            InitGadoraList(gameData.enemiesList);
-            InitMapTerminalsList(gameData.mapTerminals);
-            InitDoorsList(gameData.doorsUnlocked);
+            Destroyables = gameData.destroyables;
             InteractableObjects = gameData.interactableObjects;
             Tasks = gameData.tasks;
             IsFinalMissionCompleted = gameData.IsFinalMission;

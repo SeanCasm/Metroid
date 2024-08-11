@@ -39,7 +39,7 @@ namespace MetroidDX.Enemies
         protected void Start()
         {
             id = transform.parent.GetHashCode();
-            if (RuntimeData.instance.HasEnemy(id))
+            if (RuntimeData.instance.HasElementDestroyed(id))
             {
                 Destroy(gameObject);
             }
@@ -222,7 +222,7 @@ namespace MetroidDX.Enemies
             else
             {
                 if (!respawn)
-                    RuntimeData.instance.AddEnemy(id);
+                    RuntimeData.instance.AddElementDestroyed(id);
                 Destroy(gameObject.GetParent());
             }
         }
