@@ -58,7 +58,7 @@ namespace MetroidDX.Game.UI
             if (mapZoom != null)
             {
                 string positive = InputControlPath.ToHumanReadableString(mapZoom.action.bindings[i + 1].effectivePath);
-                string negative = InputControlPath.ToHumanReadableString(mapZoom.action.bindings[i + 2].effectivePath);
+                string negative = InputControlPath.ToHumanReadableString(mapZoom.action.bindings[i + 3].effectivePath);
                 positive = GetKey(positive);
                 negative = GetKey(negative);
                 SetInputKeyMapZoom(positive, negative);

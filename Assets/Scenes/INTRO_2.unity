@@ -38,7 +38,6 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -176,8 +175,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   backTextComponent: {fileID: 805055911}
   selectTextComponent: {fileID: 1840128330}
+  markerTextComponent: {fileID: 0}
+  mapZoomTextComponent: {fileID: 0}
   select: {fileID: 5589693761814062511, guid: 5dc5c6bc9b60fd347b5ef5934ab715ab, type: 3}
   back: {fileID: 2405428865147003270, guid: 5dc5c6bc9b60fd347b5ef5934ab715ab, type: 3}
+  marker: {fileID: 0}
+  mapZoom: {fileID: 0}
   customInputMessage: Skip
 --- !u!223 &176055482
 Canvas:
@@ -780,12 +783,12 @@ MonoBehaviour:
   m_RequiresColorTexture: 0
   m_Version: 2
   m_TaaSettings:
-    quality: 3
-    frameInfluence: 0.1
-    jitterScale: 1
-    mipBias: 0
-    varianceClampScale: 0.9
-    contrastAdaptiveSharpening: 0
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
 --- !u!1 &805055909
 GameObject:
   m_ObjectHideFlags: 0
@@ -1388,7 +1391,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 0, y: 100}
+  m_AnchoredPosition: {x: 0, y: 120}
   m_SizeDelta: {x: -50, y: 300}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!82 &1898349844
@@ -1502,8 +1505,10 @@ MonoBehaviour:
   orderedText:
   - It's possible that the space pirates have built a laboratory or something else
     inside some cavern.
-  - I must be careful if I want to complete this new mission. Who knows what dangerous
-    things I'll face this time.
+  - They may want to interfere with the energy collection obtained from the volcanic
+    subsurface and cause a catastrophe on the planet if they are not stopped in time.
+  - This is why I have been assigned the mission to eliminate their presence on the
+    planet and dismantle the energy disruptor.
   writingRate: 0.035
   writeOnStart: 1
   scaledTime: 0
