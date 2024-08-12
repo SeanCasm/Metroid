@@ -32,6 +32,7 @@ namespace MetroidDX.GameInput
             am.FindAction("Fire").started -= handCannon.OnFireStart;
             am.FindAction("Fire").performed -= handCannon.OnFirePerform;
             am.FindAction("Fire").canceled -= handCannon.OnFireCancel;
+            am.Dispose();
         }
         public void SetFire(bool enable)
         {

@@ -291,7 +291,7 @@ namespace MetroidDX.Player
             GameEvents.instance.UpdateHealth(MyHealth, stats);
         }
 
-        public override void SetDide(float side)
+        public override void OnSideDamage(float side)
         {
         }
 

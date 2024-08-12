@@ -77,8 +77,6 @@ namespace MetroidDX.Enemies.AI
             {
                 float yAngle = transform.eulerAngles.y;
                 RaycastHit2D hit = Physics2D.Raycast(fallCheck.position, Vector2.down, fallAware, groundLayer);
-                Debug.DrawRay(fallCheck.position, Vector2.down * fallAware, Color.red);
-                transform.eulerAngles = new Vector3(0, yAngle, -180);
                 if (hit.collider)
                 {
                     base.SetVelocity(Vector2.zero);

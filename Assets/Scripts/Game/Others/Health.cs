@@ -17,7 +17,7 @@ namespace MetroidDX.Game
         protected Animator anim;
         protected AudioSource audioSource;
         public abstract void Take(int damage);
-        public abstract void SetDide(float side);
+        public abstract void OnSideDamage(float side);
     }
 
 }

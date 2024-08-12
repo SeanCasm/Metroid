@@ -16,7 +16,7 @@ namespace MetroidDX.Enemies
             _renderer = GetComponent<SpriteRenderer>();
             maxHealth = 100;
         }
-        public override void SetDide(float side)
+        public override void OnSideDamage(float side)
         {
         }
 

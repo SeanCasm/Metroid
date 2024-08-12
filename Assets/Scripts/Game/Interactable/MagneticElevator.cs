@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using MetroidDX.Player;
 using UnityEngine;
 namespace MetroidDX.Game.Interactable
@@ -44,6 +45,10 @@ namespace MetroidDX.Game.Interactable
                 if (playerController.GroundState != GroundState.Save && IsEnabled)
                 {
                     IsEnabled = false;
+                    var audioComponents = other.transform.parent.GetComponentsInChildren<AudioSource>();
+                    foreach (var item in audioComponents)
+                        item.Stop();
+
                     audioSource.Play();
                     StartTravel();
                 }

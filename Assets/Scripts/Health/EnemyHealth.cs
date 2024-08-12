@@ -23,7 +23,7 @@ namespace MetroidDX.Enemies
         [SerializeField] Collider2D rigidCol;
         [SerializeField, Range(0f, 1f)] float stunProb;
         public Action OnDamage;
-        public Action<float> OnSideDamage;
+        public Action<float> OnSideDamageCallback;
         public int collideDamage;
         private Behaviour[] components;
         protected Collider2D hurtbox;
@@ -258,12 +258,11 @@ namespace MetroidDX.Enemies
             Unfreeze();
         }
 
-        public override void SetDide(float side)
+        public override void OnSideDamage(float side)
         {
             if (!IsFreezed)
             {
-                OnSideDamage?.Invoke(side);
-                side = 0;
+                OnSideDamageCallback?.Invoke(side);
             }
         }
 

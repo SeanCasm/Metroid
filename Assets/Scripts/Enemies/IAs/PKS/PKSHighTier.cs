@@ -48,9 +48,6 @@ namespace MetroidDX.Enemies.AI
                 case AttackState.Laser:
                     OnLaserAttack();
                     break;
-                case AttackState.SlowLaser:
-                    OnSlowLaserAttack();
-                    break;
                 case AttackState.Factory:
                     OnFactoryAttack();
                     break;
@@ -59,11 +56,9 @@ namespace MetroidDX.Enemies.AI
         private void LateUpdate()
         {
             bool isFiring = currentAttack == AttackState.Laser && isTargetReached;
-            bool isSlowLaserAttack = currentAttack == AttackState.SlowLaser && isAbleToAttack;
             bool isUsingFactory = currentAttack == AttackState.Factory && isTargetReached;
 
             animator.SetBool("Laser", isFiring && !isCooldown);
-            animator.SetBool("SlowLaser", isSlowLaserAttack && !isCooldown);
             animator.SetBool("Factory", isUsingFactory && !isCooldown);
 
             UpdateGhost();
@@ -87,33 +82,7 @@ namespace MetroidDX.Enemies.AI
                 isAbleToAttack = isTargetReached = true;
             }
         }
-        void OnSlowLaserAttack()
-        {
-            if (isAbleToAttack)
-            {
-                IncreaseElapsedTime();
-                var hit = Physics2D.Raycast(transform.position, transform.right * direction, .2f, LayerMask.GetMask("Ground"));
-                if (elapsedTime < 1)
-                    currentSpeed = Mathf.Lerp(currentSpeed, targetSpeed, animationCurve.Evaluate(elapsedTime / 1));
 
-                transform.position = transform.position + (currentSpeed * direction * Time.deltaTime * Vector3.right);
-                if (hit.collider != null)
-                {
-                    direction *= -1;
-                    attackCount--;
-                }
-            }
-            else
-            {
-                if (!isTargetReached)
-                    transform.position = Vector3.MoveTowards(transform.position, targetPosition, currentSpeed * Time.deltaTime);
-
-                if (Vector2.Distance(transform.position, targetPosition) < .01f)
-                {
-                    isAbleToAttack = isTargetReached = true;
-                }
-            }
-        }
         void OnLaserAttack()
         {
             if (isAbleToAttack)
@@ -174,10 +143,6 @@ namespace MetroidDX.Enemies.AI
                 case AttackState.Factory:
                     targetPosition = roomMidPoint.position;
                     break;
-                case AttackState.SlowLaser:
-                    targetPosition = GetLaserAttackPosition();
-                    direction = player.position.x >= transform.position.x ? 1 : -1;
-                    break;
             }
         }
         Tuple<AttackState, int>[] InitPatternArray()
@@ -199,9 +164,6 @@ namespace MetroidDX.Enemies.AI
                 {
                     case AttackState.Laser:
                         attackCount = UnityEngine.Random.Range(3, 6);
-                        break;
-                    case AttackState.SlowLaser:
-                        attackCount = 3;
                         break;
                     case AttackState.Factory:
                         attackCount = UnityEngine.Random.Range(2, 4);
@@ -291,7 +253,7 @@ namespace MetroidDX.Enemies.AI
         }
         private enum AttackState
         {
-            Laser, SlowLaser, Factory
+            Laser, Factory
         }
     }
 }

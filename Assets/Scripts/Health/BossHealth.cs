@@ -73,7 +73,7 @@ namespace MetroidDX.Enemies
         }
 
 
-        public override void SetDide(float side)
+        public override void OnSideDamage(float side)
         {
         }
     }

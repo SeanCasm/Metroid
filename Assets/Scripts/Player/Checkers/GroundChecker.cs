@@ -108,7 +108,7 @@ namespace MetroidDX.Player
                 firstTouchingGround = false;
 
             IsGrounded = isTouchingGround;
-            edgeCollider.enabled = IsGrounded && !middleHit.collider;
+            edgeCollider.enabled = !middleHit.collider;
 
             if (IsGrounded)
             {
@@ -129,8 +129,7 @@ namespace MetroidDX.Player
                 if (frontGroundAngle != midGroundAngle && middleHit.collider && frontHit.collider)
                 {
                     slopePerp = frontSlopePerp;
-                    rigid.velocity = new(rigid.velocity.x, 0);
-                    transform.position = new Vector3(transform.position.x, frontHit.point.y);
+                    rigid.velocity = new Vector2(rigid.velocity.x * Mathf.Cos(frontGroundAngle * Mathf.Deg2Rad), rigid.velocity.y);
                 }
                 FirstGroundTouching(GetHitYPoint(groundHit));
                 onSlope = midGroundAngle != 0;
@@ -142,13 +141,12 @@ namespace MetroidDX.Player
                 return false;
             }
         }
-        float GetHitYPoint(RaycastHit2D hit) => hit.point.y - .016f;
+        float GetHitYPoint(RaycastHit2D hit) => hit.point.y;
         void FirstGroundTouching(float yPoint)
         {
             if (!firstTouchingGround)
             {
-                transform.position = new Vector3(transform.position.x, yPoint);
-                player.OnGroundLand();
+                player.OnGroundLand(new Vector3(transform.position.x, yPoint));
                 curGroundDis = checkDistance;
                 firstTouchingGround = true;
             }

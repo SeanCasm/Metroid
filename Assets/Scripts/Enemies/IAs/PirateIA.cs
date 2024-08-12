@@ -26,12 +26,11 @@ namespace MetroidDX.Enemies.AI
         {
             base.OnEnable();
             idleTime = Random.Range(3, 6);
-            myHealth.OnSideDamage += OnDamage;
+            myHealth.OnSideDamageCallback = OnDamage;
             pDetect.OnDetection += Attack;
         }
         protected void OnDisable()
         {
-            myHealth.OnSideDamage -= OnDamage;
             pDetect.OnDetection -= Attack;
         }
         protected void Update()

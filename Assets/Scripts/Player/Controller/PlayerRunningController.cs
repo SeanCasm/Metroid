@@ -42,13 +42,13 @@ namespace MetroidDX.Player
             else if (speed > regularSpeed && speed < speedBooster)
             {
                 shinespark.SpeedBoosterCancel();
-                StartSpeedSecuence();
                 runningState = RunningState.Running;
                 if (!isSlowApplied)
                     animator.SetFloat(AnimatorHashes.Param_AnimSpeed, 1.25f);
             }
             else if (speed >= speedBooster && !isSlowApplied)
             {
+                StartSpeedSecuence();
                 runningState = RunningState.SpeedBooster;
                 shinespark.SparkState = ShinesparkState.SpeedBooster;
                 animator.SetFloat(AnimatorHashes.Param_AnimSpeed, 1.7f);

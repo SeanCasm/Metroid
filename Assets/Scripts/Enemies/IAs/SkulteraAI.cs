@@ -7,18 +7,22 @@ namespace MetroidDX.Enemies.AI
     {
         [SerializeField] Collider2D hurtbox;
         private Vector3 spawnPoint;
-        private bool flip, playerPositionLocated, isReturning;
+        private bool flip, playerPositionLocated, isReturning, recentlyFlipped;
+        bool IsFacingRight => transform.eulerAngles.y == 0;
         Action onFlipAnimationCompleted;
+
         new void Awake()
         {
             base.Awake();
             direction = transform.right;
             spawnPoint = transform.position;
         }
+
         private new void OnEnable()
         {
             pDetect.OnDetection += OnPlayerDetected;
         }
+
         private void OnDisable()
         {
             pDetect.OnDetection -= OnPlayerDetected;
@@ -26,18 +30,17 @@ namespace MetroidDX.Enemies.AI
 
         new void Update()
         {
-            if (!isReturning && !flip)
+            if (!isReturning && !flip && !recentlyFlipped)
             {
                 Vector2 originPoint = new(hurtbox.bounds.center.x + hurtbox.bounds.extents.x * direction.x, hurtbox.bounds.center.y);
                 RaycastHit2D hit = GetRaycastHit(originPoint);
                 if (hit.collider)
                     StartFlip();
             }
-
         }
+
         void OnPlayerDetected()
         {
-            pDetect.Pause = true;
             Vector2 playerPosition = pDetect.GetPlayerTransformCenter();
             float playerX = playerPosition.x;
             bool haveToWait = HandleFlip(playerX);
@@ -46,13 +49,14 @@ namespace MetroidDX.Enemies.AI
             else
                 Charge();
         }
+
         void Charge()
         {
-            Anim.SetFloat("AnimSpeed", 2);
             CurrentSpeed = 0;
             playerPositionLocated = true;
             Invoke(nameof(AttackPlayer), 1.5f);
         }
+
         void AttackPlayer()
         {
             base.PlayAttackClip();
@@ -60,24 +64,39 @@ namespace MetroidDX.Enemies.AI
             direction = pDetect.PlayerDirection(transform.position);
             Invoke(nameof(BackToRegularBehaviour), 1);
         }
+
         void BackToRegularBehaviour()
         {
             CurrentSpeed = speed;
             Anim.SetFloat("AnimSpeed", 1);
 
-            pDetect.IsDetected = false;
+            pDetect.Pause = pDetect.IsDetected = false;
             playerPositionLocated = false;
-            pDetect.Pause = false;
             onFlipAnimationCompleted = null;
         }
+
         void StopFlip()
         {
-            Flip();
+            Anim.SetBool("Flip", false);
+            transform.Rotate(new(0, 180, 0));
+            CurrentSpeed = speed;
+            direction = transform.right;
+            pDetect.Pause = flip = false;
+            recentlyFlipped = true;
+            Invoke(nameof(ResetFlipCooldown), 0.5f); // Cambia este tiempo según necesites
+            onFlipAnimationCompleted?.Invoke();
+            onFlipAnimationCompleted = null;
         }
+
+        void ResetFlipCooldown()
+        {
+            recentlyFlipped = false;
+        }
+
         void StartFlip()
         {
-            Anim.SetTrigger("Flip");
-            flip = true;
+            Anim.SetBool("Flip", true);
+            pDetect.Pause = flip = true;
             base.Stop();
         }
 
@@ -93,12 +112,13 @@ namespace MetroidDX.Enemies.AI
                 else base.FixedUpdate();
             }
         }
+
         public void StartBackToSpawn()
         {
             pDetect.IsDetected = false;
-            pDetect.Pause = true;
             StartCoroutine(nameof(BackToSpawn));
         }
+
         private IEnumerator BackToSpawn()
         {
             isReturning = true;
@@ -110,11 +130,13 @@ namespace MetroidDX.Enemies.AI
                 distance = Vector2.Distance(transform.position, spawnPoint);
                 yield return null;
             }
-            isReturning = pDetect.Pause = false;
+            isReturning = false;
         }
-        bool IsFacingRight => transform.eulerAngles.y == 0;
+
         bool HandleFlip(float xPosition)
         {
+            if (recentlyFlipped) return false; // Evita que gire inmediatamente después de un giro
+
             if (IsFacingRight && xPosition < transform.position.x)
             {
                 StartFlip();
@@ -126,15 +148,6 @@ namespace MetroidDX.Enemies.AI
                 return true;
             }
             return false;
-        }
-        private void Flip()
-        {
-            transform.Rotate(new(0, 180, 0));
-            CurrentSpeed = speed;
-            direction = transform.right;
-            flip = false;
-
-            onFlipAnimationCompleted?.Invoke();
         }
     }
 }

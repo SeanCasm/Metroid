@@ -8,9 +8,11 @@ namespace MetroidDX.Enemies.AI
         [SerializeField] protected LayerMask groundLayer;
         [SerializeField] protected float groundDistance = .08f;
         [SerializeField] protected Vector2 direction = Vector2.one;
+        Collider2D groundCollider;
         protected override void Awake()
         {
             base.Awake();
+            groundCollider = GetComponent<Collider2D>();
             CurrentSpeed = speed;
         }
         protected virtual void Update()
@@ -27,7 +29,7 @@ namespace MetroidDX.Enemies.AI
         }
         protected virtual RaycastHit2D GetRaycastHit(Vector2 origin)
         {
-            Vector2 size = Vector2.one * groundDistance;
+            Vector2 size = new(groundDistance, groundCollider.bounds.size.y);
             RaycastHit2D r = Physics2D.BoxCast(origin,
                 size,
                 0,

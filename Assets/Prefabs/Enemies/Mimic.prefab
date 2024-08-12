@@ -802,7 +802,19 @@ MonoBehaviour:
   health: 45
   OnDeath:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8833819837983755383}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   OnDeathLate:
     m_PersistentCalls:
       m_Calls: []
@@ -839,6 +851,7 @@ MonoBehaviour:
     drain: 0
     poison: 0
   respawn: 1
+  invokable: 0
   dropeable: 1
   dropProbs:
     missilePrb: 0.2

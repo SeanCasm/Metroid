@@ -124,7 +124,7 @@ namespace MetroidDX.Player.Weapon
                     if (!health.inv.spazer) health.Take(Damage);
                     break;
             }
-            health.SetDide(transform.position.x);
+            health.OnSideDamage(transform.position.x);
         }
         public WeaponData GetProperties()
         {

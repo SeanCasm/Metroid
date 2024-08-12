@@ -240,7 +240,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6cd375daced980349b2a9d32a0cec6cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: 400
+  health: 450
   OnDeath:
     m_PersistentCalls:
       m_Calls:
@@ -324,6 +324,7 @@ MonoBehaviour:
   OnDamage:
     m_PersistentCalls:
       m_Calls: []
+  damageClip: {fileID: 0}
 --- !u!114 &8695142215604625808
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -724,7 +725,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3c36ac6c4543f44d9658fa4f99b213f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pointToStartCameraSlide: {fileID: 0}
   roomDoors:
   - {fileID: 0}
   - {fileID: 0}
@@ -756,7 +756,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: UnityEngine.ParticleSystem, UnityEngine
-        m_MethodName: Play
+        m_MethodName: 
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

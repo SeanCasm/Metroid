@@ -151,7 +151,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.00074630044, y: -0.0022389106}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -162,7 +162,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.0928327, y: 0.095817916}
+  m_Size: {x: 0.12, y: 0.12}
   m_EdgeRadius: 0
 --- !u!114 &7073456175901707358
 MonoBehaviour:
@@ -187,7 +187,7 @@ MonoBehaviour:
   direction: {x: 1, y: 1}
   pool: {fileID: 4890395989895345068}
   attackRounds: 3
-  fireballs: 8
+  fireballs: 6
   attackCooldown: 2
 --- !u!114 &522476963744874000
 MonoBehaviour:
@@ -227,7 +227,7 @@ MonoBehaviour:
     m_EditorAssetChanged: 0
   shootPoint:
   - {fileID: 4386658536497697724}
-  poolSize: 20
+  poolSize: 15
 --- !u!82 &7239685439268981276
 AudioSource:
   m_ObjectHideFlags: 0
@@ -594,15 +594,15 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5308001063827605019, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3589040275524727291}
+      addedObject: {fileID: 2485388180028148291}
   m_SourcePrefab: {fileID: 100100000, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
 --- !u!1 &4646844376839280 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5308001063827605019, guid: 270d2a303514dae408b1fc32378c6829, type: 3}
   m_PrefabInstance: {fileID: 5312361485282800235}
   m_PrefabAsset: {fileID: 0}
---- !u!58 &3589040275524727291
-CircleCollider2D:
+--- !u!61 &2485388180028148291
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -633,9 +633,19 @@ CircleCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: -0.004325852}
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   serializedVersion: 2
-  m_Radius: 0.058294192
+  m_Size: {x: 0.1, y: 0.1}
+  m_EdgeRadius: 0
 --- !u!4 &6811799977979591823 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1671138251056074468, guid: 270d2a303514dae408b1fc32378c6829, type: 3}

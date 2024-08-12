@@ -314,9 +314,11 @@ namespace MetroidDX.Player
         }
 
         #region On ground methods
-        public void OnGroundLand()
+        public void OnGroundLand(Vector2 position)
         {
             var lastVelocity = ResetRigidVelocity();
+            Rigid.MovePosition(position);
+
             if (IsMorphballed)
             {
                 jumpController.LandOnGround();
