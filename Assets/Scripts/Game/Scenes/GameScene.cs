@@ -13,6 +13,7 @@ namespace MetroidDX.Game.Scenes
     /// </summary>
     public class GameScene : SceneHandler
     {
+        [SerializeField] PlayerController player;
         [SerializeField] UnityEvent onSceneEnabled;
         [SerializeField] UnityEvent<bool> onSceneEnabledFromSavegame;
         private new void Awake()
@@ -45,8 +46,6 @@ namespace MetroidDX.Game.Scenes
         }
         IEnumerator GameDelay(Vector2 playerPosition)
         {
-            var player = FindObjectOfType<PlayerController>();
-            player.SetTransformPosition(playerPosition);
             if (RuntimeData.newGame)
             {
                 player.EnableAfterMainScene(true, 2);
@@ -56,10 +55,12 @@ namespace MetroidDX.Game.Scenes
                 player.EnableAfterMainScene(false, 6);
                 onSceneEnabledFromSavegame?.Invoke(true);
             }
+            player.SetPosition(playerPosition);
             Time.timeScale = 1;
             yield return new WaitUntil(() => player.GroundState == GroundState.Stand);
             if (!RuntimeData.newGame)
                 onSceneEnabledFromSavegame?.Invoke(false);
+            player.StopSaveAnimation();
             onSceneEnabled?.Invoke();
             inputModule.enabled = true;
         }

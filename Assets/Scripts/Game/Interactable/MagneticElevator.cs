@@ -81,13 +81,13 @@ namespace MetroidDX.Game.Interactable
             {
                 float y = Mathf.Lerp(currentPos.y, elevatorTargetPosition, elapsedTime / 4);
                 Vector2 position = new(transform.parent.position.x, y);
-                playerController.SetTransformPosition(position);
+                playerController.SetPosition(position);
                 yield return null;
                 elapsedTime += Time.deltaTime;
             }
             transform.parent.SetParent(initialParent, true);
             transform.parent.position = new(transform.parent.position.x, elevatorTargetPosition);
-            playerController.SetTransformPosition(transform.parent.position);
+            playerController.SetPosition(transform.parent.position);
             ConfigElevator();
             OnTargetReached();
         }

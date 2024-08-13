@@ -23,43 +23,14 @@ namespace MetroidDX.Player
         private Vector2 slopePerp;
         private bool onSlope;
         public bool IsGrounded { get; private set; } = true;
-
         private void Start()
         {
             curGroundDis = checkDistance;
             groundCheck = new(capsule, wallDistance, wallEdgeOffset, overHeadCheck);
         }
-        private void OnEnable()
-        {
-            StartCoroutine(nameof(PutOnGround));
-        }
-        private void OnDisable()
-        {
-            StopAllCoroutines();
-        }
         private void OnShinesparkNone()
         {
         }
-        private IEnumerator PutOnGround()
-        {
-            while (!IsGrounded)
-            {
-                RaycastHit2D midHit = Physics2D.Raycast(
-                    transform.position
-                    , -transform.up
-                    , curGroundDis * 2
-                    , groundLayer
-                );
-                if (midHit)
-                {
-                    transform.position = midHit.point;
-                    IsGrounded = true;
-                }
-                yield return new WaitForEndOfFrame();
-            }
-        }
-
-
         public void OnPlayerHurt()
         {
             // isGrounded = firstGround = wallInFront = onSlope = false;
@@ -79,14 +50,15 @@ namespace MetroidDX.Player
 
         public bool CheckGround(Rigidbody2D rigid)
         {
-            Vector2 hurtboxMid = groundCheck.GetHurtboxMid();
+            Vector2 originPoint = capsule.bounds.min + .5f * capsule.bounds.size.x * Vector3.right + Vector3.down * curGroundDis / 2f;
             Vector2 frontRay = new(capsule.bounds.center.x + frontRayXOrigin * transform.right.x, capsule.bounds.min.y + .016f);
 
             RaycastHit2D frontHit = Physics2D.Raycast(frontRay, -transform.up, frontDownwardsCheck, groundLayer);
-            RaycastHit2D middleHit = Physics2D.Raycast(hurtboxMid, -transform.up, curGroundDis, groundLayer);
+            RaycastHit2D middleHit = Physics2D.Raycast(originPoint, -transform.up, curGroundDis, groundLayer);
 
-            RaycastHit2D groundHit = Physics2D.BoxCast(hurtboxMid
-                , new Vector2(capsule.bounds.size.x - .02f, curGroundDis)
+            RaycastHit2D groundHit = Physics2D.BoxCast(
+                originPoint
+                , new Vector2(capsule.bounds.size.x, curGroundDis)
                 , 0f
                 , -transform.up
                 , 0
@@ -95,13 +67,13 @@ namespace MetroidDX.Player
 #if UNITY_EDITOR
 
             Debug.DrawRay(frontRay, -transform.up * frontDownwardsCheck, Color.red);
-            Debug.DrawRay(hurtboxMid, -transform.up * curGroundDis, Color.blue);
+            Debug.DrawRay(originPoint, -transform.up * curGroundDis, Color.blue);
 
             Vector2 boxSize = new(capsule.bounds.size.x, curGroundDis);
-            Debug.DrawRay(hurtboxMid - boxSize / 2f, Vector2.right * boxSize.x, Color.green);
-            Debug.DrawRay(hurtboxMid + boxSize / 2f, Vector2.left * boxSize.x, Color.green);
-            Debug.DrawRay(hurtboxMid - boxSize / 2f, Vector2.up * boxSize.y, Color.green);
-            Debug.DrawRay(hurtboxMid + boxSize / 2f, Vector2.down * boxSize.y, Color.green);
+            Debug.DrawRay(originPoint - boxSize / 2f, Vector2.right * boxSize.x, Color.magenta);
+            Debug.DrawRay(originPoint + boxSize / 2f, Vector2.left * boxSize.x, Color.magenta);
+            Debug.DrawRay(originPoint - boxSize / 2f, Vector2.up * boxSize.y, Color.magenta);
+            Debug.DrawRay(originPoint + boxSize / 2f, Vector2.down * boxSize.y, Color.magenta);
 #endif
             bool isTouchingGround = groundHit.collider;
             if (!isTouchingGround)
@@ -131,7 +103,7 @@ namespace MetroidDX.Player
                     slopePerp = frontSlopePerp;
                     rigid.velocity = new Vector2(rigid.velocity.x * Mathf.Cos(frontGroundAngle * Mathf.Deg2Rad), rigid.velocity.y);
                 }
-                FirstGroundTouching(GetHitYPoint(groundHit));
+                FirstGroundTouching(groundHit.point.y - .04f);
                 onSlope = midGroundAngle != 0;
                 return true;
             }
@@ -141,7 +113,6 @@ namespace MetroidDX.Player
                 return false;
             }
         }
-        float GetHitYPoint(RaycastHit2D hit) => hit.point.y;
         void FirstGroundTouching(float yPoint)
         {
             if (!firstTouchingGround)

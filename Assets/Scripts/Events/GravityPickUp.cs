@@ -34,14 +34,14 @@ namespace MetroidDX.Events
                 spriteRenderer.enabled = true;
                 transform.SetParent(null);
                 var playerController = FindObjectOfType<PlayerController>();
-                playerController.OnSave(transform.position, timeAnimation);
+                playerController.OnSave(transform.position);
 
                 var playerHealth = playerController.GetComponent<PlayerHealth>();
                 playerHealth.Invulnerable = true;
-                StartCoroutine(StartAnimation(playerHealth));
+                StartCoroutine(StartAnimation(playerHealth, playerController));
             }
         }
-        IEnumerator StartAnimation(PlayerHealth playerHealth)
+        IEnumerator StartAnimation(PlayerHealth playerHealth, PlayerController controller)
         {
             audioSource.Play();
             float splitTime = timeAnimation / 2;
@@ -66,6 +66,7 @@ namespace MetroidDX.Events
                 yield return new WaitForEndOfFrame();
                 elapsedTime += Time.deltaTime;
             }
+            controller.StopSaveAnimation();
             playerHealth.Invulnerable = false;
             Destroy(gameObject);
         }

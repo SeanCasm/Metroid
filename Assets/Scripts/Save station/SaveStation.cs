@@ -11,21 +11,15 @@ namespace MetroidDX.Game.Interactable
     {
         [SerializeField] Transform spawn;
         [SerializeField] AudioClip saveClip, loopClip;
+        [SerializeField] AudioSource loadingAudioSource;
         private AudioSource audioSource;
         private Animator anim;
         private string sectorName;
-        private bool isAvailable = true, activated;
+        private bool isAvailable = true;
         private void Start()
         {
             audioSource = GetComponent<AudioSource>();
             anim = GetComponent<Animator>();
-            if (RuntimeData.recentlyLoadedGame)
-            {
-                anim.SetTrigger("Start");
-                anim.Play("Save", 0, 0);
-                isAvailable = false;
-                activated = true;
-            }
 
             sectorName = transform.parent.name;
             if (sectorName.EndsWith("(Clone)"))
@@ -39,23 +33,21 @@ namespace MetroidDX.Game.Interactable
                 PlayerController p = col.GetComponentInParent<PlayerController>();
                 if (!p.IsMorphballed)
                 {
-                    Time.timeScale = 0;
-                    activated = true;
                     isAvailable = false;
-                    audioSource.loop = false;
-                    audioSource.clip = saveClip;
-                    p.OnSave(spawn.position, audioSource.clip.length);
-                    StartCoroutine(OnSaveStation(p));
+                    if (RuntimeData.recentlyLoadedGame)
+                    {
+                        anim.Play("Save", 0, 0);
+                        StartCoroutine(OnSaveStationLoading(p));
+                    }
+                    else
+                    {
+                        audioSource.loop = false;
+                        audioSource.clip = saveClip;
+                        Time.timeScale = 0;
+                        p.OnSave(spawn.position);
+                        StartCoroutine(OnSaveStation(p));
+                    }
                 }
-            }
-        }
-        private void OnTriggerExit2D(Collider2D other)
-        {
-            if (other.CompareTag("Player") && activated)
-            {
-                anim.Play("End", 0, 0);
-                anim.ResetTrigger("Start");
-                activated = false;
             }
         }
         private void OnDestroy()
@@ -67,8 +59,9 @@ namespace MetroidDX.Game.Interactable
             anim.SetTrigger("Start");
             if (audioSource.clip != null)
                 audioSource.Play();
+
             FindObjectOfType<Pause>().Disable();
-            RuntimeData.instance.Position = (Vector2)spawn.position;
+            RuntimeData.instance.Position = (Vector2)p.transform.position;
             SaveSystem.SavePlayerSlot(
                 p.GetComponent<PlayerInventory>(),
                 p.GetComponent<PlayerHealth>(),
@@ -76,9 +69,25 @@ namespace MetroidDX.Game.Interactable
                 p.GetComponent<HandCannon>()
             );
             yield return new WaitWhile(() => audioSource.isPlaying);
+            p.StopSaveAnimation();
             audioSource.clip = loopClip;
             audioSource.loop = true;
             audioSource.Play();
+            anim.Play("End", 0, 0);
+            anim.ResetTrigger("Start");
+        }
+        private IEnumerator OnSaveStationLoading(PlayerController p)
+        {
+            audioSource.Stop();
+            anim.SetTrigger("Start");
+            if (loadingAudioSource.clip != null)
+                loadingAudioSource.Play();
+
+            yield return new WaitWhile(() => loadingAudioSource.isPlaying);
+            audioSource.Play();
+            p.StopSaveAnimation();
+            anim.Play("End", 0, 0);
+            anim.ResetTrigger("Start");
         }
         #region Private methods
         void Animation_Completed()

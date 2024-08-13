@@ -164,7 +164,7 @@ namespace MetroidDX.Player
         }
         public void UpdateBootsSelection(bool selected)
         {
-            currentJumpTime = selected ? jumpTime + .18f : jumpTime;
+            currentJumpTime = selected ? jumpTime + .08f : jumpTime;
         }
 
         public void UpdateDashSelection(bool isSelected)

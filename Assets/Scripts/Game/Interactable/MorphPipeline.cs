@@ -34,17 +34,17 @@ namespace MetroidDX.Game.Interactable
             while (elapsedTime < attractTime)
             {
                 Vector2 position = Vector2.Lerp(playerPosition, (Vector2)entrance.position, animationCurve.Evaluate(elapsedTime / attractTime));
-                player.SetTransformPosition(position, false);
+                player.SetPosition(position, false);
                 yield return null;
                 elapsedTime += Time.deltaTime;
             }
             elapsedTime = 0;
             yield return new WaitForSeconds(1);
-            player.SetTransformPosition(target.position);
+            player.SetPosition(target.position);
             while (elapsedTime < expelTime)
             {
                 Vector2 position = Vector2.Lerp(target.position, (Vector2)target.position + (expelDirection * .16f), animationCurve.Evaluate(elapsedTime / expelTime));
-                player.SetTransformPosition(position);
+                player.SetPosition(position);
                 yield return null;
                 elapsedTime += Time.deltaTime;
             }

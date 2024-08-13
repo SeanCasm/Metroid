@@ -58,7 +58,7 @@ namespace MetroidDX.Player
             Rigid = GetComponent<Rigidbody2D>();
             maxSpeed = regularSpeed;
 
-            aim = new Aim(CheckAimUp);
+            aim = new Aim();
         }
         private void OnEnable()
         {
@@ -156,6 +156,13 @@ namespace MetroidDX.Player
             hasWallInFront = groundChecker.CheckWallInFront();
             isGrounded = groundChecker.CheckGround(Rigid);
 
+            //Orientation
+            if (!moonWalkActivated)
+                UpdateOrientation();
+
+            //Aiming
+            AimingFrameCheck(aim.angleAim);
+
             if ((!isGrounded || hasWallInFront) && speedbooster.IsRunning)
                 StopRun();
 
@@ -215,6 +222,14 @@ namespace MetroidDX.Player
             GroundState = GroundState.Save;
             AnimStates();
         }
+        void FreezeRigidbody()
+        {
+            Rigid.constraints = RigidbodyConstraints2D.FreezeAll;
+        }
+        void UnFreezeRigidbody()
+        {
+            Rigid.constraints = RigidbodyConstraints2D.FreezeRotation;
+        }
         public void OnElevator(Vector2 position)
         {
             SetGroundStateSave(position);
@@ -237,49 +252,37 @@ namespace MetroidDX.Player
             Rigid.gravityScale = CurrentGravityForce;
             GetComponentInChildren<Collider2D>().enabled = true;
         }
-        public void OnSave(Vector2 position, float time = 3)
+        public void OnSave(Vector2 position)
         {
+            FreezeRigidbody();
             effectsSource.Stop();
             jumpController.DisableGhost();
             anim.updateMode = AnimatorUpdateMode.UnscaledTime;
             SetGroundStateSave(position);
-            StartCoroutine(StopSaveAnimation(time));
         }
         public void OnWarpEnter()
         {
+            FreezeRigidbody();
             ResetRigidVelocity();
             inputHandler.EnablePause(false);
             inputHandler.EnableHandcannon(false);
-            Rigid.bodyType = RigidbodyType2D.Static;
             CurrentGravityForce = movementSlow = 1;
             enabled = false;
-        }
-        public void OnWarpFadeCompleted(Vector2 position, bool isHorizontal, bool isLookingDown)
-        {
-            if (!isHorizontal && !isLookingDown)
-            {
-                position.y -= spriteRenderer.size.y / 2;
-                SetTransformPosition(position);
-            }
-            else
-            {
-                SetTransformPosition(position);
-            }
         }
         public void OnWarpExit()
         {
             if (shinespark.SparkState != ShinesparkState.Spark && !enabled)
                 enabled = true;
+            UnFreezeRigidbody();
             inputHandler.EnablePause(true);
             inputHandler.EnableHandcannon(true);
-            Rigid.bodyType = RigidbodyType2D.Dynamic;
         }
         private void FrontIdle(Vector2 position)
         {
             jumpController.StopJump();
             jumpController.SetGround();
             ResetState();
-            SetTransformPosition(position);
+            SetPosition(position);
             inputHandler.EnablePlayerInputs(false);
         }
         public void AfterShinespark()
@@ -307,9 +310,9 @@ namespace MetroidDX.Player
             }
             enabled = true;
         }
-        IEnumerator StopSaveAnimation(float time)
+        public void StopSaveAnimation()
         {
-            yield return new WaitForSecondsRealtime(time);
+            UnFreezeRigidbody();
             GroundState = GroundState.Stand;
             inputHandler.EnableAll(true);
             Time.timeScale = 1;
@@ -455,9 +458,10 @@ namespace MetroidDX.Player
             AnimStates();
             anim.SetFloat(AnimatorHashes.Param_AnimSpeed, 1);
         }
-        public void SetTransformPosition(Vector2 vector, bool ignoreSpriteAnchor = true)
+        public void SetPosition(Vector2 vector, bool ignoreSpriteAnchor = true)
         {
-            transform.position = ignoreSpriteAnchor ? vector : vector - Vector2.up * spriteRenderer.bounds.extents.y;
+            var position = ignoreSpriteAnchor ? vector : vector - Vector2.up * spriteRenderer.bounds.extents.y;
+            transform.position = position;
         }
 
         public void RestoreValuesAfterHit()
@@ -495,14 +499,12 @@ namespace MetroidDX.Player
         {
             this.enabled = true;
             inputHandler.EnablePlayerInputs(true);
-            Rigid.bodyType = RigidbodyType2D.Dynamic;
         }
         private void StopMovement()
         {
             ResetCurrentSpeed();
             xInput = yInput = 0;
             inputHandler.EnablePlayerInputs(false);
-            Rigid.bodyType = RigidbodyType2D.Static;
             this.enabled = false;
         }
         public void CatchByEnemy(bool c)
@@ -548,12 +550,11 @@ namespace MetroidDX.Player
         public void EnableAfterMainScene(bool newGame, float appearenceClipDuration)
         {
             groundChecker.enabled = false;
+            Rigid.WakeUp();
             GroundState = GroundState.Save;
             anim.SetBool(AnimatorHashes.Param_Save, true);
             string animation = newGame ? "Saved" : "Save";
             anim.Play(animation, 0, 0);
-            Rigid.bodyType = RigidbodyType2D.Dynamic;
-            StartCoroutine(StopSaveAnimation(appearenceClipDuration));
         }
         public void StopRun() => targetSpeed = IsMoving ? regularSpeed : 0;
         public void ApplyStun() => StartCoroutine(nameof(WaitForLandOnGroundAfterHurt));
@@ -657,32 +658,28 @@ namespace MetroidDX.Player
 
             AimUpOnAir();
         }
-
-        private void DoAngleAim(int v)
+        void AimingKeyPressCheck()
         {
-            if (IsMorphballed)
+            if (IsMorphballed && !hasGroundAbove)
             {
-                if (!hasGroundAbove)
-                {
-                    if (isGrounded)
-                        CancelHorizontalDelayed();
-                    HandleCrouchAnim(true);
-                }
-
-                if (v == 1) aim.DoAngleAimUp();
-                else aim.DoAngleAimDown();
+                if (isGrounded)
+                    CancelHorizontalDelayed();
+                HandleCrouchAnim(true);
                 return;
             }
-            else if (v == 1)
+        }
+        void AimingFrameCheck(int value)
+        {
+            if (IsMorphballed && !hasGroundAbove)
+                return;
+
+            if (value == 1)
             {
                 bool angleAimUp = aim.DoAngleAimUp();
                 if (angleAimUp) shinespark.TryAngleShinespark(LeftLook, anim);
             }
-            else
-            {
+            else if (value == -1)
                 aim.DoAngleAimDown();
-            }
-
         }
         private void CrouchOnSpeedBooster()
         {
@@ -728,6 +725,8 @@ namespace MetroidDX.Player
         }
         private void HandleCrouchAnim(bool standUp, bool twice = false)
         {
+            if (InTransition)
+                return;
             switch (GroundState)
             {
                 case GroundState.Morphball:
@@ -774,10 +773,7 @@ namespace MetroidDX.Player
         private void HorizontalMovement()
         {
             if (IsCrouched && hasGroundAbove)
-            {
-                UpdateOrientation();
                 return;
-            }
 
             if ((IsCrouched && !InTransition) || NextState == GroundState.Crouched)
             {
@@ -796,11 +792,8 @@ namespace MetroidDX.Player
                 if (LeftLook && xInput < 0) OnLeft(false);
                 else if (!LeftLook && xInput > 0) OnLeft(true);
             }
-            else
-                UpdateOrientation();
 
             shinespark.TryHorizontalShinespark(xInput, anim);
-
         }
         public void OnVerticalStart(InputAction.CallbackContext context)
         {
@@ -843,7 +836,8 @@ namespace MetroidDX.Player
         {
             if (morphShield.IsShieldActivated || IsLanding)
                 return;
-            DoAngleAim(1);
+            AimingKeyPressCheck();
+            aim.DoAngleAimUp();
         }
         public void OnAngleAimUpCancel(InputAction.CallbackContext context)
         {
@@ -853,7 +847,8 @@ namespace MetroidDX.Player
         {
             if (morphShield.IsShieldActivated || IsLanding)
                 return;
-            DoAngleAim(-1);
+            AimingKeyPressCheck();
+            aim.DoAngleAimDown();
         }
         public void OnAngleAimDownCancel(InputAction.CallbackContext context)
         {
@@ -882,7 +877,6 @@ namespace MetroidDX.Player
             moonWalkActivated = false;
             moonwalkSpeedDecreaser = 1;
             GroundState = GroundState.Stand;
-            UpdateOrientation();
         }
         void UpdateOrientation()
         {

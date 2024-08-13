@@ -81,7 +81,7 @@ namespace MetroidDX.Player
         public Vector2 GetHurtboxMid()
         {
             float centerX = Collider.bounds.center.x;
-            float minY = Collider.bounds.min.y + .016f;
+            float minY = Collider.bounds.min.y;
             return new(centerX, minY);
         }
     }

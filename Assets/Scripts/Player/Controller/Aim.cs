@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 namespace MetroidDX.Player
 {
@@ -11,10 +10,8 @@ namespace MetroidDX.Player
         public bool IsAiming => AngleAimState != AngleAim.None || aimUpDown != 0;
         public int aimUpDown { get; private set; }
         public int angleAim { get; private set; }
-        private Action CheckAimUp;
-        public Aim(Action CheckAimUp)
+        public Aim()
         {
-            this.CheckAimUp = CheckAimUp;
         }
         public void StopAim() => aimUpDown = 0;
         public void DoAimUp() => aimUpDown = 1;
@@ -66,7 +63,6 @@ namespace MetroidDX.Player
                 AngleAimState = AngleAim.Both;
                 angleAim = 0;
                 DoAimUp();
-                CheckAimUp();
             }
         }
         public void AngleAimDown()
@@ -78,7 +74,6 @@ namespace MetroidDX.Player
                 AngleAimState = AngleAim.Both;
                 angleAim = 0;
                 DoAimUp();
-                CheckAimUp();
             }
         }
         public void AngleAimDownCanceled()

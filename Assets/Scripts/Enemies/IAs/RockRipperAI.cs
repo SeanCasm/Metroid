@@ -12,7 +12,7 @@ namespace MetroidDX.Enemies
         {
             base.Update();
             if (playerTransform != null && !playerTransform.IsMoving)
-                playerTransform.SetTransformPosition(transform.position);
+                playerTransform.SetPosition(transform.position);
         }
         private void OnCollisionEnter2D(Collision2D other)
         {

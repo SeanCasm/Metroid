@@ -45,12 +45,12 @@ namespace MetroidDX.Game.Scenario
                 if (playerOnRight && pCont.LeftLook)
                 {
                     armRight.SetActive(true);
-                    pCont.SetTransformPosition(new Vector3(groundPivotR.position.x, playerYPosition));
+                    pCont.SetPosition(new Vector3(groundPivotR.position.x, playerYPosition));
                 }
                 else if (playerOnLeft && !pCont.LeftLook)
                 {
                     armLeft.SetActive(true);
-                    pCont.SetTransformPosition(new Vector3(groundPivotL.position.x, playerYPosition));
+                    pCont.SetPosition(new Vector3(groundPivotL.position.x, playerYPosition));
                 }
 
                 pCont.ResetState();
