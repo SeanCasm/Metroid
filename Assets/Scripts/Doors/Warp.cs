@@ -2,7 +2,6 @@
 using MetroidDX.Events;
 using MetroidDX.Game.UI;
 using MetroidDX.Game.UI.Animations;
-using MetroidDX.GameInput;
 using MetroidDX.Player;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -51,8 +50,6 @@ namespace MetroidDX.Game.Interactable
                     return;
                 sounds.audioMixer.GetFloat(Utilities.volumeMixerName, out volume);
                 sounds.audioMixer.SetFloat(Utilities.volumeMixerName, -80);
-                Pause.current.Disable();
-                HandCannonInput.instance.Disable();
                 Time.timeScale = 0;
                 var newPosition = TeleportPlayer();
                 bool isLookingDown = transform.parent.eulerAngles.z == -90;
@@ -85,8 +82,6 @@ namespace MetroidDX.Game.Interactable
                 {
                     Time.timeScale = 1;
                     sounds.audioMixer.SetFloat(Utilities.volumeMixerName, volume);
-                    Pause.current.Enable();
-                    HandCannonInput.instance.Enable();
                     playerController.OnWarpExit();
                     GameEvents.instance.CameraSlideCompleted();
                 }

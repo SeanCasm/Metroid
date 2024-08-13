@@ -15,6 +15,7 @@ namespace MetroidDX.Player
         [SerializeField] MetroidDX.Game.Scenes.GameScene gameScene;
         [SerializeField] UnityEvent deathStart;
         [SerializeField] AudioClip deathClip;
+        [SerializeField] InputHandler inputHandler;
         bool isPlayingDeathAnimation;
         SpriteRenderer spriteRenderer;
         Suit currentSuit;
@@ -30,10 +31,7 @@ namespace MetroidDX.Player
         private void StartAnimation()
         {
             deathStart?.Invoke();
-
-            PlayerControllerInput.instance.Disable();
-            Pause.current.Disable();
-            HandCannonInput.instance.Disable();
+            inputHandler.EnableAll(false);
 
             GameObject parent = transform.parent.gameObject;
             Vector3 newPos = parent.transform.position;

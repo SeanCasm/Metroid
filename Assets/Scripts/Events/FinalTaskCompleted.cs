@@ -15,7 +15,7 @@ namespace MetroidDX.Events
         [SerializeField] GameObject powerBomb, explosion;
         [SerializeField] DestroyableObjectRegister[] objectsToDestroy;
         [SerializeField] ExplosionConfig explosionConfig;
-        private Collider2D playerHitbox;
+
         public void OnCompletedTask()
         {
             StartCoroutine(nameof(DestroyCore));

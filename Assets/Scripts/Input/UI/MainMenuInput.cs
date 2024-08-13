@@ -7,11 +7,12 @@ namespace MetroidDX.GameInput
     {
         [SerializeField] SettingsMenu settingsMenu;
         [SerializeField] MainMenu mainMenu;
+        [SerializeField] BaseGameInput baseGameInput;
         [SerializeField] UnityEngine.Events.UnityEvent onDifficultBack;
         InputActionMap am;
         private void OnEnable()
         {
-            am = BaseGameInput.current.GetActionMap("MainMenu");
+            am = baseGameInput.GetActionMap("MainMenu");
             am.Enable();
             am.FindAction("Cancel").started += OnCancel;
         }

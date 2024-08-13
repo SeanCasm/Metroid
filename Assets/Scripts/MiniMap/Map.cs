@@ -22,6 +22,7 @@ public class Map : MonoBehaviour
     [SerializeField] TextMeshProUGUI zoneNameField;
     [SerializeField] Tilemap mapTilemap;
     [SerializeField] Transform marker;
+    [SerializeField] BaseGameInput baseGameInput;
     [Header("Cameras")]
     [SerializeField] CinemachineVirtualCamera mapVCAM;
     [SerializeField] Camera mapMainCam;
@@ -45,7 +46,7 @@ public class Map : MonoBehaviour
     private void OnEnable()
     {
         GameEvents.instance.OnMapTerminalCompleted += Button_Enable;
-        am = BaseGameInput.current.GetActionMap("Map");
+        am = baseGameInput.GetActionMap("Map");
         EnableActions();
     }
     private void OnDisable()

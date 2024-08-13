@@ -53,7 +53,6 @@ namespace MetroidDX.Player
         }
         private void StartCrystalFlash()
         {
-            HandCannonInput.instance.Disable();
             crystalFlashStart?.Invoke();
             playerController.OnCrystalFlash();
             playerHealth.Invulnerable = true;
@@ -82,8 +81,6 @@ namespace MetroidDX.Player
                 yield return null;
             }
             yield return new WaitForSeconds(1f);
-            PlayerControllerInput.instance.Enable();
-            HandCannonInput.instance.Enable();
             playerController.AfterCrystalFlash();
             crystalFlashEnd?.Invoke();
             playerHealth.Invulnerable = false;

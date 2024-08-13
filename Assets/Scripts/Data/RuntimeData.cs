@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using MetroidDX.Events;
-using MetroidDX.Game.Map;
+using MetroidDX.Player;
 using MetroidDX.Scriptables;
 using UnityEngine;
 
@@ -14,7 +14,7 @@ namespace MetroidDX.Data
         public int CurrentSlot { get; private set; }
         public CurrentZone Scenario { get; set; }
         public Vector2 Position { get; set; }
-        public List<int> Tasks { get; private set; } = new();
+        public List<TaskStatus> CompletedTasks { get; private set; } = new();
         public Dictionary<int, bool> InteractableObjects { get; private set; } = new();
         public List<int> Destroyables { get; private set; } = new();
         public bool IsFinalMissionCompleted { get; set; }
@@ -39,7 +39,7 @@ namespace MetroidDX.Data
 
             return false;
         }
-        public void AddTask(int taskId) => Tasks.Add(taskId);
+        public void AddTask(TaskStatus task) => CompletedTasks.Add(task);
         public void AddElementDestroyed(int id) => Destroyables.Add(id);
         public bool HasElementDestroyed(int id) => Destroyables.Contains(id);
         private void Awake()
@@ -51,7 +51,9 @@ namespace MetroidDX.Data
             }
             else
             {
-                Destroy(this);
+                Destroy(instance.gameObject);
+                instance = this;
+                DontDestroyOnLoad(this);
             }
         }
         private void OnEnable()
@@ -70,7 +72,7 @@ namespace MetroidDX.Data
         {
             Destroyables = gameData.destroyables;
             InteractableObjects = gameData.interactableObjects;
-            Tasks = gameData.tasks;
+            CompletedTasks = gameData.tasks;
             IsFinalMissionCompleted = gameData.IsFinalMission;
             Position = new Vector2(gameData.position[0], gameData.position[1]);
         }

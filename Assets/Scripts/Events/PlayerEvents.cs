@@ -15,7 +15,17 @@ namespace MetroidDX.Events
         public event Action<bool, ISlowable[]> OnGravitySelected;
         private void Awake()
         {
-            current = this;
+            if (current == null)
+            {
+                current = this;
+                DontDestroyOnLoad(this);
+            }
+            else
+            {
+                Destroy(current.gameObject);
+                current = this;
+                DontDestroyOnLoad(this);
+            }
         }
         public void Vulnerable()
         {

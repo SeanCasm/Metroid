@@ -118,7 +118,8 @@ namespace MetroidDX.Player
         }
         private void OnDestroy()
         {
-            Destroy(ghost.gameObject);
+            if (ghost)
+                Destroy(ghost.gameObject);
         }
         private void OnWallJump()
         {

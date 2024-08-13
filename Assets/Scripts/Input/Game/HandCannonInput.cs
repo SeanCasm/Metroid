@@ -6,14 +6,13 @@ namespace MetroidDX.GameInput
 {
     public class HandCannonInput : MonoBehaviour
     {
-        public static HandCannonInput instance;
+        [SerializeField] BaseGameInput baseGameInput;
         InputActionMap am;
         HandCannon handCannon;
         bool fireIsLocked;
         private void Awake()
         {
-            instance = this;
-            am = BaseGameInput.current.GetActionMap("HandCannon");
+            am = baseGameInput.GetActionMap("HandCannon");
             handCannon = FindObjectOfType<HandCannon>();
             Disable();
         }
@@ -25,7 +24,7 @@ namespace MetroidDX.GameInput
             am.FindAction("Fire").performed += handCannon.OnFirePerform;
             am.FindAction("Fire").canceled += handCannon.OnFireCancel;
         }
-        private void OnDisable()
+        public void UnsubscribeInputActions()
         {
             am.FindAction("Tab").started -= handCannon.OnTabStart;
             am.FindAction("Tab").performed -= handCannon.OnTabPerform;

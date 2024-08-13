@@ -6,6 +6,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using MetroidDX.Data;
 using MetroidDX.Scriptables;
+using MetroidDX.Player;
 
 namespace MetroidDX.Game
 {
@@ -14,20 +15,24 @@ namespace MetroidDX.Game
     /// </summary>
     public class TaskMenu : MonoBehaviour, IDataLoader
     {
-        public static TaskMenu instance;
-        [SerializeField] List<Task> tasks = new();
+        [SerializeField] List<Task> tasksScriptables = new();
         [Header("UI")]
         [SerializeField] GameObject buttonSample;
         [SerializeField] TextMeshProUGUI missionName, description;
         private Dictionary<string, Button> tasksButtons = new();
+        TaskStatus[] taskStatus;
         private void Start()
         {
-            instance = this;
-            tasks = tasks.OrderBy(t => t.listOrder).ToList();
-            for (int i = 0; i < tasks.Count; i++)
+            tasksScriptables = tasksScriptables.OrderBy(t => t.listOrder).ToList();
+            CreateDefaultButtons(tasksScriptables);
+            CreateTaskStatus(tasksScriptables);
+        }
+        void CreateDefaultButtons(List<Task> tasksScriptables)
+        {
+            for (int i = 0; i < tasksScriptables.Count; i++)
             {
                 int index = i;
-                string name = tasks[index].missionName;
+                string name = tasksScriptables[index].missionName;
                 GameObject newButton = Instantiate(buttonSample, Vector2.zero, Quaternion.identity, buttonSample.transform.parent);
                 var eventTrigger = newButton.GetComponent<EventTrigger>();
 
@@ -37,58 +42,62 @@ namespace MetroidDX.Game
                     data =>
                     {
                         missionName.text = name;
-                        description.text = tasks[index].description;
+                        description.text = tasksScriptables[index].description;
                     }
                 );
                 eventTrigger.triggers.Add(entry);
                 Button button = newButton.GetComponent<Button>();
-                bool interactable = tasks[index].current;
-                button.interactable = interactable;
-                newButton.GetChild(0).GetComponent<Image>().sprite = tasks[index].icon;
+                button.interactable = false;
+                newButton.GetChild(0).GetComponent<Image>().sprite = tasksScriptables[index].icon;
                 var textMesh = newButton.GetChild(1).GetComponent<TextMeshProUGUI>();
-                if (interactable)
-                    textMesh.text = name;
-                else
-                    textMesh.text = "???";
+                textMesh.text = "???";
                 newButton.SetActive(true);
                 tasksButtons.Add(name, button);
                 if (tasksButtons.Count == 1)
                     newButton.AddComponent(typeof(FirstSelect));
             }
         }
-        private void UnlockTask(Task task)
+        void CreateTaskStatus(List<Task> tasksScriptables)
         {
-            Button b = tasksButtons[task.missionName];
-            b.interactable = true;
-            b.gameObject.GetChild(0).GetComponent<Image>().sprite = task.icon;
-            var textMesh = b.gameObject.GetChild(1).GetComponent<TextMeshProUGUI>();
-            textMesh.text = task.missionName;
+            taskStatus = new TaskStatus[tasksScriptables.Count];
+            for (int i = 0; i < taskStatus.Length; i++)
+            {
+                taskStatus[i] = new TaskStatus(tasksScriptables[i]);
+            }
+            taskStatus[0].SetCurrentTask();
+            UnlockTask(taskStatus[0]);
         }
-        public void UpdateTask(Task task)
+        private void UnlockTask(TaskStatus task)
         {
-            string missionName = task.missionName;
-            Task t = tasks.First(x => x.missionName == missionName);
-            t.completed = true;
-
-            if (task.final)
+            Button b = tasksButtons[task.TaskName];
+            b.interactable = true;
+            var textMesh = b.gameObject.GetChild(1).GetComponent<TextMeshProUGUI>();
+            textMesh.text = task.TaskName;
+        }
+        public void UpdateTask(string missionName)
+        {
+            var t = taskStatus.FirstOrDefault(x => x.TaskName == missionName);
+            AddToRuntime(t);
+            if (t.IsFinalMission)
                 return;
 
-            Task next = tasks.First(x => x.dependsOf != null && x.dependsOf.missionName == missionName);
-            next.current = true;
-            UnlockTask(next);
+            var nextTask = tasksScriptables.First(x => x.dependsOf != null && x.dependsOf.missionName == missionName);
+            var nextStatus = taskStatus.FirstOrDefault(x => x.TaskName == nextTask.missionName);
+            nextStatus.SetCurrentTask();
+            UnlockTask(nextStatus);
         }
-
+        void AddToRuntime(TaskStatus relatedTask)
+        {
+            relatedTask.CompleteTask();
+            RuntimeData.instance.AddTask(relatedTask);
+        }
         public void LoadDefaultData(BaseData baseData)
         {
         }
 
         public void LoadFromSaveFileData(PersistentData data)
         {
-            data.tasks?.ForEach(t =>
-           {
-               Task loadedTask = tasks.First(task => task.id == t);
-               UpdateTask(loadedTask);
-           });
+            data.tasks?.ForEach(t => UpdateTask(t.TaskName));
         }
     }
 }

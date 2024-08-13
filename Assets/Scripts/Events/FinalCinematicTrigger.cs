@@ -21,7 +21,7 @@ namespace MetroidDX.Events
             if (other.CompareTag(Utilities.playerTag))
             {
                 base.UpdateTaskUI();
-                Pause.current.PauseInputs();
+                FindObjectOfType<Pause>().PauseInputs();
                 var i = other.GetComponentInParent<PlayerInventory>();
                 var h = other.GetComponentInParent<HandCannon>();
                 int count = i.GetCollectedItemsCount() + i.Reserves.Count - h.InitialAmmunitionsSelected;

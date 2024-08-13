@@ -32,6 +32,7 @@ namespace MetroidDX.Player
         [SerializeField] PlayerRunningController runningController;
         [SerializeField] GameObject impactSoundPrefab;
         [SerializeField] UnityEvent onShinesparkActivated;
+        [SerializeField] PlayerControllerInput playerInput;
         GroundCheck groundCheck = null;
         Coroutine burnCoroutine;
         Ghost ghost;
@@ -85,7 +86,8 @@ namespace MetroidDX.Player
 
         private void OnDestroy()
         {
-            Destroy(ghost.gameObject);
+            if (ghost.gameObject != null)
+                Destroy(ghost.gameObject);
         }
         private void StartTail()
         {
@@ -164,7 +166,6 @@ namespace MetroidDX.Player
         private void DisableShinespark()
         {
             SparkState = ShinesparkState.None;
-            PlayerControllerInput.instance.Enable();
             playerController.AfterShinespark();
             enabled = false;
         }
@@ -193,7 +194,7 @@ namespace MetroidDX.Player
             powerState.currentPower = PowerState.Shinespark;
             CancelInvoke(nameof(AbortHyperJump));
             playerController.enabled = false;
-            PlayerControllerInput.instance.Disable();
+            playerInput.Disable();
             rb.gravityScale = 0;
             onShinesparkActivated?.Invoke();
             StartTail();

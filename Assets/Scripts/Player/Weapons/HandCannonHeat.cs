@@ -5,7 +5,7 @@ namespace MetroidDX.Player
 {
     public class HandCannonHeat : MonoBehaviour
     {
-        [SerializeField] float heatPoints;
+        [SerializeField, Range(0, 1)] float heatPoints;
         private void OnEnable()
         {
             GameEvents.instance.OverheatUpdate(heatPoints);

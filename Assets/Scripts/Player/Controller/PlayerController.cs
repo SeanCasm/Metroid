@@ -1,11 +1,10 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using MetroidDX.GameInput;
 using MetroidDX.Events;
 using UnityEngine.InputSystem.Interactions;
-using MetroidDX.Game.UI;
 using System;
+using MetroidDX.GameInput;
 namespace MetroidDX.Player
 {
     public class PlayerController : MonoBehaviour, ISlowable
@@ -27,6 +26,8 @@ namespace MetroidDX.Player
         [SerializeField] GroundChecker groundChecker;
         [SerializeField] PlayerRunningController speedbooster;
         [SerializeField] MorphShield morphShield;
+        [SerializeField] InputHandler inputHandler;
+        [SerializeField] PlayerControllerInput controllerInput;
         private float currentSpeed, targetSpeed, maxSpeed;
         private float yInput = 0, xInput = 0, lastXInput;
         private float movementSlow = 1;
@@ -68,6 +69,10 @@ namespace MetroidDX.Player
         {
             PlayerEvents.current.OnKeyDown -= CheckCrystalFlashConditions;
             PlayerEvents.current.OnPlayerDeathStart -= OnDeath;
+        }
+        private void OnDestroy()
+        {
+            controllerInput.UnsubscribeInputActions();
         }
 
         void Update()
@@ -199,9 +204,7 @@ namespace MetroidDX.Player
         }
         public void ElevatorExit()
         {
-            Pause.current.Enable();
-            PlayerControllerInput.instance.Enable();
-            HandCannonInput.instance.Enable();
+            inputHandler.EnableAll(true);
             anim.speed = 1;
         }
         private void SetGroundStateSave(Vector2 position)
@@ -224,15 +227,13 @@ namespace MetroidDX.Player
             Rigid.gravityScale = 0;
             groundChecker.Disable();
             enabled = false;
-            PlayerControllerInput.instance.Disable();
-            HandCannonInput.instance.Disable();
+            inputHandler.EnablePlayerInputs(false);
         }
         public void OnMorphPipelineOut()
         {
             groundChecker.Enable();
             enabled = true;
-            PlayerControllerInput.instance.Enable();
-            HandCannonInput.instance.Enable();
+            inputHandler.EnablePlayerInputs(true);
             Rigid.gravityScale = CurrentGravityForce;
             GetComponentInChildren<Collider2D>().enabled = true;
         }
@@ -247,6 +248,8 @@ namespace MetroidDX.Player
         public void OnWarpEnter()
         {
             ResetRigidVelocity();
+            inputHandler.EnablePause(false);
+            inputHandler.EnableHandcannon(false);
             Rigid.bodyType = RigidbodyType2D.Static;
             CurrentGravityForce = movementSlow = 1;
             enabled = false;
@@ -267,6 +270,8 @@ namespace MetroidDX.Player
         {
             if (shinespark.SparkState != ShinesparkState.Spark && !enabled)
                 enabled = true;
+            inputHandler.EnablePause(true);
+            inputHandler.EnableHandcannon(true);
             Rigid.bodyType = RigidbodyType2D.Dynamic;
         }
         private void FrontIdle(Vector2 position)
@@ -275,8 +280,7 @@ namespace MetroidDX.Player
             jumpController.SetGround();
             ResetState();
             SetTransformPosition(position);
-            PlayerControllerInput.instance.Disable();
-            HandCannonInput.instance.Disable();
+            inputHandler.EnablePlayerInputs(false);
         }
         public void AfterShinespark()
         {
@@ -286,6 +290,7 @@ namespace MetroidDX.Player
             ResetRigidVelocity();
             anim.Rebind();
             AnimStates();
+            inputHandler.EnablePlayerControllerInput(true);
             handCannon.TryResetAfterPlayerHurt();
             StartCoroutine(InputListenerAfterShinespark());
         }
@@ -306,9 +311,7 @@ namespace MetroidDX.Player
         {
             yield return new WaitForSecondsRealtime(time);
             GroundState = GroundState.Stand;
-            Pause.current.Enable();
-            PlayerControllerInput.instance.Enable();
-            HandCannonInput.instance.Enable();
+            inputHandler.EnableAll(true);
             Time.timeScale = 1;
             anim.updateMode = AnimatorUpdateMode.Normal;
         }
@@ -395,7 +398,7 @@ namespace MetroidDX.Player
 
         public void ApplyDamageState(PlayerDamageInfo knockbackInfo)
         {
-            PlayerControllerInput.instance.Disable();
+            inputHandler.EnablePlayerControllerInput(false);
             handCannon.DisableInputWhilePlayerHurt();
             Status = Status.Hurt;
             ResetRigidVelocity();
@@ -419,14 +422,14 @@ namespace MetroidDX.Player
         }
         public void OnCrystalFlash()
         {
-            PlayerControllerInput.instance.Disable();
-
+            inputHandler.EnablePlayerInputs(false);
             Status = Status.CrystalFlash;
             transform.position += Vector3.up * .2f;
         }
         public void AfterCrystalFlash()
         {
             Status = Status.Normal;
+            inputHandler.EnablePlayerInputs(true);
             if (hasGroundAbove)
                 GroundState = GroundState.Morphball;
 
@@ -460,7 +463,7 @@ namespace MetroidDX.Player
         public void RestoreValuesAfterHit()
         {
             Status = Status.Normal;
-            PlayerControllerInput.instance.Enable();
+            inputHandler.EnablePlayerControllerInput(true);
             handCannon.TryResetAfterPlayerHurt();
             enabled = true;
             Rigid.gravityScale = CurrentGravityForce;
@@ -491,16 +494,14 @@ namespace MetroidDX.Player
         private void EnableMovement()
         {
             this.enabled = true;
-            PlayerControllerInput.instance.Enable();
-            HandCannonInput.instance.Enable();
+            inputHandler.EnablePlayerInputs(true);
             Rigid.bodyType = RigidbodyType2D.Dynamic;
         }
         private void StopMovement()
         {
             ResetCurrentSpeed();
             xInput = yInput = 0;
-            PlayerControllerInput.instance.Disable();
-            HandCannonInput.instance.Disable();
+            inputHandler.EnablePlayerInputs(false);
             Rigid.bodyType = RigidbodyType2D.Static;
             this.enabled = false;
         }
@@ -703,7 +704,7 @@ namespace MetroidDX.Player
             targetSpeed = regularSpeed;
             speedbooster.ResetTimer();
             if (Time.timeScale > 0) HorizontalMovement();
-            else PlayerControllerInput.instance.AddToUnscaledActions(2, HorizontalMovement);
+            else controllerInput.AddToUnscaledActions(2, HorizontalMovement);
         }
         public void OnHorizontalCancel(InputAction.CallbackContext context)
         {
@@ -712,7 +713,7 @@ namespace MetroidDX.Player
             targetSpeed = 0;
             speedbooster.ResetTimer();
             if (Time.timeScale > 0) CancelHorizontalDelayed();
-            else PlayerControllerInput.instance.AddToUnscaledActions(0, CancelHorizontalDelayed);
+            else controllerInput.AddToUnscaledActions(0, CancelHorizontalDelayed);
         }
 
         void CancelHorizontalDelayed()
@@ -808,7 +809,7 @@ namespace MetroidDX.Player
                 return;
 
             if (Time.timeScale > 0) StartedAction();
-            else PlayerControllerInput.instance.AddToUnscaledActions(3, StartedAction);
+            else controllerInput.AddToUnscaledActions(3, StartedAction);
 
             void StartedAction()
             {
@@ -822,7 +823,7 @@ namespace MetroidDX.Player
                 return;
             yInput = (int)context.ReadValue<float>();
             if (Time.timeScale > 0) CanceledAction();
-            else PlayerControllerInput.instance.AddToUnscaledActions(1, CanceledAction);
+            else controllerInput.AddToUnscaledActions(1, CanceledAction);
 
             void CanceledAction()
             {

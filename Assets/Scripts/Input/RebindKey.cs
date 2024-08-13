@@ -11,6 +11,7 @@ namespace MetroidDX.Game.UI
         [SerializeField] bool keyboardKey = true;
         [SerializeField] int compositeIndex, compositeIndexUI = -1;
         [SerializeField] InputActionReference[] duplicates;
+        [SerializeField] BaseGameInput baseGameInput;
         public InputActionReference actionReference;
         private RebindingOperation rebindingOperation;
         private bool binding, prevDisabled;
@@ -118,7 +119,7 @@ namespace MetroidDX.Game.UI
 
             rebindingOperation.Dispose();
             EnableInputText(false);
-            BaseGameInput.current.SaveBindings();
+            baseGameInput.SaveBindings();
         }
         public void RemoveRebindsAndUpdateDisplay()
         {

@@ -67,7 +67,7 @@ namespace MetroidDX.Game.Interactable
             anim.SetTrigger("Start");
             if (audioSource.clip != null)
                 audioSource.Play();
-            Pause.current.Disable();
+            FindObjectOfType<Pause>().Disable();
             RuntimeData.instance.Position = (Vector2)spawn.position;
             SaveSystem.SavePlayerSlot(
                 p.GetComponent<PlayerInventory>(),

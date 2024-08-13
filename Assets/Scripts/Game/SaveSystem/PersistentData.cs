@@ -10,7 +10,7 @@ namespace MetroidDX.Data
         public readonly float[] position = new float[2];
         public readonly string actualRoom, selectedBeam = "small_beam";
         public readonly List<int> reserves = new();
-        public readonly List<int> tasks = new();
+        public readonly List<TaskStatus> tasks = new();
         public readonly Dictionary<string, Ammunition> ammunition = new();
         public readonly Dictionary<string, ItemStatusOnInventory> items = new();
         public readonly Dictionary<int, bool> interactableObjects = new();
@@ -45,7 +45,7 @@ namespace MetroidDX.Data
             position[0] = RuntimeData.instance.Position.x;
             position[1] = RuntimeData.instance.Position.y;
 
-            tasks = RuntimeData.instance.Tasks;
+            tasks = RuntimeData.instance.CompletedTasks;
         }
 
     }

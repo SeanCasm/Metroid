@@ -21,6 +21,8 @@ namespace MetroidDX.Game.UI
         [Tooltip("Amount of speed for characters to be printed in UI message")]
         [SerializeField] float charSpeed;
         [SerializeField] NotesMenu notesMenu;
+        [SerializeField] Pause pause;
+        [SerializeField] BaseGameInput baseGameInput;
         InputActionMap messageInputAction;
         private Animator animator;
         ItemInfo itemCollected;
@@ -29,7 +31,7 @@ namespace MetroidDX.Game.UI
         private void OnEnable()
         {
             PlayerEvents.current.OnPlayerDeathStart += HideMessage;
-            messageInputAction = BaseGameInput.current.GetActionMap("Message");
+            messageInputAction = baseGameInput.GetActionMap("Message");
             messageInputAction.FindAction("Submit").started += OnSubmit;
             messageInputAction.Enable();
         }
@@ -70,8 +72,8 @@ namespace MetroidDX.Game.UI
         void OpenMoreInfo(ItemInfo item)
         {
             infoAvailable = false;
-            Pause.current.PauseGame(PauseType.Menu);
-            Pause.current.OpenNotes();
+            pause.PauseGame(PauseType.Menu);
+            pause.OpenNotes();
             notesMenu.ShowItem(item);
             animator.Rebind();
             StopAllCoroutines();

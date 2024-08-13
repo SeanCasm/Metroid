@@ -2,19 +2,19 @@ using System.Collections;
 using MetroidDX.Events;
 using MetroidDX.GameInput;
 using UnityEngine;
+using UnityEngine.UI;
 namespace MetroidDX.Game.UI
 {
     public class OverHeatBar : MonoBehaviour
     {
-        [SerializeField] float resizeHorBarOverTime, maxBarSize;
-        private RectTransform progressHeatBar;
+        [SerializeField] HandCannonInput handCannonInput;
+        private Image heatBar;
         public bool IsOverheated { get; private set; }
-        Coroutine heatDecreaser;
-
-        #region Unity methods
+        bool recentlyShooting;
+        float decreaseFactor = 1;
         void Awake()
         {
-            progressHeatBar = GetComponent<RectTransform>();
+            heatBar = GetComponent<Image>();
         }
         private void OnEnable()
         {
@@ -26,34 +26,48 @@ namespace MetroidDX.Game.UI
         }
         IEnumerator DecreaseHeat()
         {
-            yield return new WaitForSeconds(1f);
-            while (progressHeatBar.sizeDelta.x > 0)
+            yield return new WaitForSeconds(.5f);
+            float decreaseRate = 0.25f / decreaseFactor;
+            while (heatBar.fillAmount > 0)
             {
-                yield return new WaitForSeconds(0.1f);
-                progressHeatBar.sizeDelta = new Vector2(progressHeatBar.sizeDelta.x - resizeHorBarOverTime, progressHeatBar.sizeDelta.y);
-            }
-            progressHeatBar.sizeDelta = new Vector2(0, progressHeatBar.sizeDelta.y);
-            if (IsOverheated)
-                HandCannonInput.instance.SetFire(true);
-            IsOverheated = false;
-        }
-        #endregion
-        public void AddHeatPoints(float heatPointsAmount)
-        {
-            if (!IsOverheated)
-            {
-                if (heatDecreaser != null)
-                    StopCoroutine(heatDecreaser);
-                heatDecreaser = StartCoroutine(DecreaseHeat());
-                progressHeatBar.sizeDelta = new Vector2(progressHeatBar.sizeDelta.x + heatPointsAmount, progressHeatBar.sizeDelta.y);
-                if (progressHeatBar.sizeDelta.x >= maxBarSize && !IsOverheated)
+                heatBar.fillAmount -= decreaseRate * Time.deltaTime;
+
+                if (heatBar.fillAmount <= 0.01f)
                 {
-                    HandCannonInput.instance.SetFire(false);
-                    progressHeatBar.sizeDelta = new Vector2(maxBarSize, progressHeatBar.sizeDelta.y);
-                    IsOverheated = true;
+                    heatBar.fillAmount = 0;
+                    break;
+                }
+                yield return null;
+                if (recentlyShooting)
+                {
+                    yield return new WaitForSeconds(.5f);
+                    recentlyShooting = false;
                 }
             }
+            decreaseFactor = 1;
+            if (IsOverheated)
+                handCannonInput.SetFire(true);
+            IsOverheated = false;
         }
-        public void ResetHeatBar() => progressHeatBar.sizeDelta = new Vector2(0, progressHeatBar.sizeDelta.y);
+
+        public void AddHeatPoints(float heatPointsAmount)
+        {
+            if (IsOverheated)
+            {
+                decreaseFactor = .75f;
+                return;
+            }
+            recentlyShooting = true;
+            if (heatBar.fillAmount == 0)
+                StartCoroutine(DecreaseHeat());
+
+            heatBar.fillAmount += heatPointsAmount;
+
+            if (heatBar.fillAmount >= 1 && !IsOverheated)
+            {
+                handCannonInput.SetFire(false);
+                IsOverheated = true;
+            }
+        }
     }
 }

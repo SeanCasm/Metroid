@@ -7,18 +7,10 @@ namespace MetroidDX.Scriptables
         public int id;
         public Task dependsOf;
         public Sprite icon;
-        public bool current;
-        public bool completed;
-        public bool final;
+        public bool isFinalMission;
         public string missionName;
         [Multiline(5)]
         public string description;
         public int listOrder;
-        public void IsCurrent()
-        {
-            if (dependsOf != null)
-                current = dependsOf.completed;
-            current = false;
-        }
     }
 }

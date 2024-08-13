@@ -20,7 +20,9 @@ namespace MetroidDX.Events
             }
             else
             {
-                Destroy(this);
+                Destroy(instance.gameObject);
+                instance = this;
+                DontDestroyOnLoad(this);
             }
         }
         public event Action<Vector3, Action, bool> OnDoorEnter;

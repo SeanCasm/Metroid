@@ -28,6 +28,7 @@ namespace MetroidDX.Player
         [SerializeField] PlayerInventory inventory;
         [SerializeField] float timeRunAiming;
         [SerializeField] AudioSource audioSource;
+        [SerializeField] HandCannonInput cannonInput;
         [SerializeField] UnityEvent onMorphStackSelected, onRegularStackSelected;
         private Ammunition ammunitionSelected = null;
         public string SelectedBeamName { get; private set; } = "small_beam";
@@ -41,7 +42,10 @@ namespace MetroidDX.Player
         public int InitialAmmunitionsSelected { get; set; }
         private string[] ammunitionKeysStack, morphAmmunitionKeysStack;
         public Dictionary<string, Ammunition> LimitedAmmo { get; private set; } = new();
-
+        private void OnDestroy()
+        {
+            cannonInput.UnsubscribeInputActions();
+        }
         void DisableAmmunitionSelectedAndSelectBeam(string newBeam)
         {
             UnselectCurrentAmmunition();
@@ -66,7 +70,7 @@ namespace MetroidDX.Player
         }
         public void CancelOnShinespark()
         {
-            HandCannonInput.instance.SetFire(false);
+            cannonInput.SetFire(false);
             FireMode = ShootMode.None;
             CancelInvoke(nameof(SetBeamCharge));
             Charge(false);
@@ -312,6 +316,8 @@ namespace MetroidDX.Player
                 case "plasma_beam":
                     if (isSelected)
                         DisableAmmunitionSelectedAndSelectBeam("plasma_beam");
+                    else
+                        DisableAmmunitionSelectedAndSelectBeam("small_beam");
                     break;
             }
         }
@@ -336,12 +342,12 @@ namespace MetroidDX.Player
         }
         public void DisableInputWhilePlayerHurt()
         {
-            HandCannonInput.instance.SetFire(false);
+            cannonInput.SetFire(false);
         }
         public void TryResetAfterPlayerHurt()
         {
             if (!overheatIndicator.IsOverheated)
-                HandCannonInput.instance.SetFire(true);
+                cannonInput.SetFire(true);
         }
         public void LoadDefaultData(BaseData baseData)
         {

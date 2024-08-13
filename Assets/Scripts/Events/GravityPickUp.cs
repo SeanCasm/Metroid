@@ -38,8 +38,6 @@ namespace MetroidDX.Events
 
                 var playerHealth = playerController.GetComponent<PlayerHealth>();
                 playerHealth.Invulnerable = true;
-                HandCannonInput.instance.Disable();
-                Pause.current.Disable();
                 StartCoroutine(StartAnimation(playerHealth));
             }
         }

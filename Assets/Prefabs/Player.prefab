@@ -551,6 +551,7 @@ MonoBehaviour:
           m_BoolArgument: 1
         m_CallState: 2
   deathClip: {fileID: 8300000, guid: 8e11eed89e5d3d3439166b0c816ac33b, type: 3}
+  inputHandler: {fileID: 8553946216605766622}
 --- !u!1 &6436884087972911931
 GameObject:
   m_ObjectHideFlags: 0
@@ -1300,6 +1301,7 @@ GameObject:
   - component: {fileID: 4939871578084194796}
   - component: {fileID: 2640435295784204089}
   - component: {fileID: 4358302221431023680}
+  - component: {fileID: 8553946216605766622}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -1347,6 +1349,8 @@ MonoBehaviour:
   groundChecker: {fileID: 210899528}
   speedbooster: {fileID: 4358302221431023680}
   morphShield: {fileID: 1969970727790979266}
+  inputHandler: {fileID: 8553946216605766622}
+  controllerInput: {fileID: 0}
 --- !u!50 &9101013206072337508
 Rigidbody2D:
   serializedVersion: 4
@@ -1627,6 +1631,7 @@ MonoBehaviour:
   inventory: {fileID: 210899527}
   timeRunAiming: 2
   audioSource: {fileID: 2259055733872770862}
+  cannonInput: {fileID: 0}
   onMorphStackSelected:
     m_PersistentCalls:
       m_Calls: []
@@ -1846,6 +1851,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  playerInput: {fileID: 0}
 --- !u!82 &2640435295784204089
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1961,6 +1967,21 @@ MonoBehaviour:
   speedLoop: {fileID: 8300000, guid: c777bc593431cb144a92fca16e62f232, type: 3}
   speedExecuted: {fileID: 8300000, guid: 6d0ee9e68b2b31648930e502e1691c81, type: 3}
   shinespark: {fileID: 4939871578084194796}
+--- !u!114 &8553946216605766622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8898891342960035920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b746f38b492f58a4b91c34d6841c9871, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  controllerInput: {fileID: 0}
+  pauseInput: {fileID: 0}
+  cannonInput: {fileID: 0}
 --- !u!1001 &2001887999255364951
 PrefabInstance:
   m_ObjectHideFlags: 0

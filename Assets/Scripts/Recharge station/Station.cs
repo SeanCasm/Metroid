@@ -19,6 +19,7 @@ namespace MetroidDX.Game.Scenario
         protected PlayerController pCont;
         protected Animator animator;
         protected float StartAudioLenght => refillStart.length;
+        InputHandler inputHandler;
         protected void Awake()
         {
             animator = GetComponent<Animator>();
@@ -36,8 +37,8 @@ namespace MetroidDX.Game.Scenario
 
                 if (!groundChecker.IsGrounded || !pCont.IsStanUp)
                     return;
-
-                DisableInputs();
+                inputHandler = pCont.GetComponent<InputHandler>();
+                DisableInputs(inputHandler);
                 bool playerOnRight = other.transform.position.x > transform.position.x;
                 bool playerOnLeft = other.transform.position.x < transform.position.x;
                 float playerYPosition = pCont.transform.position.y;
@@ -104,18 +105,14 @@ namespace MetroidDX.Game.Scenario
             audioSource.clip = refillEnd;
             audioSource.Play();
         }
-        private void DisableInputs()
+        private void DisableInputs(InputHandler inputHandler)
         {
-            PlayerControllerInput.instance.Disable();
-            HandCannonInput.instance.Disable();
-            Pause.current.Disable();
+            inputHandler.EnableAll(false);
         }
 
         protected void EnableInputs()
         {
-            PlayerControllerInput.instance.Enable();
-            Pause.current.Enable();
-            HandCannonInput.instance.Enable();
+            inputHandler.EnableAll(true);
         }
     }
 }

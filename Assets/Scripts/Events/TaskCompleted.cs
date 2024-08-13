@@ -1,4 +1,3 @@
-using MetroidDX.Data;
 using MetroidDX.Game;
 using MetroidDX.Game.UI;
 using MetroidDX.Scriptables;
@@ -9,12 +8,10 @@ namespace MetroidDX.Events
     public class TaskCompleted : MonoBehaviour
     {
         [SerializeField] Task relatedTask;
-
         public void UpdateTaskUI()
         {
-            TaskMenu.instance.UpdateTask(relatedTask);
+            FindObjectOfType<TaskMenu>().UpdateTask(relatedTask.missionName);
             MessageHandler.instance.SetMessage($"Mission '{relatedTask.missionName}' completed", relatedTask.icon, showInfoInput: false);
-            RuntimeData.instance.AddTask(relatedTask.id);
         }
     }
 }

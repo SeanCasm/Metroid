@@ -8,6 +8,7 @@ using System.Linq;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using System.Collections;
+using MetroidDX.GameInput;
 
 
 namespace MetroidDX.Game.UI
@@ -22,9 +23,20 @@ namespace MetroidDX.Game.UI
         [SerializeField] ItemSelectable sampleItemSelectableOnScene;
         [SerializeField] Transform itemListContainer;
         [SerializeField] Animator leftArrow, rightArrow;
-
+        [SerializeField] BaseGameInput baseGameInput;
         private ItemInfo.Group currentCategory;
         private Dictionary<ItemInfo.Group, List<ItemSelectable>> currentGroupedItems = new();
+        private InputActionMap notesActions;
+        public void EnableInputs()
+        {
+            notesActions = baseGameInput.GetActionMap("Notes");
+            notesActions.FindAction("Navigation").started += OnNavigation;
+        }
+        public void DisableInputs()
+        {
+            notesActions.FindAction("Navigation").started -= OnNavigation;
+            notesActions.Disable();
+        }
         private void Init()
         {
             PopulateItemListPage();
