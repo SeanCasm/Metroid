@@ -185,19 +185,18 @@ namespace MetroidDX.Player
         }
         public void OnPlayerHurt()
         {
-            powerState.GetOutScrewAttack();
             StopJump();
             SetGround();
         }
         public void LandOnGround()
         {
-            powerState.GetOutScrewAttack();
             StopJump();
             SetGround();
             controllerAudio.PlayLand();
         }
         public void SetGround()
         {
+            powerState.GetOutScrewAttack();
             IsAirShooting = FirstSpaceJump = IsFalling = IsJumping = firstAir = false;
             SetJump(JumpType.None);
         }

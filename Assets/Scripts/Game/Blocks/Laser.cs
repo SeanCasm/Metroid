@@ -10,11 +10,9 @@ namespace MetroidDX.Game.Scenario
         [SerializeField] Animator animator;
         [SerializeField] SpriteRenderer spriteRenderer;
         [SerializeField] BoxCollider2D box;
-        [SerializeField] AudioSource audioSource;
         [Tooltip("Loopable pattern list")]
         [SerializeField] List<Position> pattern = new();
         [SerializeField] LayerMask groundLayer;
-        [SerializeField] AudioClip chargeClip, laserActivatedClip;
         [SerializeField] Transform lightEffect, impactParticles;
         Position laserPosition;
         private bool isEnabled = true, isLocked, isRotating, isGroundLocated;
@@ -49,7 +47,6 @@ namespace MetroidDX.Game.Scenario
                     {
                         distanceAmount = elapsedActivatedTime = 0;
                         isGroundLocated = isEnabled = false;
-                        audioSource.Stop();
                     }
                 }
             }
@@ -102,8 +99,6 @@ namespace MetroidDX.Game.Scenario
         void Animation_Enable()
         {
             isEnabled = true;
-            if (!audioSource.isPlaying && IsVisible)
-                audioSource.Play();
             animator.SetBool("Enabled", true);
             isRotating = false;
         }
@@ -172,38 +167,19 @@ namespace MetroidDX.Game.Scenario
         {
             isLocked = false;
         }
-        void PlayChargeClip()
-        {
-            audioSource.loop = false;
-            audioSource.clip = chargeClip;
-            audioSource.Play();
-        }
-        void PlayLaserClip()
-        {
-            audioSource.loop = true;
-            audioSource.clip = laserActivatedClip;
-            audioSource.Play();
-        }
         public void Interrupt()
         {
             isLocked = true;
             if (!isRotating)
                 StopAllCoroutines();
-            audioSource.Stop();
         }
         private void OnBecameVisible()
         {
             IsVisible = true;
-            audioSource.mute = false;
-            if (!audioSource.isPlaying && isEnabled && !isLocked)
-            {
-                audioSource.Play();
-            }
         }
         private void OnBecameInvisible()
         {
             IsVisible = false;
-            audioSource.mute = true;
         }
         public void UpdateStatus()
         {

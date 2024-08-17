@@ -2,7 +2,6 @@ using System;
 using MetroidDX.Data;
 using MetroidDX.Player;
 using UnityEngine;
-using UnityEngine.Events;
 namespace MetroidDX.Enemies.AI
 {
     public class PKSHighTier : Boss
@@ -14,13 +13,13 @@ namespace MetroidDX.Enemies.AI
         [SerializeField] Transform roomMidPoint;
         [SerializeField] SpriteRenderer spriteRenderer;
         [SerializeField] GameObject ghostPrefab;
-        [SerializeField] UnityEvent<bool> onLaserAttackStart;
-        float currentSpeed, elapsedTime, targetSpeed;
-        int patternIndex = 0, attackCount = 0, direction = 0;
-        bool isTargetReached, isInitialized, isAbleToAttack, isPreparingLaserAttack, isCooldown;
+        [SerializeField] Pool bulletsPool;
+        float elapsedTime;
+        int patternIndex = 0, attackCount = 0;
+        bool isTargetReached, isInitialized, isAbleToAttack, isCooldown;
         Vector2 targetPosition, startPosition;
         Animator animator;
-        Transform player;
+        PlayerController player;
         Ghost ghost;
         Tuple<AttackState, int>[] attackPattern = new Tuple<AttackState, int>[6];
         private new void Start()
@@ -29,12 +28,10 @@ namespace MetroidDX.Enemies.AI
             if (!RuntimeData.instance.HasElementDestroyed(id))
             {
                 animator = GetComponent<Animator>();
-                currentSpeed = speed;
-                targetSpeed = speed * 1.5f;
                 attackPattern = InitPatternArray();
                 ShufflePatternArray(attackPattern);
                 startPosition = transform.position;
-                player = FindObjectOfType<PlayerController>().transform;
+                player = FindObjectOfType<PlayerController>();
                 InitGhost();
             }
         }
@@ -45,8 +42,8 @@ namespace MetroidDX.Enemies.AI
             isCooldown = attackCount == 0;
             switch (currentAttack)
             {
-                case AttackState.Laser:
-                    OnLaserAttack();
+                case AttackState.Hide:
+                    OnHideAttack();
                     break;
                 case AttackState.Factory:
                     OnFactoryAttack();
@@ -55,10 +52,10 @@ namespace MetroidDX.Enemies.AI
         }
         private void LateUpdate()
         {
-            bool isFiring = currentAttack == AttackState.Laser && isTargetReached;
+            bool isFiring = currentAttack == AttackState.Hide && isAbleToAttack;
             bool isUsingFactory = currentAttack == AttackState.Factory && isTargetReached;
 
-            animator.SetBool("Laser", isFiring && !isCooldown);
+            animator.SetBool("Fire", isFiring && !isCooldown);
             animator.SetBool("Factory", isUsingFactory && !isCooldown);
 
             UpdateGhost();
@@ -83,51 +80,35 @@ namespace MetroidDX.Enemies.AI
             }
         }
 
-        void OnLaserAttack()
+        void OnHideAttack()
         {
             if (isAbleToAttack)
             {
-                IncreaseElapsedTime();
-                if (!isPreparingLaserAttack)
-                {
-                    isPreparingLaserAttack = true;
-                }
-                if (elapsedTime >= .75f)
-                {
-                    attackCount--;
-                    isTargetReached = isPreparingLaserAttack = isAbleToAttack = false;
-                    ResetElapsedTime();
-                    startPosition = transform.position;
-                    targetPosition = GetLaserAttackPosition();
-                }
+
             }
             else
             {
-                if (!isTargetReached)
+                IncreaseElapsedTime();
+                if (elapsedTime >= 1)
                 {
-                    IncreaseElapsedTime();
-                    float xPosition = Mathf.Lerp(startPosition.x, targetPosition.x, animationCurve.Evaluate(elapsedTime / .5f));
-                    transform.position = Vector2.right * xPosition + Vector2.up * transform.position.y;
-                }
-
-                if (Vector2.Distance(transform.position, targetPosition) < .01f)
-                {
-                    isTargetReached = isPreparingLaserAttack = true;
-                }
-
-                if (isPreparingLaserAttack)
-                {
-                    onLaserAttackStart?.Invoke(true);
-                    isPreparingLaserAttack = false;
-                    ResetElapsedTime();
-                    Invoke(nameof(StartLaserAttack), .25f);
+                    isAbleToAttack = true;
                 }
             }
+        }
+        void Animation_StartTeleport()
+        {
+            if (attackCount <= 0)
+            {
+                ChangePattern();
+                return;
+            }
+            attackCount--;
+            transform.position = player.TransformCenter;
+            isTargetReached = true;
         }
         void ChangePattern()
         {
             patternIndex++;
-            currentSpeed = speed;
             if (patternIndex == attackPattern.Length)
                 patternIndex = 0;
             isTargetReached = isAbleToAttack = false;
@@ -137,8 +118,8 @@ namespace MetroidDX.Enemies.AI
             ResetElapsedTime();
             switch (currentAttack)
             {
-                case AttackState.Laser:
-                    targetPosition = GetLaserAttackPosition();
+                case AttackState.Hide:
+                    targetPosition = player.TransformCenter;
                     break;
                 case AttackState.Factory:
                     targetPosition = roomMidPoint.position;
@@ -162,8 +143,8 @@ namespace MetroidDX.Enemies.AI
                 AttackState attack = (AttackState)states.GetValue(stateIndex);
                 switch (attack)
                 {
-                    case AttackState.Laser:
-                        attackCount = UnityEngine.Random.Range(3, 6);
+                    case AttackState.Hide:
+                        attackCount = UnityEngine.Random.Range(3, 5);
                         break;
                     case AttackState.Factory:
                         attackCount = UnityEngine.Random.Range(2, 4);
@@ -178,10 +159,6 @@ namespace MetroidDX.Enemies.AI
 
 
             return attackArray;
-        }
-        Vector3 GetLaserAttackPosition()
-        {
-            return new(player.position.x, transform.position.y);
         }
         void InitGhost()
         {
@@ -205,18 +182,6 @@ namespace MetroidDX.Enemies.AI
                 (pattern[randomIndex], pattern[i]) = (pattern[i], pattern[randomIndex]);
             }
         }
-        void Animation_DecreaseSpeed()
-        {
-            targetSpeed = speed / 2;
-            currentSpeed = speed;
-            ResetElapsedTime();
-        }
-        void Animation_IncreaseSpeed()
-        {
-            targetSpeed = speed * 1.5f;
-            currentSpeed = 0;
-            ResetElapsedTime();
-        }
         void Animation_StopCooldown()
         {
             isCooldown = false;
@@ -226,7 +191,6 @@ namespace MetroidDX.Enemies.AI
         {
             targetPosition = roomMidPoint.position;
             isTargetReached = isInitialized = true;
-            onLaserAttackStart?.Invoke(false);
         }
         void Animation_CreateUnit()
         {
@@ -238,22 +202,25 @@ namespace MetroidDX.Enemies.AI
             unitsFactory.Create(3);
             attackCount--;
         }
-        void StartLaserAttack()
+        void Animation_StartAttack()
         {
-            elapsedTime = 0;
-            isAbleToAttack = true;
-            onLaserAttackStart?.Invoke(false);
+            for (int i = 0; i < 3; i++)
+            {
+                var directionRandom = UnityEngine.Random.insideUnitCircle.normalized;
+                bulletsPool.EnableNextPoolObject(directionRandom);
+            }
+            var direction = (player.TransformCenter - transform.position).normalized;
+            bulletsPool.EnableNextPoolObject(direction);
         }
         public override void OnDeath()
         {
             animator.enabled = false;
-            currentSpeed = 0;
             Destroy(ghost.gameObject);
             base.OnDeath();
         }
         private enum AttackState
         {
-            Laser, Factory
+            Hide, Factory
         }
     }
 }

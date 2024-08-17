@@ -547,14 +547,21 @@ namespace MetroidDX.Player
             PlayMidAnimationByHash(AnimatorHashes.Anim_ToMorph, false);
             jumpController.MorphWhileJumping();
         }
-        public void EnableAfterMainScene(bool newGame, float appearenceClipDuration)
+        public void EnableAfterMainScene(bool newGame)
         {
             groundChecker.enabled = false;
             Rigid.WakeUp();
-            GroundState = GroundState.Save;
-            anim.SetBool(AnimatorHashes.Param_Save, true);
-            string animation = newGame ? "Saved" : "Save";
-            anim.Play(animation, 0, 0);
+            if (newGame)
+            {
+                GroundState = GroundState.Stand;
+            }
+            else
+            {
+                GroundState = GroundState.Save;
+                anim.SetBool(AnimatorHashes.Param_Save, true);
+                string animation = newGame ? "Saved" : "Save";
+                anim.Play(animation, 0, 0);
+            }
         }
         public void StopRun() => targetSpeed = IsMoving ? regularSpeed : 0;
         public void ApplyStun() => StartCoroutine(nameof(WaitForLandOnGroundAfterHurt));

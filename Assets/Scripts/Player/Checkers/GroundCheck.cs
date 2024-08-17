@@ -43,7 +43,40 @@ namespace MetroidDX.Player
             );
             return hit.collider != null;
         }
+        public (bool, Vector2) HasWallInFront(Vector2 direction)
+        {
+            Vector2 boxCastOrigin = new(
+                Collider.bounds.center.x + Collider.bounds.extents.x * direction.x
+                , Collider.bounds.center.y
+            );
 
+            RaycastHit2D wallHit = Physics2D.BoxCast(
+                boxCastOrigin,
+                new Vector2(wallDistance, Collider.bounds.size.y - wallEdgeOffset),
+                0f,
+                direction,
+                wallDistance,
+                groundLayer
+            );
+#if UNITY_EDITOR
+
+            Vector2 topLeft = boxCastOrigin + new Vector2(0, (Collider.bounds.size.y - wallEdgeOffset) * 0.5f);
+            Vector2 bottomLeft = boxCastOrigin - new Vector2(0, (Collider.bounds.size.y - wallEdgeOffset) * 0.5f);
+            Vector2 topRight = topLeft + new Vector2(wallDistance * direction.x, 0);
+            Vector2 bottomRight = bottomLeft + new Vector2(wallDistance * direction.x, 0);
+
+            Debug.DrawRay(topLeft, topRight - topLeft, Color.red);
+            Debug.DrawRay(topRight, bottomRight - topRight, Color.red);
+            Debug.DrawRay(bottomRight, bottomLeft - bottomRight, Color.red);
+            Debug.DrawRay(bottomLeft, topLeft - bottomLeft, Color.red);
+#endif
+            if (wallHit.collider)
+            {
+                float angle = Vector2.Angle(Vector2.up, wallHit.normal);
+                return (90 - angle <= .1f, wallHit.normal);
+            }
+            return (false, wallHit.normal);
+        }
         public bool CheckWallInFront(Vector2 direction)
         {
             Vector2 boxCastOrigin = new(

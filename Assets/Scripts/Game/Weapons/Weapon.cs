@@ -90,8 +90,9 @@ namespace MetroidDX.Player.Weapon
             {
                 collided = true;
                 GameObject impact = Instantiate(properties.ImpactPrefab, impactPoint, Quaternion.identity, null);
-                var config = impact.GetComponent<ImpactPrefabConfig>();
-                config.Init(properties.ImpactConfig);
+                bool hasConfig = impact.TryGetComponent<ImpactPrefabConfig>(out var config);
+                if (hasConfig)
+                    config.Init(properties.ImpactConfig);
             }
         }
         public void TryDoDamage(Health health, WeaponType beamType)

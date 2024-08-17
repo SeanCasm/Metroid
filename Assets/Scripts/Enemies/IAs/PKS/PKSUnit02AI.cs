@@ -26,7 +26,7 @@ namespace MetroidDX.Enemies.AI
             base.Update();
             switch (currentState)
             {
-                case State.Patrol:
+                case State.Idle:
                     CurrentSpeed = 0;
                     break;
                 case State.Follow:
@@ -51,7 +51,7 @@ namespace MetroidDX.Enemies.AI
         {
             switch (currentState)
             {
-                case State.Patrol:
+                case State.Idle:
                     base.SetVelocity(CurrentSpeed * direction);
                     break;
                 case State.Follow:

@@ -59,6 +59,7 @@ namespace MetroidDX.GameInput
             playerActions.FindAction("MoonWalk").started -= playerController.OnMoonWalkStart;
             playerActions.FindAction("MoonWalk").canceled -= playerController.OnMoonWalkCancel;
             playerActions.FindAction("Interact").started -= playerController.OnInteract;
+            Disable();
         }
         public void AddToUnscaledActions(byte id, Action action)
         {
@@ -72,30 +73,13 @@ namespace MetroidDX.GameInput
 
             canceledUnscaledActions.Clear();
         }
-
-
         public void Enable()
         {
             playerActions.Enable();
         }
-        public void SetActiveHorizontal(bool enabled)
-        {
-            if (enabled) playerActions.FindAction("Horizontal").Enable();
-            else playerActions.FindAction("Horizontal").Disable();
-        }
         public void Disable()
         {
             playerActions.Disable();
-        }
-        public void DisableMovementOnLookAround()
-        {
-            playerActions.FindAction("Horizontal").Disable();
-            playerActions.FindAction("Vertical").Disable();
-        }
-        public void EnableMovementOnLookAround()
-        {
-            playerActions.FindAction("Horizontal").Enable();
-            playerActions.FindAction("Vertical").Enable();
         }
     }
 }

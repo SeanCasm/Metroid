@@ -1,10 +1,7 @@
 using UnityEngine;
-using MetroidDX.GameInput;
 using MetroidDX.Events;
 using MetroidDX.Data;
 using MetroidDX.Game.UI.Animations;
-using MetroidDX.Game.UI;
-using System.Collections;
 
 namespace MetroidDX.Game.Scenario
 {
@@ -44,17 +41,15 @@ namespace MetroidDX.Game.Scenario
             animator.enabled = false;
             Disable();
         }
+        protected override void Animation_InitCharge()
+        {
+            base.Animation_InitCharge();
+        }
         public void Completed()
         {
             base.Completed("Map update completed");
             RuntimeData.instance.AddElementDestroyed(id);
             Invoke(nameof(TransitionToMinimap), 1.5f);
-        }
-        protected override IEnumerator WaitForRefillEndCompleted()
-        {
-            PlayRefillEnd();
-            yield return new WaitUntil(() => !audioSource.isPlaying);
-            animator.SetBool("Activate", false);
         }
         private void TransitionToMinimap()
         {

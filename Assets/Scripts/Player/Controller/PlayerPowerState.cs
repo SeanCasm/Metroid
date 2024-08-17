@@ -5,7 +5,8 @@ namespace MetroidDX.Player
 {
     public class PlayerPowerState : MonoBehaviour
     {
-        public UnityEvent<bool> onScrew;
+        public UnityEvent onScrew;
+        public UnityEvent onScrewOut;
         public PowerState currentPower = PowerState.None;
         public void EnableMorphShield()
         {
@@ -21,15 +22,14 @@ namespace MetroidDX.Player
         }
         public void EnableScrew()
         {
-            print("XD");
-            onScrew?.Invoke(true);
+            onScrew?.Invoke();
             currentPower = PowerState.ScrewAttack;
         }
         public void GetOutScrewAttack()
         {
             if (currentPower == PowerState.ScrewAttack)
             {
-                onScrew?.Invoke(false);
+                onScrewOut?.Invoke();
                 currentPower = PowerState.None;
             }
         }

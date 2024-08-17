@@ -1,10 +1,24 @@
 using UnityEngine;
 using MetroidDX.Player.Weapon;
-using MetroidDX.Enemies;
 
-public class IceBeam : Beam
+public class IceBeam : Beam, IFreezingEmitter
 {
     [SerializeField] GameObject freezed;
+
+    public void InstantiateSoundEffect()
+    {
+        Instantiate(freezed);
+    }
+
+    public bool TryFreeze(IFreezeable freeze)
+    {
+        bool isFreezed = freeze.FreezeMe(Damage);
+        if (isFreezed)
+            InstantiateSoundEffect();
+        else
+            rejected = true;
+        return isFreezed;
+    }
     #region Unity Methods
     new void OnTriggerEnter2D(Collider2D other)
     {
@@ -12,8 +26,8 @@ public class IceBeam : Beam
         {
             if (other.TryGetComponent<IFreezeable>(out var freeze))
             {
-                TryDoFreeze(freeze);
-                if (!rejected)
+                bool effectApplied = TryFreeze(freeze);
+                if (effectApplied)
                 {
                     Vector2 impactPoint = GetImpactPoint("Hurt");
                     base.CreateImpact(impactPoint);
@@ -28,22 +42,17 @@ public class IceBeam : Beam
             bool componentLocated = other.TryGetComponent<IFreezeable>(out var freeze);
             if (componentLocated)
             {
-                TryDoFreeze(freeze);
-                Vector2 impactPoint = GetImpactPoint("Crumble");
-                base.CreateImpact(impactPoint);
-                base.BackToGun();
+                bool effectApplied = TryFreeze(freeze);
+                if (effectApplied)
+                {
+                    Vector2 impactPoint = GetImpactPoint("Crumble");
+                    base.CreateImpact(impactPoint);
+                    base.BackToGun();
+                }
             }
             else base.CheckForCollisions(other);
         }
         else base.CheckForCollisions(other);
     }
     #endregion
-    private void TryDoFreeze(IFreezeable freeze)
-    {
-        bool isFreezed = freeze.FreezeMe(Damage);
-        if (isFreezed)
-            Instantiate(freezed);
-        else
-            rejected = true;
-    }
 }

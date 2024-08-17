@@ -32,9 +32,8 @@ namespace MetroidDX.Enemies.AI
         {
             if (!isReturning && !flip && !recentlyFlipped)
             {
-                Vector2 originPoint = new(hurtbox.bounds.center.x + hurtbox.bounds.extents.x * direction.x, hurtbox.bounds.center.y);
-                RaycastHit2D hit = GetRaycastHit(originPoint);
-                if (hit.collider)
+                bool hasWallInFront = groundCheck.CheckWallInFront(direction);
+                if (hasWallInFront)
                     StartFlip();
             }
         }

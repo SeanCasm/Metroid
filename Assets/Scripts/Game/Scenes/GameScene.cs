@@ -48,11 +48,11 @@ namespace MetroidDX.Game.Scenes
         {
             if (RuntimeData.newGame)
             {
-                player.EnableAfterMainScene(true, 2);
+                player.EnableAfterMainScene(true);
             }
             else
             {
-                player.EnableAfterMainScene(false, 6);
+                player.EnableAfterMainScene(false);
                 onSceneEnabledFromSavegame?.Invoke(true);
             }
             player.SetPosition(playerPosition);

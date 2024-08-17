@@ -6,17 +6,18 @@ namespace MetroidDX.Enemies.AI
 {
     public class PKSFactory : MonoBehaviour
     {
-        [SerializeField] PKSUnit02AI unit;
+        [SerializeField] PKSUnit02AI unit, iceUnit;
         [SerializeField] Transform spawnPoint;
         [SerializeField] AnimationCurve animationCurve;
         public void Create(int amount)
         {
             PKSUnit02AI[] units = new PKSUnit02AI[amount];
-            for (int i = 0; i < amount; i++)
+            for (int i = 0; i < amount - 1; i++)
             {
                 var pks = Instantiate(unit, spawnPoint.position, Quaternion.identity, spawnPoint);
                 units[i] = pks;
             }
+            units[amount - 1] = Instantiate(iceUnit, spawnPoint.position, Quaternion.identity, spawnPoint);
             StartCoroutine(StartUnitMovement(units));
         }
         Vector2[] CreateTargets()

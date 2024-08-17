@@ -1,8 +1,6 @@
-using MetroidDX.GameInput;
 using MetroidDX.Player;
 using UnityEngine;
 using MetroidDX.Game.UI;
-using System.Collections;
 using UnityEngine.Events;
 
 namespace MetroidDX.Game.Scenario
@@ -18,7 +16,6 @@ namespace MetroidDX.Game.Scenario
         protected Player.GroundChecker groundChecker;
         protected PlayerController pCont;
         protected Animator animator;
-        protected float StartAudioLenght => refillStart.length;
         InputHandler inputHandler;
         protected void Awake()
         {
@@ -58,33 +55,22 @@ namespace MetroidDX.Game.Scenario
         }
         protected void Completed(string msg)
         {
-            StopAllCoroutines();
+            PlayRefillEnd();
+            EnableInputs();
+            animator.SetBool("Activate", false);
             MessageHandler.instance.SetMessage($"{msg}", icon, 2f, false);
-            StartCoroutine(nameof(WaitForRefillEndCompleted));
-
         }
         protected void EnableAnimation()
         {
             animator.SetBool("Activate", true);
-            StartCoroutine(nameof(WaitForRefillStartCompleted));
+            PlayRefillStart();
+        }
+        protected virtual void Animation_InitCharge()
+        {
+            PlayRefillLoop();
         }
         protected bool IsPreparedToInteract
             => groundChecker.IsGrounded && pCont.GroundState == GroundState.Stand;
-        IEnumerator WaitForRefillStartCompleted()
-        {
-            yield return new WaitForSeconds(.6f);
-            PlayRefillStart();
-            yield return new WaitUntil(() => !audioSource.isPlaying);
-            PlayRefillLoop();
-        }
-        protected virtual IEnumerator WaitForRefillEndCompleted()
-        {
-            yield return new WaitForSeconds(.6f);
-            PlayRefillEnd();
-            yield return new WaitUntil(() => !audioSource.isPlaying);
-            EnableInputs();
-            animator.SetBool("Activate", false);
-        }
         private void PlayRefillLoop()
         {
             audioSource.Stop();

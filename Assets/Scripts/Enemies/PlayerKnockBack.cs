@@ -50,7 +50,7 @@ namespace MetroidDX.Player
             ApplyKnockBack(xPosition, damage, stunned);
         }
 
-        public void TryHitPlayer(int damage, float xPosition, float stunProb = 0)
+        public void TryHitPlayer(int damage, float xPosition, float stunProb = 0, bool ignoreInvulnerability = false)
         {
             var powerState = GetComponentInParent<PlayerPowerState>();
 
@@ -62,7 +62,7 @@ namespace MetroidDX.Player
 
             if (onShinespark || onSpeedBooster)
                 return;
-            if (health.Invulnerable)
+            if (health.Invulnerable && !ignoreInvulnerability)
                 return;
 
             float prob = Random.Range(0f, 1f);

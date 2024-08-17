@@ -1,60 +1,102 @@
-﻿using System.Collections;
+﻿using System;
 using MetroidDX.Data;
 using UnityEngine;
 namespace MetroidDX.Enemies.AI
 {
-    public class KraidIA : Boss
+    public class KraidAI : Boss
     {
-        [SerializeField] Animator head;
+        [SerializeField] Transform move, target;
+        [SerializeField] Animator head, arms, feets;
         [SerializeField] AudioClip roarClip;
-        [SerializeField] GameObject holeClaw;
-        [SerializeField] Transform[] holesFromBottomToTop;
         private AudioSource audioPlayer;
-        private bool onRoar;
-        private int hitsCount = 0;
-        void Awake()
-        {
-            audioPlayer = GetComponent<AudioSource>();
-            if (roarClip != null) audioPlayer.clip = roarClip;
-        }
+        private bool towardsPlayer, moving, backwards, attack;
+        private int patternIndex;
+        AttackState[] attackPattern = new AttackState[6];
+        AttackState currentAttack;
+        float initialPosition, targetPosition;
         new void Start()
         {
             base.Start();
             if (!RuntimeData.instance.HasElementDestroyed(id))
             {
-                StartRoar();
-                StartCoroutine(InstantiateHoleClaw());
+                initialPosition = move.position.x;
+                audioPlayer = GetComponent<AudioSource>();
+                if (roarClip != null) audioPlayer.clip = roarClip;
+
+                InitPattern();
             }
         }
-        public void OnDamage()
+        private void Update()
         {
-            if (!onRoar) OnHit();
-        }
-        void OnHit()
-        {
-            hitsCount++;
-            if (hitsCount == 4) { hitsCount = 0; onRoar = true; }
-            if (onRoar)
+            if (moving)
             {
-                StartRoar();
-            }
-        }
-        IEnumerator InstantiateHoleClaw()
-        {
-            yield return new WaitForSeconds(3);
-            while (true)
-            {
-                for (int i = 0; i < holesFromBottomToTop.Length; i++)
+                bool targetReached = Mathf.Abs(targetPosition + .16f - move.position.x) < .1f;
+                if (targetReached && towardsPlayer && !backwards)
                 {
-                    yield return new WaitForSeconds(2);
-                    Instantiate(holeClaw, holesFromBottomToTop[i].position, Quaternion.identity, null);
+                    towardsPlayer = false;
+                    attack = true;
                 }
-                yield return new WaitForSeconds(2);
+                else if (targetReached && !towardsPlayer && backwards)
+                {
+                    backwards = false;
+                    Invoke(nameof(StopGoingBackwards), 2);
+                }
             }
+        }
+        public void StartGoingBackwards()
+        {
+            backwards = true;
+            attack = false;
+            targetPosition = initialPosition;
+        }
+        void StopGoingBackwards()
+        {
+            moving = false;
+            UpdateAttack();
+        }
+        public void UpdateAttack()
+        {
+            if (moving)
+                return;
+            backwards = false;
+            patternIndex++;
+            if (patternIndex == 6)
+                patternIndex = 0;
+            currentAttack = attackPattern[patternIndex];
+
+            if (attackPattern[patternIndex] == AttackState.Hit)
+                SwordAttack();
+        }
+        void InitPattern()
+        {
+            attackPattern[0] = AttackState.Hit;
+            attackPattern[1] = AttackState.Shoot;
+            attackPattern[2] = AttackState.Hit;
+
+            attackPattern[5] = AttackState.Shoot;
+            currentAttack = AttackState.Hit;
+            Array states = Enum.GetValues(typeof(AttackState));
+            for (int i = 3; i < 4; i++)
+            {
+                AttackState attack = (AttackState)states.GetValue(UnityEngine.Random.Range(0, 2));
+                attackPattern[i] = attack;
+            }
+            Invoke(nameof(SwordAttack), 3);
+        }
+        void SwordAttack()
+        {
+            moving = towardsPlayer = true;
+            targetPosition = target.position.x;
+        }
+        private void LateUpdate()
+        {
+            feets.SetBool("Front", moving && towardsPlayer && !backwards);
+            feets.SetBool("Back", moving && !towardsPlayer && backwards);
+            arms.SetBool("Attack", currentAttack == AttackState.Hit && moving && attack);
+            arms.SetBool("Shoot", currentAttack == AttackState.Shoot && !moving);
         }
         public override void OnDeath()
         {
-            StopAllCoroutines();
             var animators = GetComponentsInChildren<Animator>();
             foreach (var item in animators)
                 item.enabled = false;
@@ -63,24 +105,18 @@ namespace MetroidDX.Enemies.AI
             if (audioPlayer.isPlaying)
                 audioPlayer.Stop();
 
-            StartRoar();
+            Roar();
             base.OnDeath();
         }
-        void StopRoar()
-        {
-            onRoar = false;
-        }
-        void StartRoar()
+        public void Roar()
         {
             head.SetTrigger("Damaged");
-            CancelInvoke();
-            Invoke(nameof(Roar), 0.8f);
-            Invoke(nameof(StopRoar), 2.74f);
-        }
-        private void Roar()
-        {
             audioPlayer.clip = roarClip;
             audioPlayer.Play();
+        }
+        private enum AttackState
+        {
+            Shoot, Hit
         }
     }
 }

@@ -6,6 +6,6 @@ namespace MetroidDX.Scriptables
     {
         public int scale = 1;
         public int damage = 0;
-        public string[] interactionTags;
+        public bool applyFreezeEffects;
     }
 }

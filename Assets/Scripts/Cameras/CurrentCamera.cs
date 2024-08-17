@@ -48,6 +48,32 @@ public class CurrentCamera : MonoBehaviour
         scenarioConfiner = confiner;
         CMConfiner.m_BoundingShape2D = scenarioConfiner;
     }
+    public void BossRoomTarget(Transform newTarget)
+    {
+        virtualCam.m_Follow = newTarget;
+        StartCoroutine(SmoothChangeFieldOfView(26, 2f));
+    }
+    private IEnumerator SmoothChangeFieldOfView(float targetSize, float duration)
+    {
+        float startSize = virtualCam.m_Lens.FieldOfView;
+        float elapsedTime = 0f;
+
+        while (elapsedTime < duration)
+        {
+            elapsedTime += Time.deltaTime;
+
+            virtualCam.m_Lens.FieldOfView = Mathf.Lerp(startSize, targetSize, elapsedTime / duration);
+
+            yield return null;
+        }
+
+        virtualCam.m_Lens.FieldOfView = targetSize;
+    }
+    public void PlayerTarget()
+    {
+        virtualCam.m_Follow = player;
+        StartCoroutine(SmoothChangeFieldOfView(13.7f, 2f));
+    }
     public void CamHideConfiner(Collider2D confiner)
     {
         hideConfiner = confiner;

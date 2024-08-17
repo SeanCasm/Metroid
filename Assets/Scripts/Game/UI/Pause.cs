@@ -94,7 +94,6 @@ namespace MetroidDX.Game.UI
         }
         public void BackToMainMenu()
         {
-            Time.timeScale = 1;
             MenuHandler.current.NavigationMenu = NavigationMenu.None;
             pauseType = PauseType.None;
             playerInput.Disable();

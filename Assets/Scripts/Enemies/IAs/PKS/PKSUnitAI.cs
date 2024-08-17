@@ -10,7 +10,7 @@ namespace MetroidDX.Enemies.AI
         [SerializeField] protected SpriteRenderer spriteRenderer;
         [SerializeField] GameObject ghostPrefab;
         protected Vector3 direction;
-        protected State currentState = State.Patrol;
+        protected State currentState = State.Idle;
         Ghost ghost;
         protected float PlayerDistance =>
             Vector2.Distance(transform.position, pDetect.GetPlayerTransformCenter());
@@ -55,12 +55,6 @@ namespace MetroidDX.Enemies.AI
         {
             Anim.SetBool("Attack", currentState == State.Attack);
         }
-        protected virtual void Animation_Attack()
-        {
-        }
-        protected virtual void Animation_StartAttack()
-        {
-        }
         protected float Accelerate(float targetSpeed)
         {
             elapsedAccelerationTime += Time.deltaTime;
@@ -78,7 +72,7 @@ namespace MetroidDX.Enemies.AI
 
         protected enum State
         {
-            Patrol, Attack, Follow
+            Idle, Attack, Follow
         }
     }
 }

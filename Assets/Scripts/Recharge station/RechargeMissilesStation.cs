@@ -19,21 +19,22 @@ namespace MetroidDX.Game.Scenario
                 base.OnTriggerEnter2D(other);
 
                 if (IsPreparedToInteract)
-                {
                     base.EnableAnimation();
-                    StartCoroutine(nameof(Recharge));
-                }
             }
+        }
+        protected override void Animation_InitCharge()
+        {
+            base.Animation_InitCharge();
+            StartCoroutine(Recharge());
         }
         IEnumerator Recharge()
         {
-            yield return new WaitForSeconds(1.2f);
+            yield return new WaitForSeconds(.2f);
             while (!handCannon.MissilesReserveIsFulled())
             {
-                yield return new WaitForSeconds(.05f);
-                handCannon.UpdateMissiles(1);
+                yield return new WaitForSeconds(.025f);
+                handCannon.UpdateMissiles(2);
             }
-            yield return new WaitForSeconds(.25f);
             base.Completed("Missiles fully reloaded");
         }
     }
