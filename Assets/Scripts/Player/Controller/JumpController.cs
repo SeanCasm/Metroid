@@ -177,7 +177,7 @@ namespace MetroidDX.Player
             bool spaceJumpAvailable = spaceEnable && !IsSpaceLocked;
             bool screwAvailable = screwEnable && !IsScrewLocked;
             anim.SetBool(walljump, JumpType == JumpType.WallJump);
-            anim.SetBool(spin, IsSpinJumping && !spaceEnable && !screwAvailable && !onMorphball);
+            anim.SetBool(spin, IsSpinJumping && !spaceJumpAvailable && !screwAvailable && !onMorphball);
             anim.SetBool(idleJump, JumpType == JumpType.Default);
             anim.SetBool(space, IsSpinJumping && spaceJumpAvailable && !screwAvailable && !onMorphball);
             anim.SetBool(screw, IsSpinJumping && screwAvailable && !IsAirShooting && !isAiming && !onMorphball);

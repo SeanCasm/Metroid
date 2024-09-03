@@ -34,6 +34,11 @@ namespace MetroidDX.Game.UI
                 {
                     data[i] = SaveSystem.LoadPlayerSlot(i);
                     ShowItems(i);
+                    energyTanksShadow[i].fillAmount = 1;
+                }
+                else
+                {
+                    energyTanksShadow[i].fillAmount = 0;
                 }
             }
         }
@@ -103,7 +108,6 @@ namespace MetroidDX.Game.UI
             energySlots[index].GetComponent<TextMeshProUGUI>().text = $"{data.CurrentHealth}";
 
             energyTanks[index].fillAmount = data.CurrentETanks * .165f;
-            energyTanksShadow[index].fillAmount = data.TotalEnergyTanks * .165f;
         }
     }
 }

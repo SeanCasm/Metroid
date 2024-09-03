@@ -19,7 +19,7 @@ namespace MetroidDX.Enemies.AI
         int patternIndex = 0, attackCount = 0;
         float currentSpeed, elapsedTime = 0;
         string currentFireballDirection = "Mid";
-        bool isTargetReached, isInitialized, isAbleToAttack, isPreparingGroundhit, isGroundReached;
+        bool isTargetReached, isInitialized, isAbleToAttack, isPreparingGroundhit, isShouting;
         Vector2 targetPosition;
         Tuple<AttackState, int>[] attackPattern = new Tuple<AttackState, int>[6];
         new void Start()
@@ -46,9 +46,8 @@ namespace MetroidDX.Enemies.AI
             animRoot.SetBool("Ground", isGroundAttack);
             animTail.SetBool("Attack", isGroundAttack);
 
-            bool isAttacking = isFiring || isGroundAttack;
-            animHead.SetBool("Attack", isAttacking);
-            animNeck.SetBool("Attack", isAttacking);
+            animHead.SetBool("Attack", isShouting);
+            animNeck.SetBool("Attack", isShouting);
         }
         void Actions()
         {
@@ -61,8 +60,10 @@ namespace MetroidDX.Enemies.AI
                         transform.position = Vector2.MoveTowards(transform.position, targetPosition, currentSpeed * Time.deltaTime);
                     if (Vector2.Distance(transform.position, targetPosition) < .001f)
                         isTargetReached = true;
+
                     if (isTargetReached && isAbleToAttack)
                     {
+                        isShouting = true;
                         elapsedTime += Time.deltaTime;
                         if (elapsedTime >= fireRate && attackCount > 0)
                         {
@@ -86,41 +87,9 @@ namespace MetroidDX.Enemies.AI
 
                         if (Vector2.Distance(transform.position, targetPosition) < .01f)
                         {
-                            isTargetReached = true;
-                            isPreparingGroundhit = true;
+                            isAbleToAttack = isTargetReached = true;
+                            isShouting = isPreparingGroundhit = true;
                         }
-                    }
-                    else
-                    {
-                        if (!isTargetReached)
-                            transform.position = Vector2.MoveTowards(transform.position, targetPosition, currentSpeed * 3 * Time.deltaTime);
-                        else
-                        {
-                            onGroundHit?.Invoke(true);
-                            isGroundReached = true;
-                        }
-                        if (elapsedTime >= .1f && isGroundReached)
-                        {
-                            onGroundHit?.Invoke(false);
-                            isGroundReached = false;
-                        }
-
-                        if (Vector2.Distance(transform.position, targetPosition) < .01f)
-                        {
-                            isTargetReached = true;
-                            elapsedTime += Time.deltaTime;
-                            if (elapsedTime >= 1)
-                            {
-                                elapsedTime = 0;
-                                animRoot.enabled = true;
-                                isPreparingGroundhit = isTargetReached = isAbleToAttack = false;
-                                attackCount--;
-                                targetPosition = new(player.position.x, rightSideFireAttackSpot.position.y);
-                            }
-                        }
-
-                        if (attackCount == 0)
-                            ChangePattern();
                     }
                     break;
             }
@@ -129,16 +98,47 @@ namespace MetroidDX.Enemies.AI
         {
             attackCount--;
         }
+        void Animation_StopShout()
+        {
+            isShouting = false;
+        }
         void Animation_InitFireAttack()
         {
             isAbleToAttack = true;
+            transform.position = new(transform.position.x, -26.82f);
+        }
+        void Animation_Idle()
+        {
+            animBody.SetBool("Fly", false);
+        }
+        void Animation_Fly()
+        {
+            animBody.SetBool("Fly", true);
         }
         void Animation_GroundHit()
         {
-            isAbleToAttack = true;
-            isTargetReached = false;
-            targetPosition = new(transform.position.x, 7.4f);
-            animRoot.enabled = false;
+            onGroundHit?.Invoke(true);
+            animBody.SetBool("Fly", false);
+            Invoke(nameof(DisableHit), .1f);
+        }
+        void Animation_GroundHitCompleted()
+        {
+            if (attackCount == 0)
+            {
+                isPreparingGroundhit = isTargetReached = isAbleToAttack = false;
+                ChangePattern();
+            }
+            else
+            {
+                attackCount--;
+                elapsedTime = 0;
+                isShouting = isPreparingGroundhit = isTargetReached = isAbleToAttack = false;
+                targetPosition = new(player.position.x, rightSideFireAttackSpot.position.y);
+            }
+        }
+        void DisableHit()
+        {
+            onGroundHit?.Invoke(false);
         }
         void ChangePattern()
         {
@@ -146,7 +146,7 @@ namespace MetroidDX.Enemies.AI
             patternIndex++;
             if (patternIndex == attackPattern.Length)
                 patternIndex = 0;
-            isTargetReached = isAbleToAttack = false;
+            isShouting = isTargetReached = isAbleToAttack = false;
             currentAttack = attackPattern[patternIndex].Item1;
             attackCount = attackPattern[patternIndex].Item2;
             if (currentAttack == AttackState.GroundHit)

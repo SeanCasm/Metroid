@@ -6,22 +6,18 @@ namespace MetroidDX.Enemies.AI
 {
     public class PKSHighTier : Boss
     {
-        [SerializeField] float speed = 1;
         [SerializeField] AttackState currentAttack = AttackState.Factory;
         [SerializeField] AnimationCurve animationCurve;
         [SerializeField] PKSFactory unitsFactory;
         [SerializeField] Transform roomMidPoint;
-        [SerializeField] SpriteRenderer spriteRenderer;
-        [SerializeField] GameObject ghostPrefab;
+        [SerializeField] Transform[] teleportPoints;
         [SerializeField] Pool bulletsPool;
         float elapsedTime;
         int patternIndex = 0, attackCount = 0;
         bool isTargetReached, isInitialized, isAbleToAttack, isCooldown;
         Vector2 targetPosition, startPosition;
         Animator animator;
-        PlayerController player;
-        Ghost ghost;
-        Tuple<AttackState, int>[] attackPattern = new Tuple<AttackState, int>[6];
+        Tuple<AttackState, int>[] attackPattern = new Tuple<AttackState, int>[5];
         private new void Start()
         {
             base.Start();
@@ -29,10 +25,7 @@ namespace MetroidDX.Enemies.AI
             {
                 animator = GetComponent<Animator>();
                 attackPattern = InitPatternArray();
-                ShufflePatternArray(attackPattern);
                 startPosition = transform.position;
-                player = FindObjectOfType<PlayerController>();
-                InitGhost();
             }
         }
         private void Update()
@@ -58,20 +51,14 @@ namespace MetroidDX.Enemies.AI
             animator.SetBool("Fire", isFiring && !isCooldown);
             animator.SetBool("Factory", isUsingFactory && !isCooldown);
 
-            UpdateGhost();
-        }
-        void UpdateGhost()
-        {
-            if (Time.frameCount % 5 == 0)
-                ghost.UpdatePosition(spriteRenderer.sprite, false, transform);
         }
         void OnFactoryAttack()
         {
             IncreaseElapsedTime();
             if (!isTargetReached)
             {
-                float xPosition = Mathf.Lerp(startPosition.x, targetPosition.x, animationCurve.Evaluate(elapsedTime / .5f));
-                transform.position = Vector2.right * xPosition + Vector2.up * transform.position.y;
+                var position = Vector2.Lerp(startPosition, targetPosition, animationCurve.Evaluate(elapsedTime / .5f));
+                transform.position = position;
             }
 
             if (Vector2.Distance(transform.position, targetPosition) < .01f)
@@ -103,7 +90,7 @@ namespace MetroidDX.Enemies.AI
                 return;
             }
             attackCount--;
-            transform.position = player.TransformCenter;
+            transform.position = teleportPoints[UnityEngine.Random.Range(0, teleportPoints.Length)].position;
             isTargetReached = true;
         }
         void ChangePattern()
@@ -119,7 +106,7 @@ namespace MetroidDX.Enemies.AI
             switch (currentAttack)
             {
                 case AttackState.Hide:
-                    targetPosition = player.TransformCenter;
+                    targetPosition = teleportPoints[0].position;
                     break;
                 case AttackState.Factory:
                     targetPosition = roomMidPoint.position;
@@ -130,40 +117,18 @@ namespace MetroidDX.Enemies.AI
         {
             int arrayLength = this.attackPattern.Length;
             Tuple<AttackState, int>[] attackArray = new Tuple<AttackState, int>[arrayLength];
-            int countFire = UnityEngine.Random.Range(2, 4);
-            this.attackCount = countFire;
-            attackArray[0] = Tuple.Create(AttackState.Factory, countFire);
+            this.attackCount = 3;
 
-            Array states = Enum.GetValues(typeof(AttackState));
-            int stateIndex = 0;
+            attackArray[0] = Tuple.Create(AttackState.Factory, 3);
+            attackArray[1] = Tuple.Create(AttackState.Hide, UnityEngine.Random.Range(3, 5));
 
-            for (int i = 1; i < arrayLength; i++)
-            {
-                int attackCount = 0;
-                AttackState attack = (AttackState)states.GetValue(stateIndex);
-                switch (attack)
-                {
-                    case AttackState.Hide:
-                        attackCount = UnityEngine.Random.Range(3, 5);
-                        break;
-                    case AttackState.Factory:
-                        attackCount = UnityEngine.Random.Range(2, 4);
-                        break;
-                }
+            AttackState attack = (AttackState)Enum.GetValues(typeof(AttackState)).GetValue(UnityEngine.Random.Range(0, 2));
+            attackArray[2] = Tuple.Create(attack, UnityEngine.Random.Range(3, 5));
 
-                attackArray[i] = Tuple.Create(attack, attackCount);
-                stateIndex++;
-                if (stateIndex >= states.Length)
-                    stateIndex = 0;
-            }
-
+            attackArray[3] = Tuple.Create(AttackState.Factory, 3);
+            attackArray[4] = Tuple.Create(AttackState.Hide, UnityEngine.Random.Range(3, 5));
 
             return attackArray;
-        }
-        void InitGhost()
-        {
-            ghost = Instantiate(ghostPrefab, transform.position, Quaternion.identity, null).GetComponent<Ghost>();
-            ghost.Init(5, true);
         }
         void IncreaseElapsedTime()
         {
@@ -172,15 +137,6 @@ namespace MetroidDX.Enemies.AI
         void ResetElapsedTime()
         {
             elapsedTime = 0;
-        }
-        void ShufflePatternArray(Tuple<AttackState, int>[] pattern)
-        {
-            int arrayLength = this.attackPattern.Length;
-            for (int i = 1; i < arrayLength; i++)
-            {
-                int randomIndex = UnityEngine.Random.Range(1, arrayLength);
-                (pattern[randomIndex], pattern[i]) = (pattern[i], pattern[randomIndex]);
-            }
         }
         void Animation_StopCooldown()
         {
@@ -204,18 +160,17 @@ namespace MetroidDX.Enemies.AI
         }
         void Animation_StartAttack()
         {
-            for (int i = 0; i < 3; i++)
+            int currentAngle = 0;
+            for (int i = 0; i < 6; i++)
             {
-                var directionRandom = UnityEngine.Random.insideUnitCircle.normalized;
-                bulletsPool.EnableNextPoolObject(directionRandom);
+                Vector2 direction = Quaternion.Euler(0, 0, currentAngle) * transform.right;
+                bulletsPool.EnableNextPoolObject(direction);
+                currentAngle += 60;
             }
-            var direction = (player.TransformCenter - transform.position).normalized;
-            bulletsPool.EnableNextPoolObject(direction);
         }
         public override void OnDeath()
         {
             animator.enabled = false;
-            Destroy(ghost.gameObject);
             base.OnDeath();
         }
         private enum AttackState

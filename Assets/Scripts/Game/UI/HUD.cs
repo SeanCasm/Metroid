@@ -15,7 +15,6 @@ namespace MetroidDX.Game.UI
         #region Properties
         [SerializeField] TextMeshProUGUI health;
         [SerializeField] Image energyTank;
-        [SerializeField] Image energyTankShadow;
         [SerializeField] List<Cooldowns> itemCooldowns = new();
         [Serializable]
         public struct Cooldowns
@@ -24,7 +23,6 @@ namespace MetroidDX.Game.UI
             public Image progressBar, itemImage;
         }
         private Dictionary<string, Cooldowns> itemCooldownsMap = new();
-        private const float energySizeX = 15;
         private void Start()
         {
             itemCooldownsMap = itemCooldowns.ToDictionary(k => k.itemName, v => v);
@@ -59,7 +57,6 @@ namespace MetroidDX.Game.UI
         {
             health.text = amount.ToString();
             energyTank.fillAmount = playerHealthStats.CurrentETanks * .165f;
-            energyTankShadow.fillAmount = playerHealthStats.TotalEnergyTanks * .165f;
         }
 
     }
