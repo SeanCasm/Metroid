@@ -2,6 +2,8 @@
 
 Juego de acción y exploración 2D (estilo *metroidvania*) hecho en **Unity**, inspirado en la saga Metroid. Es un proyecto personal, sin fines comerciales, desarrollado de principio a fin por una sola persona.
 
+**Jugar en el navegador:** https://seancasm.github.io/metroid-web/
+
 **Descarga:** https://drive.google.com/drive/folders/1zdoY2r5iHIGQ1NiZXFXKP7kkeHJvoR3X?usp=drive_link
 
 ---
