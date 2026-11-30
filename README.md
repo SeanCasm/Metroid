@@ -23,9 +23,9 @@ Juego de acción y exploración 2D (estilo *metroidvania*) hecho en **Unity**, i
 | Sonido | 10 pistas de música y 97 efectos de sonido |
 | Escenas | Menú principal, 2 intros, juego, nave, final, reintento y créditos/estadísticas |
 
-### Hecho a mano, sin IA
+### Hecho a mano en gran parte
 
-Todo el juego (código, diseño de niveles, comportamiento de enemigos, animaciones e integración de recursos) se hizo **a mano, sin herramientas de IA generativa**. El proyecto empezó en noviembre de 2021, antes de que esas herramientas existieran de forma masiva, y siguió igual hasta el final. Cada sistema se diseñó, se programó, se probó y muchas veces se rehízo a mano.
+Casi todo el juego (código, diseño de niveles, comportamiento de enemigos, animaciones e integración de recursos) se hizo **a mano, sin agentes de IA**. El proyecto empezó en noviembre de 2021, antes de que esas herramientas existieran de forma masiva, y siguió igual hasta el final. Cada sistema se diseñó, se programó, se probó y muchas veces se rehízo a mano.
 
 ---
 
