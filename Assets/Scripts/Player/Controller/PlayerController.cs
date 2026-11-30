@@ -530,10 +530,14 @@ namespace MetroidDX.Player
             if (freeze)
             {
                 StopMovement();
+                ResetRigidVelocity();
+                FreezeRigidbody();
+                jumpController.DisableGhost();
                 anim.enabled = false;
             }
             else
             {
+                UnFreezeRigidbody();
                 EnableMovement();
                 anim.enabled = true;
             }

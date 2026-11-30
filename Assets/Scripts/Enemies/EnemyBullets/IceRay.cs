@@ -6,7 +6,8 @@ namespace MetroidDX.Enemies
         [SerializeField] GameObject freezedEffect;
         public void InstantiateSoundEffect()
         {
-            Instantiate(freezedEffect);
+            if (freezedEffect != null)
+                Instantiate(freezedEffect);
         }
 
         public bool TryFreeze(IFreezeable freeze)
@@ -22,11 +23,8 @@ namespace MetroidDX.Enemies
             if (other.CompareTag(Utilities.playerTag))
             {
                 IFreezeable ifreezeable = other.gameObject.GetComponentInParent<IFreezeable>();
-                bool effectApplied = TryFreeze(ifreezeable);
-                if (effectApplied)
-                {
-                    ifreezeable.FreezeMe(Damage);
-                }
+                if (ifreezeable != null)
+                    TryFreeze(ifreezeable);
                 BackToGun();
             }
             else if (other.CompareTag(Utilities.groundTag))
