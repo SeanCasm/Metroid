@@ -1,6 +1,5 @@
 
 using System.Collections;
-using System.Drawing.Text;
 using MetroidDX.Game.UI;
 using TMPro;
 using UnityEngine;
