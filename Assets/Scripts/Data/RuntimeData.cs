@@ -66,7 +66,21 @@ namespace MetroidDX.Data
         }
         void Reset()
         {
+            // A new game that was never saved has no slot file to reload: retry it as a new game
+            if (newGame && !SaveSystem.FileExists(CurrentSlot))
+            {
+                ResetSession();
+                return;
+            }
             LoadData(CurrentSlot);
+        }
+        private void ResetSession()
+        {
+            Destroyables = new();
+            InteractableObjects = new();
+            CompletedTasks = new();
+            IsFinalMissionCompleted = false;
+            Position = Spawnpoint;
         }
         private void LoadToGameSession(PersistentData gameData)
         {
