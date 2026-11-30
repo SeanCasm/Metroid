@@ -12,7 +12,7 @@ Juego de acción y exploración 2D (estilo *metroidvania*) hecho en **Unity**, i
 
 | | |
 |---|---|
-| Tiempo de desarrollo | Noviembre 2021 → Septiembre 2024 (~3 años) |
+| Tiempo de desarrollo | Noviembre 2021 → Septiembre 2024 (~3 años) + Parches menores en 2026 |
 | Commits | 200+ |
 | Scripts C# propios | 312 archivos, ~19.800 líneas de código |
 | Salas / escenarios | 55 salas repartidas en 6 zonas |
