@@ -5,11 +5,21 @@ using System.Runtime.Serialization.Formatters.Binary;
 using MetroidDX.Player;
 using MetroidDX.Game.Map;
 using System;
+#if UNITY_WEBGL && !UNITY_EDITOR
+using System.Runtime.InteropServices;
+#endif
 
 namespace MetroidDX.Data
 {
     public static class SaveSystem
     {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        // Defined in Assets/Plugins/WebGL/SaveSystemSync.jslib.
+        // Flushes the in-memory file system to the browser's IndexedDB so saves survive a page reload.
+        [DllImport("__Internal")]
+        private static extern void SyncSaveFiles();
+#endif
+
         public static void SavePlayerSlot(PlayerInventory inventory, PlayerHealth health,
             GameMapData map, HandCannon gun)
         {
@@ -21,13 +31,31 @@ namespace MetroidDX.Data
                 Debug.Log(metroidFolder);
             }
             string savePath = Path.Combine(metroidFolder, slotPath);
-            FileStream stream = new FileStream(savePath, FileMode.Create);
             PersistentData data = new PersistentData(inventory, health, map, gun);
-            formatter.Serialize(stream, data);
-            stream.Close();
+            using (FileStream stream = new FileStream(savePath, FileMode.Create))
+            {
+                formatter.Serialize(stream, data);
+            }
+            FlushToStorage();
         }
-        private static string documentPath => Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-        private static string metroidFolder => Path.Combine(documentPath, Application.companyName, Application.productName);
+
+        /// <summary>
+        /// On WebGL only <see cref="Application.persistentDataPath"/> is persisted (IndexedDB);
+        /// any other folder lives in memory and is lost when the page is closed.
+        /// Desktop keeps the original Documents folder so existing saves still load.
+        /// </summary>
+        private static string metroidFolder
+        {
+            get
+            {
+#if UNITY_WEBGL && !UNITY_EDITOR
+                return Application.persistentDataPath;
+#else
+                string documentPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+                return Path.Combine(documentPath, Application.companyName, Application.productName);
+#endif
+            }
+        }
         private static string GetSlotPath(int slotIndex) => $"save.mdx{slotIndex}";
         public static bool FileExists(int slotIndex)
         {
@@ -40,10 +68,10 @@ namespace MetroidDX.Data
             if (File.Exists(slotPath))
             {
                 BinaryFormatter formatter = new BinaryFormatter();
-                FileStream stream = new FileStream(slotPath, FileMode.Open);
-                PersistentData data = formatter.Deserialize(stream) as PersistentData;
-                stream.Close();
-                return data;
+                using (FileStream stream = new FileStream(slotPath, FileMode.Open))
+                {
+                    return formatter.Deserialize(stream) as PersistentData;
+                }
             }
             else
             {
@@ -52,7 +80,19 @@ namespace MetroidDX.Data
         }
         public static void ErasePlayerSlot(int slotIndex)
         {
-            System.IO.File.Delete(Path.Combine(metroidFolder, GetSlotPath(slotIndex)));
+            string path = Path.Combine(metroidFolder, GetSlotPath(slotIndex));
+            if (File.Exists(path))
+            {
+                File.Delete(path);
+                FlushToStorage();
+            }
+        }
+
+        private static void FlushToStorage()
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            SyncSaveFiles();
+#endif
         }
     }
 }
